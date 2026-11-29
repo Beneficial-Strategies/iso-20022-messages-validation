@@ -7,9 +7,24 @@ public class StructuredRegulatoryReporting5ValidatorTests
     private readonly StructuredRegulatoryReporting5Validator _sut = new();
 
     [Fact]
-    public void EmptyMessage_NoValidationErrors()
+    public void ReportingCodeOnly_NoValidationErrors()
     {
-        _sut.TestValidate(IsoDataFactory.Make<IStructuredRegulatoryReporting5>()).ShouldNotHaveAnyValidationErrors();
+        var msg = IsoDataFactory.Make<IStructuredRegulatoryReporting5>(b => b.Set(x => x.ReportingCode).To("RC01"));
+        _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void InformationOnly_NoValidationErrors()
+    {
+        var msg = IsoDataFactory.Make<IStructuredRegulatoryReporting5>(b => b.Set(x => x.Information).To(["Extra info"]));
+        _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void NeitherReportingCodeNorInformation_BreaksReportingCodeAndInformationRule()
+    {
+        var result = _sut.TestValidate(IsoDataFactory.Make<IStructuredRegulatoryReporting5>());
+        Assert.Contains(result.Errors, e => e.ErrorMessage.Contains("(ReportingCodeAndInformationRule)"));
     }
 
     [Fact]

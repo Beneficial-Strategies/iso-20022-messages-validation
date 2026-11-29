@@ -77,12 +77,18 @@ public class ReadingCasesTests
 
     private static string Label(Case c) => c.Area is null ? $"{c.Type}.{c.Rule}" : $"{c.Type}.{c.Rule} ({c.Area})";
 
-    public static IEnumerable<object[]> Rules() => All.Select(c => new object[] { Label(c) });
+    // a message without a rule read from the prose has no cases: one placeholder keeps the theory from having no data
+    public static IEnumerable<object[]> Rules() => All.Count == 0 ? new[] { new object[] { "(none)" } } : All.Select(c => new object[] { Label(c) });
 
     [Theory]
     [MemberData(nameof(Rules))]
     public void RuleCases(string rule)
     {
+        if (All.Count == 0)
+        {
+            return;
+        }
+
         var c = All.First(x => Label(x) == rule);
         var iface = ModelTypes.Where(t => t.IsInterface && t.Name == "I" + c.Type)
             .OrderBy(t => c.Area is not null && t.Namespace!.EndsWith("." + c.Area) ? 0 : 1).First();
