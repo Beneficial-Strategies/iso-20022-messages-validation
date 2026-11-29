@@ -114,7 +114,7 @@ CHOICE_INTERFACES = set()
 
 ISOID_RE = re.compile(r'\[IsoId\("([^"]+)"\)\]')
 VALIDATOR_DECL_RE = re.compile(
-    r'public\s+(?:sealed\s+)?class\s+(\w+)\s*:\s*(?:AbstractValidator|ExternalCodesetAbstractValidator)<([\w\.]+)>'
+    r'public\s+(?:sealed\s+)?(?:partial\s+)?class\s+(\w+)\s*:\s*(?:AbstractValidator|ExternalCodesetAbstractValidator)<([\w\.]+)>'
 )
 
 # Record types the MCP snapshot carries a checksum for: (statusColIdx, baselineFieldCount),

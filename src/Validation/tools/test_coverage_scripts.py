@@ -91,6 +91,10 @@ class FixtureTests(unittest.TestCase):
         write(os.path.join(self.v, "Support", "RuleOps.cs"), "internal static class RuleOps { }\n")
         self.assertEqual(self.build("--strict").returncode, 0)
 
+    def test_a_partial_validator_is_found(self):
+        write(os.path.join(self.v, "Components", "Foo1Validator.cs"), "public partial class Foo1Validator : AbstractValidator<IFoo1> { }\n")
+        self.assertEqual(self.build("--strict").returncode, 0)
+
     def test_a_missing_model_repository_is_an_error_not_an_empty_manifest(self):
         r = run(BUILD, self.tsv, "--messages", os.path.join(self.m, "nope"), "--primitives", self.p, "--out", self.out)
         self.assertEqual(r.returncode, 2)
