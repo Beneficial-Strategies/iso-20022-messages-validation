@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics that apply to the debit side of the payment transactions included in the credit transfer initiation.
 /// </remarks>
-public class PaymentInstruction51Validator : AbstractValidator<IPaymentInstruction51>
+public partial class PaymentInstruction51Validator : AbstractValidator<IPaymentInstruction51>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public PaymentInstruction51Validator(
@@ -140,7 +140,11 @@ public class PaymentInstruction51Validator : AbstractValidator<IPaymentInstructi
             .WithName("InstructionForDebtorAgentRule")
             .WithMessage("PaymentInstruction51: If InstructionForDebtorAgent is present, then CreditTransferTransactionInformation/InstructionForDebtorAgent is not allowed. If CreditTransferTransactionInformation/InstructionForDebtorAgent is present, then InstructionForDebtorAgent is not allowed. CreditTransferTransactionInformation/InstructionForDebtorAgent and InstructionForDebtorAgent may both be absent. (InstructionForDebtorAgentRule).");
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PaymentInstruction51Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentInstruction51Validator()

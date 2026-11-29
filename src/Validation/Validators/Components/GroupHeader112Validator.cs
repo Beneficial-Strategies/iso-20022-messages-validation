@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of characteristics shared by all individual transactions included in the message.
 /// </remarks>
-public class GroupHeader112Validator : AbstractValidator<IGroupHeader112>
+public partial class GroupHeader112Validator : AbstractValidator<IGroupHeader112>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public GroupHeader112Validator(
@@ -23,7 +23,11 @@ public class GroupHeader112Validator : AbstractValidator<IGroupHeader112>
         RuleFor(x => x.InitiatingParty).NotNull().WithMessage("GroupHeader112.InitiatingParty is required (1..1)."); 
         RuleFor(x => x.InitiatingParty).SetValidator(partyIdentification272Validator!);
         RuleFor(x => x.ForwardingAgent).SetValidator(branchAndFinancialInstitutionIdentification8Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>GroupHeader112Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public GroupHeader112Validator()

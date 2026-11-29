@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the original group, to which the message refers.
 /// </remarks>
-public class OriginalGroupHeader20Validator : AbstractValidator<IOriginalGroupHeader20>
+public partial class OriginalGroupHeader20Validator : AbstractValidator<IOriginalGroupHeader20>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public OriginalGroupHeader20Validator(
@@ -19,7 +19,11 @@ public class OriginalGroupHeader20Validator : AbstractValidator<IOriginalGroupHe
         RuleFor(x => x.OriginalMessageIdentification).NotDefaultValue().WithMessage("OriginalGroupHeader20.OriginalMessageIdentification is required (1..1)."); 
         RuleFor(x => x.OriginalMessageNameIdentification).NotDefaultValue().WithMessage("OriginalGroupHeader20.OriginalMessageNameIdentification is required (1..1)."); 
         RuleForEach(x => x.ReversalReasonInformation).SetValidator(paymentReversalReason10Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>OriginalGroupHeader20Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public OriginalGroupHeader20Validator()

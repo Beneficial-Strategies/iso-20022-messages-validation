@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Describes the details of the currency exchange.
 /// </remarks>
-public class CurrencyExchange13Validator : AbstractValidator<ICurrencyExchange13>
+public partial class CurrencyExchange13Validator : AbstractValidator<ICurrencyExchange13>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public CurrencyExchange13Validator(
@@ -22,7 +22,11 @@ public class CurrencyExchange13Validator : AbstractValidator<ICurrencyExchange13
         RuleFor(x => x.TargetCurrency).SetValidator(activeCurrencyCodeValidator!);
         RuleFor(x => x.ExchangeRate).NotDefaultValue().WithMessage("CurrencyExchange13.ExchangeRate is required (1..1)."); 
         When(x => x.UnitCurrency is not null, () => RuleFor(x => x.UnitCurrency!.Value).SetValidator(activeCurrencyCodeValidator!));
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>CurrencyExchange13Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public CurrencyExchange13Validator()

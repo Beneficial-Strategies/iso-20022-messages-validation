@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides characteristics shared by all individual transactions included in the message.
 /// </remarks>
-public class GroupHeader124Validator : AbstractValidator<IGroupHeader124>
+public partial class GroupHeader124Validator : AbstractValidator<IGroupHeader124>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public GroupHeader124Validator(
@@ -38,7 +38,11 @@ public class GroupHeader124Validator : AbstractValidator<IGroupHeader124>
         // GroupReversalAndNumberOfTransactionsGuideline: a guideline of the specification, not a rule to check:
         //   If GroupReversal is true, then NumberOfTransactions equals the number of transactions in the original message.
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>GroupHeader124Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public GroupHeader124Validator()

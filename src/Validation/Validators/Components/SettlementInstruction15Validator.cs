@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details on the settlement of the instruction.
 /// </remarks>
-public class SettlementInstruction15Validator : AbstractValidator<ISettlementInstruction15>
+public partial class SettlementInstruction15Validator : AbstractValidator<ISettlementInstruction15>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public SettlementInstruction15Validator(
@@ -83,7 +83,11 @@ public class SettlementInstruction15Validator : AbstractValidator<ISettlementIns
             .WithName("ThirdReimbursementAgentAccountRule")
             .WithMessage("SettlementInstruction15: If ThirdReimbursementAgentAccount is present, then ThirdReimbursementAgent must be present. (ThirdReimbursementAgentAccountRule).");
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>SettlementInstruction15Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public SettlementInstruction15Validator()

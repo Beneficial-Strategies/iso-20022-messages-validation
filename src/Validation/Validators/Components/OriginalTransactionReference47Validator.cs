@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies key elements as defined in the original transaction.
 /// </remarks>
-public class OriginalTransactionReference47Validator : AbstractValidator<IOriginalTransactionReference47>
+public partial class OriginalTransactionReference47Validator : AbstractValidator<IOriginalTransactionReference47>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public OriginalTransactionReference47Validator(
@@ -45,7 +45,11 @@ public class OriginalTransactionReference47Validator : AbstractValidator<IOrigin
         RuleFor(x => x.CreditorAccount).SetValidator(cashAccount40Validator!);
         RuleFor(x => x.UltimateCreditor).SetValidator(party50ChoiceValidator!);
         RuleFor(x => x.Purpose).SetValidator(purpose2ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>OriginalTransactionReference47Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public OriginalTransactionReference47Validator()

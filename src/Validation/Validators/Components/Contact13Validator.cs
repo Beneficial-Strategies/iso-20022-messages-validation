@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the details of the contact person.
 /// </remarks>
-public class Contact13Validator : AbstractValidator<IContact13>
+public partial class Contact13Validator : AbstractValidator<IContact13>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public Contact13Validator(
@@ -17,7 +17,11 @@ public class Contact13Validator : AbstractValidator<IContact13>
     )
     {
         RuleForEach(x => x.Other).SetValidator(otherContact1Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>Contact13Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public Contact13Validator()

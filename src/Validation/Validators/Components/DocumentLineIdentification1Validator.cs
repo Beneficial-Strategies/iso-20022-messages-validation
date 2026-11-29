@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the documents referred to in the remittance information.
 /// </remarks>
-public class DocumentLineIdentification1Validator : AbstractValidator<IDocumentLineIdentification1>
+public partial class DocumentLineIdentification1Validator : AbstractValidator<IDocumentLineIdentification1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public DocumentLineIdentification1Validator(
@@ -17,7 +17,11 @@ public class DocumentLineIdentification1Validator : AbstractValidator<IDocumentL
     )
     {
         RuleFor(x => x.Type).SetValidator(documentLineType1Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>DocumentLineIdentification1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public DocumentLineIdentification1Validator()

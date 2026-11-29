@@ -9,11 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines a frequency in terms on counts per period for a specific period type.
 /// </remarks>
-public class FrequencyPeriod1Validator : AbstractValidator<IFrequencyPeriod1>
+public partial class FrequencyPeriod1Validator : AbstractValidator<IFrequencyPeriod1>
 {
     /// <summary>Validates the type.</summary>
     public FrequencyPeriod1Validator()
     {
         RuleFor(x => x.CountPerPeriod).NotDefaultValue().WithMessage("FrequencyPeriod1.CountPerPeriod is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>FrequencyPeriod1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

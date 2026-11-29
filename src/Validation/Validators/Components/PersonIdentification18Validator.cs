@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Unique and unambiguous way to identify a person.
 /// </remarks>
-public class PersonIdentification18Validator : AbstractValidator<IPersonIdentification18>
+public partial class PersonIdentification18Validator : AbstractValidator<IPersonIdentification18>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public PersonIdentification18Validator(
@@ -19,7 +19,11 @@ public class PersonIdentification18Validator : AbstractValidator<IPersonIdentifi
     {
         RuleFor(x => x.DateAndPlaceOfBirth).SetValidator(dateAndPlaceOfBirth1Validator!);
         RuleForEach(x => x.Other).SetValidator(genericPersonIdentification2Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PersonIdentification18Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public PersonIdentification18Validator()

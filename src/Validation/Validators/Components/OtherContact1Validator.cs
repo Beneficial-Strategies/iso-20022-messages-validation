@@ -9,11 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Communication device number or electronic address used for communication.
 /// </remarks>
-public class OtherContact1Validator : AbstractValidator<IOtherContact1>
+public partial class OtherContact1Validator : AbstractValidator<IOtherContact1>
 {
     /// <summary>Validates the type.</summary>
     public OtherContact1Validator()
     {
         RuleFor(x => x.ChannelType).NotDefaultValue().WithMessage("OtherContact1.ChannelType is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>OtherContact1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Unique and unambiguous way to identify an organisation.
 /// </remarks>
-public class OrganisationIdentification39Validator : AbstractValidator<IOrganisationIdentification39>
+public partial class OrganisationIdentification39Validator : AbstractValidator<IOrganisationIdentification39>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public OrganisationIdentification39Validator(
@@ -17,7 +17,11 @@ public class OrganisationIdentification39Validator : AbstractValidator<IOrganisa
     )
     {
         RuleForEach(x => x.Other).SetValidator(genericOrganisationIdentification3Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>OrganisationIdentification39Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public OrganisationIdentification39Validator()

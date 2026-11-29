@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information supplied to enable the matching/reconciliation of an entry with the items that the payment is intended to settle, such as commercial invoices in an accounts' receivable system.
 /// </remarks>
-public class RemittanceInformation26Validator : AbstractValidator<IRemittanceInformation26>
+public partial class RemittanceInformation26Validator : AbstractValidator<IRemittanceInformation26>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public RemittanceInformation26Validator(
@@ -17,7 +17,11 @@ public class RemittanceInformation26Validator : AbstractValidator<IRemittanceInf
     )
     {
         RuleForEach(x => x.Structured).SetValidator(structuredRemittanceInformation22Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>RemittanceInformation26Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public RemittanceInformation26Validator()

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to an identification of a financial institution.
 /// </remarks>
-public class GenericFinancialIdentification1Validator : AbstractValidator<IGenericFinancialIdentification1>
+public partial class GenericFinancialIdentification1Validator : AbstractValidator<IGenericFinancialIdentification1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public GenericFinancialIdentification1Validator(
@@ -18,7 +18,11 @@ public class GenericFinancialIdentification1Validator : AbstractValidator<IGener
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("GenericFinancialIdentification1.Identification is required (1..1)."); 
         RuleFor(x => x.SchemeName).SetValidator(financialIdentificationSchemeName1ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>GenericFinancialIdentification1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public GenericFinancialIdentification1Validator()

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the conditions for the execution of the payment.
 /// </remarks>
-public class PaymentCondition2Validator : AbstractValidator<IPaymentCondition2>
+public partial class PaymentCondition2Validator : AbstractValidator<IPaymentCondition2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public PaymentCondition2Validator(
@@ -17,7 +17,11 @@ public class PaymentCondition2Validator : AbstractValidator<IPaymentCondition2>
     )
     {
         RuleFor(x => x.ImmediatePaymentRebate).SetValidator(amountOrRate1ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PaymentCondition2Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentCondition2Validator()

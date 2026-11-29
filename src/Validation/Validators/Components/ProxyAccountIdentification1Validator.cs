@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to a proxy  identification of the account.
 /// </remarks>
-public class ProxyAccountIdentification1Validator : AbstractValidator<IProxyAccountIdentification1>
+public partial class ProxyAccountIdentification1Validator : AbstractValidator<IProxyAccountIdentification1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public ProxyAccountIdentification1Validator(
@@ -18,7 +18,11 @@ public class ProxyAccountIdentification1Validator : AbstractValidator<IProxyAcco
     {
         RuleFor(x => x.Type).SetValidator(proxyAccountType1ChoiceValidator!);
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ProxyAccountIdentification1.Identification is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>ProxyAccountIdentification1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public ProxyAccountIdentification1Validator()

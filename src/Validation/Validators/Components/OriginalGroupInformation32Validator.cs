@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information on the original group, to which the message refers.
 /// </remarks>
-public class OriginalGroupInformation32Validator : AbstractValidator<IOriginalGroupInformation32>
+public partial class OriginalGroupInformation32Validator : AbstractValidator<IOriginalGroupInformation32>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public OriginalGroupInformation32Validator(
@@ -32,7 +32,11 @@ public class OriginalGroupInformation32Validator : AbstractValidator<IOriginalGr
         // NumberOfTransactionPerStatusGuideline: a guideline of the specification, not a rule to check:
         //   OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupStatus equals 'PART'.
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>OriginalGroupInformation32Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public OriginalGroupInformation32Validator()

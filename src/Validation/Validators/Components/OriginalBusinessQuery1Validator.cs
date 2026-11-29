@@ -9,11 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Unique identification, as assigned by the original requestor, to unambiguously identify the business query message.
 /// </remarks>
-public class OriginalBusinessQuery1Validator : AbstractValidator<IOriginalBusinessQuery1>
+public partial class OriginalBusinessQuery1Validator : AbstractValidator<IOriginalBusinessQuery1>
 {
     /// <summary>Validates the type.</summary>
     public OriginalBusinessQuery1Validator()
     {
         RuleFor(x => x.MessageIdentification).NotDefaultValue().WithMessage("OriginalBusinessQuery1.MessageIdentification is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>OriginalBusinessQuery1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

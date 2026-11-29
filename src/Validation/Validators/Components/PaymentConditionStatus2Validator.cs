@@ -9,11 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the details on the status of the payment conditions.
 /// </remarks>
-public class PaymentConditionStatus2Validator : AbstractValidator<IPaymentConditionStatus2>
+public partial class PaymentConditionStatus2Validator : AbstractValidator<IPaymentConditionStatus2>
 {
     /// <summary>Validates the type.</summary>
     public PaymentConditionStatus2Validator()
     {
         When(x => x.AcceptedAmount is not null, () => RuleFor(x => (string)x.AcceptedAmount!.Currency).NotEmpty().WithMessage("PaymentConditionStatus2.AcceptedAmount.Currency is required.")); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PaymentConditionStatus2Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

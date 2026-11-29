@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Unique and unambiguous identification of a financial institution or a branch of a financial institution.
 /// </remarks>
-public class BranchAndFinancialInstitutionIdentification8Validator : AbstractValidator<IBranchAndFinancialInstitutionIdentification8>
+public partial class BranchAndFinancialInstitutionIdentification8Validator : AbstractValidator<IBranchAndFinancialInstitutionIdentification8>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public BranchAndFinancialInstitutionIdentification8Validator(
@@ -20,7 +20,11 @@ public class BranchAndFinancialInstitutionIdentification8Validator : AbstractVal
         RuleFor(x => x.FinancialInstitutionIdentification).NotNull().WithMessage("BranchAndFinancialInstitutionIdentification8.FinancialInstitutionIdentification is required (1..1)."); 
         RuleFor(x => x.FinancialInstitutionIdentification).SetValidator(financialInstitutionIdentification23Validator!);
         RuleFor(x => x.BranchIdentification).SetValidator(branchData5Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>BranchAndFinancialInstitutionIdentification8Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public BranchAndFinancialInstitutionIdentification8Validator()

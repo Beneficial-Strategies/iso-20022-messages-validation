@@ -9,12 +9,16 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Range of time defined by a start date and an end date.
 /// </remarks>
-public class DatePeriod2Validator : AbstractValidator<IDatePeriod2>
+public partial class DatePeriod2Validator : AbstractValidator<IDatePeriod2>
 {
     /// <summary>Validates the type.</summary>
     public DatePeriod2Validator()
     {
         RuleFor(x => x.FromDate).NotDefaultValue().WithMessage("DatePeriod2.FromDate is required (1..1)."); 
         RuleFor(x => x.ToDate).NotDefaultValue().WithMessage("DatePeriod2.ToDate is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>DatePeriod2Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 ///
 /// The CreditorPaymentActivationRequestStatusReport message is sent by a party to the next party in the creditor payment activation request chain. It is used to inform the latter about the positive or negative status of a creditor payment activation request (either single or file).
 /// </remarks>
-public class CreditorPaymentActivationRequestStatusReportV12Validator : AbstractValidator<ICreditorPaymentActivationRequestStatusReportV12>
+public partial class CreditorPaymentActivationRequestStatusReportV12Validator : AbstractValidator<ICreditorPaymentActivationRequestStatusReportV12>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public CreditorPaymentActivationRequestStatusReportV12Validator(
@@ -57,7 +57,11 @@ public class CreditorPaymentActivationRequestStatusReportV12Validator : Abstract
         // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
         //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>CreditorPaymentActivationRequestStatusReportV12Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public CreditorPaymentActivationRequestStatusReportV12Validator()

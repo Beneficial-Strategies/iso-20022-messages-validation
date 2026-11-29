@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Instruction to pay an amount of money to an ultimate beneficiary, on behalf of an originator. This instruction may have to be forwarded several times to complete the settlement chain.
 /// </remarks>
-public class PaymentInstruction48Validator : AbstractValidator<IPaymentInstruction48>
+public partial class PaymentInstruction48Validator : AbstractValidator<IPaymentInstruction48>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public PaymentInstruction48Validator(
@@ -99,7 +99,11 @@ public class PaymentInstruction48Validator : AbstractValidator<IPaymentInstructi
             .WithName("RequestedExecutionDateRule")
             .WithMessage("PaymentInstruction48: RequestedExecutionDate must be absent or CreditTransferTransaction/RequestedExecutionDate must be absent. Both may be absent. (RequestedExecutionDateRule).");
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PaymentInstruction48Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentInstruction48Validator()

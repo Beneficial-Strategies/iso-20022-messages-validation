@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the type of garnishment.
 /// </remarks>
-public class GarnishmentType1Validator : AbstractValidator<IGarnishmentType1>
+public partial class GarnishmentType1Validator : AbstractValidator<IGarnishmentType1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public GarnishmentType1Validator(
@@ -18,7 +18,11 @@ public class GarnishmentType1Validator : AbstractValidator<IGarnishmentType1>
     {
         RuleFor(x => x.CodeOrProprietary).NotNull().WithMessage("GarnishmentType1.CodeOrProprietary is required (1..1)."); 
         RuleFor(x => x.CodeOrProprietary).SetValidator(garnishmentType1ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>GarnishmentType1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public GarnishmentType1Validator()

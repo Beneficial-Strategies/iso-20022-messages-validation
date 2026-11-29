@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details about tax paid, or to be paid, to the government in accordance with the law, including pre-defined parameters such as thresholds and type of account.
 /// </remarks>
-public class TaxData1Validator : AbstractValidator<ITaxData1>
+public partial class TaxData1Validator : AbstractValidator<ITaxData1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public TaxData1Validator(
@@ -24,7 +24,11 @@ public class TaxData1Validator : AbstractValidator<ITaxData1>
         When(x => x.TotalTaxableBaseAmount is not null, () => RuleFor(x => (string)x.TotalTaxableBaseAmount!.Currency).NotEmpty().WithMessage("TaxData1.TotalTaxableBaseAmount.Currency is required.")); 
         When(x => x.TotalTaxAmount is not null, () => RuleFor(x => (string)x.TotalTaxAmount!.Currency).NotEmpty().WithMessage("TaxData1.TotalTaxAmount.Currency is required.")); 
         RuleForEach(x => x.Record).SetValidator(taxRecord3Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>TaxData1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public TaxData1Validator()

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provide further details specific to the individual transaction(s) included in the message.
 /// </remarks>
-public class CreditTransferTransaction76Validator : AbstractValidator<ICreditTransferTransaction76>
+public partial class CreditTransferTransaction76Validator : AbstractValidator<ICreditTransferTransaction76>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public CreditTransferTransaction76Validator(
@@ -111,7 +111,11 @@ public class CreditTransferTransaction76Validator : AbstractValidator<ICreditTra
             .WithName("IntermediaryAgent3AccountRule")
             .WithMessage("CreditTransferTransaction76: If IntermediaryAgent3Account is present, then IntermediaryAgent3 must be present. (IntermediaryAgent3AccountRule).");
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>CreditTransferTransaction76Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public CreditTransferTransaction76Validator()

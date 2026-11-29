@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information supplied to enable the matching/reconciliation of an entry with the items that the payment is intended to settle, such as commercial invoices in an accounts' receivable system, in a structured form.
 /// </remarks>
-public class StructuredRemittanceInformation22Validator : AbstractValidator<IStructuredRemittanceInformation22>
+public partial class StructuredRemittanceInformation22Validator : AbstractValidator<IStructuredRemittanceInformation22>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public StructuredRemittanceInformation22Validator(
@@ -31,7 +31,11 @@ public class StructuredRemittanceInformation22Validator : AbstractValidator<IStr
         RuleFor(x => x.GarnishmentRemittance).SetValidator(garnishment4Validator!);
         RuleForEach(x => x.SecuritiesData).SetValidator(securitiesAttributes1Validator!);
         RuleFor(x => x.AdditionalRemittanceInformation).Must(c => c is null || c.Count() <= 3).WithMessage("StructuredRemittanceInformation22.AdditionalRemittanceInformation may have at most 3 items."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>StructuredRemittanceInformation22Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public StructuredRemittanceInformation22Validator()

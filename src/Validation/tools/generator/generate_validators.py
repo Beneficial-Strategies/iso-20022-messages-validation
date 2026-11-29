@@ -763,7 +763,10 @@ def emit_type(g, e, report):
     out.append("")
     out.append(f"/// <summary>Validates <see cref=\"{itype_cs}\"/> per the ISO 20022 specification.</summary>")
     out.extend(remarks(e))
-    out.append(f"public {'partial ' if needs_hand else ''}class {cls} : AbstractValidator<{itype_cs}>")
+    # in the package every validator of a type is partial with the hook, so a rule written by hand can be added later (in
+    # <Type>Validator.Rules.cs) without changing the generated file; the prototype has it only where a rule needs it
+    hook = needs_hand or PACKAGE
+    out.append(f"public {'partial ' if hook else ''}class {cls} : AbstractValidator<{itype_cs}>")
     out.append("{")
     if all_vals:
         out.append("    /// <summary>Validates with the given validators of its members.</summary>")
@@ -774,10 +777,10 @@ def emit_type(g, e, report):
     out.append("    {")
     for l in lines + ([""] if lines and rule_lines else []) + rule_lines:
         out.append(("        " + l) if l else "")
-    if needs_hand:
+    if hook:
         out.append("        AddHandWrittenRules();")
     out.append("    }")
-    if needs_hand:
+    if hook:
         out.append("")
         out.append("    /// <summary>The rules of the specification that are written by hand, in <c>" + cls + ".Rules.cs</c>.</summary>")
         out.append("    partial void AddHandWrittenRules();")

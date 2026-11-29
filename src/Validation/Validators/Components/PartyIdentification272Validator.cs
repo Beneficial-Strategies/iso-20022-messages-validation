@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the identification of a person or an organisation.
 /// </remarks>
-public class PartyIdentification272Validator : AbstractValidator<IPartyIdentification272>
+public partial class PartyIdentification272Validator : AbstractValidator<IPartyIdentification272>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public PartyIdentification272Validator(
@@ -23,7 +23,11 @@ public class PartyIdentification272Validator : AbstractValidator<IPartyIdentific
         RuleFor(x => x.Identification).SetValidator(party52ChoiceValidator!);
         When(x => x.CountryOfResidence is not null, () => RuleFor(x => x.CountryOfResidence!.Value).SetValidator(countryCodeValidator!));
         RuleFor(x => x.ContactDetails).SetValidator(contact13Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PartyIdentification272Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public PartyIdentification272Validator()

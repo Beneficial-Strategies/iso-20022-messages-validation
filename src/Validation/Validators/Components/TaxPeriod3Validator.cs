@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Period of time details related to the tax payment.
 /// </remarks>
-public class TaxPeriod3Validator : AbstractValidator<ITaxPeriod3>
+public partial class TaxPeriod3Validator : AbstractValidator<ITaxPeriod3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public TaxPeriod3Validator(
@@ -17,7 +17,11 @@ public class TaxPeriod3Validator : AbstractValidator<ITaxPeriod3>
     )
     {
         RuleFor(x => x.FromToDate).SetValidator(datePeriod2Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>TaxPeriod3Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public TaxPeriod3Validator()

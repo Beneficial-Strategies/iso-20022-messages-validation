@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the agent specific tracking system information of a payment transaction.
 /// </remarks>
-public class TrackerRecord5Validator : AbstractValidator<ITrackerRecord5>
+public partial class TrackerRecord5Validator : AbstractValidator<ITrackerRecord5>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public TrackerRecord5Validator(
@@ -21,7 +21,11 @@ public class TrackerRecord5Validator : AbstractValidator<ITrackerRecord5>
         RuleFor(x => x.Agent).SetValidator(branchAndFinancialInstitutionIdentification8Validator!);
         When(x => x.ChargesAmount is not null, () => RuleFor(x => (string)x.ChargesAmount!.Currency).NotEmpty().WithMessage("TrackerRecord5.ChargesAmount.Currency is required.")); 
         RuleFor(x => x.ExchangeRateData).SetValidator(currencyExchange13Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>TrackerRecord5Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public TrackerRecord5Validator()

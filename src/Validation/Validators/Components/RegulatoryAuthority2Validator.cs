@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Entity requiring the regulatory reporting information.
 /// </remarks>
-public class RegulatoryAuthority2Validator : AbstractValidator<IRegulatoryAuthority2>
+public partial class RegulatoryAuthority2Validator : AbstractValidator<IRegulatoryAuthority2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public RegulatoryAuthority2Validator(
@@ -17,7 +17,11 @@ public class RegulatoryAuthority2Validator : AbstractValidator<IRegulatoryAuthor
     )
     {
         When(x => x.Country is not null, () => RuleFor(x => x.Country!.Value).SetValidator(countryCodeValidator!));
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>RegulatoryAuthority2Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public RegulatoryAuthority2Validator()

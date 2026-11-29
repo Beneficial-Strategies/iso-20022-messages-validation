@@ -9,11 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further means of referencing a payment transaction.
 /// </remarks>
-public class PaymentIdentification6Validator : AbstractValidator<IPaymentIdentification6>
+public partial class PaymentIdentification6Validator : AbstractValidator<IPaymentIdentification6>
 {
     /// <summary>Validates the type.</summary>
     public PaymentIdentification6Validator()
     {
         RuleFor(x => x.EndToEndIdentification).NotDefaultValue().WithMessage("PaymentIdentification6.EndToEndIdentification is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PaymentIdentification6Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

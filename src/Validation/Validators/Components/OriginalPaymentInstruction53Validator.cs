@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides detailed information on the original transaction, to which the status report message refers.
 /// </remarks>
-public class OriginalPaymentInstruction53Validator : AbstractValidator<IOriginalPaymentInstruction53>
+public partial class OriginalPaymentInstruction53Validator : AbstractValidator<IOriginalPaymentInstruction53>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public OriginalPaymentInstruction53Validator(
@@ -42,7 +42,11 @@ public class OriginalPaymentInstruction53Validator : AbstractValidator<IOriginal
             .WithName("PaymentInformationReversalAndReasonRule")
             .WithMessage("OriginalPaymentInstruction53: If PaymentInformationReversal is true, then ReversalReasonInformation/ReversalReason must present. (PaymentInformationReversalAndReasonRule).");
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>OriginalPaymentInstruction53Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public OriginalPaymentInstruction53Validator()

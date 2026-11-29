@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information that locates and identifies a specific address, as defined by postal services.
 /// </remarks>
-public class PostalAddress27Validator : AbstractValidator<IPostalAddress27>
+public partial class PostalAddress27Validator : AbstractValidator<IPostalAddress27>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public PostalAddress27Validator(
@@ -20,7 +20,11 @@ public class PostalAddress27Validator : AbstractValidator<IPostalAddress27>
         RuleFor(x => x.AddressType).SetValidator(addressType3ChoiceValidator!);
         When(x => x.Country is not null, () => RuleFor(x => x.Country!.Value).SetValidator(countryCodeValidator!));
         RuleFor(x => x.AddressLine).Must(c => c is null || c.Count() <= 7).WithMessage("PostalAddress27.AddressLine may have at most 7 items."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PostalAddress27Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public PostalAddress27Validator()

@@ -15,7 +15,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pacs;
 /// The FIToFIPaymentStatusRequest message refers to the original instruction(s) by means of references only or by means of references and a set of elements from the original instruction.
 /// The FIToFIPaymentStatusRequest message can be used in domestic and cross-border scenarios.
 /// </remarks>
-public class FIToFIPaymentStatusRequestV07Validator : AbstractValidator<IFIToFIPaymentStatusRequestV07>
+public partial class FIToFIPaymentStatusRequestV07Validator : AbstractValidator<IFIToFIPaymentStatusRequestV07>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public FIToFIPaymentStatusRequestV07Validator(
@@ -55,7 +55,11 @@ public class FIToFIPaymentStatusRequestV07Validator : AbstractValidator<IFIToFIP
         // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
         //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>FIToFIPaymentStatusRequestV07Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public FIToFIPaymentStatusRequestV07Validator()

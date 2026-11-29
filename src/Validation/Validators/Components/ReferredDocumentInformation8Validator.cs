@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to identify the documents referred to in the remittance information.
 /// </remarks>
-public class ReferredDocumentInformation8Validator : AbstractValidator<IReferredDocumentInformation8>
+public partial class ReferredDocumentInformation8Validator : AbstractValidator<IReferredDocumentInformation8>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public ReferredDocumentInformation8Validator(
@@ -21,7 +21,11 @@ public class ReferredDocumentInformation8Validator : AbstractValidator<IReferred
         RuleFor(x => x.Type).SetValidator(documentType1Validator!);
         RuleFor(x => x.RelatedDate).SetValidator(dateAndType1Validator!);
         RuleForEach(x => x.LineDetails).SetValidator(documentLineInformation2Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>ReferredDocumentInformation8Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public ReferredDocumentInformation8Validator()

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details related to a direct debit mandate signed between the creditor and the debtor.
 /// </remarks>
-public class MandateRelatedInformation16Validator : AbstractValidator<IMandateRelatedInformation16>
+public partial class MandateRelatedInformation16Validator : AbstractValidator<IMandateRelatedInformation16>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public MandateRelatedInformation16Validator(
@@ -36,7 +36,11 @@ public class MandateRelatedInformation16Validator : AbstractValidator<IMandateRe
             .WithName("AmendmentIndicatorFalseRule")
             .WithMessage("MandateRelatedInformation16: If AmendmentIndicator is false, then AmendmentInformationDetails is not allowed. (AmendmentIndicatorFalseRule).");
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>MandateRelatedInformation16Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public MandateRelatedInformation16Validator()

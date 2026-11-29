@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details on the list of direct debit mandate elements that have been modified when the amendment indicator has been set.
 /// </remarks>
-public class AmendmentInformationDetails15Validator : AbstractValidator<IAmendmentInformationDetails15>
+public partial class AmendmentInformationDetails15Validator : AbstractValidator<IAmendmentInformationDetails15>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public AmendmentInformationDetails15Validator(
@@ -29,7 +29,11 @@ public class AmendmentInformationDetails15Validator : AbstractValidator<IAmendme
         RuleFor(x => x.OriginalDebtorAgentAccount).SetValidator(cashAccount40Validator!);
         RuleFor(x => x.OriginalFrequency).SetValidator(frequency36ChoiceValidator!);
         RuleFor(x => x.OriginalReason).SetValidator(mandateSetupReason1ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>AmendmentInformationDetails15Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public AmendmentInformationDetails15Validator()

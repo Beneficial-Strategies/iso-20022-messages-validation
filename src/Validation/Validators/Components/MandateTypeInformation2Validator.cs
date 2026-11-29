@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to further detail the information related to the type of payment.
 /// </remarks>
-public class MandateTypeInformation2Validator : AbstractValidator<IMandateTypeInformation2>
+public partial class MandateTypeInformation2Validator : AbstractValidator<IMandateTypeInformation2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public MandateTypeInformation2Validator(
@@ -23,7 +23,11 @@ public class MandateTypeInformation2Validator : AbstractValidator<IMandateTypeIn
         RuleFor(x => x.LocalInstrument).SetValidator(localInstrument2ChoiceValidator!);
         RuleFor(x => x.CategoryPurpose).SetValidator(categoryPurpose1ChoiceValidator!);
         RuleFor(x => x.Classification).SetValidator(mandateClassification1ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>MandateTypeInformation2Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public MandateTypeInformation2Validator()

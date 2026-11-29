@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information needed due to regulatory and statutory requirements.
 /// </remarks>
-public class StructuredRegulatoryReporting5Validator : AbstractValidator<IStructuredRegulatoryReporting5>
+public partial class StructuredRegulatoryReporting5Validator : AbstractValidator<IStructuredRegulatoryReporting5>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public StructuredRegulatoryReporting5Validator(
@@ -28,7 +28,11 @@ public class StructuredRegulatoryReporting5Validator : AbstractValidator<IStruct
             .WithName("ReportingCodeAndInformationRule")
             .WithMessage("StructuredRegulatoryReporting5: Reporting code or information must be present. Both may be present. (ReportingCodeAndInformationRule).");
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>StructuredRegulatoryReporting5Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public StructuredRegulatoryReporting5Validator()

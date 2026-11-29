@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to an identification of an organisation.
 /// </remarks>
-public class GenericOrganisationIdentification3Validator : AbstractValidator<IGenericOrganisationIdentification3>
+public partial class GenericOrganisationIdentification3Validator : AbstractValidator<IGenericOrganisationIdentification3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public GenericOrganisationIdentification3Validator(
@@ -18,7 +18,11 @@ public class GenericOrganisationIdentification3Validator : AbstractValidator<IGe
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("GenericOrganisationIdentification3.Identification is required (1..1)."); 
         RuleFor(x => x.SchemeName).SetValidator(organisationIdentificationSchemeName1ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>GenericOrganisationIdentification3Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public GenericOrganisationIdentification3Validator()

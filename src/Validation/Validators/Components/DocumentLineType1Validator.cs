@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the type of the document line identification.
 /// </remarks>
-public class DocumentLineType1Validator : AbstractValidator<IDocumentLineType1>
+public partial class DocumentLineType1Validator : AbstractValidator<IDocumentLineType1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public DocumentLineType1Validator(
@@ -18,7 +18,11 @@ public class DocumentLineType1Validator : AbstractValidator<IDocumentLineType1>
     {
         RuleFor(x => x.CodeOrProprietary).NotNull().WithMessage("DocumentLineType1.CodeOrProprietary is required (1..1)."); 
         RuleFor(x => x.CodeOrProprietary).SetValidator(documentLineType1ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>DocumentLineType1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public DocumentLineType1Validator()

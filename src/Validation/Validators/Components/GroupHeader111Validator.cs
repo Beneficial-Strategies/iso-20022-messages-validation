@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of characteristics shared by all individual transactions included in the message.
 /// </remarks>
-public class GroupHeader111Validator : AbstractValidator<IGroupHeader111>
+public partial class GroupHeader111Validator : AbstractValidator<IGroupHeader111>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public GroupHeader111Validator(
@@ -24,7 +24,11 @@ public class GroupHeader111Validator : AbstractValidator<IGroupHeader111>
         RuleFor(x => x.ForwardingAgent).SetValidator(branchAndFinancialInstitutionIdentification8Validator!);
         RuleFor(x => x.DebtorAgent).SetValidator(branchAndFinancialInstitutionIdentification8Validator!);
         RuleFor(x => x.CreditorAgent).SetValidator(branchAndFinancialInstitutionIdentification8Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>GroupHeader111Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public GroupHeader111Validator()

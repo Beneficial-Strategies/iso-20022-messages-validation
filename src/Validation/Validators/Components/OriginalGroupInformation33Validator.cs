@@ -9,12 +9,16 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Unique and unambiguous identifier of the group of transactions as assigned by the original instructing party.
 /// </remarks>
-public class OriginalGroupInformation33Validator : AbstractValidator<IOriginalGroupInformation33>
+public partial class OriginalGroupInformation33Validator : AbstractValidator<IOriginalGroupInformation33>
 {
     /// <summary>Validates the type.</summary>
     public OriginalGroupInformation33Validator()
     {
         RuleFor(x => x.OriginalMessageIdentification).NotDefaultValue().WithMessage("OriginalGroupInformation33.OriginalMessageIdentification is required (1..1)."); 
         RuleFor(x => x.OriginalMessageNameIdentification).NotDefaultValue().WithMessage("OriginalGroupInformation33.OriginalMessageNameIdentification is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>OriginalGroupInformation33Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

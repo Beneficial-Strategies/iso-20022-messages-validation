@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details on the reason of the reversal of the transaction.
 /// </remarks>
-public class PaymentReversalReason10Validator : AbstractValidator<IPaymentReversalReason10>
+public partial class PaymentReversalReason10Validator : AbstractValidator<IPaymentReversalReason10>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public PaymentReversalReason10Validator(
@@ -19,7 +19,11 @@ public class PaymentReversalReason10Validator : AbstractValidator<IPaymentRevers
     {
         RuleFor(x => x.Originator).SetValidator(partyIdentification272Validator!);
         RuleFor(x => x.Reason).SetValidator(reversalReason4ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PaymentReversalReason10Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentReversalReason10Validator()

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information on the charges related to the payment transaction.
 /// </remarks>
-public class Charges16Validator : AbstractValidator<ICharges16>
+public partial class Charges16Validator : AbstractValidator<ICharges16>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public Charges16Validator(
@@ -22,7 +22,11 @@ public class Charges16Validator : AbstractValidator<ICharges16>
         RuleFor(x => x.Agent).NotNull().WithMessage("Charges16.Agent is required (1..1)."); 
         RuleFor(x => x.Agent).SetValidator(branchAndFinancialInstitutionIdentification8Validator!);
         RuleFor(x => x.Type).SetValidator(chargeType3ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>Charges16Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public Charges16Validator()

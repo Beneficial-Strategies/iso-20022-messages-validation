@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to define the tax record.
 /// </remarks>
-public class TaxRecord3Validator : AbstractValidator<ITaxRecord3>
+public partial class TaxRecord3Validator : AbstractValidator<ITaxRecord3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public TaxRecord3Validator(
@@ -19,7 +19,11 @@ public class TaxRecord3Validator : AbstractValidator<ITaxRecord3>
     {
         RuleFor(x => x.Period).SetValidator(taxPeriod3Validator!);
         RuleFor(x => x.TaxAmount).SetValidator(taxAmount3Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>TaxRecord3Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public TaxRecord3Validator()

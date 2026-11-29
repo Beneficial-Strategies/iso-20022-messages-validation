@@ -9,11 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines a frequency in terms a specific moment within a specified period type.
 /// </remarks>
-public class FrequencyAndMoment1Validator : AbstractValidator<IFrequencyAndMoment1>
+public partial class FrequencyAndMoment1Validator : AbstractValidator<IFrequencyAndMoment1>
 {
     /// <summary>Validates the type.</summary>
     public FrequencyAndMoment1Validator()
     {
         RuleFor(x => x.PointInTime).NotDefaultValue().WithMessage("FrequencyAndMoment1.PointInTime is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>FrequencyAndMoment1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

@@ -9,12 +9,16 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information on the securities trades that make up the payment.
 /// </remarks>
-public class SecuritiesAttributes1Validator : AbstractValidator<ISecuritiesAttributes1>
+public partial class SecuritiesAttributes1Validator : AbstractValidator<ISecuritiesAttributes1>
 {
     /// <summary>Validates the type.</summary>
     public SecuritiesAttributes1Validator()
     {
         RuleFor(x => x.UniqueTransactionIdentifier).NotDefaultValue().WithMessage("SecuritiesAttributes1.UniqueTransactionIdentifier is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("SecuritiesAttributes1.Amount.Currency is required.")); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesAttributes1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

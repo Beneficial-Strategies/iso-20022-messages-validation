@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details specific to the individual transaction(s) included in the message.
 /// </remarks>
-public class CreditTransferTransaction74Validator : AbstractValidator<ICreditTransferTransaction74>
+public partial class CreditTransferTransaction74Validator : AbstractValidator<ICreditTransferTransaction74>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public CreditTransferTransaction74Validator(
@@ -91,7 +91,11 @@ public class CreditTransferTransaction74Validator : AbstractValidator<ICreditTra
             .WithName("InstructionForCreditorAgentRule")
             .WithMessage("CreditTransferTransaction74: If InstructionForCreditorAgent/Code contains CHQB (PayCreditorByCheque), then CreditorAccount is not allowed. (InstructionForCreditorAgentRule).");
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>CreditTransferTransaction74Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public CreditTransferTransaction74Validator()

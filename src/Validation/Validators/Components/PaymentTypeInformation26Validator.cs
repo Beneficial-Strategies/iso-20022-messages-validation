@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details of the type of payment.
 /// </remarks>
-public class PaymentTypeInformation26Validator : AbstractValidator<IPaymentTypeInformation26>
+public partial class PaymentTypeInformation26Validator : AbstractValidator<IPaymentTypeInformation26>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public PaymentTypeInformation26Validator(
@@ -21,7 +21,11 @@ public class PaymentTypeInformation26Validator : AbstractValidator<IPaymentTypeI
         RuleForEach(x => x.ServiceLevel).SetValidator(serviceLevel8ChoiceValidator!);
         RuleFor(x => x.LocalInstrument).SetValidator(localInstrument2ChoiceValidator!);
         RuleFor(x => x.CategoryPurpose).SetValidator(categoryPurpose1ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PaymentTypeInformation26Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentTypeInformation26Validator()

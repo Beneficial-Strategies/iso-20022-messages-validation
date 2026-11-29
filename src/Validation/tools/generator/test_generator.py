@@ -279,6 +279,21 @@ class HandWrittenRuleTests(unittest.TestCase):
         self.assertEqual(report["pending"], [])
         self.assertIn("ProseRule: implemented by hand in EValidator.Rules.cs", code)
 
+    def test_in_the_package_every_validator_of_a_type_is_partial_with_the_hook(self):
+        old, gv.PACKAGE = gv.PACKAGE, True
+        try:
+            m = FakeModel()
+            m.ifaces["IE"] = OrderedDict(Name=("Max35Text", False, False))
+            report = {k: [] for k in ("no_interface", "mismatch", "prose_only", "guidelines", "unsupported", "pending", "generated_rules")}
+            entity = {"name": "E", "children": [{"name": "Name", "xmlElementName": "messageElement", "minOccurs": "1", "maxOccurs": "1"}]}
+            code = gv.emit_type(gv.Gen(m), entity, report)[1]
+        finally:
+            gv.PACKAGE = old
+        self.assertEqual(report["pending"], [])
+        self.assertIn("public partial class EValidator", code)
+        self.assertIn("        AddHandWrittenRules();", code)
+        self.assertIn("partial void AddHandWrittenRules();", code)
+
     def test_a_guideline_is_a_comment_and_is_not_pending(self):
         with tempfile.TemporaryDirectory() as d:
             report, code = self.emit(d)

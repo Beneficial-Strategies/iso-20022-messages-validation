@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of characteristics shared by all individual transactions included in the message.
 /// </remarks>
-public class GroupHeader109Validator : AbstractValidator<IGroupHeader109>
+public partial class GroupHeader109Validator : AbstractValidator<IGroupHeader109>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public GroupHeader109Validator(
@@ -20,7 +20,11 @@ public class GroupHeader109Validator : AbstractValidator<IGroupHeader109>
         RuleFor(x => x.CreationDateTime).NotDefaultValue().WithMessage("GroupHeader109.CreationDateTime is required (1..1)."); 
         RuleFor(x => x.InstructingAgent).SetValidator(branchAndFinancialInstitutionIdentification8Validator!);
         RuleFor(x => x.InstructedAgent).SetValidator(branchAndFinancialInstitutionIdentification8Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>GroupHeader109Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public GroupHeader109Validator()

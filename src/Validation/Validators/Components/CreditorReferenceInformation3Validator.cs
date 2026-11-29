@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reference information provided by the creditor to allow the identification of the underlying documents.
 /// </remarks>
-public class CreditorReferenceInformation3Validator : AbstractValidator<ICreditorReferenceInformation3>
+public partial class CreditorReferenceInformation3Validator : AbstractValidator<ICreditorReferenceInformation3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public CreditorReferenceInformation3Validator(
@@ -17,7 +17,11 @@ public class CreditorReferenceInformation3Validator : AbstractValidator<ICredito
     )
     {
         RuleFor(x => x.Type).SetValidator(creditorReferenceType3Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>CreditorReferenceInformation3Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public CreditorReferenceInformation3Validator()
