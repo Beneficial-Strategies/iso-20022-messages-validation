@@ -161,6 +161,8 @@
   "Support/CodeLists.ValidationRuleRejected1Code.cs": "482a37e9a6d40b0c99c29766be61f78690fd65c0e6c91d9196b8ecb30493adb9",
   "Support/CodeLists.ValidationRuleStatus1Code.cs": "c3b0988201204c4aafca464ece94166675f910fb603cdc4006e1463aadfbac25",
   "Support/RuleOps.cs": "3c5854da1efb99b51cb5d67186ab65a537946c1b0698e1c57840c68f78a165ee",
+  "known-issues.json": "63b7dbe2a371308fb1f3cdce5cb2dd82580d5af128c857c0b1f8b59c8888a488",
+  "known-issues.md": "bb5709c170c40b9290072271339d999369dc7dee335ea9b3683596d2a1fec5ba",
   "pacs/FIToFIPaymentStatusReportV16Validator.cs": "ebbca2e2b026a13721497674dee5b06bd75e01a430241afe5fe087695e4c4804",
   "pacs/FIToFIPaymentStatusRequestV07Validator.cs": "b931fa64198282e1a1cef97f364cd3221a71d0ee0cfccca3aeb76d94e13aad2b",
   "pain/CreditorPaymentActivationRequestStatusReportV12Validator.cs": "cdd3168ff8df23be57e2a859204bdf8f14f29903dc41de33d9b2c731f4e82e51",

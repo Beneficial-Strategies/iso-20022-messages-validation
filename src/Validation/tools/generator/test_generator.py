@@ -301,6 +301,21 @@ class HandWrittenRuleTests(unittest.TestCase):
         self.assertIn("SomeGuideline: a guideline of the specification", code)
 
 
+class KnownIssuesFileTests(unittest.TestCase):
+    def test_the_rules_that_are_not_checked_are_listed_once_for_each_rule_with_the_types_that_carry_it(self):
+        text = gv.known_issues_markdown({
+            "A.SomeRule": {"why": "It is a matter of meaning.", "text": "Some  text\nof the rule."},
+            "B.SomeRule": {"why": "It is a matter of meaning.", "text": "Some  text\nof the rule."},
+            "C.OtherRule": {"why": "Governance.", "text": "Other text."},
+        })
+        self.assertIn("3 rules of the types", text)
+        self.assertIn("## SomeRule (2)", text)
+        self.assertIn("> Some text of the rule.", text)
+        self.assertIn("Types: `A`, `B`", text)
+        self.assertIn("## OtherRule (1)", text)
+        self.assertLess(text.index("## SomeRule"), text.index("## OtherRule"))
+
+
 class TranslationTests(unittest.TestCase):
     """A rule given in prose is read once, kept in translations/, and applied to every type that has the same text."""
 
