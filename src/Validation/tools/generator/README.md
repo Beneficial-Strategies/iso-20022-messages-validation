@@ -152,7 +152,7 @@ specification's constraints do not state (an amount of zero is refused).
 For `pain.001.001.13` (a second message; 67 generated validators): 195 tests, 190 pass, 5 are known differences, all one rule of the
 specification (`NonChequePaymentMethodRule`) that the hand-written validator lacks.
 
-`pain.008.001.12`: 178 tests, 177 pass, 1 known difference. All 214 messages of `pacs` and `pain` (1,095 types) generate and compile together: 1,017 tests (6 of them of the helpers in `tests/Validation.Tests/Support/`, 162 of the behavioural cases of the prose readings, below), 910 pass, 107 are known differences (`known_differences/pacs,pain.tsv`, each with its reason). `head.001.001.02` (the business application header, which has no
+`pain.008.001.12`: 178 tests, 177 pass, 1 known difference. All 214 messages of `pacs` and `pain` (1,095 types) generate and compile together: 1,019 tests (6 of them of the helpers in `tests/Validation.Tests/Support/`, 162 of the behavioural cases of the prose readings, below), 916 pass, 103 are known differences (`known_differences/pacs,pain.tsv`, each with its reason). `head.001.001.02` (the business application header, which has no
 hand-written validators at all) generates and compiles, including the validators of four open codes that were generated.
 
 ### Behavioural cases of the readings

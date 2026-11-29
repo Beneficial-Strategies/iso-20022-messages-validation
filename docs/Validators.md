@@ -11,7 +11,7 @@ The validators of the messages that are checked in as "generated" (the first lin
 are not edited: a change to a rule is made in the generator or in its `translations/` and the files are regenerated
 (`src/Validation/tools/generator/README.md`, "Writing the package"). `Validators/generated-files.json` lists them with a hash of each, and
 `GeneratedValidatorsTests` fails for an edited file. The guidance below is for the validators that are still hand-written, and for the
-policy: which messages are claimed complete, and how that is checked. Done so far: `pain.014.001.12`, `pain.002.001.15`.
+policy: which messages are claimed complete, and how that is checked. Done so far: `pain.014.001.12`, `pain.002.001.15`, `pacs.028.001.07`, `pacs.002.001.16`.
 
 ## Purpose
 
