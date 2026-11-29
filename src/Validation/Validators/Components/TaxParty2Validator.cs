@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details about the entity involved in the tax paid or to be paid.
 /// </remarks>
-public class TaxParty2Validator : AbstractValidator<ITaxParty2>
+public partial class TaxParty2Validator : AbstractValidator<ITaxParty2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public TaxParty2Validator(
@@ -17,7 +17,11 @@ public class TaxParty2Validator : AbstractValidator<ITaxParty2>
     )
     {
         RuleFor(x => x.Authorisation).SetValidator(taxAuthorisation1Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>TaxParty2Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public TaxParty2Validator()

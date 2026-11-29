@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the details to identify a financial institution.
 /// </remarks>
-public class FinancialInstitutionIdentification23Validator : AbstractValidator<IFinancialInstitutionIdentification23>
+public partial class FinancialInstitutionIdentification23Validator : AbstractValidator<IFinancialInstitutionIdentification23>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public FinancialInstitutionIdentification23Validator(
@@ -21,7 +21,11 @@ public class FinancialInstitutionIdentification23Validator : AbstractValidator<I
         RuleFor(x => x.ClearingSystemMemberIdentification).SetValidator(clearingSystemMemberIdentification2Validator!);
         RuleFor(x => x.PostalAddress).SetValidator(postalAddress27Validator!);
         RuleFor(x => x.Other).SetValidator(genericFinancialIdentification1Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>FinancialInstitutionIdentification23Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInstitutionIdentification23Validator()

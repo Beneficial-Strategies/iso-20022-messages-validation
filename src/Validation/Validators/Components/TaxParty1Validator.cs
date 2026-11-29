@@ -9,10 +9,14 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details about the entity involved in the tax paid or to be paid.
 /// </remarks>
-public class TaxParty1Validator : AbstractValidator<ITaxParty1>
+public partial class TaxParty1Validator : AbstractValidator<ITaxParty1>
 {
     /// <summary>Validates the type.</summary>
     public TaxParty1Validator()
     {
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>TaxParty1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

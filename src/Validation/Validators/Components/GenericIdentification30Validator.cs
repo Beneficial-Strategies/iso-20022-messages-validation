@@ -9,12 +9,16 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to an identification, for example, party identification or account identification.
 /// </remarks>
-public class GenericIdentification30Validator : AbstractValidator<IGenericIdentification30>
+public partial class GenericIdentification30Validator : AbstractValidator<IGenericIdentification30>
 {
     /// <summary>Validates the type.</summary>
     public GenericIdentification30Validator()
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("GenericIdentification30.Identification is required (1..1)."); 
         RuleFor(x => x.Issuer).NotDefaultValue().WithMessage("GenericIdentification30.Issuer is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>GenericIdentification30Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

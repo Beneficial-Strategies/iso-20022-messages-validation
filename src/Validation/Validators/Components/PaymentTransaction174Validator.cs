@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details on the reference and status on the original transactions, included in the original instruction, to which the reversal message applies.
 /// </remarks>
-public class PaymentTransaction174Validator : AbstractValidator<IPaymentTransaction174>
+public partial class PaymentTransaction174Validator : AbstractValidator<IPaymentTransaction174>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public PaymentTransaction174Validator(
@@ -23,7 +23,11 @@ public class PaymentTransaction174Validator : AbstractValidator<IPaymentTransact
         RuleForEach(x => x.ReversalReasonInformation).SetValidator(paymentReversalReason10Validator!);
         RuleFor(x => x.OriginalTransactionReference).SetValidator(originalTransactionReference47Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PaymentTransaction174Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentTransaction174Validator()

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a document.
 /// </remarks>
-public class Document15Validator : AbstractValidator<IDocument15>
+public partial class Document15Validator : AbstractValidator<IDocument15>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public Document15Validator(
@@ -30,7 +30,11 @@ public class Document15Validator : AbstractValidator<IDocument15>
         RuleFor(x => x.Format).SetValidator(documentFormat1ChoiceValidator!);
         RuleFor(x => x.DigitalSignature).SetValidator(partyAndSignature4Validator!);
         RuleFor(x => x.Enclosure).NotDefaultValue().WithMessage("Document15.Enclosure is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>Document15Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public Document15Validator()

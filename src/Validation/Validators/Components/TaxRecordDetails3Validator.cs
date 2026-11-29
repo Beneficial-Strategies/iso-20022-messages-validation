@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information on the individual tax amount(s) per period of the tax record.
 /// </remarks>
-public class TaxRecordDetails3Validator : AbstractValidator<ITaxRecordDetails3>
+public partial class TaxRecordDetails3Validator : AbstractValidator<ITaxRecordDetails3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public TaxRecordDetails3Validator(
@@ -19,7 +19,11 @@ public class TaxRecordDetails3Validator : AbstractValidator<ITaxRecordDetails3>
         RuleFor(x => x.Period).SetValidator(taxPeriod3Validator!);
         RuleFor(x => x.Amount).NotNull().WithMessage("TaxRecordDetails3.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("TaxRecordDetails3.Amount.Currency is required.")); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>TaxRecordDetails3Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public TaxRecordDetails3Validator()

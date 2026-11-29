@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information on the remittance advice.
 /// </remarks>
-public class RemittanceLocation8Validator : AbstractValidator<IRemittanceLocation8>
+public partial class RemittanceLocation8Validator : AbstractValidator<IRemittanceLocation8>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public RemittanceLocation8Validator(
@@ -17,7 +17,11 @@ public class RemittanceLocation8Validator : AbstractValidator<IRemittanceLocatio
     )
     {
         RuleForEach(x => x.RemittanceLocationDetails).SetValidator(remittanceLocationData2Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>RemittanceLocation8Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public RemittanceLocation8Validator()

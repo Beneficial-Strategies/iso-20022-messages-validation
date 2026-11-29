@@ -9,11 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to provide detailed information on the number of transactions that are reported with a specific transaction status.
 /// </remarks>
-public class NumberOfTransactionsPerStatus5Validator : AbstractValidator<INumberOfTransactionsPerStatus5>
+public partial class NumberOfTransactionsPerStatus5Validator : AbstractValidator<INumberOfTransactionsPerStatus5>
 {
     /// <summary>Validates the type.</summary>
     public NumberOfTransactionsPerStatus5Validator()
     {
         RuleFor(x => x.DetailedNumberOfTransactions).NotDefaultValue().WithMessage("NumberOfTransactionsPerStatus5.DetailedNumberOfTransactions is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>NumberOfTransactionsPerStatus5Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

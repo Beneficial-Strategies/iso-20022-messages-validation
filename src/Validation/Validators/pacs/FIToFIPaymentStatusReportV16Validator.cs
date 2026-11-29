@@ -16,7 +16,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pacs;
 /// The FIToFIPaymentStatusReport message can be used in domestic and cross-border scenarios.
 /// The FIToFIPaymentStatusReport may also be sent to the receiver of the payment in a real time payment scenario, as both sides of the transactions must be informed of the status of the transaction (for example either the beneficiary is credited, or the transaction is rejected).
 /// </remarks>
-public class FIToFIPaymentStatusReportV16Validator : AbstractValidator<IFIToFIPaymentStatusReportV16>
+public partial class FIToFIPaymentStatusReportV16Validator : AbstractValidator<IFIToFIPaymentStatusReportV16>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public FIToFIPaymentStatusReportV16Validator(
@@ -84,7 +84,11 @@ public class FIToFIPaymentStatusReportV16Validator : AbstractValidator<IFIToFIPa
             .WithName("OriginalGroupInformationMultiplePresenceRule")
             .WithMessage("FIToFIPaymentStatusReportV16: If OriginalGroupInformationAndStatus is present and multiple times (Occurrence > 1), then TransactionInformationAndStatus[*]/OriginalGroupInformation must be present. (OriginalGroupInformationMultiplePresenceRule).");
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>FIToFIPaymentStatusReportV16Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public FIToFIPaymentStatusReportV16Validator()

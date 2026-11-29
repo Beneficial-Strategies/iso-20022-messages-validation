@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the original transactions, to which the status report message refers.
 /// </remarks>
-public class OriginalPaymentInstruction52Validator : AbstractValidator<IOriginalPaymentInstruction52>
+public partial class OriginalPaymentInstruction52Validator : AbstractValidator<IOriginalPaymentInstruction52>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public OriginalPaymentInstruction52Validator(
@@ -51,7 +51,11 @@ public class OriginalPaymentInstruction52Validator : AbstractValidator<IOriginal
             .WithName("PaymentInformationStatusReceivedRule")
             .WithMessage("OriginalPaymentInstruction52: If PaymentInformationStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed. (PaymentInformationStatusReceivedRule).");
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>OriginalPaymentInstruction52Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public OriginalPaymentInstruction52Validator()

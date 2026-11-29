@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the date and type associated with the referred document.
 /// </remarks>
-public class DateAndType1Validator : AbstractValidator<IDateAndType1>
+public partial class DateAndType1Validator : AbstractValidator<IDateAndType1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public DateAndType1Validator(
@@ -19,7 +19,11 @@ public class DateAndType1Validator : AbstractValidator<IDateAndType1>
         RuleFor(x => x.Type).NotNull().WithMessage("DateAndType1.Type is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(dateType2ChoiceValidator!);
         RuleFor(x => x.Date).NotDefaultValue().WithMessage("DateAndType1.Date is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>DateAndType1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public DateAndType1Validator()

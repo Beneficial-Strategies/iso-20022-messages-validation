@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Further detailed information on the exchange rate that has been used in the payment transaction.
 /// </remarks>
-public class ExchangeRate1Validator : AbstractValidator<IExchangeRate1>
+public partial class ExchangeRate1Validator : AbstractValidator<IExchangeRate1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public ExchangeRate1Validator(
@@ -17,7 +17,11 @@ public class ExchangeRate1Validator : AbstractValidator<IExchangeRate1>
     )
     {
         When(x => x.UnitCurrency is not null, () => RuleFor(x => x.UnitCurrency!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>ExchangeRate1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public ExchangeRate1Validator()

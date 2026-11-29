@@ -9,10 +9,14 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Further information related to the processing of the payment instruction that may need to be acted upon by the creditor's agent. The instruction may relate to a level of service, or may be an instruction that has to be executed by the creditor's agent, or may be information required by the creditor's agent.
 /// </remarks>
-public class InstructionForCreditorAgent3Validator : AbstractValidator<IInstructionForCreditorAgent3>
+public partial class InstructionForCreditorAgent3Validator : AbstractValidator<IInstructionForCreditorAgent3>
 {
     /// <summary>Validates the type.</summary>
     public InstructionForCreditorAgent3Validator()
     {
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>InstructionForCreditorAgent3Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

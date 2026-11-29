@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information that locates and identifies a specific branch of a financial institution.
 /// </remarks>
-public class BranchData5Validator : AbstractValidator<IBranchData5>
+public partial class BranchData5Validator : AbstractValidator<IBranchData5>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public BranchData5Validator(
@@ -17,7 +17,11 @@ public class BranchData5Validator : AbstractValidator<IBranchData5>
     )
     {
         RuleFor(x => x.PostalAddress).SetValidator(postalAddress27Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>BranchData5Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public BranchData5Validator()

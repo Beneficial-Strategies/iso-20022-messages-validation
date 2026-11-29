@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics that apply to the credit side of the payment transactions included in the direct debit initiation.
 /// </remarks>
-public class PaymentInstruction50Validator : AbstractValidator<IPaymentInstruction50>
+public partial class PaymentInstruction50Validator : AbstractValidator<IPaymentInstruction50>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public PaymentInstruction50Validator(
@@ -85,7 +85,11 @@ public class PaymentInstruction50Validator : AbstractValidator<IPaymentInstructi
             .WithName("ChargesAccountAgentRule")
             .WithMessage("PaymentInstruction50: If ChargesAccountAgent is present, then it must contain a branch of the CreditorAgent. It must not contain a completely different agent. (ChargesAccountAgentRule).");
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PaymentInstruction50Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentInstruction50Validator()

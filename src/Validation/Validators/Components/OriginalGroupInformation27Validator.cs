@@ -9,12 +9,16 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to provide information on the original group, to which the message refers.
 /// </remarks>
-public class OriginalGroupInformation27Validator : AbstractValidator<IOriginalGroupInformation27>
+public partial class OriginalGroupInformation27Validator : AbstractValidator<IOriginalGroupInformation27>
 {
     /// <summary>Validates the type.</summary>
     public OriginalGroupInformation27Validator()
     {
         RuleFor(x => x.OriginalMessageIdentification).NotDefaultValue().WithMessage("OriginalGroupInformation27.OriginalMessageIdentification is required (1..1)."); 
         RuleFor(x => x.OriginalMessageNameIdentification).NotDefaultValue().WithMessage("OriginalGroupInformation27.OriginalMessageNameIdentification is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>OriginalGroupInformation27Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

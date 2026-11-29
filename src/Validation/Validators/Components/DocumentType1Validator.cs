@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the type of the document referred in the remittance information.
 /// </remarks>
-public class DocumentType1Validator : AbstractValidator<IDocumentType1>
+public partial class DocumentType1Validator : AbstractValidator<IDocumentType1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public DocumentType1Validator(
@@ -18,7 +18,11 @@ public class DocumentType1Validator : AbstractValidator<IDocumentType1>
     {
         RuleFor(x => x.CodeOrProprietary).NotNull().WithMessage("DocumentType1.CodeOrProprietary is required (1..1)."); 
         RuleFor(x => x.CodeOrProprietary).SetValidator(documentType2ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>DocumentType1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public DocumentType1Validator()

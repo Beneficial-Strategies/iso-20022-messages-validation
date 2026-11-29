@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information that locates and identifies a party.
 /// </remarks>
-public class NameAndAddress18Validator : AbstractValidator<INameAndAddress18>
+public partial class NameAndAddress18Validator : AbstractValidator<INameAndAddress18>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public NameAndAddress18Validator(
@@ -19,7 +19,11 @@ public class NameAndAddress18Validator : AbstractValidator<INameAndAddress18>
         RuleFor(x => x.Name).NotDefaultValue().WithMessage("NameAndAddress18.Name is required (1..1)."); 
         RuleFor(x => x.Address).NotNull().WithMessage("NameAndAddress18.Address is required (1..1)."); 
         RuleFor(x => x.Address).SetValidator(postalAddress27Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>NameAndAddress18Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public NameAndAddress18Validator()

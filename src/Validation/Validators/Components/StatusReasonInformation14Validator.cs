@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information on the status reason of the transaction.
 /// </remarks>
-public class StatusReasonInformation14Validator : AbstractValidator<IStatusReasonInformation14>
+public partial class StatusReasonInformation14Validator : AbstractValidator<IStatusReasonInformation14>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public StatusReasonInformation14Validator(
@@ -27,7 +27,11 @@ public class StatusReasonInformation14Validator : AbstractValidator<IStatusReaso
             .WithName("StatusReasonRule")
             .WithMessage("StatusReasonInformation14: If Reason/Code is equal to NARR, then AddititionalInformation must be present. (StatusReasonRule).");
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>StatusReasonInformation14Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public StatusReasonInformation14Validator()

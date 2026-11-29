@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Further information related to the processing of the payment instruction that may need to be acted upon by the debtor's agent. The instruction may relate to a level of service, or may be an instruction that has to be executed by the debtor's agent, or may be information required by the debtor's agent.
 /// </remarks>
-public class InstructionForDebtorAgent1Validator : AbstractValidator<IInstructionForDebtorAgent1>
+public partial class InstructionForDebtorAgent1Validator : AbstractValidator<IInstructionForDebtorAgent1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public InstructionForDebtorAgent1Validator(
@@ -17,7 +17,11 @@ public class InstructionForDebtorAgent1Validator : AbstractValidator<IInstructio
     )
     {
         When(x => x.Code is not null, () => RuleFor(x => x.Code!.Value).SetValidator(externalDebtorAgentInstruction1CodeValidator!));
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>InstructionForDebtorAgent1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public InstructionForDebtorAgent1Validator()

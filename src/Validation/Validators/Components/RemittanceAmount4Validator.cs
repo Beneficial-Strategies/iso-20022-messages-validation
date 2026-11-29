@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the amounts of the referred document.
 /// </remarks>
-public class RemittanceAmount4Validator : AbstractValidator<IRemittanceAmount4>
+public partial class RemittanceAmount4Validator : AbstractValidator<IRemittanceAmount4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public RemittanceAmount4Validator(
@@ -23,7 +23,11 @@ public class RemittanceAmount4Validator : AbstractValidator<IRemittanceAmount4>
         // RemittanceAmountAndTypeGuideline: a guideline of the specification, not a rule to check:
         //   If Type/Code is equal to CREN, DUPA or REMI for RemittanceAmountAndType, RemittanceAmountAndType must not be repeated.
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>RemittanceAmount4Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public RemittanceAmount4Validator()

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics of a cheque instruction, such as cheque type or cheque number.
 /// </remarks>
-public class Cheque19Validator : AbstractValidator<ICheque19>
+public partial class Cheque19Validator : AbstractValidator<ICheque19>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public Cheque19Validator(
@@ -30,7 +30,11 @@ public class Cheque19Validator : AbstractValidator<ICheque19>
             .WithName("ChequeMaturityDateRule")
             .WithMessage("Cheque19: If ChequeMaturityDate is present, then ChequeType must be present and equal to DRFT or ELDR. (ChequeMaturityDateRule).");
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>Cheque19Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public Cheque19Validator()

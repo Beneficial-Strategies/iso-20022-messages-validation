@@ -9,12 +9,16 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to provide information on the amount and reason of the document adjustment.
 /// </remarks>
-public class DocumentAdjustment1Validator : AbstractValidator<IDocumentAdjustment1>
+public partial class DocumentAdjustment1Validator : AbstractValidator<IDocumentAdjustment1>
 {
     /// <summary>Validates the type.</summary>
     public DocumentAdjustment1Validator()
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("DocumentAdjustment1.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("DocumentAdjustment1.Amount.Currency is required.")); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>DocumentAdjustment1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

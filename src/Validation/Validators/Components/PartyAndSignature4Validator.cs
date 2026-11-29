@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Entity involved in an activity.
 /// </remarks>
-public class PartyAndSignature4Validator : AbstractValidator<IPartyAndSignature4>
+public partial class PartyAndSignature4Validator : AbstractValidator<IPartyAndSignature4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public PartyAndSignature4Validator(
@@ -19,7 +19,11 @@ public class PartyAndSignature4Validator : AbstractValidator<IPartyAndSignature4
         RuleFor(x => x.Party).NotNull().WithMessage("PartyAndSignature4.Party is required (1..1)."); 
         RuleFor(x => x.Party).SetValidator(partyIdentification272Validator!);
         RuleFor(x => x.Signature).NotNull().WithMessage("PartyAndSignature4.Signature is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PartyAndSignature4Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public PartyAndSignature4Validator()

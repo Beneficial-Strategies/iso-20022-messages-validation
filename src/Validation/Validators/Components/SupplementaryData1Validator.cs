@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Additional information that can not be captured in the structured fields and/or any other specific block.
 /// </remarks>
-public class SupplementaryData1Validator : AbstractValidator<ISupplementaryData1>
+public partial class SupplementaryData1Validator : AbstractValidator<ISupplementaryData1>
 {
     /// <summary>Validates the type.</summary>
     public SupplementaryData1Validator()
@@ -19,5 +19,9 @@ public class SupplementaryData1Validator : AbstractValidator<ISupplementaryData1
         // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: a matter of governance (approval of a standards evaluation group), not of the message's data
         //   This component may not be used without the explicit approval of a SEG and submission to the RA of ISO 20022 compliant structure(s) to be used in the Envelope element.
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>SupplementaryData1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

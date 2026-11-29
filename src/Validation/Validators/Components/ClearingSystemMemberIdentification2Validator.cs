@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Unique identification, as assigned by a clearing system, to unambiguously identify a member of the clearing system.
 /// </remarks>
-public class ClearingSystemMemberIdentification2Validator : AbstractValidator<IClearingSystemMemberIdentification2>
+public partial class ClearingSystemMemberIdentification2Validator : AbstractValidator<IClearingSystemMemberIdentification2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public ClearingSystemMemberIdentification2Validator(
@@ -18,7 +18,11 @@ public class ClearingSystemMemberIdentification2Validator : AbstractValidator<IC
     {
         RuleFor(x => x.ClearingSystemIdentification).SetValidator(clearingSystemIdentification2ChoiceValidator!);
         RuleFor(x => x.MemberIdentification).NotDefaultValue().WithMessage("ClearingSystemMemberIdentification2.MemberIdentification is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>ClearingSystemMemberIdentification2Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public ClearingSystemMemberIdentification2Validator()

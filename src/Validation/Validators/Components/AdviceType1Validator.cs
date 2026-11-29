@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the type of advice to report back for the transaction.
 /// </remarks>
-public class AdviceType1Validator : AbstractValidator<IAdviceType1>
+public partial class AdviceType1Validator : AbstractValidator<IAdviceType1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public AdviceType1Validator(
@@ -18,7 +18,11 @@ public class AdviceType1Validator : AbstractValidator<IAdviceType1>
     {
         RuleFor(x => x.CreditAdvice).SetValidator(adviceType1ChoiceValidator!);
         RuleFor(x => x.DebitAdvice).SetValidator(adviceType1ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>AdviceType1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public AdviceType1Validator()

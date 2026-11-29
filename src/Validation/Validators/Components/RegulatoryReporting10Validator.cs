@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information needed due to regulatory and/or statutory requirements.
 /// </remarks>
-public class RegulatoryReporting10Validator : AbstractValidator<IRegulatoryReporting10>
+public partial class RegulatoryReporting10Validator : AbstractValidator<IRegulatoryReporting10>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public RegulatoryReporting10Validator(
@@ -19,7 +19,11 @@ public class RegulatoryReporting10Validator : AbstractValidator<IRegulatoryRepor
     {
         RuleFor(x => x.Authority).SetValidator(regulatoryAuthority2Validator!);
         RuleForEach(x => x.Details).SetValidator(structuredRegulatoryReporting5Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>RegulatoryReporting10Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public RegulatoryReporting10Validator()

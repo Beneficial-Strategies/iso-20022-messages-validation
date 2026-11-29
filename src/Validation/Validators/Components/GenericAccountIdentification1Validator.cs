@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to a generic account identification.
 /// </remarks>
-public class GenericAccountIdentification1Validator : AbstractValidator<IGenericAccountIdentification1>
+public partial class GenericAccountIdentification1Validator : AbstractValidator<IGenericAccountIdentification1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public GenericAccountIdentification1Validator(
@@ -18,7 +18,11 @@ public class GenericAccountIdentification1Validator : AbstractValidator<IGeneric
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("GenericAccountIdentification1.Identification is required (1..1)."); 
         RuleFor(x => x.SchemeName).SetValidator(accountSchemeName1ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>GenericAccountIdentification1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public GenericAccountIdentification1Validator()

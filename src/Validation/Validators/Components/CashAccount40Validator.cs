@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the details to identify an account.
 /// </remarks>
-public class CashAccount40Validator : AbstractValidator<ICashAccount40>
+public partial class CashAccount40Validator : AbstractValidator<ICashAccount40>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public CashAccount40Validator(
@@ -34,7 +34,11 @@ public class CashAccount40Validator : AbstractValidator<ICashAccount40>
         // IdentificationAndProxyGuideline: a guideline of the specification, not a rule to check:
         //   If the account identification is not defined through a conventional identification such as an email address or a mobile number, then the proxy element should be used for the identification of the account.
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>CashAccount40Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public CashAccount40Validator()

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the amount and type of the referred document.
 /// </remarks>
-public class DocumentAmount1Validator : AbstractValidator<IDocumentAmount1>
+public partial class DocumentAmount1Validator : AbstractValidator<IDocumentAmount1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public DocumentAmount1Validator(
@@ -20,7 +20,11 @@ public class DocumentAmount1Validator : AbstractValidator<IDocumentAmount1>
         RuleFor(x => x.Type).SetValidator(documentAmountType1ChoiceValidator!);
         RuleFor(x => x.Amount).NotNull().WithMessage("DocumentAmount1.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("DocumentAmount1.Amount.Currency is required.")); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>DocumentAmount1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public DocumentAmount1Validator()

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money to be moved between the debtor and creditor, expressed in the currency of the debtor's account, and the currency in which the amount is to be moved.
 /// </remarks>
-public class EquivalentAmount2Validator : AbstractValidator<IEquivalentAmount2>
+public partial class EquivalentAmount2Validator : AbstractValidator<IEquivalentAmount2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public EquivalentAmount2Validator(
@@ -20,7 +20,11 @@ public class EquivalentAmount2Validator : AbstractValidator<IEquivalentAmount2>
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("EquivalentAmount2.Amount.Currency is required.")); 
         RuleFor(x => x.CurrencyOfTransfer).NotDefaultValue().WithMessage("EquivalentAmount2.CurrencyOfTransfer is required (1..1)."); 
         RuleFor(x => x.CurrencyOfTransfer).SetValidator(activeOrHistoricCurrencyCodeValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>EquivalentAmount2Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public EquivalentAmount2Validator()

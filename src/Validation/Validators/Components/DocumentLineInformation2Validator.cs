@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides document line information.
 /// </remarks>
-public class DocumentLineInformation2Validator : AbstractValidator<IDocumentLineInformation2>
+public partial class DocumentLineInformation2Validator : AbstractValidator<IDocumentLineInformation2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public DocumentLineInformation2Validator(
@@ -20,7 +20,11 @@ public class DocumentLineInformation2Validator : AbstractValidator<IDocumentLine
         RuleFor(x => x.Identification).NotEmpty().WithMessage("DocumentLineInformation2.Identification must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.Identification).SetValidator(documentLineIdentification1Validator!);
         RuleFor(x => x.Amount).SetValidator(remittanceAmount4Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>DocumentLineInformation2Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public DocumentLineInformation2Validator()

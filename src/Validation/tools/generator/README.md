@@ -102,7 +102,7 @@ Some rules cannot be generated: the 1,000 or so whose only statement is prose, t
 refer to an element the type does not have (the rule is of the message that contains it), and a few written as text instead of a
 rule definition. They are **not left out**: each is written by hand, once, from what it means.
 
-A type with such a rule is generated as a `partial` class that ends its constructor with `AddHandWrittenRules()`. The hand-written
+Every validator of a type in the package (`--package`) is generated as a `partial` class that ends its constructor with `AddHandWrittenRules()`, whether or not a rule needs it today, so that a rule written by hand later is a new file and changes nothing generated (the prototype makes a class partial only where a rule needs it). The hand-written
 rules are in `<Type>Validator.Rules.cs` next to it, which the generator never touches, so git shows what was generated and what
 was written by a person, rule by rule. The rule keeps the ISO name (`.WithName("ChargesAccountAgentRule")`), and that name is how
 the generator finds it: a rule it does not generate and does not find there is **pending**, listed in `report.json` and marked

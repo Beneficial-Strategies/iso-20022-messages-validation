@@ -9,11 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the source used to initiate the payment (such as an application or a software).
 /// </remarks>
-public class PaymentInitiationSource1Validator : AbstractValidator<IPaymentInitiationSource1>
+public partial class PaymentInitiationSource1Validator : AbstractValidator<IPaymentInitiationSource1>
 {
     /// <summary>Validates the type.</summary>
     public PaymentInitiationSource1Validator()
     {
         RuleFor(x => x.Name).NotDefaultValue().WithMessage("PaymentInitiationSource1.Name is required (1..1)."); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PaymentInitiationSource1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 }

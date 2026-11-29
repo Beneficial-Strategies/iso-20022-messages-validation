@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Date and place of birth of a person.
 /// </remarks>
-public class DateAndPlaceOfBirth1Validator : AbstractValidator<IDateAndPlaceOfBirth1>
+public partial class DateAndPlaceOfBirth1Validator : AbstractValidator<IDateAndPlaceOfBirth1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public DateAndPlaceOfBirth1Validator(
@@ -20,7 +20,11 @@ public class DateAndPlaceOfBirth1Validator : AbstractValidator<IDateAndPlaceOfBi
         RuleFor(x => x.CityOfBirth).NotDefaultValue().WithMessage("DateAndPlaceOfBirth1.CityOfBirth is required (1..1)."); 
         RuleFor(x => x.CountryOfBirth).NotDefaultValue().WithMessage("DateAndPlaceOfBirth1.CountryOfBirth is required (1..1)."); 
         RuleFor(x => x.CountryOfBirth).SetValidator(countryCodeValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>DateAndPlaceOfBirth1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public DateAndPlaceOfBirth1Validator()

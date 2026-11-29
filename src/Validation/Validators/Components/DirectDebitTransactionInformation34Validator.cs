@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details specific to the individual direct debit transaction(s) included in the message.
 /// </remarks>
-public class DirectDebitTransactionInformation34Validator : AbstractValidator<IDirectDebitTransactionInformation34>
+public partial class DirectDebitTransactionInformation34Validator : AbstractValidator<IDirectDebitTransactionInformation34>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public DirectDebitTransactionInformation34Validator(
@@ -57,7 +57,11 @@ public class DirectDebitTransactionInformation34Validator : AbstractValidator<ID
         // UltimateDebtorGuideline: a guideline of the specification, not a rule to check:
         //   UltimateDebtor may only be present if different from Debtor.
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>DirectDebitTransactionInformation34Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public DirectDebitTransactionInformation34Validator()

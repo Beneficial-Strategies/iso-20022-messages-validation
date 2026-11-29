@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides remittance information about a payment for garnishment-related purposes.
 /// </remarks>
-public class Garnishment4Validator : AbstractValidator<IGarnishment4>
+public partial class Garnishment4Validator : AbstractValidator<IGarnishment4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public Garnishment4Validator(
@@ -22,7 +22,11 @@ public class Garnishment4Validator : AbstractValidator<IGarnishment4>
         RuleFor(x => x.Garnishee).SetValidator(partyIdentification272Validator!);
         RuleFor(x => x.GarnishmentAdministrator).SetValidator(partyIdentification272Validator!);
         When(x => x.RemittedAmount is not null, () => RuleFor(x => (string)x.RemittedAmount!.Currency).NotEmpty().WithMessage("Garnishment4.RemittedAmount.Currency is required.")); 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>Garnishment4Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public Garnishment4Validator()

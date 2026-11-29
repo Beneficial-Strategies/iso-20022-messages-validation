@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the detailed information as provided by a payment tracking system.
 /// </remarks>
-public class TrackerData7Validator : AbstractValidator<ITrackerData7>
+public partial class TrackerData7Validator : AbstractValidator<ITrackerData7>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public TrackerData7Validator(
@@ -23,7 +23,11 @@ public class TrackerData7Validator : AbstractValidator<ITrackerData7>
         When(x => x.ConfirmedAmount is not null, () => RuleFor(x => (string)x.ConfirmedAmount!.Currency).NotEmpty().WithMessage("TrackerData7.ConfirmedAmount.Currency is required.")); 
         RuleFor(x => x.TrackerRecord).NotEmpty().WithMessage("TrackerData7.TrackerRecord must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.TrackerRecord).SetValidator(trackerRecord5Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>TrackerData7Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public TrackerData7Validator()

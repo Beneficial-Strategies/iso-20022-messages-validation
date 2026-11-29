@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further specific details on the direct debit transaction and the related mandate.
 /// </remarks>
-public class DirectDebitTransaction12Validator : AbstractValidator<IDirectDebitTransaction12>
+public partial class DirectDebitTransaction12Validator : AbstractValidator<IDirectDebitTransaction12>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public DirectDebitTransaction12Validator(
@@ -19,7 +19,11 @@ public class DirectDebitTransaction12Validator : AbstractValidator<IDirectDebitT
     {
         RuleFor(x => x.MandateRelatedInformation).SetValidator(mandateRelatedInformation16Validator!);
         RuleFor(x => x.CreditorSchemeIdentification).SetValidator(partyIdentification272Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>DirectDebitTransaction12Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public DirectDebitTransaction12Validator()

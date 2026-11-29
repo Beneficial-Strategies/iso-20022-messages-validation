@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details on the original transactions, to which the status report message refers.
 /// </remarks>
-public class PaymentTransaction178Validator : AbstractValidator<IPaymentTransaction178>
+public partial class PaymentTransaction178Validator : AbstractValidator<IPaymentTransaction178>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public PaymentTransaction178Validator(
@@ -25,7 +25,11 @@ public class PaymentTransaction178Validator : AbstractValidator<IPaymentTransact
         RuleFor(x => x.TrackerData).SetValidator(trackerData7Validator!);
         RuleFor(x => x.OriginalTransactionReference).SetValidator(originalTransactionReference47Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>PaymentTransaction178Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentTransaction178Validator()

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details related to a credit transfer mandate signed between the creditor and the debtor.
 /// </remarks>
-public class CreditTransferMandateData1Validator : AbstractValidator<ICreditTransferMandateData1>
+public partial class CreditTransferMandateData1Validator : AbstractValidator<ICreditTransferMandateData1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public CreditTransferMandateData1Validator(
@@ -21,7 +21,11 @@ public class CreditTransferMandateData1Validator : AbstractValidator<ICreditTran
         RuleFor(x => x.Type).SetValidator(mandateTypeInformation2Validator!);
         RuleFor(x => x.Frequency).SetValidator(frequency36ChoiceValidator!);
         RuleFor(x => x.Reason).SetValidator(mandateSetupReason1ChoiceValidator!);
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>CreditTransferMandateData1Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public CreditTransferMandateData1Validator()

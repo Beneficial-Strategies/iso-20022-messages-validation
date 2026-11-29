@@ -14,7 +14,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// The CustomerPaymentReversal message refers to the original CustomerDirectDebitInitiation message by means of references only or by means of references and a set of elements from the original instruction.
 /// The CustomerPaymentReversal message can be used in domestic and cross-border scenarios.
 /// </remarks>
-public class CustomerPaymentReversalV13Validator : AbstractValidator<ICustomerPaymentReversalV13>
+public partial class CustomerPaymentReversalV13Validator : AbstractValidator<ICustomerPaymentReversalV13>
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public CustomerPaymentReversalV13Validator(
@@ -58,7 +58,11 @@ public class CustomerPaymentReversalV13Validator : AbstractValidator<ICustomerPa
         // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
         //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
 
+        AddHandWrittenRules();
     }
+
+    /// <summary>The rules of the specification that are written by hand, in <c>CustomerPaymentReversalV13Validator.Rules.cs</c>.</summary>
+    partial void AddHandWrittenRules();
 
     /// <summary>Validates with the default validator of each member.</summary>
     public CustomerPaymentReversalV13Validator()
