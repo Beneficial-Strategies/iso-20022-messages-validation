@@ -19,6 +19,16 @@ public class GroupHeader124ValidatorTests
     }
 
     [Fact]
+    public void GroupReversal_WithControlSum_BreaksControlSumAndGroupReversalRule()
+    {
+        var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.GroupReversal).To(true)
+            .Set(x => x.ControlSum).To(100.00m));
+        var result = _sut.TestValidate(msg);
+        Assert.Contains(result.Errors, e => e.ErrorMessage.Contains("(ControlSumAndGroupReversalRule)"));
+    }
+
+    [Fact]
     public void AllOptionalFields_Present_NoValidationError()
     {
         var agent = IsoDataFactory.Make<IBranchAndFinancialInstitutionIdentification8>(b => b
@@ -32,7 +42,7 @@ public class GroupHeader124ValidatorTests
             .Set(x => x.CreditorAgent).To(agent)
             .Set(x => x.DebtorAgent).To(agent)
             .Set(x => x.ForwardingAgent).To(agent)
-            .Set(x => x.GroupReversal).To(true)
+            .Set(x => x.GroupReversal).To(false)
             .Set(x => x.InitiatingParty).To(IsoDataFactory.Make<IPartyIdentification272>(b2 => b2
                 .Set(x2 => x2.Name).To("Initiator Co"))));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
