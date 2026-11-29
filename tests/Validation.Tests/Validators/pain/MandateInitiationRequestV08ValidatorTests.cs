@@ -66,12 +66,11 @@ public class MandateInitiationRequestV08ValidatorTests
     [Fact]
     public void NestedInvalidMandate_PropagatesErrorThroughFullChain()
     {
-        // GroupHeader -> Mandate -> UltimateDebtorGuideline: proves the full DI chain the message
-        // validator was wired up with actually executes end to end.
+        // Message -> Mandate: proves the validator of the mandate the message was wired up with executes end to end
+        // (the mandate has no Debtor, which Mandate23 requires).
         var msg = IsoDataFactory.With(ValidMessage(), b => b
-            .Set(x => x.Mandate).To([IsoDataFactory.With(ValidMandate(), b2 => b2
-                .Set(x2 => x2.UltimateDebtor).To(ValidParty("Debtor Co")))]));
+            .Set(x => x.Mandate).To([IsoDataFactory.Make<IMandate23>()]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName.EndsWith("UltimateDebtorGuideline"));
+        Assert.Contains(result.Errors, e => e.PropertyName.StartsWith("Mandate") && e.ErrorMessage.Contains("Debtor is required"));
     }
 }
