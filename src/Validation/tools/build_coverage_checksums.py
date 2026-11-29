@@ -194,7 +194,9 @@ def build_type_to_isoid():
 def scan_validators(validators_root=None):
     """Every validator file's (relpath, validatorClassName, validatedTypeSimpleName)."""
     results = []
-    for dirpath, _, filenames in os.walk(validators_root or os.path.join(FV_ROOT, "Validators")):
+    for dirpath, dirnames, filenames in os.walk(validators_root or os.path.join(FV_ROOT, "Validators")):
+        # Support/ holds the helpers that the generated validators read through (RuleOps, CodeLists): not validators
+        dirnames[:] = [d for d in dirnames if d != "Support"]
         for fn in filenames:
             if not fn.endswith(".cs"):
                 continue

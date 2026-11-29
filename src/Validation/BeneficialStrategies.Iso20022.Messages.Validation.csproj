@@ -38,6 +38,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- the tests of the helpers that the generated rules read through (RuleOps) -->
+    <InternalsVisibleTo Include="BeneficialStrategies.Iso20022.Messages.Validation.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Include="$(PackageFiles)README.md" Pack="true" PackagePath="\" Condition="Exists('$(PackageFiles)README.md')" />
     <None Include="..\..\README.md" Pack="true" PackagePath="\" Condition="!Exists('$(PackageFiles)README.md')" />
     <None Include="..\..\.beneficial\icon.png" Pack="true" PackagePath="\" />

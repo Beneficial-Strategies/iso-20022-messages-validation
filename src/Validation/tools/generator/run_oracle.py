@@ -71,6 +71,11 @@ def main():
     for f in glob.glob(os.path.join(HERE, "oracle_tests", "*.cs.txt")):
         shutil.copy(f, os.path.join(work, "oracle", os.path.basename(f)[: -len(".txt")]))
 
+    # the tests of the helpers are in the test project (they test the package's copy); here they test the copy of the generated files
+    text = open(os.path.join(TESTS, "Support", "RuleOpsTests.cs"), encoding="utf-8").read()
+    text = text.replace("namespace BeneficialStrategies.Iso20022.Messages.Validation;", "namespace Gen;")
+    open(os.path.join(work, "oracle", "RuleOpsTests.cs"), "w", encoding="utf-8").write(text)
+
     copied, no_test = 0, []
     for t in types:
         # the validator of a choice is named X_Validator, the others XValidator

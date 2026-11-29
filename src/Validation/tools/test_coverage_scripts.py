@@ -87,6 +87,10 @@ class FixtureTests(unittest.TestCase):
         self.assertEqual(self.build().returncode, 0)
         self.assertEqual(self.build("--strict").returncode, 1)
 
+    def test_the_helpers_of_the_generated_validators_are_not_validators(self):
+        write(os.path.join(self.v, "Support", "RuleOps.cs"), "internal static class RuleOps { }\n")
+        self.assertEqual(self.build("--strict").returncode, 0)
+
     def test_a_missing_model_repository_is_an_error_not_an_empty_manifest(self):
         r = run(BUILD, self.tsv, "--messages", os.path.join(self.m, "nope"), "--primitives", self.p, "--out", self.out)
         self.assertEqual(r.returncode, 2)

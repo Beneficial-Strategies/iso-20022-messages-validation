@@ -26,6 +26,7 @@ class FakeModel:
                 Amt=("ActiveCurrencyAndAmount", False, False),
                 Mode=("Mode1Code", False, False),
                 Kind=("IKind", True, False),
+                Notes=("Max35Text", False, True),
             ),
             "IB": OrderedDict(X=("Max35Text", True, False), D=("ISODate", True, False)),
             "IC": OrderedDict(),
@@ -87,6 +88,13 @@ class RuleTests(RuleBase):
         # every item has an X, and there is an item: with no item at all, X is not present
         e = self.expr(rule("SimpleRule", ("mustBe", "AND", [("Presence", "/Coll[*]/X", None)])))
         self.assertEqual(e, "((x?.Coll ?? []).All(i1 => i1?.X is not null)) && ((x?.Coll ?? []).Any(i2 => i2?.X is not null))")
+
+    def test_presence_of_the_first_item_of_a_collection_of_structs_asks_for_an_item(self):
+        # past the end, FirstOrDefault() of structs is the default struct, which is never null: ask whether there is an item
+        e = self.expr(rule("SimpleRule", ("mustBe", "AND", [("Presence", "/Notes[1]", None)])))
+        self.assertEqual(e, "(x?.Notes?.Skip(0).Any() ?? false)")
+        e = self.expr(rule("SimpleRule", ("mustBe", "AND", [("Presence", "/Coll[1]/X", None)])))  # a class item is null past the end
+        self.assertEqual(e, "x?.Coll?.Skip(0).FirstOrDefault()?.X is not null")
 
     def test_a_complex_rule_is_a_condition_and_a_consequence(self):
         e = self.expr(
