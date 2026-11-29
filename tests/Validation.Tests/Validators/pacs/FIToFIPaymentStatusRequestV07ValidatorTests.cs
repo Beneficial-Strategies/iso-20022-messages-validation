@@ -28,14 +28,24 @@ public class FIToFIPaymentStatusRequestV07ValidatorTests
     private static IPaymentTransaction171 TransactionWithoutOwnOriginalGroupInformation() => IsoDataFactory.Make<IPaymentTransaction171>();
 
     [Fact]
-    public void EmptyMessage_NoValidationErrors()
+    public void NoTransactions_WithAnOriginalGroupInformation_NoValidationErrors()
     {
-        // No OriginalGroupInformation and no TransactionInformation at all — none of the three
-        // presence rules are triggered (they only constrain elements of TransactionInformation
-        // when it's non-empty).
+        // The three presence rules constrain the elements of TransactionInformation: with an OriginalGroupInformation of the
+        // message (exactly one) and no transaction, none of them is triggered.
+        var msg = IsoDataFactory.Make<IFIToFIPaymentStatusRequestV07>(b => b
+            .Set(x => x.GroupHeader).To(ValidGroupHeader())
+            .Set(x => x.OriginalGroupInformation).To([ValidOriginalGroupInformation()]));
+        _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void NoOriginalGroupInformationAndNoTransaction_BreaksOriginalGroupInformationAbsenceRule()
+    {
+        // "If OriginalGroupInformation is absent, then TransactionInformation/OriginalGroupInformation must be present": with no
+        // transaction there is none to be present (the reading of a presence over every item: each has it, and there is one).
         var msg = IsoDataFactory.Make<IFIToFIPaymentStatusRequestV07>(b => b
             .Set(x => x.GroupHeader).To(ValidGroupHeader()));
-        _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
+        Assert.Contains(_sut.Validate(msg).Errors, e => e.PropertyName == "OriginalGroupInformationAbsenceRule");
     }
 
     // ── OriginalGroupInformationAbsenceRule (count = 0) ──────────────────────────
@@ -110,6 +120,7 @@ public class FIToFIPaymentStatusRequestV07ValidatorTests
     {
         var msg = IsoDataFactory.Make<IFIToFIPaymentStatusRequestV07>(b => b
             .Set(x => x.GroupHeader).To(ValidGroupHeader())
+            .Set(x => x.OriginalGroupInformation).To([ValidOriginalGroupInformation()])
             .Set(x => x.SupplementaryData).To([IsoDataFactory.Make<ISupplementaryData1>(b2 => b2
                 .Set(x2 => x2.Envelope).To(new SupplementaryDataEnvelope1()))]));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
