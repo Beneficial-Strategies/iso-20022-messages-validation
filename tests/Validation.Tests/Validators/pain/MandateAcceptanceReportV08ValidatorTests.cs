@@ -11,13 +11,25 @@ public class MandateAcceptanceReportV08ValidatorTests
             .Set(x => x.MessageIdentification).To("MSG-001")
             .Set(x => x.CreationDateTime).To(new DateTime(2026, 1, 1)));
 
+    private static IMandateAcceptance8 ValidAcceptance() => IsoDataFactory.Make<IMandateAcceptance8>(b => b
+        .Set(x => x.AcceptanceResult).To(IsoDataFactory.Make<IAcceptanceResult6>(b2 => b2
+            .Set(x2 => x2.Accepted).To(true))));
+
     private static IMandateAcceptanceReportV08 ValidMessage() => IsoDataFactory.Make<IMandateAcceptanceReportV08>(b => b
-        .Set(x => x.GroupHeader).To(ValidGroupHeader()));
+        .Set(x => x.GroupHeader).To(ValidGroupHeader())
+        .Set(x => x.UnderlyingAcceptanceDetails).To([ValidAcceptance()]));
 
     [Fact]
     public void ValidMessage_NoValidationErrors()
     {
         _sut.TestValidate(ValidMessage()).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void NoUnderlyingAcceptanceDetails_HasValidationError()
+    {
+        var msg = IsoDataFactory.With(ValidMessage(), b => b.Set(x => x.UnderlyingAcceptanceDetails).To([]));
+        _sut.TestValidate(msg).ShouldHaveValidationErrorFor(x => x.UnderlyingAcceptanceDetails);
     }
 
     [Fact]
