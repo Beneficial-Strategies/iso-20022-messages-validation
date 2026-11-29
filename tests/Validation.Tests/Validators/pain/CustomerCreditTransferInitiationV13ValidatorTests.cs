@@ -33,7 +33,9 @@ public class CustomerCreditTransferInitiationV13ValidatorTests
                         .Set(x3 => x3.EndToEndIdentification).To("E2E-001")))
                     .Set(x2 => x2.Amount).To(IsoDataFactory.Make<Choices.AmountType4Choice.IInstructedAmount>(b3 => b3
                         .Set(x3 => x3.Currency).To("USD")
-                        .Set(x3 => x3.Amount).To(100m)))),
+                        .Set(x3 => x3.Amount).To(100m)))
+                    .Set(x2 => x2.Creditor).To(IsoDataFactory.Make<IPartyIdentification272>(b3 => b3
+                        .Set(x3 => x3.Name).To("Creditor Co")))),
             ]));
 
     private static ICustomerCreditTransferInitiationV13 ValidMessage() =>
