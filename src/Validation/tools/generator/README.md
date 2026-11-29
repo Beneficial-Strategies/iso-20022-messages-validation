@@ -109,6 +109,7 @@ the generator finds it: a rule it does not generate and does not find there is *
 `NOT IMPLEMENTED` in the generated file. A validator with a pending rule is not complete, and is not put in the package.
 
 A rule that cannot be checked on the message at all is not an error and not a warning: it is a `known_issue`, listed in `docs/KnownRuleChallenges.md`.
+In the package they are also written to `Validators/known-issues.md` (and `known-issues.json`, which a later batch adds to): one entry for each rule and reason, with its text and the types that carry it, so that they can be read without opening a validator.
 
 A component can be generated on its own (`--type PostalAddress27`, with what it reaches), for finishing a validator that already exists.
 
