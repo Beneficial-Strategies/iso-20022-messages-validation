@@ -130,8 +130,25 @@ specification's constraints do not state (an amount of zero is refused).
 For `pain.001.001.13` (a second message; 67 generated validators): 195 tests, 190 pass, 5 are known differences, all one rule of the
 specification (`NonChequePaymentMethodRule`) that the hand-written validator lacks.
 
-`pain.008.001.12`: 178 tests, 177 pass, 1 known difference. All 214 messages of `pacs` and `pain` (1,095 types) generate and compile together: 814 tests (6 of them of the helpers in `oracle_tests/`), 706 pass, 108 are known differences (`known_differences/pacs,pain.tsv`, each with its reason). `head.001.001.02` (the business application header, which has no
+`pain.008.001.12`: 178 tests, 177 pass, 1 known difference. All 214 messages of `pacs` and `pain` (1,095 types) generate and compile together: 975 tests (6 of them of the helpers in `oracle_tests/`, 161 of the behavioural cases of the prose readings, below), 867 pass, 108 are known differences (`known_differences/pacs,pain.tsv`, each with its reason). `head.001.001.02` (the business application header, which has no
 hand-written validators at all) generates and compiles, including the validators of four open codes that were generated.
+
+### Behavioural cases of the readings
+
+The hand-written tests say little about a reading, since most of the rules read from prose never had a test. `reading_cases.py` makes
+the tests from the IR. For each reading, on up to two types that carry it (and on each of its `alternatives`), it makes small
+objects over just the elements the rule names (present, absent, equal to a literal of the rule, another value, items of a
+collection in number 0 to 3, one alternative of a choice), and says for each whether the reading holds. That verdict comes from
+`evaluate` in the same file, which reads the IR directly on the tree and shares no line with the C# the generator writes. The
+`ReadingCasesTests` of `oracle_tests/` builds each object (through the JSON of the interfaces, with the sample values of
+`iso-20022-messages-samples`) and runs the generated validator: the rule must be broken exactly when the case says so. `run_oracle.py` does all
+of this. A case that sets a code the version of the type does not have is not run (the reading says such a code is never the value); the
+count of those is in the output of each test.
+
+For `pacs` and `pain`: 117 of the 119 distinct readings have cases, 161 types, 3,133 cases, 3,092 of them run, and none differs. The two
+without are the two texts of `ChargesAccountAgentRule`, which compare two agents with `IsBranchOf` (the helper has its own tests, `RuleOpsTests`). What the
+cases check is that the C# does what the reading says. Whether the reading is what the text means is for a person: `cases.md`
+(written beside `cases.json`) lists each rule with its text, its reading and three valid and three refused cases in words.
 
 Of the 7,525 expressions in the specification, 7,438 (98.8%) generate. The rest are the hand-written group above.
 

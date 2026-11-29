@@ -49,10 +49,14 @@ def main():
         [sys.executable, os.path.join(HERE, "generate_validators.py"), "--census", args.census,
          *(["--areas", args.areas] if args.areas else [a for m_ in args.message for a in ("--message", m_)] if args.message else [a for t in args.type for a in ("--type", t)]),
          *[a for d in (args.rules or []) for a in ("--rules", d)],
-         "--out", out, "--messages", args.messages, "--primitives", args.primitives],
+         "--out", out, "--ir", os.path.join(work, "ir"), "--messages", args.messages, "--primitives", args.primitives],
         check=True,
     )
     types = json.load(open(os.path.join(out, "report.json")))["generated_types"]
+
+    # the behavioural cases of the rules read from the prose (reading_cases.py), run by oracle_tests/ReadingCasesTests.cs.txt
+    subprocess.run([sys.executable, os.path.join(HERE, "reading_cases.py"), "--ir", os.path.join(work, "ir"), "--out", os.path.join(work, "cases")], check=True)
+    shutil.copy(os.path.join(work, "cases", "cases.json"), os.path.join(work, "cases.json"))
 
     # the hand-written rules of the generated types (<Type>Validator.Rules.cs), in the namespace of the generated files
     for d in args.rules or [os.path.join(REPO, "src", "Validation", "Validators")]:
@@ -107,6 +111,9 @@ def main():
   <ItemGroup>
     {chr(10).join("    " + p for p in packages).strip()}
     <ProjectReference Include="{validation}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="cases.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
 """
