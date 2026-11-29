@@ -1,8 +1,11 @@
-// Tests of the helpers the generated rules read through (RuleOps.cs, written by generate_validators.py). Copied into the oracle project.
+// Copyright 2026 Jeff Ward, Beneficial Strategies. Usage subject to license of enclosing library.
+//
+// Tests of the helpers that the generated rules read through (Validators/Support/RuleOps.cs, written by generate_validators.py).
+// tools/generator/run_oracle.py also runs this file against the prototype's copy of the helpers (namespace Gen).
 
 using Xunit;
 
-namespace Gen;
+namespace BeneficialStrategies.Iso20022.Messages.Validation;
 
 public class RuleOpsTests
 {

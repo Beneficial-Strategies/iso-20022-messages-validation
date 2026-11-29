@@ -23,4 +23,28 @@ public class StatusReasonInformation14ValidatorTests
                 .Set(x2 => x2.Value).To("MYSTATUSREASON"))));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
+
+    private static IStatusReasonInformation14 Narrative(params string[] additionalInformation) =>
+        IsoDataFactory.Make<IStatusReasonInformation14>(b => b
+            .Set(x => x.Reason).To(IsoDataFactory.Make<Choices.StatusReason6Choice.ICode>(b2 => b2
+                .Set(x2 => x2.Value).To(ExternalStatusReason1Code.Narrative)))
+            .Set(x => x.AdditionalInformation).To(additionalInformation.Select(a => (Max105Text)a).ToList()));
+
+    [Fact]
+    public void ReasonNarrative_WithoutAdditionalInformation_BreaksStatusReasonRule()
+    {
+        var msg = Narrative();
+        Assert.Empty(msg.AdditionalInformation);
+        Assert.IsAssignableFrom<Choices.StatusReason6Choice.ICode>(msg.Reason);
+        Assert.Equal("Narrative", ((Choices.StatusReason6Choice.ICode)msg.Reason!).Value.ToString());
+        var result = _sut.TestValidate(msg);
+        Assert.Contains(result.Errors, e => e.ErrorMessage.EndsWith("(StatusReasonRule)."));
+    }
+
+    [Fact]
+    public void ReasonNarrative_WithAdditionalInformation_KeepsStatusReasonRule()
+    {
+        var result = _sut.TestValidate(Narrative("Narrative text"));
+        Assert.DoesNotContain(result.Errors, e => e.ErrorMessage.EndsWith("(StatusReasonRule)."));
+    }
 }

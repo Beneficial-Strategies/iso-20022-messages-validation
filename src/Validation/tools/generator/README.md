@@ -74,6 +74,28 @@ does not have, so the rule never applies). A file with `known_issue` is a rule t
 * Each reading is reviewed against its text before it is kept, and the validators that use it get tests when they replace the
   existing ones.
 
+## Writing the package (`--package`)
+
+`--package --out src/Validation/Validators` writes the files as the package has them, in place of the hand-written ones: a component in
+`Components/` (namespace `...Validation.Components`), a choice in `Choices/` (`...ChoiceValidators`), a message in the folder of its
+business area, a code set in `Codesets/`, with the copyright line, the specification's definition as the remarks, and the documentation
+that the build demands. Also written:
+
+* `Support/RuleOps.cs`, the helpers the generated rules read through (tested by `tests/Validation.Tests/Support/RuleOpsTests.cs`), and
+  `Support/CodeLists.<CodeSet>.cs`, one file for each list of codes a rule names. A later batch adds files here and never rewrites one.
+* `generated-files.json`, the SHA-256 of each generated file. `GeneratedValidatorsTests` fails for a file that was edited by hand and
+  for a generated file that is not in the list. A change is made in the generator or in `translations/`, and the files are regenerated.
+  A run adds its files to the list, so the batches add up.
+* `artifacts/generator-package/report.json`, the report of the run (not in the source tree).
+
+A batch is a message of the package with everything it reaches:
+
+    python3 generate_validators.py --census DIR --message pain.014.001.12 --package --out ../../Validators
+
+then `dotnet build -c Release`, `dotnet test -c Release --no-build`, and `run_oracle.py` for the generator's own checks. A generated file
+replaces the hand-written one of the same name; a hand-written validator that the batch does not reach stays as it is. The rules a batch
+adds to a type that had them by hand are listed in the pull request, with a test for each.
+
 ## What is written by hand
 
 Some rules cannot be generated: the 1,000 or so whose only statement is prose, the 28 whose expression is a phrase, a few that
@@ -130,7 +152,7 @@ specification's constraints do not state (an amount of zero is refused).
 For `pain.001.001.13` (a second message; 67 generated validators): 195 tests, 190 pass, 5 are known differences, all one rule of the
 specification (`NonChequePaymentMethodRule`) that the hand-written validator lacks.
 
-`pain.008.001.12`: 178 tests, 177 pass, 1 known difference. All 214 messages of `pacs` and `pain` (1,095 types) generate and compile together: 976 tests (6 of them of the helpers in `oracle_tests/`, 162 of the behavioural cases of the prose readings, below), 868 pass, 108 are known differences (`known_differences/pacs,pain.tsv`, each with its reason). `head.001.001.02` (the business application header, which has no
+`pain.008.001.12`: 178 tests, 177 pass, 1 known difference. All 214 messages of `pacs` and `pain` (1,095 types) generate and compile together: 990 tests (6 of them of the helpers in `tests/Validation.Tests/Support/`, 162 of the behavioural cases of the prose readings, below), 882 pass, 108 are known differences (`known_differences/pacs,pain.tsv`, each with its reason). `head.001.001.02` (the business application header, which has no
 hand-written validators at all) generates and compiles, including the validators of four open codes that were generated.
 
 ### Behavioural cases of the readings
