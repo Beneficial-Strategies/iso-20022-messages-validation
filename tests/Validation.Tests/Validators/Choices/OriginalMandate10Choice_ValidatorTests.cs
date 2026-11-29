@@ -33,24 +33,21 @@ public class OriginalMandate10Choice_ValidatorTests
     }
 
     [Fact]
-    public void OriginalMandateVariant_InvalidNestedGuideline_PropagatesError()
+    public void OriginalMandateVariant_InvalidNestedMandate_PropagatesError()
     {
-        var party = IsoDataFactory.Make<IPartyIdentification272>(b => b
-            .Set(x => x.Name).To("Same Co"));
+        // Choice -> Mandate20: the mandate has no Debtor, which Mandate20 requires
         BeneficialStrategies.Iso20022.Choices.IOriginalMandate10Choice choice =
             IsoDataFactory.Make<Choices.OriginalMandate10Choice.IOriginalMandate>(b => b
                 .Set(x => x.Value).To(IsoDataFactory.Make<IMandate20>(b2 => b2
-                    .Set(x2 => x2.Creditor).To(party)
-                    .Set(x2 => x2.Debtor).To(IsoDataFactory.Make<IPartyIdentification272>(b3 => b3
-                        .Set(x3 => x3.Name).To("Debtor Co")))
+                    .Set(x2 => x2.Creditor).To(IsoDataFactory.Make<IPartyIdentification272>(b3 => b3
+                        .Set(x3 => x3.Name).To("Creditor Co")))
                     .Set(x2 => x2.DebtorAgent).To(IsoDataFactory.Make<IBranchAndFinancialInstitutionIdentification8>(b3 => b3
                         .Set(x3 => x3.FinancialInstitutionIdentification).To(IsoDataFactory.Make<IFinancialInstitutionIdentification23>())))
                     .Set(x2 => x2.MandateIdentification).To("MNDT-001")
-                    .Set(x2 => x2.TrackingIndicator).To(true)
-                    .Set(x2 => x2.UltimateCreditor).To(party))));
+                    .Set(x2 => x2.TrackingIndicator).To(true))));
 
         var result = _sut.Validate(choice);
         Assert.False(result.IsValid);
-        Assert.Contains(result.Errors, e => e.PropertyName.Contains("UltimateCreditorGuideline"));
+        Assert.Contains(result.Errors, e => e.ErrorMessage.Contains("Debtor is required"));
     }
 }
