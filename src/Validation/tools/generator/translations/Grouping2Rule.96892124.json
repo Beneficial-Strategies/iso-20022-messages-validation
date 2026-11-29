@@ -56,5 +56,6 @@
     }
    ]
   }
- ]
+ ],
+ "vacuous_without_condition_element": true
 }
