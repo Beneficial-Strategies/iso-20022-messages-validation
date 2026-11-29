@@ -28,26 +28,26 @@ and every component and choice they reach: **1,092 types**. The rest of the stan
 |---|---:|
 | **Rules of the specification** (guidelines excluded) | **2,549** |
 | Implemented, from the specification's expression | 2,104 |
-| Implemented, read from the specification's prose (`translations/`) | 264 |
-| **Implemented** | **2,368 (92.9%)** |
-| Not checkable on the message: the known issues of this file | 178 (7.0%) |
-| Still to do | 3 (0.1%) |
+| Implemented, read from the specification's prose (`translations/`) | 265 |
+| **Implemented** | **2,369 (92.9%)** |
+| Not checkable on the message: the known issues of this file | 180 (7.1%) |
+| Still to do | 0 |
 | | |
 | Guidelines, credited to the UI layer | 468 |
 | Members checked by the type system (facets, codes, currencies), over 101 simple types | 3,241 |
 | Members checked by the validators (required, multiplicity, validator of their own) | 6,182 |
 
 Run `rule_coverage.py --areas pacs,pain` for the figures; do not edit them by hand. For the whole standard (15,747 rules) the same
-script says 49.2% are implemented so far.
+script says 50.6% are implemented so far.
 
 ## The sentence for the release
 
-> Of the **2,549** rules specified in the standard for payments (pacs and pain), **181** cannot easily be implemented because of
+> Of the **2,549** rules specified in the standard for payments (pacs and pain), **180** cannot easily be implemented because of
 > interpretive or derivative challenges. This represents **7.1%** of the rules. The type system enforces a further 3,241 members
 > (the formats, lengths and code sets of the standard), and 468 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
 
-The 181 are the 178 known issues and the 3 still to do, below. The numbers are the script's, at the snapshot date.
+The 180 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
 
 ## The rule for a known issue
 
@@ -56,23 +56,17 @@ be refused for a rule we do not understand. A rule we can only check in part is 
 an agent is an error only when both carry the same kind of identifier and they differ). Everything we do not check is written in
 this file, and as a comment in the validator.
 
-A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 117 of the 119 distinct readings, 3,133 cases, run against the generated validators, none differs), and
+A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 118 of the 120 distinct readings, 3,139 cases, run against the generated validators, none differs), and
 when it is doubtful moved here and relaxed, not kept as an error.
 
-## The known issues of pacs and pain (178)
+## The known issues of pacs and pain (180)
 
 | Rule | Where | Why it cannot be checked |
 |---|---:|---|
 | `SupplementaryDataRule` "the building block at message level must not be used to provide additional information about a transaction" | 168 | Whether text or data is about a transaction is a matter of meaning. |
 | `SupplementaryDataRule` "may not be used without the explicit approval of a SEG" | 1 | Governance, not data. |
 | `UnderlyingCustomerCreditTransferRule`, `UnderlyingFinancialInstitutionCreditTransferRule` "can only be present if present in the original transaction being returned" | 7 | Needs the original transaction, which is not in the message. |
-| `Grouping1Rule` | 2 | Never applies: its condition is about `GroupHeader/Grouping`, which the later versions of the type do not have. |
-
-## Still to do (3)
-
-`Grouping2Rule` in two versions of the creditor payment activation request, and `SettlementMethodRule` in `FIToFIPaymentReversalV01`:
-the text names an element (`CreditTransferTransactionInformation`, `OriginalGroupInformation`) that the type does not have. Settled by
-hand once the right element is decided.
+| `Grouping1Rule`, `Grouping2Rule` | 4 | Never apply: their condition is about `GroupHeader/Grouping`, which `GroupHeader45` (creditor payment activation request, V01 and V02) does not have. |
 
 ## Defects of the specification
 
@@ -85,6 +79,8 @@ reported to the maintainers.
 | An expression names a member with a **misspelling** (`ReversedInterbankSttlementAmount`, `ReturnedInterbankSttlementAmount`) | 27 | read as the real member, by an explicit list in the generator |
 | The `expression` field is **text or blank**, not a rule definition | 34 | open: read from the text |
 | The text or expression names an **element the type does not have** (the text is copied from another version: `Cancellation(*)` in a type that has `Modification`) | 25 | open: settled type by type |
+| `Grouping2Rule` (creditor payment activation request, V01 and V02) is conditioned on `GroupHeader/Grouping`, which that group header does not have (copied from pain.001/pain.008) | 2 | known issue: it never applies; report to the maintainers |
+| `SettlementMethodRule` in `FIToFIPaymentReversalV01` is written for a later version, where the original message name is per transaction; here it is once for the message | 1 | read at `OriginalGroupInformation` (alternative reading) |
 | `CashAccountServicerRule` names `AccountOwner` where `CashAccountServicer` is meant | 2 texts | needs a ruling |
 | A rule of the containing message is on a **component** (`TransactionInformation` in `UnderlyingTransaction1`) | 12 | open: belongs at the message |
 | The code of a rule is **not in the model's code set** (`CRQB`, `QRQC` of `IssuanceType1Code`) | a few | open |

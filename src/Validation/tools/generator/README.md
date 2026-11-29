@@ -130,7 +130,7 @@ specification's constraints do not state (an amount of zero is refused).
 For `pain.001.001.13` (a second message; 67 generated validators): 195 tests, 190 pass, 5 are known differences, all one rule of the
 specification (`NonChequePaymentMethodRule`) that the hand-written validator lacks.
 
-`pain.008.001.12`: 178 tests, 177 pass, 1 known difference. All 214 messages of `pacs` and `pain` (1,095 types) generate and compile together: 975 tests (6 of them of the helpers in `oracle_tests/`, 161 of the behavioural cases of the prose readings, below), 867 pass, 108 are known differences (`known_differences/pacs,pain.tsv`, each with its reason). `head.001.001.02` (the business application header, which has no
+`pain.008.001.12`: 178 tests, 177 pass, 1 known difference. All 214 messages of `pacs` and `pain` (1,095 types) generate and compile together: 976 tests (6 of them of the helpers in `oracle_tests/`, 162 of the behavioural cases of the prose readings, below), 868 pass, 108 are known differences (`known_differences/pacs,pain.tsv`, each with its reason). `head.001.001.02` (the business application header, which has no
 hand-written validators at all) generates and compiles, including the validators of four open codes that were generated.
 
 ### Behavioural cases of the readings
@@ -145,7 +145,7 @@ collection in number 0 to 3, one alternative of a choice), and says for each whe
 of this. A case that sets a code the version of the type does not have is not run (the reading says such a code is never the value); the
 count of those is in the output of each test.
 
-For `pacs` and `pain`: 117 of the 119 distinct readings have cases, 161 types, 3,133 cases, 3,092 of them run, and none differs. The two
+For `pacs` and `pain`: 118 of the 120 distinct readings have cases, 162 types, 3,139 cases, 3,098 of them run, and none differs. The two
 without are the two texts of `ChargesAccountAgentRule`, which compare two agents with `IsBranchOf` (the helper has its own tests, `RuleOpsTests`). What the
 cases check is that the C# does what the reading says. Whether the reading is what the text means is for a person: `cases.md`
 (written beside `cases.json`) lists each rule with its text, its reading and three valid and three refused cases in words.

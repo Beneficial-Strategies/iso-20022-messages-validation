@@ -25,5 +25,34 @@
     ]
    }
   }
+ ],
+ "alternatives": [
+  {
+   "reading": "if SettlementMethod is COVE, the returned transactions are not a return of a direct debit (the original message, named once for the message, is not pacs.003)",
+   "rules": [
+    {
+     "must": {
+      "connector": "AND",
+      "rules": [
+       [
+        "DifferentFromValue",
+        "substring(/OriginalGroupInformation/OriginalMessageNameIdentification,1,8)",
+        "pacs.003"
+       ]
+      ]
+     },
+     "when": {
+      "connector": "AND",
+      "rules": [
+       [
+        "EqualToValue",
+        "/GroupHeader/SettlementInformation/SettlementMethod",
+        "COVE"
+       ]
+      ]
+     }
+    }
+   ]
+  }
  ]
 }
