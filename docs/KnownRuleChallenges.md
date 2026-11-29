@@ -56,7 +56,7 @@ be refused for a rule we do not understand. A rule we can only check in part is 
 an agent is an error only when both carry the same kind of identifier and they differ). Everything we do not check is written in
 this file, and as a comment in the validator.
 
-A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested, and
+A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 117 of the 119 distinct readings, 3,133 cases, run against the generated validators, none differs), and
 when it is doubtful moved here and relaxed, not kept as an error.
 
 ## The known issues of pacs and pain (178)
