@@ -25,6 +25,7 @@ public class GeneratedSamplesAreValidTests
         ["IAccountNotification26"] = "MandatoryDebtorRule",
         ["IAccountNotification4"] = "MandatoryDebtorRule",
         ["IAccountNotification6"] = "MandatoryDebtorRule",
+        ["ICreditorPaymentActivationRequestV12"] = "CreditorAgentRule",
         ["IEstimatedFundCashForecast2"] = "ExceptionalCashFlowIndicatorRule",
         ["IFIToFICustomerCreditTransferV14"] = "TransactionInterbankSettlementDateRule",
         ["IFIToFICustomerDirectDebitV12"] = "TransactionInterbankSettlementDateRule",
@@ -37,6 +38,7 @@ public class GeneratedSamplesAreValidTests
         ["IIntraBalanceMovements4"] = "CashAccountRule, CashAccountOwnerRule",
         ["IIntraBalancePending5"] = "StatusAndReasonRule",
         ["IPEPISATransfer11"] = "InvestorRule, CorporateRule",
+        ["IPaymentInstruction48"] = "CreditorAgentRule",
         ["IPaymentReturnV15"] = "TransactionInterbankSettlementDateRule",
     };
 

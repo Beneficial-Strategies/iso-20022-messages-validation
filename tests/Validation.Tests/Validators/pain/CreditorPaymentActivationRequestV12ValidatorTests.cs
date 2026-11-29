@@ -25,6 +25,9 @@ public class CreditorPaymentActivationRequestV12ValidatorTests
                 IsoDataFactory.Make<ICreditTransferTransaction74>(b2 => b2
                     .Set(x2 => x2.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification6>(b3 => b3
                         .Set(x3 => x3.EndToEndIdentification).To("E2E-001")))
+                    .Set(x2 => x2.ChequeInstruction).To(IsoDataFactory.Make<ICheque19>(b3 => b3
+                        .Set(x3 => x3.DeliveryMethod).To(IsoDataFactory.Make<Choices.ChequeDeliveryMethod1Choice.ICode>(b4 => b4
+                            .Set(x4 => x4.Value).To(ChequeDelivery1Code.MailToFinalAgent)))))
                     .Set(x2 => x2.Amount).To(IsoDataFactory.Make<Choices.AmountType4Choice.IInstructedAmount>(b3 => b3
                         .Set(x3 => x3.Currency).To("USD")
                         .Set(x3 => x3.Amount).To(100m)))

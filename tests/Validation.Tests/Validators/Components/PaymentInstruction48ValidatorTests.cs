@@ -10,6 +10,9 @@ public class PaymentInstruction48ValidatorTests
         IsoDataFactory.Make<ICreditTransferTransaction74>(b => b
             .Set(x => x.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification6>(b2 => b2
                 .Set(x2 => x2.EndToEndIdentification).To("E2E-001")))
+            .Set(x => x.ChequeInstruction).To(IsoDataFactory.Make<ICheque19>(b2 => b2
+                .Set(x2 => x2.DeliveryMethod).To(IsoDataFactory.Make<Choices.ChequeDeliveryMethod1Choice.ICode>(b3 => b3
+                    .Set(x3 => x3.Value).To(ChequeDelivery1Code.MailToFinalAgent)))))
             .Set(x => x.Amount).To(IsoDataFactory.Make<Choices.AmountType4Choice.IInstructedAmount>(b2 => b2
                 .Set(x2 => x2.Currency).To("USD")
                 .Set(x2 => x2.Amount).To(100m)))
@@ -31,6 +34,24 @@ public class PaymentInstruction48ValidatorTests
     public void ValidMessage_NoValidationErrors()
     {
         _sut.TestValidate(ValidMessage()).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void Cheque_WithCreditorAgent_AndNoDeliveryToTheFinalAgent_BreaksCreditorAgentRule()
+    {
+        var tx = IsoDataFactory.With(ValidCreditTransferTransaction(), b => b
+            .Set(x => x.ChequeInstruction).To(IsoDataFactory.Make<ICheque19>()));
+        var msg = IsoDataFactory.With(ValidMessage(), b => b.Set(x => x.CreditTransferTransaction).To([tx]));
+        var result = _sut.TestValidate(msg);
+        Assert.Contains(result.Errors, e => e.ErrorMessage.Contains("(CreditorAgentRule)"));
+    }
+
+    [Fact]
+    public void CreditTransfer_WithAChequeInstruction_BreaksChequeInstructionRule()
+    {
+        var msg = IsoDataFactory.With(ValidMessage(), b => b.Set(x => x.PaymentMethod).To(PaymentMethod7Code.CreditTransfer));
+        var result = _sut.TestValidate(msg);
+        Assert.Contains(result.Errors, e => e.ErrorMessage.Contains("(ChequeInstructionRule)"));
     }
 
     [Fact]
