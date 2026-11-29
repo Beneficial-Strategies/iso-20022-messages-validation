@@ -30,12 +30,12 @@ public class Mandate20ValidatorTests
     // ── UltimateDebtorGuideline / UltimateCreditorGuideline ────────────────────
 
     [Fact]
-    public void UltimateDebtor_SameAsDebtor_HasValidationError()
+    public void UltimateDebtor_SameAsDebtor_IsAGuideline_NoValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.UltimateDebtor).To(ValidParty("Debtor Co")));
-        var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "UltimateDebtorGuideline");
+        // a guideline of the specification (left to the user interface), not a rule a message can break
+        _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
 
     [Fact]
@@ -48,12 +48,12 @@ public class Mandate20ValidatorTests
     }
 
     [Fact]
-    public void UltimateCreditor_SameAsCreditor_HasValidationError()
+    public void UltimateCreditor_SameAsCreditor_IsAGuideline_NoValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.UltimateCreditor).To(ValidParty("Creditor Co")));
-        var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "UltimateCreditorGuideline");
+        // a guideline of the specification (left to the user interface), not a rule a message can break
+        _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
 
     [Fact]

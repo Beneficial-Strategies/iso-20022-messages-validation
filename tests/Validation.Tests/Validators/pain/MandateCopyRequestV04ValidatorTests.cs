@@ -11,13 +11,28 @@ public class MandateCopyRequestV04ValidatorTests
             .Set(x => x.MessageIdentification).To("MSG-001")
             .Set(x => x.CreationDateTime).To(new DateTime(2026, 1, 1)));
 
+    private static IEnumerable<IMandateCopy4> ValidDetails() =>
+    [
+        IsoDataFactory.Make<IMandateCopy4>(b2 => b2
+            .Set(x2 => x2.OriginalMandate).To(IsoDataFactory.Make<Choices.OriginalMandate10Choice.IOriginalMandateIdentification>(b3 => b3
+                    .Set(x3 => x3.Value).To("MNDT-001")))),
+    ];
+
     private static IMandateCopyRequestV04 ValidMessage() => IsoDataFactory.Make<IMandateCopyRequestV04>(b => b
-        .Set(x => x.GroupHeader).To(ValidGroupHeader()));
+        .Set(x => x.GroupHeader).To(ValidGroupHeader())
+        .Set(x => x.UnderlyingCopyRequestDetails).To(ValidDetails()));
 
     [Fact]
     public void ValidMessage_NoValidationErrors()
     {
         _sut.TestValidate(ValidMessage()).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void NoUnderlyingCopyRequestDetails_HasValidationError()
+    {
+        var msg = IsoDataFactory.With(ValidMessage(), b => b.Set(x => x.UnderlyingCopyRequestDetails).To([]));
+        _sut.TestValidate(msg).ShouldHaveValidationErrorFor(x => x.UnderlyingCopyRequestDetails);
     }
 
     [Fact]
