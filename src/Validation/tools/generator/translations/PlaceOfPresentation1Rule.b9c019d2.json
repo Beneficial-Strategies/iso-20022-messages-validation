@@ -1,0 +1,5 @@
+{
+ "rule": "PlaceOfPresentation1Rule",
+ "text": "If PlaceOfPresentation is \"PRES\", then one occurrence of AdditionalParty/TypeCode must be \"PRES\".",
+ "known_issue": "the text names PlaceOfPresentation and AdditionalParty/TypeCode, but this type has no PlaceOfPresentation (it has ConfirmationPartyType and PresentationDetails) and AdditionalParty has Type/Code: the type's own text contradicts its members (no meaning is guessed; to be ruled on)"
+}

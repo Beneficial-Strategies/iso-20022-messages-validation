@@ -1,0 +1,29 @@
+{
+ "rule": "ConfirmationPartyType2Rule",
+ "text": "If ConfirmationPartyType is \"CONF\", then one occurrence of AdditionalParty/Type/Code must be \"CONF\".",
+ "reading": "if ConfirmationPartyType is CONF, at least one AdditionalParty has Type/Code CONF (the text says 'one occurrence'; exactly one cannot be said in the vocabulary)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/AdditionalParty/Type/Code",
+      "CONF"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ConfirmationPartyType",
+      "CONF"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "rule": "MarketTypeAndIdentificationRule",
+ "text": "If Type/Code is OverTheCounter (OTCO) and if Identification is present, then Identification/Description must specify a system. If Type/Code is Exchange (EXCH) and if Identification is present, then Identification/MarketIdentifierCode must be present.",
+ "reading": "if Identification is present: Type/Code OTCO needs Identification/Description, and Type/Code EXCH needs Identification/MarketIdentifierCode",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Identification/Description"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/Type/Code",
+      "OTCO"
+     ],
+     [
+      "Presence",
+      "/Identification"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Identification/MarketIdentifierCode"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/Type/Code",
+      "EXCH"
+     ],
+     [
+      "Presence",
+      "/Identification"
+     ]
+    ]
+   }
+  }
+ ]
+}

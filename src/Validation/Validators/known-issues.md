@@ -2,7 +2,7 @@
 
 # Rules of the specification that no validator checks
 
-291 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+325 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
@@ -31,6 +31,14 @@ Not checked because the text names OriginalItem/Amount, but this type has Origin
 
 Types: `OriginalNotificationReference11`, `OriginalNotificationReference13`, `OriginalNotificationReference15`, `OriginalNotificationReference2`, `OriginalNotificationReference3`, `OriginalNotificationReference5`, `OriginalNotificationReference7`, `OriginalNotificationReference9`
 
+## EDSMessagingEligibilityRule (6)
+
+> Applies only to distribution events that may be eligible for EDS ISO 20022 messaging services. It will not be present for Redemption or Reorganisation events.
+
+Not checked because the text does not say which elements show that the event is a distribution (or a redemption or reorganisation), so the condition is not in the message data; no meaning is guessed
+
+Types: `CorporateActionGeneralInformationSD13`, `CorporateActionGeneralInformationSD28`, `CorporateActionGeneralInformationSD33`, `CorporateActionGeneralInformationSD41`, `CorporateActionGeneralInformationSD47`, `CorporateActionGeneralInformationSD55`
+
 ## NoAccountOwnerTransactionIdentificationRule (5)
 
 > If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF.
@@ -38,6 +46,14 @@ Types: `OriginalNotificationReference11`, `OriginalNotificationReference13`, `Or
 Not checked because whether a reference is available to the sender is not in the message data
 
 Types: `IntraBalanceMovement5`, `IntraBalanceMovement7`, `IntraBalancePending6`, `IntraBalancePosting6`, `TransactionIdentifications24`
+
+## ReportNumberRule (5)
+
+> If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc.
+
+Not checked because its sentences compare separate messages (the pages of a report, and reports sent one after the other): not checkable on one message
+
+Types: `ReportParameters1`, `ReportParameters3`, `ReportParameters7`, `Statement31`, `Statement86`
 
 ## UnderlyingCustomerCreditTransferRule (5)
 
@@ -79,6 +95,22 @@ Not checked because the text names DBIT, which is not a value of ObligationDirec
 
 Types: `NetObligation1`, `NetObligation2`, `NetObligation3`, `NetObligation4`
 
+## Applicant5Rule (2)
+
+> If IssuanceType is "QRQC" then Applicant must not be present.
+
+Not checked because the text names the code QRQC, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on
+
+Types: `UndertakingAdvice2`, `UndertakingIssuanceV01`
+
+## Applicant6Rule (2)
+
+> If IssuanceType is "CRQB" then Applicant must not be present.
+
+Not checked because the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on
+
+Types: `UndertakingAdvice2`, `UndertakingIssuanceV01`
+
 ## CashAccountOwnerRule (2)
 
 > CashAccountOwner must be present or Movement(*)/AccountOwner must be present, but not both.
@@ -103,6 +135,14 @@ Not checked because the text names Movement(*)/AccountOwner where CashAccountSer
 
 Types: `IntraBalanceMovements3`, `IntraBalanceMovements4`
 
+## CoexistenceQuantityRule (2)
+
+> During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. In this message subset, a restricted data type was implemented to comply with this coexistence rule.
+
+Not checked because applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message); the restricted data type is what implements it
+
+Types: `AmountAndQuantityRatio3`, `AmountPricePerFinancialInstrumentQuantity4`
+
 ## Grouping1Rule (2)
 
 > If GroupHeader/Grouping is present and equals GRPD, then one and only one occurrence of PaymentInformation must be present.
@@ -119,6 +159,14 @@ Not checked because it never applies to this type: its condition is about an ele
 
 Types: `CreditorPaymentActivationRequestV01`, `CreditorPaymentActivationRequestV02`
 
+## IssuanceType3Rule (2)
+
+> If IssuanceType is "CRQB" then LocalUndertakingDetails must be present.
+
+Not checked because the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on
+
+Types: `UndertakingAdvice2`, `UndertakingIssuanceV01`
+
 ## MessagePaginationRule (2)
 
 > If MessagePagination is present, then ReportIdentification must be identical for all pages.
@@ -126,6 +174,14 @@ Types: `CreditorPaymentActivationRequestV01`, `CreditorPaymentActivationRequestV
 Not checked because compares the ReportIdentification of the pages, which are separate messages
 
 Types: `ReportHeader3`, `ReportHeader6`
+
+## OtherAgentRule (2)
+
+> This block can only be used to extend new agent block to ISO message. Agent fields in DTCC model are consolidated (factored) in one sequence structure which is qualified by Agent Type. The rationale was the fact that all of the attributes for every agent type are same (name address, telephone, designated contact, etc) ISO model has separated dedicated sequences for each agent type (Issuer Agent block, Drop Agent block, etc). Although DTCC Agent naming convention differs from ISO, most of the DTCC-defined agent types have a corresponding ISO-defined agent types. With the exception of 2. When ISO message is generated and there is a corresponding ISO-defined agent block: that Agent Block details will be populated in ISO message, if there are DTCC-defined elements that need to be extended, they will be extended to that matching agent block. When ISO message is generated and there isn't a corresponding ISO-defined agent block: whole new agent sequence will be generated and extended to the root of the ISO message. Like other Agent blocks in Corporate Action Notification. Translation Rules: DTCC = ISO Event Agent = Issuer Agent Event Agent (Bearer) = Physical Securities Agent Drop Agent = Drop Agent Note: Drop Agent and Drop Agent (Bearer) will not exist on the same event Information Agent = Information Agent Solicitation Agent = Solicitation Agent Remarketing Agent = Reselling Agent Transfer Agent = Registrar Others = Extension Drop Agent (Bearer) = Extesion.
+
+Not checked because governance and mapping guidance for extending DTCC agent blocks into an ISO message; the text names no element condition
+
+Types: `PartyIdentificationSD1`, `PartyIdentificationSD5`
 
 ## ProcessingStatusRule (2)
 
@@ -143,6 +199,14 @@ Not checked because depends on the original transaction that is being returned, 
 
 Types: `OriginalTransactionReference44`, `OriginalTransactionReference45`
 
+## ActivityindicatorUsageRule (1)
+
+> It is present to indicate whether any information is reported in the report or whether it is a blank report with no information present as there is nothing to report. For example, there may not be any transaction present to report, but the report needs to be done as a part of commitment.
+
+Not checked because usage guidance on when the indicator is used (to say that a report is blank on purpose); the reason for sending a blank report is not in the message data
+
+Types: `Statement78`
+
 ## AdditionalDetailsRule (1)
 
 > Unless bilaterally agreed between the sender and the receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
@@ -158,6 +222,54 @@ Types: `IntraBalance5`
 Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
 
 Types: `ProprietaryReason4`
+
+## AgentExtensionRule (1)
+
+> This block can only be used when extending elements to a particular agent block. Agent fields in DTCC model are consolidated (factored) in one sequence structure which is qualified by Agent Type. The rationale was the fact that all of the attributes for every agent type are same (name address, telephone, designated contact, etc) ISO model has separated dedicated sequences for each agent type (Issuer Agent block, Drop Agent block, etc). Although DTCC Agent naming convention differs from ISO, most of the DTCC-defined agent types have a corresponding ISO-defined agent types. With the exception of 2. When ISO message is generated and there is a corresponding ISO-defined agent block: that Agent Block details will be populated in ISO message, if there are DTCC-defined elements that need to be extended, they will be extended to that matching agent block. When ISO message is generated and there isn't a corresponding ISO-defined agent block: whole new agent sequence will be generated and extended to the root of the ISO message. Like other Agent blocks in Corporate Action Notification. Translation Rules: DTCC = ISO Event Agent = Issuer Agent Event Agent (Bearer) = Physical Securities Agent Drop Agent = Drop Agent Note: Drop Agent and Drop Agent (Bearer) will not exist on the same event Information Agent = Information Agent Solicitation Agent = Solicitation Agent Remarketing Agent = Reselling Agent Transfer Agent = Registrar Others = Extension Drop Agent (Bearer) = Extension.
+
+Not checked because governance and mapping guidance for extending DTCC agent blocks into an ISO message (which agent block is meant is not in the message data, and the text names no element condition)
+
+Types: `PartyIdentificationSD6`
+
+## AgentExtensionRule (1)
+
+> This block can only be used when extending elements to a particular agent block. Agent fields in DTCC model are consolidated (factored) in one sequence structure which is qualified by Agent Type. The rationale was the fact that all of the attributes for every agent type are same (name address, telephone, designated contact, etc) ISO model has separated dedicated sequences for each agent type (Issuer Agent block, Drop Agent block, etc). Although DTCC Agent naming convention differs from ISO, most of the DTCC-defined agent types have a corresponding ISO-defined agent types. With the exception of 2. When ISO message is generated and there is a corresponding ISO-defined agent block: that Agent Block details will be populated in ISO message, if there are DTCC-defined elements that need to be extended, they will be extended to that matching agent block. When ISO message is generated and there isn't a corresponding ISO-defined agent block: whole new agent sequence will be generated and extended to the root of the ISO message. Like other Agent blocks in Corporate Action Notification. Translation Rules: DTCC = ISO Event Agent = Issuer Agent Event Agent (Bearer) = Physical Securities Agent Drop Agent = Drop Agent Note: Drop Agent and Drop Agent (Bearer) will not exist on the same event Information Agent = Information Agent Solicitation Agent = Solicitation Agent Remarketing Agent = Reselling Agent Transfer Agent = Registrar Others = Extension Drop Agent (Bearer) = Extesion.
+
+Not checked because governance and mapping guidance for extending DTCC agent blocks into an ISO message (which agent block is meant is not in the message data, and the text names no element condition)
+
+Types: `PartyIdentificationSD2`
+
+## AggregationFullRule (1)
+
+> Aggregation information, overall, by exposure or by counterparty, should be provided in a complete report.
+
+Not checked because a recommendation ('should') about which aggregations a complete report carries; it does not say which elements, and whether a report is complete is not in the message data
+
+Types: `TripartyCollateralAndExposureReportV01`
+
+## CashFailAmountUsageRule (1)
+
+> Whenever any cash is present in the Transaction not by intent of the provider but because the provider is unable to provide eligible securities to cover the exposure, then it should be reported in Cash Fail Amount (TCFA) and not as a part of Cash Movement Block. Whenever any cash is present in the Trade as intended by provider acting as cash collateral then it should be reported in the Cash Movement block and not as Cash Fail Amount.
+
+Not checked because usage guidance on where cash is reported (cash fail amount or cash movement); the provider's intent is not in the message data, and the text names no element condition
+
+Types: `CollateralAmount16`
+
+## CashFailUsageRule (1)
+
+> Whenever any cash is present in the transaction not by intent of the provider but because the provider is unable to provide eligible securities to cover, the exposure should be reported in Cash Fail Amount (TCFA) and not as a part of Cash Movement Block. Whenever any cash is present in the trade as intended by provider acting as cash collateral then it should be reported in the Cash Movement block and not as Cash Fail Amount.
+
+Not checked because usage guidance on where cash is reported (cash fail amount or cash movement); the provider's intent is not in the message data, and the text names no element condition
+
+Types: `CollateralAmount15`
+
+## CoexistenceAmountRule (1)
+
+> During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point. In this message subset, a restricted data type was implemented to comply with this coexistence rule.
+
+Not checked because applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message); the restricted data type is what implements it
+
+Types: `AmountAndQuantityRatio3`
 
 ## CoexistenceIssuerSchemeNameRule (1)
 
@@ -199,6 +311,14 @@ Not checked because checkable, but it needs to know which Family and SubFamily c
 
 Types: `BankTransactionCodeStructure4`
 
+## MarketTypeAndIdentificationRule (1)
+
+> If MarketType is OverTheCounter (OTCO), then Identification/Description must specify a system. If MarketType is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.
+
+Not checked because the text names MarketType and Identification/MarketIdentificationCode, but this type has Type and a MarketIdentifierCode alternative (and does not say Identification is present first): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+
+Types: `MarketIdentification20`
+
 ## ObjectionActionRule (1)
 
 > External code RQOB for Request Objection can only be populated in Action/Code when Requestor has already received a response from the Responder.
@@ -215,6 +335,38 @@ Not checked because pre-agreement between the sender and the receiver is not in 
 
 Types: `RequestDetails22`
 
+## OvernightFrequencyRateFixingForFloatingOnly (1)
+
+> The Overnight Frequency Rate Fixing flag can be used only for floating rates.
+
+Not checked because the text does not say which element makes a rate floating (PricingRateAndIndex holds a Rate or a RateIndexDetails) and names a flag where the element is a choice: no meaning is guessed; to be ruled on
+
+Types: `DealTransactionDetails6`
+
+## OvernightFrequencyRateFixingForFloatingOnly (1)
+
+> The overnight frequency rate fixing flag can be used only for floating rates.
+
+Not checked because the text does not say which element makes a rate floating (PricingRateAndIndex holds a Rate or a RateIndexDetails) and names a flag where the element is a choice: no meaning is guessed; to be ruled on
+
+Types: `DealTransactionDetails5`
+
+## PlaceOfIssue1Rule (1)
+
+> Place of Issue must be specified when the address is different from the address specified for the issuer.
+
+Not checked because whether the place of issue differs from the address of the issuer needs a comparison of addresses, and the text does not say which issuer address or what makes two addresses different: no meaning is guessed
+
+Types: `Undertaking3`
+
+## PlaceOfPresentation1Rule (1)
+
+> If PlaceOfPresentation is "PRES", then one occurrence of AdditionalParty/TypeCode must be "PRES".
+
+Not checked because the text names PlaceOfPresentation and AdditionalParty/TypeCode, but this type has no PlaceOfPresentation (it has ConfirmationPartyType and PresentationDetails) and AdditionalParty has Type/Code: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+
+Types: `Undertaking3`
+
 ## ReportIdentificationRule (1)
 
 > If Long number (Exact5NumericText) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc.
@@ -230,3 +382,11 @@ Types: `MovementReport1`
 Not checked because a matter of governance (approval of a standards evaluation group), not of the message's data
 
 Types: `SupplementaryData1`
+
+## VariationMarginTextualRule (1)
+
+> If the margin amount calculation is to be shown in more details (with for example, the MarkToMarketNetted or MarkToMarketGross amounts), then it is recommended to use the element variation margin that is present at a higher level in the message.
+
+Not checked because a recommendation ('it is recommended') about using another element at a higher level of the message, with no condition on the data
+
+Types: `Margin4`
