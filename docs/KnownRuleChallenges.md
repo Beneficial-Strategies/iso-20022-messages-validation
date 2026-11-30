@@ -7,10 +7,10 @@ per group of rules with the same profile.
 The numbers are produced by `src/Validation/tools/generator/rule_coverage.py` from the specification as the ISO 20022 MCP server
 serves it (snapshot of 2026-09-04). Run it again before a release; do not edit the numbers by hand.
 
-## Scope of the first release: head, pacs and pain
+## Scope of the first release: admi, head, pacs, pain, remt and trck
 
-Every message of the business areas `head`, `pacs` and `pain`, in every version the model has (5, 98 and 116 message definitions, 219 in all),
-and every component and choice they reach: **1,112 types**. The rest of the standard follows.
+Every message of the business areas `admi`, `head`, `pacs`, `pain`, `remt` and `trck`, in every version the model has (15, 5, 98, 116, 10 and 6 message definitions, 250 in all),
+and every component and choice they reach: **1,242 types**. The rest of the standard follows.
 
 ## What is counted
 
@@ -26,25 +26,25 @@ and every component and choice they reach: **1,112 types**. The rest of the stan
 
 | | |
 |---|---:|
-| **Rules of the specification** (guidelines excluded) | **2,549** |
-| Implemented, from the specification's expression | 2,104 |
+| **Rules of the specification** (guidelines excluded) | **2,583** |
+| Implemented, from the specification's expression | 2,138 |
 | Implemented, read from the specification's prose (`translations/`) | 265 |
-| **Implemented** | **2,369 (92.9%)** |
-| Not checkable on the message: the known issues of this file | 180 (7.1%) |
+| **Implemented** | **2,403 (93.0%)** |
+| Not checkable on the message: the known issues of this file | 180 (7.0%) |
 | Still to do | 0 |
 | | |
-| Guidelines, credited to the UI layer | 468 |
-| Members checked by the type system (facets, codes, currencies), over 101 simple types | 3,241 |
-| Members checked by the validators (required, multiplicity, validator of their own) | 6,182 |
+| Guidelines, credited to the UI layer | 471 |
+| Members checked by the type system (facets, codes, currencies), over 114 simple types | 3,544 |
+| Members checked by the validators (required, multiplicity, validator of their own) | 6,613 |
 
-Run `rule_coverage.py --areas pacs,pain` for the figures; do not edit them by hand. For the whole standard (15,747 rules) the same
+Run `rule_coverage.py --areas admi,head,pacs,pain,remt,trck` for the figures; do not edit them by hand. For the whole standard (15,747 rules) the same
 script says 50.6% are implemented so far.
 
 ## The sentence for the release
 
-> Of the **2,553** rules specified in the standard for payments (head, pacs and pain), **180** cannot easily be implemented because of
-> interpretive or derivative challenges. This represents **7.1%** of the rules. The type system enforces a further 3,333 members
-> (the formats, lengths and code sets of the standard), and 468 guidelines are left to the user interface. The rules for these will
+> Of the **2,583** rules specified in the standard for payments and administration (admi, head, pacs, pain, remt and trck), **180** cannot easily be implemented because of
+> interpretive or derivative challenges. This represents **7.0%** of the rules. The type system enforces a further 3,544 members
+> (the formats, lengths and code sets of the standard), and 471 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
 
 The 180 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
