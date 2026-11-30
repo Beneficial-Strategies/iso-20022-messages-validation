@@ -1,0 +1,27 @@
+{
+ "rule": "AmountAndOrRateRule",
+ "text": "If Amount is not present, then Rate is mandatory. If Amount is present, then Rate is optional.",
+ "reading": "if Amount is absent, Rate is present (if Amount is present, Rate is optional: nothing to check)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Rate"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/Amount"
+     ]
+    ]
+   }
+  }
+ ]
+}

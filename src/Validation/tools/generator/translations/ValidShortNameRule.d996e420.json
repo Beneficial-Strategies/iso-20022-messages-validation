@@ -1,0 +1,5 @@
+{
+ "rule": "ValidShortNameRule",
+ "text": "ShortName must conform with ISO 18774.",
+ "known_issue": "conformance of the short name to ISO 18774 needs that standard's rules, which are not in the specification data or in the message"
+}

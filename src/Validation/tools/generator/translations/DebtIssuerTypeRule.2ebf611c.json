@@ -1,0 +1,28 @@
+{
+ "rule": "DebtIssuerTypeRule",
+ "text": "If ReportingAssetType is equal to value 'BOND', then DebtIssuerType must be present.",
+ "reading": "if ReportingAssetType is BOND, DebtIssuerType is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/DebtIssuerType"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportingAssetType",
+      "BOND"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{
+ "rule": "ValidISINRule",
+ "text": "ISIN code must pass checksum validation.",
+ "known_issue": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here"
+}

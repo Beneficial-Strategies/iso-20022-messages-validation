@@ -1,0 +1,27 @@
+{
+ "rule": "NextCallableDateAndCallableIndicatorRule",
+ "text": "If CallableIndicator is present, then NextCalldate must be present.",
+ "reading": "if CallableIndicator is present, NextCallableDate is present (the text writes 'NextCalldate'; Debt5 has only NextCallableDate, which the rule's name also says)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/NextCallableDate"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/CallableIndicator"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "rule": "Frequency2Rule",
+ "text": "If FrequencyType is Weekly (WEEK), then DeliveryDay must be present and may occur only once.",
+ "reading": "if FrequencyType is WEEK, there is exactly one DeliveryDay",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "CountEquals",
+      "/DeliveryDay",
+      "1"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/FrequencyType",
+      "WEEK"
+     ]
+    ]
+   }
+  }
+ ]
+}

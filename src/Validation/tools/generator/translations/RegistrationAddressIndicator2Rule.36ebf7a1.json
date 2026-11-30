@@ -1,0 +1,34 @@
+{
+ "rule": "RegistrationAddressIndicator2Rule",
+ "text": "If SecondaryOwner is present, then all occurrences of SecondaryOwner/Party/Organisation/ ModifiedPostalAddress/PostalAddress/RegistrationAddressIndicator or of SecondaryOwner/Party/IndividualPerson/ ModifiedPostalAddress/PostalAddress/RegistrationAddressIndicator must be \"false\" or \"0\" (No).",
+ "reading": "if SecondaryOwner is present, every RegistrationAddressIndicator under SecondaryOwner/Party/Organisation/ModifiedPostalAddress/PostalAddress, and every one under SecondaryOwner/Party/IndividualPerson/ModifiedPostalAddress/PostalAddress, is false",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/SecondaryOwner[*]/Party/Organisation/ModifiedPostalAddress[*]/PostalAddress/RegistrationAddressIndicator",
+      "false"
+     ],
+     [
+      "EqualToValue",
+      "/SecondaryOwner[*]/Party/IndividualPerson/ModifiedPostalAddress[*]/PostalAddress/RegistrationAddressIndicator",
+      "false"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/SecondaryOwner"
+     ]
+    ]
+   }
+  }
+ ],
+ "known_issue": "the paths of the text do not exist under SecondaryOwner of this type, or the reading does not fit it: a defect of the specification's text, no meaning is guessed"
+}

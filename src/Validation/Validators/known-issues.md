@@ -2,18 +2,34 @@
 
 # Rules of the specification that no validator checks
 
-325 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+500 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
 
-## SupplementaryDataRule (222)
+## SupplementaryDataRule (234)
 
 > The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
 
 Not checked because whether the information is about a transaction is a matter of meaning, not of the message's data
 
-Types: `BankToCustomerAccountReportV04`, `BankToCustomerAccountReportV05`, `BankToCustomerAccountReportV06`, `BankToCustomerAccountReportV07`, `BankToCustomerAccountReportV08`, `BankToCustomerAccountReportV09`, `BankToCustomerAccountReportV10`, `BankToCustomerAccountReportV11`, `BankToCustomerAccountReportV12`, `BankToCustomerAccountReportV13`, `BankToCustomerAccountReportV14`, `BankToCustomerDebitCreditNotificationV04`, `BankToCustomerDebitCreditNotificationV05`, `BankToCustomerDebitCreditNotificationV06`, `BankToCustomerDebitCreditNotificationV07`, `BankToCustomerDebitCreditNotificationV08`, `BankToCustomerDebitCreditNotificationV09`, `BankToCustomerDebitCreditNotificationV10`, `BankToCustomerDebitCreditNotificationV11`, `BankToCustomerDebitCreditNotificationV12`, `BankToCustomerDebitCreditNotificationV13`, `BankToCustomerDebitCreditNotificationV14`, `BankToCustomerStatementV04`, `BankToCustomerStatementV05`, `BankToCustomerStatementV06`, `BankToCustomerStatementV07`, `BankToCustomerStatementV08`, `BankToCustomerStatementV09`, `BankToCustomerStatementV10`, `BankToCustomerStatementV11`, `BankToCustomerStatementV12`, `BankToCustomerStatementV13`, `BankToCustomerStatementV14`, `CreditorPaymentActivationRequestStatusReportV03`, `CreditorPaymentActivationRequestStatusReportV04`, `CreditorPaymentActivationRequestStatusReportV05`, `CreditorPaymentActivationRequestStatusReportV06`, `CreditorPaymentActivationRequestStatusReportV07`, `CreditorPaymentActivationRequestStatusReportV08`, `CreditorPaymentActivationRequestStatusReportV09`, `CreditorPaymentActivationRequestStatusReportV10`, `CreditorPaymentActivationRequestStatusReportV11`, `CreditorPaymentActivationRequestStatusReportV12`, `CreditorPaymentActivationRequestV03`, `CreditorPaymentActivationRequestV04`, `CreditorPaymentActivationRequestV05`, `CreditorPaymentActivationRequestV06`, `CreditorPaymentActivationRequestV07`, `CreditorPaymentActivationRequestV08`, `CreditorPaymentActivationRequestV09`, `CreditorPaymentActivationRequestV10`, `CreditorPaymentActivationRequestV11`, `CreditorPaymentActivationRequestV12`, `CustomerCreditTransferInitiationV05`, `CustomerCreditTransferInitiationV06`, `CustomerCreditTransferInitiationV07`, `CustomerCreditTransferInitiationV08`, `CustomerCreditTransferInitiationV09`, `CustomerCreditTransferInitiationV10`, `CustomerCreditTransferInitiationV11`, `CustomerCreditTransferInitiationV12`, `CustomerCreditTransferInitiationV13`, `CustomerDirectDebitInitiationV04`, `CustomerDirectDebitInitiationV05`, `CustomerDirectDebitInitiationV06`, `CustomerDirectDebitInitiationV07`, `CustomerDirectDebitInitiationV08`, `CustomerDirectDebitInitiationV09`, `CustomerDirectDebitInitiationV10`, `CustomerDirectDebitInitiationV11`, `CustomerDirectDebitInitiationV12`, `CustomerPaymentCancellationRequestV03`, `CustomerPaymentCancellationRequestV04`, `CustomerPaymentCancellationRequestV05`, `CustomerPaymentCancellationRequestV06`, `CustomerPaymentCancellationRequestV07`, `CustomerPaymentCancellationRequestV08`, `CustomerPaymentCancellationRequestV09`, `CustomerPaymentCancellationRequestV10`, `CustomerPaymentCancellationRequestV11`, `CustomerPaymentCancellationRequestV12`, `CustomerPaymentCancellationRequestV13`, `CustomerPaymentReversalV04`, `CustomerPaymentReversalV05`, `CustomerPaymentReversalV06`, `CustomerPaymentReversalV07`, `CustomerPaymentReversalV08`, `CustomerPaymentReversalV09`, `CustomerPaymentReversalV10`, `CustomerPaymentReversalV11`, `CustomerPaymentReversalV12`, `CustomerPaymentReversalV13`, `CustomerPaymentStatusReportV05`, `CustomerPaymentStatusReportV06`, `CustomerPaymentStatusReportV07`, `CustomerPaymentStatusReportV08`, `CustomerPaymentStatusReportV09`, `CustomerPaymentStatusReportV10`, `CustomerPaymentStatusReportV11`, `CustomerPaymentStatusReportV12`, `CustomerPaymentStatusReportV13`, `CustomerPaymentStatusReportV14`, `CustomerPaymentStatusReportV15`, `FIToFICustomerCreditTransferV04`, `FIToFICustomerCreditTransferV05`, `FIToFICustomerCreditTransferV06`, `FIToFICustomerCreditTransferV07`, `FIToFICustomerCreditTransferV08`, `FIToFICustomerCreditTransferV09`, `FIToFICustomerCreditTransferV10`, `FIToFICustomerCreditTransferV11`, `FIToFICustomerCreditTransferV12`, `FIToFICustomerCreditTransferV13`, `FIToFICustomerCreditTransferV14`, `FIToFICustomerDirectDebitV04`, `FIToFICustomerDirectDebitV05`, `FIToFICustomerDirectDebitV06`, `FIToFICustomerDirectDebitV07`, `FIToFICustomerDirectDebitV08`, `FIToFICustomerDirectDebitV09`, `FIToFICustomerDirectDebitV10`, `FIToFICustomerDirectDebitV11`, `FIToFICustomerDirectDebitV12`, `FIToFIPaymentCancellationRequestV03`, `FIToFIPaymentCancellationRequestV04`, `FIToFIPaymentCancellationRequestV05`, `FIToFIPaymentCancellationRequestV06`, `FIToFIPaymentCancellationRequestV07`, `FIToFIPaymentCancellationRequestV08`, `FIToFIPaymentCancellationRequestV09`, `FIToFIPaymentCancellationRequestV10`, `FIToFIPaymentCancellationRequestV11`, `FIToFIPaymentCancellationRequestV12`, `FIToFIPaymentReversalV04`, `FIToFIPaymentReversalV05`, `FIToFIPaymentReversalV06`, `FIToFIPaymentReversalV07`, `FIToFIPaymentReversalV08`, `FIToFIPaymentReversalV09`, `FIToFIPaymentReversalV10`, `FIToFIPaymentReversalV11`, `FIToFIPaymentReversalV12`, `FIToFIPaymentReversalV13`, `FIToFIPaymentReversalV14`, `FIToFIPaymentStatusReportV05`, `FIToFIPaymentStatusReportV06`, `FIToFIPaymentStatusReportV07`, `FIToFIPaymentStatusReportV08`, `FIToFIPaymentStatusReportV09`, `FIToFIPaymentStatusReportV10`, `FIToFIPaymentStatusReportV11`, `FIToFIPaymentStatusReportV12`, `FIToFIPaymentStatusReportV13`, `FIToFIPaymentStatusReportV14`, `FIToFIPaymentStatusReportV15`, `FIToFIPaymentStatusReportV16`, `FIToFIPaymentStatusRequestV01`, `FIToFIPaymentStatusRequestV02`, `FIToFIPaymentStatusRequestV03`, `FIToFIPaymentStatusRequestV04`, `FIToFIPaymentStatusRequestV05`, `FIToFIPaymentStatusRequestV06`, `FIToFIPaymentStatusRequestV07`, `FinancialInstitutionCreditTransferV04`, `FinancialInstitutionCreditTransferV05`, `FinancialInstitutionCreditTransferV06`, `FinancialInstitutionCreditTransferV07`, `FinancialInstitutionCreditTransferV08`, `FinancialInstitutionCreditTransferV09`, `FinancialInstitutionCreditTransferV10`, `FinancialInstitutionCreditTransferV11`, `FinancialInstitutionCreditTransferV12`, `FinancialInstitutionCreditTransferV13`, `FinancialInstitutionDirectDebitV02`, `FinancialInstitutionDirectDebitV03`, `FinancialInstitutionDirectDebitV04`, `FinancialInstitutionDirectDebitV05`, `FinancialInstitutionDirectDebitV06`, `MandateAcceptanceReportV03`, `MandateAcceptanceReportV04`, `MandateAcceptanceReportV05`, `MandateAcceptanceReportV06`, `MandateAcceptanceReportV07`, `MandateAcceptanceReportV08`, `MandateAmendmentRequestV03`, `MandateAmendmentRequestV04`, `MandateAmendmentRequestV05`, `MandateAmendmentRequestV06`, `MandateAmendmentRequestV07`, `MandateAmendmentRequestV08`, `MandateCancellationRequestV03`, `MandateCancellationRequestV04`, `MandateCancellationRequestV05`, `MandateCancellationRequestV06`, `MandateCancellationRequestV07`, `MandateCancellationRequestV08`, `MandateCopyRequestV01`, `MandateCopyRequestV02`, `MandateCopyRequestV03`, `MandateCopyRequestV04`, `MandateInitiationRequestV03`, `MandateInitiationRequestV04`, `MandateInitiationRequestV05`, `MandateInitiationRequestV06`, `MandateInitiationRequestV07`, `MandateInitiationRequestV08`, `MandateSuspensionRequestV01`, `MandateSuspensionRequestV02`, `MandateSuspensionRequestV03`, `MandateSuspensionRequestV04`, `PaymentReturnV04`, `PaymentReturnV05`, `PaymentReturnV06`, `PaymentReturnV07`, `PaymentReturnV08`, `PaymentReturnV09`, `PaymentReturnV10`, `PaymentReturnV11`, `PaymentReturnV12`, `PaymentReturnV13`, `PaymentReturnV14`, `PaymentReturnV15`
+Types: `BankToCustomerAccountReportV04`, `BankToCustomerAccountReportV05`, `BankToCustomerAccountReportV06`, `BankToCustomerAccountReportV07`, `BankToCustomerAccountReportV08`, `BankToCustomerAccountReportV09`, `BankToCustomerAccountReportV10`, `BankToCustomerAccountReportV11`, `BankToCustomerAccountReportV12`, `BankToCustomerAccountReportV13`, `BankToCustomerAccountReportV14`, `BankToCustomerDebitCreditNotificationV04`, `BankToCustomerDebitCreditNotificationV05`, `BankToCustomerDebitCreditNotificationV06`, `BankToCustomerDebitCreditNotificationV07`, `BankToCustomerDebitCreditNotificationV08`, `BankToCustomerDebitCreditNotificationV09`, `BankToCustomerDebitCreditNotificationV10`, `BankToCustomerDebitCreditNotificationV11`, `BankToCustomerDebitCreditNotificationV12`, `BankToCustomerDebitCreditNotificationV13`, `BankToCustomerDebitCreditNotificationV14`, `BankToCustomerStatementV04`, `BankToCustomerStatementV05`, `BankToCustomerStatementV06`, `BankToCustomerStatementV07`, `BankToCustomerStatementV08`, `BankToCustomerStatementV09`, `BankToCustomerStatementV10`, `BankToCustomerStatementV11`, `BankToCustomerStatementV12`, `BankToCustomerStatementV13`, `BankToCustomerStatementV14`, `CreditorPaymentActivationRequestStatusReportV03`, `CreditorPaymentActivationRequestStatusReportV04`, `CreditorPaymentActivationRequestStatusReportV05`, `CreditorPaymentActivationRequestStatusReportV06`, `CreditorPaymentActivationRequestStatusReportV07`, `CreditorPaymentActivationRequestStatusReportV08`, `CreditorPaymentActivationRequestStatusReportV09`, `CreditorPaymentActivationRequestStatusReportV10`, `CreditorPaymentActivationRequestStatusReportV11`, `CreditorPaymentActivationRequestStatusReportV12`, `CreditorPaymentActivationRequestV03`, `CreditorPaymentActivationRequestV04`, `CreditorPaymentActivationRequestV05`, `CreditorPaymentActivationRequestV06`, `CreditorPaymentActivationRequestV07`, `CreditorPaymentActivationRequestV08`, `CreditorPaymentActivationRequestV09`, `CreditorPaymentActivationRequestV10`, `CreditorPaymentActivationRequestV11`, `CreditorPaymentActivationRequestV12`, `CustomerCreditTransferInitiationV05`, `CustomerCreditTransferInitiationV06`, `CustomerCreditTransferInitiationV07`, `CustomerCreditTransferInitiationV08`, `CustomerCreditTransferInitiationV09`, `CustomerCreditTransferInitiationV10`, `CustomerCreditTransferInitiationV11`, `CustomerCreditTransferInitiationV12`, `CustomerCreditTransferInitiationV13`, `CustomerDirectDebitInitiationV04`, `CustomerDirectDebitInitiationV05`, `CustomerDirectDebitInitiationV06`, `CustomerDirectDebitInitiationV07`, `CustomerDirectDebitInitiationV08`, `CustomerDirectDebitInitiationV09`, `CustomerDirectDebitInitiationV10`, `CustomerDirectDebitInitiationV11`, `CustomerDirectDebitInitiationV12`, `CustomerPaymentCancellationRequestV03`, `CustomerPaymentCancellationRequestV04`, `CustomerPaymentCancellationRequestV05`, `CustomerPaymentCancellationRequestV06`, `CustomerPaymentCancellationRequestV07`, `CustomerPaymentCancellationRequestV08`, `CustomerPaymentCancellationRequestV09`, `CustomerPaymentCancellationRequestV10`, `CustomerPaymentCancellationRequestV11`, `CustomerPaymentCancellationRequestV12`, `CustomerPaymentCancellationRequestV13`, `CustomerPaymentReversalV04`, `CustomerPaymentReversalV05`, `CustomerPaymentReversalV06`, `CustomerPaymentReversalV07`, `CustomerPaymentReversalV08`, `CustomerPaymentReversalV09`, `CustomerPaymentReversalV10`, `CustomerPaymentReversalV11`, `CustomerPaymentReversalV12`, `CustomerPaymentReversalV13`, `CustomerPaymentStatusReportV05`, `CustomerPaymentStatusReportV06`, `CustomerPaymentStatusReportV07`, `CustomerPaymentStatusReportV08`, `CustomerPaymentStatusReportV09`, `CustomerPaymentStatusReportV10`, `CustomerPaymentStatusReportV11`, `CustomerPaymentStatusReportV12`, `CustomerPaymentStatusReportV13`, `CustomerPaymentStatusReportV14`, `CustomerPaymentStatusReportV15`, `FIToFICustomerCreditTransferV04`, `FIToFICustomerCreditTransferV05`, `FIToFICustomerCreditTransferV06`, `FIToFICustomerCreditTransferV07`, `FIToFICustomerCreditTransferV08`, `FIToFICustomerCreditTransferV09`, `FIToFICustomerCreditTransferV10`, `FIToFICustomerCreditTransferV11`, `FIToFICustomerCreditTransferV12`, `FIToFICustomerCreditTransferV13`, `FIToFICustomerCreditTransferV14`, `FIToFICustomerDirectDebitV04`, `FIToFICustomerDirectDebitV05`, `FIToFICustomerDirectDebitV06`, `FIToFICustomerDirectDebitV07`, `FIToFICustomerDirectDebitV08`, `FIToFICustomerDirectDebitV09`, `FIToFICustomerDirectDebitV10`, `FIToFICustomerDirectDebitV11`, `FIToFICustomerDirectDebitV12`, `FIToFIPaymentCancellationRequestV03`, `FIToFIPaymentCancellationRequestV04`, `FIToFIPaymentCancellationRequestV05`, `FIToFIPaymentCancellationRequestV06`, `FIToFIPaymentCancellationRequestV07`, `FIToFIPaymentCancellationRequestV08`, `FIToFIPaymentCancellationRequestV09`, `FIToFIPaymentCancellationRequestV10`, `FIToFIPaymentCancellationRequestV11`, `FIToFIPaymentCancellationRequestV12`, `FIToFIPaymentReversalV04`, `FIToFIPaymentReversalV05`, `FIToFIPaymentReversalV06`, `FIToFIPaymentReversalV07`, `FIToFIPaymentReversalV08`, `FIToFIPaymentReversalV09`, `FIToFIPaymentReversalV10`, `FIToFIPaymentReversalV11`, `FIToFIPaymentReversalV12`, `FIToFIPaymentReversalV13`, `FIToFIPaymentReversalV14`, `FIToFIPaymentStatusReportV05`, `FIToFIPaymentStatusReportV06`, `FIToFIPaymentStatusReportV07`, `FIToFIPaymentStatusReportV08`, `FIToFIPaymentStatusReportV09`, `FIToFIPaymentStatusReportV10`, `FIToFIPaymentStatusReportV11`, `FIToFIPaymentStatusReportV12`, `FIToFIPaymentStatusReportV13`, `FIToFIPaymentStatusReportV14`, `FIToFIPaymentStatusReportV15`, `FIToFIPaymentStatusReportV16`, `FIToFIPaymentStatusRequestV01`, `FIToFIPaymentStatusRequestV02`, `FIToFIPaymentStatusRequestV03`, `FIToFIPaymentStatusRequestV04`, `FIToFIPaymentStatusRequestV05`, `FIToFIPaymentStatusRequestV06`, `FIToFIPaymentStatusRequestV07`, `FinancialInstitutionCreditTransferV04`, `FinancialInstitutionCreditTransferV05`, `FinancialInstitutionCreditTransferV06`, `FinancialInstitutionCreditTransferV07`, `FinancialInstitutionCreditTransferV08`, `FinancialInstitutionCreditTransferV09`, `FinancialInstitutionCreditTransferV10`, `FinancialInstitutionCreditTransferV11`, `FinancialInstitutionCreditTransferV12`, `FinancialInstitutionCreditTransferV13`, `FinancialInstitutionDirectDebitV02`, `FinancialInstitutionDirectDebitV03`, `FinancialInstitutionDirectDebitV04`, `FinancialInstitutionDirectDebitV05`, `FinancialInstitutionDirectDebitV06`, `MandateAcceptanceReportV03`, `MandateAcceptanceReportV04`, `MandateAcceptanceReportV05`, `MandateAcceptanceReportV06`, `MandateAcceptanceReportV07`, `MandateAcceptanceReportV08`, `MandateAmendmentRequestV03`, `MandateAmendmentRequestV04`, `MandateAmendmentRequestV05`, `MandateAmendmentRequestV06`, `MandateAmendmentRequestV07`, `MandateAmendmentRequestV08`, `MandateCancellationRequestV03`, `MandateCancellationRequestV04`, `MandateCancellationRequestV05`, `MandateCancellationRequestV06`, `MandateCancellationRequestV07`, `MandateCancellationRequestV08`, `MandateCopyRequestV01`, `MandateCopyRequestV02`, `MandateCopyRequestV03`, `MandateCopyRequestV04`, `MandateInitiationRequestV03`, `MandateInitiationRequestV04`, `MandateInitiationRequestV05`, `MandateInitiationRequestV06`, `MandateInitiationRequestV07`, `MandateInitiationRequestV08`, `MandateSuspensionRequestV01`, `MandateSuspensionRequestV02`, `MandateSuspensionRequestV03`, `MandateSuspensionRequestV04`, `PaymentReturnV04`, `PaymentReturnV05`, `PaymentReturnV06`, `PaymentReturnV07`, `PaymentReturnV08`, `PaymentReturnV09`, `PaymentReturnV10`, `PaymentReturnV11`, `PaymentReturnV12`, `PaymentReturnV13`, `PaymentReturnV14`, `PaymentReturnV15`, `RequestToPayCreditorEnrolmentAmendmentRequestV01`, `RequestToPayCreditorEnrolmentAmendmentRequestV02`, `RequestToPayCreditorEnrolmentCancellationRequestV01`, `RequestToPayCreditorEnrolmentCancellationRequestV02`, `RequestToPayCreditorEnrolmentStatusReportV01`, `RequestToPayCreditorEnrolmentStatusReportV02`, `RequestToPayDebtorActivationAmendmentRequestV01`, `RequestToPayDebtorActivationAmendmentRequestV02`, `RequestToPayDebtorActivationCancellationRequestV01`, `RequestToPayDebtorActivationCancellationRequestV02`, `RequestToPayDebtorActivationStatusReportV01`, `RequestToPayDebtorActivationStatusReportV02`
+
+## OneElementPresentRule (22)
+
+> At least one element must be present.
+
+Not checked because the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed
+
+Types: `CompareEnergyDeliveryAttribute1`, `ContractMatchingCriteria3`, `ContractType14`, `ContractType15`, `Counterparty45`, `EnergyDeliveryAttribute10`, `FloatingRate13`, `MarginPortfolio4`, `OptionOrSwaption10`, `OptionOrSwaption11`, `PositionSetCollateralDimensions3`, `PositionSetDimensions16`, `TradeAdditionalQueryCriteria9`, `TradeDateTimeQueryCriteria5`, `TradeDateTimeQueryCriteria6`, `TradePartyQueryCriteria6`, `TradePartyQueryCriteria7`, `TradeReportHeader4`, `TradeSecurityIdentificationQueryCriteria3`, `TradeTransaction49`, `TradeTransaction50`, `TradeTransactionIdentification24`
+
+## ValidISINRule (17)
+
+> ISIN code must pass checksum validation.
+
+Not checked because the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here
+
+Types: `CreditDefaultSwapDerivative4`, `CreditDefaultSwapDerivative6`, `SecurityInstrumentDescription17`, `SecurityInstrumentDescription9`, `TransparencyDataReport10`, `TransparencyDataReport11`, `TransparencyDataReport12`, `TransparencyDataReport13`, `TransparencyDataReport14`, `TransparencyDataReport15`, `TransparencyDataReport16`, `TransparencyDataReport17`, `TransparencyDataReport18`, `TransparencyDataReport20`, `TransparencyDataReport21`, `TransparencyDataReport22`, `VolumeCapReport2`
 
 ## OneElementPresenceRule (8)
 
@@ -31,6 +47,14 @@ Not checked because the text names OriginalItem/Amount, but this type has Origin
 
 Types: `OriginalNotificationReference11`, `OriginalNotificationReference13`, `OriginalNotificationReference15`, `OriginalNotificationReference2`, `OriginalNotificationReference3`, `OriginalNotificationReference5`, `OriginalNotificationReference7`, `OriginalNotificationReference9`
 
+## ReinvestmentPercentage1Rule (7)
+
+> Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100.
+
+Not checked because checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.
+
+Types: `InvestmentAccount39`, `InvestmentAccount49`, `InvestmentAccount50`, `InvestmentAccount61`, `InvestmentAccount62`, `InvestmentAccount73`, `InvestmentAccount74`
+
 ## EDSMessagingEligibilityRule (6)
 
 > Applies only to distribution events that may be eligible for EDS ISO 20022 messaging services. It will not be present for Redemption or Reorganisation events.
@@ -38,6 +62,38 @@ Types: `OriginalNotificationReference11`, `OriginalNotificationReference13`, `Or
 Not checked because the text does not say which elements show that the event is a distribution (or a redemption or reorganisation), so the condition is not in the message data; no meaning is guessed
 
 Types: `CorporateActionGeneralInformationSD13`, `CorporateActionGeneralInformationSD28`, `CorporateActionGeneralInformationSD33`, `CorporateActionGeneralInformationSD41`, `CorporateActionGeneralInformationSD47`, `CorporateActionGeneralInformationSD55`
+
+## ValidMICRule (6)
+
+> Where reported, market Identification code must be an active market for that reporting period.
+
+Not checked because whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
+
+Types: `TransparencyDataReport12`, `TransparencyDataReport14`, `TransparencyDataReport17`, `TransparencyDataReport18`, `TransparencyDataReport20`, `TransparencyDataReport22`
+
+## AdditionalReasonInformationRule (5)
+
+> The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+
+Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
+
+Types: `AcceptedStatusReason7`, `PendingProcessingStatusReason1`, `ProprietaryStatusAndReason5`, `ReceivedStatusReason1`, `RejectedStatusReason12`
+
+## ContractDates1Rule (5)
+
+> ContractDates/TargetGoLiveDate and ContractDates/GoLiveDate should not be used as part of an account closing process.
+
+Not checked because a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process
+
+Types: `AccountReport1`, `AccountReport15`, `AccountReport23`, `AccountReport28`, `AccountReport36`
+
+## ContractDates2Rule (5)
+
+> ContractDates/ClosingDate should not be used as part of an account opening and maintenance process.
+
+Not checked because a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process
+
+Types: `AccountReport1`, `AccountReport15`, `AccountReport23`, `AccountReport28`, `AccountReport36`
 
 ## NoAccountOwnerTransactionIdentificationRule (5)
 
@@ -62,6 +118,14 @@ Types: `ReportParameters1`, `ReportParameters3`, `ReportParameters7`, `Statement
 Not checked because depends on the original transaction that is being returned, which is not in the message
 
 Types: `OriginalTransactionReference32`, `OriginalTransactionReference36`, `OriginalTransactionReference41`, `OriginalTransactionReference44`, `OriginalTransactionReference45`
+
+## ValidMICRule (5)
+
+> Market Identification code must be an active market at the time of reporting.
+
+Not checked because whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
+
+Types: `MarketDetail2`, `TradingVenueAttributes1`, `TradingVenueAttributes2`, `TransparencyDataReport13`, `TransparencyDataReport15`
 
 ## CashAccountOwnerRule (4)
 
@@ -94,6 +158,102 @@ Types: `NetObligation1`, `NetObligation2`, `NetObligation3`, `NetObligation4`
 Not checked because the text names DBIT, which is not a value of ObligationDirection (PAYM, RECE, NONE): a mistake in the specification's text, and which value is meant (PAYM is the likely one) has to be ruled on
 
 Types: `NetObligation1`, `NetObligation2`, `NetObligation3`, `NetObligation4`
+
+## ReinvestmentPercentageRule (4)
+
+> Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100.
+
+Not checked because checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.
+
+Types: `InvestmentAccount47`, `InvestmentAccount51`, `InvestmentAccount63`, `InvestmentAccount75`
+
+## ValidMICRule (4)
+
+> Where reported, Market Identification code must be an active market for that reporting period.
+
+Not checked because whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
+
+Types: `TransparencyDataReport10`, `TransparencyDataReport11`, `TransparencyDataReport16`, `TransparencyDataReport21`
+
+## FixingCurrencyAndFixingDateRule (3)
+
+> If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward), then FixingCurrency and FixingDate must be present.
+
+Not checked because names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
+
+Types: `Trade7`, `Trade8`, `Trade9`
+
+## ForwardPointsRule (3)
+
+> If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward) or 'FORW' (Foreign Exchange Forward), then ForwardPoints must be present.
+
+Not checked because names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
+
+Types: `Trade7`, `Trade8`, `Trade9`
+
+## NewSettlementDateRule (3)
+
+> New Settlement Date is only to be used when there has been an amendment to the settlement date. For example, when there has been a currency calendar amendment or a settlement deferral event.
+
+Not checked because usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data
+
+Types: `TradeData11`, `TradeData40`, `TradeData44`
+
+## OrganisationIdentificationRule (3)
+
+> In case of conflict between the Organisation Identification and the Full Legal Name, it is recommended that the account servicer ask for clarification by means of an AdditionalInformationRequest message.
+
+Not checked because a recommendation ('it is recommended') about what the account servicer does on a conflict, with another message; not a condition on the elements
+
+Types: `Organisation14`, `Organisation34`, `Organisation44`
+
+## PriceDetailsRule (3)
+
+> If SuspendedIndicator is "true" or "1" (Yes), then PriceDetails is optional. If SuspendedIndicator is "false" or "0" (No), and if FinancialInstrumentDetails /DualFundIndicator is "false" or "0" (No), then PriceDetails must be present at least once. If SuspendedIndicator is "false" or "0" (No), and if FinancialInstrumentDetails /DualFundIndicator is "true" or "1" (Yes), then PriceDetails must be present two or more times and PriceDetails/Type must be present with the values "BIDE" and "OFFR".
+
+Not checked because one branch needs 'two or more occurrences' and 'BIDE and OFFR both present', which the vocabulary cannot say (a count is exact only): a follow-up of the area work.
+
+Types: `PriceValuation3`, `PriceValuation4`, `PriceValuation5`
+
+## SettlementSessionIdentifierRule (3)
+
+> SettlementSessionIdentifier must only be present in StatusDetails if all of the trades within the bulk status report have been generated from a single settlement session.
+
+Not checked because whether all the trades of the report were generated from a single settlement session is about how the trades came to be and is not an element; the text does not say which element of a trade identifies its session, nor that it must equal the one in StatusDetails (no meaning is guessed)
+
+Types: `ForeignExchangeTradeBulkStatusNotificationV04`, `ForeignExchangeTradeBulkStatusNotificationV05`, `ForeignExchangeTradeBulkStatusNotificationV06`
+
+## ValidDebtMaturityDateRule (3)
+
+> DebtInstrumentAttributes/MaturityDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate.
+
+Not checked because checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.
+
+Types: `SecuritiesReferenceDataReport5`, `SecuritiesReferenceDataReport6`, `SecuritiesReferenceDataReport7`
+
+## ValidDerivativeExpiryDateRule (3)
+
+> DerivativesInstrumentAttributes/ExpiryDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate.
+
+Not checked because checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.
+
+Types: `SecuritiesReferenceDataReport5`, `SecuritiesReferenceDataReport6`, `SecuritiesReferenceDataReport7`
+
+## AddressRule (2)
+
+> If ModificationScopeIndication is INSE, then at least one occurrence of Organisation/ModifiedAddress or IndividualPerson/ModifiedAddress must be present with Organisation/ModifiedAddress/ModificationScopeIndication being INSE or IndividualPerson/ModifiedAddres/ModificationScopeIndication being INSE respectively.
+
+Not checked because the paths (Organisation/ModifiedAddress, IndividualPerson/ModifiedAddres) do not say which party they belong to, and ModifiedAddres is misspelled: which elements the rule means is not said
+
+Types: `AccountParties4`, `AccountParties7`
+
+## AddressRule (2)
+
+> If ModificationScopeIndication is INSE (InsertNewDataSet), then one of the following must be present: PrincipalAccountParty/./Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) CustodianForMinor/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) SecondaryOwner/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Beneficiary/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) PowerOfAttorney/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) LegalGuardian/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) SuccessorOnDeath/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Administrator/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) OtherParty/OtherPartyDetails/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Granter/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Settlor/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) SeniorManagingOfficial/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Protector/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet).
+
+Not checked because the paths contain '.' (as in Party/./ModifiedPostalAddress), which does not name an element, so which elements the rule means is not said
+
+Types: `AccountParties16`, `AccountParties18`
 
 ## Applicant5Rule (2)
 
@@ -143,6 +303,38 @@ Not checked because applies only during the ISO 15022-20022 coexistence (a state
 
 Types: `AmountAndQuantityRatio3`, `AmountPricePerFinancialInstrumentQuantity4`
 
+## DeltaIndicatorRule (2)
+
+> If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot) or'FORW' (Foreign Exchange Forward), then DeltaIndicator must be present.
+
+Not checked because names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
+
+Types: `Trade7`, `Trade8`
+
+## EarliestExerciseDateRule (2)
+
+> If ExerciseStyle is AMER, then EarliestExerciseDate must be present.
+
+Not checked because the text requires EarliestExerciseDate, an element that the type (Option16, Option10) does not have: a defect of the specification
+
+Types: `Option10`, `Option16`
+
+## FixingCurrencyAndFixingDateRule (2)
+
+> If ForeignExchangeTradeProduct is equal to value 'NDFO', then FixingCurrency and FixingDate must be present.
+
+Not checked because names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
+
+Types: `Trade1`, `Trade2`
+
+## ForwardPointsRule (2)
+
+> If ForeignExchangeTradeProduct is equal to value 'NDFO' or 'FORW', then ForwardPoints Must be present.
+
+Not checked because names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
+
+Types: `Trade1`, `Trade2`
+
 ## Grouping1Rule (2)
 
 > If GroupHeader/Grouping is present and equals GRPD, then one and only one occurrence of PaymentInformation must be present.
@@ -175,6 +367,22 @@ Not checked because compares the ReportIdentification of the pages, which are se
 
 Types: `ReportHeader3`, `ReportHeader6`
 
+## OneElementPresentRule (2)
+
+> At least one of the 6 elements must be present.
+
+Not checked because the text does not name the six elements it means ('the 6 elements'): no reading is guessed
+
+Types: `TradeAdditionalQueryCriteria3`, `TradeAdditionalQueryCriteria6`
+
+## OptionIndicatiorRule (2)
+
+> If ForeignExchangeTradeProduct is equal to value 'SPOT', then OptionIndicator Must be present.
+
+Not checked because the text requires OptionIndicator, which Trade1 and Trade2 do not have: a defect of the specification's text
+
+Types: `Trade1`, `Trade2`
+
 ## OtherAgentRule (2)
 
 > This block can only be used to extend new agent block to ISO message. Agent fields in DTCC model are consolidated (factored) in one sequence structure which is qualified by Agent Type. The rationale was the fact that all of the attributes for every agent type are same (name address, telephone, designated contact, etc) ISO model has separated dedicated sequences for each agent type (Issuer Agent block, Drop Agent block, etc). Although DTCC Agent naming convention differs from ISO, most of the DTCC-defined agent types have a corresponding ISO-defined agent types. With the exception of 2. When ISO message is generated and there is a corresponding ISO-defined agent block: that Agent Block details will be populated in ISO message, if there are DTCC-defined elements that need to be extended, they will be extended to that matching agent block. When ISO message is generated and there isn't a corresponding ISO-defined agent block: whole new agent sequence will be generated and extended to the root of the ISO message. Like other Agent blocks in Corporate Action Notification. Translation Rules: DTCC = ISO Event Agent = Issuer Agent Event Agent (Bearer) = Physical Securities Agent Drop Agent = Drop Agent Note: Drop Agent and Drop Agent (Bearer) will not exist on the same event Information Agent = Information Agent Solicitation Agent = Solicitation Agent Remarketing Agent = Reselling Agent Transfer Agent = Registrar Others = Extension Drop Agent (Bearer) = Extesion.
@@ -182,6 +390,14 @@ Types: `ReportHeader3`, `ReportHeader6`
 Not checked because governance and mapping guidance for extending DTCC agent blocks into an ISO message; the text names no element condition
 
 Types: `PartyIdentificationSD1`, `PartyIdentificationSD5`
+
+## PriceCorrectionRepeatRule (2)
+
+> All information that was sent in a Price Report message should be repeated in the Price Report Correction message. Only price information that has been corrected should be quoted in CorrectedPriceDetails.
+
+Not checked because 'should' about what the correction repeats from the earlier Price Report message, which is another message and not in this one
+
+Types: `PriceReportCorrectionV02`, `PriceReportCorrectionV03`
 
 ## ProcessingStatusRule (2)
 
@@ -191,6 +407,62 @@ Not checked because the text names Cancellation(*)/ProcessingStatus in a type th
 
 Types: `IntraBalanceModification5`, `IntraBalanceModification7`
 
+## RegistrationAddressIndicator1Rule (2)
+
+> If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Organisation/Address/RegistrationAddressIndicator or of PrimaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be "true" or "1" (Yes).
+
+Not checked because the text names PrimaryOwner, which AccountParties6 and AccountParties5 do not have (they have PrincipalAccountParty), and paths (Organisation/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed
+
+Types: `AccountParties5`, `AccountParties6`
+
+## RegistrationAddressIndicator1Rule (2)
+
+> If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Organisation/ModifiedAddress/Address/RegistrationAddressIndicator or of PrimaryOwner/IndividualPerson/ModifiedAddress/Address/RegistrationAddressIndicator must be "true" or "1" (Yes).
+
+Not checked because the text names PrimaryOwner, which AccountParties7 and AccountParties4 do not have (they have PrincipalAccountParty), and paths (Organisation/ModifiedAddress/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed
+
+Types: `AccountParties4`, `AccountParties7`
+
+## RegistrationAddressIndicator2Rule (2)
+
+> If SecondaryOwner is present, then all occurrences of SecondaryOwner/Organisation/Address/RegistrationAddressIndicator or of SecondaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be "false" or "0" (No).
+
+Not checked because the text names paths SecondaryOwner/Organisation/Address/..., but under SecondaryOwner the type has Party first: the paths do not exist; a defect of the specification's text, no meaning is guessed
+
+Types: `AccountParties5`, `AccountParties6`
+
+## RegistrationAddressIndicator2Rule (2)
+
+> If SecondaryOwner is present, then all occurrences of SecondaryOwner/Organisation/ModifiedAddress/Address/RegistrationAddressIndicator or of SecondaryOwner/IndividualPerson/ModifiedAddress/Address/RegistrationAddressIndicator must be "false" or "0" (No).
+
+Not checked because the text names paths SecondaryOwner/Organisation/ModifiedAddress/Address/..., but under SecondaryOwner the type has Party first (and then Organisation or IndividualPerson): the paths do not exist; a defect of the specification's text, no meaning is guessed
+
+Types: `AccountParties4`, `AccountParties7`
+
+## ReinvestmentPercentage1Rule (2)
+
+> Sum of all occurrences of Reinvestment Details/Reinvestment Percentage must not be greater than 100.
+
+Not checked because checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.
+
+Types: `InvestmentAccount38`, `InvestmentAccount46`
+
+## TotalNumberTradesRule (2)
+
+> If TotalNumberTrades is not equal to 0, then Trade Information and TradingSideIdentification and CounterpartySideIdentification must be present.
+
+Not checked because the text requires 'Trade Information', which the type does not have (it has TradeDetail): a defect of the specification's text, no meaning is guessed
+
+Types: `ForeignExchangeTradeCaptureReportV01`, `ForeignExchangeTradeCaptureReportV02`
+
+## TripartyAgentIdentificationRule (2)
+
+> TripartyAgentIdentification must be present, when the transaction is performed via tri-party agent.
+
+Not checked because whether the transaction is performed via a tri-party agent is not an element of the type, so the condition cannot be checked on the message
+
+Types: `SecuredMarketTransaction3`, `SecuredMarketTransaction4`
+
 ## UnderlyingFinancialInstitutionCreditTransferRule (2)
 
 > The UnderlyingFinancialInstitutionCreditTransfer element can only be present if present in the original transaction being returned.
@@ -198,6 +470,30 @@ Types: `IntraBalanceModification5`, `IntraBalanceModification7`
 Not checked because depends on the original transaction that is being returned, which is not in the message
 
 Types: `OriginalTransactionReference44`, `OriginalTransactionReference45`
+
+## ValidCFIRule (2)
+
+> The CFI code must be a valid CFI code as defined by 10962.
+
+Not checked because validity of the CFI code against ISO 10962 needs the standard's attribute tables, which are not in the specification data or in the message
+
+Types: `SecurityInstrumentDescription17`, `SecurityInstrumentDescription9`
+
+## ValidShortNameRule (2)
+
+> ShortName must conform with ISO 18774.
+
+Not checked because conformance of the short name to ISO 18774 needs that standard's rules, which are not in the specification data or in the message
+
+Types: `SecurityInstrumentDescription17`, `SecurityInstrumentDescription9`
+
+## ValidTerminationDateRule (2)
+
+> TerminationDate cannot be a date earlier than FirstTradeDate, RequestForAdmissionDate or AdmissionApprovalDate.
+
+Not checked because checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.
+
+Types: `TradingVenueAttributes1`, `TradingVenueAttributes2`
 
 ## ActivityindicatorUsageRule (1)
 
@@ -223,6 +519,22 @@ Not checked because whether free text holds what a structured field could carry,
 
 Types: `ProprietaryReason4`
 
+## AddressRule (1)
+
+> If ModificationScopeIndication is INSE, then one of the following must be present: PrincipalAccountParty/PrimaryOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/PrimaryOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Trustee/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Trustee/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/CustodianForMinor/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/CustodianForMinor/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Nominee/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Nominee/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/JointOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/JointOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE SecondaryOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE SecondaryOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Beneficiary/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Beneficiary/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PowerOfAttorney/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PowerOfAttorney/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE LegalGuardian/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE LegalGuardian/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE SuccessorOnDeath/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE SuccessorOnDeath/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Administrator/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Administrator/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Granter/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Granter/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Settlor/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Settlor/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE OtherParty/OtherPartyDetails/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE OtherParty/OtherPartyDetails/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE.
+
+Not checked because the list names PrincipalAccountParty/CustodianForMinor, which AccountParties14's PrincipalAccountParty (AccountParties9Choice) does not have (CustodianForMinor is an element of the type itself): a defect of the specification for this type
+
+Types: `AccountParties14`
+
+## AddressRule (1)
+
+> If ModificationScopeIndication is INSE, then one of the following must be present: PrincipalAccountParty/PrimaryOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/PrimaryOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Trustee/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Trustee/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/CustodianForMinor/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/CustodianForMinor/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Nominee/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Nominee/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/JointOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/JointOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE SecondaryOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE SecondaryOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Beneficiary/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Beneficiary/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PowerOfAttorney/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PowerOfAttorney/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE LegalGuardian/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE LegalGuardian/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE SuccessorOnDeath/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE SuccessorOnDeath/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Adminstrator/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Adminstrator/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Granter/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Granter/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Settler/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Settler/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE OtherParty/OtherPartyDetails/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE OtherParty/OtherPartyDetails/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE
+
+Not checked because the list of paths names the element 'Adminstrator' (a misspelling of Administrator), which the type does not have: a defect of the specification
+
+Types: `AccountParties8`
+
 ## AgentExtensionRule (1)
 
 > This block can only be used when extending elements to a particular agent block. Agent fields in DTCC model are consolidated (factored) in one sequence structure which is qualified by Agent Type. The rationale was the fact that all of the attributes for every agent type are same (name address, telephone, designated contact, etc) ISO model has separated dedicated sequences for each agent type (Issuer Agent block, Drop Agent block, etc). Although DTCC Agent naming convention differs from ISO, most of the DTCC-defined agent types have a corresponding ISO-defined agent types. With the exception of 2. When ISO message is generated and there is a corresponding ISO-defined agent block: that Agent Block details will be populated in ISO message, if there are DTCC-defined elements that need to be extended, they will be extended to that matching agent block. When ISO message is generated and there isn't a corresponding ISO-defined agent block: whole new agent sequence will be generated and extended to the root of the ISO message. Like other Agent blocks in Corporate Action Notification. Translation Rules: DTCC = ISO Event Agent = Issuer Agent Event Agent (Bearer) = Physical Securities Agent Drop Agent = Drop Agent Note: Drop Agent and Drop Agent (Bearer) will not exist on the same event Information Agent = Information Agent Solicitation Agent = Solicitation Agent Remarketing Agent = Reselling Agent Transfer Agent = Registrar Others = Extension Drop Agent (Bearer) = Extension.
@@ -246,6 +558,22 @@ Types: `PartyIdentificationSD2`
 Not checked because a recommendation ('should') about which aggregations a complete report carries; it does not say which elements, and whether a report is complete is not in the message data
 
 Types: `TripartyCollateralAndExposureReportV01`
+
+## BasketInstrumentUniquenessRule (1)
+
+> Where an underlying instrument basket is populated, all ISINs or LEIs must be unique.
+
+Not checked because checkable (the ISINs and LEIs of the basket are distinct), but the reading vocabulary has no uniqueness operator yet: a follow-up of the area work.
+
+Types: `FinancialInstrument53`
+
+## BeneficiaryRule (1)
+
+> If CustodianForMinor is present, then at least one occurrence of Beneficiary must be present.
+
+Not checked because on AccountParties6 the text names CustodianForMinor, an element that the type does not have: a defect of the specification for this type
+
+Types: `AccountParties6`
 
 ## CashFailAmountUsageRule (1)
 
@@ -287,6 +615,30 @@ Not checked because whether the sender wants to indicate a link is not in the me
 
 Types: `TotalNumber1`
 
+## DeltaIndicatorRule (1)
+
+> If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot) or 'FORW' (Foreign Exchange Forward) , then DeltaIndicator must be present.
+
+Not checked because names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
+
+Types: `Trade9`
+
+## DeltaIndicatorRule (1)
+
+> If ForeignExchangeTradeProduct is equal to value 'SPOT' or 'FORW', then DeltaIndicator Must be present.
+
+Not checked because names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
+
+Types: `Trade1`
+
+## DeltaIndicatorRule (1)
+
+> If ForeignExchangeTradeProduct is equal to value 'SPOT'or'FORW', then DeltaIndicator Must be present.
+
+Not checked because names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
+
+Types: `Trade2`
+
 ## ExtensionRule (1)
 
 > This component may not be used without the explicit approval of the Registration Authority and without strict usage rules published by the Registration Authority.
@@ -311,6 +663,38 @@ Not checked because checkable, but it needs to know which Family and SubFamily c
 
 Types: `BankTransactionCodeStructure4`
 
+## FullSetRules (1)
+
+> If SmallSetReturnCriteria is not present then the full set of security reference data is expected.
+
+Not checked because states what the responder is expected to return when the criteria are absent (the full set of reference data), not a condition on the message's own elements
+
+Types: `SecurityQueryV01`
+
+## ISINIdentificationRule (1)
+
+> If CountryOfDomicile is AT, BE, CH, DE, ES, FR, GB, IE, IT, LU or NL then Identification\ISIN must be present.
+
+Not checked because names CountryOfDomicile and Identification/ISIN, elements that the type (FinancialInstrument20) does not have: a defect of the specification for this type
+
+Types: `FinancialInstrument20`
+
+## LiquidityHorizonRule (1)
+
+> In each iteration, the value of LiquidityHorizon must be different.
+
+Not checked because checkable only across the repetitions of the type, which the parent holds (not the type itself): the rule is the parent's.
+
+Types: `LiquidityRequiredAndAvailable1`
+
+## MarketTypeAndIdentificationRule (1)
+
+> If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.
+
+Not checked because names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence
+
+Types: `MarketIdentification88`
+
 ## MarketTypeAndIdentificationRule (1)
 
 > If MarketType is OverTheCounter (OTCO), then Identification/Description must specify a system. If MarketType is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.
@@ -319,6 +703,22 @@ Not checked because the text names MarketType and Identification/MarketIdentific
 
 Types: `MarketIdentification20`
 
+## MultiplierRule (1)
+
+> Multiplier cannot be equal to zero.
+
+Not checked because checkable (the number is not zero), but the vocabulary compares a non-code value as text, so 0, 0.0 and 0.00 would not be told apart: a numeric comparison is a follow-up of the area work.
+
+Types: `SecurityInstrumentDescription2`
+
+## NewSettlementDateRule (1)
+
+> The New Settlement Date element is only to be used when there has been an amendment to the Settlement Date. For example, when there has been a currency calendar amendment or a settlement deferral event.
+
+Not checked because usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data
+
+Types: `TradeData8`
+
 ## ObjectionActionRule (1)
 
 > External code RQOB for Request Objection can only be populated in Action/Code when Requestor has already received a response from the Responder.
@@ -326,6 +726,30 @@ Types: `MarketIdentification20`
 Not checked because depends on whether the requestor has already received a response, a fact of the exchange between the parties and not of the message
 
 Types: `InvestigationRequestAction1`
+
+## OneElementPresentRule (1)
+
+> Following Must be True /ContractType Must be present Or /Cleared Must be present Or /PortfolioCode Must be present Or /TradingVenue Must be present Or /MasterAgreementType Must be present Or /MaturityDate Must be present Or /GeneralCollateral Must be present Or /Term Must be present Or /Rates Must be present Or /ValueDateAmount Must be present Or /PriceCurrency Must be present Or /Security Must be present Or /OutstandingMarginLoanAmount Must be present Or /PrincipalAmountCurrency Must be present
+
+Not checked because the text names ValueDateAmount, OutstandingMarginLoanAmount, which LoanData134 does not have (it has OutstandingMarginLoanCurrency): a defect of the specification's text, no meaning is guessed
+
+Types: `LoanData134`
+
+## OptionIndicatorRule (1)
+
+> If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot), then OptionIndicator must be present.
+
+Not checked because the text requires OptionIndicator, which Trade8 does not have: a defect of the specification's text
+
+Types: `Trade8`
+
+## OptionIndicatorRule (1)
+
+> If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot), then OptionIndicator Must be present.
+
+Not checked because the text requires OptionIndicator, which Trade9 does not have: a defect of the specification's text
+
+Types: `Trade9`
 
 ## OtherProcessingRule (1)
 
@@ -351,6 +775,14 @@ Not checked because the text does not say which element makes a rate floating (P
 
 Types: `DealTransactionDetails5`
 
+## PartyPresenceRule (1)
+
+> If Status equals 'Completed' then RelatedPartyIdentification must be present and ResponsiblePartyIdentification must be present.
+
+Not checked because the text names RelatedPartyIdentification and ResponsiblePartyIdentification, which PartyStatus2 does not have (it has SystemPartyIdentification): a defect of the specification's text, no meaning is guessed
+
+Types: `PartyStatus2`
+
 ## PlaceOfIssue1Rule (1)
 
 > Place of Issue must be specified when the address is different from the address specified for the issuer.
@@ -367,6 +799,14 @@ Not checked because the text names PlaceOfPresentation and AdditionalParty/TypeC
 
 Types: `Undertaking3`
 
+## ReinvestmentPercentage1Rule (1)
+
+> Sum of all occurrences of Reinvestment Details/ReinvestmentPercentage must not be greater than 100.
+
+Not checked because checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.
+
+Types: `InvestmentAccount37`
+
 ## ReportIdentificationRule (1)
 
 > If Long number (Exact5NumericText) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc.
@@ -382,6 +822,30 @@ Types: `MovementReport1`
 Not checked because a matter of governance (approval of a standards evaluation group), not of the message's data
 
 Types: `SupplementaryData1`
+
+## SupplementaryDataRule (1)
+
+> The SupplementaryData building block at message level must not be used to provide any information about a benchmark. The SupplementaryData element at benchmark level should be used for that purpose.
+
+Not checked because usage guidance on what the message-level SupplementaryData must not carry (information about a benchmark); the meaning of free supplementary content is not in the message data
+
+Types: `FinancialBenchmarkReportV01`
+
+## SupplementaryDataRule (1)
+
+> The SupplementaryData building block at message level must not be used to provide any information about a party. The SupplementaryData element at party level should be used for that purpose.
+
+Not checked because usage guidance on what the message-level SupplementaryData must not carry (information about a party); the meaning of free supplementary content is not in the message data
+
+Types: `FinancialSupervisedPartyIdentityReportV01`
+
+## ValidMICRule (1)
+
+> Where populated, the market identification code must be an active market at the time of reporting.
+
+Not checked because whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
+
+Types: `VolumeCapReport1`
 
 ## VariationMarginTextualRule (1)
 

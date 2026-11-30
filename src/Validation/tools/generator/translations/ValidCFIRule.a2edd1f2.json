@@ -1,0 +1,5 @@
+{
+ "rule": "ValidCFIRule",
+ "text": "The CFI code must be a valid CFI code as defined by 10962.",
+ "known_issue": "validity of the CFI code against ISO 10962 needs the standard's attribute tables, which are not in the specification data or in the message"
+}

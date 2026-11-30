@@ -1,0 +1,27 @@
+{
+ "rule": "InstrumentDescription2Rule",
+ "text": "If InstrumentDescription is present, then InstrumentDescription/Description must be present.",
+ "reading": "if InstrumentDescription is present, InstrumentDescription/Description is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/InstrumentDescription/Description"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/InstrumentDescription"
+     ]
+    ]
+   }
+  }
+ ]
+}

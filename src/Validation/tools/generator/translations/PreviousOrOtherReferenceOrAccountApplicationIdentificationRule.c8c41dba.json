@@ -1,0 +1,26 @@
+{
+ "rule": "PreviousOrOtherReferenceOrAccountApplicationIdentificationRule",
+ "text": "At least one message element in the list (PreviousReference, OtherReference, AccountApplicationIdentification) must be present.",
+ "reading": "at least one of PreviousReference, OtherReference and AccountApplicationIdentification is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/PreviousReference"
+     ],
+     [
+      "Presence",
+      "/OtherReference"
+     ],
+     [
+      "Presence",
+      "/AccountApplicationIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

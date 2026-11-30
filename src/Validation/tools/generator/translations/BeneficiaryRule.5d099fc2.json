@@ -1,0 +1,54 @@
+{
+ "rule": "BeneficiaryRule",
+ "text": "If PrincipalAccountParty/CustodianForMinor is present, then at least one occurrence of Beneficiary must be present.",
+ "reading": "if PrincipalAccountParty/CustodianForMinor is present, at least one Beneficiary is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Beneficiary"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PrincipalAccountParty/CustodianForMinor"
+     ]
+    ]
+   }
+  }
+ ],
+ "alternatives": [
+  {
+   "reading": "if CustodianForMinor is present (it is an element of the type, not a variant of PrincipalAccountParty), at least one Beneficiary is present",
+   "rules": [
+    {
+     "must": {
+      "connector": "AND",
+      "rules": [
+       [
+        "Presence",
+        "/Beneficiary"
+       ]
+      ]
+     },
+     "when": {
+      "connector": "AND",
+      "rules": [
+       [
+        "Presence",
+        "/CustodianForMinor"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

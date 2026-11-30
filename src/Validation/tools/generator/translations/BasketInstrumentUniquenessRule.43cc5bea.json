@@ -1,0 +1,7 @@
+{
+ "rule": "BasketInstrumentUniquenessRule",
+ "text": "Where an underlying instrument basket is populated, all ISINs or LEIs must be unique.",
+ "reading": "",
+ "known_issue": "Checkable (the ISINs and LEIs of the basket are distinct), but the reading vocabulary has no uniqueness operator yet: a follow-up of the area work.",
+ "rules": []
+}

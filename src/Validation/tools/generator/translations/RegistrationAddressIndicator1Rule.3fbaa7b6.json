@@ -1,0 +1,5 @@
+{
+ "rule": "RegistrationAddressIndicator1Rule",
+ "text": "If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Organisation/Address/RegistrationAddressIndicator or of PrimaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be \"true\" or \"1\" (Yes).",
+ "known_issue": "the text names PrimaryOwner, which AccountParties6 and AccountParties5 do not have (they have PrincipalAccountParty), and paths (Organisation/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed"
+}

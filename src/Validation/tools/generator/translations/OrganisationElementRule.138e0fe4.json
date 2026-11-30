@@ -1,0 +1,54 @@
+{
+ "rule": "OrganisationElementRule",
+ "text": "One of the elements (Name, ShortName, Identification, LegalEntityIdentifier, Purpose, RegistrationCountry, RegistrationDate, PostalAddress, TypeOfOrganisation, PlaceOfListing) must be present.",
+ "reading": "at least one of the ten elements named is present ('one of' read as at least one: Name and Identification, for example, are not exclusive)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Name"
+     ],
+     [
+      "Presence",
+      "/ShortName"
+     ],
+     [
+      "Presence",
+      "/Identification"
+     ],
+     [
+      "Presence",
+      "/LegalEntityIdentifier"
+     ],
+     [
+      "Presence",
+      "/Purpose"
+     ],
+     [
+      "Presence",
+      "/RegistrationCountry"
+     ],
+     [
+      "Presence",
+      "/RegistrationDate"
+     ],
+     [
+      "Presence",
+      "/PostalAddress"
+     ],
+     [
+      "Presence",
+      "/TypeOfOrganisation"
+     ],
+     [
+      "Presence",
+      "/PlaceOfListing"
+     ]
+    ]
+   }
+  }
+ ]
+}

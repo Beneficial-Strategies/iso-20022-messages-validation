@@ -1,0 +1,29 @@
+{
+ "rule": "Frequency3Rule",
+ "text": "If FrequencyType is Monthly (MNTH), then DayOfMonth must be present and may occur only once.",
+ "reading": "if FrequencyType is MNTH, there is exactly one DayOfMonth",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "CountEquals",
+      "/DayOfMonth",
+      "1"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/FrequencyType",
+      "MNTH"
+     ]
+    ]
+   }
+  }
+ ]
+}

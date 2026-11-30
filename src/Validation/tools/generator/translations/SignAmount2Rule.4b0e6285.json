@@ -1,0 +1,28 @@
+{
+ "rule": "SignAmount2Rule",
+ "text": "Sign must only be used to express a negative value for Amount.",
+ "reading": "if Sign is present, it is false (PlusOrMinusIndicator: false is Minus), since Sign is only to express a negative value",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/Sign",
+      "false"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Sign"
+     ]
+    ]
+   }
+  }
+ ]
+}

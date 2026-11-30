@@ -1,0 +1,28 @@
+{
+ "rule": "StatusReasonRule",
+ "text": "If Status equals 'Rejected' then Reason must be present.",
+ "reading": "if Status is REJT (Rejected), Reason is present (the text writes 'Reason'; the type's element is Reason)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Reason"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/Status",
+      "REJT"
+     ]
+    ]
+   }
+  }
+ ]
+}

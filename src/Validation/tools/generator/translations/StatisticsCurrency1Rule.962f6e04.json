@@ -1,0 +1,34 @@
+{
+ "rule": "StatisticsCurrency1Rule",
+ "text": "If present, Currency in HighestPriceValue12Months, LowestPriceValue12Months, OneYearPriceChange, ThreeYearPriceChange and FiveYearPriceChange must be the same.",
+ "reading": "the currency of the Amount of each of HighestPriceValue12Months, LowestPriceValue12Months, OneYearPriceChange, ThreeYearPriceChange and FiveYearPriceChange that is present is one currency",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "SameInAll",
+      "/HighestPriceValue12Months/Amount/@Currency",
+      "/LowestPriceValue12Months/Amount/@Currency"
+     ],
+     [
+      "SameInAll",
+      "/HighestPriceValue12Months/Amount/@Currency",
+      "/OneYearPriceChange/Amount/@Currency"
+     ],
+     [
+      "SameInAll",
+      "/HighestPriceValue12Months/Amount/@Currency",
+      "/ThreeYearPriceChange/Amount/@Currency"
+     ],
+     [
+      "SameInAll",
+      "/HighestPriceValue12Months/Amount/@Currency",
+      "/FiveYearPriceChange/Amount/@Currency"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "rule": "TimeCountryLocationRule",
+ "text": "Time, Country and Location must be present together or not present at all.",
+ "reading": "Time, CountryCode and LocationCode are all present or all absent (the text writes Country and Location)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/CountryCode"
+     ],
+     [
+      "Presence",
+      "/LocationCode"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Time"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Time"
+     ],
+     [
+      "Presence",
+      "/LocationCode"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/CountryCode"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Time"
+     ],
+     [
+      "Presence",
+      "/CountryCode"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/LocationCode"
+     ]
+    ]
+   }
+  }
+ ]
+}

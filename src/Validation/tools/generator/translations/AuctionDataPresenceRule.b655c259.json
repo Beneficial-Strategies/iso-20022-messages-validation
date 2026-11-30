@@ -1,0 +1,26 @@
+{
+ "rule": "AuctionDataPresenceRule",
+ "text": "TradingPhase or IndicativeAuctionPrice or IndicativeAuctionVolume must be present.",
+ "reading": "at least one of TradingPhase, IndicativeAuctionPrice and IndicativeAuctionVolume is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/TradingPhase"
+     ],
+     [
+      "Presence",
+      "/IndicativeAuctionPrice"
+     ],
+     [
+      "Presence",
+      "/IndicativeAuctionVolume"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "rule": "LinkedReferenceOrAccountApplicationIdentificationRule",
+ "text": "Either LinkedReference or AccountApplicationIdentification must be present.",
+ "reading": "at least one of LinkedReference and AccountApplicationIdentification is present ('either ... or' read as at least one: the text does not say 'not both')",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/LinkedReference"
+     ],
+     [
+      "Presence",
+      "/AccountApplicationIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

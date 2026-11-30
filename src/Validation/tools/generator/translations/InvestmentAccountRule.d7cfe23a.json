@@ -1,0 +1,28 @@
+{
+ "rule": "InvestmentAccountRule",
+ "text": "If ConfirmationDetails/ConfirmationType/Code is ACCO (AccountOpening), then InvestmentAccount must be present.",
+ "reading": "if ConfirmationDetails/ConfirmationType/Code is ACCO, InvestmentAccount is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/InvestmentAccount"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ConfirmationDetails/ConfirmationType/Code",
+      "ACCO"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "rule": "OneElementPresentRule",
+ "text": "Following Must be True /Identification Must be present Or /ClassificationType Must be present Or /QuantityOrNominalValue Must be present Or /UnitPrice Must be present Or /MarketValue Must be present Or /Quality Must be present Or /Maturity Must be present Or /Issuer Must be present Or /Type Must be present Or /ExclusiveArrangement Must be present Or /AvailableForCollateralReuse Must be present",
+ "reading": "at least one of the 11 elements named is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Identification"
+     ],
+     [
+      "Presence",
+      "/ClassificationType"
+     ],
+     [
+      "Presence",
+      "/QuantityOrNominalValue"
+     ],
+     [
+      "Presence",
+      "/UnitPrice"
+     ],
+     [
+      "Presence",
+      "/MarketValue"
+     ],
+     [
+      "Presence",
+      "/Quality"
+     ],
+     [
+      "Presence",
+      "/Maturity"
+     ],
+     [
+      "Presence",
+      "/Issuer"
+     ],
+     [
+      "Presence",
+      "/Type"
+     ],
+     [
+      "Presence",
+      "/ExclusiveArrangement"
+     ],
+     [
+      "Presence",
+      "/AvailableForCollateralReuse"
+     ]
+    ]
+   }
+  }
+ ]
+}

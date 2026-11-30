@@ -1,0 +1,5 @@
+{
+ "rule": "TotalNumberTradesRule",
+ "text": "If TotalNumberTrades is not equal to 0, then Trade Information and TradingSideIdentification and CounterpartySideIdentification must be present.",
+ "known_issue": "the text requires 'Trade Information', which the type does not have (it has TradeDetail): a defect of the specification's text, no meaning is guessed"
+}

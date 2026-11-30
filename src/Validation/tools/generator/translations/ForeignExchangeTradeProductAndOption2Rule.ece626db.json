@@ -1,0 +1,27 @@
+{
+ "rule": "ForeignExchangeTradeProductAndOption2Rule",
+ "text": "If ForeignExchangeTradeProduct is not present, then Option must be present.",
+ "reading": "if ForeignExchangeTradeProduct is absent, Option is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Option"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/ForeignExchangeTradeProduct"
+     ]
+    ]
+   }
+  }
+ ]
+}

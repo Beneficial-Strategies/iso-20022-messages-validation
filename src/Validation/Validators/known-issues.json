@@ -1,4 +1,8 @@
 {
+ "AcceptedStatusReason7.AdditionalReasonInformationRule": {
+  "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
+  "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
+ },
  "AcceptorConfigurationContent14.OneElementPresenceRule": {
   "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
   "text": "At least one of these subelements mut be present."
@@ -6,6 +10,106 @@
  "AcceptorConfigurationContent15.OneElementPresenceRule": {
   "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
   "text": "At least one of these subelements mut be present."
+ },
+ "AccountParties14.AddressRule": {
+  "why": "the list names PrincipalAccountParty/CustodianForMinor, which AccountParties14's PrincipalAccountParty (AccountParties9Choice) does not have (CustodianForMinor is an element of the type itself): a defect of the specification for this type",
+  "text": "If ModificationScopeIndication is INSE, then one of the following must be present: PrincipalAccountParty/PrimaryOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/PrimaryOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Trustee/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Trustee/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/CustodianForMinor/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/CustodianForMinor/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Nominee/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Nominee/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/JointOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/JointOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE SecondaryOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE SecondaryOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Beneficiary/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Beneficiary/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PowerOfAttorney/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PowerOfAttorney/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE LegalGuardian/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE LegalGuardian/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE SuccessorOnDeath/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE SuccessorOnDeath/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Administrator/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Administrator/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Granter/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Granter/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Settlor/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Settlor/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE OtherParty/OtherPartyDetails/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE OtherParty/OtherPartyDetails/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE."
+ },
+ "AccountParties16.AddressRule": {
+  "why": "the paths contain '.' (as in Party/./ModifiedPostalAddress), which does not name an element, so which elements the rule means is not said",
+  "text": "If ModificationScopeIndication is INSE (InsertNewDataSet), then one of the following must be present: PrincipalAccountParty/./Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) CustodianForMinor/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) SecondaryOwner/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Beneficiary/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) PowerOfAttorney/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) LegalGuardian/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) SuccessorOnDeath/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Administrator/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) OtherParty/OtherPartyDetails/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Granter/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Settlor/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) SeniorManagingOfficial/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Protector/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet)."
+ },
+ "AccountParties18.AddressRule": {
+  "why": "the paths contain '.' (as in Party/./ModifiedPostalAddress), which does not name an element, so which elements the rule means is not said",
+  "text": "If ModificationScopeIndication is INSE (InsertNewDataSet), then one of the following must be present: PrincipalAccountParty/./Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) CustodianForMinor/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) SecondaryOwner/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Beneficiary/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) PowerOfAttorney/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) LegalGuardian/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) SuccessorOnDeath/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Administrator/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) OtherParty/OtherPartyDetails/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Granter/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Settlor/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) SeniorManagingOfficial/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Protector/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet)."
+ },
+ "AccountParties4.AddressRule": {
+  "why": "the paths (Organisation/ModifiedAddress, IndividualPerson/ModifiedAddres) do not say which party they belong to, and ModifiedAddres is misspelled: which elements the rule means is not said",
+  "text": "If ModificationScopeIndication is INSE, then at least one occurrence of Organisation/ModifiedAddress or IndividualPerson/ModifiedAddress must be present with Organisation/ModifiedAddress/ModificationScopeIndication being INSE or IndividualPerson/ModifiedAddres/ModificationScopeIndication being INSE respectively."
+ },
+ "AccountParties4.RegistrationAddressIndicator1Rule": {
+  "why": "the text names PrimaryOwner, which AccountParties7 and AccountParties4 do not have (they have PrincipalAccountParty), and paths (Organisation/ModifiedAddress/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed",
+  "text": "If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Organisation/ModifiedAddress/Address/RegistrationAddressIndicator or of PrimaryOwner/IndividualPerson/ModifiedAddress/Address/RegistrationAddressIndicator must be \"true\" or \"1\" (Yes)."
+ },
+ "AccountParties4.RegistrationAddressIndicator2Rule": {
+  "why": "the text names paths SecondaryOwner/Organisation/ModifiedAddress/Address/..., but under SecondaryOwner the type has Party first (and then Organisation or IndividualPerson): the paths do not exist; a defect of the specification's text, no meaning is guessed",
+  "text": "If SecondaryOwner is present, then all occurrences of SecondaryOwner/Organisation/ModifiedAddress/Address/RegistrationAddressIndicator or of SecondaryOwner/IndividualPerson/ModifiedAddress/Address/RegistrationAddressIndicator must be \"false\" or \"0\" (No)."
+ },
+ "AccountParties5.RegistrationAddressIndicator1Rule": {
+  "why": "the text names PrimaryOwner, which AccountParties6 and AccountParties5 do not have (they have PrincipalAccountParty), and paths (Organisation/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed",
+  "text": "If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Organisation/Address/RegistrationAddressIndicator or of PrimaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be \"true\" or \"1\" (Yes)."
+ },
+ "AccountParties5.RegistrationAddressIndicator2Rule": {
+  "why": "the text names paths SecondaryOwner/Organisation/Address/..., but under SecondaryOwner the type has Party first: the paths do not exist; a defect of the specification's text, no meaning is guessed",
+  "text": "If SecondaryOwner is present, then all occurrences of SecondaryOwner/Organisation/Address/RegistrationAddressIndicator or of SecondaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be \"false\" or \"0\" (No)."
+ },
+ "AccountParties6.BeneficiaryRule": {
+  "why": "on AccountParties6 the text names CustodianForMinor, an element that the type does not have: a defect of the specification for this type",
+  "text": "If CustodianForMinor is present, then at least one occurrence of Beneficiary must be present."
+ },
+ "AccountParties6.RegistrationAddressIndicator1Rule": {
+  "why": "the text names PrimaryOwner, which AccountParties6 and AccountParties5 do not have (they have PrincipalAccountParty), and paths (Organisation/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed",
+  "text": "If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Organisation/Address/RegistrationAddressIndicator or of PrimaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be \"true\" or \"1\" (Yes)."
+ },
+ "AccountParties6.RegistrationAddressIndicator2Rule": {
+  "why": "the text names paths SecondaryOwner/Organisation/Address/..., but under SecondaryOwner the type has Party first: the paths do not exist; a defect of the specification's text, no meaning is guessed",
+  "text": "If SecondaryOwner is present, then all occurrences of SecondaryOwner/Organisation/Address/RegistrationAddressIndicator or of SecondaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be \"false\" or \"0\" (No)."
+ },
+ "AccountParties7.AddressRule": {
+  "why": "the paths (Organisation/ModifiedAddress, IndividualPerson/ModifiedAddres) do not say which party they belong to, and ModifiedAddres is misspelled: which elements the rule means is not said",
+  "text": "If ModificationScopeIndication is INSE, then at least one occurrence of Organisation/ModifiedAddress or IndividualPerson/ModifiedAddress must be present with Organisation/ModifiedAddress/ModificationScopeIndication being INSE or IndividualPerson/ModifiedAddres/ModificationScopeIndication being INSE respectively."
+ },
+ "AccountParties7.RegistrationAddressIndicator1Rule": {
+  "why": "the text names PrimaryOwner, which AccountParties7 and AccountParties4 do not have (they have PrincipalAccountParty), and paths (Organisation/ModifiedAddress/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed",
+  "text": "If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Organisation/ModifiedAddress/Address/RegistrationAddressIndicator or of PrimaryOwner/IndividualPerson/ModifiedAddress/Address/RegistrationAddressIndicator must be \"true\" or \"1\" (Yes)."
+ },
+ "AccountParties7.RegistrationAddressIndicator2Rule": {
+  "why": "the text names paths SecondaryOwner/Organisation/ModifiedAddress/Address/..., but under SecondaryOwner the type has Party first (and then Organisation or IndividualPerson): the paths do not exist; a defect of the specification's text, no meaning is guessed",
+  "text": "If SecondaryOwner is present, then all occurrences of SecondaryOwner/Organisation/ModifiedAddress/Address/RegistrationAddressIndicator or of SecondaryOwner/IndividualPerson/ModifiedAddress/Address/RegistrationAddressIndicator must be \"false\" or \"0\" (No)."
+ },
+ "AccountParties8.AddressRule": {
+  "why": "the list of paths names the element 'Adminstrator' (a misspelling of Administrator), which the type does not have: a defect of the specification",
+  "text": "If ModificationScopeIndication is INSE, then one of the following must be present: PrincipalAccountParty/PrimaryOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/PrimaryOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Trustee/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Trustee/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/CustodianForMinor/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/CustodianForMinor/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Nominee/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Nominee/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/JointOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/JointOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE SecondaryOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE SecondaryOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Beneficiary/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Beneficiary/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PowerOfAttorney/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PowerOfAttorney/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE LegalGuardian/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE LegalGuardian/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE SuccessorOnDeath/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE SuccessorOnDeath/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Adminstrator/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Adminstrator/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Granter/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Granter/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Settler/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Settler/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE OtherParty/OtherPartyDetails/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE OtherParty/OtherPartyDetails/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE"
+ },
+ "AccountReport1.ContractDates1Rule": {
+  "why": "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process",
+  "text": "ContractDates/TargetGoLiveDate and ContractDates/GoLiveDate should not be used as part of an account closing process."
+ },
+ "AccountReport1.ContractDates2Rule": {
+  "why": "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process",
+  "text": "ContractDates/ClosingDate should not be used as part of an account opening and maintenance process."
+ },
+ "AccountReport15.ContractDates1Rule": {
+  "why": "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process",
+  "text": "ContractDates/TargetGoLiveDate and ContractDates/GoLiveDate should not be used as part of an account closing process."
+ },
+ "AccountReport15.ContractDates2Rule": {
+  "why": "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process",
+  "text": "ContractDates/ClosingDate should not be used as part of an account opening and maintenance process."
+ },
+ "AccountReport23.ContractDates1Rule": {
+  "why": "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process",
+  "text": "ContractDates/TargetGoLiveDate and ContractDates/GoLiveDate should not be used as part of an account closing process."
+ },
+ "AccountReport23.ContractDates2Rule": {
+  "why": "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process",
+  "text": "ContractDates/ClosingDate should not be used as part of an account opening and maintenance process."
+ },
+ "AccountReport28.ContractDates1Rule": {
+  "why": "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process",
+  "text": "ContractDates/TargetGoLiveDate and ContractDates/GoLiveDate should not be used as part of an account closing process."
+ },
+ "AccountReport28.ContractDates2Rule": {
+  "why": "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process",
+  "text": "ContractDates/ClosingDate should not be used as part of an account opening and maintenance process."
+ },
+ "AccountReport36.ContractDates1Rule": {
+  "why": "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process",
+  "text": "ContractDates/TargetGoLiveDate and ContractDates/GoLiveDate should not be used as part of an account closing process."
+ },
+ "AccountReport36.ContractDates2Rule": {
+  "why": "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process",
+  "text": "ContractDates/ClosingDate should not be used as part of an account opening and maintenance process."
  },
  "AmountAndQuantityRatio3.CoexistenceAmountRule": {
   "why": "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message); the restricted data type is what implements it",
@@ -175,6 +279,22 @@
   "why": "usage guidance on where cash is reported (cash fail amount or cash movement); the provider's intent is not in the message data, and the text names no element condition",
   "text": "Whenever any cash is present in the Transaction not by intent of the provider but because the provider is unable to provide eligible securities to cover the exposure, then it should be reported in Cash Fail Amount (TCFA) and not as a part of Cash Movement Block. Whenever any cash is present in the Trade as intended by provider acting as cash collateral then it should be reported in the Cash Movement block and not as Cash Fail Amount."
  },
+ "CompareEnergyDeliveryAttribute1.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "ContractMatchingCriteria3.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "ContractType14.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "ContractType15.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
  "CorporateActionGeneralInformationSD13.EDSMessagingEligibilityRule": {
   "why": "the text does not say which elements show that the event is a distribution (or a redemption or reorganisation), so the condition is not in the message data; no meaning is guessed",
   "text": "Applies only to distribution events that may be eligible for EDS ISO 20022 messaging services. It will not be present for Redemption or Reorganisation events."
@@ -198,6 +318,18 @@
  "CorporateActionGeneralInformationSD55.EDSMessagingEligibilityRule": {
   "why": "the text does not say which elements show that the event is a distribution (or a redemption or reorganisation), so the condition is not in the message data; no meaning is guessed",
   "text": "Applies only to distribution events that may be eligible for EDS ISO 20022 messaging services. It will not be present for Redemption or Reorganisation events."
+ },
+ "Counterparty45.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "CreditDefaultSwapDerivative4.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "CreditDefaultSwapDerivative6.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
  },
  "CreditTransferContext1.OneElementPresenceRule": {
   "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
@@ -507,6 +639,10 @@
   "why": "the text does not say which element makes a rate floating (PricingRateAndIndex holds a Rate or a RateIndexDetails) and names a flag where the element is a choice: no meaning is guessed; to be ruled on",
   "text": "The Overnight Frequency Rate Fixing flag can be used only for floating rates."
  },
+ "EnergyDeliveryAttribute10.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
  "Extension1.ExtensionRule": {
   "why": "a matter of governance (approval of the Registration Authority), not of the message's data",
   "text": "This component may not be used without the explicit approval of the Registration Authority and without strict usage rules published by the Registration Authority."
@@ -751,6 +887,10 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "FinancialBenchmarkReportV01.SupplementaryDataRule": {
+  "why": "usage guidance on what the message-level SupplementaryData must not carry (information about a benchmark); the meaning of free supplementary content is not in the message data",
+  "text": "The SupplementaryData building block at message level must not be used to provide any information about a benchmark. The SupplementaryData element at benchmark level should be used for that purpose."
+ },
  "FinancialInstitutionCreditTransferV04.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
@@ -810,6 +950,42 @@
  "FinancialInstitutionDirectDebitV06.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FinancialInstrument20.ISINIdentificationRule": {
+  "why": "names CountryOfDomicile and Identification/ISIN, elements that the type (FinancialInstrument20) does not have: a defect of the specification for this type",
+  "text": "If CountryOfDomicile is AT, BE, CH, DE, ES, FR, GB, IE, IT, LU or NL then Identification\\ISIN must be present."
+ },
+ "FinancialInstrument53.BasketInstrumentUniquenessRule": {
+  "why": "Checkable (the ISINs and LEIs of the basket are distinct), but the reading vocabulary has no uniqueness operator yet: a follow-up of the area work.",
+  "text": "Where an underlying instrument basket is populated, all ISINs or LEIs must be unique."
+ },
+ "FinancialSupervisedPartyIdentityReportV01.SupplementaryDataRule": {
+  "why": "usage guidance on what the message-level SupplementaryData must not carry (information about a party); the meaning of free supplementary content is not in the message data",
+  "text": "The SupplementaryData building block at message level must not be used to provide any information about a party. The SupplementaryData element at party level should be used for that purpose."
+ },
+ "FloatingRate13.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "ForeignExchangeTradeBulkStatusNotificationV04.SettlementSessionIdentifierRule": {
+  "why": "whether all the trades of the report were generated from a single settlement session is about how the trades came to be and is not an element; the text does not say which element of a trade identifies its session, nor that it must equal the one in StatusDetails (no meaning is guessed)",
+  "text": "SettlementSessionIdentifier must only be present in StatusDetails if all of the trades within the bulk status report have been generated from a single settlement session."
+ },
+ "ForeignExchangeTradeBulkStatusNotificationV05.SettlementSessionIdentifierRule": {
+  "why": "whether all the trades of the report were generated from a single settlement session is about how the trades came to be and is not an element; the text does not say which element of a trade identifies its session, nor that it must equal the one in StatusDetails (no meaning is guessed)",
+  "text": "SettlementSessionIdentifier must only be present in StatusDetails if all of the trades within the bulk status report have been generated from a single settlement session."
+ },
+ "ForeignExchangeTradeBulkStatusNotificationV06.SettlementSessionIdentifierRule": {
+  "why": "whether all the trades of the report were generated from a single settlement session is about how the trades came to be and is not an element; the text does not say which element of a trade identifies its session, nor that it must equal the one in StatusDetails (no meaning is guessed)",
+  "text": "SettlementSessionIdentifier must only be present in StatusDetails if all of the trades within the bulk status report have been generated from a single settlement session."
+ },
+ "ForeignExchangeTradeCaptureReportV01.TotalNumberTradesRule": {
+  "why": "the text requires 'Trade Information', which the type does not have (it has TradeDetail): a defect of the specification's text, no meaning is guessed",
+  "text": "If TotalNumberTrades is not equal to 0, then Trade Information and TradingSideIdentification and CounterpartySideIdentification must be present."
+ },
+ "ForeignExchangeTradeCaptureReportV02.TotalNumberTradesRule": {
+  "why": "the text requires 'Trade Information', which the type does not have (it has TradeDetail): a defect of the specification's text, no meaning is guessed",
+  "text": "If TotalNumberTrades is not equal to 0, then Trade Information and TradingSideIdentification and CounterpartySideIdentification must be present."
  },
  "GenericIdentification20.CoexistenceIssuerSchemeNameRule": {
   "why": "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names",
@@ -902,6 +1078,70 @@
  "InvestigationRequestAction1.ObjectionActionRule": {
   "why": "depends on whether the requestor has already received a response, a fact of the exchange between the parties and not of the message",
   "text": "External code RQOB for Request Objection can only be populated in Action/Code when Requestor has already received a response from the Responder."
+ },
+ "InvestmentAccount37.ReinvestmentPercentage1Rule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of Reinvestment Details/ReinvestmentPercentage must not be greater than 100."
+ },
+ "InvestmentAccount38.ReinvestmentPercentage1Rule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of Reinvestment Details/Reinvestment Percentage must not be greater than 100."
+ },
+ "InvestmentAccount39.ReinvestmentPercentage1Rule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
+ },
+ "InvestmentAccount46.ReinvestmentPercentage1Rule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of Reinvestment Details/Reinvestment Percentage must not be greater than 100."
+ },
+ "InvestmentAccount47.ReinvestmentPercentageRule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
+ },
+ "InvestmentAccount49.ReinvestmentPercentage1Rule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
+ },
+ "InvestmentAccount50.ReinvestmentPercentage1Rule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
+ },
+ "InvestmentAccount51.ReinvestmentPercentageRule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
+ },
+ "InvestmentAccount61.ReinvestmentPercentage1Rule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
+ },
+ "InvestmentAccount62.ReinvestmentPercentage1Rule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
+ },
+ "InvestmentAccount63.ReinvestmentPercentageRule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
+ },
+ "InvestmentAccount73.ReinvestmentPercentage1Rule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
+ },
+ "InvestmentAccount74.ReinvestmentPercentage1Rule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
+ },
+ "InvestmentAccount75.ReinvestmentPercentageRule": {
+  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
+  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
+ },
+ "LiquidityRequiredAndAvailable1.LiquidityHorizonRule": {
+  "why": "Checkable only across the repetitions of the type, which the parent holds (not the type itself): the rule is the parent's.",
+  "text": "In each iteration, the value of LiquidityHorizon must be different."
+ },
+ "LoanData134.OneElementPresentRule": {
+  "why": "the text names ValueDateAmount, OutstandingMarginLoanAmount, which LoanData134 does not have (it has OutstandingMarginLoanCurrency): a defect of the specification's text, no meaning is guessed",
+  "text": "Following Must be True /ContractType Must be present Or /Cleared Must be present Or /PortfolioCode Must be present Or /TradingVenue Must be present Or /MasterAgreementType Must be present Or /MaturityDate Must be present Or /GeneralCollateral Must be present Or /Term Must be present Or /Rates Must be present Or /ValueDateAmount Must be present Or /PriceCurrency Must be present Or /Security Must be present Or /OutstandingMarginLoanAmount Must be present Or /PrincipalAmountCurrency Must be present"
  },
  "MaintenanceDelegateAction10.OneElementPresenceRule": {
   "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
@@ -1043,9 +1283,21 @@
   "why": "a recommendation ('it is recommended') about using another element at a higher level of the message, with no condition on the data",
   "text": "If the margin amount calculation is to be shown in more details (with for example, the MarkToMarketNetted or MarkToMarketGross amounts), then it is recommended to use the element variation margin that is present at a higher level in the message."
  },
+ "MarginPortfolio4.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "MarketDetail2.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Market Identification code must be an active market at the time of reporting."
+ },
  "MarketIdentification20.MarketTypeAndIdentificationRule": {
   "why": "the text names MarketType and Identification/MarketIdentificationCode, but this type has Type and a MarketIdentifierCode alternative (and does not say Identification is present first): the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
   "text": "If MarketType is OverTheCounter (OTCO), then Identification/Description must specify a system. If MarketType is Exchange (EXCH), then Identification/MarketIdentificationCode must be present."
+ },
+ "MarketIdentification88.MarketTypeAndIdentificationRule": {
+  "why": "names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence",
+  "text": "If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present."
  },
  "MovementReport1.ReportIdentificationRule": {
   "why": "the type has neither the long number nor UpdateType the text names, and the rest (same on all pages, unique across reports) compares separate messages",
@@ -1082,6 +1334,34 @@
  "NetObligation4.CounterpartySettlementInstructionRule": {
   "why": "the text names DBIT, which is not a value of ObligationDirection (PAYM, RECE, NONE): a mistake in the specification's text, and which value is meant (PAYM is the likely one) has to be ruled on",
   "text": "The CounterpartySettlementInstructions must not be present when the obligation direction value is DBIT."
+ },
+ "Option10.EarliestExerciseDateRule": {
+  "why": "the text requires EarliestExerciseDate, an element that the type (Option16, Option10) does not have: a defect of the specification",
+  "text": "If ExerciseStyle is AMER, then EarliestExerciseDate must be present."
+ },
+ "Option16.EarliestExerciseDateRule": {
+  "why": "the text requires EarliestExerciseDate, an element that the type (Option16, Option10) does not have: a defect of the specification",
+  "text": "If ExerciseStyle is AMER, then EarliestExerciseDate must be present."
+ },
+ "OptionOrSwaption10.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "OptionOrSwaption11.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "Organisation14.OrganisationIdentificationRule": {
+  "why": "a recommendation ('it is recommended') about what the account servicer does on a conflict, with another message; not a condition on the elements",
+  "text": "In case of conflict between the Organisation Identification and the Full Legal Name, it is recommended that the account servicer ask for clarification by means of an AdditionalInformationRequest message."
+ },
+ "Organisation34.OrganisationIdentificationRule": {
+  "why": "a recommendation ('it is recommended') about what the account servicer does on a conflict, with another message; not a condition on the elements",
+  "text": "In case of conflict between the Organisation Identification and the Full Legal Name, it is recommended that the account servicer ask for clarification by means of an AdditionalInformationRequest message."
+ },
+ "Organisation44.OrganisationIdentificationRule": {
+  "why": "a recommendation ('it is recommended') about what the account servicer does on a conflict, with another message; not a condition on the elements",
+  "text": "In case of conflict between the Organisation Identification and the Full Legal Name, it is recommended that the account servicer ask for clarification by means of an AdditionalInformationRequest message."
  },
  "OriginalNotificationReference11.TotalAmountAndAmount2Rule": {
   "why": "the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
@@ -1159,6 +1439,10 @@
   "why": "governance and mapping guidance for extending DTCC agent blocks into an ISO message (which agent block is meant is not in the message data, and the text names no element condition)",
   "text": "This block can only be used when extending elements to a particular agent block. Agent fields in DTCC model are consolidated (factored) in one sequence structure which is qualified by Agent Type. The rationale was the fact that all of the attributes for every agent type are same (name address, telephone, designated contact, etc) ISO model has separated dedicated sequences for each agent type (Issuer Agent block, Drop Agent block, etc). Although DTCC Agent naming convention differs from ISO, most of the DTCC-defined agent types have a corresponding ISO-defined agent types. With the exception of 2. When ISO message is generated and there is a corresponding ISO-defined agent block: that Agent Block details will be populated in ISO message, if there are DTCC-defined elements that need to be extended, they will be extended to that matching agent block. When ISO message is generated and there isn't a corresponding ISO-defined agent block: whole new agent sequence will be generated and extended to the root of the ISO message. Like other Agent blocks in Corporate Action Notification. Translation Rules: DTCC = ISO Event Agent = Issuer Agent Event Agent (Bearer) = Physical Securities Agent Drop Agent = Drop Agent Note: Drop Agent and Drop Agent (Bearer) will not exist on the same event Information Agent = Information Agent Solicitation Agent = Solicitation Agent Remarketing Agent = Reselling Agent Transfer Agent = Registrar Others = Extension Drop Agent (Bearer) = Extension."
  },
+ "PartyStatus2.PartyPresenceRule": {
+  "why": "the text names RelatedPartyIdentification and ResponsiblePartyIdentification, which PartyStatus2 does not have (it has SystemPartyIdentification): a defect of the specification's text, no meaning is guessed",
+  "text": "If Status equals 'Completed' then RelatedPartyIdentification must be present and ResponsiblePartyIdentification must be present."
+ },
  "PaymentContext30.OneElementPresenceRule": {
   "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
   "text": "At least one of these subelements mut be present."
@@ -1211,7 +1495,51 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "PendingProcessingStatusReason1.AdditionalReasonInformationRule": {
+  "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
+  "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
+ },
+ "PositionSetCollateralDimensions3.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "PositionSetDimensions16.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "PriceReportCorrectionV02.PriceCorrectionRepeatRule": {
+  "why": "'should' about what the correction repeats from the earlier Price Report message, which is another message and not in this one",
+  "text": "All information that was sent in a Price Report message should be repeated in the Price Report Correction message. Only price information that has been corrected should be quoted in CorrectedPriceDetails."
+ },
+ "PriceReportCorrectionV03.PriceCorrectionRepeatRule": {
+  "why": "'should' about what the correction repeats from the earlier Price Report message, which is another message and not in this one",
+  "text": "All information that was sent in a Price Report message should be repeated in the Price Report Correction message. Only price information that has been corrected should be quoted in CorrectedPriceDetails."
+ },
+ "PriceValuation3.PriceDetailsRule": {
+  "why": "One branch needs 'two or more occurrences' and 'BIDE and OFFR both present', which the vocabulary cannot say (a count is exact only): a follow-up of the area work.",
+  "text": "If SuspendedIndicator is \"true\" or \"1\" (Yes), then PriceDetails is optional. If SuspendedIndicator is \"false\" or \"0\" (No), and if FinancialInstrumentDetails /DualFundIndicator is \"false\" or \"0\" (No), then PriceDetails must be present at least once. If SuspendedIndicator is \"false\" or \"0\" (No), and if FinancialInstrumentDetails /DualFundIndicator is \"true\" or \"1\" (Yes), then PriceDetails must be present two or more times and PriceDetails/Type must be present with the values \"BIDE\" and \"OFFR\"."
+ },
+ "PriceValuation4.PriceDetailsRule": {
+  "why": "One branch needs 'two or more occurrences' and 'BIDE and OFFR both present', which the vocabulary cannot say (a count is exact only): a follow-up of the area work.",
+  "text": "If SuspendedIndicator is \"true\" or \"1\" (Yes), then PriceDetails is optional. If SuspendedIndicator is \"false\" or \"0\" (No), and if FinancialInstrumentDetails /DualFundIndicator is \"false\" or \"0\" (No), then PriceDetails must be present at least once. If SuspendedIndicator is \"false\" or \"0\" (No), and if FinancialInstrumentDetails /DualFundIndicator is \"true\" or \"1\" (Yes), then PriceDetails must be present two or more times and PriceDetails/Type must be present with the values \"BIDE\" and \"OFFR\"."
+ },
+ "PriceValuation5.PriceDetailsRule": {
+  "why": "One branch needs 'two or more occurrences' and 'BIDE and OFFR both present', which the vocabulary cannot say (a count is exact only): a follow-up of the area work.",
+  "text": "If SuspendedIndicator is \"true\" or \"1\" (Yes), then PriceDetails is optional. If SuspendedIndicator is \"false\" or \"0\" (No), and if FinancialInstrumentDetails /DualFundIndicator is \"false\" or \"0\" (No), then PriceDetails must be present at least once. If SuspendedIndicator is \"false\" or \"0\" (No), and if FinancialInstrumentDetails /DualFundIndicator is \"true\" or \"1\" (Yes), then PriceDetails must be present two or more times and PriceDetails/Type must be present with the values \"BIDE\" and \"OFFR\"."
+ },
  "ProprietaryReason4.AdditionalReasonInforrmationRule": {
+  "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
+  "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
+ },
+ "ProprietaryStatusAndReason5.AdditionalReasonInformationRule": {
+  "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
+  "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
+ },
+ "ReceivedStatusReason1.AdditionalReasonInformationRule": {
+  "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
+  "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
+ },
+ "RejectedStatusReason12.AdditionalReasonInformationRule": {
   "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
   "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
  },
@@ -1239,6 +1567,118 @@
   "why": "pre-agreement between the sender and the receiver is not in the message data",
   "text": "If OtherProcessing is used, then its usage must be pre-agreed between the sender and the receiver."
  },
+ "RequestToPayCreditorEnrolmentAmendmentRequestV01.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "RequestToPayCreditorEnrolmentAmendmentRequestV02.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "RequestToPayCreditorEnrolmentCancellationRequestV01.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "RequestToPayCreditorEnrolmentCancellationRequestV02.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "RequestToPayCreditorEnrolmentStatusReportV01.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "RequestToPayCreditorEnrolmentStatusReportV02.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "RequestToPayDebtorActivationAmendmentRequestV01.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "RequestToPayDebtorActivationAmendmentRequestV02.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "RequestToPayDebtorActivationCancellationRequestV01.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "RequestToPayDebtorActivationCancellationRequestV02.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "RequestToPayDebtorActivationStatusReportV01.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "RequestToPayDebtorActivationStatusReportV02.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "SecuredMarketTransaction3.TripartyAgentIdentificationRule": {
+  "why": "whether the transaction is performed via a tri-party agent is not an element of the type, so the condition cannot be checked on the message",
+  "text": "TripartyAgentIdentification must be present, when the transaction is performed via tri-party agent."
+ },
+ "SecuredMarketTransaction4.TripartyAgentIdentificationRule": {
+  "why": "whether the transaction is performed via a tri-party agent is not an element of the type, so the condition cannot be checked on the message",
+  "text": "TripartyAgentIdentification must be present, when the transaction is performed via tri-party agent."
+ },
+ "SecuritiesReferenceDataReport5.ValidDebtMaturityDateRule": {
+  "why": "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.",
+  "text": "DebtInstrumentAttributes/MaturityDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate."
+ },
+ "SecuritiesReferenceDataReport5.ValidDerivativeExpiryDateRule": {
+  "why": "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.",
+  "text": "DerivativesInstrumentAttributes/ExpiryDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate."
+ },
+ "SecuritiesReferenceDataReport6.ValidDebtMaturityDateRule": {
+  "why": "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.",
+  "text": "DebtInstrumentAttributes/MaturityDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate."
+ },
+ "SecuritiesReferenceDataReport6.ValidDerivativeExpiryDateRule": {
+  "why": "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.",
+  "text": "DerivativesInstrumentAttributes/ExpiryDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate."
+ },
+ "SecuritiesReferenceDataReport7.ValidDebtMaturityDateRule": {
+  "why": "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.",
+  "text": "DebtInstrumentAttributes/MaturityDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate."
+ },
+ "SecuritiesReferenceDataReport7.ValidDerivativeExpiryDateRule": {
+  "why": "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.",
+  "text": "DerivativesInstrumentAttributes/ExpiryDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate."
+ },
+ "SecurityInstrumentDescription17.ValidCFIRule": {
+  "why": "validity of the CFI code against ISO 10962 needs the standard's attribute tables, which are not in the specification data or in the message",
+  "text": "The CFI code must be a valid CFI code as defined by 10962."
+ },
+ "SecurityInstrumentDescription17.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "SecurityInstrumentDescription17.ValidShortNameRule": {
+  "why": "conformance of the short name to ISO 18774 needs that standard's rules, which are not in the specification data or in the message",
+  "text": "ShortName must conform with ISO 18774."
+ },
+ "SecurityInstrumentDescription2.MultiplierRule": {
+  "why": "Checkable (the number is not zero), but the vocabulary compares a non-code value as text, so 0, 0.0 and 0.00 would not be told apart: a numeric comparison is a follow-up of the area work.",
+  "text": "Multiplier cannot be equal to zero."
+ },
+ "SecurityInstrumentDescription9.ValidCFIRule": {
+  "why": "validity of the CFI code against ISO 10962 needs the standard's attribute tables, which are not in the specification data or in the message",
+  "text": "The CFI code must be a valid CFI code as defined by 10962."
+ },
+ "SecurityInstrumentDescription9.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "SecurityInstrumentDescription9.ValidShortNameRule": {
+  "why": "conformance of the short name to ISO 18774 needs that standard's rules, which are not in the specification data or in the message",
+  "text": "ShortName must conform with ISO 18774."
+ },
+ "SecurityQueryV01.FullSetRules": {
+  "why": "states what the responder is expected to return when the criteria are absent (the full set of reference data), not a condition on the message's own elements",
+  "text": "If SmallSetReturnCriteria is not present then the full set of security reference data is expected."
+ },
  "Statement31.ReportNumberRule": {
   "why": "its sentences compare separate messages (the pages of a report, and reports sent one after the other): not checkable on one message",
   "text": "If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc."
@@ -1259,9 +1699,261 @@
   "why": "whether the sender wants to indicate a link is not in the message data (and on the choice NumberCount1Choice the chosen variant is that indication)",
   "text": "If the Sender wants to indicate that this instruction is linked to one or more settlement instruction, then the CurrentInstructionNumber must be specified."
  },
+ "Trade1.DeltaIndicatorRule": {
+  "why": "names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'SPOT' or 'FORW', then DeltaIndicator Must be present."
+ },
+ "Trade1.FixingCurrencyAndFixingDateRule": {
+  "why": "names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'NDFO', then FixingCurrency and FixingDate must be present."
+ },
+ "Trade1.ForwardPointsRule": {
+  "why": "names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'NDFO' or 'FORW', then ForwardPoints Must be present."
+ },
+ "Trade1.OptionIndicatiorRule": {
+  "why": "the text requires OptionIndicator, which Trade1 and Trade2 do not have: a defect of the specification's text",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'SPOT', then OptionIndicator Must be present."
+ },
+ "Trade2.DeltaIndicatorRule": {
+  "why": "names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'SPOT'or'FORW', then DeltaIndicator Must be present."
+ },
+ "Trade2.FixingCurrencyAndFixingDateRule": {
+  "why": "names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'NDFO', then FixingCurrency and FixingDate must be present."
+ },
+ "Trade2.ForwardPointsRule": {
+  "why": "names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'NDFO' or 'FORW', then ForwardPoints Must be present."
+ },
+ "Trade2.OptionIndicatiorRule": {
+  "why": "the text requires OptionIndicator, which Trade1 and Trade2 do not have: a defect of the specification's text",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'SPOT', then OptionIndicator Must be present."
+ },
+ "Trade7.DeltaIndicatorRule": {
+  "why": "names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot) or'FORW' (Foreign Exchange Forward), then DeltaIndicator must be present."
+ },
+ "Trade7.FixingCurrencyAndFixingDateRule": {
+  "why": "names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward), then FixingCurrency and FixingDate must be present."
+ },
+ "Trade7.ForwardPointsRule": {
+  "why": "names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward) or 'FORW' (Foreign Exchange Forward), then ForwardPoints must be present."
+ },
+ "Trade8.DeltaIndicatorRule": {
+  "why": "names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot) or'FORW' (Foreign Exchange Forward), then DeltaIndicator must be present."
+ },
+ "Trade8.FixingCurrencyAndFixingDateRule": {
+  "why": "names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward), then FixingCurrency and FixingDate must be present."
+ },
+ "Trade8.ForwardPointsRule": {
+  "why": "names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward) or 'FORW' (Foreign Exchange Forward), then ForwardPoints must be present."
+ },
+ "Trade8.OptionIndicatorRule": {
+  "why": "the text requires OptionIndicator, which Trade8 does not have: a defect of the specification's text",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot), then OptionIndicator must be present."
+ },
+ "Trade9.DeltaIndicatorRule": {
+  "why": "names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot) or 'FORW' (Foreign Exchange Forward) , then DeltaIndicator must be present."
+ },
+ "Trade9.FixingCurrencyAndFixingDateRule": {
+  "why": "names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward), then FixingCurrency and FixingDate must be present."
+ },
+ "Trade9.ForwardPointsRule": {
+  "why": "names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward) or 'FORW' (Foreign Exchange Forward), then ForwardPoints must be present."
+ },
+ "Trade9.OptionIndicatorRule": {
+  "why": "the text requires OptionIndicator, which Trade9 does not have: a defect of the specification's text",
+  "text": "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot), then OptionIndicator Must be present."
+ },
+ "TradeAdditionalQueryCriteria3.OneElementPresentRule": {
+  "why": "the text does not name the six elements it means ('the 6 elements'): no reading is guessed",
+  "text": "At least one of the 6 elements must be present."
+ },
+ "TradeAdditionalQueryCriteria6.OneElementPresentRule": {
+  "why": "the text does not name the six elements it means ('the 6 elements'): no reading is guessed",
+  "text": "At least one of the 6 elements must be present."
+ },
+ "TradeAdditionalQueryCriteria9.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "TradeData11.NewSettlementDateRule": {
+  "why": "usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data",
+  "text": "New Settlement Date is only to be used when there has been an amendment to the settlement date. For example, when there has been a currency calendar amendment or a settlement deferral event."
+ },
+ "TradeData40.NewSettlementDateRule": {
+  "why": "usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data",
+  "text": "New Settlement Date is only to be used when there has been an amendment to the settlement date. For example, when there has been a currency calendar amendment or a settlement deferral event."
+ },
+ "TradeData44.NewSettlementDateRule": {
+  "why": "usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data",
+  "text": "New Settlement Date is only to be used when there has been an amendment to the settlement date. For example, when there has been a currency calendar amendment or a settlement deferral event."
+ },
+ "TradeData8.NewSettlementDateRule": {
+  "why": "usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data",
+  "text": "The New Settlement Date element is only to be used when there has been an amendment to the Settlement Date. For example, when there has been a currency calendar amendment or a settlement deferral event."
+ },
+ "TradeDateTimeQueryCriteria5.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "TradeDateTimeQueryCriteria6.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "TradePartyQueryCriteria6.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "TradePartyQueryCriteria7.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "TradeReportHeader4.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "TradeSecurityIdentificationQueryCriteria3.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "TradeTransaction49.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "TradeTransaction50.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "TradeTransactionIdentification24.OneElementPresentRule": {
+  "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
+  "text": "At least one element must be present."
+ },
+ "TradingVenueAttributes1.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Market Identification code must be an active market at the time of reporting."
+ },
+ "TradingVenueAttributes1.ValidTerminationDateRule": {
+  "why": "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.",
+  "text": "TerminationDate cannot be a date earlier than FirstTradeDate, RequestForAdmissionDate or AdmissionApprovalDate."
+ },
+ "TradingVenueAttributes2.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Market Identification code must be an active market at the time of reporting."
+ },
+ "TradingVenueAttributes2.ValidTerminationDateRule": {
+  "why": "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.",
+  "text": "TerminationDate cannot be a date earlier than FirstTradeDate, RequestForAdmissionDate or AdmissionApprovalDate."
+ },
  "TransactionIdentifications24.NoAccountOwnerTransactionIdentificationRule": {
   "why": "whether a reference is available to the sender is not in the message data",
   "text": "If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF."
+ },
+ "TransparencyDataReport10.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "TransparencyDataReport10.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Where reported, Market Identification code must be an active market for that reporting period."
+ },
+ "TransparencyDataReport11.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "TransparencyDataReport11.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Where reported, Market Identification code must be an active market for that reporting period."
+ },
+ "TransparencyDataReport12.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "TransparencyDataReport12.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Where reported, market Identification code must be an active market for that reporting period."
+ },
+ "TransparencyDataReport13.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "TransparencyDataReport13.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Market Identification code must be an active market at the time of reporting."
+ },
+ "TransparencyDataReport14.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "TransparencyDataReport14.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Where reported, market Identification code must be an active market for that reporting period."
+ },
+ "TransparencyDataReport15.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "TransparencyDataReport15.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Market Identification code must be an active market at the time of reporting."
+ },
+ "TransparencyDataReport16.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "TransparencyDataReport16.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Where reported, Market Identification code must be an active market for that reporting period."
+ },
+ "TransparencyDataReport17.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "TransparencyDataReport17.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Where reported, market Identification code must be an active market for that reporting period."
+ },
+ "TransparencyDataReport18.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "TransparencyDataReport18.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Where reported, market Identification code must be an active market for that reporting period."
+ },
+ "TransparencyDataReport20.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "TransparencyDataReport20.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Where reported, market Identification code must be an active market for that reporting period."
+ },
+ "TransparencyDataReport21.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "TransparencyDataReport21.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Where reported, Market Identification code must be an active market for that reporting period."
+ },
+ "TransparencyDataReport22.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
+ },
+ "TransparencyDataReport22.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Where reported, market Identification code must be an active market for that reporting period."
  },
  "TripartyCollateralAndExposureReportV01.AggregationFullRule": {
   "why": "a recommendation ('should') about which aggregations a complete report carries; it does not say which elements, and whether a report is complete is not in the message data",
@@ -1298,5 +1990,13 @@
  "UndertakingIssuanceV01.IssuanceType3Rule": {
   "why": "the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on",
   "text": "If IssuanceType is \"CRQB\" then LocalUndertakingDetails must be present."
+ },
+ "VolumeCapReport1.ValidMICRule": {
+  "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
+  "text": "Where populated, the market identification code must be an active market at the time of reporting."
+ },
+ "VolumeCapReport2.ValidISINRule": {
+  "why": "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here",
+  "text": "ISIN code must pass checksum validation."
  }
 }

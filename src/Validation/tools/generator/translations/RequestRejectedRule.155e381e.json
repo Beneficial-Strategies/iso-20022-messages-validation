@@ -1,0 +1,53 @@
+{
+ "rule": "RequestRejectedRule",
+ "text": "If Request Rejected is \"true\" or \"1\" (Yes), then Query Reject Reason must be present. If Request Rejected is \"false\" or \"0\" (No), then Total Number Trades and Last Report Requested must be present.",
+ "reading": "if RequestRejected is true, QueryRejectReason is present; if it is false, TotalNumberTrades and LastReportRequested are present (the text writes them with spaces)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/QueryRejectReason"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/RequestRejected",
+      "true"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/TotalNumberTrades"
+     ],
+     [
+      "Presence",
+      "/LastReportRequested"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/RequestRejected",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

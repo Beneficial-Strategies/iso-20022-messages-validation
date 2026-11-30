@@ -1,0 +1,28 @@
+{
+ "rule": "ReferredPlacementAgentRule",
+ "text": "ReferredPlacementAgent may only be present if Referred is REFR (Referred).",
+ "reading": "if Referred is not REFR, ReferredPlacementAgent is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/ReferredPlacementAgent"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/Referred",
+      "REFR"
+     ]
+    ]
+   }
+  }
+ ]
+}

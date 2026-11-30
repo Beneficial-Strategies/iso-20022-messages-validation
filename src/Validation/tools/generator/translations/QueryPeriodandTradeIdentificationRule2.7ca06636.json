@@ -1,0 +1,49 @@
+{
+ "rule": "QueryPeriodandTradeIdentificationRule2",
+ "text": "If QueryByPeriod is \"false\" or \"0\" (No), then QueryTradeIdentification must be present. If QueryByPeriod is \"true\" or \"1\" (Yes), then QueryPeriod must be present.",
+ "reading": "if QueryByPeriod is false, QueryTradeIdentification is present; if it is true, QueryPeriod is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/QueryTradeIdentification"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/QueryByPeriod",
+      "false"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/QueryPeriod"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/QueryByPeriod",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

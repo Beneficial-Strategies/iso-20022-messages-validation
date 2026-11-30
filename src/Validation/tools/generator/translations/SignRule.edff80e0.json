@@ -1,0 +1,28 @@
+{
+ "rule": "SignRule",
+ "text": "When Sign is present, rate must not be zero.",
+ "reading": "if Sign is present, Rate is not zero (compared as the text '0', so a zero written with decimals is not seen)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/Rate",
+      "0"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Sign"
+     ]
+    ]
+   }
+  }
+ ]
+}

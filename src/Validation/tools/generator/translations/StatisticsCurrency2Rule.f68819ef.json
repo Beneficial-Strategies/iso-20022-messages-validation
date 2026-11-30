@@ -1,0 +1,24 @@
+{
+ "rule": "StatisticsCurrency2Rule",
+ "text": "If present, Currency in HighestPriceValue, LowestPriceValue and PriceChange must be the same.",
+ "reading": "the currency of the Amount of each of HighestPriceValue, LowestPriceValue and PriceChange that is present is one currency",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "SameInAll",
+      "/HighestPriceValue/Amount/@Currency",
+      "/LowestPriceValue/Amount/@Currency"
+     ],
+     [
+      "SameInAll",
+      "/HighestPriceValue/Amount/@Currency",
+      "/PriceChange/Amount/@Currency"
+     ]
+    ]
+   }
+  }
+ ]
+}

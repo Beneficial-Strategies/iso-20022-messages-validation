@@ -1,0 +1,5 @@
+{
+ "rule": "TripartyAgentIdentificationRule",
+ "text": "TripartyAgentIdentification must be present, when the transaction is performed via tri-party agent.",
+ "known_issue": "whether the transaction is performed via a tri-party agent is not an element of the type, so the condition cannot be checked on the message"
+}

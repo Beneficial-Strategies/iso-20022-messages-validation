@@ -1,0 +1,46 @@
+{
+ "rule": "OneElementPresentRule",
+ "text": "Following Must be True /PrincipalAmount Must be present Or /LoanValue Must be present Or /MarketValue Must be present Or /OutstandingMarginLoanAmount Must be present Or /ShortMarketValueAmount Must be present Or /MarginLoan Must be present Or /CashCollateralAmount Must be present Or /CollateralMarketValue Must be present",
+ "reading": "at least one of the 8 elements named is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/PrincipalAmount"
+     ],
+     [
+      "Presence",
+      "/LoanValue"
+     ],
+     [
+      "Presence",
+      "/MarketValue"
+     ],
+     [
+      "Presence",
+      "/OutstandingMarginLoanAmount"
+     ],
+     [
+      "Presence",
+      "/ShortMarketValueAmount"
+     ],
+     [
+      "Presence",
+      "/MarginLoan"
+     ],
+     [
+      "Presence",
+      "/CashCollateralAmount"
+     ],
+     [
+      "Presence",
+      "/CollateralMarketValue"
+     ]
+    ]
+   }
+  }
+ ]
+}
