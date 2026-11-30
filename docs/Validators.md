@@ -111,17 +111,25 @@ specification's own content checksum for that type, so that a later snapshot tha
      `removalDate` is the source of the marker; a code set that is an `IIsoExternalCode` has no such column, and a null there is not a bug.
   3. **Status newly `NOT_FOUND_IN_CURRENT_SNAPSHOT`:** the type was purged from the registry. This is the deletion trigger, for the model
      type and its validator together, after the reference-safety check the sync skills do.
-* It re-checks only types already listed. A new message family, or a version that supersedes one already listed, in an area claimed complete
-  (`pain`, `pacs`) is found by `tools/check_message_coverage_gaps.py` (Step 6 of the skill). Detection only: generating the validator is a
+* It re-checks only types already listed. A new message in `pacs` or `pain` is found by `CoverageCompletenessTests` (below); one in another
+  area claimed complete, by `tools/check_message_coverage_gaps.py` (Step 6 of the skill). Detection only: generating the validator is a
   separate, explicit decision.
 * A checksum change is also the signal to review any package built against the same message family (the saga packages).
 
 ## Coverage
 
-`CoverageCompletenessTests` walks each claimed message's model property graph by reflection (not the validators' own constructors, which
-would not show a dependency a validator forgot to declare) and cross-checks it against the registered closure from `AddIso20022Validators`.
-A message is **fully supported** only when every component, choice and open code type reachable from it has a validator wired in: there is no
-third state where it is listed while a reachable type is left unvalidated.
+`CoverageCompletenessTests` walks a message's model property graph by reflection (not the validators' own constructors, which would not show
+a dependency a validator forgot to declare) and cross-checks it against the registered closure from `AddIso20022Validators`. A message is
+**fully supported** only when every component, choice and open code type reachable from it has a validator wired in: there is no third state
+where it is listed while a reachable type is left unvalidated.
+
+* **`pacs` and `pain` are derived from the model, not listed.** Every message interface of those areas, in every version, must be fully
+  supported (`AreasDerivedFromTheModel`). A message that a snapshot sync adds to the model fails the test until its validator is generated, so
+  coverage cannot lapse unnoticed. The one allowlist, `NotYetFullySupported`, can only shrink: a message in it must still fail, and a message
+  that passes must be removed from it. It is empty.
+* **The other areas** are listed by hand in `FullySupportedMessages`, a message at a time, once its whole graph is wired.
+* `tools/check_message_coverage_gaps.py` (Step 6 of the `snapshot-sync-validator-checksums` skill) is for an area claimed in that list; it no
+  longer needs to watch `pacs` and `pain`.
 
 ## Naming and layout
 
