@@ -582,6 +582,8 @@ def emit_type(g, e, report):
         for esc in ("_", "Value"):
             if mem not in props and mem + esc in props:
                 mem += esc  # the model renames a member that has the name of its own type: SignatureChoice_, KeyExchangeInitiationValue
+        if mem not in props and mem == name and "Value" in props:
+            mem = "Value"  # a one-member component whose member has the name of the component: QueryReference.QueryReference, PriceSource.PriceSource
         if mem not in props:
             mism.append(f"{name}.{mem}: in the spec, not on the interface")
             continue

@@ -1,0 +1,28 @@
+{
+ "rule": "ActivityIndicatorNoRule",
+ "text": "If ActivityIndicator is equal to No (false or 0) then Transactions must be absent.",
+ "reading": "if ReportGeneralDetails/ActivityIndicator is false, Transactions is absent (the text names ActivityIndicator without its parent)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/Transactions"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/ActivityIndicator",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

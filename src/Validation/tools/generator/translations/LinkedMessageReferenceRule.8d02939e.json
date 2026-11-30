@@ -1,0 +1,7 @@
+{
+ "rule": "LinkedMessageReferenceRule",
+ "text": "If Reason is InvalidOrUnrecognisedReference, then LinkedMessageReference is mandatory. If Reason is not InvalidOrUnrecognisedReference, then LinkedMessageReference is optional.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "The text names LinkedMessageReference, which the type does not have (it has LinkedMessagePreviousReference, LinkedMessageOtherReference and LinkedMessageRelatedReference): a specification defect, no reading is guessed"
+}

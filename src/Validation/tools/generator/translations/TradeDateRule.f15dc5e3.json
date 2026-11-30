@@ -1,0 +1,7 @@
+{
+ "rule": "TradeDateRule",
+ "text": "If Trade Date/Time is present with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.",
+ "reading": "",
+ "known_issue": "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it",
+ "rules": []
+}

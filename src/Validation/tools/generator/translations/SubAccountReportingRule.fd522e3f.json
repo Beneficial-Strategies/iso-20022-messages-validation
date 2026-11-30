@@ -1,0 +1,38 @@
+{
+ "rule": "SubAccountReportingRule",
+ "text": "If ReportGeneralDetails/ActivityIndicator is TRUE (Yes) and ReportGeneralDetails/SubAccountIndicator is TRUE (YES), then Balances/SubAccountDetails must be present and Balances/BalanceForAccount must be absent.",
+ "reading": "if ActivityIndicator and SubAccountIndicator are both true, every Balances item has SubAccountDetails and no BalanceForAccount",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/SubAccountDetails"
+     ],
+     [
+      "Absence",
+      "/BalanceForAccount"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/ActivityIndicator",
+      "true"
+     ],
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/SubAccountIndicator",
+      "true"
+     ]
+    ]
+   },
+   "each": "/Balances"
+  }
+ ]
+}

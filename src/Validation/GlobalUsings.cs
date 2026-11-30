@@ -6,6 +6,7 @@ global using BeneficialStrategies.Iso20022.remt;
 global using BeneficialStrategies.Iso20022.trck;
 global using BeneficialStrategies.Iso20022.camt;
 global using BeneficialStrategies.Iso20022.setr;
+global using BeneficialStrategies.Iso20022.semt;
 global using BeneficialStrategies.Iso20022.tsmt;
 global using BeneficialStrategies.Iso20022.auth;
 global using BeneficialStrategies.Iso20022.acmt;

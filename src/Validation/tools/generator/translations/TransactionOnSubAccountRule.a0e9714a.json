@@ -1,0 +1,7 @@
+{
+ "rule": "TransactionOnSubAccountRule",
+ "text": "If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either TransactionOnAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnAccount and SubAccountDetails are not allowed.",
+ "reading": "",
+ "known_issue": "the text is that of another type: it names StatementGeneralDetails/ActivityIndicator, TransactionOnAccount and SubAccountDetails, which SubAccountIdentification4 does not have (it has Identification, ActivityIndicator and TransactionOnSubAccount): a defect of the specification, not guessed",
+ "rules": []
+}

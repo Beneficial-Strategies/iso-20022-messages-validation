@@ -1,0 +1,28 @@
+{
+ "rule": "ActivityIndicatorYesRule",
+ "text": "If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then Cancellations must be present.",
+ "reading": "if ReportGeneralDetails/ActivityIndicator is true, Cancellations is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Cancellations"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/ActivityIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

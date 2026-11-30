@@ -1,0 +1,7 @@
+{
+ "rule": "QueryTypeAndStatusReasonRule",
+ "text": "If QueryType is equal to Status (STTS) or StatusPeriod (STPD) then Transactions(*)/StatusReaon must be present.",
+ "reading": "",
+ "known_issue": "the text names the element 'StatusReaon' (a misspelling), which the message does not have: a defect of the specification, not guessed",
+ "rules": []
+}

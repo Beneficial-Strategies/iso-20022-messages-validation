@@ -1,0 +1,28 @@
+{
+ "rule": "ActivityAndBalanceForSubAccount2Rule",
+ "text": "If the ActivityIndicator is \"false\" (No), then BalanceForSubAccount must be absent.",
+ "reading": "if ActivityIndicator is false, BalanceForSubAccount is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/BalanceForSubAccount"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ActivityIndicator",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

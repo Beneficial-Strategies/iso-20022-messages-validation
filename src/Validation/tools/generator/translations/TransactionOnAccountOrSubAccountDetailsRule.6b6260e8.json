@@ -1,0 +1,57 @@
+{
+ "rule": "TransactionOnAccountOrSubAccountDetailsRule",
+ "text": "If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either TransactionOnAccount or SubAccountDetails is mandatory. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnAccount and SubAccountDetails are not allowed.",
+ "reading": "if ActivityIndicator is true, TransactionOnAccount or SubAccountDetails is present (at least one); if it is false, neither is",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/TransactionOnAccount"
+     ],
+     [
+      "Presence",
+      "/SubAccountDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/StatementGeneralDetails/ActivityIndicator",
+      "true"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/TransactionOnAccount"
+     ],
+     [
+      "Absence",
+      "/SubAccountDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/StatementGeneralDetails/ActivityIndicator",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

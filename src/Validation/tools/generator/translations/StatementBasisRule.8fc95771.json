@@ -1,0 +1,7 @@
+{
+ "rule": "StatementBasisRule",
+ "text": "If StatementBasis is used, then the statement requested must be a SecuritiesBalanceAccountingReport or a SecuritiesBalanceCustodyReport.",
+ "reading": "",
+ "known_issue": "depends on which statement is requested (a SecuritiesBalanceAccountingReport or a SecuritiesBalanceCustodyReport), which is the kind of message and not an element of this type",
+ "rules": []
+}

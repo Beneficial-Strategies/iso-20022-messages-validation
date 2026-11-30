@@ -1,0 +1,7 @@
+{
+ "rule": "PendingToFailingRule",
+ "text": "A pending transaction (PEND) becomes a failing transaction (PENF) on the settlement date instructed in the message, during the end of day reporting.",
+ "reading": "",
+ "known_issue": "describes how a status changes over time (PEND becomes PENF on the settlement date, in end of day reporting): a process of the reporting service, not a constraint on the message data",
+ "rules": []
+}

@@ -1,0 +1,28 @@
+{
+ "rule": "Party1Rule",
+ "text": "If PlaceSafekeeping is not SHHE, then Party is mandatory. If PlaceSafekeeping is SHHE, then Party is optional.",
+ "reading": "if PlaceSafekeeping is not SHHE, Party is present; if it is SHHE, Party is optional (nothing to check)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Party"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/PlaceSafekeeping",
+      "SHHE"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "AllegementStatusRule",
+ "text": "Unless bilaterally agreed between the Sender and Receiver, if AllegementStatus is present, then the statement must be a delta statement (UpdateType: Delta). In a complete statement (UpdateType: Complete), a removed or cancelled allegement must not be reported.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "The text names AllegementStatus, which the type does not have, and UpdateType, which is not in the type either (a specification defect: no reading is guessed); it also depends on a bilateral agreement and on whether an allegement was removed or cancelled, which is not in the message data"
+}

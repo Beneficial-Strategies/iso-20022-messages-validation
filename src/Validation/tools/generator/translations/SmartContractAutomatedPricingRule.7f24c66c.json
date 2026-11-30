@@ -1,0 +1,7 @@
+{
+ "rule": "SmartContractAutomatedPricingRule",
+ "text": "When Type/Code does not equal SmartContractAutomatedPricingSystem (SCAS) then Identification/Description length must be maximum 35 characters.",
+ "reading": "",
+ "known_issue": "Checkable (Identification/Description is at most 35 characters when Type/Code is not SCAS), but the reading vocabulary has no length operator: a follow-up of the area work.",
+ "rules": []
+}
