@@ -1,0 +1,7 @@
+{
+ "rule": "TradeDateTimeUTCRule",
+ "text": "If Trade Date/Time is present with a time or a time + UTC indicator, then it must be the local time of the place of trade, for example, of the stock exchange, or of the selling broker for OTC.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Says that the time must be the local time of the place of trade: depends on meaning and on external information (the place of trade)."
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "AdditionalDetailsRule",
+ "text": "Unless bilaterally agreed between the Sender and Receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Depends on the meaning of the free text (whether it holds information that can be provided in a structured field) and on a bilateral agreement between Sender and Receiver: not checkable on the message."
+}

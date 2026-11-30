@@ -1,0 +1,7 @@
+{
+ "rule": "InvestorCapacityRule",
+ "text": "If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed.",
+ "reading": "",
+ "known_issue": "the use of the codes of InvestorCapacity must be bilaterally agreed: an agreement is not in the message data (usage guidance)",
+ "rules": []
+}

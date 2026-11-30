@@ -1,0 +1,47 @@
+{
+ "rule": "ISARule",
+ "text": "If any occurrence of ProductTransfer/Portfolio/ISA or ProductTransfer/Portfolio/Portfolio is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If any occurrence of ProductTransfer/Portfolio/ISA or ProductTransfer/Portfolio/Portfolio is present then the elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed.",
+ "reading": "if ProductTransferAndReference/ProductTransfer/Portfolio/ISA or .../Portfolio/Portfolio is present, SecondaryIndividualInvestor and OtherIndividualInvestor and the three corporate investors are absent (the text's ProductTransfer is nested in ProductTransferAndReference in this type)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/SecondaryIndividualInvestor"
+     ],
+     [
+      "Absence",
+      "/OtherIndividualInvestor"
+     ],
+     [
+      "Absence",
+      "/PrimaryCorporateInvestor"
+     ],
+     [
+      "Absence",
+      "/SecondaryCorporateInvestor"
+     ],
+     [
+      "Absence",
+      "/OtherCorporateInvestor"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/ProductTransferAndReference/ProductTransfer/Portfolio/ISA"
+     ],
+     [
+      "Presence",
+      "/ProductTransferAndReference/ProductTransfer/Portfolio/Portfolio"
+     ]
+    ]
+   }
+  }
+ ]
+}

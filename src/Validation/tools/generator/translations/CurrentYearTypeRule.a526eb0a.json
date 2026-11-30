@@ -1,0 +1,31 @@
+{
+ "rule": "CurrentYearTypeRule",
+ "text": "If CurrentYearType or ExtendedCurrentYearType is not present, then PreviousYears is mandatory. If CurrentYearType or ExtendedCurrentYearType is present then PreviousYears is optional.",
+ "reading": "if neither CurrentYearType nor ExtendedCurrentYearType is present, PreviousYears is present ('is not present' of the two read as neither of them; the second sentence says optional, nothing to check)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PreviousYears"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/CurrentYearType"
+     ],
+     [
+      "Absence",
+      "/ExtendedCurrentYearType"
+     ]
+    ]
+   }
+  }
+ ]
+}

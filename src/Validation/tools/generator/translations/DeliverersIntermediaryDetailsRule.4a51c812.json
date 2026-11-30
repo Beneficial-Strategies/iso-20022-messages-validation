@@ -1,0 +1,28 @@
+{
+ "rule": "DeliverersIntermediaryDetailsRule",
+ "text": "If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersIntermediaryDetails is not allowed.",
+ "reading": "if PhysicalTransferDetails is present, SettlementPartiesDetails/DeliverersIntermediaryDetails is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/SettlementPartiesDetails/DeliverersIntermediaryDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PhysicalTransferDetails"
+     ]
+    ]
+   }
+  }
+ ],
+ "known_issue": "on DeliverInformation16, DeliverInformation17, DeliverInformation18, DeliverInformation19 the text names an element or path that the type does not have (IDeliveringPartiesAndAccount13 has no member DeliverersIntermediaryDetails; IDeliveringPartiesAndAccount17 has no member DeliverersIntermediaryDetails): a defect of the specification for these types, whose meaning is not guessed"
+}

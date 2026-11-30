@@ -1,0 +1,7 @@
+{
+ "rule": "RelatedReferenceRule",
+ "text": "If RelatedReference/MessageName is present, it must contain 540 or 542 or must start with sese.002, sese.006 or sese.009 and the RelatedReference/Reference must contain the reference of a message in this list.",
+ "reading": "",
+ "known_issue": "Checkable in part (MessageName contains 540 or 542, or starts with the given message identifiers), but the reading vocabulary has no text contains or starts-with; and Reference must hold a reference of another message (the Application Header or a message in the list), which is not in this message: a follow-up of the area work.",
+ "rules": []
+}

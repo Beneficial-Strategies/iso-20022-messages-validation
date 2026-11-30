@@ -1,0 +1,27 @@
+{
+ "rule": "ReceiversCustodianDetailsRule",
+ "text": "If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversCustodianDetails is not allowed.",
+ "reading": "if PhysicalTransferDetails is present, SettlementPartiesDetails/ReceiversCustodianDetails is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/SettlementPartiesDetails/ReceiversCustodianDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PhysicalTransferDetails"
+     ]
+    ]
+   }
+  }
+ ]
+}

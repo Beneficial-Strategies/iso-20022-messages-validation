@@ -1,0 +1,7 @@
+{
+ "rule": "SingleAndMultipleTransferConfirmationReferencesGuideline1",
+ "text": "TransferConfirmationReference may each be repeated across multiple instances of the TransferDetails component where the executing party allocates a common reference to several transfers that are being confirmed in the same message.",
+ "reading": "",
+ "known_issue": "a guideline that gives permission (a reference may be repeated across TransferDetails): it forbids nothing, so there is nothing to check",
+ "rules": []
+}

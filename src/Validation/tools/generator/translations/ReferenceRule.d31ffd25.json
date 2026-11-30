@@ -1,0 +1,7 @@
+{
+ "rule": "ReferenceRule",
+ "text": "The reference used to identify the transaction must be in line with the identification available for the status advice requested by the SecuritiesTransactionStatusQuery. For example, a SecuritiesTransactionStatusQuery must not request a SecuritiesSettlementTransactionStatusAdvice using a CorporateActionEventIdentification.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Compares the identification of the transaction with that of the status advice requested by another message (the SecuritiesTransactionStatusQuery): a rule about other messages, not checkable."
+}

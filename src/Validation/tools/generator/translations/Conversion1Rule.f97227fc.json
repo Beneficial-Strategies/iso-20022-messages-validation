@@ -1,0 +1,28 @@
+{
+ "rule": "Conversion1Rule",
+ "text": "If TransferType/Code/CONV is present, then Conversion must be present.",
+ "reading": "if TransferType is the code CONV, Conversion is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Conversion"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/TransferType/Code",
+      "CONV"
+     ]
+    ]
+   }
+  }
+ ]
+}

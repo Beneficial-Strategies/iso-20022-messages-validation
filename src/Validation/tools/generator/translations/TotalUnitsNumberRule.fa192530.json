@@ -1,0 +1,7 @@
+{
+ "rule": "TotalUnitsNumberRule",
+ "text": "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber else PortfolioTransferOutRate must be present.",
+ "reading": "",
+ "known_issue": "names TotalUnitsNumber and PortfolioTransferOutRate, neither of which is a member of this type (it has Quantity and UnitsDetails), and UnitsDetails/UnitsNumber is not an element of it either: no reading is guessed, a mistake in the specification's text for this type",
+ "rules": []
+}

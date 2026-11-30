@@ -1,0 +1,28 @@
+{
+ "rule": "BeneficiaryDetailsRule",
+ "text": "If RecipientOfDrawdownIndicator is \"false\" or \"0\" (No), then BeneficiaryDetails is not allowed.",
+ "reading": "if RecipientOfDrawdownIndicator is false, BeneficiaryDetails is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/BeneficiaryDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/RecipientOfDrawdownIndicator",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

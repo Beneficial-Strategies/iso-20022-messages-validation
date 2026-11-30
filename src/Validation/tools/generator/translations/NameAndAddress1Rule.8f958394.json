@@ -1,0 +1,49 @@
+{
+ "rule": "NameAndAddress1Rule",
+ "text": "If RegisteredAddressIndicator is \"true\" or \"1\" (Yes), then NameAndAddress is not allowed. If RegisteredAddressIndicator is \"false\" or \"0\" (No), then NameAndAddress must be present.",
+ "reading": "if RegisteredAddressIndicator is true, NameAndAddress is absent; if false, NameAndAddress is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/NameAndAddress"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/RegisteredAddressIndicator",
+      "true"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/NameAndAddress"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/RegisteredAddressIndicator",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

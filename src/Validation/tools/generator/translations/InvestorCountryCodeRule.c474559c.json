@@ -1,0 +1,7 @@
+{
+ "rule": "InvestorCountryCodeRule",
+ "text": "If Investor is present with a country code, then the country code specifies the nationality of the investor, for example, for the settlement of certain securities (that is, airlines, defence manufacturers) under the EU legislation.",
+ "reading": "",
+ "known_issue": "describes what the country code of an investor means (the nationality, for settlement under certain legislation): a meaning, not a constraint the message data can break",
+ "rules": []
+}

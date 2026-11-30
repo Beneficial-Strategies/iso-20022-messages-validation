@@ -1,0 +1,7 @@
+{
+ "rule": "SettlementStatusAndMatchedRule",
+ "text": "If SettlementStatus is present alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).",
+ "reading": "",
+ "known_issue": "gives the meaning of a status used alone (the transaction is matched), and depends on whether a matching process exists in the market: not a constraint on the data",
+ "rules": []
+}

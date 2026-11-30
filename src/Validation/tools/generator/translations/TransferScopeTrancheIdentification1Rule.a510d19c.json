@@ -1,0 +1,7 @@
+{
+ "rule": "TransferScopeTrancheIdentification1Rule",
+ "text": "If TransferScope/Code/SDDT is present, then DrawdownTrancheIdentification may be present.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Only says that DrawdownTrancheIdentification 'may be present' if TransferScope is SDDT: it forbids nothing, so there is nothing to check."
+}

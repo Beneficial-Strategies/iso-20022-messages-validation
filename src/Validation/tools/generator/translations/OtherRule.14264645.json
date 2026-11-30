@@ -1,0 +1,28 @@
+{
+ "rule": "OtherRule",
+ "text": "If Reason/Code/OTHR (Other) is present, then AdditionReasonInformation must be present and the reason for the rejection status must be provided.",
+ "reading": "if Reason is OTHR (Other), AdditionalReasonInformation is present (the text says AdditionReasonInformation, the element is AdditionalReasonInformation); that the reason is given is its content, not checked",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AdditionalReasonInformation"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/Reason/Code",
+      "OTHR"
+     ]
+    ]
+   }
+  }
+ ]
+}

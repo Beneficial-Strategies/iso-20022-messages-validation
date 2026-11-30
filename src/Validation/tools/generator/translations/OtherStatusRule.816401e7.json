@@ -1,0 +1,28 @@
+{
+ "rule": "OtherStatusRule",
+ "text": "If Structured is Other, then AdditionalInformation is mandatory.",
+ "reading": "if Structured is OTHR (Other), AdditionalInformation is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AdditionalInformation"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/Structured",
+      "OTHR"
+     ]
+    ]
+   }
+  }
+ ]
+}

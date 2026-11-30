@@ -1,0 +1,7 @@
+{
+ "rule": "EffectiveTradeDateRule",
+ "text": "If Function is ADVI (Advice) or Function is not present, and Reversal/TransferInConfirmationDetails is present, then EffectiveTransferDate must be present.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "The text requires EffectiveTransferDate, an element that the message does not have (the confirmation details carry EffectiveSettlementDate): a defect of the specification; no reading is guessed."
+}

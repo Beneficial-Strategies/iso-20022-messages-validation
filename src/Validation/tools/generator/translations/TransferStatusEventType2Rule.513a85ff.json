@@ -1,0 +1,7 @@
+{
+ "rule": "TransferStatusEventType2Rule",
+ "text": "If at least one occurence of TransferEventType is ConversionStatus (CONV) then TransferStatus/Status/Status must be equal to Received (RECE).",
+ "reading": "",
+ "known_issue": "the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.",
+ "rules": []
+}

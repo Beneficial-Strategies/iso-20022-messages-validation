@@ -22,5 +22,6 @@
     ]
    }
   }
- ]
+ ],
+ "known_issue": "on Fees1, Fees2 the text names an element or path that the type does not have (IFees1 has no member IndividualTax; IFees2 has no member IndividualTax): a defect of the specification for these types, whose meaning is not guessed"
 }

@@ -1,0 +1,54 @@
+{
+ "rule": "RingFencedDrawdownAssetsRule",
+ "text": "If DrawdownStatus/Code/NONE is present, then RingFencedDrawdownAssets is not allowed. If DrawdownStatus/Code/PART or FULL is present, then RingFencedDrawdownAssets must be present.",
+ "reading": "if DrawdownStatus is NONE, RingFencedDrawdownAssets is absent; if it is PART or FULL, RingFencedDrawdownAssets is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/RingFencedDrawdownAssets"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/DrawdownStatus/Code",
+      "NONE"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/RingFencedDrawdownAssets"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "EqualToValue",
+      "/DrawdownStatus/Code",
+      "PART"
+     ],
+     [
+      "EqualToValue",
+      "/DrawdownStatus/Code",
+      "FULL"
+     ]
+    ]
+   }
+  }
+ ]
+}

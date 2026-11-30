@@ -1,0 +1,7 @@
+{
+ "rule": "SecuritiesFinancingSettlementUsageRule",
+ "text": "In the framework of Securities Financing (repo, reverse repo, sec lending, sec borrowing), the SettlementInstruction can only be used for the plain vanilla settlement of the opening leg and closing leg.",
+ "reading": "",
+ "known_issue": "usage guidance on which instructions the SettlementInstruction may be used for (the opening and closing legs of securities financing): the nature of the transaction is a meaning, not in the message data",
+ "rules": []
+}

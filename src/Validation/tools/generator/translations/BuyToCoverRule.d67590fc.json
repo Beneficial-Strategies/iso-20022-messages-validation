@@ -1,0 +1,7 @@
+{
+ "rule": "BuyToCoverRule",
+ "text": "If SettlementParameters/SettlementTransactionCondition BuyToCover (BUTC) is used, then at least one Linkage must be present with the reference of the sell instruction (may be more than one) to be covered by the concerned buy.",
+ "reading": "",
+ "known_issue": "Checkable (a Linkage is present when SettlementTransactionCondition has the code BUTC), but the reading vocabulary has no condition that a code is among the items of a collection (the condition is on one item of SettlementParameters/SettlementTransactionCondition among several, and [*] in a condition reads as every item): a follow-up of the area work. That a Linkage carries the reference of the sell instruction is a matter of meaning and is not in the message data.",
+ "rules": []
+}

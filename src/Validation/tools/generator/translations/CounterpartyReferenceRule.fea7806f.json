@@ -1,0 +1,7 @@
+{
+ "rule": "CounterpartyReferenceRule",
+ "text": "Only one instance of References/CounterpartyReference is allowed.",
+ "reading": "",
+ "known_issue": "the rule holds by the structure: CounterpartyReference is an element of 0..1 occurrences in the type, so a second instance cannot be built; nothing to check",
+ "rules": []
+}

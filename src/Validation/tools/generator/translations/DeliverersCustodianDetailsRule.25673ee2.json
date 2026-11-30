@@ -1,0 +1,27 @@
+{
+ "rule": "DeliverersCustodianDetailsRule",
+ "text": "If DeliverersIntermediaryDetails is present, then one occurrence of DeliverersCustodianDetails must be present.",
+ "reading": "if DeliverersIntermediaryDetails is present, DeliverersCustodianDetails is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/DeliverersCustodianDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/DeliverersIntermediaryDetails"
+     ]
+    ]
+   }
+  }
+ ]
+}

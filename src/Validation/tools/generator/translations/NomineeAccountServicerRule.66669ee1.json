@@ -1,0 +1,7 @@
+{
+ "rule": "NomineeAccountServicerRule",
+ "text": "NomineeAccount/Servicer must be present when and only when different from ClientAccount/Servicer.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "'Present when and only when different from ClientAccount/Servicer' compares two structured Servicer elements, and the 'when' half (different, therefore present) says nothing that can be checked when the element is absent: no reading is guessed."
+}

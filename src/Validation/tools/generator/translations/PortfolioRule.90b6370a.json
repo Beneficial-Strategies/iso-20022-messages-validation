@@ -1,0 +1,7 @@
+{
+ "rule": "PortfolioRule",
+ "text": "If any occurrence of ProductTransfer/Portfolio is present, then one or more elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present. If any occurrence of ProductTransfer/Portfolio is present, then one or more message in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.",
+ "reading": "",
+ "known_issue": "the text only says what 'may be present' (one or more elements of a list): it gives permission and forbids nothing, so there is nothing to check",
+ "rules": []
+}
