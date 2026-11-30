@@ -95,6 +95,11 @@ class FixtureTests(unittest.TestCase):
         write(os.path.join(self.v, "Components", "Foo1Validator.cs"), "public partial class Foo1Validator : AbstractValidator<IFoo1> { }\n")
         self.assertEqual(self.build("--strict").returncode, 0)
 
+    def test_a_validator_whose_base_class_is_written_with_its_namespace_is_found(self):
+        write(os.path.join(self.v, "Codesets", "QuxCodeValidator.cs"),
+              "public class QuxCodeValidator : Some.Name.Space.ExternalCodesetAbstractValidator<Some.Name.Space.QuxCode> { }\n")
+        self.assertEqual(self.build("--strict").returncode, 0)
+
     def test_a_missing_model_repository_is_an_error_not_an_empty_manifest(self):
         r = run(BUILD, self.tsv, "--messages", os.path.join(self.m, "nope"), "--primitives", self.p, "--out", self.out)
         self.assertEqual(r.returncode, 2)

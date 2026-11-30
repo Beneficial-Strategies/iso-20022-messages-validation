@@ -1,5 +1,93 @@
 {
+ "CreditorPaymentActivationRequestStatusReportV03.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestStatusReportV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestStatusReportV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestStatusReportV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestStatusReportV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestStatusReportV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestStatusReportV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestStatusReportV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestStatusReportV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
  "CreditorPaymentActivationRequestStatusReportV12.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestV01.Grouping1Rule": {
+  "why": "it never applies to this type: its condition is about an element the type does not have",
+  "text": "If GroupHeader/Grouping is present and equals GRPD, then one and only one occurrence of PaymentInformation must be present."
+ },
+ "CreditorPaymentActivationRequestV01.Grouping2Rule": {
+  "why": "it never applies to this type: its condition is about an element the type does not have",
+  "text": "If GroupHeader/Grouping is present and equals SNGL, then each occurrence of PaymentInformation must contain one and only one occurrence of PaymentInformation/CreditTransferTransactionInformation."
+ },
+ "CreditorPaymentActivationRequestV02.Grouping1Rule": {
+  "why": "it never applies to this type: its condition is about an element the type does not have",
+  "text": "If GroupHeader/Grouping is present and equals GRPD, then one and only one occurrence of PaymentInformation must be present."
+ },
+ "CreditorPaymentActivationRequestV02.Grouping2Rule": {
+  "why": "it never applies to this type: its condition is about an element the type does not have",
+  "text": "If GroupHeader/Grouping is present and equals SNGL, then each occurrence of PaymentInformation must contain one and only one occurrence of PaymentInformation/CreditTransferTransactionInformation."
+ },
+ "CreditorPaymentActivationRequestV03.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CreditorPaymentActivationRequestV11.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
@@ -7,7 +95,71 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "CustomerCreditTransferInitiationV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerCreditTransferInitiationV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerCreditTransferInitiationV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerCreditTransferInitiationV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerCreditTransferInitiationV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerCreditTransferInitiationV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerCreditTransferInitiationV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerCreditTransferInitiationV12.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
  "CustomerCreditTransferInitiationV13.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerDirectDebitInitiationV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerDirectDebitInitiationV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerDirectDebitInitiationV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerDirectDebitInitiationV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerDirectDebitInitiationV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerDirectDebitInitiationV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerDirectDebitInitiationV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerDirectDebitInitiationV11.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
@@ -15,7 +167,83 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "CustomerPaymentReversalV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentReversalV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentReversalV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentReversalV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentReversalV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentReversalV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentReversalV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentReversalV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentReversalV12.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
  "CustomerPaymentReversalV13.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentStatusReportV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentStatusReportV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentStatusReportV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentStatusReportV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentStatusReportV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentStatusReportV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentStatusReportV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentStatusReportV12.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentStatusReportV13.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentStatusReportV14.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
@@ -23,7 +251,79 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "FIToFICustomerCreditTransferV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerCreditTransferV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerCreditTransferV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerCreditTransferV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerCreditTransferV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerCreditTransferV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerCreditTransferV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerCreditTransferV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerCreditTransferV12.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerCreditTransferV13.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
  "FIToFICustomerCreditTransferV14.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerDirectDebitV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerDirectDebitV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerDirectDebitV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerDirectDebitV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerDirectDebitV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerDirectDebitV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerDirectDebitV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFICustomerDirectDebitV11.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
@@ -31,7 +331,91 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "FIToFIPaymentReversalV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentReversalV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentReversalV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentReversalV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentReversalV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentReversalV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentReversalV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentReversalV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentReversalV12.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentReversalV13.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
  "FIToFIPaymentReversalV14.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusReportV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusReportV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusReportV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusReportV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusReportV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusReportV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusReportV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusReportV12.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusReportV13.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusReportV14.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusReportV15.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
@@ -39,7 +423,67 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "FIToFIPaymentStatusRequestV01.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusRequestV02.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusRequestV03.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusRequestV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusRequestV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentStatusRequestV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
  "FIToFIPaymentStatusRequestV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FinancialInstitutionCreditTransferV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FinancialInstitutionCreditTransferV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FinancialInstitutionCreditTransferV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FinancialInstitutionCreditTransferV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FinancialInstitutionCreditTransferV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FinancialInstitutionCreditTransferV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FinancialInstitutionCreditTransferV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FinancialInstitutionCreditTransferV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FinancialInstitutionCreditTransferV12.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
@@ -47,7 +491,43 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "FinancialInstitutionDirectDebitV02.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FinancialInstitutionDirectDebitV03.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FinancialInstitutionDirectDebitV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FinancialInstitutionDirectDebitV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
  "FinancialInstitutionDirectDebitV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateAcceptanceReportV03.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateAcceptanceReportV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateAcceptanceReportV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateAcceptanceReportV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateAcceptanceReportV07.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
@@ -55,7 +535,47 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "MandateAmendmentRequestV03.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateAmendmentRequestV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateAmendmentRequestV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateAmendmentRequestV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateAmendmentRequestV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
  "MandateAmendmentRequestV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateCancellationRequestV03.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateCancellationRequestV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateCancellationRequestV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateCancellationRequestV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateCancellationRequestV07.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
@@ -63,7 +583,39 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "MandateCopyRequestV01.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateCopyRequestV02.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateCopyRequestV03.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
  "MandateCopyRequestV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateInitiationRequestV03.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateInitiationRequestV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateInitiationRequestV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateInitiationRequestV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateInitiationRequestV07.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
@@ -71,9 +623,41 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "MandateSuspensionRequestV01.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateSuspensionRequestV02.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "MandateSuspensionRequestV03.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
  "MandateSuspensionRequestV04.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "OriginalTransactionReference32.UnderlyingCustomerCreditTransferRule": {
+  "why": "depends on the original transaction that is being returned, which is not in the message",
+  "text": "The UnderlyingCustomerCreditTransfer element can only be present if present in the original transaction being returned."
+ },
+ "OriginalTransactionReference36.UnderlyingCustomerCreditTransferRule": {
+  "why": "depends on the original transaction that is being returned, which is not in the message",
+  "text": "The UnderlyingCustomerCreditTransfer element can only be present if present in the original transaction being returned."
+ },
+ "OriginalTransactionReference41.UnderlyingCustomerCreditTransferRule": {
+  "why": "depends on the original transaction that is being returned, which is not in the message",
+  "text": "The UnderlyingCustomerCreditTransfer element can only be present if present in the original transaction being returned."
+ },
+ "OriginalTransactionReference44.UnderlyingCustomerCreditTransferRule": {
+  "why": "depends on the original transaction that is being returned, which is not in the message",
+  "text": "The UnderlyingCustomerCreditTransfer element can only be present if present in the original transaction being returned."
+ },
+ "OriginalTransactionReference44.UnderlyingFinancialInstitutionCreditTransferRule": {
+  "why": "depends on the original transaction that is being returned, which is not in the message",
+  "text": "The UnderlyingFinancialInstitutionCreditTransfer element can only be present if present in the original transaction being returned."
  },
  "OriginalTransactionReference45.UnderlyingCustomerCreditTransferRule": {
   "why": "depends on the original transaction that is being returned, which is not in the message",
@@ -82,6 +666,50 @@
  "OriginalTransactionReference45.UnderlyingFinancialInstitutionCreditTransferRule": {
   "why": "depends on the original transaction that is being returned, which is not in the message",
   "text": "The UnderlyingFinancialInstitutionCreditTransfer element can only be present if present in the original transaction being returned."
+ },
+ "PaymentReturnV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "PaymentReturnV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "PaymentReturnV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "PaymentReturnV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "PaymentReturnV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "PaymentReturnV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "PaymentReturnV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "PaymentReturnV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "PaymentReturnV12.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "PaymentReturnV13.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "PaymentReturnV14.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
  "PaymentReturnV15.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
