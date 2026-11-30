@@ -11,8 +11,22 @@ public class LiquidityCreditTransfer4ValidatorTests
             .Set(x => x.Currency).To("USD")
             .Set(x => x.Amount).To(100m));
 
+    private static IBranchAndFinancialInstitutionIdentification8 ValidAgent() =>
+        IsoDataFactory.Make<IBranchAndFinancialInstitutionIdentification8>(b => b
+            .Set(x => x.FinancialInstitutionIdentification).To(IsoDataFactory.Make<IFinancialInstitutionIdentification23>()));
+
+    // Creditor is present so the rule of the specification (CreditAccountRule: at least the account or the party, or both) holds.
     private static ILiquidityCreditTransfer4 ValidMessage() => IsoDataFactory.Make<ILiquidityCreditTransfer4>(b => b
-        .Set(x => x.TransferredAmount).To(ValidAmount()));
+        .Set(x => x.TransferredAmount).To(ValidAmount())
+        .Set(x => x.Creditor).To(ValidAgent()));
+
+    [Fact]
+    public void NeitherCreditorNorAccount_Violates_CreditAccountRule()
+    {
+        var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.Creditor).To(null));
+        Assert.Contains(_sut.Validate(msg).Errors, e => e.ErrorMessage.Contains("(CreditAccountRule)"));
+    }
 
     [Fact]
     public void ValidMessage_NoValidationErrors()

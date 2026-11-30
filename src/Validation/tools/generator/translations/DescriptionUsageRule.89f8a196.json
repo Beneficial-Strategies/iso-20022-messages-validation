@@ -1,0 +1,31 @@
+{
+ "rule": "DescriptionUsageRule",
+ "text": "Description must be used alone as the last resort.",
+ "reading": "if Description is there, neither ISIN nor OtherIdentification is",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/ISIN"
+     ],
+     [
+      "Absence",
+      "/OtherIdentification"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Description"
+     ]
+    ]
+   }
+  }
+ ]
+}

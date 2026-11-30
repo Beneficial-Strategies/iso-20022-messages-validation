@@ -1,0 +1,30 @@
+{
+ "rule": "UserDefinedRule",
+ "text": "At least one message element in the list (Party, Country, Currency, UserDefined) must be present. More than one element in the list (Party, Country, Currency, UserDefined) may be present.",
+ "reading": "at least one of Party, Country, Currency and UserDefined is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Party"
+     ],
+     [
+      "Presence",
+      "/Country"
+     ],
+     [
+      "Presence",
+      "/Currency"
+     ],
+     [
+      "Presence",
+      "/UserDefined"
+     ]
+    ]
+   }
+  }
+ ]
+}

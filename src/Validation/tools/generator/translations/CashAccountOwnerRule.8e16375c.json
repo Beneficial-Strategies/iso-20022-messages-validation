@@ -47,5 +47,6 @@
     ]
    }
   }
- ]
+ ],
+ "known_issue": "the text names Movement(*)/AccountOwner, but a Movement has CashAccountOwner and no AccountOwner: the type's own text contradicts its members (no meaning is guessed; to be ruled on)"
 }

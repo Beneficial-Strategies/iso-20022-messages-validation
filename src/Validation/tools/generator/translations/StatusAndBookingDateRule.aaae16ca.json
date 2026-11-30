@@ -1,0 +1,29 @@
+{
+ "rule": "StatusAndBookingDateRule",
+ "text": "If Status is pending, BookingDate must is not allowed.",
+ "reading": "if Status is pending (PDNG), BookingDate is absent (the code set of Status of this type has only BOOK, so the condition never holds)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/BookingDate"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/Status",
+      "PDNG"
+     ]
+    ]
+   }
+  }
+ ],
+ "lenient_codes": true
+}

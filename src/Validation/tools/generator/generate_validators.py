@@ -375,7 +375,11 @@ class Gen:
             if agg:
                 what, p = agg.groups()
                 if what.lower().startswith("number"):
-                    rhs = f"(({self.expr_of(x, itype, p)[0]}) ?? []).Count()"
+                    if "[*]" in p:
+                        # (a reading) a path that goes through collections: the number of occurrences over all of them
+                        rhs = f"{self.values_of(x, itype, p)}.Count(v => v is not null)"
+                    else:
+                        rhs = f"(({self.expr_of(x, itype, p)[0]}) ?? []).Count()"
                 else:
                     ss = segs(p)
                     ct, _, coll = self.member(x, itype, ss[0][0])
@@ -1001,6 +1005,19 @@ def find_type(idx, name):
     sys.exit(f"no component {name} in the pages of the specification")
 
 
+def is_unmodelled_namesake(model, e):
+    """a message definition that shares its name with another one of the census, and is not the one the model carries (its ISO ID
+    is not in the interface file): the name alone would generate the other message's validator under it"""
+    ids = [c for c in e.get("children", []) if c.get("xmlElementName") == "messageDefinitionIdentifier"]
+    if not ids:
+        return False
+    if sum(1 for o in model.idx.values() if o["name"] == e["name"]
+           and any(c.get("xmlElementName") == "messageDefinitionIdentifier" for c in o.get("children", []))) < 2:
+        return False
+    files = glob.glob(os.path.join(MSGS, "MessageDefinitions", "*", f"I{e['name']}.cs"))
+    return bool(files) and not any(f'"{e["id"]}"' in open(f, encoding="utf-8").read() for f in files)
+
+
 def find_message(idx, identifier):
     """The id of the message definition with this identifier, for example pacs.008.001.14."""
     for i, e in idx.items():
@@ -1072,6 +1089,10 @@ def main():
         e = model.idx.get(i)
         if e is None:
             report["no_interface"].append(f"{i}: not in the census")
+            continue
+        if is_unmodelled_namesake(model, e):
+            # two message definitions of the specification share a name (an old and a new one); the model has one, the other is not generated
+            report["no_interface"].append(f"{e['name']} ({i}): not the message the model has under this name")
             continue
         order.append(e)
         for c in e.get("children", []):

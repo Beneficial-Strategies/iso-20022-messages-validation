@@ -1,0 +1,28 @@
+{
+ "rule": "ActivityIndicatorNoRule",
+ "text": "If ActivityIndicator is equal to No (false or 0) then SubBalances must be absent.",
+ "reading": "if ActivityIndicator is No, there is no SubBalance (the text says SubBalances, the element is SubBalance)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/SubBalance"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/ActivityIndicator",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

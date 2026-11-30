@@ -1,0 +1,32 @@
+{
+ "rule": "ExceptionalCashFlowIndicatorRule",
+ "text": "If Exceptional NetCashFlowIndicator is \"true\" or \"1\" (Yes), then either SortingCriteriaDetails/ForecastBreakdownDetails/EstimatedCashInForecastDetails/ExceptionalCashFlowIndicator or SortingCriteriaDetails/ForecastBreakdownDetails/EstimatedCashOutForecastDetails/ExceptionalCashFlowIndicator, or both, must be present.",
+ "reading": "if ExceptionalNetCashFlowIndicator is true, at least one item of the estimated cash-in or the estimated cash-out forecast of a forecast breakdown has ExceptionalCashFlowIndicator (or both)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/SortingCriteriaDetails/ForecastBreakdownDetails/EstimatedCashInForecastDetails/ExceptionalCashFlowIndicator"
+     ],
+     [
+      "Presence",
+      "/SortingCriteriaDetails/ForecastBreakdownDetails/EstimatedCashOutForecastDetails/ExceptionalCashFlowIndicator"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ExceptionalNetCashFlowIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

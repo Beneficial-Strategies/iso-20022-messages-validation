@@ -23,7 +23,9 @@ public class AccountStatement15ValidatorTests
     private static IAccountStatement15 ValidMessage() =>
         IsoDataFactory.Make<IAccountStatement15>(b => b
             .Set(x => x.Identification).To("STMT-001")
-            .Set(x => x.Account).To(IsoDataFactory.Make<ICashAccount43>())
+            .Set(x => x.Account).To(IsoDataFactory.Make<ICashAccount43>(b9 => b9
+                .Set(x9 => x9.Identification).To(IsoDataFactory.Make<Choices.AccountIdentification4Choice.IOther>(b8 => b8
+                    .Set(x8 => x8.Identification).To("ACC-001")))))
             .Set(x => x.Balance).To([ValidBalance()]));
 
     [Fact]

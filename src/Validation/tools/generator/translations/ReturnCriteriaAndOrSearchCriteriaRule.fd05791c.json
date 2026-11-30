@@ -1,0 +1,27 @@
+{
+ "rule": "ReturnCriteriaAndOrSearchCriteriaRule",
+ "text": "If ReturnCriteria is not present, then at least one occurrence of SearchCriteria must be present. If ReturnCriteria is present, then any occurrence of SearchCriteria is optional.",
+ "reading": "if ReturnCriteria is absent, there is at least one SearchCriteria (if present, SearchCriteria is optional)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/SearchCriteria"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/ReturnCriteria"
+     ]
+    ]
+   }
+  }
+ ]
+}

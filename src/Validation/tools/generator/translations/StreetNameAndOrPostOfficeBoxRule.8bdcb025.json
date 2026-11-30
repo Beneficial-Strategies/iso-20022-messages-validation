@@ -1,0 +1,27 @@
+{
+ "rule": "StreetNameAndOrPostOfficeBoxRule",
+ "text": "If StreetName is not present, then PostOfficeBox is mandatory. If StreetName is present, then PostOfficeBox is optional.",
+ "reading": "if StreetName is absent, PostOfficeBox is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PostOfficeBox"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/StreetName"
+     ]
+    ]
+   }
+  }
+ ]
+}

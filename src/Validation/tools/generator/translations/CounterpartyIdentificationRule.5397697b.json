@@ -1,0 +1,27 @@
+{
+ "rule": "CounterpartyIdentificationRule",
+ "text": "NetServiceCounterpartyIdentification must only be used at this level if all of the underlying obligations are with a single counterparty.",
+ "reading": "if NetServiceCounterpartyIdentification is given at report level, all the NetObligation have the same CounterpartyNettingIdentification (a single counterparty)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "SameInAll",
+      "/NetObligation[*]/CounterpartyNettingIdentification"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/NetServiceCounterpartyIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

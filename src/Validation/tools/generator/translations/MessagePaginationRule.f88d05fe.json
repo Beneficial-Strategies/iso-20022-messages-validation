@@ -1,0 +1,5 @@
+{
+ "rule": "MessagePaginationRule",
+ "text": "If MessagePagination is present, then ReportIdentification must be identical for all pages.",
+ "known_issue": "compares the ReportIdentification of the pages, which are separate messages"
+}

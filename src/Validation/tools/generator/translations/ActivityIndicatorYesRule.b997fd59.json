@@ -1,0 +1,28 @@
+{
+ "rule": "ActivityIndicatorYesRule",
+ "text": "If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then Movements must be present.",
+ "reading": "if ActivityIndicator is Yes, there is a Movements item",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Movements"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/ActivityIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

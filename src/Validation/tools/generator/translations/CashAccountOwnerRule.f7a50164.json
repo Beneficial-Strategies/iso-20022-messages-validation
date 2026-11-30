@@ -47,5 +47,6 @@
     ]
    }
   }
- ]
+ ],
+ "known_issue": "the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)"
 }

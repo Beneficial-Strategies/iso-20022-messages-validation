@@ -1,4 +1,144 @@
 {
+ "BankToCustomerAccountReportV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerAccountReportV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerAccountReportV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerAccountReportV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerAccountReportV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerAccountReportV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerAccountReportV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerAccountReportV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerAccountReportV12.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerAccountReportV13.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerAccountReportV14.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerDebitCreditNotificationV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerDebitCreditNotificationV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerDebitCreditNotificationV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerDebitCreditNotificationV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerDebitCreditNotificationV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerDebitCreditNotificationV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerDebitCreditNotificationV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerDebitCreditNotificationV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerDebitCreditNotificationV12.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerDebitCreditNotificationV13.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerDebitCreditNotificationV14.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerStatementV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerStatementV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerStatementV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerStatementV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerStatementV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerStatementV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerStatementV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerStatementV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerStatementV12.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerStatementV13.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankToCustomerStatementV14.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "BankTransactionCodeStructure1.FamilyAndSubFamilyRule": {
+  "why": "checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry",
+  "text": "A specific (non-generic) SubFamily code may only be provided if a specific (non-generic) Family code is present."
+ },
+ "BankTransactionCodeStructure4.FamilyAndSubFamilyRule": {
+  "why": "checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry",
+  "text": "If a specific (non-generic) Family code is not present, then a specific (non-generic) SubFamily code is not allowed."
+ },
  "CreditorPaymentActivationRequestStatusReportV03.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
@@ -167,6 +307,50 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "CustomerPaymentCancellationRequestV03.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentCancellationRequestV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentCancellationRequestV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentCancellationRequestV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentCancellationRequestV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentCancellationRequestV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentCancellationRequestV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentCancellationRequestV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentCancellationRequestV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentCancellationRequestV12.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "CustomerPaymentCancellationRequestV13.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
  "CustomerPaymentReversalV04.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
@@ -251,6 +435,10 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "Extension1.ExtensionRule": {
+  "why": "a matter of governance (approval of the Registration Authority), not of the message's data",
+  "text": "This component may not be used without the explicit approval of the Registration Authority and without strict usage rules published by the Registration Authority."
+ },
  "FIToFICustomerCreditTransferV04.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
@@ -328,6 +516,46 @@
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
  "FIToFICustomerDirectDebitV12.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentCancellationRequestV03.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentCancellationRequestV04.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentCancellationRequestV05.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentCancellationRequestV06.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentCancellationRequestV07.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentCancellationRequestV08.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentCancellationRequestV09.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentCancellationRequestV10.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentCancellationRequestV11.SupplementaryDataRule": {
+  "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
+  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
+ },
+ "FIToFIPaymentCancellationRequestV12.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
@@ -511,6 +739,98 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "GenericIdentification20.CoexistenceIssuerSchemeNameRule": {
+  "why": "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names",
+  "text": "During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName."
+ },
+ "IntraBalance5.AdditionalDetailsRule": {
+  "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
+  "text": "Unless bilaterally agreed between the sender and the receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field."
+ },
+ "IntraBalanceCancellation5.CashAccountOwnerRule": {
+  "why": "the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both."
+ },
+ "IntraBalanceCancellation5.CashAccountServicerRule": {
+  "why": "the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both."
+ },
+ "IntraBalanceCancellation7.CashAccountOwnerRule": {
+  "why": "the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both."
+ },
+ "IntraBalanceCancellation7.CashAccountServicerRule": {
+  "why": "the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both."
+ },
+ "IntraBalanceModification5.CashAccountOwnerRule": {
+  "why": "the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both."
+ },
+ "IntraBalanceModification5.CashAccountRule": {
+  "why": "the text names Cancellation(*)/CashAccount in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both."
+ },
+ "IntraBalanceModification5.CashAccountServicerRule": {
+  "why": "the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both."
+ },
+ "IntraBalanceModification5.ProcessingStatusRule": {
+  "why": "the text names Cancellation(*)/ProcessingStatus in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both."
+ },
+ "IntraBalanceModification7.CashAccountOwnerRule": {
+  "why": "the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both."
+ },
+ "IntraBalanceModification7.CashAccountRule": {
+  "why": "the text names Cancellation(*)/CashAccount in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both."
+ },
+ "IntraBalanceModification7.CashAccountServicerRule": {
+  "why": "the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both."
+ },
+ "IntraBalanceModification7.ProcessingStatusRule": {
+  "why": "the text names Cancellation(*)/ProcessingStatus in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both."
+ },
+ "IntraBalanceMovement5.NoAccountOwnerTransactionIdentificationRule": {
+  "why": "whether a reference is available to the sender is not in the message data",
+  "text": "If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF."
+ },
+ "IntraBalanceMovement7.NoAccountOwnerTransactionIdentificationRule": {
+  "why": "whether a reference is available to the sender is not in the message data",
+  "text": "If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF."
+ },
+ "IntraBalanceMovements3.CashAccountOwnerRule": {
+  "why": "the text names Movement(*)/AccountOwner, but a Movement has CashAccountOwner and no AccountOwner: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccountOwner must be present or Movement(*)/AccountOwner must be present, but not both."
+ },
+ "IntraBalanceMovements3.CashAccountServicerRule": {
+  "why": "the text names Movement(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccountServicer must be present or Movement(*)/AccountOwner must be present, but not both."
+ },
+ "IntraBalanceMovements4.CashAccountOwnerRule": {
+  "why": "the text names Movement(*)/AccountOwner, but a Movement has CashAccountOwner and no AccountOwner: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccountOwner must be present or Movement(*)/AccountOwner must be present, but not both."
+ },
+ "IntraBalanceMovements4.CashAccountServicerRule": {
+  "why": "the text names Movement(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "CashAccountServicer must be present or Movement(*)/AccountOwner must be present, but not both."
+ },
+ "IntraBalancePending6.NoAccountOwnerTransactionIdentificationRule": {
+  "why": "whether a reference is available to the sender is not in the message data",
+  "text": "If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF."
+ },
+ "IntraBalancePosting6.NoAccountOwnerTransactionIdentificationRule": {
+  "why": "whether a reference is available to the sender is not in the message data",
+  "text": "If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF."
+ },
+ "InvestigationRequestAction1.ObjectionActionRule": {
+  "why": "depends on whether the requestor has already received a response, a fact of the exchange between the parties and not of the message",
+  "text": "External code RQOB for Request Objection can only be populated in Action/Code when Requestor has already received a response from the Responder."
+ },
  "MandateAcceptanceReportV03.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
@@ -639,6 +959,74 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "MovementReport1.ReportIdentificationRule": {
+  "why": "the type has neither the long number nor UpdateType the text names, and the rest (same on all pages, unique across reports) compares separate messages",
+  "text": "If Long number (Exact5NumericText) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc."
+ },
+ "NetObligation1.CounterpartyIdentificationRule": {
+  "why": "checkable, but the condition is on NetServiceCounterpartyIdentification of the NetReport, the parent of NetObligation4, which this type cannot see: the rule is of the message that contains it",
+  "text": "NetServiceCounterpartyIdentification must be present at this level in all obligations if one or more counterparties are involved in the calculation of the net report, i.e.NetServiceCounterpartyIdentification is not used in NetReport level."
+ },
+ "NetObligation1.CounterpartySettlementInstructionRule": {
+  "why": "the text names DBIT, which is not a value of ObligationDirection (PAYM, RECE, NONE): a mistake in the specification's text, and which value is meant (PAYM is the likely one) has to be ruled on",
+  "text": "The CounterpartySettlementInstructions must not be present when the obligation direction value is DBIT."
+ },
+ "NetObligation2.CounterpartyIdentificationRule": {
+  "why": "checkable, but the condition is on NetServiceCounterpartyIdentification of the NetReport, the parent of NetObligation4, which this type cannot see: the rule is of the message that contains it",
+  "text": "NetServiceCounterpartyIdentification must be present at this level in all obligations if one or more counterparties are involved in the calculation of the net report, i.e.NetServiceCounterpartyIdentification is not used in NetReport level."
+ },
+ "NetObligation2.CounterpartySettlementInstructionRule": {
+  "why": "the text names DBIT, which is not a value of ObligationDirection (PAYM, RECE, NONE): a mistake in the specification's text, and which value is meant (PAYM is the likely one) has to be ruled on",
+  "text": "The CounterpartySettlementInstructions must not be present when the obligation direction value is DBIT."
+ },
+ "NetObligation3.CounterpartyIdentificationRule": {
+  "why": "checkable, but the condition is on NetServiceCounterpartyIdentification of the NetReport, the parent of NetObligation4, which this type cannot see: the rule is of the message that contains it",
+  "text": "NetServiceCounterpartyIdentification must be present at this level in all obligations if one or more counterparties are involved in the calculation of the net report, i.e.NetServiceCounterpartyIdentification is not used in NetReport level."
+ },
+ "NetObligation3.CounterpartySettlementInstructionRule": {
+  "why": "the text names DBIT, which is not a value of ObligationDirection (PAYM, RECE, NONE): a mistake in the specification's text, and which value is meant (PAYM is the likely one) has to be ruled on",
+  "text": "The CounterpartySettlementInstructions must not be present when the obligation direction value is DBIT."
+ },
+ "NetObligation4.CounterpartyIdentificationRule": {
+  "why": "checkable, but the condition is on NetServiceCounterpartyIdentification of the NetReport, the parent of NetObligation4, which this type cannot see: the rule is of the message that contains it",
+  "text": "NetServiceCounterpartyIdentification must be present at this level in all obligations if one or more counterparties are involved in the calculation of the net report, i.e.NetServiceCounterpartyIdentification is not used in NetReport level."
+ },
+ "NetObligation4.CounterpartySettlementInstructionRule": {
+  "why": "the text names DBIT, which is not a value of ObligationDirection (PAYM, RECE, NONE): a mistake in the specification's text, and which value is meant (PAYM is the likely one) has to be ruled on",
+  "text": "The CounterpartySettlementInstructions must not be present when the obligation direction value is DBIT."
+ },
+ "OriginalNotificationReference11.TotalAmountAndAmount2Rule": {
+  "why": "the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount."
+ },
+ "OriginalNotificationReference13.TotalAmountAndAmount2Rule": {
+  "why": "the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount."
+ },
+ "OriginalNotificationReference15.TotalAmountAndAmount2Rule": {
+  "why": "the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount."
+ },
+ "OriginalNotificationReference2.TotalAmountAndAmount2Rule": {
+  "why": "the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount."
+ },
+ "OriginalNotificationReference3.TotalAmountAndAmount2Rule": {
+  "why": "the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount."
+ },
+ "OriginalNotificationReference5.TotalAmountAndAmount2Rule": {
+  "why": "the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount."
+ },
+ "OriginalNotificationReference7.TotalAmountAndAmount2Rule": {
+  "why": "the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount."
+ },
+ "OriginalNotificationReference9.TotalAmountAndAmount2Rule": {
+  "why": "the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
+  "text": "If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount."
+ },
  "OriginalTransactionReference32.UnderlyingCustomerCreditTransferRule": {
   "why": "depends on the original transaction that is being returned, which is not in the message",
   "text": "The UnderlyingCustomerCreditTransfer element can only be present if present in the original transaction being returned."
@@ -715,8 +1103,32 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "ProprietaryReason4.AdditionalReasonInforrmationRule": {
+  "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
+  "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
+ },
+ "ReportHeader3.MessagePaginationRule": {
+  "why": "compares the ReportIdentification of the pages, which are separate messages",
+  "text": "If MessagePagination is present, then ReportIdentification must be identical for all pages."
+ },
+ "ReportHeader6.MessagePaginationRule": {
+  "why": "compares the ReportIdentification of the pages, which are separate messages",
+  "text": "If MessagePagination is present, then ReportIdentification must be identical for all pages."
+ },
+ "RequestDetails22.OtherProcessingRule": {
+  "why": "pre-agreement between the sender and the receiver is not in the message data",
+  "text": "If OtherProcessing is used, then its usage must be pre-agreed between the sender and the receiver."
+ },
  "SupplementaryData1.SupplementaryDataRule": {
   "why": "a matter of governance (approval of a standards evaluation group), not of the message's data",
   "text": "This component may not be used without the explicit approval of a SEG and submission to the RA of ISO 20022 compliant structure(s) to be used in the Envelope element."
+ },
+ "TotalNumber1.CurrentInstructionNumberRule": {
+  "why": "whether the sender wants to indicate a link is not in the message data (and on the choice NumberCount1Choice the chosen variant is that indication)",
+  "text": "If the Sender wants to indicate that this instruction is linked to one or more settlement instruction, then the CurrentInstructionNumber must be specified."
+ },
+ "TransactionIdentifications24.NoAccountOwnerTransactionIdentificationRule": {
+  "why": "whether a reference is available to the sender is not in the message data",
+  "text": "If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF."
  }
 }

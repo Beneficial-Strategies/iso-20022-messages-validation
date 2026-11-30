@@ -1,0 +1,34 @@
+{
+ "rule": "ModificationRequestPresenceRule",
+ "text": "At least one modification request type element must be present.",
+ "reading": "at least one of Linkage, Priority, OtherProcessing, PartialSettlementIndicator and ClearingChannel is present (Reference identifies the transaction and Linkages details the linkage, so they are not read as request types)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Linkage"
+     ],
+     [
+      "Presence",
+      "/Priority"
+     ],
+     [
+      "Presence",
+      "/OtherProcessing"
+     ],
+     [
+      "Presence",
+      "/PartialSettlementIndicator"
+     ],
+     [
+      "Presence",
+      "/ClearingChannel"
+     ]
+    ]
+   }
+  }
+ ]
+}

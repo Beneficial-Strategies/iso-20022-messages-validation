@@ -1,0 +1,36 @@
+{
+ "rule": "QueryTypeFullRule",
+ "text": "If ReportGeneralDetails/QueryType is equal to Full, then ReportOrError/Cancellations(*)/Cancellation/TransactionIdentification and ReportOrError/Cancellations(*)/Cancellation/UnderlyingIntraBalance must be present.",
+ "reading": "if QueryType is FULL and ReportOrError holds Cancellations, every Cancellation has TransactionIdentification and UnderlyingIntraBalance (a report that is an error, or has no ReportOrError, is not concerned)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ReportOrError/Cancellations/Cancellation[*]/TransactionIdentification"
+     ],
+     [
+      "Presence",
+      "/ReportOrError/Cancellations/Cancellation[*]/UnderlyingIntraBalance"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/QueryType",
+      "FULL"
+     ],
+     [
+      "Presence",
+      "/ReportOrError/Cancellations"
+     ]
+    ]
+   }
+  }
+ ]
+}

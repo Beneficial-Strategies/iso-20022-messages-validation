@@ -1,0 +1,56 @@
+{
+ "rule": "ExceptionalCashFlowIndicatorRule",
+ "text": "If ExceptionalNetCashFlowIndicator is \"true\" or \"1\" (Yes), then at least one or more of the following must be present: BreakdownByParty/CashInForecast/ExceptionalCashFlowIndicator, or BreakdownByParty/CashOutForecast/ExceptionalCashFlowIndicator, or BreakdownByCountry/CashInForecast/ExceptionalCashFlowIndicator, or BreakdownByCountry/CashOutForecast/ExceptionalCashFlowIndicator, or BreakdownByCurrency/CashInForecast/ExceptionalCashFlowIndicator, or BreakdownByCurrency/CashOutForecast/ExceptionalCashFlowIndicator, or BreakdownByUserDefinedParameter/CashInForecast/ExceptionalCashFlowIndicator, or BreakdownByUserDefinedParameter/CashOutForecast/ExceptionalCashFlowIndicator.",
+ "reading": "if ExceptionalNetCashFlowIndicator is true, at least one of the cash-in or cash-out forecasts of the breakdowns by party, country, currency or user-defined parameter has ExceptionalCashFlowIndicator",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/BreakdownByParty/CashInForecast/ExceptionalCashFlowIndicator"
+     ],
+     [
+      "Presence",
+      "/BreakdownByParty/CashOutForecast/ExceptionalCashFlowIndicator"
+     ],
+     [
+      "Presence",
+      "/BreakdownByCountry/CashInForecast/ExceptionalCashFlowIndicator"
+     ],
+     [
+      "Presence",
+      "/BreakdownByCountry/CashOutForecast/ExceptionalCashFlowIndicator"
+     ],
+     [
+      "Presence",
+      "/BreakdownByCurrency/CashInForecast/ExceptionalCashFlowIndicator"
+     ],
+     [
+      "Presence",
+      "/BreakdownByCurrency/CashOutForecast/ExceptionalCashFlowIndicator"
+     ],
+     [
+      "Presence",
+      "/BreakdownByUserDefinedParameter/CashInForecast/ExceptionalCashFlowIndicator"
+     ],
+     [
+      "Presence",
+      "/BreakdownByUserDefinedParameter/CashOutForecast/ExceptionalCashFlowIndicator"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ExceptionalNetCashFlowIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

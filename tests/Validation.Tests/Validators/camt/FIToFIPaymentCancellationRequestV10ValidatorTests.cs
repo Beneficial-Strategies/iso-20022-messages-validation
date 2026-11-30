@@ -227,13 +227,16 @@ public class FIToFIPaymentCancellationRequestV10ValidatorTests
     // ── UnderlyingTransaction28: empty underlying ─────────────────────────────
 
     [Fact]
-    public void Underlying_BothChildrenNull_HasValidationError()
+    public void Underlying_BothChildrenNull_IsNotRefused()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.Underlying).To([IsoDataFactory.Make<IUnderlyingTransaction28>(b2 => b2
                 .Set(x2 => x2.OriginalGroupInformationAndCancellation).To(null))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.ErrorMessage.Contains("at least one"));
+        // The specification has no "at least one of the two" rule for UnderlyingTransaction28 (both elements are optional):
+        // the old hand-written validator invented it. Not refused.
+        Assert.DoesNotContain(result.Errors, e => e.ErrorMessage.Contains("at least one"));
+        Assert.Empty(result.Errors);
     }
 
     // ── Cross-field: MessageOrGroupCaseRule ───────────────────────────────────
@@ -253,7 +256,7 @@ public class FIToFIPaymentCancellationRequestV10ValidatorTests
                         .Set(x4 => x4.Creator).To(MakeAgent("DEUTDEFFXXX"))))
                     .Set(x3 => x3.OriginalEndToEndIdentification).To("E2E-001"))]))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "MessageOrGroupCaseRule");
+        Assert.Contains(result.Errors, e => e.PropertyName == "MessageOrTransactionCaseRule");
     }
 
     [Fact]

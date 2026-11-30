@@ -1,0 +1,32 @@
+{
+ "rule": "QueryTypeStatusRule",
+ "text": "If ReportGeneralDetails/QueryType is equal to Status, then ReportOrError/Movements(*)/Movement/MovementDetails must be absent.",
+ "reading": "if QueryType is STTS (status), no Movement has MovementDetails",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/ReportOrError/Movements/Movement[*]/MovementDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/QueryType",
+      "STTS"
+     ],
+     [
+      "Presence",
+      "/ReportOrError/Movements"
+     ]
+    ]
+   }
+  }
+ ]
+}

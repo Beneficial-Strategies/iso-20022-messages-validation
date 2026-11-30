@@ -1,0 +1,5 @@
+{
+ "rule": "AdditionalReasonInforrmationRule",
+ "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.",
+ "known_issue": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data"
+}

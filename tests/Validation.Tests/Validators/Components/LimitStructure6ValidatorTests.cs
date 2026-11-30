@@ -9,7 +9,7 @@ public class LimitStructure6ValidatorTests
     private static ILimitIdentification8 ValidLimitIdentification() =>
         IsoDataFactory.Make<ILimitIdentification8>(b => b
             .Set(x => x.Type).To(IsoDataFactory.Make<Choices.LimitType1Choice.ICode>(b2 => b2
-                .Set(x2 => x2.Value).To(LimitType3Code.Bilateral))));
+                .Set(x2 => x2.Value).To(LimitType3Code.Multilateral))));
 
     private static BeneficialStrategies.Iso20022.Choices.IAmount2Choice ValidAmount() =>
         IsoDataFactory.Make<Choices.Amount2Choice.IAmountWithCurrency>(b => b
