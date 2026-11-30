@@ -1,0 +1,34 @@
+{
+ "rule": "ModifyStandingOrderRules",
+ "text": "The NewStandingOrderValueSet can consist on an Amount, a DebitAccount, a CreditAccount, a ValidityPeriod or a Periodicity. At a minimum, one of these elements must be present.",
+ "reading": "NewStandingOrderValueSet has at least one of Amount, DebtorAccount (debit account), CreditorAccount (credit account), ValidityPeriod and Frequency (periodicity)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/NewStandingOrderValueSet/Amount"
+     ],
+     [
+      "Presence",
+      "/NewStandingOrderValueSet/DebtorAccount"
+     ],
+     [
+      "Presence",
+      "/NewStandingOrderValueSet/CreditorAccount"
+     ],
+     [
+      "Presence",
+      "/NewStandingOrderValueSet/ValidityPeriod"
+     ],
+     [
+      "Presence",
+      "/NewStandingOrderValueSet/Frequency"
+     ]
+    ]
+   }
+  }
+ ]
+}

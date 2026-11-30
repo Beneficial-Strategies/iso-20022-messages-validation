@@ -9,7 +9,9 @@ public class ChargesRecord4ValidatorTests
     private static IChargesRecord4 ValidMessage() =>
         IsoDataFactory.Make<IChargesRecord4>(b => b
             .Set(x => x.Amount).To(new ActiveCurrencyAndAmount { Currency = "USD", Amount = 10m })
-            .Set(x => x.ChargesAccount).To(IsoDataFactory.Make<ICashAccount40>())
+            .Set(x => x.ChargesAccount).To(IsoDataFactory.Make<ICashAccount40>(b9 => b9
+                .Set(x9 => x9.Identification).To(IsoDataFactory.Make<Choices.AccountIdentification4Choice.IOther>(b8 => b8
+                    .Set(x8 => x8.Identification).To("ACC-001")))))
             .Set(x => x.UnderlyingTransaction).To([IsoDataFactory.Make<ITransactionReferences7>()]));
 
     [Fact]

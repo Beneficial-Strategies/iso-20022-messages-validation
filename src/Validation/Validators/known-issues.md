@@ -2,18 +2,34 @@
 
 # Rules of the specification that no validator checks
 
-180 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+283 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
 
-## SupplementaryDataRule (168)
+## SupplementaryDataRule (222)
 
 > The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
 
 Not checked because whether the information is about a transaction is a matter of meaning, not of the message's data
 
-Types: `CreditorPaymentActivationRequestStatusReportV03`, `CreditorPaymentActivationRequestStatusReportV04`, `CreditorPaymentActivationRequestStatusReportV05`, `CreditorPaymentActivationRequestStatusReportV06`, `CreditorPaymentActivationRequestStatusReportV07`, `CreditorPaymentActivationRequestStatusReportV08`, `CreditorPaymentActivationRequestStatusReportV09`, `CreditorPaymentActivationRequestStatusReportV10`, `CreditorPaymentActivationRequestStatusReportV11`, `CreditorPaymentActivationRequestStatusReportV12`, `CreditorPaymentActivationRequestV03`, `CreditorPaymentActivationRequestV04`, `CreditorPaymentActivationRequestV05`, `CreditorPaymentActivationRequestV06`, `CreditorPaymentActivationRequestV07`, `CreditorPaymentActivationRequestV08`, `CreditorPaymentActivationRequestV09`, `CreditorPaymentActivationRequestV10`, `CreditorPaymentActivationRequestV11`, `CreditorPaymentActivationRequestV12`, `CustomerCreditTransferInitiationV05`, `CustomerCreditTransferInitiationV06`, `CustomerCreditTransferInitiationV07`, `CustomerCreditTransferInitiationV08`, `CustomerCreditTransferInitiationV09`, `CustomerCreditTransferInitiationV10`, `CustomerCreditTransferInitiationV11`, `CustomerCreditTransferInitiationV12`, `CustomerCreditTransferInitiationV13`, `CustomerDirectDebitInitiationV04`, `CustomerDirectDebitInitiationV05`, `CustomerDirectDebitInitiationV06`, `CustomerDirectDebitInitiationV07`, `CustomerDirectDebitInitiationV08`, `CustomerDirectDebitInitiationV09`, `CustomerDirectDebitInitiationV10`, `CustomerDirectDebitInitiationV11`, `CustomerDirectDebitInitiationV12`, `CustomerPaymentReversalV04`, `CustomerPaymentReversalV05`, `CustomerPaymentReversalV06`, `CustomerPaymentReversalV07`, `CustomerPaymentReversalV08`, `CustomerPaymentReversalV09`, `CustomerPaymentReversalV10`, `CustomerPaymentReversalV11`, `CustomerPaymentReversalV12`, `CustomerPaymentReversalV13`, `CustomerPaymentStatusReportV05`, `CustomerPaymentStatusReportV06`, `CustomerPaymentStatusReportV07`, `CustomerPaymentStatusReportV08`, `CustomerPaymentStatusReportV09`, `CustomerPaymentStatusReportV10`, `CustomerPaymentStatusReportV11`, `CustomerPaymentStatusReportV12`, `CustomerPaymentStatusReportV13`, `CustomerPaymentStatusReportV14`, `CustomerPaymentStatusReportV15`, `FIToFICustomerCreditTransferV04`, `FIToFICustomerCreditTransferV05`, `FIToFICustomerCreditTransferV06`, `FIToFICustomerCreditTransferV07`, `FIToFICustomerCreditTransferV08`, `FIToFICustomerCreditTransferV09`, `FIToFICustomerCreditTransferV10`, `FIToFICustomerCreditTransferV11`, `FIToFICustomerCreditTransferV12`, `FIToFICustomerCreditTransferV13`, `FIToFICustomerCreditTransferV14`, `FIToFICustomerDirectDebitV04`, `FIToFICustomerDirectDebitV05`, `FIToFICustomerDirectDebitV06`, `FIToFICustomerDirectDebitV07`, `FIToFICustomerDirectDebitV08`, `FIToFICustomerDirectDebitV09`, `FIToFICustomerDirectDebitV10`, `FIToFICustomerDirectDebitV11`, `FIToFICustomerDirectDebitV12`, `FIToFIPaymentReversalV04`, `FIToFIPaymentReversalV05`, `FIToFIPaymentReversalV06`, `FIToFIPaymentReversalV07`, `FIToFIPaymentReversalV08`, `FIToFIPaymentReversalV09`, `FIToFIPaymentReversalV10`, `FIToFIPaymentReversalV11`, `FIToFIPaymentReversalV12`, `FIToFIPaymentReversalV13`, `FIToFIPaymentReversalV14`, `FIToFIPaymentStatusReportV05`, `FIToFIPaymentStatusReportV06`, `FIToFIPaymentStatusReportV07`, `FIToFIPaymentStatusReportV08`, `FIToFIPaymentStatusReportV09`, `FIToFIPaymentStatusReportV10`, `FIToFIPaymentStatusReportV11`, `FIToFIPaymentStatusReportV12`, `FIToFIPaymentStatusReportV13`, `FIToFIPaymentStatusReportV14`, `FIToFIPaymentStatusReportV15`, `FIToFIPaymentStatusReportV16`, `FIToFIPaymentStatusRequestV01`, `FIToFIPaymentStatusRequestV02`, `FIToFIPaymentStatusRequestV03`, `FIToFIPaymentStatusRequestV04`, `FIToFIPaymentStatusRequestV05`, `FIToFIPaymentStatusRequestV06`, `FIToFIPaymentStatusRequestV07`, `FinancialInstitutionCreditTransferV04`, `FinancialInstitutionCreditTransferV05`, `FinancialInstitutionCreditTransferV06`, `FinancialInstitutionCreditTransferV07`, `FinancialInstitutionCreditTransferV08`, `FinancialInstitutionCreditTransferV09`, `FinancialInstitutionCreditTransferV10`, `FinancialInstitutionCreditTransferV11`, `FinancialInstitutionCreditTransferV12`, `FinancialInstitutionCreditTransferV13`, `FinancialInstitutionDirectDebitV02`, `FinancialInstitutionDirectDebitV03`, `FinancialInstitutionDirectDebitV04`, `FinancialInstitutionDirectDebitV05`, `FinancialInstitutionDirectDebitV06`, `MandateAcceptanceReportV03`, `MandateAcceptanceReportV04`, `MandateAcceptanceReportV05`, `MandateAcceptanceReportV06`, `MandateAcceptanceReportV07`, `MandateAcceptanceReportV08`, `MandateAmendmentRequestV03`, `MandateAmendmentRequestV04`, `MandateAmendmentRequestV05`, `MandateAmendmentRequestV06`, `MandateAmendmentRequestV07`, `MandateAmendmentRequestV08`, `MandateCancellationRequestV03`, `MandateCancellationRequestV04`, `MandateCancellationRequestV05`, `MandateCancellationRequestV06`, `MandateCancellationRequestV07`, `MandateCancellationRequestV08`, `MandateCopyRequestV01`, `MandateCopyRequestV02`, `MandateCopyRequestV03`, `MandateCopyRequestV04`, `MandateInitiationRequestV03`, `MandateInitiationRequestV04`, `MandateInitiationRequestV05`, `MandateInitiationRequestV06`, `MandateInitiationRequestV07`, `MandateInitiationRequestV08`, `MandateSuspensionRequestV01`, `MandateSuspensionRequestV02`, `MandateSuspensionRequestV03`, `MandateSuspensionRequestV04`, `PaymentReturnV04`, `PaymentReturnV05`, `PaymentReturnV06`, `PaymentReturnV07`, `PaymentReturnV08`, `PaymentReturnV09`, `PaymentReturnV10`, `PaymentReturnV11`, `PaymentReturnV12`, `PaymentReturnV13`, `PaymentReturnV14`, `PaymentReturnV15`
+Types: `BankToCustomerAccountReportV04`, `BankToCustomerAccountReportV05`, `BankToCustomerAccountReportV06`, `BankToCustomerAccountReportV07`, `BankToCustomerAccountReportV08`, `BankToCustomerAccountReportV09`, `BankToCustomerAccountReportV10`, `BankToCustomerAccountReportV11`, `BankToCustomerAccountReportV12`, `BankToCustomerAccountReportV13`, `BankToCustomerAccountReportV14`, `BankToCustomerDebitCreditNotificationV04`, `BankToCustomerDebitCreditNotificationV05`, `BankToCustomerDebitCreditNotificationV06`, `BankToCustomerDebitCreditNotificationV07`, `BankToCustomerDebitCreditNotificationV08`, `BankToCustomerDebitCreditNotificationV09`, `BankToCustomerDebitCreditNotificationV10`, `BankToCustomerDebitCreditNotificationV11`, `BankToCustomerDebitCreditNotificationV12`, `BankToCustomerDebitCreditNotificationV13`, `BankToCustomerDebitCreditNotificationV14`, `BankToCustomerStatementV04`, `BankToCustomerStatementV05`, `BankToCustomerStatementV06`, `BankToCustomerStatementV07`, `BankToCustomerStatementV08`, `BankToCustomerStatementV09`, `BankToCustomerStatementV10`, `BankToCustomerStatementV11`, `BankToCustomerStatementV12`, `BankToCustomerStatementV13`, `BankToCustomerStatementV14`, `CreditorPaymentActivationRequestStatusReportV03`, `CreditorPaymentActivationRequestStatusReportV04`, `CreditorPaymentActivationRequestStatusReportV05`, `CreditorPaymentActivationRequestStatusReportV06`, `CreditorPaymentActivationRequestStatusReportV07`, `CreditorPaymentActivationRequestStatusReportV08`, `CreditorPaymentActivationRequestStatusReportV09`, `CreditorPaymentActivationRequestStatusReportV10`, `CreditorPaymentActivationRequestStatusReportV11`, `CreditorPaymentActivationRequestStatusReportV12`, `CreditorPaymentActivationRequestV03`, `CreditorPaymentActivationRequestV04`, `CreditorPaymentActivationRequestV05`, `CreditorPaymentActivationRequestV06`, `CreditorPaymentActivationRequestV07`, `CreditorPaymentActivationRequestV08`, `CreditorPaymentActivationRequestV09`, `CreditorPaymentActivationRequestV10`, `CreditorPaymentActivationRequestV11`, `CreditorPaymentActivationRequestV12`, `CustomerCreditTransferInitiationV05`, `CustomerCreditTransferInitiationV06`, `CustomerCreditTransferInitiationV07`, `CustomerCreditTransferInitiationV08`, `CustomerCreditTransferInitiationV09`, `CustomerCreditTransferInitiationV10`, `CustomerCreditTransferInitiationV11`, `CustomerCreditTransferInitiationV12`, `CustomerCreditTransferInitiationV13`, `CustomerDirectDebitInitiationV04`, `CustomerDirectDebitInitiationV05`, `CustomerDirectDebitInitiationV06`, `CustomerDirectDebitInitiationV07`, `CustomerDirectDebitInitiationV08`, `CustomerDirectDebitInitiationV09`, `CustomerDirectDebitInitiationV10`, `CustomerDirectDebitInitiationV11`, `CustomerDirectDebitInitiationV12`, `CustomerPaymentCancellationRequestV03`, `CustomerPaymentCancellationRequestV04`, `CustomerPaymentCancellationRequestV05`, `CustomerPaymentCancellationRequestV06`, `CustomerPaymentCancellationRequestV07`, `CustomerPaymentCancellationRequestV08`, `CustomerPaymentCancellationRequestV09`, `CustomerPaymentCancellationRequestV10`, `CustomerPaymentCancellationRequestV11`, `CustomerPaymentCancellationRequestV12`, `CustomerPaymentCancellationRequestV13`, `CustomerPaymentReversalV04`, `CustomerPaymentReversalV05`, `CustomerPaymentReversalV06`, `CustomerPaymentReversalV07`, `CustomerPaymentReversalV08`, `CustomerPaymentReversalV09`, `CustomerPaymentReversalV10`, `CustomerPaymentReversalV11`, `CustomerPaymentReversalV12`, `CustomerPaymentReversalV13`, `CustomerPaymentStatusReportV05`, `CustomerPaymentStatusReportV06`, `CustomerPaymentStatusReportV07`, `CustomerPaymentStatusReportV08`, `CustomerPaymentStatusReportV09`, `CustomerPaymentStatusReportV10`, `CustomerPaymentStatusReportV11`, `CustomerPaymentStatusReportV12`, `CustomerPaymentStatusReportV13`, `CustomerPaymentStatusReportV14`, `CustomerPaymentStatusReportV15`, `FIToFICustomerCreditTransferV04`, `FIToFICustomerCreditTransferV05`, `FIToFICustomerCreditTransferV06`, `FIToFICustomerCreditTransferV07`, `FIToFICustomerCreditTransferV08`, `FIToFICustomerCreditTransferV09`, `FIToFICustomerCreditTransferV10`, `FIToFICustomerCreditTransferV11`, `FIToFICustomerCreditTransferV12`, `FIToFICustomerCreditTransferV13`, `FIToFICustomerCreditTransferV14`, `FIToFICustomerDirectDebitV04`, `FIToFICustomerDirectDebitV05`, `FIToFICustomerDirectDebitV06`, `FIToFICustomerDirectDebitV07`, `FIToFICustomerDirectDebitV08`, `FIToFICustomerDirectDebitV09`, `FIToFICustomerDirectDebitV10`, `FIToFICustomerDirectDebitV11`, `FIToFICustomerDirectDebitV12`, `FIToFIPaymentCancellationRequestV03`, `FIToFIPaymentCancellationRequestV04`, `FIToFIPaymentCancellationRequestV05`, `FIToFIPaymentCancellationRequestV06`, `FIToFIPaymentCancellationRequestV07`, `FIToFIPaymentCancellationRequestV08`, `FIToFIPaymentCancellationRequestV09`, `FIToFIPaymentCancellationRequestV10`, `FIToFIPaymentCancellationRequestV11`, `FIToFIPaymentCancellationRequestV12`, `FIToFIPaymentReversalV04`, `FIToFIPaymentReversalV05`, `FIToFIPaymentReversalV06`, `FIToFIPaymentReversalV07`, `FIToFIPaymentReversalV08`, `FIToFIPaymentReversalV09`, `FIToFIPaymentReversalV10`, `FIToFIPaymentReversalV11`, `FIToFIPaymentReversalV12`, `FIToFIPaymentReversalV13`, `FIToFIPaymentReversalV14`, `FIToFIPaymentStatusReportV05`, `FIToFIPaymentStatusReportV06`, `FIToFIPaymentStatusReportV07`, `FIToFIPaymentStatusReportV08`, `FIToFIPaymentStatusReportV09`, `FIToFIPaymentStatusReportV10`, `FIToFIPaymentStatusReportV11`, `FIToFIPaymentStatusReportV12`, `FIToFIPaymentStatusReportV13`, `FIToFIPaymentStatusReportV14`, `FIToFIPaymentStatusReportV15`, `FIToFIPaymentStatusReportV16`, `FIToFIPaymentStatusRequestV01`, `FIToFIPaymentStatusRequestV02`, `FIToFIPaymentStatusRequestV03`, `FIToFIPaymentStatusRequestV04`, `FIToFIPaymentStatusRequestV05`, `FIToFIPaymentStatusRequestV06`, `FIToFIPaymentStatusRequestV07`, `FinancialInstitutionCreditTransferV04`, `FinancialInstitutionCreditTransferV05`, `FinancialInstitutionCreditTransferV06`, `FinancialInstitutionCreditTransferV07`, `FinancialInstitutionCreditTransferV08`, `FinancialInstitutionCreditTransferV09`, `FinancialInstitutionCreditTransferV10`, `FinancialInstitutionCreditTransferV11`, `FinancialInstitutionCreditTransferV12`, `FinancialInstitutionCreditTransferV13`, `FinancialInstitutionDirectDebitV02`, `FinancialInstitutionDirectDebitV03`, `FinancialInstitutionDirectDebitV04`, `FinancialInstitutionDirectDebitV05`, `FinancialInstitutionDirectDebitV06`, `MandateAcceptanceReportV03`, `MandateAcceptanceReportV04`, `MandateAcceptanceReportV05`, `MandateAcceptanceReportV06`, `MandateAcceptanceReportV07`, `MandateAcceptanceReportV08`, `MandateAmendmentRequestV03`, `MandateAmendmentRequestV04`, `MandateAmendmentRequestV05`, `MandateAmendmentRequestV06`, `MandateAmendmentRequestV07`, `MandateAmendmentRequestV08`, `MandateCancellationRequestV03`, `MandateCancellationRequestV04`, `MandateCancellationRequestV05`, `MandateCancellationRequestV06`, `MandateCancellationRequestV07`, `MandateCancellationRequestV08`, `MandateCopyRequestV01`, `MandateCopyRequestV02`, `MandateCopyRequestV03`, `MandateCopyRequestV04`, `MandateInitiationRequestV03`, `MandateInitiationRequestV04`, `MandateInitiationRequestV05`, `MandateInitiationRequestV06`, `MandateInitiationRequestV07`, `MandateInitiationRequestV08`, `MandateSuspensionRequestV01`, `MandateSuspensionRequestV02`, `MandateSuspensionRequestV03`, `MandateSuspensionRequestV04`, `PaymentReturnV04`, `PaymentReturnV05`, `PaymentReturnV06`, `PaymentReturnV07`, `PaymentReturnV08`, `PaymentReturnV09`, `PaymentReturnV10`, `PaymentReturnV11`, `PaymentReturnV12`, `PaymentReturnV13`, `PaymentReturnV14`, `PaymentReturnV15`
+
+## TotalAmountAndAmount2Rule (8)
+
+> If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount.
+
+Not checked because the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+
+Types: `OriginalNotificationReference11`, `OriginalNotificationReference13`, `OriginalNotificationReference15`, `OriginalNotificationReference2`, `OriginalNotificationReference3`, `OriginalNotificationReference5`, `OriginalNotificationReference7`, `OriginalNotificationReference9`
+
+## NoAccountOwnerTransactionIdentificationRule (5)
+
+> If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF.
+
+Not checked because whether a reference is available to the sender is not in the message data
+
+Types: `IntraBalanceMovement5`, `IntraBalanceMovement7`, `IntraBalancePending6`, `IntraBalancePosting6`, `TransactionIdentifications24`
 
 ## UnderlyingCustomerCreditTransferRule (5)
 
@@ -22,6 +38,62 @@ Types: `CreditorPaymentActivationRequestStatusReportV03`, `CreditorPaymentActiva
 Not checked because depends on the original transaction that is being returned, which is not in the message
 
 Types: `OriginalTransactionReference32`, `OriginalTransactionReference36`, `OriginalTransactionReference41`, `OriginalTransactionReference44`, `OriginalTransactionReference45`
+
+## CashAccountOwnerRule (4)
+
+> CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both.
+
+Not checked because the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+
+Types: `IntraBalanceCancellation5`, `IntraBalanceCancellation7`, `IntraBalanceModification5`, `IntraBalanceModification7`
+
+## CashAccountServicerRule (4)
+
+> CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both.
+
+Not checked because the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+
+Types: `IntraBalanceCancellation5`, `IntraBalanceCancellation7`, `IntraBalanceModification5`, `IntraBalanceModification7`
+
+## CounterpartyIdentificationRule (4)
+
+> NetServiceCounterpartyIdentification must be present at this level in all obligations if one or more counterparties are involved in the calculation of the net report, i.e.NetServiceCounterpartyIdentification is not used in NetReport level.
+
+Not checked because checkable, but the condition is on NetServiceCounterpartyIdentification of the NetReport, the parent of NetObligation4, which this type cannot see: the rule is of the message that contains it
+
+Types: `NetObligation1`, `NetObligation2`, `NetObligation3`, `NetObligation4`
+
+## CounterpartySettlementInstructionRule (4)
+
+> The CounterpartySettlementInstructions must not be present when the obligation direction value is DBIT.
+
+Not checked because the text names DBIT, which is not a value of ObligationDirection (PAYM, RECE, NONE): a mistake in the specification's text, and which value is meant (PAYM is the likely one) has to be ruled on
+
+Types: `NetObligation1`, `NetObligation2`, `NetObligation3`, `NetObligation4`
+
+## CashAccountOwnerRule (2)
+
+> CashAccountOwner must be present or Movement(*)/AccountOwner must be present, but not both.
+
+Not checked because the text names Movement(*)/AccountOwner, but a Movement has CashAccountOwner and no AccountOwner: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+
+Types: `IntraBalanceMovements3`, `IntraBalanceMovements4`
+
+## CashAccountRule (2)
+
+> CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both.
+
+Not checked because the text names Cancellation(*)/CashAccount in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+
+Types: `IntraBalanceModification5`, `IntraBalanceModification7`
+
+## CashAccountServicerRule (2)
+
+> CashAccountServicer must be present or Movement(*)/AccountOwner must be present, but not both.
+
+Not checked because the text names Movement(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+
+Types: `IntraBalanceMovements3`, `IntraBalanceMovements4`
 
 ## Grouping1Rule (2)
 
@@ -39,6 +111,22 @@ Not checked because it never applies to this type: its condition is about an ele
 
 Types: `CreditorPaymentActivationRequestV01`, `CreditorPaymentActivationRequestV02`
 
+## MessagePaginationRule (2)
+
+> If MessagePagination is present, then ReportIdentification must be identical for all pages.
+
+Not checked because compares the ReportIdentification of the pages, which are separate messages
+
+Types: `ReportHeader3`, `ReportHeader6`
+
+## ProcessingStatusRule (2)
+
+> ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both.
+
+Not checked because the text names Cancellation(*)/ProcessingStatus in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+
+Types: `IntraBalanceModification5`, `IntraBalanceModification7`
+
 ## UnderlyingFinancialInstitutionCreditTransferRule (2)
 
 > The UnderlyingFinancialInstitutionCreditTransfer element can only be present if present in the original transaction being returned.
@@ -46,6 +134,86 @@ Types: `CreditorPaymentActivationRequestV01`, `CreditorPaymentActivationRequestV
 Not checked because depends on the original transaction that is being returned, which is not in the message
 
 Types: `OriginalTransactionReference44`, `OriginalTransactionReference45`
+
+## AdditionalDetailsRule (1)
+
+> Unless bilaterally agreed between the sender and the receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
+
+Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
+
+Types: `IntraBalance5`
+
+## AdditionalReasonInforrmationRule (1)
+
+> The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+
+Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
+
+Types: `ProprietaryReason4`
+
+## CoexistenceIssuerSchemeNameRule (1)
+
+> During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName.
+
+Not checked because applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names
+
+Types: `GenericIdentification20`
+
+## CurrentInstructionNumberRule (1)
+
+> If the Sender wants to indicate that this instruction is linked to one or more settlement instruction, then the CurrentInstructionNumber must be specified.
+
+Not checked because whether the sender wants to indicate a link is not in the message data (and on the choice NumberCount1Choice the chosen variant is that indication)
+
+Types: `TotalNumber1`
+
+## ExtensionRule (1)
+
+> This component may not be used without the explicit approval of the Registration Authority and without strict usage rules published by the Registration Authority.
+
+Not checked because a matter of governance (approval of the Registration Authority), not of the message's data
+
+Types: `Extension1`
+
+## FamilyAndSubFamilyRule (1)
+
+> A specific (non-generic) SubFamily code may only be provided if a specific (non-generic) Family code is present.
+
+Not checked because checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry
+
+Types: `BankTransactionCodeStructure1`
+
+## FamilyAndSubFamilyRule (1)
+
+> If a specific (non-generic) Family code is not present, then a specific (non-generic) SubFamily code is not allowed.
+
+Not checked because checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry
+
+Types: `BankTransactionCodeStructure4`
+
+## ObjectionActionRule (1)
+
+> External code RQOB for Request Objection can only be populated in Action/Code when Requestor has already received a response from the Responder.
+
+Not checked because depends on whether the requestor has already received a response, a fact of the exchange between the parties and not of the message
+
+Types: `InvestigationRequestAction1`
+
+## OtherProcessingRule (1)
+
+> If OtherProcessing is used, then its usage must be pre-agreed between the sender and the receiver.
+
+Not checked because pre-agreement between the sender and the receiver is not in the message data
+
+Types: `RequestDetails22`
+
+## ReportIdentificationRule (1)
+
+> If Long number (Exact5NumericText) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc.
+
+Not checked because the type has neither the long number nor UpdateType the text names, and the rest (same on all pages, unique across reports) compares separate messages
+
+Types: `MovementReport1`
 
 ## SupplementaryDataRule (1)
 

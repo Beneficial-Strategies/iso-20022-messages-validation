@@ -1,0 +1,27 @@
+{
+ "rule": "DomainAndProprietary2Rule",
+ "text": "If Proprietary is absent, then Domain must be present.",
+ "reading": "if Proprietary is absent, Domain is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Domain"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/Proprietary"
+     ]
+    ]
+   }
+  }
+ ]
+}

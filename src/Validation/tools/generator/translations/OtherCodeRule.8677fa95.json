@@ -1,0 +1,28 @@
+{
+ "rule": "OtherCodeRule",
+ "text": "If Structured is OTHR, then AdditionalInformation is mandatory.",
+ "reading": "if Structured is OTHR, AdditionalInformation is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AdditionalInformation"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/Structured",
+      "OTHR"
+     ]
+    ]
+   }
+  }
+ ]
+}

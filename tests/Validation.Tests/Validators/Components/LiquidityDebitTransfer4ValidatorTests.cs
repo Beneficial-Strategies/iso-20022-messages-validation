@@ -11,8 +11,22 @@ public class LiquidityDebitTransfer4ValidatorTests
             .Set(x => x.Currency).To("USD")
             .Set(x => x.Amount).To(100m));
 
+    private static IBranchAndFinancialInstitutionIdentification8 ValidAgent() =>
+        IsoDataFactory.Make<IBranchAndFinancialInstitutionIdentification8>(b => b
+            .Set(x => x.FinancialInstitutionIdentification).To(IsoDataFactory.Make<IFinancialInstitutionIdentification23>()));
+
+    // Debtor is present so the rule of the specification (DebtorAccountRule: at least the account or the party, or both) holds.
     private static ILiquidityDebitTransfer4 ValidMessage() => IsoDataFactory.Make<ILiquidityDebitTransfer4>(b => b
-        .Set(x => x.TransferredAmount).To(ValidAmount()));
+        .Set(x => x.TransferredAmount).To(ValidAmount())
+        .Set(x => x.Debtor).To(ValidAgent()));
+
+    [Fact]
+    public void NeitherDebtorNorAccount_Violates_DebtorAccountRule()
+    {
+        var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.Debtor).To(null));
+        Assert.Contains(_sut.Validate(msg).Errors, e => e.ErrorMessage.Contains("(DebtorAccountRule)"));
+    }
 
     [Fact]
     public void ValidMessage_NoValidationErrors()

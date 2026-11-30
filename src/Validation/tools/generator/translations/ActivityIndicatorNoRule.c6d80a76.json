@@ -1,0 +1,28 @@
+{
+ "rule": "ActivityIndicatorNoRule",
+ "text": "If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then Movements must be absent.",
+ "reading": "if ActivityIndicator is No, there is no Movements item",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/Movements"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/ActivityIndicator",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

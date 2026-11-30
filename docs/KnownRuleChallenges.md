@@ -7,10 +7,10 @@ per group of rules with the same profile.
 The numbers are produced by `src/Validation/tools/generator/rule_coverage.py` from the specification as the ISO 20022 MCP server
 serves it (snapshot of 2026-09-04). Run it again before a release; do not edit the numbers by hand.
 
-## Scope of the first release: admi, head, pacs, pain, remt and trck
+## Scope of the first release: admi, camt, head, pacs, pain, remt and trck
 
-Every message of the business areas `admi`, `head`, `pacs`, `pain`, `remt` and `trck`, in every version the model has (15, 5, 98, 116, 10 and 6 message definitions, 250 in all),
-and every component and choice they reach: **1,242 types**. The rest of the standard follows.
+Every message of the business areas `admi`, `camt`, `head`, `pacs`, `pain`, `remt` and `trck`, in every version the model has (15, 367, 5, 98, 116, 10 and 6 message definitions, 617 in all),
+and every component and choice they reach: **3,044 types**. The rest of the standard follows.
 
 ## What is counted
 
@@ -26,28 +26,28 @@ and every component and choice they reach: **1,242 types**. The rest of the stan
 
 | | |
 |---|---:|
-| **Rules of the specification** (guidelines excluded) | **2,583** |
-| Implemented, from the specification's expression | 2,138 |
-| Implemented, read from the specification's prose (`translations/`) | 265 |
-| **Implemented** | **2,403 (93.0%)** |
-| Not checkable on the message: the known issues of this file | 180 (7.0%) |
+| **Rules of the specification** (guidelines excluded) | **3,788** |
+| Implemented, from the specification's expression | 3,126 |
+| Implemented, read from the specification's prose (`translations/`) | 379 |
+| **Implemented** | **3,505 (92.5%)** |
+| Not checkable on the message: the known issues of this file | 283 (7.5%) |
 | Still to do | 0 |
 | | |
-| Guidelines, credited to the UI layer | 471 |
-| Members checked by the type system (facets, codes, currencies), over 114 simple types | 3,544 |
-| Members checked by the validators (required, multiplicity, validator of their own) | 6,613 |
+| Guidelines, credited to the UI layer | 538 |
+| Members checked by the type system (facets, codes, currencies), over 238 simple types | 6,893 |
+| Members checked by the validators (required, multiplicity, validator of their own) | 12,646 |
 
-Run `rule_coverage.py --areas admi,head,pacs,pain,remt,trck` for the figures; do not edit them by hand. For the whole standard (15,747 rules) the same
+Run `rule_coverage.py --areas admi,camt,head,pacs,pain,remt,trck` for the figures; do not edit them by hand. For the whole standard (15,747 rules) the same
 script says 50.6% are implemented so far.
 
 ## The sentence for the release
 
-> Of the **2,583** rules specified in the standard for payments and administration (admi, head, pacs, pain, remt and trck), **180** cannot easily be implemented because of
-> interpretive or derivative challenges. This represents **7.0%** of the rules. The type system enforces a further 3,544 members
-> (the formats, lengths and code sets of the standard), and 471 guidelines are left to the user interface. The rules for these will
+> Of the **3,788** rules specified in the standard for payments, cash management and administration (admi, camt, head, pacs, pain, remt and trck), **283** cannot easily be implemented because of
+> interpretive or derivative challenges. This represents **7.5%** of the rules. The type system enforces a further 6,893 members
+> (the formats, lengths and code sets of the standard), and 538 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
 
-The 180 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
+The 283 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
 
 ## The rule for a known issue
 
@@ -59,7 +59,7 @@ this file, and as a comment in the validator.
 A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 118 of the 120 distinct readings, 3,139 cases, run against the generated validators, none differs), and
 when it is doubtful moved here and relaxed, not kept as an error.
 
-## The known issues of pacs and pain (180)
+## The known issues of admi, camt, head, pacs, pain, remt and trck (283)
 
 | Rule | Where | Why it cannot be checked |
 |---|---:|---|

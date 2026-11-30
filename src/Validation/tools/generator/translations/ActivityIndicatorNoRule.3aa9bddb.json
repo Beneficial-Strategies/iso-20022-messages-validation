@@ -1,0 +1,28 @@
+{
+ "rule": "ActivityIndicatorNoRule",
+ "text": "If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then ReportOrError must be absent.",
+ "reading": "if ActivityIndicator is No, ReportOrError is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/ReportOrError"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/ActivityIndicator",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

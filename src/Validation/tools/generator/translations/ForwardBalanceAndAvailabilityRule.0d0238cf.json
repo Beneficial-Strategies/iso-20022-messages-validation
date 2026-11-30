@@ -1,0 +1,28 @@
+{
+ "rule": "ForwardBalanceAndAvailabilityRule",
+ "text": "If Type is equal to ForwardAvailable, Availability is not allowed.",
+ "reading": "if Type is ForwardAvailable (FWAV), there is no Availability",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/Availability"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/Type/CodeOrProprietary/Code",
+      "FWAV"
+     ]
+    ]
+   }
+  }
+ ]
+}

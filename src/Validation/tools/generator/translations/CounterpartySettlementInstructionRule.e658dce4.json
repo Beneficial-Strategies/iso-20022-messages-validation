@@ -1,0 +1,5 @@
+{
+ "rule": "CounterpartySettlementInstructionRule",
+ "text": "The CounterpartySettlementInstructions must not be present when the obligation direction value is DBIT.",
+ "known_issue": "the text names DBIT, which is not a value of ObligationDirection (PAYM, RECE, NONE): a mistake in the specification's text, and which value is meant (PAYM is the likely one) has to be ruled on"
+}

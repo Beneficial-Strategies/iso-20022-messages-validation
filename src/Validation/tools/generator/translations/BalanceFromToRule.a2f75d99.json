@@ -1,0 +1,47 @@
+{
+ "rule": "BalanceFromToRule",
+ "text": "The cash balance type of BalanceFrom must be different from the cash balance type of BalanceTo.",
+ "reading": "if both BalanceFrom and BalanceTo are there, their Type differs (Type is a choice, compared by its parts: it differs when the code, or the identification, issuer or scheme name of the proprietary, differs)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "DifferentFromNode",
+      "/BalanceFrom/Type/Code",
+      "/BalanceTo/Type/Code"
+     ],
+     [
+      "DifferentFromNode",
+      "/BalanceFrom/Type/Proprietary/Identification",
+      "/BalanceTo/Type/Proprietary/Identification"
+     ],
+     [
+      "DifferentFromNode",
+      "/BalanceFrom/Type/Proprietary/Issuer",
+      "/BalanceTo/Type/Proprietary/Issuer"
+     ],
+     [
+      "DifferentFromNode",
+      "/BalanceFrom/Type/Proprietary/SchemeName",
+      "/BalanceTo/Type/Proprietary/SchemeName"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/BalanceFrom"
+     ],
+     [
+      "Presence",
+      "/BalanceTo"
+     ]
+    ]
+   }
+  }
+ ]
+}

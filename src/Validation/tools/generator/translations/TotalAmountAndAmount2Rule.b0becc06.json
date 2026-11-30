@@ -24,5 +24,6 @@
     ]
    }
   }
- ]
+ ],
+ "known_issue": "the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)"
 }

@@ -1,0 +1,50 @@
+{
+ "rule": "ModifyStandingOrderValueSetRule",
+ "text": "At least one element must be present.",
+ "reading": "at least one element of the value set is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Amount"
+     ],
+     [
+      "Presence",
+      "/Creditor"
+     ],
+     [
+      "Presence",
+      "/CreditorAccount"
+     ],
+     [
+      "Presence",
+      "/Debtor"
+     ],
+     [
+      "Presence",
+      "/DebtorAccount"
+     ],
+     [
+      "Presence",
+      "/ExecutionType"
+     ],
+     [
+      "Presence",
+      "/Frequency"
+     ],
+     [
+      "Presence",
+      "/ValidityPeriod"
+     ],
+     [
+      "Presence",
+      "/ZeroSweepIndicator"
+     ]
+    ]
+   }
+  }
+ ]
+}
