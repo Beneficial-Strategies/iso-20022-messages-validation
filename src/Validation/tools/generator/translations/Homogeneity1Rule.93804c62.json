@@ -1,0 +1,21 @@
+{
+ "rule": "Homogeneity1Rule",
+ "text": "The bulk invoice financing request must be homogeneous for account IBAN identifier.",
+ "reading": "",
+ "first_seen_in": "InvoiceFinancingRequestV01",
+ "also_in": [],
+ "members": [
+  {
+   "name": "RequestGroupInformation",
+   "min": "1",
+   "max": "1"
+  },
+  {
+   "name": "InvoiceRequestInformation",
+   "min": "1",
+   "max": "n"
+  }
+ ],
+ "rules": [],
+ "known_issue": "The text names no element ('homogeneous for account IBAN identifier' does not say which IBAN of the request, or how items are compared): no reading is guessed, so the rule is not checked."
+}

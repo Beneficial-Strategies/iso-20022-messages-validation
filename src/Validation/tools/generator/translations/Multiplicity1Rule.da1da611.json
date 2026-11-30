@@ -1,0 +1,26 @@
+{
+ "rule": "Multiplicity1Rule",
+ "text": "The status message must contain one occurrence of the InvoiceFinancingDetails block for every single invoice request present into the original bulk invoice financing request message.",
+ "reading": "",
+ "first_seen_in": "InvoiceFinancingRequestStatusV01",
+ "also_in": [],
+ "members": [
+  {
+   "name": "StatusIdentification",
+   "min": "1",
+   "max": "1"
+  },
+  {
+   "name": "OriginalRequestInformationAndStatus",
+   "min": "1",
+   "max": "1"
+  },
+  {
+   "name": "FinancingInformationAndStatus",
+   "min": "0",
+   "max": "1"
+  }
+ ],
+ "rules": [],
+ "known_issue": "A rule about another message: it counts the invoice requests of the original bulk request, which is not in the status message."
+}

@@ -1,0 +1,21 @@
+{
+ "rule": "Mandatory1Rule",
+ "text": "If financing requester is not the same physical person of the supplier, then InvoiceRequestInformation/Supplier must be present.",
+ "reading": "",
+ "first_seen_in": "InvoiceFinancingRequestV01",
+ "also_in": [],
+ "members": [
+  {
+   "name": "RequestGroupInformation",
+   "min": "1",
+   "max": "1"
+  },
+  {
+   "name": "InvoiceRequestInformation",
+   "min": "1",
+   "max": "n"
+  }
+ ],
+ "rules": [],
+ "known_issue": "Depends on meaning: whether the financing requester is 'the same physical person' as the supplier is a judgment about identity, not a comparison of elements. The type names the requester FinancingRequestor, which the text spells differently: no reading is guessed."
+}
