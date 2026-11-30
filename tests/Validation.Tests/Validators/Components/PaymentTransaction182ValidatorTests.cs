@@ -28,12 +28,13 @@ public class PaymentTransaction182ValidatorTests
     }
 
     [Fact]
-    public void ReversedInterbankSettlementAmount_ZeroAmount_HasValidationError()
+    public void ReversedInterbankSettlementAmount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.ReversedInterbankSettlementAmount).To(ValidMessage().ReversedInterbankSettlementAmount with { Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ReversedInterbankSettlementAmount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ReversedInterbankSettlementAmount.Amount");
     }
 
     // ── The three ActiveOrHistoricCurrencyAndAmount optional fields ──────────────
@@ -44,7 +45,8 @@ public class PaymentTransaction182ValidatorTests
     [InlineData("CompensationAmount")]
     public void OptionalAmountField_Valid_NoValidationError(string fieldName)
     {
-        var amount = new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 50m };
+        // in the currency of the settlement amount: another currency needs an exchange rate (ReversedInstructedAmountAndExchangeRate1Rule)
+        var amount = new ActiveOrHistoricCurrencyAndAmount { Currency = "EUR", Amount = 50m };
         var msg = fieldName switch
         {
             "OriginalInterbankSettlementAmount" => IsoDataFactory.With(ValidMessage(), b => b
@@ -68,12 +70,13 @@ public class PaymentTransaction182ValidatorTests
     }
 
     [Fact]
-    public void CompensationAmount_ZeroAmount_HasValidationError()
+    public void CompensationAmount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.CompensationAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "CompensationAmount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "CompensationAmount.Amount");
     }
 
     // ── Other optional building blocks ────────────────────────────────────────────
@@ -101,6 +104,7 @@ public class PaymentTransaction182ValidatorTests
     public void ChargesInformation_Present_NoValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.ReversedInstructedAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "EUR", Amount = 100m })
             .Set(x => x.ChargesInformation).To([
                 IsoDataFactory.Make<ICharges16>(b2 => b2
                     .Set(x2 => x2.Agent).To(IsoDataFactory.Make<IBranchAndFinancialInstitutionIdentification8>(b3 => b3
@@ -154,5 +158,27 @@ public class PaymentTransaction182ValidatorTests
             .Set(x => x.SupplementaryData).To([IsoDataFactory.Make<ISupplementaryData1>(b2 => b2
                 .Set(x2 => x2.Envelope).To(new SupplementaryDataEnvelope1()))]));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void ReversedInstructedAmount_InAnotherCurrency_WithoutExchangeRate_BreaksTheExchangeRateRule()
+    {
+        var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.ReversedInstructedAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 50m }));
+        Assert.Contains(_sut.TestValidate(msg).Errors, e => e.ErrorMessage.Contains("(ReversedInstructedAmountAndExchangeRate1Rule)"));
+    }
+
+    [Fact]
+    public void ChargesInformation_WithoutReversedInstructedAmount_BreaksTheChargesRule()
+    {
+        var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.ChargesInformation).To([
+                IsoDataFactory.Make<ICharges16>(b2 => b2
+                    .Set(x2 => x2.Agent).To(IsoDataFactory.Make<IBranchAndFinancialInstitutionIdentification8>(b3 => b3
+                        .Set(x3 => x3.FinancialInstitutionIdentification).To(IsoDataFactory.Make<IFinancialInstitutionIdentification23>(b4 => b4
+                            .Set(x4 => x4.BICFI).To("DEUTDEFFXXX")))))
+                    .Set(x2 => x2.Amount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "EUR", Amount = 5m })),
+            ]));
+        Assert.Contains(_sut.TestValidate(msg).Errors, e => e.ErrorMessage.Contains("(ChargesInformationAndReversedInstructedAmountRule)"));
     }
 }

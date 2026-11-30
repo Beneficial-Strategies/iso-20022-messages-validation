@@ -22,12 +22,15 @@ public class FIToFICustomerDirectDebitV12ValidatorTests
             .Set(x => x.CreationDateTime).To(new DateTime(2026, 1, 1))
             .Set(x => x.NumberOfTransactions).To("1")
             .Set(x => x.SettlementInformation).To(IsoDataFactory.Make<ISettlementInstruction14>(b2 => b2
-                .Set(x2 => x2.SettlementMethod).To(SettlementMethod2Code.ClearingSystem))));
+                .Set(x2 => x2.SettlementMethod).To(SettlementMethod2Code.ClearingSystem)
+                .Set(x2 => x2.ClearingSystem).To(IsoDataFactory.Make<Choices.ClearingSystemIdentification3Choice.ICode>(b3 => b3
+                    .Set(x3 => x3.Value).To(ExternalCashClearingSystem1Code.Target))))));
 
     private static IDirectDebitTransactionInformation35 ValidTransaction() =>
         IsoDataFactory.Make<IDirectDebitTransactionInformation35>(b => b
             .Set(x => x.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification13>(b2 => b2
-                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")))
+                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")
+                .Set(x2 => x2.TransactionIdentification).To("TX-E2E-001")))
             .Set(x => x.InterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m })
             .Set(x => x.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
             .Set(x => x.ChargeBearer).To(ChargeBearerType1Code.Shared)
@@ -101,7 +104,10 @@ public class FIToFICustomerDirectDebitV12ValidatorTests
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
-                .Set(x2 => x2.TotalInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m }))));
+                .Set(x2 => x2.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
+                .Set(x2 => x2.TotalInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m })))
+            // the date is in the group header, so not in the transactions (GroupHeaderInterbankSettlementDateRule)
+            .Set(x => x.DirectDebitTransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2.Set(x2 => x2.InterbankSettlementDate).To(null))]));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
 

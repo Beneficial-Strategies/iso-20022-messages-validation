@@ -36,12 +36,13 @@ public class OriginalTransactionReference45ValidatorTests
     }
 
     [Fact]
-    public void InterbankSettlementAmount_ZeroAmount_HasValidationError()
+    public void InterbankSettlementAmount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.Make<IOriginalTransactionReference45>(b => b
             .Set(x => x.InterbankSettlementAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "EUR", Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "InterbankSettlementAmount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "InterbankSettlementAmount.Amount");
     }
 
     [Fact]
@@ -136,7 +137,8 @@ public class OriginalTransactionReference45ValidatorTests
         var msg = IsoDataFactory.Make<IOriginalTransactionReference45>(b => b
             .Set(x => x.UnderlyingFinancialInstitutionCreditTransfer).To(IsoDataFactory.Make<ICreditTransferTransaction82>(b2 => b2
                 .Set(x2 => x2.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification13>(b3 => b3
-                    .Set(x3 => x3.EndToEndIdentification).To("E2E-003")))
+                    .Set(x3 => x3.EndToEndIdentification).To("E2E-003")
+                    .Set(x3 => x3.TransactionIdentification).To("TX-003")))
                 .Set(x2 => x2.InterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 10m })
                 .Set(x2 => x2.Debtor).To(ValidAgent("DEUTDEFFXXX"))
                 .Set(x2 => x2.Creditor).To(ValidAgent("CHASUS33XXX")))));

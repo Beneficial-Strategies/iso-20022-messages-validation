@@ -7,9 +7,17 @@ public class AdditionalDateTime1ValidatorTests
     private readonly AdditionalDateTime1Validator _sut = new();
 
     [Fact]
-    public void EmptyMessage_NoValidationErrors()
+    public void ExpiryDateTimeOnly_NoValidationErrors()
     {
-        _sut.TestValidate(IsoDataFactory.Make<IAdditionalDateTime1>()).ShouldNotHaveAnyValidationErrors();
+        var msg = IsoDataFactory.Make<IAdditionalDateTime1>(b => b.Set(x => x.ExpiryDateTime).To(new DateTime(2026, 1, 2)));
+        _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void NoDateTimeAtAll_BreaksAdditionalDateTimePresenceRule()
+    {
+        var result = _sut.TestValidate(IsoDataFactory.Make<IAdditionalDateTime1>());
+        Assert.Contains(result.Errors, e => e.ErrorMessage.Contains("(AdditionalDateTimePresenceRule)"));
     }
 
     [Fact]

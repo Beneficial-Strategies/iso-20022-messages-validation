@@ -12,7 +12,9 @@ public class GroupHeader125ValidatorTests
             .Set(x => x.CreationDateTime).To(new DateTime(2026, 1, 1))
             .Set(x => x.NumberOfTransactions).To("1")
             .Set(x => x.SettlementInformation).To(IsoDataFactory.Make<ISettlementInstruction14>(b2 => b2
-                .Set(x2 => x2.SettlementMethod).To(SettlementMethod2Code.ClearingSystem))));
+                .Set(x2 => x2.SettlementMethod).To(SettlementMethod2Code.ClearingSystem)
+                .Set(x2 => x2.ClearingSystem).To(IsoDataFactory.Make<Choices.ClearingSystemIdentification3Choice.ICode>(b3 => b3
+                    .Set(x3 => x3.Value).To(ExternalCashClearingSystem1Code.Target))))));
 
     [Fact]
     public void ValidMessage_NoValidationErrors()
@@ -83,18 +85,21 @@ public class GroupHeader125ValidatorTests
     }
 
     [Fact]
-    public void TotalInterbankSettlementAmount_ZeroAmount_HasValidationError()
+    public void TotalInterbankSettlementAmount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
             .Set(x => x.TotalInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalInterbankSettlementAmount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "TotalInterbankSettlementAmount.Amount");
     }
 
     [Fact]
     public void TotalInterbankSettlementAmount_Valid_NoValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
             .Set(x => x.TotalInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m }));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }

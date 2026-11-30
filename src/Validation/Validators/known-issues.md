@@ -2,18 +2,18 @@
 
 # Rules of the specification that no validator checks
 
-15 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+23 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
 
-## SupplementaryDataRule (14)
+## SupplementaryDataRule (20)
 
 > The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
 
 Not checked because whether the information is about a transaction is a matter of meaning, not of the message's data
 
-Types: `CreditorPaymentActivationRequestStatusReportV12`, `CreditorPaymentActivationRequestV12`, `CustomerCreditTransferInitiationV13`, `CustomerDirectDebitInitiationV12`, `CustomerPaymentReversalV13`, `CustomerPaymentStatusReportV15`, `FIToFIPaymentStatusReportV16`, `FIToFIPaymentStatusRequestV07`, `MandateAcceptanceReportV08`, `MandateAmendmentRequestV08`, `MandateCancellationRequestV08`, `MandateCopyRequestV04`, `MandateInitiationRequestV08`, `MandateSuspensionRequestV04`
+Types: `CreditorPaymentActivationRequestStatusReportV12`, `CreditorPaymentActivationRequestV12`, `CustomerCreditTransferInitiationV13`, `CustomerDirectDebitInitiationV12`, `CustomerPaymentReversalV13`, `CustomerPaymentStatusReportV15`, `FIToFICustomerCreditTransferV14`, `FIToFICustomerDirectDebitV12`, `FIToFIPaymentReversalV14`, `FIToFIPaymentStatusReportV16`, `FIToFIPaymentStatusRequestV07`, `FinancialInstitutionCreditTransferV13`, `FinancialInstitutionDirectDebitV06`, `MandateAcceptanceReportV08`, `MandateAmendmentRequestV08`, `MandateCancellationRequestV08`, `MandateCopyRequestV04`, `MandateInitiationRequestV08`, `MandateSuspensionRequestV04`, `PaymentReturnV15`
 
 ## SupplementaryDataRule (1)
 
@@ -22,3 +22,19 @@ Types: `CreditorPaymentActivationRequestStatusReportV12`, `CreditorPaymentActiva
 Not checked because a matter of governance (approval of a standards evaluation group), not of the message's data
 
 Types: `SupplementaryData1`
+
+## UnderlyingCustomerCreditTransferRule (1)
+
+> The UnderlyingCustomerCreditTransfer element can only be present if present in the original transaction being returned.
+
+Not checked because depends on the original transaction that is being returned, which is not in the message
+
+Types: `OriginalTransactionReference45`
+
+## UnderlyingFinancialInstitutionCreditTransferRule (1)
+
+> The UnderlyingFinancialInstitutionCreditTransfer element can only be present if present in the original transaction being returned.
+
+Not checked because depends on the original transaction that is being returned, which is not in the message
+
+Types: `OriginalTransactionReference45`
