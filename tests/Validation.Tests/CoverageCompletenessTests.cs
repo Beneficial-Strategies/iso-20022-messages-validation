@@ -91,7 +91,7 @@ public class CoverageCompletenessTests
     /// The business areas whose coverage is derived from the model, not listed: every message of the area, in every version the model
     /// has, must be fully supported. A message a snapshot sync adds to the model fails the test below until its validator is generated.
     /// </summary>
-    public static readonly string[] AreasDerivedFromTheModel = ["pacs", "pain"];
+    public static readonly string[] AreasDerivedFromTheModel = ["head", "pacs", "pain"];
 
     /// <summary>
     /// The messages of <see cref="AreasDerivedFromTheModel"/> that are not yet fully supported, as <c>area.IMessageName</c>. It can only
@@ -119,7 +119,7 @@ public class CoverageCompletenessTests
         var messages = DerivedMessages();
         foreach (var area in AreasDerivedFromTheModel)
         {
-            Assert.True(messages.Keys.Count(k => k.StartsWith(area + ".")) > 50, $"too few messages found in {area}: the search is not finding the model");
+            Assert.True(messages.Keys.Count(k => k.StartsWith(area + ".")) >= 3, $"too few messages found in {area}: the search is not finding the model");
         }
 
         var unknown = NotYetFullySupported.Where(k => !messages.ContainsKey(k)).ToList();

@@ -7,10 +7,10 @@ per group of rules with the same profile.
 The numbers are produced by `src/Validation/tools/generator/rule_coverage.py` from the specification as the ISO 20022 MCP server
 serves it (snapshot of 2026-09-04). Run it again before a release; do not edit the numbers by hand.
 
-## Scope of the first release: pacs and pain
+## Scope of the first release: head, pacs and pain
 
-Every message of the business areas `pacs` and `pain`, in every version the model has (98 and 116 message definitions, 214 in all),
-and every component and choice they reach: **1,092 types**. The rest of the standard follows.
+Every message of the business areas `head`, `pacs` and `pain`, in every version the model has (5, 98 and 116 message definitions, 219 in all),
+and every component and choice they reach: **1,112 types**. The rest of the standard follows.
 
 ## What is counted
 
@@ -42,8 +42,8 @@ script says 50.6% are implemented so far.
 
 ## The sentence for the release
 
-> Of the **2,549** rules specified in the standard for payments (pacs and pain), **180** cannot easily be implemented because of
-> interpretive or derivative challenges. This represents **7.1%** of the rules. The type system enforces a further 3,241 members
+> Of the **2,553** rules specified in the standard for payments (head, pacs and pain), **180** cannot easily be implemented because of
+> interpretive or derivative challenges. This represents **7.1%** of the rules. The type system enforces a further 3,333 members
 > (the formats, lengths and code sets of the standard), and 468 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
 
