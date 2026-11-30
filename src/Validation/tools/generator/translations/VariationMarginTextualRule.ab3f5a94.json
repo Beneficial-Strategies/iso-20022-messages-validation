@@ -1,0 +1,5 @@
+{
+ "rule": "VariationMarginTextualRule",
+ "text": "If the margin amount calculation is to be shown in more details (with for example, the MarkToMarketNetted or MarkToMarketGross amounts), then it is recommended to use the element variation margin that is present at a higher level in the message.",
+ "known_issue": "a recommendation ('it is recommended') about using another element at a higher level of the message, with no condition on the data"
+}

@@ -1,0 +1,5 @@
+{
+ "rule": "AggregationFullRule",
+ "text": "Aggregation information, overall, by exposure or by counterparty, should be provided in a complete report.",
+ "known_issue": "a recommendation ('should') about which aggregations a complete report carries; it does not say which elements, and whether a report is complete is not in the message data"
+}

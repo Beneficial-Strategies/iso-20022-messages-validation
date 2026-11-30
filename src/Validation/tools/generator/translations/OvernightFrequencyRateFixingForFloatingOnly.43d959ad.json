@@ -1,0 +1,5 @@
+{
+ "rule": "OvernightFrequencyRateFixingForFloatingOnly",
+ "text": "The Overnight Frequency Rate Fixing flag can be used only for floating rates.",
+ "known_issue": "the text does not say which element makes a rate floating (PricingRateAndIndex holds a Rate or a RateIndexDetails) and names a flag where the element is a choice: no meaning is guessed; to be ruled on"
+}

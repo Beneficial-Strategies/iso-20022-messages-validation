@@ -1,0 +1,5 @@
+{
+ "rule": "EDSMessagingEligibilityRule",
+ "text": "Applies only to distribution events that may be eligible for EDS ISO 20022 messaging services. It will not be present for Redemption or Reorganisation events.",
+ "known_issue": "the text does not say which elements show that the event is a distribution (or a redemption or reorganisation), so the condition is not in the message data; no meaning is guessed"
+}
