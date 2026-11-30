@@ -1,4 +1,12 @@
 {
+ "AcceptorConfigurationContent14.OneElementPresenceRule": {
+  "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
+  "text": "At least one of these subelements mut be present."
+ },
+ "AcceptorConfigurationContent15.OneElementPresenceRule": {
+  "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
+  "text": "At least one of these subelements mut be present."
+ },
  "BankToCustomerAccountReportV04.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
@@ -138,6 +146,18 @@
  "BankTransactionCodeStructure4.FamilyAndSubFamilyRule": {
   "why": "checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry",
   "text": "If a specific (non-generic) Family code is not present, then a specific (non-generic) SubFamily code is not allowed."
+ },
+ "CardPaymentEnvironment81.OneElementPresenceRule": {
+  "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
+  "text": "At least one of these subelements mut be present."
+ },
+ "CardPaymentEnvironment82.OneElementPresenceRule": {
+  "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
+  "text": "At least one of these subelements mut be present."
+ },
+ "CreditTransferContext1.OneElementPresenceRule": {
+  "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
+  "text": "At least one of these subelements mut be present."
  },
  "CreditorPaymentActivationRequestStatusReportV03.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
@@ -831,6 +851,14 @@
   "why": "depends on whether the requestor has already received a response, a fact of the exchange between the parties and not of the message",
   "text": "External code RQOB for Request Objection can only be populated in Action/Code when Requestor has already received a response from the Responder."
  },
+ "MaintenanceDelegateAction10.OneElementPresenceRule": {
+  "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
+  "text": "At least one of these subelements mut be present."
+ },
+ "MaintenanceDelegateAction11.OneElementPresenceRule": {
+  "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
+  "text": "At least one of these subelements mut be present."
+ },
  "MandateAcceptanceReportV03.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
@@ -1054,6 +1082,10 @@
  "OriginalTransactionReference45.UnderlyingFinancialInstitutionCreditTransferRule": {
   "why": "depends on the original transaction that is being returned, which is not in the message",
   "text": "The UnderlyingFinancialInstitutionCreditTransfer element can only be present if present in the original transaction being returned."
+ },
+ "PaymentContext30.OneElementPresenceRule": {
+  "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
+  "text": "At least one of these subelements mut be present."
  },
  "PaymentReturnV04.SupplementaryDataRule": {
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",

@@ -7,10 +7,10 @@ per group of rules with the same profile.
 The numbers are produced by `src/Validation/tools/generator/rule_coverage.py` from the specification as the ISO 20022 MCP server
 serves it (snapshot of 2026-09-04). Run it again before a release; do not edit the numbers by hand.
 
-## Scope of the first release: admi, caam, camt, catp, head, pacs, pain, remt and trck
+## Scope of the first release: admi, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, head, pacs, pain, remt and trck
 
-Every message of the business areas `admi`, `caam`, `camt`, `catp`, `head`, `pacs`, `pain`, `remt` and `trck`, in every version the model has (15, 40, 367, 44, 5, 98, 116, 10 and 6 message definitions, 701 in all),
-and every component and choice they reach: **3,581 types**. The rest of the standard follows.
+Every message of the business areas `admi`, `caaa`, `caad`, `caam`, `cafc`, `cafm`, `cafr`, `cain`, `camt`, `canm`, `casp`, `casr`, `catm`, `catp`, `head`, `pacs`, `pain`, `remt` and `trck`, in every version the model has (1,365 message definitions in all),
+and every component and choice they reach: **7,442 types**. The rest of the standard follows.
 
 ## What is counted
 
@@ -26,28 +26,28 @@ and every component and choice they reach: **3,581 types**. The rest of the stan
 
 | | |
 |---|---:|
-| **Rules of the specification** (guidelines excluded) | **3,788** |
+| **Rules of the specification** (guidelines excluded) | **3,796** |
 | Implemented, from the specification's expression | 3,126 |
 | Implemented, read from the specification's prose (`translations/`) | 379 |
-| **Implemented** | **3,505 (92.5%)** |
-| Not checkable on the message: the known issues of this file | 283 (7.5%) |
+| **Implemented** | **3,505 (92.3%)** |
+| Not checkable on the message: the known issues of this file | 291 (7.7%) |
 | Still to do | 0 |
 | | |
 | Guidelines, credited to the UI layer | 538 |
-| Members checked by the type system (facets, codes, currencies), over 238 simple types | 6,893 |
-| Members checked by the validators (required, multiplicity, validator of their own) | 12,646 |
+| Members checked by the type system (facets, codes, currencies), over 951 simple types | 20,918 |
+| Members checked by the validators (required, multiplicity, validator of their own) | 26,436 |
 
-Run `rule_coverage.py --areas admi,camt,head,pacs,pain,remt,trck` for the figures; do not edit them by hand. For the whole standard (15,747 rules) the same
+Run `rule_coverage.py --areas admi,caaa,caad,caam,cafc,cafm,cafr,cain,camt,canm,casp,casr,catm,catp,head,pacs,pain,remt,trck` for the figures; do not edit them by hand. For the whole standard (15,747 rules) the same
 script says 50.6% are implemented so far.
 
 ## The sentence for the release
 
-> Of the **3,788** rules specified in the standard for payments, cash management and administration (admi, caam, camt, catp, head, pacs, pain, remt and trck), **283** cannot easily be implemented because of
-> interpretive or derivative challenges. This represents **7.5%** of the rules. The type system enforces a further 6,893 members
+> Of the **3,796** rules specified in the standard for payments, cash management, ATM, card and administration (admi, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, head, pacs, pain, remt and trck), **291** cannot easily be implemented because of
+> interpretive or derivative challenges. This represents **7.7%** of the rules. The type system enforces a further 20,918 members
 > (the formats, lengths and code sets of the standard), and 538 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
 
-The 283 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
+The 291 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
 
 ## The rule for a known issue
 
@@ -59,7 +59,7 @@ this file, and as a comment in the validator.
 A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 118 of the 120 distinct readings, 3,139 cases, run against the generated validators, none differs), and
 when it is doubtful moved here and relaxed, not kept as an error.
 
-## The known issues of admi, caam, camt, catp, head, pacs, pain, remt and trck (283)
+## The known issues of admi, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, head, pacs, pain, remt and trck (291)
 
 | Rule | Where | Why it cannot be checked |
 |---|---:|---|
