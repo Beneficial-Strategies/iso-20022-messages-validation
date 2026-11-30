@@ -95,6 +95,15 @@ the repository, so CI cannot regenerate and compare; the manifest is what it can
   its validator. A rule the shape of an interface cannot say (an item of two) refuses it; `KnownRefusals` lists each such interface and the
   rule, until a named sample is written for it. A new rule that breaks a sample fails the test.
 
+## Versions
+
+A consumer decides which versions of a message it validates. **The package never chooses a version for the consumer, and never moves to a newer
+one when a snapshot adds it.** Every version of a message has its own validator in the same package, and a message validator is registered
+only when it is named, by its identifier (`AddIso20022MessageValidators(["pain.001.001.13"])`) or by its type (`rootTypes`). The registration
+with no argument registers the components, choices and code sets, and no message; the registration by business area is removed, because an area
+names no version (`docs/RegisteringValidators.md`). A message that a later snapshot adds is therefore not registered by any call a consumer
+wrote before, whatever it names.
+
 ## Detecting stale validators: `coverage-checksums.json`
 
 A validator is a snapshot of the specification. `src/Validation/coverage-checksums.json` maps every model type with a validator to the

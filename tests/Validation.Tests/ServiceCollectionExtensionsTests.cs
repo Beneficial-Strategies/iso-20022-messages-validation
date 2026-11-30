@@ -1,5 +1,7 @@
 // Copyright 2026 Jeff Ward, Beneficial Strategies. Usage subject to license of enclosing library.
 
+using BeneficialStrategies.Iso20022.Framework;
+
 namespace BeneficialStrategies.Iso20022.Messages.Validation;
 
 public class ServiceCollectionExtensionsTests
@@ -20,30 +22,48 @@ public class ServiceCollectionExtensionsTests
                 .Set(x2 => x2.Identification).To("CASE-001")
                 .Set(x2 => x2.Creator).To(ValidParty()))));
 
-    // ── No filter: everything registers and resolves ──────────────────────────
+    private static string IdOf<T>() => IsoMessageAttribute.Find(typeof(T))!.IsoIdentifier;
+
+    // ── No filter: the shared validators, and no message ──────────────────────
 
     [Fact]
-    public void NoFilter_RegistersEveryValidator_AcrossAreasAndSharedTypes()
+    public void NoFilter_RegistersTheSharedValidators_AndNoMessageValidator()
     {
         var services = new ServiceCollection();
         services.AddIso20022Validators();
         using var provider = services.BuildServiceProvider();
 
-        // One message validator per registered business area...
-        Assert.NotNull(provider.GetRequiredService<IValidator<ICancelCaseAssignmentV05>>());
-        Assert.NotNull(provider.GetRequiredService<IValidator<IMandateCopyRequestV04>>());
-        // ...and the shared component/choice validators messages in any area depend on.
+        // The shared component/choice validators that messages in any area depend on...
         Assert.NotNull(provider.GetRequiredService<IValidator<ICase6>>());
         Assert.NotNull(
             provider.GetRequiredService<IValidator<BeneficialStrategies.Iso20022.Choices.IParty50Choice>>()
         );
+        // ...and no message validator: a consumer names the versions it validates, and none is loaded that it did not name.
+        Assert.Throws<InvalidOperationException>(() => provider.GetRequiredService<IValidator<ICancelCaseAssignmentV05>>());
+        Assert.Throws<InvalidOperationException>(() => provider.GetRequiredService<IValidator<IMandateCopyRequestV04>>());
+        Assert.Throws<InvalidOperationException>(() => provider.GetRequiredService<IValidator<ICustomerCreditTransferInitiationV13>>());
     }
 
     [Fact]
-    public void NoFilter_ValidMessage_ValidatesSuccessfully()
+    public void NoFilter_RegistersNoMessageValidatorAtAll()
     {
         var services = new ServiceCollection();
         services.AddIso20022Validators();
+
+        var messages = services
+            .Where(d => d.ServiceType.IsGenericType && d.ServiceType.GetGenericTypeDefinition() == typeof(IValidator<>))
+            .Select(d => d.ServiceType.GetGenericArguments()[0])
+            .Where(t => IsoMessageAttribute.Find(t) is not null)
+            .ToList();
+
+        Assert.Empty(messages);
+    }
+
+    [Fact]
+    public void MessageIdentifiers_ValidMessage_ValidatesSuccessfully()
+    {
+        var services = new ServiceCollection();
+        services.AddIso20022MessageValidators([IdOf<ICancelCaseAssignmentV05>()]);
         using var provider = services.BuildServiceProvider();
 
         var sut = provider.GetRequiredService<IValidator<ICancelCaseAssignmentV05>>();
@@ -71,9 +91,9 @@ public class ServiceCollectionExtensionsTests
     public void ResolvedValidator_UsesDIConstructor_NotParameterlessConstructor()
     {
         var services = new ServiceCollection();
-        services.AddIso20022Validators();
+        services.AddIso20022MessageValidators([IdOf<ICancelCaseAssignmentV05>()]);
         // Last registration for a given service type wins when resolving a single instance —
-        // this overrides the real Case6Validator registered by AddIso20022Validators() above.
+        // this overrides the real Case6Validator registered above.
         services.AddScoped<IValidator<ICase6>, AlwaysInvalidCase6Validator>();
         using var provider = services.BuildServiceProvider();
 
@@ -97,42 +117,103 @@ public class ServiceCollectionExtensionsTests
         Assert.Throws<InvalidOperationException>(() => provider.GetRequiredService<IValidator<ICase6>>());
     }
 
-    // ── Business-area overload ─────────────────────────────────────────────────
+    // ── Business-area overload: no longer supported ────────────────────────────
 
     [Fact]
-    public void AreaFilter_RegistersOnlyRequestedAreas_ButAlwaysKeepsSharedTypes()
+    public void BusinessAreas_IsNoLongerSupported_ItNamesNoVersion()
     {
         var services = new ServiceCollection();
-        services.AddIso20022Validators(businessAreas: ["camt"]);
+        // calling it is a compile error (Obsolete, error: true); a caller built against an older version reaches it at run time
+        var overload = typeof(Iso20022ServiceCollectionExtensions).GetMethods()
+            .Single(m => m.Name == nameof(Iso20022ServiceCollectionExtensions.AddIso20022Validators) && m.GetParameters().Any(p => p.Name == "businessAreas"));
+        var thrown = Assert.Throws<System.Reflection.TargetInvocationException>(() => overload.Invoke(null, [services, new[] { "pain" }, ServiceLifetime.Scoped]));
+        Assert.IsType<NotSupportedException>(thrown.InnerException);
+        Assert.Empty(services);
+    }
+
+    // ── Message identifiers: the versions a consumer names, and only those ─────
+
+    [Fact]
+    public void MessageIdentifiers_RegistersExactlyTheVersionsNamed()
+    {
+        var services = new ServiceCollection();
+        services.AddIso20022MessageValidators(["pain.001.001.12", "pain.001.001.13"]);
         using var provider = services.BuildServiceProvider();
 
-        // Requested area: registered.
-        Assert.NotNull(provider.GetRequiredService<IValidator<ICancelCaseAssignmentV05>>());
-
-        // Non-requested area: not registered.
-        Assert.Throws<InvalidOperationException>(
-            () => provider.GetRequiredService<IValidator<IMandateCopyRequestV04>>()
-        );
-
-        // Shared component/choice validators: always registered, regardless of area filter,
-        // because camt's own message validator depends on them.
-        Assert.NotNull(provider.GetRequiredService<IValidator<ICase6>>());
-        Assert.NotNull(
-            provider.GetRequiredService<IValidator<BeneficialStrategies.Iso20022.Choices.IParty50Choice>>()
-        );
+        Assert.NotNull(provider.GetRequiredService<IValidator<ICustomerCreditTransferInitiationV12>>());
+        Assert.NotNull(provider.GetRequiredService<IValidator<ICustomerCreditTransferInitiationV13>>());
+        // another version of the same message, and another message, are not loaded
+        Assert.Throws<InvalidOperationException>(() => provider.GetRequiredService<IValidator<ICustomerCreditTransferInitiationV11>>());
+        Assert.Throws<InvalidOperationException>(() => provider.GetRequiredService<IValidator<IMandateCopyRequestV04>>());
     }
 
     [Fact]
-    public void AreaFilter_RequestedAreaMessage_StillValidatesCorrectly()
+    public void MessageTypesAsAParameterList_RegisterExactlyThoseMessages()
     {
         var services = new ServiceCollection();
-        services.AddIso20022Validators(businessAreas: ["camt"]);
+        services.AddIso20022Validators(typeof(ICustomerCreditTransferInitiationV12), typeof(ICustomerCreditTransferInitiationV13));
         using var provider = services.BuildServiceProvider();
 
-        var sut = provider.GetRequiredService<IValidator<ICancelCaseAssignmentV05>>();
-        var result = sut.Validate(ValidCancelCaseAssignment());
+        Assert.NotNull(provider.GetRequiredService<IValidator<ICustomerCreditTransferInitiationV12>>());
+        Assert.NotNull(provider.GetRequiredService<IValidator<ICustomerCreditTransferInitiationV13>>());
+        Assert.Throws<InvalidOperationException>(() => provider.GetRequiredService<IValidator<ICustomerCreditTransferInitiationV11>>());
+        Assert.Throws<InvalidOperationException>(() => provider.GetRequiredService<IValidator<IMandateCopyRequestV04>>());
+    }
 
-        Assert.True(result.IsValid, string.Join("; ", result.Errors.Select(e => e.ErrorMessage)));
+    [Fact]
+    public void MessageIdentifiersAsAParameterList_RegisterExactlyThoseMessages()
+    {
+        var services = new ServiceCollection();
+        services.AddIso20022MessageValidators("pain.001.001.12", "pain.001.001.13");
+        using var provider = services.BuildServiceProvider();
+
+        Assert.NotNull(provider.GetRequiredService<IValidator<ICustomerCreditTransferInitiationV12>>());
+        Assert.NotNull(provider.GetRequiredService<IValidator<ICustomerCreditTransferInitiationV13>>());
+        Assert.Throws<InvalidOperationException>(() => provider.GetRequiredService<IValidator<ICustomerCreditTransferInitiationV11>>());
+    }
+
+    [Fact]
+    public void ParameterListOfATypeWithNoValidator_Throws_AndRegistersNothing()
+    {
+        var services = new ServiceCollection();
+
+        Assert.Throws<ArgumentException>(() => services.AddIso20022Validators(typeof(ICustomerCreditTransferInitiationV13), typeof(string)));
+        Assert.Throws<ArgumentException>(() => services.AddIso20022MessageValidators("pain.001.001.13", "pain.001.001.99"));
+    }
+
+    [Fact]
+    public void NoArguments_StillMeansTheSharedValidators_NotAnEmptyParameterList()
+    {
+        var services = new ServiceCollection();
+        services.AddIso20022Validators();
+
+        Assert.NotEmpty(services); // the shared validators are registered, not nothing
+    }
+
+    [Fact]
+    public void MessageIdentifiers_OneVersion_LoadsNoOther()
+    {
+        var services = new ServiceCollection();
+        services.AddIso20022MessageValidators(["pain.001.001.13"]);
+
+        var messages = services
+            .Where(d => d.ServiceType.IsGenericType && d.ServiceType.GetGenericTypeDefinition() == typeof(IValidator<>))
+            .Select(d => d.ServiceType.GetGenericArguments()[0])
+            .Where(t => IsoMessageAttribute.Find(t) is not null)
+            .ToList();
+
+        Assert.Equal([typeof(ICustomerCreditTransferInitiationV13)], messages);
+    }
+
+    [Fact]
+    public void MessageIdentifiers_UnknownIdentifier_Throws()
+    {
+        var services = new ServiceCollection();
+
+        var ex = Assert.Throws<ArgumentException>(() => services.AddIso20022MessageValidators(["pain.001.001.13", "pain.001.001.99"]));
+        Assert.Contains("pain.001.001.99", ex.Message);
+        Assert.DoesNotContain("pain.001.001.13,", ex.Message);
+        Assert.Empty(services);
     }
 
     // ── Transitive-closure (root types) overload ───────────────────────────────
@@ -172,7 +253,7 @@ public class ServiceCollectionExtensionsTests
     public void RootTypes_RegistersFarFewerThanFullSet()
     {
         var full = new ServiceCollection();
-        full.AddIso20022Validators();
+        full.AddIso20022Validators(filter: _ => true); // every validator, every message
 
         var closure = new ServiceCollection();
         closure.AddIso20022Validators(rootTypes: [typeof(ICancelCaseAssignmentV05)]);

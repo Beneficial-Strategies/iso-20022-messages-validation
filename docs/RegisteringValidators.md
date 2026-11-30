@@ -1,54 +1,104 @@
 # Registering validators with dependency injection
 
-Constructing one validator with `new` is fine for a quick check, but every validator in this
-package composes its children via constructor injection — the two-constructor pattern you'll see
-throughout the source (a DI constructor taking `IValidator<T>` for each child, and a parameterless
-convenience constructor for exactly the kind of one-off use above). `AddIso20022Validators()`
-registers all of them at once with a standard `IServiceCollection`.
+Constructing one validator with `new` is fine for a quick check, but every validator in this package composes its children via
+constructor injection: the two-constructor pattern you'll see throughout the source (a DI constructor taking `IValidator<T>` for each
+child, and a parameterless convenience constructor for exactly the kind of one-off use above). The `AddIso20022...` methods register them
+with a standard `IServiceCollection`.
 
-The examples below construct a `ServiceCollection` directly, which needs one more package in a
-plain console app (ASP.NET Core and other hosts already bring this in for you):
+The examples below construct a `ServiceCollection` directly, which needs one more package in a plain console app (ASP.NET Core and other
+hosts already bring this in for you):
 
 ```bash
 dotnet add package Microsoft.Extensions.DependencyInjection --version 8.0.0
 ```
 
+## You name the versions of the messages
+
+Business requirements say which version of each message a system accepts, and a message can have many (`CustomerCreditTransferInitiationV03`
+to `V13`). **A message validator is registered only when you name it.** Nothing registers a message you did not ask for, and a version that
+a later snapshot adds is never loaded or substituted for the one you named. Upgrading the package does not change which versions you
+validate; you change that line yourself.
+
+### By the identifier of the message
+
+The identifiers are the ones in the specification and in your requirements:
+
 ```C#
-using BeneficialStrategies.Iso20022.camt;
 using BeneficialStrategies.Iso20022.Messages.Validation;
-using BeneficialStrategies.Iso20022.Messages.Validation.camt;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 
 var services = new ServiceCollection();
-services.AddIso20022Validators();
+services.AddIso20022MessageValidators(["pain.001.001.12", "pain.001.001.13"]);
 using var provider = services.BuildServiceProvider();
 
-var validator = provider.GetRequiredService<IValidator<CancelCaseAssignmentV05>>();
+var validator = provider.GetRequiredService<IValidator<ICustomerCreditTransferInitiationV13>>();
 ```
 
-Registering every validator in the assembly is the simplest option, but not always the leanest —
-three narrower overloads are available when you know your scope up front:
+As a parameter list, when the names come from a request or a configuration:
 
 ```C#
-// Only validators for a specific ISO 20022 business area (plus whatever shared
-// component/choice validators those messages actually depend on — never fewer, so
-// nothing breaks).
-services.AddIso20022Validators(businessAreas: ["camt", "pain"]);
+services.AddIso20022MessageValidators("pain.002.001.11", "pain.002.001.12");
+```
 
-// The exact transitive closure one specific message needs — nothing more, nothing
-// approximated. Computed via reflection over the validators' own constructors, not
-// a namespace guess.
-services.AddIso20022Validators(rootTypes: [typeof(CancelCaseAssignmentV05)]);
+Each named message is registered with everything it needs (every component, choice and code set underneath it), and nothing else:
+`ICustomerCreditTransferInitiationV11` is not resolvable here, nor is any other message. An identifier that no validator in the package
+has throws an `ArgumentException` naming it, and registers nothing.
 
-// A raw predicate over each concrete validator type, for anything the two above
-// don't cover.
+### By the type of the message
+
+The same, with the interface types, when you have them at hand:
+
+```C#
 services.AddIso20022Validators(
-    filter: validatorType => validatorType.Namespace!.EndsWith(".camt")
+    rootTypes: [typeof(ICustomerCreditTransferInitiationV12), typeof(ICustomerCreditTransferInitiationV13)]
 );
 ```
 
-`rootTypes` is the tightest of the three — it registers precisely what the given message(s) need,
-computed by walking each validator's own dependency-injection constructor. It's the one to reach
-for if you're only ever validating a known, fixed set of message types and want to avoid
-registering the other 1,000+ validators in the assembly you'll never resolve.
+As a parameter list:
+
+```C#
+services.AddIso20022Validators(typeof(ICustomerPaymentStatusReportV11), typeof(ICustomerPaymentStatusReportV12));
+```
+
+`rootTypes` (and the parameter list) computes the dependency closure of each type by walking the validators' own dependency-injection constructors, so it registers
+precisely what the given messages need. A type with no validator in the package throws an `ArgumentException`.
+
+## Everything that is not a message
+
+```C#
+services.AddIso20022Validators();
+```
+
+registers every **component, choice and code set** validator and the default external code registry, and **no message validator**. Use it
+when you validate a component on its own (an address, a party), or to have the shared validators available while you name messages
+separately. With a predicate, the predicate alone decides, and can name message validators:
+
+```C#
+// A raw predicate over each concrete validator type, for anything the above do not cover.
+services.AddIso20022Validators(filter: validatorType => validatorType.Namespace!.EndsWith(".pain"));
+```
+
+Filtering out a validator that another registered validator depends on makes resolution of the dependent one throw at first use, not at
+registration; prefer the identifier or `rootTypes` forms, which cannot do that.
+
+## Migrating from a business-area registration
+
+`AddIso20022Validators(businessAreas: ["pain"])` is no longer supported (calling it is a compile error, and a caller built against an older
+version gets a `NotSupportedException`): an area names no version, and registering every message of it would load versions a later
+snapshot adds. Replace it with the messages you validate:
+
+```C#
+// before
+services.AddIso20022Validators(businessAreas: ["pain"]);
+// after: the versions your requirements name
+services.AddIso20022MessageValidators(["pain.001.001.13", "pain.002.001.15"]);
+```
+
+The same applies to a call that relied on `AddIso20022Validators()` registering every message: it now registers none, so add the
+`AddIso20022MessageValidators` call that names them.
+
+## External code sets
+
+Every form above registers the default external code registry. See [ExternalCodeSets.md](ExternalCodeSets.md) to override one code set or
+to check against the live lists.
