@@ -119,8 +119,8 @@ a validator of one message. Known issue, silent; some can be offered as separate
 
 ## What changes against the validators that exist today
 
-Replacing the hand-written validators with the complete ones changes what is accepted (see the list in
-`known_differences/pacs,pain.tsv`, 108 tests of the old validators, each with its reason):
+Replacing the hand-written validators with the complete ones changed what is accepted (each change is in the pull request of its
+batch, with the tests of the old validators it corrected):
 
 * **Refused now, was accepted:** the rules of the specification the old validators lacked (for example a `ChargesInformation` needs an
   `InstructedAmount`; an `IntermediaryAgent2` needs an `IntermediaryAgent1`; a collection that the specification requires at least
