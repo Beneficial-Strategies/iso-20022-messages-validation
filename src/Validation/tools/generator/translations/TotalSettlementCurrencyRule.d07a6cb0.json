@@ -23,5 +23,6 @@
     ]
    }
   }
- ]
+ ],
+ "known_issue": "on the types (SubscriptionMultipleExecution5, 6, 7) that have IndividualExecutionDetails and not the IndividualOrderDetails the text names: a defect of the specification's text, no meaning is guessed"
 }

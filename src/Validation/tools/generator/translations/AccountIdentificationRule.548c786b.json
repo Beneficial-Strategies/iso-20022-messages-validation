@@ -1,0 +1,7 @@
+{
+ "rule": "AccountIdentificationRule",
+ "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/SwitchOrderDetails/InvestmentAccountDetails must be UNKNOWN.",
+ "reading": "",
+ "known_issue": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+ "rules": []
+}

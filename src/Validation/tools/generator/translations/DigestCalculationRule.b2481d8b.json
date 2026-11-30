@@ -1,0 +1,7 @@
+{
+ "rule": "DigestCalculationRule",
+ "text": "A digest is calculated over the uncompressed version of a document.",
+ "reading": "",
+ "known_issue": "about how the digest is computed (over the uncompressed document): not checkable on the message",
+ "rules": []
+}

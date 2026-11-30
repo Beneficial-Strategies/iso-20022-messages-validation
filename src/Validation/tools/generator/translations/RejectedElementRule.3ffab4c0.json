@@ -1,0 +1,22 @@
+{
+ "rule": "RejectedElementRule",
+ "text": "Either Reason or AdditionalInformation must be present. Both may be present.",
+ "reading": "at least one of the 2 elements named is present (both may be present)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Reason"
+     ],
+     [
+      "Presence",
+      "/AdditionalInformation"
+     ]
+    ]
+   }
+  }
+ ]
+}

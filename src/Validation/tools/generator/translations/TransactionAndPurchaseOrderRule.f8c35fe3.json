@@ -1,0 +1,5 @@
+{
+ "rule": "TransactionAndPurchaseOrderRule",
+ "text": "The transaction identification and purchase order must match, that is, the purchase order must be the one contained in the baseline/transaction, identified by the transaction identification.",
+ "known_issue": "the purchase order must be the one contained in the baseline/transaction identified by the transaction identification: that is a rule about another message (the baseline), not in this one"
+}

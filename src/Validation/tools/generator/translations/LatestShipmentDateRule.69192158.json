@@ -1,0 +1,7 @@
+{
+ "rule": "LatestShipmentDateRule",
+ "text": "If LatestShipmentDate is present, then LatestShipmentDate is not allowed within each occurrence of LineItemDetails. If LatestShipmentDate is not present, then LatestShipmentDate is allowed within each occurrence of LineItemDetails.",
+ "reading": "",
+ "known_issue": "text names LatestShipmentDate, which is not an element of the type (it is in ShipmentDateRange, and in each line in a choice variant of ShipmentSchedule) and does not say which: a defect of the specification's text for this type",
+ "rules": []
+}

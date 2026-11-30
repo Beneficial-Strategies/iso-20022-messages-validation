@@ -1,0 +1,7 @@
+{
+ "rule": "AdditionalInforrmationRule",
+ "text": "The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.",
+ "reading": "",
+ "known_issue": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
+ "rules": []
+}

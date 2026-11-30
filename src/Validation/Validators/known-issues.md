@@ -2,7 +2,7 @@
 
 # Rules of the specification that no validator checks
 
-500 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+698 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
@@ -31,6 +31,54 @@ Not checked because the ISIN checksum is checked by the type of the element itse
 
 Types: `CreditDefaultSwapDerivative4`, `CreditDefaultSwapDerivative6`, `SecurityInstrumentDescription17`, `SecurityInstrumentDescription9`, `TransparencyDataReport10`, `TransparencyDataReport11`, `TransparencyDataReport12`, `TransparencyDataReport13`, `TransparencyDataReport14`, `TransparencyDataReport15`, `TransparencyDataReport16`, `TransparencyDataReport17`, `TransparencyDataReport18`, `TransparencyDataReport20`, `TransparencyDataReport21`, `TransparencyDataReport22`, `VolumeCapReport2`
 
+## AccountIdentificationRule (12)
+
+> If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `RedemptionMultipleOrderConfirmationV02`, `RedemptionOrderConfirmationAmendmentV01`, `RedemptionOrderConfirmationV03`, `RedemptionOrderConfirmationV04`, `RedemptionOrderConfirmationV05`, `RedemptionOrderConfirmationV06`, `SubscriptionMultipleOrderConfirmationV02`, `SubscriptionOrderConfirmationAmendmentV01`, `SubscriptionOrderConfirmationV03`, `SubscriptionOrderConfirmationV04`, `SubscriptionOrderConfirmationV05`, `SubscriptionOrderConfirmationV06`
+
+## AccountIdentificationRule (10)
+
+> If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `RedemptionBulkOrderConfirmationAmendmentV01`, `RedemptionBulkOrderConfirmationV02`, `RedemptionBulkOrderConfirmationV03`, `RedemptionBulkOrderConfirmationV04`, `RedemptionBulkOrderConfirmationV05`, `SubscriptionBulkOrderConfirmationAmendmentV01`, `SubscriptionBulkOrderConfirmationV02`, `SubscriptionBulkOrderConfirmationV03`, `SubscriptionBulkOrderConfirmationV04`, `SubscriptionBulkOrderConfirmationV05`
+
+## OrderReferenceRule (10)
+
+> If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.
+
+Not checked because whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated
+
+Types: `RedemptionOrderConfirmationAmendmentV01`, `RedemptionOrderConfirmationV03`, `RedemptionOrderConfirmationV04`, `RedemptionOrderConfirmationV05`, `RedemptionOrderConfirmationV06`, `SubscriptionOrderConfirmationAmendmentV01`, `SubscriptionOrderConfirmationV03`, `SubscriptionOrderConfirmationV04`, `SubscriptionOrderConfirmationV05`, `SubscriptionOrderConfirmationV06`
+
+## OrderReferenceRule (9)
+
+> If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.
+
+Not checked because whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated
+
+Types: `RedemptionBulkOrderConfirmationAmendmentV01`, `RedemptionBulkOrderConfirmationV03`, `RedemptionBulkOrderConfirmationV04`, `RedemptionBulkOrderConfirmationV05`, `SubscriptionBulkOrderConfirmation1`, `SubscriptionBulkOrderConfirmationAmendmentV01`, `SubscriptionBulkOrderConfirmationV03`, `SubscriptionBulkOrderConfirmationV04`, `SubscriptionBulkOrderConfirmationV05`
+
+## AccountIdentificationRule (8)
+
+> If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `RedemptionBulkOrderV02`, `RedemptionBulkOrderV03`, `RedemptionBulkOrderV04`, `RedemptionBulkOrderV05`, `SubscriptionBulkOrderV02`, `SubscriptionBulkOrderV03`, `SubscriptionBulkOrderV04`, `SubscriptionBulkOrderV05`
+
+## AccountIdentificationRule (8)
+
+> If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `RedemptionMultipleOrderV02`, `RedemptionOrderV03`, `RedemptionOrderV04`, `RedemptionOrderV05`, `SubscriptionMultipleOrderV02`, `SubscriptionOrderV03`, `SubscriptionOrderV04`, `SubscriptionOrderV05`
+
 ## OneElementPresenceRule (8)
 
 > At least one of these subelements mut be present.
@@ -55,6 +103,14 @@ Not checked because checkable (the percentages sum to at most 100), but the voca
 
 Types: `InvestmentAccount39`, `InvestmentAccount49`, `InvestmentAccount50`, `InvestmentAccount61`, `InvestmentAccount62`, `InvestmentAccount73`, `InvestmentAccount74`
 
+## CurrencyToBuyOrSellRule (6)
+
+> CurrencyToBuyOrSell in the TradeDetails message component, provides an instruction to the account servicer to execute a foreign exchange deal on behalf of the account owner. The purpose of the forex deal is to fund the purchase of securities. This field is not to be used when standing instructions have been established. If CurrencyToSell is used, then it implies the following: - the instruction is to receive. - the currency required for funding a purchase of securities, eg, the currency to be purchased, is the currency of the settlement amount. The currency to be sold to obtain settlement currency is provided by the currency to sell message element. Normally, this is the base currency of the portfolio. - the amount of currency to be bought is equal to the settlement amount of the transaction. This implies the forex will not be used for other transactions and that a bulk forex deal must be instructed by other means. - a forex deal to fund the purchase of securities should be executed in time for the currency to be available on the settlement date of the securities transaction. - a bilateral agreement regarding the use of this field has been established. If CurrencyToBuy is used, then it implies the following: - the instruction is to delivery - the currency received as proceeds from the sale of securities, eg, the currency to be sold, is the currency of the settlement amount. The currency to be bought is provided by the currency to buy message element. If proceeds are repatriated, this is in the base currency of the portfolio. - the amount of currency to be sold is equal to the settlement amount of the transaction. This implies a bulk forex deal must be instructed by other means. - a forex deal to repatriate proceeds after the sale of securities should be executed for the soonest possible value date after settlement of the securities, as permitted by market convention. - a bilateral agreement regarding the use of this field has been established.
+
+Not checked because usage guidance in prose (not to be used when standing instructions have been established, what the element implies, what the normal base currency is); standing instructions are outside the message
+
+Types: `Order14`, `Order16`, `Order17`, `Order18`, `Order23`, `Order24`
+
 ## EDSMessagingEligibilityRule (6)
 
 > Applies only to distribution events that may be eligible for EDS ISO 20022 messaging services. It will not be present for Redemption or Reorganisation events.
@@ -62,6 +118,30 @@ Types: `InvestmentAccount39`, `InvestmentAccount49`, `InvestmentAccount50`, `Inv
 Not checked because the text does not say which elements show that the event is a distribution (or a redemption or reorganisation), so the condition is not in the message data; no meaning is guessed
 
 Types: `CorporateActionGeneralInformationSD13`, `CorporateActionGeneralInformationSD28`, `CorporateActionGeneralInformationSD33`, `CorporateActionGeneralInformationSD41`, `CorporateActionGeneralInformationSD47`, `CorporateActionGeneralInformationSD55`
+
+## PlaceOfTradeRule (6)
+
+> If PlaceOfTrade is used and a ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used.
+
+Not checked because whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data
+
+Types: `Order14`, `Order16`, `Order17`, `Order18`, `Order23`, `Order24`
+
+## PlaceOfTradeRule (6)
+
+> If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used.
+
+Not checked because whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated
+
+Types: `MarketIdentification13`, `MarketIdentification77`, `MarketIdentification79`, `MarketIdentification80`, `MarketIdentification93`, `MarketIdentification97`
+
+## TradeDateTimeUTCRule (6)
+
+> If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.
+
+Not checked because that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
+
+Types: `Order14`, `Order16`, `Order17`, `Order18`, `Order23`, `Order24`
 
 ## ValidMICRule (6)
 
@@ -127,6 +207,22 @@ Not checked because whether a market identification code was an active market at
 
 Types: `MarketDetail2`, `TradingVenueAttributes1`, `TradingVenueAttributes2`, `TransparencyDataReport13`, `TransparencyDataReport15`
 
+## AccountIdentificationRule (4)
+
+> If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `RedemptionBulkOrderCancellationInstructionV02`, `RedemptionBulkOrderCancellationRequestV03`, `SubscriptionBulkOrderCancellationInstructionV02`, `SubscriptionBulkOrderCancellationRequestV03`
+
+## AdditionalReasonInforrmationRule (4)
+
+> The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+
+Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
+
+Types: `ProprietaryReason1`, `ProprietaryReason4`, `StatusAndReason10`, `StatusAndReason46`
+
 ## CashAccountOwnerRule (4)
 
 > CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both.
@@ -159,6 +255,22 @@ Not checked because the text names DBIT, which is not a value of ObligationDirec
 
 Types: `NetObligation1`, `NetObligation2`, `NetObligation3`, `NetObligation4`
 
+## OrderOriginatorEligibility2Rule (4)
+
+> OrderOriginatorEligibility may only be present if one or more of the parties identified in OwnerIdentification is/are the originator of the order.
+
+Not checked because whether a party of OwnerIdentification is the originator of the order is not in the message data: nothing to check the presence of OrderOriginatorEligibility against
+
+Types: `InvestmentAccount21`, `InvestmentAccount58`, `InvestmentAccount78`, `InvestmentAccount81`
+
+## OrderOriginatorEligibility3Rule (4)
+
+> Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present.
+
+Not checked because the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed
+
+Types: `SwitchExecution7`, `SwitchExecution8`, `SwitchOrder7`, `SwitchOrder8`
+
 ## ReinvestmentPercentageRule (4)
 
 > Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100.
@@ -174,6 +286,46 @@ Types: `InvestmentAccount47`, `InvestmentAccount51`, `InvestmentAccount63`, `Inv
 Not checked because whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
 
 Types: `TransparencyDataReport10`, `TransparencyDataReport11`, `TransparencyDataReport16`, `TransparencyDataReport21`
+
+## AccountIdentificationRule (3)
+
+> If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderConfirmationDetails/MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN if present.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `RedemptionBulkOrderConfirmationCancellationInstructionV01`, `RedemptionOrderConfirmationCancellationInstructionV01`, `SubscriptionOrderConfirmationCancellationInstructionV01`
+
+## AccountIdentificationRule (3)
+
+> If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `RedemptionMultipleOrderCancellationInstructionV02`, `RedemptionOrderCancellationRequestV03`, `SubscriptionMultipleOrderCancellationInstructionV02`
+
+## AdditionalDetailsRule (3)
+
+> Unless bilaterally agreed between the Sender and Receiver, if FinancialInstrumentAttributeAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `FinancialInstrumentAttributes124`, `FinancialInstrumentAttributes31`, `FinancialInstrumentAttributes44`
+
+## AdditionalInforrmationRule (3)
+
+> The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `PartyIdentificationAndAccount155`, `PartyIdentificationAndAccount218`, `PartyIdentificationAndAccount34`
+
+## AdjustmentFreightChargesAndTaxRule (3)
+
+> Adjustments, freight charges and taxes must be entered at this level, or adjustments, freight charges and taxes must be entered at line item level.
+
+Not checked because ambiguous: without 'only' the text does not forbid both levels, and read literally it would make adjustments, freight charges or taxes mandatory on every message; the sibling text of the same rule on other types (AdjustmentFreightChargesAndTaxRule.6cbfb6ea) says 'only'. No meaning is guessed
+
+Types: `LineItem11`, `LineItem13`, `LineItem7`
 
 ## FixingCurrencyAndFixingDateRule (3)
 
@@ -191,6 +343,38 @@ Not checked because names ForwardPoints as an element of the type, but it is an 
 
 Types: `Trade7`, `Trade8`, `Trade9`
 
+## InvestorUsageRule (3)
+
+> When investor is used with a country code, the country code specifies the nationality of the investor, for the settlement of certain securities (i.e. airlines, defence manufacturers) under the EU legislation.
+
+Not checked because usage guidance: says what a country code with the investor specifies (nationality, for the settlement of certain securities); no condition on the data
+
+Types: `OtherParties18`, `OtherParties32`, `OtherParties45`
+
+## LatestShipmentDateRule (3)
+
+> If LatestShipmentDate is present, then LatestShipmentDate is not allowed within each occurrence of LineItemDetails. If LatestShipmentDate is not present, then LatestShipmentDate is allowed within each occurrence of LineItemDetails.
+
+Not checked because text names LatestShipmentDate, which is not an element of the type (it is in ShipmentDateRange, and in each line in a choice variant of ShipmentSchedule) and does not say which: a defect of the specification's text for this type
+
+Types: `LineItem11`, `LineItem13`, `LineItem7`
+
+## MarketTypeAndIdentificationRule (3)
+
+> If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.
+
+Not checked because names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence
+
+Types: `MarketIdentification13`, `MarketIdentification77`, `MarketIdentification88`
+
+## MultipleSwitchExecutionRule (3)
+
+> If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails may only be present once.
+
+Not checked because checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.
+
+Types: `SwitchOrderConfirmation1`, `SwitchOrderConfirmationAmendmentV01`, `SwitchOrderConfirmationV03`
+
 ## NewSettlementDateRule (3)
 
 > New Settlement Date is only to be used when there has been an amendment to the settlement date. For example, when there has been a currency calendar amendment or a settlement deferral event.
@@ -198,6 +382,22 @@ Types: `Trade7`, `Trade8`, `Trade9`
 Not checked because usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data
 
 Types: `TradeData11`, `TradeData40`, `TradeData44`
+
+## NonStandardsSLAReferenceRule (3)
+
+> For each value of IndividualFee/Type, NonStandardSLAReference may only be present once.
+
+Not checked because checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `TotalFeesAndTaxes40`, `TotalFeesAndTaxes42`, `TotalFeesAndTaxes45`
+
+## OrderOriginatorEligibilityRule (3)
+
+> Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present.
+
+Not checked because the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed
+
+Types: `SwitchExecution4`, `SwitchOrder3`, `SwitchOrder4`
 
 ## OrganisationIdentificationRule (3)
 
@@ -207,6 +407,22 @@ Not checked because a recommendation ('it is recommended') about what the accoun
 
 Types: `Organisation14`, `Organisation34`, `Organisation44`
 
+## PartialFillsRule (3)
+
+> A SecuritiesTradeConfirmation should not be used as a TradeExecution report. PartialFills aims at providing a for information summary of the different executions that the confirmation consisted of.
+
+Not checked because usage guidance (a confirmation should not be used as a TradeExecution report), not a condition on elements
+
+Types: `PartialFill1`, `PartialFill2`, `PartialFill4`
+
+## PlaceOfListingRule (3)
+
+> If PlaceOfListing is used and a ISO 10383 MIC exists for the market to be identified, the ISO 10383 Market Identifier Code (MIC) must be used.
+
+Not checked because whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data
+
+Types: `FinancialInstrumentAttributes124`, `FinancialInstrumentAttributes31`, `FinancialInstrumentAttributes44`
+
 ## PriceDetailsRule (3)
 
 > If SuspendedIndicator is "true" or "1" (Yes), then PriceDetails is optional. If SuspendedIndicator is "false" or "0" (No), and if FinancialInstrumentDetails /DualFundIndicator is "false" or "0" (No), then PriceDetails must be present at least once. If SuspendedIndicator is "false" or "0" (No), and if FinancialInstrumentDetails /DualFundIndicator is "true" or "1" (Yes), then PriceDetails must be present two or more times and PriceDetails/Type must be present with the values "BIDE" and "OFFR".
@@ -215,6 +431,14 @@ Not checked because one branch needs 'two or more occurrences' and 'BIDE and OFF
 
 Types: `PriceValuation3`, `PriceValuation4`, `PriceValuation5`
 
+## QualifiedForeignIntermediaryRule (3)
+
+> If Qualified Foreign Intermediary is used, then the instruction must be a delivery.
+
+Not checked because 'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed
+
+Types: `OtherParties18`, `OtherParties32`, `OtherParties45`
+
 ## SettlementSessionIdentifierRule (3)
 
 > SettlementSessionIdentifier must only be present in StatusDetails if all of the trades within the bulk status report have been generated from a single settlement session.
@@ -222,6 +446,14 @@ Types: `PriceValuation3`, `PriceValuation4`, `PriceValuation5`
 Not checked because whether all the trades of the report were generated from a single settlement session is about how the trades came to be and is not an element; the text does not say which element of a trade identifies its session, nor that it must equal the one in StatusDetails (no meaning is guessed)
 
 Types: `ForeignExchangeTradeBulkStatusNotificationV04`, `ForeignExchangeTradeBulkStatusNotificationV05`, `ForeignExchangeTradeBulkStatusNotificationV06`
+
+## TotalSettlementCurrencyRule (3)
+
+> If TotalSettlementAmount is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails.
+
+Not checked because on the types (SubscriptionMultipleExecution5, 6, 7) that have IndividualExecutionDetails and not the IndividualOrderDetails the text names: a defect of the specification's text, no meaning is guessed
+
+Types: `SubscriptionMultipleExecution5`, `SubscriptionMultipleExecution6`, `SubscriptionMultipleExecution7`
 
 ## ValidDebtMaturityDateRule (3)
 
@@ -238,6 +470,22 @@ Types: `SecuritiesReferenceDataReport5`, `SecuritiesReferenceDataReport6`, `Secu
 Not checked because checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.
 
 Types: `SecuritiesReferenceDataReport5`, `SecuritiesReferenceDataReport6`, `SecuritiesReferenceDataReport7`
+
+## AccountIdentificationRule (2)
+
+> If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `SwitchOrderConfirmationV02`, `SwitchOrderConfirmationV03`
+
+## AccountIdentificationRule (2)
+
+> If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchOrderDetails/InvestmentAccountDetails must be UNKNOWN.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `SwitchOrderV02`, `SwitchOrderV03`
 
 ## AddressRule (2)
 
@@ -294,6 +542,14 @@ Types: `IntraBalanceModification5`, `IntraBalanceModification7`
 Not checked because the text names Movement(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
 
 Types: `IntraBalanceMovements3`, `IntraBalanceMovements4`
+
+## CashClearingSystemRule (2)
+
+> The CashClearingSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks.
+
+Not checked because usage guidance: who may use the codes (agents directly involved in the settlement process) is a role of the sender, not in the message data
+
+Types: `SettlementDetails213`, `SettlementDetails43`
 
 ## CoexistenceQuantityRule (2)
 
@@ -367,6 +623,30 @@ Not checked because compares the ReportIdentification of the pages, which are se
 
 Types: `ReportHeader3`, `ReportHeader6`
 
+## MultipleSwitchExecutionRule (2)
+
+> If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails must only be present once.
+
+Not checked because checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.
+
+Types: `SwitchOrderConfirmationV04`, `SwitchOrderConfirmationV05`
+
+## MultipleSwitchOrderRule (2)
+
+> If SwitchOrderDetails is present more than once, then SwitchOrderDetails/RedemptionLegDetails and SwitchOrderDetails/SubscriptionLegDetails may only be present once.
+
+Not checked because checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.
+
+Types: `SwitchOrderInstruction2`, `SwitchOrderV03`
+
+## MultipleSwitchOrderRule (2)
+
+> If SwitchOrderDetails is present more than once, then SwitchOrderDetails/RedemptionLegDetails and SwitchOrderDetails/SubscriptionLegDetails must only be present once.
+
+Not checked because checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.
+
+Types: `SwitchOrderV04`, `SwitchOrderV05`
+
 ## OneElementPresentRule (2)
 
 > At least one of the 6 elements must be present.
@@ -382,6 +662,14 @@ Types: `TradeAdditionalQueryCriteria3`, `TradeAdditionalQueryCriteria6`
 Not checked because the text requires OptionIndicator, which Trade1 and Trade2 do not have: a defect of the specification's text
 
 Types: `Trade1`, `Trade2`
+
+## OrderReferenceRule (2)
+
+> If the confirmation message was not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.
+
+Not checked because whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated
+
+Types: `RedemptionOrderConfirmation1`, `SubscriptionOrderConfirmation1`
 
 ## OtherAgentRule (2)
 
@@ -406,6 +694,14 @@ Types: `PriceReportCorrectionV02`, `PriceReportCorrectionV03`
 Not checked because the text names Cancellation(*)/ProcessingStatus in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
 
 Types: `IntraBalanceModification5`, `IntraBalanceModification7`
+
+## ProductOriginBPORule (2)
+
+> ProductOrigin is mandatory if PaymentObligation (BPO) is used in this transaction.
+
+Not checked because the text names PaymentObligation (BPO), which LineItemDetails does not have (it is of the message, 'in this transaction'): a defect of the specification's text for this type, no meaning is guessed
+
+Types: `LineItemDetails13`, `LineItemDetails14`
 
 ## RegistrationAddressIndicator1Rule (2)
 
@@ -446,6 +742,62 @@ Types: `AccountParties4`, `AccountParties7`
 Not checked because checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.
 
 Types: `InvestmentAccount38`, `InvestmentAccount46`
+
+## SettlementCurrency4Rule (2)
+
+> If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails.
+
+Not checked because the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed
+
+Types: `RedemptionMultipleExecution3`, `SubscriptionMultipleExecution3`
+
+## SettlementCurrency5Rule (2)
+
+> If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same as IndividualOrderDetails/RequestedSettlementCurrency in all occurrences of IndividualOrderDetails.
+
+Not checked because the text names IndividualOrderDetails/RequestedSettlementCurrency, which the items of SubscriptionMultipleOrder2 do not have: a defect of the specification's text, no meaning is guessed
+
+Types: `RedemptionMultipleOrder2`, `SubscriptionMultipleOrder2`
+
+## SettlementDetailsRule (2)
+
+> If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer.
+
+Not checked because the conditions of use must be pre-agreed between account owner and account servicer: a bilateral agreement, not in the data
+
+Types: `SettlementDetails213`, `SettlementDetails43`
+
+## StandardFeeAmountCalculation (2)
+
+> If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount.
+
+Not checked because checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.
+
+Types: `Fee1`, `Fee9`
+
+## StandardFeeRateCalculation (2)
+
+> If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate.
+
+Not checked because checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work.
+
+Types: `Fee1`, `Fee9`
+
+## SwitchRule (2)
+
+> The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed e.g. cancellation of a given leg.
+
+Not checked because a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message
+
+Types: `SwitchOrderCancellationInstructionV02`, `SwitchOrderCancellationRequestV03`
+
+## SwitchRule (2)
+
+> The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed, for example, the cancellation of a given leg.
+
+Not checked because a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message
+
+Types: `SwitchOrderCancellationRequestV04`, `SwitchOrderCancellationRequestV05`
 
 ## TotalNumberTradesRule (2)
 
@@ -495,6 +847,54 @@ Not checked because checkable (a date is not earlier than another), but the voca
 
 Types: `TradingVenueAttributes1`, `TradingVenueAttributes2`
 
+## AccountIdentificationRule (1)
+
+> If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderConfirmationDetails/BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN if present.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `SubscriptionBulkOrderConfirmationCancellationInstructionV01`
+
+## AccountIdentificationRule (1)
+
+> If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderConfirmationDetails/SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN if present.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `SwitchOrderConfirmationCancellationInstructionV01`
+
+## AccountIdentificationRule (1)
+
+> If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `SwitchOrderConfirmationAmendmentV01`
+
+## AccountIdentificationRule (1)
+
+> If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderDetails/MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `SubscriptionOrderCancellationRequestV03`
+
+## AccountIdentificationRule (1)
+
+> If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderDetails/SwitchOrderDetails/InvestmentAccountDetails must be UNKNOWN.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `SwitchOrderCancellationRequestV03`
+
+## AccountIdentificationRule (1)
+
+> If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/SwitchOrderDetails/InvestmentAccountDetails must be UNKNOWN.
+
+Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+
+Types: `SwitchOrderCancellationInstructionV02`
+
 ## ActivityindicatorUsageRule (1)
 
 > It is present to indicate whether any information is reported in the report or whether it is a blank report with no information present as there is nothing to report. For example, there may not be any transaction present to report, but the report needs to be done as a part of commitment.
@@ -502,6 +902,14 @@ Types: `TradingVenueAttributes1`, `TradingVenueAttributes2`
 Not checked because usage guidance on when the indicator is used (to say that a report is blank on purpose); the reason for sending a blank report is not in the message data
 
 Types: `Statement78`
+
+## AdditionaInformationRule (1)
+
+> The AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `CancelledStatusReason16`
 
 ## AdditionalDetailsRule (1)
 
@@ -511,13 +919,13 @@ Not checked because whether free text holds what a structured field could carry,
 
 Types: `IntraBalance5`
 
-## AdditionalReasonInforrmationRule (1)
+## AdditionalDetailsRule (1)
 
-> The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+> Unless bilaterally agreed between the Sender and Receiver, if DeclarationlDetails and/or PartyContactDetails are present, then they must not contain information that can be provided in a structured field.
 
-Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
 
-Types: `ProprietaryReason4`
+Types: `PartyTextInformation2`
 
 ## AddressRule (1)
 
@@ -575,6 +983,14 @@ Not checked because on AccountParties6 the text names CustodianForMinor, an elem
 
 Types: `AccountParties6`
 
+## CarrierNameBPORule (1)
+
+> At least one of AirCarrierName / SeaCarrierName / RoadCarrierName / RailCarrierName must be present if PaymentObligation (BPO) is used in this transaction.
+
+Not checked because the condition (PaymentObligation (BPO) is used in this transaction) is about the transaction and the other messages, not in this message; the text also names AirCarrierName, SeaCarrierName, RoadCarrierName and RailCarrierName, which are not elements of the type
+
+Types: `SingleTransport8`
+
 ## CashFailAmountUsageRule (1)
 
 > Whenever any cash is present in the Transaction not by intent of the provider but because the provider is unable to provide eligible securities to cover the exposure, then it should be reported in Cash Fail Amount (TCFA) and not as a part of Cash Movement Block. Whenever any cash is present in the Trade as intended by provider acting as cash collateral then it should be reported in the Cash Movement block and not as Cash Fail Amount.
@@ -606,6 +1022,14 @@ Types: `AmountAndQuantityRatio3`
 Not checked because applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names
 
 Types: `GenericIdentification20`
+
+## CompressedFormatRule (1)
+
+> An attached document MAY be compressed in a self-describing format.
+
+Not checked because grants a permission ('MAY') and forbids nothing; whether a document is compressed is not in the message data
+
+Types: `QualifiedDocumentInformation1`
 
 ## CurrentInstructionNumberRule (1)
 
@@ -639,6 +1063,22 @@ Not checked because names DeltaIndicator as an element of the type, but it is an
 
 Types: `Trade2`
 
+## DigestCalculationRule (1)
+
+> A digest is calculated over the uncompressed version of a document.
+
+Not checked because about how the digest is computed (over the uncompressed document): not checkable on the message
+
+Types: `QualifiedDocumentInformation1`
+
+## DigestPresenceRule (1)
+
+> When a referenced document is part of the element signed by a digital signature and the document is not directly present in the message, the digest of the document SHOULD be used to provide integrity protection.
+
+Not checked because usage guidance ('SHOULD'), conditional on the document being part of a signed element and not present in the message
+
+Types: `QualifiedDocumentInformation1`
+
 ## ExtensionRule (1)
 
 > This component may not be used without the explicit approval of the Registration Authority and without strict usage rules published by the Registration Authority.
@@ -671,6 +1111,14 @@ Not checked because states what the responder is expected to return when the cri
 
 Types: `SecurityQueryV01`
 
+## IDRule (1)
+
+> When a signature is created for a message component that contains IDREFs or IDs, these elements MUST not be excluded from the signature.
+
+Not checked because about how a signature is created (IDREFs and IDs not excluded from the signature): not checkable on the message data
+
+Types: `QualifiedPartyAndXMLSignature1`
+
 ## ISINIdentificationRule (1)
 
 > If CountryOfDomicile is AT, BE, CH, DE, ES, FR, GB, IE, IT, LU or NL then Identification\ISIN must be present.
@@ -678,6 +1126,14 @@ Types: `SecurityQueryV01`
 Not checked because names CountryOfDomicile and Identification/ISIN, elements that the type (FinancialInstrument20) does not have: a defect of the specification for this type
 
 Types: `FinancialInstrument20`
+
+## ISO8532AndIssuerSchemeNameRule (1)
+
+> If Number is ISO 8532 (Format for transmission of certificate numbers), then Issuer and SchemeName must not be used.
+
+Not checked because whether Number is in the format of ISO 8532 (Format for transmission of certificate numbers) cannot be told from the data: the standard is not in the data
+
+Types: `SecuritiesCertificate3`
 
 ## LiquidityHorizonRule (1)
 
@@ -687,13 +1143,13 @@ Not checked because checkable only across the repetitions of the type, which the
 
 Types: `LiquidityRequiredAndAvailable1`
 
-## MarketTypeAndIdentificationRule (1)
+## ManifestRule (1)
 
-> If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.
+> When a signature is created for a message component that contains IDREFs or IDs, a manifest must be used to include the referenced data.
 
-Not checked because names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence
+Not checked because about how a signature is created (a manifest includes the referenced data): not checkable on the message data
 
-Types: `MarketIdentification88`
+Types: `QualifiedPartyAndXMLSignature1`
 
 ## MarketTypeAndIdentificationRule (1)
 
@@ -711,6 +1167,14 @@ Not checked because checkable (the number is not zero), but the vocabulary compa
 
 Types: `SecurityInstrumentDescription2`
 
+## NameSpaceRule (1)
+
+> The name space of the Msg MUST be one of the registered ISO 20022 messages.
+
+Not checked because whether the name space is one of the registered ISO 20022 messages depends on the register of messages, which is not in the message data (the type's own message is an embedded document of any message)
+
+Types: `EncapsulatedBusinessMessage1`
+
 ## NewSettlementDateRule (1)
 
 > The New Settlement Date element is only to be used when there has been an amendment to the Settlement Date. For example, when there has been a currency calendar amendment or a settlement deferral event.
@@ -718,6 +1182,14 @@ Types: `SecurityInstrumentDescription2`
 Not checked because usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data
 
 Types: `TradeData8`
+
+## NonStandardSLAReferenceRule (1)
+
+> For each value of IndividualFee/Type, NonStandardSLAReference may only be present once.
+
+Not checked because checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `TotalFeesAndTaxes44`
 
 ## ObjectionActionRule (1)
 
@@ -750,6 +1222,14 @@ Types: `Trade8`
 Not checked because the text requires OptionIndicator, which Trade9 does not have: a defect of the specification's text
 
 Types: `Trade9`
+
+## OrderReferenceRule (1)
+
+> If the confirmation message was not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.
+
+Not checked because whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated
+
+Types: `OrderConfirmationDetails1`
 
 ## OtherProcessingRule (1)
 
@@ -815,6 +1295,54 @@ Not checked because the type has neither the long number nor UpdateType the text
 
 Types: `MovementReport1`
 
+## SelfDefiningRule (1)
+
+> Documents MUST be in a self-defining format; their interpretation MUST NOT depend on external information. Examples are PDF/A or jpeg.
+
+Not checked because the format of an attached document (self-defining, e.g. PDF/A or jpeg) is not checkable on the message data: a usage rule (MUST) about the content of an attachment
+
+Types: `QualifiedDocumentInformation1`
+
+## SettlementCurrency1Rule (1)
+
+> If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails.
+
+Not checked because the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed
+
+Types: `RedemptionBulkExecution3`
+
+## SettlementCurrency3Rule (1)
+
+> If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails.
+
+Not checked because the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed
+
+Types: `SubscriptionBulkExecution3`
+
+## SettlementCurrency3Rule (1)
+
+> If BulkCashSettlementDetails is present, then Currency in IndividualExecutionOrderDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualExecutionDetails.
+
+Not checked because the text names IndividualExecutionOrderDetails, which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed
+
+Types: `SubscriptionBulkExecution2`
+
+## SettlementCurrency4Rule (1)
+
+> If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/Amount must be the same as IndividualExecutionDetails/RequestedSettlementCurrency in all occurrences of IndividualExecutionDetails.
+
+Not checked because the text names IndividualExecutionDetails/Amount and IndividualExecutionDetails/RequestedSettlementCurrency, which the items of RedemptionMultipleExecution2 do not have: a defect of the specification's text, no meaning is guessed
+
+Types: `RedemptionMultipleExecution2`
+
+## SettlementCurrency4Rule (1)
+
+> If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/NetAmount and GrossAmount must be the same as IndividualExecutionDetails/RequestedSettlementCurrency in all occurrences of IndividualExecutionDetails.
+
+Not checked because the text names IndividualExecutionDetails/RequestedSettlementCurrency, which the type does not have (RequestedSettlementCurrency is not in the items of SubscriptionMultipleExecution2): a defect of the specification's text, no meaning is guessed
+
+Types: `SubscriptionMultipleExecution2`
+
 ## SupplementaryDataRule (1)
 
 > This component may not be used without the explicit approval of a SEG and submission to the RA of ISO 20022 compliant structure(s) to be used in the Envelope element.
@@ -839,6 +1367,22 @@ Not checked because usage guidance on what the message-level SupplementaryData m
 
 Types: `FinancialSupervisedPartyIdentityReportV01`
 
+## TransactionAndPurchaseOrderRule (1)
+
+> The transaction identification and purchase order must match, that is, the purchase order must be the one contained in the baseline/transaction, identified by the transaction identification.
+
+Not checked because the purchase order must be the one contained in the baseline/transaction identified by the transaction identification: that is a rule about another message (the baseline), not in this one
+
+Types: `ReportLine1`
+
+## URLRetrievalPolicyRule (1)
+
+> URL retrieval SHOULD NOT be totally automatic.
+
+Not checked because usage guidance (SHOULD NOT) about how a receiver retrieves a URL, not a condition on elements
+
+Types: `QualifiedDocumentInformation1`
+
 ## ValidMICRule (1)
 
 > Where populated, the market identification code must be an active market at the time of reporting.
@@ -854,3 +1398,19 @@ Types: `VolumeCapReport1`
 Not checked because a recommendation ('it is recommended') about using another element at a higher level of the message, with no condition on the data
 
 Types: `Margin4`
+
+## VesselNameBPORule (1)
+
+> In case of transport by sea, VesselName must be present if PaymentObligation (BPO) is used in this transaction.”.
+
+Not checked because the condition is that PaymentObligation (BPO) is used 'in this transaction', and PaymentObligation is not an element of SingleTransport (it is of the message that contains it); VesselName is also deeper in TransportBySea: a defect of the text for this type, no meaning is guessed
+
+Types: `SingleTransport8`
+
+## XMLNamespaceRule (1)
+
+> Documents in XML format MUST contain a known name space.
+
+Not checked because a rule about the content of the attached document (a known name space in an XML document), which is not in the message data
+
+Types: `QualifiedDocumentInformation1`

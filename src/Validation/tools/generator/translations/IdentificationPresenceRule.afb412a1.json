@@ -1,0 +1,34 @@
+{
+ "rule": "IdentificationPresenceRule",
+ "text": "If Type/Code is not Various (VARI) OR Over The Counter (OTCO) then Identification must be present.",
+ "reading": "if Type/Code is neither VARI (Various) nor OTCO (Over The Counter), Identification is present (the text 'not Various OR Over The Counter' is read as 'not either'; a proprietary Type has no code)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Identification"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/Type/Code",
+      "VARI"
+     ],
+     [
+      "DifferentFromValue",
+      "/Type/Code",
+      "OTCO"
+     ]
+    ]
+   }
+  }
+ ],
+ "lenient_codes": true
+}

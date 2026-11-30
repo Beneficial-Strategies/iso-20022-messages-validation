@@ -1,0 +1,27 @@
+{
+ "rule": "RelatedPartiesDetailsRule",
+ "text": "Either RelatedPartiesDetails or MultipleExecutionDetails/IndividualExecutionDetails/RelatedPartiesDetails may be present, but not both.",
+ "reading": "RelatedPartyDetails and MultipleExecutionDetails/IndividualExecutionDetails/RelatedPartyDetails are not both present (the text's RelatedPartiesDetails is read as RelatedPartyDetails, the only such element)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/MultipleExecutionDetails/IndividualExecutionDetails[*]/RelatedPartyDetails[*]"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/RelatedPartyDetails"
+     ]
+    ]
+   }
+  }
+ ]
+}

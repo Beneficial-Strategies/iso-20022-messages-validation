@@ -1,0 +1,28 @@
+{
+ "rule": "OrderOriginatorEligibility4Rule",
+ "text": "Either SwitchOrderDetails/InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of SwitchOrderDetails/RelatedPartyDetails/OrderOriginatorEligibility) may be present, but not both.",
+ "reading": "in each SwitchOrderDetails, InvestmentAccountDetails/OrderOriginatorEligibility and RelatedPartyDetails/OrderOriginatorEligibility are not both present (read within each item, not across items)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/RelatedPartyDetails[*]/OrderOriginatorEligibility"
+     ]
+    ]
+   },
+   "each": "/SwitchOrderDetails",
+   "eachWhen": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/InvestmentAccountDetails/OrderOriginatorEligibility"
+     ]
+    ]
+   }
+  }
+ ]
+}

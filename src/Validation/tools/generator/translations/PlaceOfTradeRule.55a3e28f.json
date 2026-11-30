@@ -1,0 +1,5 @@
+{
+ "rule": "PlaceOfTradeRule",
+ "text": "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used.",
+ "known_issue": "whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated"
+}

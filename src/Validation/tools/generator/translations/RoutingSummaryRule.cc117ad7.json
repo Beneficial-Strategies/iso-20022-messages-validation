@@ -1,0 +1,27 @@
+{
+ "rule": "RoutingSummaryRule",
+ "text": "If RoutingSummary is present, then RoutingSummary is not allowed within each occurrence of LineItemDetails. If RoutingSummary is not present, then RoutingSummary is allowed within each occurrence of LineItemDetails.",
+ "reading": "if RoutingSummary is present, no LineItemDetails has a RoutingSummary (the second sentence permits and forbids nothing)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/LineItemDetails[*]/RoutingSummary"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/RoutingSummary"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "rule": "AdjustmentFreightChargesAndTaxRule",
+ "text": "Either all adjustments, freight charges and taxes must be entered at this level only, or all adjustments, freight charges and taxes must be entered at line item level only.",
+ "reading": "adjustments, freight charges and taxes are not both at this level and at line item level: if any of Adjustment, FreightCharges, Tax is present here, no CommercialLineItems item has any of them (the text does not make them mandatory)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/CommercialLineItems[*]/Adjustment"
+     ],
+     [
+      "Absence",
+      "/CommercialLineItems[*]/FreightCharges"
+     ],
+     [
+      "Absence",
+      "/CommercialLineItems[*]/Tax"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Adjustment"
+     ],
+     [
+      "Presence",
+      "/FreightCharges"
+     ],
+     [
+      "Presence",
+      "/Tax"
+     ]
+    ]
+   }
+  }
+ ]
+}

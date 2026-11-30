@@ -1,0 +1,7 @@
+{
+ "rule": "InvestorUsageRule",
+ "text": "When investor is used with a country code, the country code specifies the nationality of the investor, for the settlement of certain securities (i.e. airlines, defence manufacturers) under the EU legislation.",
+ "reading": "",
+ "known_issue": "usage guidance: says what a country code with the investor specifies (nationality, for the settlement of certain securities); no condition on the data",
+ "rules": []
+}

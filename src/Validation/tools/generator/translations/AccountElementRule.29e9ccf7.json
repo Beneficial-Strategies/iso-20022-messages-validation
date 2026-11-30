@@ -1,0 +1,22 @@
+{
+ "rule": "AccountElementRule",
+ "text": "Either AccountIdentification or Type must be present. Both may be present.",
+ "reading": "at least one of AccountIdentification and Type is present (both may be)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/AccountIdentification"
+     ],
+     [
+      "Presence",
+      "/Type"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -263,6 +263,10 @@
   "why": "checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry",
   "text": "If a specific (non-generic) Family code is not present, then a specific (non-generic) SubFamily code is not allowed."
  },
+ "CancelledStatusReason16.AdditionaInformationRule": {
+  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
+  "text": "The AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
+ },
  "CardPaymentEnvironment81.OneElementPresenceRule": {
   "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
   "text": "At least one of these subelements mut be present."
@@ -639,6 +643,10 @@
   "why": "the text does not say which element makes a rate floating (PricingRateAndIndex holds a Rate or a RateIndexDetails) and names a flag where the element is a choice: no meaning is guessed; to be ruled on",
   "text": "The Overnight Frequency Rate Fixing flag can be used only for floating rates."
  },
+ "EncapsulatedBusinessMessage1.NameSpaceRule": {
+  "why": "whether the name space is one of the registered ISO 20022 messages depends on the register of messages, which is not in the message data (the type's own message is an embedded document of any message)",
+  "text": "The name space of the Msg MUST be one of the registered ISO 20022 messages."
+ },
  "EnergyDeliveryAttribute10.OneElementPresentRule": {
   "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
   "text": "At least one element must be present."
@@ -887,6 +895,22 @@
   "why": "whether the information is about a transaction is a matter of meaning, not of the message's data",
   "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose."
  },
+ "Fee1.StandardFeeAmountCalculation": {
+  "why": "Checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.",
+  "text": "If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount."
+ },
+ "Fee1.StandardFeeRateCalculation": {
+  "why": "Checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work.",
+  "text": "If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate."
+ },
+ "Fee9.StandardFeeAmountCalculation": {
+  "why": "Checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.",
+  "text": "If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount."
+ },
+ "Fee9.StandardFeeRateCalculation": {
+  "why": "Checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work.",
+  "text": "If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate."
+ },
  "FinancialBenchmarkReportV01.SupplementaryDataRule": {
   "why": "usage guidance on what the message-level SupplementaryData must not carry (information about a benchmark); the meaning of free supplementary content is not in the message data",
   "text": "The SupplementaryData building block at message level must not be used to provide any information about a benchmark. The SupplementaryData element at benchmark level should be used for that purpose."
@@ -958,6 +982,30 @@
  "FinancialInstrument53.BasketInstrumentUniquenessRule": {
   "why": "Checkable (the ISINs and LEIs of the basket are distinct), but the reading vocabulary has no uniqueness operator yet: a follow-up of the area work.",
   "text": "Where an underlying instrument basket is populated, all ISINs or LEIs must be unique."
+ },
+ "FinancialInstrumentAttributes124.AdditionalDetailsRule": {
+  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
+  "text": "Unless bilaterally agreed between the Sender and Receiver, if FinancialInstrumentAttributeAdditionalDetails is present, then it must not contain information that can be provided in a structured field."
+ },
+ "FinancialInstrumentAttributes124.PlaceOfListingRule": {
+  "why": "whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data",
+  "text": "If PlaceOfListing is used and a ISO 10383 MIC exists for the market to be identified, the ISO 10383 Market Identifier Code (MIC) must be used."
+ },
+ "FinancialInstrumentAttributes31.AdditionalDetailsRule": {
+  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
+  "text": "Unless bilaterally agreed between the Sender and Receiver, if FinancialInstrumentAttributeAdditionalDetails is present, then it must not contain information that can be provided in a structured field."
+ },
+ "FinancialInstrumentAttributes31.PlaceOfListingRule": {
+  "why": "whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data",
+  "text": "If PlaceOfListing is used and a ISO 10383 MIC exists for the market to be identified, the ISO 10383 Market Identifier Code (MIC) must be used."
+ },
+ "FinancialInstrumentAttributes44.AdditionalDetailsRule": {
+  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
+  "text": "Unless bilaterally agreed between the Sender and Receiver, if FinancialInstrumentAttributeAdditionalDetails is present, then it must not contain information that can be provided in a structured field."
+ },
+ "FinancialInstrumentAttributes44.PlaceOfListingRule": {
+  "why": "whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data",
+  "text": "If PlaceOfListing is used and a ISO 10383 MIC exists for the market to be identified, the ISO 10383 Market Identifier Code (MIC) must be used."
  },
  "FinancialSupervisedPartyIdentityReportV01.SupplementaryDataRule": {
   "why": "usage guidance on what the message-level SupplementaryData must not carry (information about a party); the meaning of free supplementary content is not in the message data",
@@ -1079,6 +1127,10 @@
   "why": "depends on whether the requestor has already received a response, a fact of the exchange between the parties and not of the message",
   "text": "External code RQOB for Request Objection can only be populated in Action/Code when Requestor has already received a response from the Responder."
  },
+ "InvestmentAccount21.OrderOriginatorEligibility2Rule": {
+  "why": "whether a party of OwnerIdentification is the originator of the order is not in the message data: nothing to check the presence of OrderOriginatorEligibility against",
+  "text": "OrderOriginatorEligibility may only be present if one or more of the parties identified in OwnerIdentification is/are the originator of the order."
+ },
  "InvestmentAccount37.ReinvestmentPercentage1Rule": {
   "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
   "text": "Sum of all occurrences of Reinvestment Details/ReinvestmentPercentage must not be greater than 100."
@@ -1111,6 +1163,10 @@
   "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
   "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
  },
+ "InvestmentAccount58.OrderOriginatorEligibility2Rule": {
+  "why": "whether a party of OwnerIdentification is the originator of the order is not in the message data: nothing to check the presence of OrderOriginatorEligibility against",
+  "text": "OrderOriginatorEligibility may only be present if one or more of the parties identified in OwnerIdentification is/are the originator of the order."
+ },
  "InvestmentAccount61.ReinvestmentPercentage1Rule": {
   "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
   "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
@@ -1134,6 +1190,46 @@
  "InvestmentAccount75.ReinvestmentPercentageRule": {
   "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
   "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
+ },
+ "InvestmentAccount78.OrderOriginatorEligibility2Rule": {
+  "why": "whether a party of OwnerIdentification is the originator of the order is not in the message data: nothing to check the presence of OrderOriginatorEligibility against",
+  "text": "OrderOriginatorEligibility may only be present if one or more of the parties identified in OwnerIdentification is/are the originator of the order."
+ },
+ "InvestmentAccount81.OrderOriginatorEligibility2Rule": {
+  "why": "whether a party of OwnerIdentification is the originator of the order is not in the message data: nothing to check the presence of OrderOriginatorEligibility against",
+  "text": "OrderOriginatorEligibility may only be present if one or more of the parties identified in OwnerIdentification is/are the originator of the order."
+ },
+ "LineItem11.AdjustmentFreightChargesAndTaxRule": {
+  "why": "ambiguous: without 'only' the text does not forbid both levels, and read literally it would make adjustments, freight charges or taxes mandatory on every message; the sibling text of the same rule on other types (AdjustmentFreightChargesAndTaxRule.6cbfb6ea) says 'only'. No meaning is guessed",
+  "text": "Adjustments, freight charges and taxes must be entered at this level, or adjustments, freight charges and taxes must be entered at line item level."
+ },
+ "LineItem11.LatestShipmentDateRule": {
+  "why": "text names LatestShipmentDate, which is not an element of the type (it is in ShipmentDateRange, and in each line in a choice variant of ShipmentSchedule) and does not say which: a defect of the specification's text for this type",
+  "text": "If LatestShipmentDate is present, then LatestShipmentDate is not allowed within each occurrence of LineItemDetails. If LatestShipmentDate is not present, then LatestShipmentDate is allowed within each occurrence of LineItemDetails."
+ },
+ "LineItem13.AdjustmentFreightChargesAndTaxRule": {
+  "why": "ambiguous: without 'only' the text does not forbid both levels, and read literally it would make adjustments, freight charges or taxes mandatory on every message; the sibling text of the same rule on other types (AdjustmentFreightChargesAndTaxRule.6cbfb6ea) says 'only'. No meaning is guessed",
+  "text": "Adjustments, freight charges and taxes must be entered at this level, or adjustments, freight charges and taxes must be entered at line item level."
+ },
+ "LineItem13.LatestShipmentDateRule": {
+  "why": "text names LatestShipmentDate, which is not an element of the type (it is in ShipmentDateRange, and in each line in a choice variant of ShipmentSchedule) and does not say which: a defect of the specification's text for this type",
+  "text": "If LatestShipmentDate is present, then LatestShipmentDate is not allowed within each occurrence of LineItemDetails. If LatestShipmentDate is not present, then LatestShipmentDate is allowed within each occurrence of LineItemDetails."
+ },
+ "LineItem7.AdjustmentFreightChargesAndTaxRule": {
+  "why": "ambiguous: without 'only' the text does not forbid both levels, and read literally it would make adjustments, freight charges or taxes mandatory on every message; the sibling text of the same rule on other types (AdjustmentFreightChargesAndTaxRule.6cbfb6ea) says 'only'. No meaning is guessed",
+  "text": "Adjustments, freight charges and taxes must be entered at this level, or adjustments, freight charges and taxes must be entered at line item level."
+ },
+ "LineItem7.LatestShipmentDateRule": {
+  "why": "text names LatestShipmentDate, which is not an element of the type (it is in ShipmentDateRange, and in each line in a choice variant of ShipmentSchedule) and does not say which: a defect of the specification's text for this type",
+  "text": "If LatestShipmentDate is present, then LatestShipmentDate is not allowed within each occurrence of LineItemDetails. If LatestShipmentDate is not present, then LatestShipmentDate is allowed within each occurrence of LineItemDetails."
+ },
+ "LineItemDetails13.ProductOriginBPORule": {
+  "why": "the text names PaymentObligation (BPO), which LineItemDetails does not have (it is of the message, 'in this transaction'): a defect of the specification's text for this type, no meaning is guessed",
+  "text": "ProductOrigin is mandatory if PaymentObligation (BPO) is used in this transaction."
+ },
+ "LineItemDetails14.ProductOriginBPORule": {
+  "why": "the text names PaymentObligation (BPO), which LineItemDetails does not have (it is of the message, 'in this transaction'): a defect of the specification's text for this type, no meaning is guessed",
+  "text": "ProductOrigin is mandatory if PaymentObligation (BPO) is used in this transaction."
  },
  "LiquidityRequiredAndAvailable1.LiquidityHorizonRule": {
   "why": "Checkable only across the repetitions of the type, which the parent holds (not the type itself): the rule is the parent's.",
@@ -1291,13 +1387,45 @@
   "why": "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data",
   "text": "Market Identification code must be an active market at the time of reporting."
  },
+ "MarketIdentification13.MarketTypeAndIdentificationRule": {
+  "why": "names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence",
+  "text": "If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present."
+ },
+ "MarketIdentification13.PlaceOfTradeRule": {
+  "why": "whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated",
+  "text": "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used."
+ },
  "MarketIdentification20.MarketTypeAndIdentificationRule": {
   "why": "the text names MarketType and Identification/MarketIdentificationCode, but this type has Type and a MarketIdentifierCode alternative (and does not say Identification is present first): the type's own text contradicts its members (no meaning is guessed; to be ruled on)",
   "text": "If MarketType is OverTheCounter (OTCO), then Identification/Description must specify a system. If MarketType is Exchange (EXCH), then Identification/MarketIdentificationCode must be present."
  },
+ "MarketIdentification77.MarketTypeAndIdentificationRule": {
+  "why": "names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence",
+  "text": "If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present."
+ },
+ "MarketIdentification77.PlaceOfTradeRule": {
+  "why": "whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated",
+  "text": "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used."
+ },
+ "MarketIdentification79.PlaceOfTradeRule": {
+  "why": "whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated",
+  "text": "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used."
+ },
+ "MarketIdentification80.PlaceOfTradeRule": {
+  "why": "whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated",
+  "text": "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used."
+ },
  "MarketIdentification88.MarketTypeAndIdentificationRule": {
   "why": "names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence",
   "text": "If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present."
+ },
+ "MarketIdentification93.PlaceOfTradeRule": {
+  "why": "whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated",
+  "text": "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used."
+ },
+ "MarketIdentification97.PlaceOfTradeRule": {
+  "why": "whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated",
+  "text": "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used."
  },
  "MovementReport1.ReportIdentificationRule": {
   "why": "the type has neither the long number nor UpdateType the text names, and the rest (same on all pages, unique across reports) compares separate messages",
@@ -1350,6 +1478,82 @@
  "OptionOrSwaption11.OneElementPresentRule": {
   "why": "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed",
   "text": "At least one element must be present."
+ },
+ "Order14.CurrencyToBuyOrSellRule": {
+  "why": "usage guidance in prose (not to be used when standing instructions have been established, what the element implies, what the normal base currency is); standing instructions are outside the message",
+  "text": "CurrencyToBuyOrSell in the TradeDetails message component, provides an instruction to the account servicer to execute a foreign exchange deal on behalf of the account owner. The purpose of the forex deal is to fund the purchase of securities. This field is not to be used when standing instructions have been established. If CurrencyToSell is used, then it implies the following: - the instruction is to receive. - the currency required for funding a purchase of securities, eg, the currency to be purchased, is the currency of the settlement amount. The currency to be sold to obtain settlement currency is provided by the currency to sell message element. Normally, this is the base currency of the portfolio. - the amount of currency to be bought is equal to the settlement amount of the transaction. This implies the forex will not be used for other transactions and that a bulk forex deal must be instructed by other means. - a forex deal to fund the purchase of securities should be executed in time for the currency to be available on the settlement date of the securities transaction. - a bilateral agreement regarding the use of this field has been established. If CurrencyToBuy is used, then it implies the following: - the instruction is to delivery - the currency received as proceeds from the sale of securities, eg, the currency to be sold, is the currency of the settlement amount. The currency to be bought is provided by the currency to buy message element. If proceeds are repatriated, this is in the base currency of the portfolio. - the amount of currency to be sold is equal to the settlement amount of the transaction. This implies a bulk forex deal must be instructed by other means. - a forex deal to repatriate proceeds after the sale of securities should be executed for the soonest possible value date after settlement of the securities, as permitted by market convention. - a bilateral agreement regarding the use of this field has been established."
+ },
+ "Order14.PlaceOfTradeRule": {
+  "why": "whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data",
+  "text": "If PlaceOfTrade is used and a ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used."
+ },
+ "Order14.TradeDateTimeUTCRule": {
+  "why": "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it",
+  "text": "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC."
+ },
+ "Order16.CurrencyToBuyOrSellRule": {
+  "why": "usage guidance in prose (not to be used when standing instructions have been established, what the element implies, what the normal base currency is); standing instructions are outside the message",
+  "text": "CurrencyToBuyOrSell in the TradeDetails message component, provides an instruction to the account servicer to execute a foreign exchange deal on behalf of the account owner. The purpose of the forex deal is to fund the purchase of securities. This field is not to be used when standing instructions have been established. If CurrencyToSell is used, then it implies the following: - the instruction is to receive. - the currency required for funding a purchase of securities, eg, the currency to be purchased, is the currency of the settlement amount. The currency to be sold to obtain settlement currency is provided by the currency to sell message element. Normally, this is the base currency of the portfolio. - the amount of currency to be bought is equal to the settlement amount of the transaction. This implies the forex will not be used for other transactions and that a bulk forex deal must be instructed by other means. - a forex deal to fund the purchase of securities should be executed in time for the currency to be available on the settlement date of the securities transaction. - a bilateral agreement regarding the use of this field has been established. If CurrencyToBuy is used, then it implies the following: - the instruction is to delivery - the currency received as proceeds from the sale of securities, eg, the currency to be sold, is the currency of the settlement amount. The currency to be bought is provided by the currency to buy message element. If proceeds are repatriated, this is in the base currency of the portfolio. - the amount of currency to be sold is equal to the settlement amount of the transaction. This implies a bulk forex deal must be instructed by other means. - a forex deal to repatriate proceeds after the sale of securities should be executed for the soonest possible value date after settlement of the securities, as permitted by market convention. - a bilateral agreement regarding the use of this field has been established."
+ },
+ "Order16.PlaceOfTradeRule": {
+  "why": "whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data",
+  "text": "If PlaceOfTrade is used and a ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used."
+ },
+ "Order16.TradeDateTimeUTCRule": {
+  "why": "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it",
+  "text": "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC."
+ },
+ "Order17.CurrencyToBuyOrSellRule": {
+  "why": "usage guidance in prose (not to be used when standing instructions have been established, what the element implies, what the normal base currency is); standing instructions are outside the message",
+  "text": "CurrencyToBuyOrSell in the TradeDetails message component, provides an instruction to the account servicer to execute a foreign exchange deal on behalf of the account owner. The purpose of the forex deal is to fund the purchase of securities. This field is not to be used when standing instructions have been established. If CurrencyToSell is used, then it implies the following: - the instruction is to receive. - the currency required for funding a purchase of securities, eg, the currency to be purchased, is the currency of the settlement amount. The currency to be sold to obtain settlement currency is provided by the currency to sell message element. Normally, this is the base currency of the portfolio. - the amount of currency to be bought is equal to the settlement amount of the transaction. This implies the forex will not be used for other transactions and that a bulk forex deal must be instructed by other means. - a forex deal to fund the purchase of securities should be executed in time for the currency to be available on the settlement date of the securities transaction. - a bilateral agreement regarding the use of this field has been established. If CurrencyToBuy is used, then it implies the following: - the instruction is to delivery - the currency received as proceeds from the sale of securities, eg, the currency to be sold, is the currency of the settlement amount. The currency to be bought is provided by the currency to buy message element. If proceeds are repatriated, this is in the base currency of the portfolio. - the amount of currency to be sold is equal to the settlement amount of the transaction. This implies a bulk forex deal must be instructed by other means. - a forex deal to repatriate proceeds after the sale of securities should be executed for the soonest possible value date after settlement of the securities, as permitted by market convention. - a bilateral agreement regarding the use of this field has been established."
+ },
+ "Order17.PlaceOfTradeRule": {
+  "why": "whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data",
+  "text": "If PlaceOfTrade is used and a ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used."
+ },
+ "Order17.TradeDateTimeUTCRule": {
+  "why": "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it",
+  "text": "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC."
+ },
+ "Order18.CurrencyToBuyOrSellRule": {
+  "why": "usage guidance in prose (not to be used when standing instructions have been established, what the element implies, what the normal base currency is); standing instructions are outside the message",
+  "text": "CurrencyToBuyOrSell in the TradeDetails message component, provides an instruction to the account servicer to execute a foreign exchange deal on behalf of the account owner. The purpose of the forex deal is to fund the purchase of securities. This field is not to be used when standing instructions have been established. If CurrencyToSell is used, then it implies the following: - the instruction is to receive. - the currency required for funding a purchase of securities, eg, the currency to be purchased, is the currency of the settlement amount. The currency to be sold to obtain settlement currency is provided by the currency to sell message element. Normally, this is the base currency of the portfolio. - the amount of currency to be bought is equal to the settlement amount of the transaction. This implies the forex will not be used for other transactions and that a bulk forex deal must be instructed by other means. - a forex deal to fund the purchase of securities should be executed in time for the currency to be available on the settlement date of the securities transaction. - a bilateral agreement regarding the use of this field has been established. If CurrencyToBuy is used, then it implies the following: - the instruction is to delivery - the currency received as proceeds from the sale of securities, eg, the currency to be sold, is the currency of the settlement amount. The currency to be bought is provided by the currency to buy message element. If proceeds are repatriated, this is in the base currency of the portfolio. - the amount of currency to be sold is equal to the settlement amount of the transaction. This implies a bulk forex deal must be instructed by other means. - a forex deal to repatriate proceeds after the sale of securities should be executed for the soonest possible value date after settlement of the securities, as permitted by market convention. - a bilateral agreement regarding the use of this field has been established."
+ },
+ "Order18.PlaceOfTradeRule": {
+  "why": "whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data",
+  "text": "If PlaceOfTrade is used and a ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used."
+ },
+ "Order18.TradeDateTimeUTCRule": {
+  "why": "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it",
+  "text": "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC."
+ },
+ "Order23.CurrencyToBuyOrSellRule": {
+  "why": "usage guidance in prose (not to be used when standing instructions have been established, what the element implies, what the normal base currency is); standing instructions are outside the message",
+  "text": "CurrencyToBuyOrSell in the TradeDetails message component, provides an instruction to the account servicer to execute a foreign exchange deal on behalf of the account owner. The purpose of the forex deal is to fund the purchase of securities. This field is not to be used when standing instructions have been established. If CurrencyToSell is used, then it implies the following: - the instruction is to receive. - the currency required for funding a purchase of securities, eg, the currency to be purchased, is the currency of the settlement amount. The currency to be sold to obtain settlement currency is provided by the currency to sell message element. Normally, this is the base currency of the portfolio. - the amount of currency to be bought is equal to the settlement amount of the transaction. This implies the forex will not be used for other transactions and that a bulk forex deal must be instructed by other means. - a forex deal to fund the purchase of securities should be executed in time for the currency to be available on the settlement date of the securities transaction. - a bilateral agreement regarding the use of this field has been established. If CurrencyToBuy is used, then it implies the following: - the instruction is to delivery - the currency received as proceeds from the sale of securities, eg, the currency to be sold, is the currency of the settlement amount. The currency to be bought is provided by the currency to buy message element. If proceeds are repatriated, this is in the base currency of the portfolio. - the amount of currency to be sold is equal to the settlement amount of the transaction. This implies a bulk forex deal must be instructed by other means. - a forex deal to repatriate proceeds after the sale of securities should be executed for the soonest possible value date after settlement of the securities, as permitted by market convention. - a bilateral agreement regarding the use of this field has been established."
+ },
+ "Order23.PlaceOfTradeRule": {
+  "why": "whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data",
+  "text": "If PlaceOfTrade is used and a ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used."
+ },
+ "Order23.TradeDateTimeUTCRule": {
+  "why": "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it",
+  "text": "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC."
+ },
+ "Order24.CurrencyToBuyOrSellRule": {
+  "why": "usage guidance in prose (not to be used when standing instructions have been established, what the element implies, what the normal base currency is); standing instructions are outside the message",
+  "text": "CurrencyToBuyOrSell in the TradeDetails message component, provides an instruction to the account servicer to execute a foreign exchange deal on behalf of the account owner. The purpose of the forex deal is to fund the purchase of securities. This field is not to be used when standing instructions have been established. If CurrencyToSell is used, then it implies the following: - the instruction is to receive. - the currency required for funding a purchase of securities, eg, the currency to be purchased, is the currency of the settlement amount. The currency to be sold to obtain settlement currency is provided by the currency to sell message element. Normally, this is the base currency of the portfolio. - the amount of currency to be bought is equal to the settlement amount of the transaction. This implies the forex will not be used for other transactions and that a bulk forex deal must be instructed by other means. - a forex deal to fund the purchase of securities should be executed in time for the currency to be available on the settlement date of the securities transaction. - a bilateral agreement regarding the use of this field has been established. If CurrencyToBuy is used, then it implies the following: - the instruction is to delivery - the currency received as proceeds from the sale of securities, eg, the currency to be sold, is the currency of the settlement amount. The currency to be bought is provided by the currency to buy message element. If proceeds are repatriated, this is in the base currency of the portfolio. - the amount of currency to be sold is equal to the settlement amount of the transaction. This implies a bulk forex deal must be instructed by other means. - a forex deal to repatriate proceeds after the sale of securities should be executed for the soonest possible value date after settlement of the securities, as permitted by market convention. - a bilateral agreement regarding the use of this field has been established."
+ },
+ "Order24.PlaceOfTradeRule": {
+  "why": "whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data",
+  "text": "If PlaceOfTrade is used and a ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used."
+ },
+ "Order24.TradeDateTimeUTCRule": {
+  "why": "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it",
+  "text": "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC."
+ },
+ "OrderConfirmationDetails1.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If the confirmation message was not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
  },
  "Organisation14.OrganisationIdentificationRule": {
   "why": "a recommendation ('it is recommended') about what the account servicer does on a conflict, with another message; not a condition on the elements",
@@ -1423,6 +1627,54 @@
   "why": "depends on the original transaction that is being returned, which is not in the message",
   "text": "The UnderlyingFinancialInstitutionCreditTransfer element can only be present if present in the original transaction being returned."
  },
+ "OtherParties18.InvestorUsageRule": {
+  "why": "usage guidance: says what a country code with the investor specifies (nationality, for the settlement of certain securities); no condition on the data",
+  "text": "When investor is used with a country code, the country code specifies the nationality of the investor, for the settlement of certain securities (i.e. airlines, defence manufacturers) under the EU legislation."
+ },
+ "OtherParties18.QualifiedForeignIntermediaryRule": {
+  "why": "'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed",
+  "text": "If Qualified Foreign Intermediary is used, then the instruction must be a delivery."
+ },
+ "OtherParties32.InvestorUsageRule": {
+  "why": "usage guidance: says what a country code with the investor specifies (nationality, for the settlement of certain securities); no condition on the data",
+  "text": "When investor is used with a country code, the country code specifies the nationality of the investor, for the settlement of certain securities (i.e. airlines, defence manufacturers) under the EU legislation."
+ },
+ "OtherParties32.QualifiedForeignIntermediaryRule": {
+  "why": "'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed",
+  "text": "If Qualified Foreign Intermediary is used, then the instruction must be a delivery."
+ },
+ "OtherParties45.InvestorUsageRule": {
+  "why": "usage guidance: says what a country code with the investor specifies (nationality, for the settlement of certain securities); no condition on the data",
+  "text": "When investor is used with a country code, the country code specifies the nationality of the investor, for the settlement of certain securities (i.e. airlines, defence manufacturers) under the EU legislation."
+ },
+ "OtherParties45.QualifiedForeignIntermediaryRule": {
+  "why": "'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed",
+  "text": "If Qualified Foreign Intermediary is used, then the instruction must be a delivery."
+ },
+ "PartialFill1.PartialFillsRule": {
+  "why": "usage guidance (a confirmation should not be used as a TradeExecution report), not a condition on elements",
+  "text": "A SecuritiesTradeConfirmation should not be used as a TradeExecution report. PartialFills aims at providing a for information summary of the different executions that the confirmation consisted of."
+ },
+ "PartialFill2.PartialFillsRule": {
+  "why": "usage guidance (a confirmation should not be used as a TradeExecution report), not a condition on elements",
+  "text": "A SecuritiesTradeConfirmation should not be used as a TradeExecution report. PartialFills aims at providing a for information summary of the different executions that the confirmation consisted of."
+ },
+ "PartialFill4.PartialFillsRule": {
+  "why": "usage guidance (a confirmation should not be used as a TradeExecution report), not a condition on elements",
+  "text": "A SecuritiesTradeConfirmation should not be used as a TradeExecution report. PartialFills aims at providing a for information summary of the different executions that the confirmation consisted of."
+ },
+ "PartyIdentificationAndAccount155.AdditionalInforrmationRule": {
+  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
+  "text": "The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion."
+ },
+ "PartyIdentificationAndAccount218.AdditionalInforrmationRule": {
+  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
+  "text": "The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion."
+ },
+ "PartyIdentificationAndAccount34.AdditionalInforrmationRule": {
+  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
+  "text": "The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion."
+ },
  "PartyIdentificationSD1.OtherAgentRule": {
   "why": "governance and mapping guidance for extending DTCC agent blocks into an ISO message; the text names no element condition",
   "text": "This block can only be used to extend new agent block to ISO message. Agent fields in DTCC model are consolidated (factored) in one sequence structure which is qualified by Agent Type. The rationale was the fact that all of the attributes for every agent type are same (name address, telephone, designated contact, etc) ISO model has separated dedicated sequences for each agent type (Issuer Agent block, Drop Agent block, etc). Although DTCC Agent naming convention differs from ISO, most of the DTCC-defined agent types have a corresponding ISO-defined agent types. With the exception of 2. When ISO message is generated and there is a corresponding ISO-defined agent block: that Agent Block details will be populated in ISO message, if there are DTCC-defined elements that need to be extended, they will be extended to that matching agent block. When ISO message is generated and there isn't a corresponding ISO-defined agent block: whole new agent sequence will be generated and extended to the root of the ISO message. Like other Agent blocks in Corporate Action Notification. Translation Rules: DTCC = ISO Event Agent = Issuer Agent Event Agent (Bearer) = Physical Securities Agent Drop Agent = Drop Agent Note: Drop Agent and Drop Agent (Bearer) will not exist on the same event Information Agent = Information Agent Solicitation Agent = Solicitation Agent Remarketing Agent = Reselling Agent Transfer Agent = Registrar Others = Extension Drop Agent (Bearer) = Extesion."
@@ -1442,6 +1694,10 @@
  "PartyStatus2.PartyPresenceRule": {
   "why": "the text names RelatedPartyIdentification and ResponsiblePartyIdentification, which PartyStatus2 does not have (it has SystemPartyIdentification): a defect of the specification's text, no meaning is guessed",
   "text": "If Status equals 'Completed' then RelatedPartyIdentification must be present and ResponsiblePartyIdentification must be present."
+ },
+ "PartyTextInformation2.AdditionalDetailsRule": {
+  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
+  "text": "Unless bilaterally agreed between the Sender and Receiver, if DeclarationlDetails and/or PartyContactDetails are present, then they must not contain information that can be provided in a structured field."
  },
  "PaymentContext30.OneElementPresenceRule": {
   "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
@@ -1527,6 +1783,10 @@
   "why": "One branch needs 'two or more occurrences' and 'BIDE and OFFR both present', which the vocabulary cannot say (a count is exact only): a follow-up of the area work.",
   "text": "If SuspendedIndicator is \"true\" or \"1\" (Yes), then PriceDetails is optional. If SuspendedIndicator is \"false\" or \"0\" (No), and if FinancialInstrumentDetails /DualFundIndicator is \"false\" or \"0\" (No), then PriceDetails must be present at least once. If SuspendedIndicator is \"false\" or \"0\" (No), and if FinancialInstrumentDetails /DualFundIndicator is \"true\" or \"1\" (Yes), then PriceDetails must be present two or more times and PriceDetails/Type must be present with the values \"BIDE\" and \"OFFR\"."
  },
+ "ProprietaryReason1.AdditionalReasonInforrmationRule": {
+  "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
+  "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
+ },
  "ProprietaryReason4.AdditionalReasonInforrmationRule": {
   "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
   "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
@@ -1535,9 +1795,197 @@
   "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
   "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
  },
+ "QualifiedDocumentInformation1.CompressedFormatRule": {
+  "why": "grants a permission ('MAY') and forbids nothing; whether a document is compressed is not in the message data",
+  "text": "An attached document MAY be compressed in a self-describing format."
+ },
+ "QualifiedDocumentInformation1.DigestCalculationRule": {
+  "why": "about how the digest is computed (over the uncompressed document): not checkable on the message",
+  "text": "A digest is calculated over the uncompressed version of a document."
+ },
+ "QualifiedDocumentInformation1.DigestPresenceRule": {
+  "why": "usage guidance ('SHOULD'), conditional on the document being part of a signed element and not present in the message",
+  "text": "When a referenced document is part of the element signed by a digital signature and the document is not directly present in the message, the digest of the document SHOULD be used to provide integrity protection."
+ },
+ "QualifiedDocumentInformation1.SelfDefiningRule": {
+  "why": "the format of an attached document (self-defining, e.g. PDF/A or jpeg) is not checkable on the message data: a usage rule (MUST) about the content of an attachment",
+  "text": "Documents MUST be in a self-defining format; their interpretation MUST NOT depend on external information. Examples are PDF/A or jpeg."
+ },
+ "QualifiedDocumentInformation1.URLRetrievalPolicyRule": {
+  "why": "usage guidance (SHOULD NOT) about how a receiver retrieves a URL, not a condition on elements",
+  "text": "URL retrieval SHOULD NOT be totally automatic."
+ },
+ "QualifiedDocumentInformation1.XMLNamespaceRule": {
+  "why": "a rule about the content of the attached document (a known name space in an XML document), which is not in the message data",
+  "text": "Documents in XML format MUST contain a known name space."
+ },
+ "QualifiedPartyAndXMLSignature1.IDRule": {
+  "why": "about how a signature is created (IDREFs and IDs not excluded from the signature): not checkable on the message data",
+  "text": "When a signature is created for a message component that contains IDREFs or IDs, these elements MUST not be excluded from the signature."
+ },
+ "QualifiedPartyAndXMLSignature1.ManifestRule": {
+  "why": "about how a signature is created (a manifest includes the referenced data): not checkable on the message data",
+  "text": "When a signature is created for a message component that contains IDREFs or IDs, a manifest must be used to include the referenced data."
+ },
  "ReceivedStatusReason1.AdditionalReasonInformationRule": {
   "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
   "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
+ },
+ "RedemptionBulkExecution3.SettlementCurrency1Rule": {
+  "why": "the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed",
+  "text": "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails."
+ },
+ "RedemptionBulkOrderCancellationInstructionV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionBulkOrderCancellationRequestV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionBulkOrderConfirmationAmendmentV01.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionBulkOrderConfirmationAmendmentV01.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "RedemptionBulkOrderConfirmationCancellationInstructionV01.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderConfirmationDetails/MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN if present."
+ },
+ "RedemptionBulkOrderConfirmationV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionBulkOrderConfirmationV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionBulkOrderConfirmationV03.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "RedemptionBulkOrderConfirmationV04.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionBulkOrderConfirmationV04.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "RedemptionBulkOrderConfirmationV05.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionBulkOrderConfirmationV05.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "RedemptionBulkOrderV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionBulkOrderV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionBulkOrderV04.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionBulkOrderV05.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionMultipleExecution2.SettlementCurrency4Rule": {
+  "why": "the text names IndividualExecutionDetails/Amount and IndividualExecutionDetails/RequestedSettlementCurrency, which the items of RedemptionMultipleExecution2 do not have: a defect of the specification's text, no meaning is guessed",
+  "text": "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/Amount must be the same as IndividualExecutionDetails/RequestedSettlementCurrency in all occurrences of IndividualExecutionDetails."
+ },
+ "RedemptionMultipleExecution3.SettlementCurrency4Rule": {
+  "why": "the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed",
+  "text": "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails."
+ },
+ "RedemptionMultipleOrder2.SettlementCurrency5Rule": {
+  "why": "the text names IndividualOrderDetails/RequestedSettlementCurrency, which the items of SubscriptionMultipleOrder2 do not have: a defect of the specification's text, no meaning is guessed",
+  "text": "If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same as IndividualOrderDetails/RequestedSettlementCurrency in all occurrences of IndividualOrderDetails."
+ },
+ "RedemptionMultipleOrderCancellationInstructionV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionMultipleOrderConfirmationV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionMultipleOrderV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionOrderCancellationRequestV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionOrderConfirmation1.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If the confirmation message was not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "RedemptionOrderConfirmationAmendmentV01.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionOrderConfirmationAmendmentV01.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "RedemptionOrderConfirmationCancellationInstructionV01.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderConfirmationDetails/MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN if present."
+ },
+ "RedemptionOrderConfirmationV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionOrderConfirmationV03.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "RedemptionOrderConfirmationV04.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionOrderConfirmationV04.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "RedemptionOrderConfirmationV05.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionOrderConfirmationV05.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "RedemptionOrderConfirmationV06.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionOrderConfirmationV06.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "RedemptionOrderV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionOrderV04.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "RedemptionOrderV05.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN."
  },
  "RejectedStatusReason12.AdditionalReasonInformationRule": {
   "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
@@ -1550,6 +1998,10 @@
  "ReportHeader6.MessagePaginationRule": {
   "why": "compares the ReportIdentification of the pages, which are separate messages",
   "text": "If MessagePagination is present, then ReportIdentification must be identical for all pages."
+ },
+ "ReportLine1.TransactionAndPurchaseOrderRule": {
+  "why": "the purchase order must be the one contained in the baseline/transaction identified by the transaction identification: that is a rule about another message (the baseline), not in this one",
+  "text": "The transaction identification and purchase order must match, that is, the purchase order must be the one contained in the baseline/transaction, identified by the transaction identification."
  },
  "ReportParameters1.ReportNumberRule": {
   "why": "its sentences compare separate messages (the pages of a report, and reports sent one after the other): not checkable on one message",
@@ -1623,6 +2075,10 @@
   "why": "whether the transaction is performed via a tri-party agent is not an element of the type, so the condition cannot be checked on the message",
   "text": "TripartyAgentIdentification must be present, when the transaction is performed via tri-party agent."
  },
+ "SecuritiesCertificate3.ISO8532AndIssuerSchemeNameRule": {
+  "why": "whether Number is in the format of ISO 8532 (Format for transmission of certificate numbers) cannot be told from the data: the standard is not in the data",
+  "text": "If Number is ISO 8532 (Format for transmission of certificate numbers), then Issuer and SchemeName must not be used."
+ },
  "SecuritiesReferenceDataReport5.ValidDebtMaturityDateRule": {
   "why": "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.",
   "text": "DebtInstrumentAttributes/MaturityDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate."
@@ -1679,6 +2135,30 @@
   "why": "states what the responder is expected to return when the criteria are absent (the full set of reference data), not a condition on the message's own elements",
   "text": "If SmallSetReturnCriteria is not present then the full set of security reference data is expected."
  },
+ "SettlementDetails213.CashClearingSystemRule": {
+  "why": "usage guidance: who may use the codes (agents directly involved in the settlement process) is a role of the sender, not in the message data",
+  "text": "The CashClearingSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks."
+ },
+ "SettlementDetails213.SettlementDetailsRule": {
+  "why": "the conditions of use must be pre-agreed between account owner and account servicer: a bilateral agreement, not in the data",
+  "text": "If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer."
+ },
+ "SettlementDetails43.CashClearingSystemRule": {
+  "why": "usage guidance: who may use the codes (agents directly involved in the settlement process) is a role of the sender, not in the message data",
+  "text": "The CashClearingSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks."
+ },
+ "SettlementDetails43.SettlementDetailsRule": {
+  "why": "the conditions of use must be pre-agreed between account owner and account servicer: a bilateral agreement, not in the data",
+  "text": "If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer."
+ },
+ "SingleTransport8.CarrierNameBPORule": {
+  "why": "the condition (PaymentObligation (BPO) is used in this transaction) is about the transaction and the other messages, not in this message; the text also names AirCarrierName, SeaCarrierName, RoadCarrierName and RailCarrierName, which are not elements of the type",
+  "text": "At least one of AirCarrierName / SeaCarrierName / RoadCarrierName / RailCarrierName must be present if PaymentObligation (BPO) is used in this transaction."
+ },
+ "SingleTransport8.VesselNameBPORule": {
+  "why": "the condition is that PaymentObligation (BPO) is used 'in this transaction', and PaymentObligation is not an element of SingleTransport (it is of the message that contains it); VesselName is also deeper in TransportBySea: a defect of the text for this type, no meaning is guessed",
+  "text": "In case of transport by sea, VesselName must be present if PaymentObligation (BPO) is used in this transaction.\u201d."
+ },
  "Statement31.ReportNumberRule": {
   "why": "its sentences compare separate messages (the pages of a report, and reports sent one after the other): not checkable on one message",
   "text": "If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc."
@@ -1691,9 +2171,321 @@
   "why": "its sentences compare separate messages (the pages of a report, and reports sent one after the other): not checkable on one message",
   "text": "If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc."
  },
+ "StatusAndReason10.AdditionalReasonInforrmationRule": {
+  "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
+  "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
+ },
+ "StatusAndReason46.AdditionalReasonInforrmationRule": {
+  "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
+  "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
+ },
+ "SubscriptionBulkExecution2.SettlementCurrency3Rule": {
+  "why": "the text names IndividualExecutionOrderDetails, which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed",
+  "text": "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionOrderDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualExecutionDetails."
+ },
+ "SubscriptionBulkExecution3.SettlementCurrency3Rule": {
+  "why": "the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed",
+  "text": "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails."
+ },
+ "SubscriptionBulkOrderCancellationInstructionV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionBulkOrderCancellationRequestV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionBulkOrderConfirmation1.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "SubscriptionBulkOrderConfirmationAmendmentV01.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionBulkOrderConfirmationAmendmentV01.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "SubscriptionBulkOrderConfirmationCancellationInstructionV01.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderConfirmationDetails/BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN if present."
+ },
+ "SubscriptionBulkOrderConfirmationV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionBulkOrderConfirmationV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionBulkOrderConfirmationV03.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "SubscriptionBulkOrderConfirmationV04.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionBulkOrderConfirmationV04.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "SubscriptionBulkOrderConfirmationV05.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionBulkOrderConfirmationV05.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "SubscriptionBulkOrderV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionBulkOrderV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionBulkOrderV04.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionBulkOrderV05.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionMultipleExecution2.SettlementCurrency4Rule": {
+  "why": "the text names IndividualExecutionDetails/RequestedSettlementCurrency, which the type does not have (RequestedSettlementCurrency is not in the items of SubscriptionMultipleExecution2): a defect of the specification's text, no meaning is guessed",
+  "text": "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/NetAmount and GrossAmount must be the same as IndividualExecutionDetails/RequestedSettlementCurrency in all occurrences of IndividualExecutionDetails."
+ },
+ "SubscriptionMultipleExecution3.SettlementCurrency4Rule": {
+  "why": "the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed",
+  "text": "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails."
+ },
+ "SubscriptionMultipleExecution5.TotalSettlementCurrencyRule": {
+  "why": "on the types (SubscriptionMultipleExecution5, 6, 7) that have IndividualExecutionDetails and not the IndividualOrderDetails the text names: a defect of the specification's text, no meaning is guessed",
+  "text": "If TotalSettlementAmount is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails."
+ },
+ "SubscriptionMultipleExecution6.TotalSettlementCurrencyRule": {
+  "why": "on the types (SubscriptionMultipleExecution5, 6, 7) that have IndividualExecutionDetails and not the IndividualOrderDetails the text names: a defect of the specification's text, no meaning is guessed",
+  "text": "If TotalSettlementAmount is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails."
+ },
+ "SubscriptionMultipleExecution7.TotalSettlementCurrencyRule": {
+  "why": "on the types (SubscriptionMultipleExecution5, 6, 7) that have IndividualExecutionDetails and not the IndividualOrderDetails the text names: a defect of the specification's text, no meaning is guessed",
+  "text": "If TotalSettlementAmount is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails."
+ },
+ "SubscriptionMultipleOrder2.SettlementCurrency5Rule": {
+  "why": "the text names IndividualOrderDetails/RequestedSettlementCurrency, which the items of SubscriptionMultipleOrder2 do not have: a defect of the specification's text, no meaning is guessed",
+  "text": "If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same as IndividualOrderDetails/RequestedSettlementCurrency in all occurrences of IndividualOrderDetails."
+ },
+ "SubscriptionMultipleOrderCancellationInstructionV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionMultipleOrderConfirmationV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionMultipleOrderV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionOrderCancellationRequestV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderDetails/MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionOrderConfirmation1.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If the confirmation message was not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "SubscriptionOrderConfirmationAmendmentV01.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionOrderConfirmationAmendmentV01.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "SubscriptionOrderConfirmationCancellationInstructionV01.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderConfirmationDetails/MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN if present."
+ },
+ "SubscriptionOrderConfirmationV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionOrderConfirmationV03.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "SubscriptionOrderConfirmationV04.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionOrderConfirmationV04.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "SubscriptionOrderConfirmationV05.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionOrderConfirmationV05.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "SubscriptionOrderConfirmationV06.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionOrderConfirmationV06.OrderReferenceRule": {
+  "why": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated",
+  "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."
+ },
+ "SubscriptionOrderV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionOrderV04.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SubscriptionOrderV05.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
  "SupplementaryData1.SupplementaryDataRule": {
   "why": "a matter of governance (approval of a standards evaluation group), not of the message's data",
   "text": "This component may not be used without the explicit approval of a SEG and submission to the RA of ISO 20022 compliant structure(s) to be used in the Envelope element."
+ },
+ "SwitchExecution4.OrderOriginatorEligibilityRule": {
+  "why": "the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed",
+  "text": "Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present."
+ },
+ "SwitchExecution7.OrderOriginatorEligibility3Rule": {
+  "why": "the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed",
+  "text": "Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present."
+ },
+ "SwitchExecution8.OrderOriginatorEligibility3Rule": {
+  "why": "the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed",
+  "text": "Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present."
+ },
+ "SwitchOrder3.OrderOriginatorEligibilityRule": {
+  "why": "the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed",
+  "text": "Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present."
+ },
+ "SwitchOrder4.OrderOriginatorEligibilityRule": {
+  "why": "the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed",
+  "text": "Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present."
+ },
+ "SwitchOrder7.OrderOriginatorEligibility3Rule": {
+  "why": "the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed",
+  "text": "Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present."
+ },
+ "SwitchOrder8.OrderOriginatorEligibility3Rule": {
+  "why": "the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed",
+  "text": "Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present."
+ },
+ "SwitchOrderCancellationInstructionV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/SwitchOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SwitchOrderCancellationInstructionV02.SwitchRule": {
+  "why": "a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message",
+  "text": "The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed e.g. cancellation of a given leg."
+ },
+ "SwitchOrderCancellationRequestV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderDetails/SwitchOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SwitchOrderCancellationRequestV03.SwitchRule": {
+  "why": "a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message",
+  "text": "The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed e.g. cancellation of a given leg."
+ },
+ "SwitchOrderCancellationRequestV04.SwitchRule": {
+  "why": "a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message",
+  "text": "The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed, for example, the cancellation of a given leg."
+ },
+ "SwitchOrderCancellationRequestV05.SwitchRule": {
+  "why": "a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message",
+  "text": "The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed, for example, the cancellation of a given leg."
+ },
+ "SwitchOrderConfirmation1.MultipleSwitchExecutionRule": {
+  "why": "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.",
+  "text": "If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails may only be present once."
+ },
+ "SwitchOrderConfirmationAmendmentV01.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SwitchOrderConfirmationAmendmentV01.MultipleSwitchExecutionRule": {
+  "why": "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.",
+  "text": "If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails may only be present once."
+ },
+ "SwitchOrderConfirmationCancellationInstructionV01.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderConfirmationDetails/SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN if present."
+ },
+ "SwitchOrderConfirmationV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SwitchOrderConfirmationV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SwitchOrderConfirmationV03.MultipleSwitchExecutionRule": {
+  "why": "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.",
+  "text": "If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails may only be present once."
+ },
+ "SwitchOrderConfirmationV04.MultipleSwitchExecutionRule": {
+  "why": "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.",
+  "text": "If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails must only be present once."
+ },
+ "SwitchOrderConfirmationV05.MultipleSwitchExecutionRule": {
+  "why": "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.",
+  "text": "If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails must only be present once."
+ },
+ "SwitchOrderInstruction2.MultipleSwitchOrderRule": {
+  "why": "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.",
+  "text": "If SwitchOrderDetails is present more than once, then SwitchOrderDetails/RedemptionLegDetails and SwitchOrderDetails/SubscriptionLegDetails may only be present once."
+ },
+ "SwitchOrderV02.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SwitchOrderV03.AccountIdentificationRule": {
+  "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
+  "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchOrderDetails/InvestmentAccountDetails must be UNKNOWN."
+ },
+ "SwitchOrderV03.MultipleSwitchOrderRule": {
+  "why": "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.",
+  "text": "If SwitchOrderDetails is present more than once, then SwitchOrderDetails/RedemptionLegDetails and SwitchOrderDetails/SubscriptionLegDetails may only be present once."
+ },
+ "SwitchOrderV04.MultipleSwitchOrderRule": {
+  "why": "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.",
+  "text": "If SwitchOrderDetails is present more than once, then SwitchOrderDetails/RedemptionLegDetails and SwitchOrderDetails/SubscriptionLegDetails must only be present once."
+ },
+ "SwitchOrderV05.MultipleSwitchOrderRule": {
+  "why": "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.",
+  "text": "If SwitchOrderDetails is present more than once, then SwitchOrderDetails/RedemptionLegDetails and SwitchOrderDetails/SubscriptionLegDetails must only be present once."
+ },
+ "TotalFeesAndTaxes40.NonStandardsSLAReferenceRule": {
+  "why": "Checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+  "text": "For each value of IndividualFee/Type, NonStandardSLAReference may only be present once."
+ },
+ "TotalFeesAndTaxes42.NonStandardsSLAReferenceRule": {
+  "why": "Checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+  "text": "For each value of IndividualFee/Type, NonStandardSLAReference may only be present once."
+ },
+ "TotalFeesAndTaxes44.NonStandardSLAReferenceRule": {
+  "why": "Checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+  "text": "For each value of IndividualFee/Type, NonStandardSLAReference may only be present once."
+ },
+ "TotalFeesAndTaxes45.NonStandardsSLAReferenceRule": {
+  "why": "Checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+  "text": "For each value of IndividualFee/Type, NonStandardSLAReference may only be present once."
  },
  "TotalNumber1.CurrentInstructionNumberRule": {
   "why": "whether the sender wants to indicate a link is not in the message data (and on the choice NumberCount1Choice the chosen variant is that indication)",

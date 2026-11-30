@@ -1,0 +1,5 @@
+{
+ "rule": "OrderReferenceRule",
+ "text": "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.",
+ "known_issue": "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated"
+}

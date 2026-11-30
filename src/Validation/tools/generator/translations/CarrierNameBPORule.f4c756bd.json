@@ -1,0 +1,7 @@
+{
+ "rule": "CarrierNameBPORule",
+ "text": "At least one of AirCarrierName / SeaCarrierName / RoadCarrierName / RailCarrierName must be present if PaymentObligation (BPO) is used in this transaction.",
+ "reading": "",
+ "known_issue": "the condition (PaymentObligation (BPO) is used in this transaction) is about the transaction and the other messages, not in this message; the text also names AirCarrierName, SeaCarrierName, RoadCarrierName and RailCarrierName, which are not elements of the type",
+ "rules": []
+}

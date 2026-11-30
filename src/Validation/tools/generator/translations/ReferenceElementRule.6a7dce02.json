@@ -1,0 +1,26 @@
+{
+ "rule": "ReferenceElementRule",
+ "text": "One of the elements (Reference, RelatedReference, OrderReference) must be present.",
+ "reading": "at least one of the 3 elements named is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Reference"
+     ],
+     [
+      "Presence",
+      "/RelatedReference"
+     ],
+     [
+      "Presence",
+      "/OrderReference"
+     ]
+    ]
+   }
+  }
+ ]
+}
