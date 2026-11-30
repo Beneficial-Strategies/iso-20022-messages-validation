@@ -1,0 +1,7 @@
+{
+ "rule": "ValueRule",
+ "text": "If TypeOfPriceCode is not MRKT, then Value may not be expressed with UnknownIndicator.",
+ "reading": "",
+ "known_issue": "the text names the element 'TypeOfPriceCode', which the type (PriceInformation30) does not have (it has Type, a choice): a defect of the specification, not guessed",
+ "rules": []
+}

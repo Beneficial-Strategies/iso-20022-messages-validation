@@ -1,0 +1,28 @@
+{
+ "rule": "ActivityIndicatorYesRule",
+ "text": "If ActivityIndicator is equal to Yes (true or 1) then Transactions must be present.",
+ "reading": "if ReportGeneralDetails/ActivityIndicator is true, Transactions is present (the text names ActivityIndicator without its parent)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Transactions"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/ActivityIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "ShortLongDefaultRule",
+ "text": "If Shortlong is absent, then the default is long, that is, balance is positive.",
+ "reading": "",
+ "known_issue": "gives the meaning of an absent 'Shortlong' (a default of long, balance positive), but the element of the type is ShortLongIndicator and it is mandatory (1..1), so the case cannot occur: a defect of the specification, not guessed",
+ "rules": []
+}

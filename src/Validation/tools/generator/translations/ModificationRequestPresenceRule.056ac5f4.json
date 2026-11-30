@@ -1,0 +1,7 @@
+{
+ "rule": "ModificationRequestPresenceRule",
+ "text": "At least one securities settlement conditions modification request type must be present.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "The text does not say which members are the 'modification request types' (the type mixes request types with references and settings): a specification defect, no reading is guessed"
+}

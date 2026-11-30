@@ -1,0 +1,7 @@
+{
+ "rule": "AllegementStatusRule",
+ "text": "Unless bilaterally agreed between the Sender and Receiver, if AllegementDetails/Status is present, then the statement must be a delta statement (StatementGeneralDetails/UpdateType: Delta). In a complete statement (StatementGeneralDetails/UpdateType: Complete), a removed or cancelled Status (AllegementDetails/Status) must not be reported.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "The rule is conditional on a bilateral agreement, and what makes a status a removed or cancelled one (a meaning of the Status value) is not stated as a value: no reading is guessed, so the rule is not checked"
+}

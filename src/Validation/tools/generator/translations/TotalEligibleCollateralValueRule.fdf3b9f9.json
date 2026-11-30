@@ -1,0 +1,7 @@
+{
+ "rule": "TotalEligibleCollateralValueRule",
+ "text": "Total eligible collateral value is only to be used in (I)CSD-participant communication or if bilaterally agreed between the sender and receiver.",
+ "reading": "",
+ "known_issue": "usage guidance: whether the communication is (I)CSD-participant, or bilaterally agreed, is not in the message data",
+ "rules": []
+}

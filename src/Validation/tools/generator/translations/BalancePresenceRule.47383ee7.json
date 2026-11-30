@@ -1,0 +1,49 @@
+{
+ "rule": "BalancePresenceRule",
+ "text": "If ReportGeneralDetails/ActivityIndicator is TRUE (Yes), then Balances must be present. If ReportGeneralDetails/ActivityIndicator is FALSE (No), then Balances must be absent.",
+ "reading": "if ReportGeneralDetails/ActivityIndicator is true, Balances is present; if false, Balances is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Balances"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/ActivityIndicator",
+      "true"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/Balances"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/ActivityIndicator",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

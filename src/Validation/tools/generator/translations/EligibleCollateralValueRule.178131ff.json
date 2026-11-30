@@ -1,0 +1,7 @@
+{
+ "rule": "EligibleCollateralValueRule",
+ "text": "EligibleCollateralValue is only to be used in (I)CSD-participant communication or if bilaterally agreed between the sender and receiver.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Guideline on who may use the element ((I)CSD-participant communication or bilaterally agreed): the kind of communication is not in the message data"
+}

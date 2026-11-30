@@ -1,0 +1,7 @@
+{
+ "rule": "ReportIdentificationRule",
+ "text": "If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc.",
+ "reading": "",
+ "known_issue": "the same on all pages and different from the reports sent before compare separate messages, and the type does not have the long number and UpdateType that a similar text names: not checkable on one message",
+ "rules": []
+}

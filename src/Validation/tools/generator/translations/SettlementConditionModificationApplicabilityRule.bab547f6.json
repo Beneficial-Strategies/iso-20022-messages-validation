@@ -1,0 +1,7 @@
+{
+ "rule": "SettlementConditionModificationApplicabilityRule",
+ "text": "All settlement condition modification request types do not apply to all account servicers.",
+ "reading": "",
+ "known_issue": "states that not every request type applies to every account servicer: a matter between the parties and not in the message data (and it names no element)",
+ "rules": []
+}

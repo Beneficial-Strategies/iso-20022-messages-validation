@@ -1,0 +1,7 @@
+{
+ "rule": "LateDeliveryDateRule",
+ "text": "If LateDeliveryDate is present then the transaction must be a pool trade that results from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Depends on the meaning of the transaction (a pool trade resulting from an original TBA), which is not in the message data; the closing sentence (a date after the settlement date) is a description of the element, not a condition of the rule"
+}
