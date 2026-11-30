@@ -134,7 +134,7 @@ def main():
             "known_issues_not_checkable": len(acct["known_issues"]),
             "pending_still_to_do": len(acct["pending"]),
             "guidelines": inst["guideline"],
-            "percent_implemented": round(100 * done / rules, 1),
+            "percent_implemented": (round(100 * done / rules, 1) if rules else 100.0),
         }
         if args.json:
             print(json.dumps({**out_scope, "members": structure}, indent=1))
@@ -154,7 +154,7 @@ def main():
         "rules": rules,
         "implemented": done,
         "not_yet": rules - done,
-        "percent_implemented": round(100 * done / rules, 1),
+        "percent_implemented": (round(100 * done / rules, 1) if rules else 100.0),
         "by_kind": {k: {"instances": v, "distinct": len(dist[k])} for k, v in inst.most_common()},
         "members": structure,
     }

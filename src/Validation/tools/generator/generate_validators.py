@@ -213,6 +213,8 @@ class Gen:
         props = self.m.ifaces.get(itype)
         if props is not None and name in props:
             return props[name]
+        if props is not None and name + "_" in props:
+            return props[name + "_"]
         v = self.variant(itype, name)
         if v is not None:
             return v
@@ -243,6 +245,8 @@ class Gen:
             return f"({cur} as BeneficialStrategies.Iso20022.Choices.{t.split('|')[1]})"
         if ctype.startswith("V|"):
             return f"{cur}?.Value?.{name}" if ctype.split("|")[2] else f"{cur}?.{name}"
+        if name not in (self.m.ifaces.get(ctype) or {}) and name + "_" in (self.m.ifaces.get(ctype) or {}):
+            name += "_"  # see emit_type: the model's escape of a member named like its type
         return f"{cur}?.{name}"
 
     def unwrap(self, e, t):
@@ -562,6 +566,8 @@ def emit_type(g, e, report):
 
     for c in elems:
         mem = c["name"]
+        if mem not in props and mem + "_" in props:
+            mem += "_"  # the model escapes a member that has the name of its own type with a trailing underscore (SignatureChoice_)
         if mem not in props:
             mism.append(f"{name}.{mem}: in the spec, not on the interface")
             continue

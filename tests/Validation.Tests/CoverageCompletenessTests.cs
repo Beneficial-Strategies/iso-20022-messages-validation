@@ -91,7 +91,7 @@ public class CoverageCompletenessTests
     /// The business areas whose coverage is derived from the model, not listed: every message of the area, in every version the model
     /// has, must be fully supported. A message a snapshot sync adds to the model fails the test below until its validator is generated.
     /// </summary>
-    public static readonly string[] AreasDerivedFromTheModel = ["admi", "camt", "head", "pacs", "pain", "remt", "trck"];
+    public static readonly string[] AreasDerivedFromTheModel = ["admi", "caam", "camt", "catp", "head", "pacs", "pain", "remt", "trck"];
 
     /// <summary>
     /// The messages of <see cref="AreasDerivedFromTheModel"/> that are not yet fully supported, as <c>area.IMessageName</c>. It can only

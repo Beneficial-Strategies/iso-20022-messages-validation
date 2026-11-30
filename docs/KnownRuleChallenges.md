@@ -7,10 +7,10 @@ per group of rules with the same profile.
 The numbers are produced by `src/Validation/tools/generator/rule_coverage.py` from the specification as the ISO 20022 MCP server
 serves it (snapshot of 2026-09-04). Run it again before a release; do not edit the numbers by hand.
 
-## Scope of the first release: admi, camt, head, pacs, pain, remt and trck
+## Scope of the first release: admi, caam, camt, catp, head, pacs, pain, remt and trck
 
-Every message of the business areas `admi`, `camt`, `head`, `pacs`, `pain`, `remt` and `trck`, in every version the model has (15, 367, 5, 98, 116, 10 and 6 message definitions, 617 in all),
-and every component and choice they reach: **3,044 types**. The rest of the standard follows.
+Every message of the business areas `admi`, `caam`, `camt`, `catp`, `head`, `pacs`, `pain`, `remt` and `trck`, in every version the model has (15, 40, 367, 44, 5, 98, 116, 10 and 6 message definitions, 701 in all),
+and every component and choice they reach: **3,581 types**. The rest of the standard follows.
 
 ## What is counted
 
@@ -42,7 +42,7 @@ script says 50.6% are implemented so far.
 
 ## The sentence for the release
 
-> Of the **3,788** rules specified in the standard for payments, cash management and administration (admi, camt, head, pacs, pain, remt and trck), **283** cannot easily be implemented because of
+> Of the **3,788** rules specified in the standard for payments, cash management and administration (admi, caam, camt, catp, head, pacs, pain, remt and trck), **283** cannot easily be implemented because of
 > interpretive or derivative challenges. This represents **7.5%** of the rules. The type system enforces a further 6,893 members
 > (the formats, lengths and code sets of the standard), and 538 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
@@ -59,7 +59,7 @@ this file, and as a comment in the validator.
 A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 118 of the 120 distinct readings, 3,139 cases, run against the generated validators, none differs), and
 when it is doubtful moved here and relaxed, not kept as an error.
 
-## The known issues of admi, camt, head, pacs, pain, remt and trck (283)
+## The known issues of admi, caam, camt, catp, head, pacs, pain, remt and trck (283)
 
 | Rule | Where | Why it cannot be checked |
 |---|---:|---|
