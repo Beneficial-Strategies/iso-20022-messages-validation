@@ -2,10 +2,18 @@
 
 # Rules of the specification that no validator checks
 
-1,644 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+3,589 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
+
+## CoexistenceIdentificationRule (267)
+
+> During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+
+Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+
+Types: `AdditionalInformation3`, `AdditionalInformation7`, `AdditionalInformation9`, `AdditionalParameters10`, `AdditionalParameters12`, `AdditionalParameters14`, `AdditionalParameters17`, `AdditionalParameters18`, `AdditionalParameters2`, `AdditionalParameters3`, `AdditionalParameters4`, `AdditionalParameters8`, `GenericDocumentIdentification1`, `Identification1`, `Identification11`, `Identification2`, `Identification6`, `Identification7`, `IntraPositionDetails19`, `IntraPositionDetails4`, `IntraPositionDetails9`, `IntraPositionMovementConfirmationV01`, `IntraPositionMovementConfirmationV02`, `IntraPositionMovementConfirmationV03`, `IntraPositionMovementConfirmationV04`, `IntraPositionMovementInstructionV01`, `IntraPositionMovementInstructionV02`, `IntraPositionMovementInstructionV03`, `IntraPositionMovementPostingReportV01`, `IntraPositionMovementPostingReportV02`, `IntraPositionMovementPostingReportV03`, `IntraPositionMovementPostingReportV04`, `IntraPositionMovementStatusAdviceV01`, `IntraPositionMovementStatusAdviceV02`, `IntraPositionMovementStatusAdviceV03`, `PartyIdentification2`, `PartyIdentification36`, `PartyIdentification46`, `PartyIdentification48`, `PartyIdentificationAndAccount1`, `PartyIdentificationAndAccount16`, `PartyIdentificationAndAccount19`, `PartyIdentificationAndAccount21`, `PartyIdentificationAndAccount35`, `PartyIdentificationAndAccount36`, `PartyIdentificationAndAccount37`, `PartyIdentificationAndAccount40`, `PartyIdentificationAndAccount41`, `PartyIdentificationAndAccount42`, `PartyIdentificationAndAccount43`, `PartyIdentificationAndAccount44`, `PartyIdentificationAndAccount45`, `PartyIdentificationAndAccount46`, `PartyIdentificationAndAccount47`, `PartyIdentificationAndAccount81`, `PartyIdentificationAndAccount86`, `PortfolioTransferNotificationV01`, `PortfolioTransferNotificationV02`, `PortfolioTransferNotificationV03`, `References1`, `References16`, `References7`, `References9`, `RegistrationParameters1`, `SecuritiesBalanceAccountingReportV03`, `SecuritiesBalanceAccountingReportV04`, `SecuritiesBalanceAccountingReportV05`, `SecuritiesBalanceAccountingReportV06`, `SecuritiesBalanceAccountingReportV07`, `SecuritiesBalanceAccountingReportV08`, `SecuritiesBalanceCustodyReportV03`, `SecuritiesBalanceCustodyReportV04`, `SecuritiesBalanceCustodyReportV05`, `SecuritiesBalanceCustodyReportV06`, `SecuritiesBalanceCustodyReportV07`, `SecuritiesBalanceCustodyReportV08`, `SecuritiesFinancingConfirmationV01`, `SecuritiesFinancingConfirmationV02`, `SecuritiesFinancingConfirmationV03`, `SecuritiesFinancingConfirmationV04`, `SecuritiesFinancingConfirmationV05`, `SecuritiesFinancingInstructionV01`, `SecuritiesFinancingInstructionV02`, `SecuritiesFinancingInstructionV03`, `SecuritiesFinancingInstructionV04`, `SecuritiesFinancingInstructionV05`, `SecuritiesFinancingModificationInstructionV01`, `SecuritiesFinancingModificationInstructionV02`, `SecuritiesFinancingModificationInstructionV03`, `SecuritiesFinancingModificationInstructionV04`, `SecuritiesFinancingStatusAdviceV01`, `SecuritiesFinancingStatusAdviceV02`, `SecuritiesFinancingStatusAdviceV03`, `SecuritiesFinancingStatusAdviceV04`, `SecuritiesFinancingStatusAdviceV05`, `SecuritiesFinancingTransactionDetails1`, `SecuritiesFinancingTransactionDetails11`, `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactionDetails19`, `SecuritiesFinancingTransactionDetails2`, `SecuritiesFinancingTransactionDetails21`, `SecuritiesFinancingTransactionDetails24`, `SecuritiesFinancingTransactionDetails3`, `SecuritiesFinancingTransactionDetails7`, `SecuritiesFinancingTransactionDetails8`, `SecuritiesMessageCancellationAdviceV01`, `SecuritiesMessageCancellationAdviceV02`, `SecuritiesMessageCancellationAdviceV03`, `SecuritiesMessageCancellationAdviceV04`, `SecuritiesSettlementAllegementRemovalAdviceV01`, `SecuritiesSettlementAllegementRemovalAdviceV02`, `SecuritiesSettlementAllegementRemovalAdviceV03`, `SecuritiesSettlementConditionModificationStatusAdviceV01`, `SecuritiesSettlementConditionModificationStatusAdviceV02`, `SecuritiesSettlementConditionModificationStatusAdviceV03`, `SecuritiesSettlementConditionModificationStatusAdviceV04`, `SecuritiesSettlementConditionModificationStatusAdviceV05`, `SecuritiesSettlementConditionModificationStatusAdviceV06`, `SecuritiesSettlementConditionsModificationRequestV01`, `SecuritiesSettlementConditionsModificationRequestV02`, `SecuritiesSettlementConditionsModificationRequestV03`, `SecuritiesSettlementConditionsModificationRequestV04`, `SecuritiesSettlementConditionsModificationRequestV05`, `SecuritiesSettlementTransactionAllegementNotificationV01`, `SecuritiesSettlementTransactionAllegementNotificationV02`, `SecuritiesSettlementTransactionAllegementNotificationV03`, `SecuritiesSettlementTransactionAllegementNotificationV04`, `SecuritiesSettlementTransactionAllegementReportV01`, `SecuritiesSettlementTransactionAllegementReportV02`, `SecuritiesSettlementTransactionAllegementReportV03`, `SecuritiesSettlementTransactionAllegementReportV04`, `SecuritiesSettlementTransactionAuditTrailReportV01`, `SecuritiesSettlementTransactionAuditTrailReportV02`, `SecuritiesSettlementTransactionConfirmationV01`, `SecuritiesSettlementTransactionConfirmationV02`, `SecuritiesSettlementTransactionConfirmationV03`, `SecuritiesSettlementTransactionConfirmationV04`, `SecuritiesSettlementTransactionConfirmationV05`, `SecuritiesSettlementTransactionGenerationNotificationV01`, `SecuritiesSettlementTransactionGenerationNotificationV02`, `SecuritiesSettlementTransactionGenerationNotificationV03`, `SecuritiesSettlementTransactionGenerationNotificationV04`, `SecuritiesSettlementTransactionGenerationNotificationV05`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionReversalAdviceV01`, `SecuritiesSettlementTransactionReversalAdviceV02`, `SecuritiesSettlementTransactionReversalAdviceV03`, `SecuritiesSettlementTransactionReversalAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV01`, `SecuritiesSettlementTransactionStatusAdviceV02`, `SecuritiesSettlementTransactionStatusAdviceV03`, `SecuritiesSettlementTransactionStatusAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV05`, `SecuritiesSettlementTransactionStatusAdviceV06`, `SecuritiesStatementQueryV01`, `SecuritiesStatementQueryV02`, `SecuritiesStatementQueryV03`, `SecuritiesStatementQueryV04`, `SecuritiesStatementQueryV05`, `SecuritiesStatusOrStatementQueryStatusAdviceV01`, `SecuritiesStatusOrStatementQueryStatusAdviceV02`, `SecuritiesStatusOrStatementQueryStatusAdviceV03`, `SecuritiesTradeDetails1`, `SecuritiesTradeDetails17`, `SecuritiesTradeDetails18`, `SecuritiesTradeDetails19`, `SecuritiesTradeDetails2`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails24`, `SecuritiesTradeDetails25`, `SecuritiesTradeDetails26`, `SecuritiesTradeDetails31`, `SecuritiesTradeDetails32`, `SecuritiesTradeDetails33`, `SecuritiesTradeDetails34`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails36`, `SecuritiesTradeDetails4`, `SecuritiesTradeDetails7`, `SecuritiesTradeDetails8`, `SecuritiesTransactionCancellationRequestStatusAdviceV01`, `SecuritiesTransactionCancellationRequestStatusAdviceV02`, `SecuritiesTransactionCancellationRequestStatusAdviceV03`, `SecuritiesTransactionCancellationRequestStatusAdviceV04`, `SecuritiesTransactionCancellationRequestV01`, `SecuritiesTransactionCancellationRequestV02`, `SecuritiesTransactionCancellationRequestV03`, `SecuritiesTransactionCancellationRequestV04`, `SecuritiesTransactionPendingReportV01`, `SecuritiesTransactionPendingReportV02`, `SecuritiesTransactionPendingReportV03`, `SecuritiesTransactionPendingReportV04`, `SecuritiesTransactionPendingReportV05`, `SecuritiesTransactionPendingReportV06`, `SecuritiesTransactionPostingReportV01`, `SecuritiesTransactionPostingReportV02`, `SecuritiesTransactionPostingReportV03`, `SecuritiesTransactionPostingReportV04`, `SecuritiesTransactionPostingReportV05`, `SecuritiesTransactionStatusQueryV01`, `SecuritiesTransactionStatusQueryV02`, `SecuritiesTransactionStatusQueryV03`, `SettlementTypeAndAdditionalParameters1`, `SettlementTypeAndAdditionalParameters2`, `SettlementTypeAndAdditionalParameters5`, `SettlementTypeAndAdditionalParameters6`, `SettlementTypeAndAdditionalParameters9`, `SettlementTypeAndIdentification1`, `SettlementTypeAndIdentification10`, `SettlementTypeAndIdentification13`, `SettlementTypeAndIdentification15`, `SettlementTypeAndIdentification3`, `SettlementTypeAndIdentification4`, `SettlementTypeAndIdentification9`, `Statement11`, `Statement14`, `Statement15`, `Statement17`, `Statement19`, `Transaction12`, `Transaction13`, `Transaction14`, `Transaction18`, `Transaction19`, `Transaction20`, `Transaction27`, `Transaction28`, `Transaction29`, `Transaction34`, `Transaction35`, `Transaction36`, `Transaction40`, `Transaction41`, `Transaction6`, `Transaction7`, `Transaction8`, `TransactionAndDocumentIdentification1`, `TransactionDetails11`, `TransactionDetails12`, `TransactionDetails13`, `TransactionDetails22`, `TransactionDetails36`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails61`, `TransactionDetails70`, `TransactionIdentification2`, `TransactionIdentifications1`, `TransactionIdentifications10`, `TransactionIdentifications11`, `TransactionIdentifications15`, `TransactionIdentifications16`, `TransactionIdentifications17`, `TransactionIdentifications18`, `TransactionIdentifications2`, `TransactionIdentifications25`, `TransactionIdentifications3`, `TransactionIdentifications4`, `TransactionIdentifications9`, `TransactionTypeAndAdditionalParameters1`, `TransactionTypeAndAdditionalParameters2`, `TransactionTypeAndAdditionalParameters3`, `TransactionTypeAndAdditionalParameters7`
 
 ## SupplementaryDataRule (234)
 
@@ -15,53 +23,157 @@ Not checked because whether the information is about a transaction is a matter o
 
 Types: `BankToCustomerAccountReportV04`, `BankToCustomerAccountReportV05`, `BankToCustomerAccountReportV06`, `BankToCustomerAccountReportV07`, `BankToCustomerAccountReportV08`, `BankToCustomerAccountReportV09`, `BankToCustomerAccountReportV10`, `BankToCustomerAccountReportV11`, `BankToCustomerAccountReportV12`, `BankToCustomerAccountReportV13`, `BankToCustomerAccountReportV14`, `BankToCustomerDebitCreditNotificationV04`, `BankToCustomerDebitCreditNotificationV05`, `BankToCustomerDebitCreditNotificationV06`, `BankToCustomerDebitCreditNotificationV07`, `BankToCustomerDebitCreditNotificationV08`, `BankToCustomerDebitCreditNotificationV09`, `BankToCustomerDebitCreditNotificationV10`, `BankToCustomerDebitCreditNotificationV11`, `BankToCustomerDebitCreditNotificationV12`, `BankToCustomerDebitCreditNotificationV13`, `BankToCustomerDebitCreditNotificationV14`, `BankToCustomerStatementV04`, `BankToCustomerStatementV05`, `BankToCustomerStatementV06`, `BankToCustomerStatementV07`, `BankToCustomerStatementV08`, `BankToCustomerStatementV09`, `BankToCustomerStatementV10`, `BankToCustomerStatementV11`, `BankToCustomerStatementV12`, `BankToCustomerStatementV13`, `BankToCustomerStatementV14`, `CreditorPaymentActivationRequestStatusReportV03`, `CreditorPaymentActivationRequestStatusReportV04`, `CreditorPaymentActivationRequestStatusReportV05`, `CreditorPaymentActivationRequestStatusReportV06`, `CreditorPaymentActivationRequestStatusReportV07`, `CreditorPaymentActivationRequestStatusReportV08`, `CreditorPaymentActivationRequestStatusReportV09`, `CreditorPaymentActivationRequestStatusReportV10`, `CreditorPaymentActivationRequestStatusReportV11`, `CreditorPaymentActivationRequestStatusReportV12`, `CreditorPaymentActivationRequestV03`, `CreditorPaymentActivationRequestV04`, `CreditorPaymentActivationRequestV05`, `CreditorPaymentActivationRequestV06`, `CreditorPaymentActivationRequestV07`, `CreditorPaymentActivationRequestV08`, `CreditorPaymentActivationRequestV09`, `CreditorPaymentActivationRequestV10`, `CreditorPaymentActivationRequestV11`, `CreditorPaymentActivationRequestV12`, `CustomerCreditTransferInitiationV05`, `CustomerCreditTransferInitiationV06`, `CustomerCreditTransferInitiationV07`, `CustomerCreditTransferInitiationV08`, `CustomerCreditTransferInitiationV09`, `CustomerCreditTransferInitiationV10`, `CustomerCreditTransferInitiationV11`, `CustomerCreditTransferInitiationV12`, `CustomerCreditTransferInitiationV13`, `CustomerDirectDebitInitiationV04`, `CustomerDirectDebitInitiationV05`, `CustomerDirectDebitInitiationV06`, `CustomerDirectDebitInitiationV07`, `CustomerDirectDebitInitiationV08`, `CustomerDirectDebitInitiationV09`, `CustomerDirectDebitInitiationV10`, `CustomerDirectDebitInitiationV11`, `CustomerDirectDebitInitiationV12`, `CustomerPaymentCancellationRequestV03`, `CustomerPaymentCancellationRequestV04`, `CustomerPaymentCancellationRequestV05`, `CustomerPaymentCancellationRequestV06`, `CustomerPaymentCancellationRequestV07`, `CustomerPaymentCancellationRequestV08`, `CustomerPaymentCancellationRequestV09`, `CustomerPaymentCancellationRequestV10`, `CustomerPaymentCancellationRequestV11`, `CustomerPaymentCancellationRequestV12`, `CustomerPaymentCancellationRequestV13`, `CustomerPaymentReversalV04`, `CustomerPaymentReversalV05`, `CustomerPaymentReversalV06`, `CustomerPaymentReversalV07`, `CustomerPaymentReversalV08`, `CustomerPaymentReversalV09`, `CustomerPaymentReversalV10`, `CustomerPaymentReversalV11`, `CustomerPaymentReversalV12`, `CustomerPaymentReversalV13`, `CustomerPaymentStatusReportV05`, `CustomerPaymentStatusReportV06`, `CustomerPaymentStatusReportV07`, `CustomerPaymentStatusReportV08`, `CustomerPaymentStatusReportV09`, `CustomerPaymentStatusReportV10`, `CustomerPaymentStatusReportV11`, `CustomerPaymentStatusReportV12`, `CustomerPaymentStatusReportV13`, `CustomerPaymentStatusReportV14`, `CustomerPaymentStatusReportV15`, `FIToFICustomerCreditTransferV04`, `FIToFICustomerCreditTransferV05`, `FIToFICustomerCreditTransferV06`, `FIToFICustomerCreditTransferV07`, `FIToFICustomerCreditTransferV08`, `FIToFICustomerCreditTransferV09`, `FIToFICustomerCreditTransferV10`, `FIToFICustomerCreditTransferV11`, `FIToFICustomerCreditTransferV12`, `FIToFICustomerCreditTransferV13`, `FIToFICustomerCreditTransferV14`, `FIToFICustomerDirectDebitV04`, `FIToFICustomerDirectDebitV05`, `FIToFICustomerDirectDebitV06`, `FIToFICustomerDirectDebitV07`, `FIToFICustomerDirectDebitV08`, `FIToFICustomerDirectDebitV09`, `FIToFICustomerDirectDebitV10`, `FIToFICustomerDirectDebitV11`, `FIToFICustomerDirectDebitV12`, `FIToFIPaymentCancellationRequestV03`, `FIToFIPaymentCancellationRequestV04`, `FIToFIPaymentCancellationRequestV05`, `FIToFIPaymentCancellationRequestV06`, `FIToFIPaymentCancellationRequestV07`, `FIToFIPaymentCancellationRequestV08`, `FIToFIPaymentCancellationRequestV09`, `FIToFIPaymentCancellationRequestV10`, `FIToFIPaymentCancellationRequestV11`, `FIToFIPaymentCancellationRequestV12`, `FIToFIPaymentReversalV04`, `FIToFIPaymentReversalV05`, `FIToFIPaymentReversalV06`, `FIToFIPaymentReversalV07`, `FIToFIPaymentReversalV08`, `FIToFIPaymentReversalV09`, `FIToFIPaymentReversalV10`, `FIToFIPaymentReversalV11`, `FIToFIPaymentReversalV12`, `FIToFIPaymentReversalV13`, `FIToFIPaymentReversalV14`, `FIToFIPaymentStatusReportV05`, `FIToFIPaymentStatusReportV06`, `FIToFIPaymentStatusReportV07`, `FIToFIPaymentStatusReportV08`, `FIToFIPaymentStatusReportV09`, `FIToFIPaymentStatusReportV10`, `FIToFIPaymentStatusReportV11`, `FIToFIPaymentStatusReportV12`, `FIToFIPaymentStatusReportV13`, `FIToFIPaymentStatusReportV14`, `FIToFIPaymentStatusReportV15`, `FIToFIPaymentStatusReportV16`, `FIToFIPaymentStatusRequestV01`, `FIToFIPaymentStatusRequestV02`, `FIToFIPaymentStatusRequestV03`, `FIToFIPaymentStatusRequestV04`, `FIToFIPaymentStatusRequestV05`, `FIToFIPaymentStatusRequestV06`, `FIToFIPaymentStatusRequestV07`, `FinancialInstitutionCreditTransferV04`, `FinancialInstitutionCreditTransferV05`, `FinancialInstitutionCreditTransferV06`, `FinancialInstitutionCreditTransferV07`, `FinancialInstitutionCreditTransferV08`, `FinancialInstitutionCreditTransferV09`, `FinancialInstitutionCreditTransferV10`, `FinancialInstitutionCreditTransferV11`, `FinancialInstitutionCreditTransferV12`, `FinancialInstitutionCreditTransferV13`, `FinancialInstitutionDirectDebitV02`, `FinancialInstitutionDirectDebitV03`, `FinancialInstitutionDirectDebitV04`, `FinancialInstitutionDirectDebitV05`, `FinancialInstitutionDirectDebitV06`, `MandateAcceptanceReportV03`, `MandateAcceptanceReportV04`, `MandateAcceptanceReportV05`, `MandateAcceptanceReportV06`, `MandateAcceptanceReportV07`, `MandateAcceptanceReportV08`, `MandateAmendmentRequestV03`, `MandateAmendmentRequestV04`, `MandateAmendmentRequestV05`, `MandateAmendmentRequestV06`, `MandateAmendmentRequestV07`, `MandateAmendmentRequestV08`, `MandateCancellationRequestV03`, `MandateCancellationRequestV04`, `MandateCancellationRequestV05`, `MandateCancellationRequestV06`, `MandateCancellationRequestV07`, `MandateCancellationRequestV08`, `MandateCopyRequestV01`, `MandateCopyRequestV02`, `MandateCopyRequestV03`, `MandateCopyRequestV04`, `MandateInitiationRequestV03`, `MandateInitiationRequestV04`, `MandateInitiationRequestV05`, `MandateInitiationRequestV06`, `MandateInitiationRequestV07`, `MandateInitiationRequestV08`, `MandateSuspensionRequestV01`, `MandateSuspensionRequestV02`, `MandateSuspensionRequestV03`, `MandateSuspensionRequestV04`, `PaymentReturnV04`, `PaymentReturnV05`, `PaymentReturnV06`, `PaymentReturnV07`, `PaymentReturnV08`, `PaymentReturnV09`, `PaymentReturnV10`, `PaymentReturnV11`, `PaymentReturnV12`, `PaymentReturnV13`, `PaymentReturnV14`, `PaymentReturnV15`, `RequestToPayCreditorEnrolmentAmendmentRequestV01`, `RequestToPayCreditorEnrolmentAmendmentRequestV02`, `RequestToPayCreditorEnrolmentCancellationRequestV01`, `RequestToPayCreditorEnrolmentCancellationRequestV02`, `RequestToPayCreditorEnrolmentStatusReportV01`, `RequestToPayCreditorEnrolmentStatusReportV02`, `RequestToPayDebtorActivationAmendmentRequestV01`, `RequestToPayDebtorActivationAmendmentRequestV02`, `RequestToPayDebtorActivationCancellationRequestV01`, `RequestToPayDebtorActivationCancellationRequestV02`, `RequestToPayDebtorActivationStatusReportV01`, `RequestToPayDebtorActivationStatusReportV02`
 
-## CoexistenceIdentificationRule (100)
-
-> During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
-
-Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-
-Types: `AdditionalParameters10`, `AdditionalParameters3`, `AdditionalParameters8`, `Identification1`, `IntraPositionDetails19`, `IntraPositionDetails4`, `IntraPositionDetails9`, `IntraPositionMovementConfirmationV01`, `IntraPositionMovementConfirmationV02`, `IntraPositionMovementConfirmationV03`, `IntraPositionMovementConfirmationV04`, `IntraPositionMovementInstructionV01`, `IntraPositionMovementInstructionV02`, `IntraPositionMovementInstructionV03`, `IntraPositionMovementPostingReportV01`, `IntraPositionMovementPostingReportV02`, `IntraPositionMovementPostingReportV03`, `IntraPositionMovementPostingReportV04`, `IntraPositionMovementStatusAdviceV01`, `IntraPositionMovementStatusAdviceV02`, `IntraPositionMovementStatusAdviceV03`, `PartyIdentification2`, `PartyIdentification36`, `PartyIdentification46`, `PartyIdentification48`, `PartyIdentificationAndAccount1`, `PartyIdentificationAndAccount16`, `PartyIdentificationAndAccount42`, `PartyIdentificationAndAccount44`, `SecuritiesBalanceAccountingReportV03`, `SecuritiesBalanceAccountingReportV04`, `SecuritiesBalanceAccountingReportV05`, `SecuritiesBalanceAccountingReportV06`, `SecuritiesBalanceAccountingReportV07`, `SecuritiesBalanceAccountingReportV08`, `SecuritiesBalanceCustodyReportV03`, `SecuritiesBalanceCustodyReportV04`, `SecuritiesBalanceCustodyReportV05`, `SecuritiesBalanceCustodyReportV06`, `SecuritiesBalanceCustodyReportV07`, `SecuritiesBalanceCustodyReportV08`, `SecuritiesFinancingTransactionDetails1`, `SecuritiesFinancingTransactionDetails7`, `SecuritiesMessageCancellationAdviceV01`, `SecuritiesMessageCancellationAdviceV02`, `SecuritiesMessageCancellationAdviceV03`, `SecuritiesMessageCancellationAdviceV04`, `SecuritiesSettlementTransactionAllegementReportV01`, `SecuritiesSettlementTransactionAllegementReportV02`, `SecuritiesSettlementTransactionAllegementReportV03`, `SecuritiesSettlementTransactionAllegementReportV04`, `SecuritiesSettlementTransactionAuditTrailReportV01`, `SecuritiesSettlementTransactionAuditTrailReportV02`, `SecuritiesStatementQueryV01`, `SecuritiesStatementQueryV02`, `SecuritiesStatementQueryV03`, `SecuritiesStatementQueryV04`, `SecuritiesStatementQueryV05`, `SecuritiesTradeDetails17`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails4`, `SecuritiesTransactionPendingReportV01`, `SecuritiesTransactionPendingReportV02`, `SecuritiesTransactionPendingReportV03`, `SecuritiesTransactionPendingReportV04`, `SecuritiesTransactionPendingReportV05`, `SecuritiesTransactionPendingReportV06`, `SecuritiesTransactionPostingReportV01`, `SecuritiesTransactionPostingReportV02`, `SecuritiesTransactionPostingReportV03`, `SecuritiesTransactionPostingReportV04`, `SecuritiesTransactionPostingReportV05`, `SettlementTypeAndIdentification13`, `Statement11`, `Statement14`, `Statement15`, `Statement17`, `Transaction12`, `Transaction13`, `Transaction14`, `Transaction18`, `Transaction19`, `Transaction20`, `Transaction27`, `Transaction28`, `Transaction29`, `Transaction34`, `Transaction35`, `Transaction36`, `Transaction40`, `Transaction41`, `Transaction6`, `Transaction7`, `Transaction8`, `TransactionAndDocumentIdentification1`, `TransactionDetails12`, `TransactionIdentifications10`, `TransactionIdentifications15`, `TransactionIdentifications3`
-
-## NoAccountOwnerTransactionIdentificationRule (82)
-
-> If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF.
-
-Not checked because whether a reference is available to the sender is not in the message data
-
-Types: `IntraBalanceMovement5`, `IntraBalanceMovement7`, `IntraBalancePending6`, `IntraBalancePosting6`, `IntraPositionMovement10`, `IntraPositionPending12`, `Transaction108`, `Transaction109`, `Transaction110`, `Transaction111`, `Transaction112`, `Transaction113`, `Transaction114`, `Transaction115`, `Transaction116`, `Transaction117`, `Transaction118`, `Transaction119`, `Transaction12`, `Transaction121`, `Transaction122`, `Transaction123`, `Transaction125`, `Transaction126`, `Transaction127`, `Transaction13`, `Transaction14`, `Transaction161`, `Transaction162`, `Transaction163`, `Transaction164`, `Transaction165`, `Transaction166`, `Transaction167`, `Transaction169`, `Transaction18`, `Transaction19`, `Transaction20`, `Transaction27`, `Transaction28`, `Transaction29`, `Transaction34`, `Transaction35`, `Transaction36`, `Transaction40`, `Transaction41`, `Transaction45`, `Transaction46`, `Transaction47`, `Transaction48`, `Transaction49`, `Transaction50`, `Transaction52`, `Transaction53`, `Transaction54`, `Transaction55`, `Transaction56`, `Transaction57`, `Transaction6`, `Transaction60`, `Transaction61`, `Transaction62`, `Transaction63`, `Transaction64`, `Transaction65`, `Transaction67`, `Transaction68`, `Transaction69`, `Transaction7`, `Transaction70`, `Transaction71`, `Transaction72`, `Transaction8`, `TransactionIdentifications10`, `TransactionIdentifications15`, `TransactionIdentifications24`, `TransactionIdentifications29`, `TransactionIdentifications3`, `TransactionIdentifications34`, `TransactionIdentifications54`, `TransactionIdentifications55`, `TransactionIdentifications56`
-
-## CoexistenceQuantityRule (56)
-
-> During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
-
-Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-
-Types: `AdditionalBalanceInformation11`, `AdditionalBalanceInformation5`, `AdditionalBalanceInformation6`, `AdditionalBalanceInformation9`, `Balance1`, `Balance4`, `FinancialInstrumentAttributes15`, `FinancialInstrumentAttributes20`, `FinancialInstrumentAttributes21`, `FinancialInstrumentAttributes35`, `FinancialInstrumentAttributes36`, `FinancialInstrumentAttributes4`, `FinancialInstrumentAttributes8`, `IntraPositionDetails1`, `IntraPositionDetails11`, `IntraPositionDetails12`, `IntraPositionDetails19`, `IntraPositionDetails2`, `IntraPositionDetails21`, `IntraPositionDetails22`, `IntraPositionDetails27`, `IntraPositionDetails4`, `IntraPositionDetails9`, `IntraPositionMovementDetails1`, `IntraPositionMovementDetails5`, `IntraPositionMovementDetails7`, `IntraPositionMovementDetails9`, `QuantityAndAccount14`, `QuantityAndAccount26`, `QuantityAndAccount8`, `QuantityBreakdown12`, `QuantityBreakdown13`, `QuantityBreakdown14`, `QuantityBreakdown15`, `QuantityBreakdown23`, `QuantityBreakdown24`, `QuantityBreakdown3`, `QuantityBreakdown4`, `QuantityBreakdown5`, `SubBalanceInformation11`, `SubBalanceInformation5`, `SubBalanceInformation6`, `SubBalanceInformation9`, `TransactionDetails24`, `TransactionDetails25`, `TransactionDetails26`, `TransactionDetails37`, `TransactionDetails39`, `TransactionDetails56`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails62`, `TransactionDetails63`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails8`
-
-## CoexistenceCharacterSetXRule (52)
-
-> During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
-
-Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-
-Types: `IntraPositionMovementConfirmationV01`, `IntraPositionMovementConfirmationV02`, `IntraPositionMovementConfirmationV03`, `IntraPositionMovementConfirmationV04`, `IntraPositionMovementInstructionV01`, `IntraPositionMovementInstructionV02`, `IntraPositionMovementInstructionV03`, `IntraPositionMovementPostingReportV01`, `IntraPositionMovementPostingReportV02`, `IntraPositionMovementPostingReportV03`, `IntraPositionMovementPostingReportV04`, `IntraPositionMovementStatusAdviceV01`, `IntraPositionMovementStatusAdviceV02`, `IntraPositionMovementStatusAdviceV03`, `SecuritiesBalanceAccountingReportV03`, `SecuritiesBalanceAccountingReportV04`, `SecuritiesBalanceAccountingReportV05`, `SecuritiesBalanceAccountingReportV06`, `SecuritiesBalanceAccountingReportV07`, `SecuritiesBalanceAccountingReportV08`, `SecuritiesBalanceCustodyReportV03`, `SecuritiesBalanceCustodyReportV04`, `SecuritiesBalanceCustodyReportV05`, `SecuritiesBalanceCustodyReportV06`, `SecuritiesBalanceCustodyReportV07`, `SecuritiesBalanceCustodyReportV08`, `SecuritiesMessageCancellationAdviceV01`, `SecuritiesMessageCancellationAdviceV02`, `SecuritiesMessageCancellationAdviceV03`, `SecuritiesMessageCancellationAdviceV04`, `SecuritiesSettlementTransactionAllegementReportV01`, `SecuritiesSettlementTransactionAllegementReportV02`, `SecuritiesSettlementTransactionAllegementReportV03`, `SecuritiesSettlementTransactionAllegementReportV04`, `SecuritiesSettlementTransactionAuditTrailReportV01`, `SecuritiesSettlementTransactionAuditTrailReportV02`, `SecuritiesStatementQueryV01`, `SecuritiesStatementQueryV02`, `SecuritiesStatementQueryV03`, `SecuritiesStatementQueryV04`, `SecuritiesStatementQueryV05`, `SecuritiesTransactionPendingReportV01`, `SecuritiesTransactionPendingReportV02`, `SecuritiesTransactionPendingReportV03`, `SecuritiesTransactionPendingReportV04`, `SecuritiesTransactionPendingReportV05`, `SecuritiesTransactionPendingReportV06`, `SecuritiesTransactionPostingReportV01`, `SecuritiesTransactionPostingReportV02`, `SecuritiesTransactionPostingReportV03`, `SecuritiesTransactionPostingReportV04`, `SecuritiesTransactionPostingReportV05`
-
-## CoexistenceAmountRule (51)
-
-> During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
-
-Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-
-Types: `AggregateBalanceInformation12`, `AggregateBalanceInformation13`, `AggregateBalanceInformation16`, `AggregateBalanceInformation17`, `AggregateBalanceInformation21`, `AggregateBalanceInformation22`, `AggregateBalanceInformation25`, `AggregateBalanceInformation26`, `AggregateBalanceInformation8`, `AggregateBalanceInformation9`, `AggregateBalancePerSafekeepingPlace11`, `AggregateBalancePerSafekeepingPlace12`, `AggregateBalancePerSafekeepingPlace15`, `AggregateBalancePerSafekeepingPlace16`, `AggregateBalancePerSafekeepingPlace20`, `AggregateBalancePerSafekeepingPlace21`, `AggregateBalancePerSafekeepingPlace24`, `AggregateBalancePerSafekeepingPlace25`, `AggregateBalancePerSafekeepingPlace7`, `AggregateBalancePerSafekeepingPlace8`, `AmountAndDirection2`, `AmountAndDirection22`, `AmountAndDirection23`, `AmountAndDirection4`, `AmountAndDirection8`, `AmountAndDirection9`, `ForeignExchangeTerms11`, `OtherAmounts3`, `OtherAmounts8`, `QuantityBreakdown14`, `QuantityBreakdown24`, `QuantityBreakdown4`, `SecuritiesFinancingTransactionDetails1`, `SecuritiesFinancingTransactionDetails7`, `SecuritiesTradeDetails17`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails4`, `TransactionDetails24`, `TransactionDetails25`, `TransactionDetails26`, `TransactionDetails37`, `TransactionDetails39`, `TransactionDetails56`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails62`, `TransactionDetails63`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails8`
-
-## SettlementDetailsRule (41)
+## SettlementDetailsRule (150)
 
 > If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer.
 
 Not checked because the conditions of use must be pre-agreed between account owner and account servicer: a bilateral agreement, not in the data
 
-Types: `SettlementDetails108`, `SettlementDetails116`, `SettlementDetails117`, `SettlementDetails125`, `SettlementDetails126`, `SettlementDetails127`, `SettlementDetails130`, `SettlementDetails131`, `SettlementDetails139`, `SettlementDetails141`, `SettlementDetails149`, `SettlementDetails150`, `SettlementDetails153`, `SettlementDetails161`, `SettlementDetails162`, `SettlementDetails168`, `SettlementDetails174`, `SettlementDetails184`, `SettlementDetails190`, `SettlementDetails197`, `SettlementDetails198`, `SettlementDetails2`, `SettlementDetails213`, `SettlementDetails231`, `SettlementDetails232`, `SettlementDetails234`, `SettlementDetails235`, `SettlementDetails25`, `SettlementDetails27`, `SettlementDetails28`, `SettlementDetails43`, `SettlementDetails47`, `SettlementDetails48`, `SettlementDetails49`, `SettlementDetails5`, `SettlementDetails7`, `SettlementDetails74`, `SettlementDetails75`, `SettlementDetails91`, `SettlementDetails92`, `SettlementDetails99`
+Types: `SettlementDetails1`, `SettlementDetails10`, `SettlementDetails100`, `SettlementDetails101`, `SettlementDetails103`, `SettlementDetails104`, `SettlementDetails105`, `SettlementDetails106`, `SettlementDetails107`, `SettlementDetails108`, `SettlementDetails110`, `SettlementDetails111`, `SettlementDetails112`, `SettlementDetails115`, `SettlementDetails116`, `SettlementDetails117`, `SettlementDetails119`, `SettlementDetails120`, `SettlementDetails121`, `SettlementDetails125`, `SettlementDetails126`, `SettlementDetails127`, `SettlementDetails128`, `SettlementDetails130`, `SettlementDetails131`, `SettlementDetails132`, `SettlementDetails133`, `SettlementDetails134`, `SettlementDetails137`, `SettlementDetails139`, `SettlementDetails141`, `SettlementDetails142`, `SettlementDetails143`, `SettlementDetails144`, `SettlementDetails145`, `SettlementDetails147`, `SettlementDetails148`, `SettlementDetails149`, `SettlementDetails150`, `SettlementDetails151`, `SettlementDetails152`, `SettlementDetails153`, `SettlementDetails155`, `SettlementDetails156`, `SettlementDetails157`, `SettlementDetails160`, `SettlementDetails161`, `SettlementDetails162`, `SettlementDetails163`, `SettlementDetails164`, `SettlementDetails166`, `SettlementDetails167`, `SettlementDetails168`, `SettlementDetails170`, `SettlementDetails171`, `SettlementDetails172`, `SettlementDetails173`, `SettlementDetails174`, `SettlementDetails176`, `SettlementDetails177`, `SettlementDetails178`, `SettlementDetails180`, `SettlementDetails181`, `SettlementDetails184`, `SettlementDetails185`, `SettlementDetails186`, `SettlementDetails187`, `SettlementDetails188`, `SettlementDetails190`, `SettlementDetails191`, `SettlementDetails192`, `SettlementDetails194`, `SettlementDetails196`, `SettlementDetails197`, `SettlementDetails198`, `SettlementDetails199`, `SettlementDetails2`, `SettlementDetails201`, `SettlementDetails202`, `SettlementDetails203`, `SettlementDetails204`, `SettlementDetails207`, `SettlementDetails209`, `SettlementDetails210`, `SettlementDetails211`, `SettlementDetails212`, `SettlementDetails213`, `SettlementDetails214`, `SettlementDetails215`, `SettlementDetails216`, `SettlementDetails217`, `SettlementDetails219`, `SettlementDetails22`, `SettlementDetails220`, `SettlementDetails221`, `SettlementDetails222`, `SettlementDetails223`, `SettlementDetails224`, `SettlementDetails225`, `SettlementDetails226`, `SettlementDetails227`, `SettlementDetails228`, `SettlementDetails23`, `SettlementDetails231`, `SettlementDetails232`, `SettlementDetails234`, `SettlementDetails235`, `SettlementDetails236`, `SettlementDetails24`, `SettlementDetails25`, `SettlementDetails26`, `SettlementDetails27`, `SettlementDetails28`, `SettlementDetails29`, `SettlementDetails3`, `SettlementDetails30`, `SettlementDetails31`, `SettlementDetails4`, `SettlementDetails42`, `SettlementDetails43`, `SettlementDetails44`, `SettlementDetails45`, `SettlementDetails47`, `SettlementDetails48`, `SettlementDetails49`, `SettlementDetails5`, `SettlementDetails6`, `SettlementDetails60`, `SettlementDetails61`, `SettlementDetails62`, `SettlementDetails67`, `SettlementDetails69`, `SettlementDetails7`, `SettlementDetails70`, `SettlementDetails71`, `SettlementDetails72`, `SettlementDetails73`, `SettlementDetails74`, `SettlementDetails75`, `SettlementDetails8`, `SettlementDetails9`, `SettlementDetails90`, `SettlementDetails91`, `SettlementDetails92`, `SettlementDetails93`, `SettlementDetails95`, `SettlementDetails96`, `SettlementDetails97`, `SettlementDetails98`, `SettlementDetails99`
+
+## CoexistenceCharacterSetXRule (131)
+
+> During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
+
+Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+
+Types: `IntraPositionMovementConfirmationV01`, `IntraPositionMovementConfirmationV02`, `IntraPositionMovementConfirmationV03`, `IntraPositionMovementConfirmationV04`, `IntraPositionMovementInstructionV01`, `IntraPositionMovementInstructionV02`, `IntraPositionMovementInstructionV03`, `IntraPositionMovementPostingReportV01`, `IntraPositionMovementPostingReportV02`, `IntraPositionMovementPostingReportV03`, `IntraPositionMovementPostingReportV04`, `IntraPositionMovementStatusAdviceV01`, `IntraPositionMovementStatusAdviceV02`, `IntraPositionMovementStatusAdviceV03`, `PortfolioTransferNotificationV01`, `PortfolioTransferNotificationV02`, `PortfolioTransferNotificationV03`, `SecuritiesBalanceAccountingReportV03`, `SecuritiesBalanceAccountingReportV04`, `SecuritiesBalanceAccountingReportV05`, `SecuritiesBalanceAccountingReportV06`, `SecuritiesBalanceAccountingReportV07`, `SecuritiesBalanceAccountingReportV08`, `SecuritiesBalanceCustodyReportV03`, `SecuritiesBalanceCustodyReportV04`, `SecuritiesBalanceCustodyReportV05`, `SecuritiesBalanceCustodyReportV06`, `SecuritiesBalanceCustodyReportV07`, `SecuritiesBalanceCustodyReportV08`, `SecuritiesFinancingConfirmationV01`, `SecuritiesFinancingConfirmationV02`, `SecuritiesFinancingConfirmationV03`, `SecuritiesFinancingConfirmationV04`, `SecuritiesFinancingConfirmationV05`, `SecuritiesFinancingInstructionV01`, `SecuritiesFinancingInstructionV02`, `SecuritiesFinancingInstructionV03`, `SecuritiesFinancingInstructionV04`, `SecuritiesFinancingInstructionV05`, `SecuritiesFinancingModificationInstructionV01`, `SecuritiesFinancingModificationInstructionV02`, `SecuritiesFinancingModificationInstructionV03`, `SecuritiesFinancingModificationInstructionV04`, `SecuritiesFinancingStatusAdviceV01`, `SecuritiesFinancingStatusAdviceV02`, `SecuritiesFinancingStatusAdviceV03`, `SecuritiesFinancingStatusAdviceV04`, `SecuritiesFinancingStatusAdviceV05`, `SecuritiesMessageCancellationAdviceV01`, `SecuritiesMessageCancellationAdviceV02`, `SecuritiesMessageCancellationAdviceV03`, `SecuritiesMessageCancellationAdviceV04`, `SecuritiesSettlementAllegementRemovalAdviceV01`, `SecuritiesSettlementAllegementRemovalAdviceV02`, `SecuritiesSettlementAllegementRemovalAdviceV03`, `SecuritiesSettlementConditionModificationStatusAdviceV01`, `SecuritiesSettlementConditionModificationStatusAdviceV02`, `SecuritiesSettlementConditionModificationStatusAdviceV03`, `SecuritiesSettlementConditionModificationStatusAdviceV04`, `SecuritiesSettlementConditionModificationStatusAdviceV05`, `SecuritiesSettlementConditionModificationStatusAdviceV06`, `SecuritiesSettlementConditionsModificationRequestV01`, `SecuritiesSettlementConditionsModificationRequestV02`, `SecuritiesSettlementConditionsModificationRequestV03`, `SecuritiesSettlementConditionsModificationRequestV04`, `SecuritiesSettlementConditionsModificationRequestV05`, `SecuritiesSettlementTransactionAllegementNotificationV01`, `SecuritiesSettlementTransactionAllegementNotificationV02`, `SecuritiesSettlementTransactionAllegementNotificationV03`, `SecuritiesSettlementTransactionAllegementNotificationV04`, `SecuritiesSettlementTransactionAllegementReportV01`, `SecuritiesSettlementTransactionAllegementReportV02`, `SecuritiesSettlementTransactionAllegementReportV03`, `SecuritiesSettlementTransactionAllegementReportV04`, `SecuritiesSettlementTransactionAuditTrailReportV01`, `SecuritiesSettlementTransactionAuditTrailReportV02`, `SecuritiesSettlementTransactionConfirmationV01`, `SecuritiesSettlementTransactionConfirmationV02`, `SecuritiesSettlementTransactionConfirmationV03`, `SecuritiesSettlementTransactionConfirmationV04`, `SecuritiesSettlementTransactionConfirmationV05`, `SecuritiesSettlementTransactionGenerationNotificationV01`, `SecuritiesSettlementTransactionGenerationNotificationV02`, `SecuritiesSettlementTransactionGenerationNotificationV03`, `SecuritiesSettlementTransactionGenerationNotificationV04`, `SecuritiesSettlementTransactionGenerationNotificationV05`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionReversalAdviceV01`, `SecuritiesSettlementTransactionReversalAdviceV02`, `SecuritiesSettlementTransactionReversalAdviceV03`, `SecuritiesSettlementTransactionReversalAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV01`, `SecuritiesSettlementTransactionStatusAdviceV02`, `SecuritiesSettlementTransactionStatusAdviceV03`, `SecuritiesSettlementTransactionStatusAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV05`, `SecuritiesSettlementTransactionStatusAdviceV06`, `SecuritiesStatementQueryV01`, `SecuritiesStatementQueryV02`, `SecuritiesStatementQueryV03`, `SecuritiesStatementQueryV04`, `SecuritiesStatementQueryV05`, `SecuritiesStatusOrStatementQueryStatusAdviceV01`, `SecuritiesStatusOrStatementQueryStatusAdviceV02`, `SecuritiesStatusOrStatementQueryStatusAdviceV03`, `SecuritiesTransactionCancellationRequestStatusAdviceV01`, `SecuritiesTransactionCancellationRequestStatusAdviceV02`, `SecuritiesTransactionCancellationRequestStatusAdviceV03`, `SecuritiesTransactionCancellationRequestStatusAdviceV04`, `SecuritiesTransactionCancellationRequestV01`, `SecuritiesTransactionCancellationRequestV02`, `SecuritiesTransactionCancellationRequestV03`, `SecuritiesTransactionCancellationRequestV04`, `SecuritiesTransactionPendingReportV01`, `SecuritiesTransactionPendingReportV02`, `SecuritiesTransactionPendingReportV03`, `SecuritiesTransactionPendingReportV04`, `SecuritiesTransactionPendingReportV05`, `SecuritiesTransactionPendingReportV06`, `SecuritiesTransactionPostingReportV01`, `SecuritiesTransactionPostingReportV02`, `SecuritiesTransactionPostingReportV03`, `SecuritiesTransactionPostingReportV04`, `SecuritiesTransactionPostingReportV05`, `SecuritiesTransactionStatusQueryV01`, `SecuritiesTransactionStatusQueryV02`, `SecuritiesTransactionStatusQueryV03`
+
+## CoexistenceAmountRule (130)
+
+> During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
+
+Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+
+Types: `AggregateBalanceInformation12`, `AggregateBalanceInformation13`, `AggregateBalanceInformation16`, `AggregateBalanceInformation17`, `AggregateBalanceInformation21`, `AggregateBalanceInformation22`, `AggregateBalanceInformation25`, `AggregateBalanceInformation26`, `AggregateBalanceInformation8`, `AggregateBalanceInformation9`, `AggregateBalancePerSafekeepingPlace11`, `AggregateBalancePerSafekeepingPlace12`, `AggregateBalancePerSafekeepingPlace15`, `AggregateBalancePerSafekeepingPlace16`, `AggregateBalancePerSafekeepingPlace20`, `AggregateBalancePerSafekeepingPlace21`, `AggregateBalancePerSafekeepingPlace24`, `AggregateBalancePerSafekeepingPlace25`, `AggregateBalancePerSafekeepingPlace7`, `AggregateBalancePerSafekeepingPlace8`, `AmountAndDirection10`, `AmountAndDirection2`, `AmountAndDirection22`, `AmountAndDirection23`, `AmountAndDirection32`, `AmountAndDirection36`, `AmountAndDirection37`, `AmountAndDirection4`, `AmountAndDirection7`, `AmountAndDirection8`, `AmountAndDirection9`, `ForeignExchangeTerms11`, `OtherAmounts12`, `OtherAmounts14`, `OtherAmounts15`, `OtherAmounts17`, `OtherAmounts18`, `OtherAmounts2`, `OtherAmounts3`, `OtherAmounts4`, `OtherAmounts8`, `OtherAmounts9`, `QuantityAndAccount15`, `QuantityAndAccount18`, `QuantityAndAccount2`, `QuantityAndAccount28`, `QuantityAndAccount6`, `QuantityBreakdown14`, `QuantityBreakdown24`, `QuantityBreakdown4`, `SecuritiesFinancingConfirmationV01`, `SecuritiesFinancingConfirmationV02`, `SecuritiesFinancingConfirmationV03`, `SecuritiesFinancingConfirmationV04`, `SecuritiesFinancingConfirmationV05`, `SecuritiesFinancingInstructionV01`, `SecuritiesFinancingInstructionV02`, `SecuritiesFinancingInstructionV03`, `SecuritiesFinancingInstructionV04`, `SecuritiesFinancingInstructionV05`, `SecuritiesFinancingModificationInstructionV01`, `SecuritiesFinancingModificationInstructionV02`, `SecuritiesFinancingModificationInstructionV03`, `SecuritiesFinancingModificationInstructionV04`, `SecuritiesFinancingTransactionDetails1`, `SecuritiesFinancingTransactionDetails11`, `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactionDetails19`, `SecuritiesFinancingTransactionDetails2`, `SecuritiesFinancingTransactionDetails21`, `SecuritiesFinancingTransactionDetails24`, `SecuritiesFinancingTransactionDetails3`, `SecuritiesFinancingTransactionDetails7`, `SecuritiesFinancingTransactionDetails8`, `SecuritiesSettlementTransactionAllegementNotificationV01`, `SecuritiesSettlementTransactionAllegementNotificationV02`, `SecuritiesSettlementTransactionAllegementNotificationV03`, `SecuritiesSettlementTransactionAllegementNotificationV04`, `SecuritiesSettlementTransactionConfirmationV01`, `SecuritiesSettlementTransactionConfirmationV02`, `SecuritiesSettlementTransactionConfirmationV03`, `SecuritiesSettlementTransactionConfirmationV04`, `SecuritiesSettlementTransactionConfirmationV05`, `SecuritiesSettlementTransactionGenerationNotificationV01`, `SecuritiesSettlementTransactionGenerationNotificationV02`, `SecuritiesSettlementTransactionGenerationNotificationV03`, `SecuritiesSettlementTransactionGenerationNotificationV04`, `SecuritiesSettlementTransactionGenerationNotificationV05`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionReversalAdviceV01`, `SecuritiesSettlementTransactionReversalAdviceV02`, `SecuritiesSettlementTransactionReversalAdviceV03`, `SecuritiesSettlementTransactionReversalAdviceV04`, `SecuritiesTradeDetails17`, `SecuritiesTradeDetails19`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails24`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails4`, `SecuritiesTradeDetails7`, `TransactionDetails10`, `TransactionDetails22`, `TransactionDetails24`, `TransactionDetails25`, `TransactionDetails26`, `TransactionDetails28`, `TransactionDetails29`, `TransactionDetails30`, `TransactionDetails36`, `TransactionDetails37`, `TransactionDetails39`, `TransactionDetails4`, `TransactionDetails40`, `TransactionDetails45`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails56`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails61`, `TransactionDetails62`, `TransactionDetails63`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails70`, `TransactionDetails8`
+
+## NoAccountOwnerTransactionIdentificationRule (111)
+
+> If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF.
+
+Not checked because whether a reference is available to the sender is not in the message data
+
+Types: `IntraBalanceMovement5`, `IntraBalanceMovement7`, `IntraBalancePending6`, `IntraBalancePosting6`, `IntraPositionMovement10`, `IntraPositionPending12`, `SettlementTypeAndIdentification1`, `SettlementTypeAndIdentification10`, `SettlementTypeAndIdentification15`, `SettlementTypeAndIdentification19`, `SettlementTypeAndIdentification24`, `SettlementTypeAndIdentification27`, `SettlementTypeAndIdentification28`, `SettlementTypeAndIdentification29`, `SettlementTypeAndIdentification9`, `Transaction108`, `Transaction109`, `Transaction110`, `Transaction111`, `Transaction112`, `Transaction113`, `Transaction114`, `Transaction115`, `Transaction116`, `Transaction117`, `Transaction118`, `Transaction119`, `Transaction12`, `Transaction121`, `Transaction122`, `Transaction123`, `Transaction125`, `Transaction126`, `Transaction127`, `Transaction13`, `Transaction14`, `Transaction161`, `Transaction162`, `Transaction163`, `Transaction164`, `Transaction165`, `Transaction166`, `Transaction167`, `Transaction169`, `Transaction18`, `Transaction19`, `Transaction20`, `Transaction27`, `Transaction28`, `Transaction29`, `Transaction34`, `Transaction35`, `Transaction36`, `Transaction40`, `Transaction41`, `Transaction45`, `Transaction46`, `Transaction47`, `Transaction48`, `Transaction49`, `Transaction50`, `Transaction52`, `Transaction53`, `Transaction54`, `Transaction55`, `Transaction56`, `Transaction57`, `Transaction6`, `Transaction60`, `Transaction61`, `Transaction62`, `Transaction63`, `Transaction64`, `Transaction65`, `Transaction67`, `Transaction68`, `Transaction69`, `Transaction7`, `Transaction70`, `Transaction71`, `Transaction72`, `Transaction8`, `TransactionIdentifications1`, `TransactionIdentifications10`, `TransactionIdentifications11`, `TransactionIdentifications15`, `TransactionIdentifications16`, `TransactionIdentifications17`, `TransactionIdentifications18`, `TransactionIdentifications2`, `TransactionIdentifications24`, `TransactionIdentifications29`, `TransactionIdentifications3`, `TransactionIdentifications30`, `TransactionIdentifications31`, `TransactionIdentifications32`, `TransactionIdentifications34`, `TransactionIdentifications35`, `TransactionIdentifications38`, `TransactionIdentifications39`, `TransactionIdentifications4`, `TransactionIdentifications47`, `TransactionIdentifications48`, `TransactionIdentifications49`, `TransactionIdentifications50`, `TransactionIdentifications52`, `TransactionIdentifications53`, `TransactionIdentifications54`, `TransactionIdentifications55`, `TransactionIdentifications56`, `TransactionIdentifications9`
+
+## CoexistenceQuantityRule (100)
+
+> During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
+
+Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+
+Types: `AdditionalBalanceInformation11`, `AdditionalBalanceInformation5`, `AdditionalBalanceInformation6`, `AdditionalBalanceInformation9`, `AdditionalInformation3`, `AdditionalInformation7`, `AdditionalInformation9`, `Balance1`, `Balance4`, `FinancialInstrumentAttributes15`, `FinancialInstrumentAttributes20`, `FinancialInstrumentAttributes21`, `FinancialInstrumentAttributes35`, `FinancialInstrumentAttributes36`, `FinancialInstrumentAttributes4`, `FinancialInstrumentAttributes8`, `IntraPositionDetails1`, `IntraPositionDetails11`, `IntraPositionDetails12`, `IntraPositionDetails19`, `IntraPositionDetails2`, `IntraPositionDetails21`, `IntraPositionDetails22`, `IntraPositionDetails27`, `IntraPositionDetails4`, `IntraPositionDetails9`, `IntraPositionMovementDetails1`, `IntraPositionMovementDetails5`, `IntraPositionMovementDetails7`, `IntraPositionMovementDetails9`, `Linkages1`, `Linkages17`, `Linkages7`, `Linkages9`, `Quantity5`, `Quantity7`, `QuantityAndAccount1`, `QuantityAndAccount13`, `QuantityAndAccount14`, `QuantityAndAccount15`, `QuantityAndAccount16`, `QuantityAndAccount17`, `QuantityAndAccount18`, `QuantityAndAccount2`, `QuantityAndAccount25`, `QuantityAndAccount26`, `QuantityAndAccount27`, `QuantityAndAccount28`, `QuantityAndAccount29`, `QuantityAndAccount3`, `QuantityAndAccount30`, `QuantityAndAccount6`, `QuantityAndAccount7`, `QuantityAndAccount8`, `QuantityBreakdown12`, `QuantityBreakdown13`, `QuantityBreakdown14`, `QuantityBreakdown15`, `QuantityBreakdown16`, `QuantityBreakdown23`, `QuantityBreakdown24`, `QuantityBreakdown3`, `QuantityBreakdown4`, `QuantityBreakdown5`, `QuantityBreakdown9`, `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactionDetails2`, `SecuritiesFinancingTransactionDetails21`, `SecuritiesFinancingTransactionDetails24`, `SecuritiesFinancingTransactionDetails8`, `SubBalanceInformation11`, `SubBalanceInformation5`, `SubBalanceInformation6`, `SubBalanceInformation9`, `TransactionDetails10`, `TransactionDetails22`, `TransactionDetails24`, `TransactionDetails25`, `TransactionDetails26`, `TransactionDetails28`, `TransactionDetails29`, `TransactionDetails30`, `TransactionDetails36`, `TransactionDetails37`, `TransactionDetails39`, `TransactionDetails4`, `TransactionDetails40`, `TransactionDetails45`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails56`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails61`, `TransactionDetails62`, `TransactionDetails63`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails70`, `TransactionDetails8`
+
+## CashClearingSystemRule (99)
+
+> The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks.
+
+Not checked because guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data
+
+Types: `SettlementDetails1`, `SettlementDetails10`, `SettlementDetails101`, `SettlementDetails104`, `SettlementDetails105`, `SettlementDetails106`, `SettlementDetails107`, `SettlementDetails108`, `SettlementDetails110`, `SettlementDetails111`, `SettlementDetails112`, `SettlementDetails115`, `SettlementDetails116`, `SettlementDetails117`, `SettlementDetails119`, `SettlementDetails120`, `SettlementDetails121`, `SettlementDetails126`, `SettlementDetails127`, `SettlementDetails128`, `SettlementDetails130`, `SettlementDetails131`, `SettlementDetails132`, `SettlementDetails133`, `SettlementDetails134`, `SettlementDetails137`, `SettlementDetails139`, `SettlementDetails142`, `SettlementDetails143`, `SettlementDetails144`, `SettlementDetails145`, `SettlementDetails147`, `SettlementDetails148`, `SettlementDetails149`, `SettlementDetails150`, `SettlementDetails151`, `SettlementDetails152`, `SettlementDetails153`, `SettlementDetails155`, `SettlementDetails156`, `SettlementDetails157`, `SettlementDetails160`, `SettlementDetails161`, `SettlementDetails162`, `SettlementDetails172`, `SettlementDetails174`, `SettlementDetails184`, `SettlementDetails190`, `SettlementDetails191`, `SettlementDetails197`, `SettlementDetails198`, `SettlementDetails2`, `SettlementDetails22`, `SettlementDetails226`, `SettlementDetails228`, `SettlementDetails23`, `SettlementDetails231`, `SettlementDetails232`, `SettlementDetails235`, `SettlementDetails24`, `SettlementDetails25`, `SettlementDetails26`, `SettlementDetails27`, `SettlementDetails28`, `SettlementDetails29`, `SettlementDetails3`, `SettlementDetails30`, `SettlementDetails31`, `SettlementDetails42`, `SettlementDetails44`, `SettlementDetails45`, `SettlementDetails47`, `SettlementDetails48`, `SettlementDetails49`, `SettlementDetails5`, `SettlementDetails6`, `SettlementDetails60`, `SettlementDetails61`, `SettlementDetails62`, `SettlementDetails67`, `SettlementDetails69`, `SettlementDetails7`, `SettlementDetails70`, `SettlementDetails71`, `SettlementDetails72`, `SettlementDetails73`, `SettlementDetails74`, `SettlementDetails75`, `SettlementDetails8`, `SettlementDetails9`, `SettlementDetails90`, `SettlementDetails91`, `SettlementDetails92`, `SettlementDetails93`, `SettlementDetails95`, `SettlementDetails96`, `SettlementDetails97`, `SettlementDetails98`, `SettlementDetails99`
+
+## DenominationRule (73)
+
+> Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field.
+
+Not checked because whether DenominationChoice holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `QuantityAndAccount1`, `QuantityAndAccount100`, `QuantityAndAccount101`, `QuantityAndAccount104`, `QuantityAndAccount106`, `QuantityAndAccount107`, `QuantityAndAccount108`, `QuantityAndAccount111`, `QuantityAndAccount112`, `QuantityAndAccount113`, `QuantityAndAccount114`, `QuantityAndAccount115`, `QuantityAndAccount116`, `QuantityAndAccount117`, `QuantityAndAccount118`, `QuantityAndAccount13`, `QuantityAndAccount14`, `QuantityAndAccount15`, `QuantityAndAccount17`, `QuantityAndAccount2`, `QuantityAndAccount25`, `QuantityAndAccount26`, `QuantityAndAccount27`, `QuantityAndAccount28`, `QuantityAndAccount29`, `QuantityAndAccount3`, `QuantityAndAccount30`, `QuantityAndAccount39`, `QuantityAndAccount41`, `QuantityAndAccount42`, `QuantityAndAccount43`, `QuantityAndAccount44`, `QuantityAndAccount45`, `QuantityAndAccount47`, `QuantityAndAccount49`, `QuantityAndAccount50`, `QuantityAndAccount51`, `QuantityAndAccount54`, `QuantityAndAccount55`, `QuantityAndAccount56`, `QuantityAndAccount57`, `QuantityAndAccount58`, `QuantityAndAccount59`, `QuantityAndAccount60`, `QuantityAndAccount63`, `QuantityAndAccount64`, `QuantityAndAccount65`, `QuantityAndAccount66`, `QuantityAndAccount67`, `QuantityAndAccount68`, `QuantityAndAccount69`, `QuantityAndAccount70`, `QuantityAndAccount71`, `QuantityAndAccount72`, `QuantityAndAccount75`, `QuantityAndAccount76`, `QuantityAndAccount77`, `QuantityAndAccount79`, `QuantityAndAccount8`, `QuantityAndAccount81`, `QuantityAndAccount82`, `QuantityAndAccount83`, `QuantityAndAccount84`, `QuantityAndAccount86`, `QuantityAndAccount88`, `QuantityAndAccount89`, `QuantityAndAccount90`, `QuantityAndAccount93`, `QuantityAndAccount94`, `QuantityAndAccount95`, `QuantityAndAccount96`, `QuantityAndAccount98`, `QuantityAndAccount99`
+
+## InvestorCapacityRule (70)
+
+> If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed.
+
+Not checked because the use of the codes of InvestorCapacity must be bilaterally agreed: an agreement is not in the message data (usage guidance)
+
+Types: `SecuritiesTradeDetails1`, `SecuritiesTradeDetails101`, `SecuritiesTradeDetails102`, `SecuritiesTradeDetails106`, `SecuritiesTradeDetails107`, `SecuritiesTradeDetails108`, `SecuritiesTradeDetails109`, `SecuritiesTradeDetails110`, `SecuritiesTradeDetails115`, `SecuritiesTradeDetails116`, `SecuritiesTradeDetails118`, `SecuritiesTradeDetails119`, `SecuritiesTradeDetails120`, `SecuritiesTradeDetails121`, `SecuritiesTradeDetails124`, `SecuritiesTradeDetails125`, `SecuritiesTradeDetails128`, `SecuritiesTradeDetails130`, `SecuritiesTradeDetails131`, `SecuritiesTradeDetails132`, `SecuritiesTradeDetails133`, `SecuritiesTradeDetails142`, `SecuritiesTradeDetails143`, `SecuritiesTradeDetails146`, `SecuritiesTradeDetails147`, `SecuritiesTradeDetails149`, `SecuritiesTradeDetails150`, `SecuritiesTradeDetails2`, `SecuritiesTradeDetails25`, `SecuritiesTradeDetails26`, `SecuritiesTradeDetails3`, `SecuritiesTradeDetails31`, `SecuritiesTradeDetails32`, `SecuritiesTradeDetails33`, `SecuritiesTradeDetails34`, `SecuritiesTradeDetails37`, `SecuritiesTradeDetails38`, `SecuritiesTradeDetails50`, `SecuritiesTradeDetails51`, `SecuritiesTradeDetails52`, `SecuritiesTradeDetails53`, `SecuritiesTradeDetails55`, `SecuritiesTradeDetails56`, `SecuritiesTradeDetails58`, `SecuritiesTradeDetails59`, `SecuritiesTradeDetails6`, `SecuritiesTradeDetails62`, `SecuritiesTradeDetails63`, `SecuritiesTradeDetails65`, `SecuritiesTradeDetails66`, `SecuritiesTradeDetails70`, `SecuritiesTradeDetails73`, `SecuritiesTradeDetails74`, `SecuritiesTradeDetails76`, `SecuritiesTradeDetails77`, `SecuritiesTradeDetails78`, `SecuritiesTradeDetails79`, `SecuritiesTradeDetails82`, `SecuritiesTradeDetails83`, `SecuritiesTradeDetails86`, `SecuritiesTradeDetails87`, `SecuritiesTradeDetails88`, `SecuritiesTradeDetails89`, `SecuritiesTradeDetails90`, `SecuritiesTradeDetails91`, `SecuritiesTradeDetails92`, `SecuritiesTradeDetails96`, `SecuritiesTradeDetails97`, `SecuritiesTradeDetails98`, `SecuritiesTradeDetails99`
+
+## SafekeepingPlaceRule (62)
+
+> The SafekeepingPlace functionality in the settlement instructions is only to be used for global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD.
+
+Not checked because usage guidance: who may use the SafekeepingPlace functionality (global custodians that let clients choose where securities are held) is not in the message data
+
+Types: `QuantityAndAccount1`, `QuantityAndAccount101`, `QuantityAndAccount104`, `QuantityAndAccount106`, `QuantityAndAccount107`, `QuantityAndAccount108`, `QuantityAndAccount112`, `QuantityAndAccount113`, `QuantityAndAccount114`, `QuantityAndAccount115`, `QuantityAndAccount116`, `QuantityAndAccount117`, `QuantityAndAccount13`, `QuantityAndAccount14`, `QuantityAndAccount15`, `QuantityAndAccount17`, `QuantityAndAccount2`, `QuantityAndAccount25`, `QuantityAndAccount26`, `QuantityAndAccount27`, `QuantityAndAccount28`, `QuantityAndAccount3`, `QuantityAndAccount30`, `QuantityAndAccount39`, `QuantityAndAccount41`, `QuantityAndAccount42`, `QuantityAndAccount43`, `QuantityAndAccount45`, `QuantityAndAccount47`, `QuantityAndAccount49`, `QuantityAndAccount50`, `QuantityAndAccount51`, `QuantityAndAccount55`, `QuantityAndAccount56`, `QuantityAndAccount57`, `QuantityAndAccount58`, `QuantityAndAccount60`, `QuantityAndAccount63`, `QuantityAndAccount64`, `QuantityAndAccount65`, `QuantityAndAccount67`, `QuantityAndAccount68`, `QuantityAndAccount69`, `QuantityAndAccount70`, `QuantityAndAccount71`, `QuantityAndAccount72`, `QuantityAndAccount76`, `QuantityAndAccount77`, `QuantityAndAccount79`, `QuantityAndAccount8`, `QuantityAndAccount82`, `QuantityAndAccount83`, `QuantityAndAccount84`, `QuantityAndAccount86`, `QuantityAndAccount88`, `QuantityAndAccount89`, `QuantityAndAccount90`, `QuantityAndAccount94`, `QuantityAndAccount95`, `QuantityAndAccount96`, `QuantityAndAccount98`, `QuantityAndAccount99`
+
+## LateDeliveryDateRule (56)
+
+> If LateDeliveryDate is used, then the transaction must be a pool trades that result from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late.
+
+Not checked because depends on the meaning of the transaction (a pool trade resulting from an original TBA), which is not in the message data; the closing sentence (a date after the settlement date) is a description of the element, not a condition of the rule
+
+Types: `SecuritiesTradeDetails1`, `SecuritiesTradeDetails105`, `SecuritiesTradeDetails107`, `SecuritiesTradeDetails127`, `SecuritiesTradeDetails130`, `SecuritiesTradeDetails140`, `SecuritiesTradeDetails17`, `SecuritiesTradeDetails18`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails25`, `SecuritiesTradeDetails26`, `SecuritiesTradeDetails32`, `SecuritiesTradeDetails33`, `SecuritiesTradeDetails34`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails36`, `SecuritiesTradeDetails4`, `SecuritiesTradeDetails49`, `SecuritiesTradeDetails50`, `SecuritiesTradeDetails51`, `SecuritiesTradeDetails52`, `SecuritiesTradeDetails54`, `SecuritiesTradeDetails60`, `SecuritiesTradeDetails61`, `SecuritiesTradeDetails63`, `SecuritiesTradeDetails65`, `SecuritiesTradeDetails66`, `SecuritiesTradeDetails69`, `SecuritiesTradeDetails70`, `SecuritiesTradeDetails73`, `SecuritiesTradeDetails78`, `SecuritiesTradeDetails79`, `SecuritiesTradeDetails8`, `SecuritiesTradeDetails80`, `SecuritiesTradeDetails84`, `SecuritiesTradeDetails85`, `SecuritiesTradeDetails87`, `SecuritiesTradeDetails88`, `SecuritiesTradeDetails89`, `SecuritiesTradeDetails90`, `TransactionDetails111`, `TransactionDetails123`, `TransactionDetails130`, `TransactionDetails144`, `TransactionDetails164`, `TransactionDetails25`, `TransactionDetails26`, `TransactionDetails39`, `TransactionDetails56`, `TransactionDetails62`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails75`, `TransactionDetails8`, `TransactionDetails90`, `TransactionDetails99`
+
+## TradeDateTimeUTCRule (54)
+
+> If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, for example, of the stock exchange, or of the selling broker for OTC.
+
+Not checked because that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
+
+Types: `SecuritiesTradeDetails100`, `SecuritiesTradeDetails101`, `SecuritiesTradeDetails102`, `SecuritiesTradeDetails103`, `SecuritiesTradeDetails104`, `SecuritiesTradeDetails106`, `SecuritiesTradeDetails107`, `SecuritiesTradeDetails108`, `SecuritiesTradeDetails109`, `SecuritiesTradeDetails110`, `SecuritiesTradeDetails115`, `SecuritiesTradeDetails116`, `SecuritiesTradeDetails118`, `SecuritiesTradeDetails119`, `SecuritiesTradeDetails120`, `SecuritiesTradeDetails121`, `SecuritiesTradeDetails123`, `SecuritiesTradeDetails124`, `SecuritiesTradeDetails125`, `SecuritiesTradeDetails126`, `SecuritiesTradeDetails128`, `SecuritiesTradeDetails130`, `SecuritiesTradeDetails131`, `SecuritiesTradeDetails132`, `SecuritiesTradeDetails133`, `SecuritiesTradeDetails142`, `SecuritiesTradeDetails143`, `SecuritiesTradeDetails144`, `SecuritiesTradeDetails146`, `SecuritiesTradeDetails147`, `SecuritiesTradeDetails149`, `SecuritiesTradeDetails150`, `SecuritiesTradeDetails151`, `SecuritiesTradeDetails73`, `SecuritiesTradeDetails74`, `SecuritiesTradeDetails76`, `SecuritiesTradeDetails77`, `SecuritiesTradeDetails78`, `SecuritiesTradeDetails79`, `SecuritiesTradeDetails80`, `SecuritiesTradeDetails82`, `SecuritiesTradeDetails83`, `SecuritiesTradeDetails84`, `SecuritiesTradeDetails86`, `SecuritiesTradeDetails88`, `SecuritiesTradeDetails89`, `SecuritiesTradeDetails90`, `SecuritiesTradeDetails91`, `SecuritiesTradeDetails92`, `SecuritiesTradeDetails94`, `SecuritiesTradeDetails96`, `SecuritiesTradeDetails97`, `SecuritiesTradeDetails98`, `SecuritiesTradeDetails99`
+
+## PlaceOfTradeRule (45)
+
+> If PlaceOfTrade is used and a ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used.
+
+Not checked because whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data
+
+Types: `Order14`, `Order16`, `Order17`, `Order18`, `Order23`, `Order24`, `SecuritiesTradeDetails1`, `SecuritiesTradeDetails18`, `SecuritiesTradeDetails2`, `SecuritiesTradeDetails25`, `SecuritiesTradeDetails26`, `SecuritiesTradeDetails3`, `SecuritiesTradeDetails31`, `SecuritiesTradeDetails32`, `SecuritiesTradeDetails33`, `SecuritiesTradeDetails34`, `SecuritiesTradeDetails36`, `SecuritiesTradeDetails37`, `SecuritiesTradeDetails38`, `SecuritiesTradeDetails50`, `SecuritiesTradeDetails52`, `SecuritiesTradeDetails53`, `SecuritiesTradeDetails54`, `SecuritiesTradeDetails55`, `SecuritiesTradeDetails56`, `SecuritiesTradeDetails58`, `SecuritiesTradeDetails59`, `SecuritiesTradeDetails6`, `SecuritiesTradeDetails60`, `SecuritiesTradeDetails62`, `SecuritiesTradeDetails65`, `SecuritiesTradeDetails66`, `SecuritiesTradeDetails74`, `SecuritiesTradeDetails76`, `SecuritiesTradeDetails77`, `SecuritiesTradeDetails78`, `SecuritiesTradeDetails79`, `SecuritiesTradeDetails8`, `SecuritiesTradeDetails80`, `SecuritiesTradeDetails82`, `SecuritiesTradeDetails83`, `SecuritiesTradeDetails84`, `SecuritiesTradeDetails86`, `SecuritiesTradeDetails89`, `SecuritiesTradeDetails90`
+
+## PlaceOfTradeRule (44)
+
+> If PlaceOfTrade is used and an ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used.
+
+Not checked because depends on the register of ISO 10383 market identifier codes (whether a MIC exists for the market), which is not in the data: not checkable.
+
+Types: `SecuritiesTradeDetails101`, `SecuritiesTradeDetails102`, `SecuritiesTradeDetails104`, `SecuritiesTradeDetails106`, `SecuritiesTradeDetails107`, `SecuritiesTradeDetails108`, `SecuritiesTradeDetails109`, `SecuritiesTradeDetails110`, `SecuritiesTradeDetails115`, `SecuritiesTradeDetails116`, `SecuritiesTradeDetails118`, `SecuritiesTradeDetails119`, `SecuritiesTradeDetails120`, `SecuritiesTradeDetails121`, `SecuritiesTradeDetails123`, `SecuritiesTradeDetails124`, `SecuritiesTradeDetails125`, `SecuritiesTradeDetails126`, `SecuritiesTradeDetails128`, `SecuritiesTradeDetails130`, `SecuritiesTradeDetails131`, `SecuritiesTradeDetails132`, `SecuritiesTradeDetails133`, `SecuritiesTradeDetails142`, `SecuritiesTradeDetails143`, `SecuritiesTradeDetails144`, `SecuritiesTradeDetails146`, `SecuritiesTradeDetails147`, `SecuritiesTradeDetails149`, `SecuritiesTradeDetails150`, `SecuritiesTradeDetails151`, `SecuritiesTradeDetails51`, `SecuritiesTradeDetails63`, `SecuritiesTradeDetails70`, `SecuritiesTradeDetails73`, `SecuritiesTradeDetails87`, `SecuritiesTradeDetails88`, `SecuritiesTradeDetails91`, `SecuritiesTradeDetails92`, `SecuritiesTradeDetails94`, `SecuritiesTradeDetails96`, `SecuritiesTradeDetails97`, `SecuritiesTradeDetails98`, `SecuritiesTradeDetails99`
+
+## CurrencyToBuyOrSellRule (42)
+
+> CurrencyToBuy and CurrencyToSell in the TradeDetails message component, provides an instruction to the account servicer to execute a foreign exchange deal on behalf of the account owner. The purpose of the forex deal is to fund the purchase of securities. This field is not to be used when standing instructions have been established. If CurrencyToSell is used, then it implies the following: - the instruction is a receive. - the currency required for funding a purchase of securities, for example, the currency to be purchased, is the currency of the settlement amount. The currency to be sold to obtain settlement currency is provided by the currency to sell message element. Normally, this is the base currency of the portfolio. - the amount of currency to be bought is equal to the settlement amount of the transaction. This implies the forex will not be used for other transactions and that a bulk forex deal must be instructed by other means. - a forex deal to fund the purchase of securities should be executed in time for the currency to be available on the settlement date of the securities transaction. - a bilateral agreement regarding the use of this field has been established. If CurrencyToBuy is used, then it implies the following: - the instruction is a delivery - the currency received as proceeds from the sale of securities, for example, the currency to be sold, is the currency of the settlement amount. The currency to be bought is provided by the currency to buy message element. If proceeds are repatriated, this is in the base currency of the portfolio. - the amount of currency to be sold is equal to the settlement amount of the transaction. This implies a bulk forex deal must be instructed by other means. - a forex deal to repatriate proceeds after the sale of securities should be executed for the soonest possible value date after settlement of the securities, as permitted by market convention. - a bilateral agreement regarding the use of this field has been established.
+
+Not checked because usage guidance in prose (not to be used when standing instructions have been established, what the elements imply, what the normal base currency is, timing of the forex deal, a bilateral agreement); standing instructions and agreements are outside the message
+
+Types: `SecuritiesTradeDetails101`, `SecuritiesTradeDetails102`, `SecuritiesTradeDetails107`, `SecuritiesTradeDetails108`, `SecuritiesTradeDetails109`, `SecuritiesTradeDetails110`, `SecuritiesTradeDetails115`, `SecuritiesTradeDetails116`, `SecuritiesTradeDetails117`, `SecuritiesTradeDetails119`, `SecuritiesTradeDetails120`, `SecuritiesTradeDetails121`, `SecuritiesTradeDetails124`, `SecuritiesTradeDetails125`, `SecuritiesTradeDetails130`, `SecuritiesTradeDetails131`, `SecuritiesTradeDetails132`, `SecuritiesTradeDetails133`, `SecuritiesTradeDetails142`, `SecuritiesTradeDetails145`, `SecuritiesTradeDetails146`, `SecuritiesTradeDetails147`, `SecuritiesTradeDetails149`, `SecuritiesTradeDetails153`, `SecuritiesTradeDetails73`, `SecuritiesTradeDetails74`, `SecuritiesTradeDetails75`, `SecuritiesTradeDetails77`, `SecuritiesTradeDetails78`, `SecuritiesTradeDetails79`, `SecuritiesTradeDetails82`, `SecuritiesTradeDetails83`, `SecuritiesTradeDetails87`, `SecuritiesTradeDetails88`, `SecuritiesTradeDetails89`, `SecuritiesTradeDetails90`, `SecuritiesTradeDetails91`, `SecuritiesTradeDetails92`, `SecuritiesTradeDetails93`, `SecuritiesTradeDetails97`, `SecuritiesTradeDetails98`, `SecuritiesTradeDetails99`
+
+## AdditionalDetailsRule (40)
+
+> Unless bilaterally agreed between the Sender and Receiver, If FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.
+
+Not checked because whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `SecuritiesTradeDetails1`, `SecuritiesTradeDetails107`, `SecuritiesTradeDetails130`, `SecuritiesTradeDetails2`, `SecuritiesTradeDetails25`, `SecuritiesTradeDetails26`, `SecuritiesTradeDetails3`, `SecuritiesTradeDetails31`, `SecuritiesTradeDetails32`, `SecuritiesTradeDetails33`, `SecuritiesTradeDetails34`, `SecuritiesTradeDetails37`, `SecuritiesTradeDetails38`, `SecuritiesTradeDetails50`, `SecuritiesTradeDetails51`, `SecuritiesTradeDetails52`, `SecuritiesTradeDetails53`, `SecuritiesTradeDetails55`, `SecuritiesTradeDetails56`, `SecuritiesTradeDetails58`, `SecuritiesTradeDetails59`, `SecuritiesTradeDetails6`, `SecuritiesTradeDetails62`, `SecuritiesTradeDetails63`, `SecuritiesTradeDetails65`, `SecuritiesTradeDetails66`, `SecuritiesTradeDetails70`, `SecuritiesTradeDetails73`, `SecuritiesTradeDetails74`, `SecuritiesTradeDetails76`, `SecuritiesTradeDetails77`, `SecuritiesTradeDetails78`, `SecuritiesTradeDetails79`, `SecuritiesTradeDetails82`, `SecuritiesTradeDetails83`, `SecuritiesTradeDetails86`, `SecuritiesTradeDetails87`, `SecuritiesTradeDetails88`, `SecuritiesTradeDetails89`, `SecuritiesTradeDetails90`
+
+## CashClearingSystemRule (39)
+
+> The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSDs and central banks.
+
+Not checked because governance of who may use the codes (only agents directly involved in the settlement process): not checkable on the message.
+
+Types: `SettlementDetails163`, `SettlementDetails164`, `SettlementDetails166`, `SettlementDetails167`, `SettlementDetails170`, `SettlementDetails171`, `SettlementDetails173`, `SettlementDetails176`, `SettlementDetails177`, `SettlementDetails178`, `SettlementDetails180`, `SettlementDetails181`, `SettlementDetails185`, `SettlementDetails186`, `SettlementDetails188`, `SettlementDetails192`, `SettlementDetails194`, `SettlementDetails196`, `SettlementDetails199`, `SettlementDetails201`, `SettlementDetails202`, `SettlementDetails203`, `SettlementDetails204`, `SettlementDetails207`, `SettlementDetails209`, `SettlementDetails210`, `SettlementDetails211`, `SettlementDetails212`, `SettlementDetails214`, `SettlementDetails215`, `SettlementDetails216`, `SettlementDetails217`, `SettlementDetails219`, `SettlementDetails220`, `SettlementDetails221`, `SettlementDetails222`, `SettlementDetails223`, `SettlementDetails225`, `SettlementDetails227`
+
+## TradeDateTimeUTCRule (39)
+
+> If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.
+
+Not checked because that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
+
+Types: `Order14`, `Order16`, `Order17`, `Order18`, `Order23`, `Order24`, `SecuritiesTradeDetails1`, `SecuritiesTradeDetails12`, `SecuritiesTradeDetails18`, `SecuritiesTradeDetails2`, `SecuritiesTradeDetails25`, `SecuritiesTradeDetails26`, `SecuritiesTradeDetails3`, `SecuritiesTradeDetails31`, `SecuritiesTradeDetails32`, `SecuritiesTradeDetails33`, `SecuritiesTradeDetails34`, `SecuritiesTradeDetails36`, `SecuritiesTradeDetails37`, `SecuritiesTradeDetails38`, `SecuritiesTradeDetails5`, `SecuritiesTradeDetails50`, `SecuritiesTradeDetails51`, `SecuritiesTradeDetails52`, `SecuritiesTradeDetails53`, `SecuritiesTradeDetails54`, `SecuritiesTradeDetails55`, `SecuritiesTradeDetails56`, `SecuritiesTradeDetails58`, `SecuritiesTradeDetails59`, `SecuritiesTradeDetails6`, `SecuritiesTradeDetails60`, `SecuritiesTradeDetails62`, `SecuritiesTradeDetails63`, `SecuritiesTradeDetails65`, `SecuritiesTradeDetails66`, `SecuritiesTradeDetails70`, `SecuritiesTradeDetails8`, `SecuritiesTradeDetails87`
+
+## TwoLegTransactionOpeningClosing1Rule (37)
+
+> For settlement of two part transactions (Securities Financing), the opening/initiation and closing/return of the transaction is confirmed by sending the following combination of TransactionIdentificationDetails/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) TriParty Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Lending Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB).
+
+Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `SecuritiesTradeDetails105`, `SecuritiesTradeDetails122`, `SecuritiesTradeDetails127`, `SecuritiesTradeDetails137`, `SecuritiesTradeDetails140`, `SecuritiesTradeDetails141`, `SecuritiesTradeDetails152`, `SecuritiesTradeDetails95`, `TransactionDetails113`, `TransactionDetails114`, `TransactionDetails115`, `TransactionDetails121`, `TransactionDetails123`, `TransactionDetails124`, `TransactionDetails128`, `TransactionDetails129`, `TransactionDetails130`, `TransactionDetails131`, `TransactionDetails132`, `TransactionDetails133`, `TransactionDetails134`, `TransactionDetails142`, `TransactionDetails144`, `TransactionDetails145`, `TransactionDetails147`, `TransactionDetails148`, `TransactionDetails154`, `TransactionDetails161`, `TransactionDetails164`, `TransactionDetails165`, `TransactionDetails166`, `TransactionDetails169`, `TransactionDetails170`, `TransactionDetails177`, `TransactionDetails184`, `TransactionDetails185`, `TransactionDetails186`
+
+## AdditionalDetailsRule (36)
+
+> Unless bilaterally agreed between the Sender and Receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `IntraPositionDetails1`, `IntraPositionDetails11`, `IntraPositionDetails12`, `IntraPositionDetails2`, `IntraPositionDetails21`, `IntraPositionDetails22`, `IntraPositionDetails27`, `IntraPositionDetails33`, `IntraPositionDetails34`, `IntraPositionDetails35`, `IntraPositionDetails36`, `IntraPositionDetails41`, `IntraPositionDetails43`, `IntraPositionDetails46`, `IntraPositionDetails47`, `IntraPositionDetails55`, `IntraPositionDetails56`, `IntraPositionDetails58`, `IntraPositionDetails62`, `IntraPositionMovementDetails1`, `IntraPositionMovementDetails11`, `IntraPositionMovementDetails12`, `IntraPositionMovementDetails13`, `IntraPositionMovementDetails14`, `IntraPositionMovementDetails15`, `IntraPositionMovementDetails16`, `IntraPositionMovementDetails17`, `IntraPositionMovementDetails18`, `IntraPositionMovementDetails19`, `IntraPositionMovementDetails20`, `IntraPositionMovementDetails21`, `IntraPositionMovementDetails5`, `IntraPositionMovementDetails7`, `IntraPositionMovementDetails9`, `SecuritiesTradeDetails12`, `SecuritiesTradeDetails5`
 
 ## HoldingAdditionalDetailsRule (36)
 
@@ -71,21 +183,29 @@ Not checked because the text names SubBalanceAdditionnalDetails, which the type 
 
 Types: `AggregateBalanceInformation12`, `AggregateBalanceInformation13`, `AggregateBalanceInformation16`, `AggregateBalanceInformation17`, `AggregateBalanceInformation21`, `AggregateBalanceInformation22`, `AggregateBalanceInformation25`, `AggregateBalanceInformation26`, `AggregateBalanceInformation30`, `AggregateBalanceInformation31`, `AggregateBalanceInformation32`, `AggregateBalanceInformation33`, `AggregateBalanceInformation35`, `AggregateBalanceInformation37`, `AggregateBalanceInformation38`, `AggregateBalanceInformation39`, `AggregateBalanceInformation40`, `AggregateBalanceInformation42`, `AggregateBalanceInformation43`, `AggregateBalanceInformation44`, `AggregateBalanceInformation45`, `AggregateBalanceInformation46`, `AggregateBalanceInformation8`, `AggregateBalanceInformation9`, `AggregateBalancePerSafekeepingPlace12`, `AggregateBalancePerSafekeepingPlace16`, `AggregateBalancePerSafekeepingPlace21`, `AggregateBalancePerSafekeepingPlace25`, `AggregateBalancePerSafekeepingPlace29`, `AggregateBalancePerSafekeepingPlace30`, `AggregateBalancePerSafekeepingPlace34`, `AggregateBalancePerSafekeepingPlace35`, `AggregateBalancePerSafekeepingPlace37`, `AggregateBalancePerSafekeepingPlace40`, `AggregateBalancePerSafekeepingPlace42`, `AggregateBalancePerSafekeepingPlace7`
 
-## CashClearingSystemRule (35)
+## AdditionalDetailsRule (32)
 
-> The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks.
-
-Not checked because guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data
-
-Types: `SettlementDetails108`, `SettlementDetails116`, `SettlementDetails117`, `SettlementDetails126`, `SettlementDetails127`, `SettlementDetails130`, `SettlementDetails131`, `SettlementDetails139`, `SettlementDetails149`, `SettlementDetails150`, `SettlementDetails153`, `SettlementDetails161`, `SettlementDetails162`, `SettlementDetails174`, `SettlementDetails184`, `SettlementDetails190`, `SettlementDetails197`, `SettlementDetails198`, `SettlementDetails2`, `SettlementDetails231`, `SettlementDetails232`, `SettlementDetails235`, `SettlementDetails25`, `SettlementDetails27`, `SettlementDetails28`, `SettlementDetails47`, `SettlementDetails48`, `SettlementDetails49`, `SettlementDetails5`, `SettlementDetails7`, `SettlementDetails74`, `SettlementDetails75`, `SettlementDetails91`, `SettlementDetails92`, `SettlementDetails99`
-
-## AdditionalDetailsRule (34)
-
-> Unless bilaterally agreed between the Sender and Receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
+> Unless bilaterally agreed between the sender and receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.
 
 Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
 
-Types: `IntraPositionDetails1`, `IntraPositionDetails11`, `IntraPositionDetails12`, `IntraPositionDetails2`, `IntraPositionDetails21`, `IntraPositionDetails22`, `IntraPositionDetails27`, `IntraPositionDetails33`, `IntraPositionDetails34`, `IntraPositionDetails35`, `IntraPositionDetails36`, `IntraPositionDetails41`, `IntraPositionDetails43`, `IntraPositionDetails46`, `IntraPositionDetails47`, `IntraPositionDetails55`, `IntraPositionDetails56`, `IntraPositionDetails58`, `IntraPositionDetails62`, `IntraPositionMovementDetails1`, `IntraPositionMovementDetails11`, `IntraPositionMovementDetails12`, `IntraPositionMovementDetails13`, `IntraPositionMovementDetails14`, `IntraPositionMovementDetails15`, `IntraPositionMovementDetails16`, `IntraPositionMovementDetails17`, `IntraPositionMovementDetails18`, `IntraPositionMovementDetails19`, `IntraPositionMovementDetails20`, `IntraPositionMovementDetails21`, `IntraPositionMovementDetails5`, `IntraPositionMovementDetails7`, `IntraPositionMovementDetails9`
+Types: `SecuritiesTradeDetails101`, `SecuritiesTradeDetails102`, `SecuritiesTradeDetails106`, `SecuritiesTradeDetails108`, `SecuritiesTradeDetails109`, `SecuritiesTradeDetails110`, `SecuritiesTradeDetails115`, `SecuritiesTradeDetails117`, `SecuritiesTradeDetails118`, `SecuritiesTradeDetails119`, `SecuritiesTradeDetails120`, `SecuritiesTradeDetails121`, `SecuritiesTradeDetails124`, `SecuritiesTradeDetails128`, `SecuritiesTradeDetails131`, `SecuritiesTradeDetails132`, `SecuritiesTradeDetails133`, `SecuritiesTradeDetails142`, `SecuritiesTradeDetails143`, `SecuritiesTradeDetails145`, `SecuritiesTradeDetails146`, `SecuritiesTradeDetails147`, `SecuritiesTradeDetails149`, `SecuritiesTradeDetails150`, `SecuritiesTradeDetails153`, `SecuritiesTradeDetails91`, `SecuritiesTradeDetails92`, `SecuritiesTradeDetails93`, `SecuritiesTradeDetails96`, `SecuritiesTradeDetails97`, `SecuritiesTradeDetails98`, `SecuritiesTradeDetails99`
+
+## InvestorCountryCodeRule (30)
+
+> If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.
+
+Not checked because explains what a country code means (the nationality of the investor); it states no check on the data
+
+Types: `OtherParties10`, `OtherParties11`, `OtherParties12`, `OtherParties19`, `OtherParties2`, `OtherParties26`, `OtherParties27`, `OtherParties28`, `OtherParties29`, `OtherParties3`, `OtherParties30`, `OtherParties31`, `OtherParties39`, `OtherParties4`, `OtherParties42`, `OtherParties8`, `OtherParties9`, `TransactionDetails100`, `TransactionDetails110`, `TransactionDetails121`, `TransactionDetails142`, `TransactionDetails161`, `TransactionDetails22`, `TransactionDetails36`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails61`, `TransactionDetails70`, `TransactionDetails79`, `TransactionDetails87`
+
+## SettlementStatusAndMatchedRule (30)
+
+> If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).
+
+Not checked because describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data
+
+Types: `SecuritiesFinancingStatusAdvice002V06`, `SecuritiesFinancingStatusAdvice002V07`, `SecuritiesFinancingStatusAdvice002V08`, `SecuritiesFinancingStatusAdvice002V09`, `SecuritiesFinancingStatusAdviceV01`, `SecuritiesFinancingStatusAdviceV02`, `SecuritiesFinancingStatusAdviceV03`, `SecuritiesFinancingStatusAdviceV04`, `SecuritiesFinancingStatusAdviceV05`, `SecuritiesFinancingStatusAdviceV06`, `SecuritiesSettlementTransactionStatusAdvice002V07`, `SecuritiesSettlementTransactionStatusAdvice002V08`, `SecuritiesSettlementTransactionStatusAdvice002V09`, `SecuritiesSettlementTransactionStatusAdvice002V10`, `SecuritiesSettlementTransactionStatusAdvice002V11`, `SecuritiesSettlementTransactionStatusAdvice002V12`, `SecuritiesSettlementTransactionStatusAdviceV01`, `SecuritiesSettlementTransactionStatusAdviceV02`, `SecuritiesSettlementTransactionStatusAdviceV03`, `SecuritiesSettlementTransactionStatusAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV05`, `SecuritiesSettlementTransactionStatusAdviceV06`, `SecuritiesSettlementTransactionStatusAdviceV07`, `StatusAndReason12`, `StatusAndReason19`, `StatusAndReason28`, `StatusAndReason29`, `StatusAndReason3`, `StatusAndReason48`, `StatusAndReason50`
 
 ## SubBalanceAdditionalDetailsRule (29)
 
@@ -95,22 +215,6 @@ Not checked because whether the free text holds information that a structured fi
 
 Types: `AdditionalBalanceBreakdown1`, `AdditionalBalanceInformation11`, `AdditionalBalanceInformation14`, `AdditionalBalanceInformation15`, `AdditionalBalanceInformation16`, `AdditionalBalanceInformation17`, `AdditionalBalanceInformation18`, `AdditionalBalanceInformation19`, `AdditionalBalanceInformation20`, `AdditionalBalanceInformation22`, `AdditionalBalanceInformation23`, `AdditionalBalanceInformation24`, `AdditionalBalanceInformation5`, `AdditionalBalanceInformation6`, `AdditionalBalanceInformation9`, `SubBalanceInformation11`, `SubBalanceInformation14`, `SubBalanceInformation15`, `SubBalanceInformation16`, `SubBalanceInformation17`, `SubBalanceInformation18`, `SubBalanceInformation19`, `SubBalanceInformation20`, `SubBalanceInformation22`, `SubBalanceInformation23`, `SubBalanceInformation24`, `SubBalanceInformation5`, `SubBalanceInformation6`, `SubBalanceInformation9`
 
-## TwoLegTransactionOpeningClosing1Rule (29)
-
-> For settlement of two part transactions (Securities Financing), the opening/initiation and closing/return of the transaction is confirmed by sending the following combination of TransactionIdentificationDetails/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) TriParty Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Lending Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB).
-
-Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
-
-Types: `SecuritiesTradeDetails105`, `SecuritiesTradeDetails122`, `SecuritiesTradeDetails127`, `SecuritiesTradeDetails137`, `SecuritiesTradeDetails140`, `SecuritiesTradeDetails141`, `SecuritiesTradeDetails152`, `SecuritiesTradeDetails95`, `TransactionDetails114`, `TransactionDetails115`, `TransactionDetails123`, `TransactionDetails124`, `TransactionDetails128`, `TransactionDetails129`, `TransactionDetails130`, `TransactionDetails131`, `TransactionDetails132`, `TransactionDetails133`, `TransactionDetails144`, `TransactionDetails145`, `TransactionDetails147`, `TransactionDetails154`, `TransactionDetails164`, `TransactionDetails165`, `TransactionDetails169`, `TransactionDetails170`, `TransactionDetails184`, `TransactionDetails185`, `TransactionDetails186`
-
-## LateDeliveryDateRule (27)
-
-> If LateDeliveryDate is used, then the transaction must be a pool trades that result from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late.
-
-Not checked because depends on the meaning of the transaction (a pool trade resulting from an original TBA), which is not in the message data; the closing sentence (a date after the settlement date) is a description of the element, not a condition of the rule
-
-Types: `SecuritiesTradeDetails105`, `SecuritiesTradeDetails127`, `SecuritiesTradeDetails140`, `SecuritiesTradeDetails17`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails4`, `SecuritiesTradeDetails49`, `SecuritiesTradeDetails61`, `SecuritiesTradeDetails69`, `SecuritiesTradeDetails85`, `TransactionDetails111`, `TransactionDetails123`, `TransactionDetails130`, `TransactionDetails144`, `TransactionDetails164`, `TransactionDetails25`, `TransactionDetails26`, `TransactionDetails39`, `TransactionDetails56`, `TransactionDetails62`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails75`, `TransactionDetails8`, `TransactionDetails90`, `TransactionDetails99`
-
 ## AdditionalDetailsRule (25)
 
 > Unless bilaterally agreed between the Sender and Receiver, if TransactionAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
@@ -118,6 +222,30 @@ Types: `SecuritiesTradeDetails105`, `SecuritiesTradeDetails127`, `SecuritiesTrad
 Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
 
 Types: `TransactionDetails103`, `TransactionDetails104`, `TransactionDetails111`, `TransactionDetails112`, `TransactionDetails24`, `TransactionDetails25`, `TransactionDetails26`, `TransactionDetails37`, `TransactionDetails39`, `TransactionDetails56`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails62`, `TransactionDetails63`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails75`, `TransactionDetails78`, `TransactionDetails8`, `TransactionDetails90`, `TransactionDetails91`, `TransactionDetails95`, `TransactionDetails96`, `TransactionDetails98`, `TransactionDetails99`
+
+## NoAccountOwnerTransactionIdentificationRule (24)
+
+> If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.
+
+Not checked because whether a reference is available to the sender is not in the message data
+
+Types: `SecuritiesTransactionCancellationRequest002V05`, `SecuritiesTransactionCancellationRequest002V06`, `SecuritiesTransactionCancellationRequest002V07`, `SecuritiesTransactionCancellationRequestV04`, `SecuritiesTransactionCancellationRequestV05`, `SecuritiesTransactionCancellationRequestV06`, `SecuritiesTransactionCancellationRequestV07`, `SecuritiesTransactionCancellationRequestV08`, `SecuritiesTransactionCancellationRequestV09`, `TransactionDetails101`, `TransactionDetails106`, `TransactionDetails108`, `TransactionDetails116`, `TransactionDetails119`, `TransactionDetails150`, `TransactionDetails159`, `TransactionDetails176`, `TransactionDetails181`, `TransactionDetails64`, `TransactionDetails76`, `TransactionDetails85`, `TransactionIdentifications25`, `TransactionIdentifications33`, `TransactionIdentifications37`
+
+## TwoLegTransactionOpeningClosing1Rule (24)
+
+> For settlement of two parts transactions (Securities Financing), the opening/initiation and closing/return of the transaction is identified by the providing of the below combination of SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) TriParty Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Lending Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB).
+
+Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `TransactionDetails100`, `TransactionDetails104`, `TransactionDetails105`, `TransactionDetails110`, `TransactionDetails111`, `TransactionDetails22`, `TransactionDetails26`, `TransactionDetails36`, `TransactionDetails39`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails56`, `TransactionDetails61`, `TransactionDetails62`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails70`, `TransactionDetails75`, `TransactionDetails79`, `TransactionDetails87`, `TransactionDetails90`, `TransactionDetails96`, `TransactionDetails97`, `TransactionDetails99`
+
+## TwoLegTransactionOpeningClosing2Rule (24)
+
+> For settlement of two parts transactions (buy-sell back, sell buy-back, collateral in and out), the opening/initiation and closing/return of the transaction is identified by the providing of the below combination of SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Sell-Buy Back: Sell SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (giver) Out Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI) Collateral (taker) In Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI).
+
+Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `TransactionDetails100`, `TransactionDetails104`, `TransactionDetails105`, `TransactionDetails110`, `TransactionDetails111`, `TransactionDetails22`, `TransactionDetails26`, `TransactionDetails36`, `TransactionDetails39`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails56`, `TransactionDetails61`, `TransactionDetails62`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails70`, `TransactionDetails75`, `TransactionDetails79`, `TransactionDetails87`, `TransactionDetails90`, `TransactionDetails96`, `TransactionDetails97`, `TransactionDetails99`
 
 ## AdditionalDetailsRule (23)
 
@@ -135,6 +263,22 @@ Not checked because whether the free text holds information that a structured fi
 
 Types: `TransactionDetails114`, `TransactionDetails115`, `TransactionDetails123`, `TransactionDetails124`, `TransactionDetails128`, `TransactionDetails129`, `TransactionDetails130`, `TransactionDetails131`, `TransactionDetails132`, `TransactionDetails133`, `TransactionDetails144`, `TransactionDetails145`, `TransactionDetails147`, `TransactionDetails154`, `TransactionDetails164`, `TransactionDetails165`, `TransactionDetails169`, `TransactionDetails170`, `TransactionDetails184`, `TransactionDetails185`, `TransactionDetails186`, `TransactionDetails187`
 
+## CurrencyToBuyOrSellRule (22)
+
+> CurrencyToBuy and CurrencyToSell in the TradeDetails message component, provides an instruction to the account servicer to execute a foreign exchange deal on behalf of the account owner. The purpose of the forex deal is to fund the purchase of securities. This field is not to be used when standing instructions have been established. If CurrencyToSell is used, then it implies the following: - the instruction is a receive. - the currency required for funding a purchase of securities, eg, the currency to be purchased, is the currency of the settlement amount. The currency to be sold to obtain settlement currency is provided by the currency to sell message element. Normally, this is the base currency of the portfolio. - the amount of currency to be bought is equal to the settlement amount of the transaction. This implies the forex will not be used for other transactions and that a bulk forex deal must be instructed by other means. - a forex deal to fund the purchase of securities should be executed in time for the currency to be available on the settlement date of the securities transaction. - a bilateral agreement regarding the use of this field has been established. If CurrencyToBuy is used, then it implies the following: - the instruction is a delivery - the currency received as proceeds from the sale of securities, eg, the currency to be sold, is the currency of the settlement amount. The currency to be bought is provided by the currency to buy message element. If proceeds are repatriated, this is in the base currency of the portfolio. - the amount of currency to be sold is equal to the settlement amount of the transaction. This implies a bulk forex deal must be instructed by other means. - a forex deal to repatriate proceeds after the sale of securities should be executed for the soonest possible value date after settlement of the securities, as permitted by market convention. - a bilateral agreement regarding the use of this field has been established.
+
+Not checked because usage guidance and the meaning of the fields (what the use of CurrencyToBuy or CurrencyToSell implies, standing instructions, a bilateral agreement): not a condition on elements.
+
+Types: `SecuritiesTradeDetails1`, `SecuritiesTradeDetails25`, `SecuritiesTradeDetails26`, `SecuritiesTradeDetails3`, `SecuritiesTradeDetails32`, `SecuritiesTradeDetails33`, `SecuritiesTradeDetails34`, `SecuritiesTradeDetails37`, `SecuritiesTradeDetails38`, `SecuritiesTradeDetails50`, `SecuritiesTradeDetails51`, `SecuritiesTradeDetails52`, `SecuritiesTradeDetails55`, `SecuritiesTradeDetails56`, `SecuritiesTradeDetails58`, `SecuritiesTradeDetails59`, `SecuritiesTradeDetails6`, `SecuritiesTradeDetails63`, `SecuritiesTradeDetails65`, `SecuritiesTradeDetails66`, `SecuritiesTradeDetails67`, `SecuritiesTradeDetails70`
+
+## LateDeliveryDateRule (22)
+
+> If LateDeliveryDate is used, then the transaction must be a pool trade that results from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late.
+
+Not checked because depends on the nature of the transaction (a pool trade resulting from an original TBA) and on the meaning of the date: not checkable on the message.
+
+Types: `SecuritiesTradeDetails104`, `SecuritiesTradeDetails108`, `SecuritiesTradeDetails109`, `SecuritiesTradeDetails110`, `SecuritiesTradeDetails119`, `SecuritiesTradeDetails120`, `SecuritiesTradeDetails121`, `SecuritiesTradeDetails123`, `SecuritiesTradeDetails126`, `SecuritiesTradeDetails131`, `SecuritiesTradeDetails132`, `SecuritiesTradeDetails133`, `SecuritiesTradeDetails142`, `SecuritiesTradeDetails144`, `SecuritiesTradeDetails146`, `SecuritiesTradeDetails147`, `SecuritiesTradeDetails149`, `SecuritiesTradeDetails151`, `SecuritiesTradeDetails91`, `SecuritiesTradeDetails92`, `SecuritiesTradeDetails94`, `SecuritiesTradeDetails97`
+
 ## OneElementPresentRule (22)
 
 > At least one element must be present.
@@ -143,6 +287,38 @@ Not checked because the text does not say which elements are meant ('at least on
 
 Types: `CompareEnergyDeliveryAttribute1`, `ContractMatchingCriteria3`, `ContractType14`, `ContractType15`, `Counterparty45`, `EnergyDeliveryAttribute10`, `FloatingRate13`, `MarginPortfolio4`, `OptionOrSwaption10`, `OptionOrSwaption11`, `PositionSetCollateralDimensions3`, `PositionSetDimensions16`, `TradeAdditionalQueryCriteria9`, `TradeDateTimeQueryCriteria5`, `TradeDateTimeQueryCriteria6`, `TradePartyQueryCriteria6`, `TradePartyQueryCriteria7`, `TradeReportHeader4`, `TradeSecurityIdentificationQueryCriteria3`, `TradeTransaction49`, `TradeTransaction50`, `TradeTransactionIdentification24`
 
+## LinkedQuantityRule (19)
+
+> If linked quantity for partial pair-off and turned quantity for partial turns is used, then its usage must be pre-agreed between the message account owner and account servicer.
+
+Not checked because the usage is to be pre-agreed between the account owner and the account servicer: the agreement is not in the message data (usage guidance)
+
+Types: `Linkages1`, `Linkages17`, `Linkages37`, `Linkages38`, `Linkages43`, `Linkages48`, `Linkages54`, `Linkages55`, `Linkages61`, `Linkages63`, `Linkages64`, `Linkages65`, `Linkages68`, `Linkages7`, `Linkages70`, `Linkages79`, `Linkages80`, `Linkages81`, `Linkages9`
+
+## SecuritiesFinancingSettlementRule (19)
+
+> In the framework of Securities Financing (repo, reverse repo, sec lending, sec borrowing), the SettlementInstruction can only be used for the plain vanilla settlement of the opening leg and closing leg.
+
+Not checked because usage guidance: the SettlementInstruction is for the plain vanilla settlement of the opening and closing leg of securities financing; what is plain vanilla is a matter of meaning
+
+Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlementTransactionInstruction002V07`, `SecuritiesSettlementTransactionInstruction002V08`, `SecuritiesSettlementTransactionInstruction002V09`, `SecuritiesSettlementTransactionInstruction002V10`, `SecuritiesSettlementTransactionInstruction002V11`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionInstructionV06`, `SecuritiesSettlementTransactionInstructionV07`, `SecuritiesSettlementTransactionInstructionV08`, `SecuritiesSettlementTransactionInstructionV09`, `SecuritiesSettlementTransactionInstructionV10`, `SecuritiesSettlementTransactionInstructionV11`, `SecuritiesSettlementTransactionInstructionV12`, `SecuritiesSettlementTransactionInstructionV13`
+
+## TwoLegTransactionOpeningClosing2Rule (18)
+
+> For settlement of two part transactions (buy-sell back, sell buy-back, collateral in and out), the opening/initiation and closing/return of the transaction is identified by the providing of the following combination of SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Sell-Buy Back: Sell SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (giver) Out Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI) Collateral (taker) In Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI).
+
+Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `TransactionDetails113`, `TransactionDetails115`, `TransactionDetails121`, `TransactionDetails123`, `TransactionDetails128`, `TransactionDetails130`, `TransactionDetails133`, `TransactionDetails134`, `TransactionDetails142`, `TransactionDetails144`, `TransactionDetails147`, `TransactionDetails148`, `TransactionDetails161`, `TransactionDetails164`, `TransactionDetails166`, `TransactionDetails170`, `TransactionDetails177`, `TransactionDetails185`
+
+## LinkagesUsageRule (17)
+
+> The linkages can only be used when modifying the Paired or Turned Quantity. For the changes of linking and unlinking messages this must be done with the SecuritiesSettlementConditionsModificationRequest.
+
+Not checked because usage rule about which message to use for which purpose (modifying quantities versus linking and unlinking): a rule about other messages and about intent, not checkable.
+
+Types: `SecuritiesSettlementTransactionModificationRequest002V04`, `SecuritiesSettlementTransactionModificationRequest002V05`, `SecuritiesSettlementTransactionModificationRequest002V06`, `SecuritiesSettlementTransactionModificationRequest002V07`, `SecuritiesSettlementTransactionModificationRequest002V08`, `SecuritiesSettlementTransactionModificationRequest002V09`, `SecuritiesSettlementTransactionModificationRequestV01`, `SecuritiesSettlementTransactionModificationRequestV02`, `SecuritiesSettlementTransactionModificationRequestV03`, `SecuritiesSettlementTransactionModificationRequestV04`, `SecuritiesSettlementTransactionModificationRequestV05`, `SecuritiesSettlementTransactionModificationRequestV06`, `SecuritiesSettlementTransactionModificationRequestV07`, `SecuritiesSettlementTransactionModificationRequestV08`, `SecuritiesSettlementTransactionModificationRequestV09`, `SecuritiesSettlementTransactionModificationRequestV10`, `SecuritiesSettlementTransactionModificationRequestV11`
+
 ## ValidISINRule (17)
 
 > ISIN code must pass checksum validation.
@@ -150,6 +326,78 @@ Types: `CompareEnergyDeliveryAttribute1`, `ContractMatchingCriteria3`, `Contract
 Not checked because the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here
 
 Types: `CreditDefaultSwapDerivative4`, `CreditDefaultSwapDerivative6`, `SecurityInstrumentDescription17`, `SecurityInstrumentDescription9`, `TransparencyDataReport10`, `TransparencyDataReport11`, `TransparencyDataReport12`, `TransparencyDataReport13`, `TransparencyDataReport14`, `TransparencyDataReport15`, `TransparencyDataReport16`, `TransparencyDataReport17`, `TransparencyDataReport18`, `TransparencyDataReport20`, `TransparencyDataReport21`, `TransparencyDataReport22`, `VolumeCapReport2`
+
+## OpeningClosingUsageRule (16)
+
+> For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI).
+
+Not checked because describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `SettlementDetails113`, `SettlementDetails122`, `SettlementDetails138`, `SettlementDetails146`, `SettlementDetails158`, `SettlementDetails165`, `SettlementDetails179`, `SettlementDetails189`, `SettlementDetails195`, `SettlementDetails200`, `SettlementDetails208`, `SettlementDetails218`, `SettlementDetails230`, `SettlementDetails50`, `SettlementDetails68`, `SettlementDetails94`
+
+## PorfolioRule (16)
+
+> If ProductTransfer\Portfolio is present, then one or more message elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present If ProductTransfer\Portfolio is present, then one or more message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.
+
+Not checked because only says what may be present ('may be present'); it forbids nothing, so there is nothing to check
+
+Types: `AccountHoldingInformationRequestV02`, `AccountHoldingInformationV02`, `AccountHoldingInformationV03`, `ISATransfer9`, `PEPISATransfer11`, `PEPISATransfer7`, `PEPOrISAOrPortfolioInformationV01`, `PEPOrISAOrPortfolioTransferConfirmationV02`, `PEPOrISAOrPortfolioTransferInstructionV02`, `PortfolioTransferConfirmationV03`, `PortfolioTransferConfirmationV04`, `PortfolioTransferConfirmationV05`, `PortfolioTransferInstructionV03`, `PortfolioTransferInstructionV04`, `PortfolioTransferInstructionV05`, `RequestForPEPOrISAOrPortfolioInformationV01`
+
+## SettlementDetailsElementsUsageRule (16)
+
+> Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer.
+
+Not checked because the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data
+
+Types: `SettlementDetails113`, `SettlementDetails122`, `SettlementDetails138`, `SettlementDetails146`, `SettlementDetails158`, `SettlementDetails165`, `SettlementDetails179`, `SettlementDetails189`, `SettlementDetails195`, `SettlementDetails200`, `SettlementDetails208`, `SettlementDetails218`, `SettlementDetails230`, `SettlementDetails50`, `SettlementDetails68`, `SettlementDetails94`
+
+## TwoLegTransactionOpeningClosing1Rule (16)
+
+> For settlement of two part transactions (Securities Financing), the opening/initiation and closing/return of the transaction is confirmed by sending the following combination of TransactionIdentificationDetails/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Reverse Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) TriParty Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Lending Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB).
+
+Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `SecuritiesSettlementTransactionAllegementNotification002V08`, `SecuritiesSettlementTransactionAllegementNotification002V09`, `SecuritiesSettlementTransactionAllegementNotification002V10`, `SecuritiesSettlementTransactionAllegementNotificationV08`, `SecuritiesSettlementTransactionAllegementNotificationV09`, `SecuritiesSettlementTransactionAllegementNotificationV10`, `SecuritiesSettlementTransactionAllegementNotificationV11`, `SecuritiesSettlementTransactionAllegementNotificationV12`, `SecuritiesSettlementTransactionInstruction002V09`, `SecuritiesSettlementTransactionInstruction002V10`, `SecuritiesSettlementTransactionInstruction002V11`, `SecuritiesSettlementTransactionInstructionV09`, `SecuritiesSettlementTransactionInstructionV10`, `SecuritiesSettlementTransactionInstructionV11`, `SecuritiesSettlementTransactionInstructionV12`, `SecuritiesSettlementTransactionInstructionV13`
+
+## TwoLegTransactionOpeningClosingRule (15)
+
+> For transactions settling in two legs (Securities Financing), the opening/initiation and closing/return information of the transaction is provided by sending the below combination of SecuritiesMovementType codes and SecuritiesFinancingTransactionType codes: Repo Opening SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: Repo (REPU) Repo Closing SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: Repo (REPU) Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: ReverseRepo (RVPO) Securities Lending Initiation SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: SecuritiesLending (SECL) Securities Lending Return SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: SecuritiesBorrowing (SECB).
+
+Not checked because describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactionDetails2`, `SecuritiesFinancingTransactionDetails21`, `SecuritiesFinancingTransactionDetails24`, `SecuritiesFinancingTransactionDetails26`, `SecuritiesFinancingTransactionDetails33`, `SecuritiesFinancingTransactionDetails35`, `SecuritiesFinancingTransactionDetails36`, `SecuritiesFinancingTransactionDetails8`, `TransactionTypeAndAdditionalParameters10`, `TransactionTypeAndAdditionalParameters12`, `TransactionTypeAndAdditionalParameters16`, `TransactionTypeAndAdditionalParameters19`, `TransactionTypeAndAdditionalParameters22`, `TransactionTypeAndAdditionalParameters3`
+
+## ModificationRequestPresenceRule (14)
+
+> At least one securities settlement conditions modification request type must be present.
+
+Not checked because the text does not say which members are the 'modification request types' (the type mixes request types with references and settings): a specification defect, no reading is guessed
+
+Types: `RequestDetails1`, `RequestDetails11`, `RequestDetails13`, `RequestDetails15`, `RequestDetails16`, `RequestDetails20`, `RequestDetails21`, `RequestDetails27`, `RequestDetails29`, `RequestDetails31`, `RequestDetails32`, `RequestDetails33`, `RequestDetails6`, `RequestDetails8`
+
+## OtherProcessingRule (14)
+
+> If OtherProcessing is used, then its usage must be pre-agreed between the sender and receiver.
+
+Not checked because whether the use of OtherProcessing was pre-agreed between sender and receiver is not in the message data (usage guidance)
+
+Types: `RequestDetails1`, `RequestDetails11`, `RequestDetails13`, `RequestDetails15`, `RequestDetails16`, `RequestDetails20`, `RequestDetails21`, `RequestDetails27`, `RequestDetails29`, `RequestDetails31`, `RequestDetails32`, `RequestDetails33`, `RequestDetails6`, `RequestDetails8`
+
+## QualifiedForeignIntermediaryRule (14)
+
+> If Qualified Foreign Intermediary is used, then the instruction must be a delivery.
+
+Not checked because 'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed
+
+Types: `OtherParties12`, `OtherParties18`, `OtherParties19`, `OtherParties2`, `OtherParties27`, `OtherParties29`, `OtherParties32`, `OtherParties33`, `OtherParties35`, `OtherParties43`, `OtherParties44`, `OtherParties45`, `OtherParties8`, `OtherParties9`
+
+## SettlementConditionModificationApplicabilityRule (14)
+
+> All settlement condition modification request types do not apply to all account servicers.
+
+Not checked because states that not every request type applies to every account servicer: a matter between the parties and not in the message data (and it names no element)
+
+Types: `RequestDetails1`, `RequestDetails11`, `RequestDetails13`, `RequestDetails15`, `RequestDetails16`, `RequestDetails20`, `RequestDetails21`, `RequestDetails27`, `RequestDetails29`, `RequestDetails31`, `RequestDetails32`, `RequestDetails33`, `RequestDetails6`, `RequestDetails8`
 
 ## SubSafekeepingReportingRule (14)
 
@@ -175,6 +423,14 @@ Not checked because the text names HoldingAdditionnalDetails, a misspelling of t
 
 Types: `AggregateBalancePerSafekeepingPlace11`, `AggregateBalancePerSafekeepingPlace15`, `AggregateBalancePerSafekeepingPlace20`, `AggregateBalancePerSafekeepingPlace24`, `AggregateBalancePerSafekeepingPlace28`, `AggregateBalancePerSafekeepingPlace31`, `AggregateBalancePerSafekeepingPlace32`, `AggregateBalancePerSafekeepingPlace36`, `AggregateBalancePerSafekeepingPlace39`, `AggregateBalancePerSafekeepingPlace41`, `AggregateBalancePerSafekeepingPlace43`, `AggregateBalancePerSafekeepingPlace44`, `AggregateBalancePerSafekeepingPlace8`
 
+## OtherReferenceRule (13)
+
+> Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+
+Not checked because usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked
+
+Types: `MessageAndBusinessReference11`, `MessageAndBusinessReference12`, `MessageAndBusinessReference13`, `MessageAndBusinessReference14`, `MessageAndBusinessReference7`, `MessageAndBusinessReference8`, `TransferInstructionStatusReportV04`, `TransferInstructionStatusReportV05`, `TransferInstructionStatusReportV06`, `TransferInstructionStatusReportV07`, `TransferInstructionStatusReportV08`, `TransferInstructionStatusReportV09`, `TransferInstructionStatusReportV10`
+
 ## PlaceOfListingRule (13)
 
 > If PlaceOfListing is used and a ISO 10383 MIC exists for the market to be identified, the ISO 10383 Market Identifier Code (MIC) must be used.
@@ -182,6 +438,22 @@ Types: `AggregateBalancePerSafekeepingPlace11`, `AggregateBalancePerSafekeepingP
 Not checked because whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data
 
 Types: `FinancialInstrumentAttributes124`, `FinancialInstrumentAttributes138`, `FinancialInstrumentAttributes15`, `FinancialInstrumentAttributes20`, `FinancialInstrumentAttributes21`, `FinancialInstrumentAttributes31`, `FinancialInstrumentAttributes35`, `FinancialInstrumentAttributes36`, `FinancialInstrumentAttributes4`, `FinancialInstrumentAttributes44`, `FinancialInstrumentAttributes64`, `FinancialInstrumentAttributes78`, `FinancialInstrumentAttributes8`
+
+## ReferenceRule (13)
+
+> The reference used to identify the transaction must be in line with the identification available for the status advice requested by the SecuritiesTransactionStatusQuery. For example, a SecuritiesTransactionStatusQuery must not request a SecuritiesSettlementTransactionStatusAdvice using a CorporateActionEventIdentification.
+
+Not checked because compares the identification of the transaction with that of the status advice requested by another message (the SecuritiesTransactionStatusQuery): a rule about other messages, not checkable.
+
+Types: `DocumentNumber12`, `DocumentNumber15`, `DocumentNumber16`, `DocumentNumber17`, `DocumentNumber18`, `DocumentNumber19`, `DocumentNumber2`, `DocumentNumber20`, `DocumentNumber21`, `DocumentNumber22`, `DocumentNumber5`, `DocumentNumber6`, `DocumentNumber9`
+
+## TradeDateRule (13)
+
+> If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.
+
+Not checked because that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
+
+Types: `SecuritiesTradeDetails17`, `SecuritiesTradeDetails19`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails24`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails4`, `SecuritiesTradeDetails48`, `SecuritiesTradeDetails49`, `SecuritiesTradeDetails57`, `SecuritiesTradeDetails61`, `SecuritiesTradeDetails69`, `SecuritiesTradeDetails7`, `SecuritiesTradeDetails85`
 
 ## AccountIdentificationRule (12)
 
@@ -191,21 +463,29 @@ Not checked because the condition (the message is linked to an account opening r
 
 Types: `RedemptionMultipleOrderConfirmationV02`, `RedemptionOrderConfirmationAmendmentV01`, `RedemptionOrderConfirmationV03`, `RedemptionOrderConfirmationV04`, `RedemptionOrderConfirmationV05`, `RedemptionOrderConfirmationV06`, `SubscriptionMultipleOrderConfirmationV02`, `SubscriptionOrderConfirmationAmendmentV01`, `SubscriptionOrderConfirmationV03`, `SubscriptionOrderConfirmationV04`, `SubscriptionOrderConfirmationV05`, `SubscriptionOrderConfirmationV06`
 
-## DenominationRule (12)
+## AdditionalPhysicalOrRegistrationDetailsRule (12)
 
-> Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field.
+> If AdditionalPhysicalOrRegistrationDetails is used, then the instruction must be free of payment.
 
-Not checked because whether DenominationChoice holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+Not checked because on SecuritiesSettlementTransactionGenerationNotification002V06, SecuritiesSettlementTransactionGenerationNotification002V07, SecuritiesSettlementTransactionGenerationNotification002V08, SecuritiesSettlementTransactionGenerationNotification002V09, SecuritiesSettlementTransactionGenerationNotification002V10, SecuritiesSettlementTransactionGenerationNotification002V11, SecuritiesSettlementTransactionGenerationNotificationV01, SecuritiesSettlementTransactionGenerationNotificationV02, SecuritiesSettlementTransactionGenerationNotificationV03, SecuritiesSettlementTransactionGenerationNotificationV04, SecuritiesSettlementTransactionGenerationNotificationV05, SecuritiesSettlementTransactionGenerationNotificationV06 the text names an element or path that the type does not have (ISecuritiesSettlementTransactionGenerationNotification002V06 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotification002V07 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotification002V08 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotification002V09 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotification002V10 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotification002V11 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotificationV01 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotificationV02 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotificationV03 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotificationV04 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotificationV05 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotificationV06 has no member SettlementTypeAndAdditionalParameters): a defect of the specification for these types, whose meaning is not guessed
 
-Types: `QuantityAndAccount107`, `QuantityAndAccount114`, `QuantityAndAccount14`, `QuantityAndAccount26`, `QuantityAndAccount45`, `QuantityAndAccount50`, `QuantityAndAccount67`, `QuantityAndAccount71`, `QuantityAndAccount8`, `QuantityAndAccount84`, `QuantityAndAccount89`, `QuantityAndAccount99`
+Types: `SecuritiesSettlementTransactionGenerationNotification002V06`, `SecuritiesSettlementTransactionGenerationNotification002V07`, `SecuritiesSettlementTransactionGenerationNotification002V08`, `SecuritiesSettlementTransactionGenerationNotification002V09`, `SecuritiesSettlementTransactionGenerationNotification002V10`, `SecuritiesSettlementTransactionGenerationNotification002V11`, `SecuritiesSettlementTransactionGenerationNotificationV01`, `SecuritiesSettlementTransactionGenerationNotificationV02`, `SecuritiesSettlementTransactionGenerationNotificationV03`, `SecuritiesSettlementTransactionGenerationNotificationV04`, `SecuritiesSettlementTransactionGenerationNotificationV05`, `SecuritiesSettlementTransactionGenerationNotificationV06`
 
-## SafekeepingPlaceRule (12)
+## BuyToCoverRule (12)
 
-> The SafekeepingPlace functionality in the settlement instructions is only to be used for global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD.
+> If SettlementParameters/SettlementTransactionCondition BuyToCover (BUTC) is used, then at least one Linkage must be present with the reference of the sell instruction (may be more than one) to be covered by the concerned buy.
 
-Not checked because usage guidance: who may use the SafekeepingPlace functionality (global custodians that let clients choose where securities are held) is not in the message data
+Not checked because checkable (a Linkage is present when SettlementTransactionCondition has the code BUTC), but the reading vocabulary has no condition that a code is among the items of a collection (the condition is on one item of SettlementParameters/SettlementTransactionCondition among several, and [*] in a condition reads as every item): a follow-up of the area work. That a Linkage carries the reference of the sell instruction is a matter of meaning and is not in the message data.
 
-Types: `QuantityAndAccount107`, `QuantityAndAccount114`, `QuantityAndAccount14`, `QuantityAndAccount26`, `QuantityAndAccount45`, `QuantityAndAccount50`, `QuantityAndAccount67`, `QuantityAndAccount71`, `QuantityAndAccount8`, `QuantityAndAccount84`, `QuantityAndAccount89`, `QuantityAndAccount99`
+Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlementTransactionInstruction002V07`, `SecuritiesSettlementTransactionInstruction002V08`, `SecuritiesSettlementTransactionInstruction002V09`, `SecuritiesSettlementTransactionInstruction002V10`, `SecuritiesSettlementTransactionInstruction002V11`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionInstructionV06`
+
+## RegistrationDetailsRule (12)
+
+> If SettlementParameters/Registration is used with code YREG (Registration to take place), then additional registration details must be specified in the AdditonalInformation/RegistrationDetails field of the Party (Receiving or DeliveringSettlementParties) under whom the registration must take place, unless this information is already available at the account servicer via standing instruction/SLA.
+
+Not checked because whether additional registration details are specified in the RegistrationDetails of the party under whom the registration takes place, unless the account servicer already has them by standing instruction or SLA, depends on information outside the message (a standing instruction or SLA)
+
+Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlementTransactionInstruction002V07`, `SecuritiesSettlementTransactionInstruction002V08`, `SecuritiesSettlementTransactionInstruction002V09`, `SecuritiesSettlementTransactionInstruction002V10`, `SecuritiesSettlementTransactionInstruction002V11`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionInstructionV06`
 
 ## TwoLegTransactionOpeningClosing1Rule (12)
 
@@ -215,14 +495,6 @@ Not checked because describes which combinations of SecuritiesMovementType and S
 
 Types: `TransactionDetails103`, `TransactionDetails112`, `TransactionDetails187`, `TransactionDetails24`, `TransactionDetails37`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails63`, `TransactionDetails78`, `TransactionDetails91`, `TransactionDetails95`, `TransactionDetails98`
 
-## TwoLegTransactionOpeningClosing1Rule (12)
-
-> For settlement of two parts transactions (Securities Financing), the opening/initiation and closing/return of the transaction is identified by the providing of the below combination of SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) TriParty Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Lending Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB).
-
-Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
-
-Types: `TransactionDetails104`, `TransactionDetails111`, `TransactionDetails26`, `TransactionDetails39`, `TransactionDetails56`, `TransactionDetails62`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails75`, `TransactionDetails90`, `TransactionDetails96`, `TransactionDetails99`
-
 ## TwoLegTransactionOpeningClosing2Rule (12)
 
 > For settlement of two parts transactions (buy-sell back, sell buy-back, collateral in and out), the opening/initiation and closing/return of the transaction is confirmed by sending the below combination of SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Sell-Buy Back: Sell SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (giver) Out Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI) Collateral (taker) In Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI).
@@ -230,14 +502,6 @@ Types: `TransactionDetails104`, `TransactionDetails111`, `TransactionDetails26`,
 Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
 
 Types: `TransactionDetails103`, `TransactionDetails112`, `TransactionDetails187`, `TransactionDetails24`, `TransactionDetails37`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails63`, `TransactionDetails78`, `TransactionDetails91`, `TransactionDetails95`, `TransactionDetails98`
-
-## TwoLegTransactionOpeningClosing2Rule (12)
-
-> For settlement of two parts transactions (buy-sell back, sell buy-back, collateral in and out), the opening/initiation and closing/return of the transaction is identified by the providing of the below combination of SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Sell-Buy Back: Sell SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (giver) Out Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI) Collateral (taker) In Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI).
-
-Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
-
-Types: `TransactionDetails104`, `TransactionDetails111`, `TransactionDetails26`, `TransactionDetails39`, `TransactionDetails56`, `TransactionDetails62`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails75`, `TransactionDetails90`, `TransactionDetails96`, `TransactionDetails99`
 
 ## LateDeliveryDateRule (11)
 
@@ -247,6 +511,30 @@ Not checked because depends on the meaning of the transaction (a pool trade resu
 
 Types: `SecuritiesTradeDetails122`, `SecuritiesTradeDetails137`, `SecuritiesTradeDetails141`, `SecuritiesTradeDetails152`, `SecuritiesTradeDetails95`, `TransactionDetails115`, `TransactionDetails128`, `TransactionDetails133`, `TransactionDetails147`, `TransactionDetails170`, `TransactionDetails185`
 
+## PartyRule (11)
+
+> Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified.
+
+Not checked because describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data
+
+Types: `AdditionalInformation11`, `AdditionalInformation12`, `AdditionalInformation13`, `AdditionalInformation14`, `AdditionalInformation16`, `AdditionalInformation17`, `AdditionalInformation26`, `AdditionalInformation28`, `AdditionalInformation3`, `AdditionalInformation7`, `AdditionalInformation9`
+
+## PhysicalInstructionDetailsUsageRule (11)
+
+> PhysicalInstructionDetails can only be used with free of payment instructions.
+
+Not checked because names PhysicalInstructionDetails and the free of payment instruction, neither of which is a member of this type (it holds only ModifiedTransactionDetails and UpdateType): the rule is of the transaction details nested in the update, and the specification's text does not say where; no reading is guessed
+
+Types: `SecuritiesSettlementTransactionModificationRequest002V04`, `SecuritiesSettlementTransactionModificationRequest002V05`, `SecuritiesSettlementTransactionModificationRequest002V06`, `SecuritiesSettlementTransactionModificationRequest002V07`, `SecuritiesSettlementTransactionModificationRequestV01`, `SecuritiesSettlementTransactionModificationRequestV02`, `SecuritiesSettlementTransactionModificationRequestV03`, `SecuritiesSettlementTransactionModificationRequestV04`, `SecuritiesSettlementTransactionModificationRequestV05`, `SecuritiesSettlementTransactionModificationRequestV06`, `SecuritiesSettlementTransactionModificationRequestV07`
+
+## QuantityRule (11)
+
+> If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised.
+
+Not checked because depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.
+
+Types: `AdditionalInformation11`, `AdditionalInformation12`, `AdditionalInformation13`, `AdditionalInformation14`, `AdditionalInformation16`, `AdditionalInformation17`, `AdditionalInformation26`, `AdditionalInformation28`, `AdditionalInformation3`, `AdditionalInformation7`, `AdditionalInformation9`
+
 ## SubSafekeepingReportingRule (11)
 
 > Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver.
@@ -255,6 +543,46 @@ Not checked because use of consolidated reports on a sub-safekeeping account is 
 
 Types: `SubAccountIdentification55`, `SubAccountIdentification56`, `SubAccountIdentification57`, `SubAccountIdentification58`, `SubAccountIdentification65`, `SubAccountIdentification67`, `SubAccountIdentification68`, `SubAccountIdentification69`, `SubAccountIdentification71`, `SubAccountIdentification72`, `SubAccountIdentification75`
 
+## TotalUnitsNumberRule (11)
+
+> TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber.
+
+Not checked because checkable (the sum of UnitsDetails/UnitsNumber equals TotalUnitsNumber), but the reading vocabulary has no sum over members that are choices (TotalUnitsNumber and UnitsNumber are choices of quantity kinds on this type): a follow-up of the area work.
+
+Types: `Transfer1`, `Transfer10`, `Transfer17`, `Transfer18`, `Transfer2`, `Transfer25`, `Transfer26`, `Transfer4`, `Transfer7`, `Transfer8`, `Transfer9`
+
+## TradeDateRule (11)
+
+> If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, for example, of the stock exchange, or of the selling broker for OTC.
+
+Not checked because that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
+
+Types: `SecuritiesTradeDetails105`, `SecuritiesTradeDetails111`, `SecuritiesTradeDetails114`, `SecuritiesTradeDetails127`, `SecuritiesTradeDetails138`, `SecuritiesTradeDetails139`, `SecuritiesTradeDetails140`, `SecuritiesTradeDetails148`, `SecuritiesTradeDetails154`, `SecuritiesTradeDetails72`, `SecuritiesTradeDetails81`
+
+## TwoLegTransactionOpeningClosing1Rule (11)
+
+> For settlement of two parts transactions (Securities Financing), the opening/initiation and closing/return of the transaction is instructed by sending the below combination of SettlementTypeAndAdditionalParameters/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Reverse Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) TriParty Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Lending Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB).
+
+Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlementTransactionInstruction002V07`, `SecuritiesSettlementTransactionInstruction002V08`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionInstructionV06`, `SecuritiesSettlementTransactionInstructionV07`, `SecuritiesSettlementTransactionInstructionV08`
+
+## TwoLegTransactionOpeningClosing1Rule (11)
+
+> For settlement of two parts transactions (Securities Financing), the opening/initiation and closing/return of the transaction is confirmed by sending the below combination of TransactionIdentificationDetails/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Repo Opening TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Repo Closing TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Reverse Repo Opening TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) Reverse Repo Closing TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) TriParty Repo Opening TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Lending Return TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB).
+
+Not checked because describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `SecuritiesSettlementTransactionConfirmation002V06`, `SecuritiesSettlementTransactionConfirmation002V07`, `SecuritiesSettlementTransactionConfirmation002V08`, `SecuritiesSettlementTransactionConfirmationV01`, `SecuritiesSettlementTransactionConfirmationV02`, `SecuritiesSettlementTransactionConfirmationV03`, `SecuritiesSettlementTransactionConfirmationV04`, `SecuritiesSettlementTransactionConfirmationV05`, `SecuritiesSettlementTransactionConfirmationV06`, `SecuritiesSettlementTransactionConfirmationV07`, `SecuritiesSettlementTransactionConfirmationV08`
+
+## TwoLegTransactionOpeningClosing2Rule (11)
+
+> For settlement of two parts transactions (buy-sell back, sell buy-back, collateral in and out), the opening/initiation and closing/return of the transaction is instructed by sending the below combination of SettlementTypeAndAdditionalParameters/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Sell-Buy Back: Sell SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (giver) Out Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI) Collateral (taker) In Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI).
+
+Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlementTransactionInstruction002V07`, `SecuritiesSettlementTransactionInstruction002V08`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionInstructionV06`, `SecuritiesSettlementTransactionInstructionV07`, `SecuritiesSettlementTransactionInstructionV08`
+
 ## TwoLegTransactionOpeningClosing2Rule (11)
 
 > For settlement of two part transactions (buy-sell back, sell buy-back, collateral in and out), the opening/initiation and closing/return of the transaction is confirmed by sending the following combination of SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Sell-Buy Back: Sell SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (giver) Out Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI) Collateral (taker) In Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI).
@@ -262,6 +590,14 @@ Types: `SubAccountIdentification55`, `SubAccountIdentification56`, `SubAccountId
 Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
 
 Types: `TransactionDetails114`, `TransactionDetails124`, `TransactionDetails129`, `TransactionDetails131`, `TransactionDetails132`, `TransactionDetails145`, `TransactionDetails154`, `TransactionDetails165`, `TransactionDetails169`, `TransactionDetails184`, `TransactionDetails186`
+
+## TwoLegTransactionOpeningClosing2Rule (11)
+
+> For settlement of two parts transactions (buy-sell back, sell buy-back, collateral in and out), the opening/initiation and closing/return of the transaction is confirmed by sending the below combination of TransactionIdentificationDetails/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Sell-Buy Back: Sell TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (giver) Out Return TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI) Collateral (taker) In Return TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI).
+
+Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `SecuritiesSettlementTransactionConfirmation002V06`, `SecuritiesSettlementTransactionConfirmation002V07`, `SecuritiesSettlementTransactionConfirmation002V08`, `SecuritiesSettlementTransactionConfirmationV01`, `SecuritiesSettlementTransactionConfirmationV02`, `SecuritiesSettlementTransactionConfirmationV03`, `SecuritiesSettlementTransactionConfirmationV04`, `SecuritiesSettlementTransactionConfirmationV05`, `SecuritiesSettlementTransactionConfirmationV06`, `SecuritiesSettlementTransactionConfirmationV07`, `SecuritiesSettlementTransactionConfirmationV08`
 
 ## AccountIdentificationRule (10)
 
@@ -311,13 +647,13 @@ Not checked because describes which combinations of SecuritiesMovementType and S
 
 Types: `SecuritiesTradeDetails17`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails4`, `SecuritiesTradeDetails49`, `SecuritiesTradeDetails61`, `SecuritiesTradeDetails68`, `SecuritiesTradeDetails69`, `SecuritiesTradeDetails71`, `SecuritiesTradeDetails85`
 
-## TwoLegTransactionOpeningClosing2Rule (10)
+## TwoLegTransactionOpeningClosing1Rule (10)
 
-> For settlement of two part transactions (buy-sell back, sell buy-back, collateral in and out), the opening/initiation and closing/return of the transaction is identified by the providing of the following combination of SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Sell-Buy Back: Sell SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (giver) Out Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI) Collateral (taker) In Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI).
+> For settlement of two parts transactions (Securities Financing), the opening/initiation and closing/return of the transaction is alleged by sending the below combination of SettlementTypeAndAdditionalParameters/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Reverse Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) TriParty Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Lending Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB).
 
-Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+Not checked because describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
 
-Types: `TransactionDetails115`, `TransactionDetails123`, `TransactionDetails128`, `TransactionDetails130`, `TransactionDetails133`, `TransactionDetails144`, `TransactionDetails147`, `TransactionDetails164`, `TransactionDetails170`, `TransactionDetails185`
+Types: `SecuritiesSettlementTransactionAllegementNotification002V05`, `SecuritiesSettlementTransactionAllegementNotification002V06`, `SecuritiesSettlementTransactionAllegementNotification002V07`, `SecuritiesSettlementTransactionAllegementNotificationV01`, `SecuritiesSettlementTransactionAllegementNotificationV02`, `SecuritiesSettlementTransactionAllegementNotificationV03`, `SecuritiesSettlementTransactionAllegementNotificationV04`, `SecuritiesSettlementTransactionAllegementNotificationV05`, `SecuritiesSettlementTransactionAllegementNotificationV06`, `SecuritiesSettlementTransactionAllegementNotificationV07`
 
 ## TwoLegTransactionOpeningClosing2Rule (10)
 
@@ -327,6 +663,38 @@ Not checked because describes which combinations of SecuritiesMovementType and S
 
 Types: `SecuritiesTradeDetails17`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails4`, `SecuritiesTradeDetails49`, `SecuritiesTradeDetails61`, `SecuritiesTradeDetails68`, `SecuritiesTradeDetails69`, `SecuritiesTradeDetails71`, `SecuritiesTradeDetails85`
 
+## TwoLegTransactionOpeningClosing2Rule (10)
+
+> For settlement of two parts transactions (buy-sell back, sell buy-back, collateral in and out), the opening/initiation and closing/return of the transaction is alleged by sending the below combination of SettlementTypeAndAdditionalParameters/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Sell-Buy Back: Sell SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (giver) Out Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI) Collateral (taker) In Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI).
+
+Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `SecuritiesSettlementTransactionAllegementNotification002V05`, `SecuritiesSettlementTransactionAllegementNotification002V06`, `SecuritiesSettlementTransactionAllegementNotification002V07`, `SecuritiesSettlementTransactionAllegementNotificationV01`, `SecuritiesSettlementTransactionAllegementNotificationV02`, `SecuritiesSettlementTransactionAllegementNotificationV03`, `SecuritiesSettlementTransactionAllegementNotificationV04`, `SecuritiesSettlementTransactionAllegementNotificationV05`, `SecuritiesSettlementTransactionAllegementNotificationV06`, `SecuritiesSettlementTransactionAllegementNotificationV07`
+
+## AdditionalDetailsRule (9)
+
+> Unless bilaterally agreed between the Sender and Receiver, If SettlementInstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
+
+Not checked because depends on the meaning of the free text (whether it holds information that can be provided in a structured field) and on a bilateral agreement between Sender and Receiver: not checkable on the message.
+
+Types: `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactionDetails2`, `SecuritiesFinancingTransactionDetails21`, `SecuritiesFinancingTransactionDetails24`, `SecuritiesFinancingTransactionDetails26`, `SecuritiesFinancingTransactionDetails33`, `SecuritiesFinancingTransactionDetails35`, `SecuritiesFinancingTransactionDetails36`, `SecuritiesFinancingTransactionDetails8`
+
+## DesignationRule (9)
+
+> If ProductTransfer\Portfolio\ISA is present, then TransferorAccount\Designation is not allowed. If ProductTransfer\Portfolio\Portfolio is present, then TransferorAccount\Designation is allowed.
+
+Not checked because the paths of the text (ProductTransfer\Portfolio\..., TransferorAccount\Designation, the investors) do not exist in this type: the rule is of the message that contains it, a defect of the specification's text for this type, no meaning is guessed
+
+Types: `ISATransfer1`, `ISATransfer10`, `ISATransfer2`, `ISATransfer4`, `ISATransfer5`, `ISATransfer6`, `ISATransfer7`, `ISATransfer9`, `PEPISATransfer11`
+
+## ISARule (9)
+
+> If ProductTransfer\Portfolio\ISA or ProductTransfer\Portfolio\Portfolio is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If ProductTransfer\Portfolio\ISA or ProductTransfer\Portfolio\Portfolio is present then the message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed.
+
+Not checked because the paths of the text (ProductTransfer\Portfolio\..., TransferorAccount\Designation, the investors) do not exist in this type: the rule is of the message that contains it, a defect of the specification's text for this type, no meaning is guessed
+
+Types: `ISATransfer1`, `ISATransfer10`, `ISATransfer2`, `ISATransfer4`, `ISATransfer5`, `ISATransfer6`, `ISATransfer7`, `ISATransfer9`, `PEPISATransfer11`
+
 ## OrderReferenceRule (9)
 
 > If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.
@@ -334,6 +702,14 @@ Types: `SecuritiesTradeDetails17`, `SecuritiesTradeDetails23`, `SecuritiesTradeD
 Not checked because whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated
 
 Types: `RedemptionBulkOrderConfirmationAmendmentV01`, `RedemptionBulkOrderConfirmationV03`, `RedemptionBulkOrderConfirmationV04`, `RedemptionBulkOrderConfirmationV05`, `SubscriptionBulkOrderConfirmation1`, `SubscriptionBulkOrderConfirmationAmendmentV01`, `SubscriptionBulkOrderConfirmationV03`, `SubscriptionBulkOrderConfirmationV04`, `SubscriptionBulkOrderConfirmationV05`
+
+## SecuritiesFinancingSettlementUsageRule (9)
+
+> In the framework of Securities Financing (repo, reverse repo, sec lending, sec borrowing), the SettlementInstruction can only be used for the plain vanilla settlement of the opening leg and closing leg.
+
+Not checked because usage guidance on which instructions the SettlementInstruction may be used for (the opening and closing legs of securities financing): the nature of the transaction is a meaning, not in the message data
+
+Types: `SecuritiesSettlementTransactionModificationRequest002V04`, `SecuritiesSettlementTransactionModificationRequest002V05`, `SecuritiesSettlementTransactionModificationRequest002V06`, `SecuritiesSettlementTransactionModificationRequestV01`, `SecuritiesSettlementTransactionModificationRequestV02`, `SecuritiesSettlementTransactionModificationRequestV03`, `SecuritiesSettlementTransactionModificationRequestV04`, `SecuritiesSettlementTransactionModificationRequestV05`, `SecuritiesSettlementTransactionModificationRequestV06`
 
 ## AccountIdentificationRule (8)
 
@@ -351,6 +727,14 @@ Not checked because the condition (the message is linked to an account opening r
 
 Types: `RedemptionMultipleOrderV02`, `RedemptionOrderV03`, `RedemptionOrderV04`, `RedemptionOrderV05`, `SubscriptionMultipleOrderV02`, `SubscriptionOrderV03`, `SubscriptionOrderV04`, `SubscriptionOrderV05`
 
+## AdditionalReasonInformationRule (8)
+
+> The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+
+Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
+
+Types: `AcceptedStatusReason11`, `AcceptedStatusReason4`, `AcceptedStatusReason7`, `AcceptedStatusReason8`, `PendingProcessingStatusReason1`, `ProprietaryStatusAndReason5`, `ReceivedStatusReason1`, `RejectedStatusReason12`
+
 ## AllegementStatusRule (8)
 
 > Unless bilaterally agreed between the Sender and Receiver, if AllegementDetails/Status is present, then the statement must be a delta statement (StatementGeneralDetails/UpdateType: Delta). In a complete statement (StatementGeneralDetails/UpdateType: Complete), a removed or cancelled Status (AllegementDetails/Status) must not be reported.
@@ -358,6 +742,22 @@ Types: `RedemptionMultipleOrderV02`, `RedemptionOrderV03`, `RedemptionOrderV04`,
 Not checked because the rule is conditional on a bilateral agreement, and what makes a status a removed or cancelled one (a meaning of the Status value) is not stated as a value: no reading is guessed, so the rule is not checked
 
 Types: `SecuritiesSettlementTransactionAllegementReport002V08`, `SecuritiesSettlementTransactionAllegementReport002V09`, `SecuritiesSettlementTransactionAllegementReport002V10`, `SecuritiesSettlementTransactionAllegementReportV08`, `SecuritiesSettlementTransactionAllegementReportV09`, `SecuritiesSettlementTransactionAllegementReportV10`, `SecuritiesSettlementTransactionAllegementReportV11`, `SecuritiesSettlementTransactionAllegementReportV12`
+
+## CashSettlementSystemUsageRule (8)
+
+> Cash settlement system codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSDs and central banks.
+
+Not checked because usage guidance on who may use the cash settlement system codes (agents directly involved in the settlement process): the role of the party is not in the message data
+
+Types: `SettlementDetails165`, `SettlementDetails179`, `SettlementDetails189`, `SettlementDetails195`, `SettlementDetails200`, `SettlementDetails208`, `SettlementDetails218`, `SettlementDetails230`
+
+## CashSettlementSystemUsageRule (8)
+
+> Cash settlement system codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks.
+
+Not checked because usage guidance: says who is to use the cash settlement system codes (agents directly involved in the settlement process); the role of the sender is not in the message data
+
+Types: `SettlementDetails113`, `SettlementDetails122`, `SettlementDetails138`, `SettlementDetails146`, `SettlementDetails158`, `SettlementDetails50`, `SettlementDetails68`, `SettlementDetails94`
 
 ## OneElementPresenceRule (8)
 
@@ -367,6 +767,22 @@ Not checked because the text does not say which subelements are meant ('these'),
 
 Types: `AcceptorConfigurationContent14`, `AcceptorConfigurationContent15`, `CardPaymentEnvironment81`, `CardPaymentEnvironment82`, `CreditTransferContext1`, `MaintenanceDelegateAction10`, `MaintenanceDelegateAction11`, `PaymentContext30`
 
+## SecuritiesFinancingSettlementUsageRule (8)
+
+> In the framework of Securities Financing (repo, reverse repo, securities lending, securities borrowing), the SettlementInstruction can only be used for the plain vanilla settlement of the opening leg and closing leg.
+
+Not checked because usage rule about which message to use for which settlement (plain vanilla opening and closing legs only): depends on intent, not a condition on elements.
+
+Types: `SecuritiesSettlementTransactionModificationRequest002V07`, `SecuritiesSettlementTransactionModificationRequest002V08`, `SecuritiesSettlementTransactionModificationRequest002V09`, `SecuritiesSettlementTransactionModificationRequestV07`, `SecuritiesSettlementTransactionModificationRequestV08`, `SecuritiesSettlementTransactionModificationRequestV09`, `SecuritiesSettlementTransactionModificationRequestV10`, `SecuritiesSettlementTransactionModificationRequestV11`
+
+## SingleAndMultipleTransferConfirmationReferencesGuideline1 (8)
+
+> TransferConfirmationReference may each be repeated across multiple instances of the TransferDetails component where the executing party allocates a common reference to several transfers that are being confirmed in the same message.
+
+Not checked because a guideline that gives permission (a reference may be repeated across TransferDetails): it forbids nothing, so there is nothing to check
+
+Types: `Transfer13`, `Transfer18`, `Transfer23`, `Transfer26`, `Transfer28`, `Transfer29`, `Transfer31`, `Transfer33`
+
 ## TotalAmountAndAmount2Rule (8)
 
 > If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount.
@@ -375,13 +791,29 @@ Not checked because the text names OriginalItem/Amount, but this type has Origin
 
 Types: `OriginalNotificationReference11`, `OriginalNotificationReference13`, `OriginalNotificationReference15`, `OriginalNotificationReference2`, `OriginalNotificationReference3`, `OriginalNotificationReference5`, `OriginalNotificationReference7`, `OriginalNotificationReference9`
 
-## TradeDateRule (8)
+## TotalUnitsNumberRule (8)
 
-> If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.
+> TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber else PortfolioTransferOutRate must be present.
 
-Not checked because that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
+Not checked because names TotalUnitsNumber and PortfolioTransferOutRate, neither of which is a member of this type (it has Quantity and UnitsDetails), and UnitsDetails/UnitsNumber is not an element of it either: no reading is guessed, a mistake in the specification's text for this type
 
-Types: `SecuritiesTradeDetails17`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails4`, `SecuritiesTradeDetails49`, `SecuritiesTradeDetails61`, `SecuritiesTradeDetails69`, `SecuritiesTradeDetails85`
+Types: `Transfer11`, `Transfer12`, `Transfer13`, `Transfer14`, `Transfer19`, `Transfer20`, `Transfer23`, `Transfer24`
+
+## TwoLegTransactionOpeningClosing1Rule (8)
+
+> For settlement of two part transactions (Securities Financing), the opening/initiation and closing/return of the transaction is confirmed by sending the following combination of TransactionIdentificationDetails/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Repo Opening TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Repo Closing TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Reverse Repo Opening TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) Reverse Repo Closing TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) TriParty Repo Opening TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Lending Return TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB).
+
+Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `SecuritiesSettlementTransactionConfirmation002V09`, `SecuritiesSettlementTransactionConfirmation002V10`, `SecuritiesSettlementTransactionConfirmation002V11`, `SecuritiesSettlementTransactionConfirmationV09`, `SecuritiesSettlementTransactionConfirmationV10`, `SecuritiesSettlementTransactionConfirmationV11`, `SecuritiesSettlementTransactionConfirmationV12`, `SecuritiesSettlementTransactionConfirmationV13`
+
+## TwoLegTransactionOpeningClosing2Rule (8)
+
+> For settlement of two part transactions (buy-sell back, sell buy-back, collateral in and out), the opening/initiation and closing/return of the transaction is instructed by sending the following combination of SettlementTypeAndAdditionalParameters/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Sell-Buy Back: Sell SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (giver) Out Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI) Collateral (taker) In Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI).
+
+Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `SecuritiesSettlementTransactionInstruction002V09`, `SecuritiesSettlementTransactionInstruction002V10`, `SecuritiesSettlementTransactionInstruction002V11`, `SecuritiesSettlementTransactionInstructionV09`, `SecuritiesSettlementTransactionInstructionV10`, `SecuritiesSettlementTransactionInstructionV11`, `SecuritiesSettlementTransactionInstructionV12`, `SecuritiesSettlementTransactionInstructionV13`
 
 ## TwoLegTransactionOpeningClosing2Rule (8)
 
@@ -391,6 +823,54 @@ Not checked because describes which combinations of SecuritiesMovementType and S
 
 Types: `SecuritiesTradeDetails105`, `SecuritiesTradeDetails122`, `SecuritiesTradeDetails127`, `SecuritiesTradeDetails137`, `SecuritiesTradeDetails140`, `SecuritiesTradeDetails141`, `SecuritiesTradeDetails152`, `SecuritiesTradeDetails95`
 
+## TwoLegTransactionOpeningClosing2Rule (8)
+
+> For settlement of two part transactions (buy-sell back, sell buy-back, collateral in and out), the opening/initiation and closing/return of the transaction is alleged by sending the following combination of SettlementTypeAndAdditionalParameters/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Sell-Buy Back: Sell SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (giver) Out Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI) Collateral (taker) In Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI).
+
+Not checked because describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `SecuritiesSettlementTransactionAllegementNotification002V08`, `SecuritiesSettlementTransactionAllegementNotification002V09`, `SecuritiesSettlementTransactionAllegementNotification002V10`, `SecuritiesSettlementTransactionAllegementNotificationV08`, `SecuritiesSettlementTransactionAllegementNotificationV09`, `SecuritiesSettlementTransactionAllegementNotificationV10`, `SecuritiesSettlementTransactionAllegementNotificationV11`, `SecuritiesSettlementTransactionAllegementNotificationV12`
+
+## TwoLegTransactionOpeningClosing2Rule (8)
+
+> For settlement of two part transactions (buy-sell back, sell buy-back, collateral in and out), the opening/initiation and closing/return of the transaction is confirmed by sending the following combination of TransactionIdentificationDetails/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Sell-Buy Back: Sell TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (giver) Out Return TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation TransactionIdentificationDetails/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI) Collateral (taker) In Return TransactionIdentificationDetails/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI).
+
+Not checked because describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
+
+Types: `SecuritiesSettlementTransactionConfirmation002V09`, `SecuritiesSettlementTransactionConfirmation002V10`, `SecuritiesSettlementTransactionConfirmation002V11`, `SecuritiesSettlementTransactionConfirmationV09`, `SecuritiesSettlementTransactionConfirmationV10`, `SecuritiesSettlementTransactionConfirmationV11`, `SecuritiesSettlementTransactionConfirmationV12`, `SecuritiesSettlementTransactionConfirmationV13`
+
+## AdditionalDetailsRule (7)
+
+> Unless bilaterally agreed between the sender and receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `IntraPositionDetails52`, `IntraPositionDetails53`, `IntraPositionDetails59`, `IntraPositionDetails61`, `IntraPositionDetails65`, `SecuritiesTradeDetails100`, `SecuritiesTradeDetails103`
+
+## BuyToCoverRule (7)
+
+> If SettlementParameters/SettlementTransactionCondition BuyToCover (BUTC) is present then at least one Linkage must be present with the reference of the sell instruction (may be more than one) to be covered by the concerned buy.
+
+Not checked because the linkage must carry the reference of the sell instruction to be covered: that a referenced instruction is a sell is a meaning of another transaction, not in the message data (the presence of a Linkage alone would be a weaker rule than the text)
+
+Types: `SecuritiesSettlementTransactionInstructionV07`, `SecuritiesSettlementTransactionInstructionV08`, `SecuritiesSettlementTransactionInstructionV09`, `SecuritiesSettlementTransactionInstructionV10`, `SecuritiesSettlementTransactionInstructionV11`, `SecuritiesSettlementTransactionInstructionV12`, `SecuritiesSettlementTransactionInstructionV13`
+
+## MasterAndTransferReferencesGuideline1 (7)
+
+> TransferReference, ClientReference and CounterpartyReference may each be repeated across multiple instances of the TransferDetails component where the respective party has allocated only a single reference to all transfers within the instruction. Where the instructing party allocates a master reference to link several transfers together, but does not allocate individual references at transfer level, it should repeat that reference in the MasterReference and each instance of TransferReference.
+
+Not checked because a guideline: says when a reference may be repeated across transfers and what the instructing party should do with a master reference; advice, not a constraint on the data
+
+Types: `Transfer11`, `Transfer15`, `Transfer19`, `Transfer21`, `Transfer27`, `Transfer30`, `Transfer32`
+
+## RegistrationDetailsRule (7)
+
+> If SettlementParameters/Registration is present with code YREG (Registration to take place), then additional registration details must be specified in the AdditonalInformation/RegistrationDetails field of the Party (Receiving or DeliveringSettlementParties) under whom the registration must take place, unless this information is already available at the account servicer via standing instruction/SLA.
+
+Not checked because requires registration details in a field of a party under whom the registration takes place, unless the information is already available at the account servicer by a standing instruction or SLA: depends on an agreement not in the message.
+
+Types: `SecuritiesSettlementTransactionInstructionV07`, `SecuritiesSettlementTransactionInstructionV08`, `SecuritiesSettlementTransactionInstructionV09`, `SecuritiesSettlementTransactionInstructionV10`, `SecuritiesSettlementTransactionInstructionV11`, `SecuritiesSettlementTransactionInstructionV12`, `SecuritiesSettlementTransactionInstructionV13`
+
 ## ReinvestmentPercentage1Rule (7)
 
 > Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100.
@@ -398,6 +878,38 @@ Types: `SecuritiesTradeDetails105`, `SecuritiesTradeDetails122`, `SecuritiesTrad
 Not checked because checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.
 
 Types: `InvestmentAccount39`, `InvestmentAccount49`, `InvestmentAccount50`, `InvestmentAccount61`, `InvestmentAccount62`, `InvestmentAccount73`, `InvestmentAccount74`
+
+## RelatedReferenceRule (7)
+
+> If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014.
+
+Not checked because checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.009, sese.012, sese.014), but the reading vocabulary has no starts-with test: a follow-up of the area work.
+
+Types: `TransferInstructionStatusReportV04`, `TransferInstructionStatusReportV05`, `TransferInstructionStatusReportV06`, `TransferInstructionStatusReportV07`, `TransferInstructionStatusReportV08`, `TransferInstructionStatusReportV09`, `TransferInstructionStatusReportV10`
+
+## SettlementStatusAndMatchedRule (7)
+
+> If settlement status/reason is present alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).
+
+Not checked because states what a combination of elements means (a settlement status reason alone means that the transaction is matched): depends on meaning.
+
+Types: `SecuritiesSettlementTransactionStatusAdviceV08`, `SecuritiesSettlementTransactionStatusAdviceV09`, `SecuritiesSettlementTransactionStatusAdviceV10`, `SecuritiesSettlementTransactionStatusAdviceV11`, `SecuritiesSettlementTransactionStatusAdviceV12`, `SecuritiesSettlementTransactionStatusAdviceV13`, `SecuritiesSettlementTransactionStatusAdviceV14`
+
+## TotalUnitsNumberRule (7)
+
+> TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber when UnitsDetails is present.
+
+Not checked because checkable (TotalUnitsNumber equals the sum of the UnitsNumber of the UnitsDetails items, when there are any), but the reading vocabulary has no sum over the value of a variant of a choice (Units of each UnitsDetails and TotalUnitsNumber are choices of Unit1Choice): a follow-up of the area work.
+
+Types: `Transfer28`, `Transfer29`, `Transfer31`, `Transfer33`, `Transfer35`, `Transfer37`, `Transfer38`
+
+## AdditionalDetailsRule (6)
+
+> Unless bilaterally agreed between the sender and receiver, if SettlementInstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
+
+Not checked because whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `SecuritiesFinancingTransactionDetails44`, `SecuritiesFinancingTransactionDetails49`, `SecuritiesFinancingTransactionDetails52`, `SecuritiesFinancingTransactionDetails53`, `SecuritiesFinancingTransactionDetails57`, `SecuritiesFinancingTransactionDetails59`
 
 ## CurrencyToBuyOrSellRule (6)
 
@@ -415,13 +927,37 @@ Not checked because the text does not say which elements show that the event is 
 
 Types: `CorporateActionGeneralInformationSD13`, `CorporateActionGeneralInformationSD28`, `CorporateActionGeneralInformationSD33`, `CorporateActionGeneralInformationSD41`, `CorporateActionGeneralInformationSD47`, `CorporateActionGeneralInformationSD55`
 
+## InvestorCapacityRule (6)
+
+> If InvestorCapacity is present then the use of the codes needs to be bi-laterally agreed.
+
+Not checked because the use of the codes is to be bilaterally agreed: the agreement is not in the message data (usage guidance)
+
+Types: `SecuritiesTradeDetails117`, `SecuritiesTradeDetails145`, `SecuritiesTradeDetails153`, `SecuritiesTradeDetails67`, `SecuritiesTradeDetails75`, `SecuritiesTradeDetails93`
+
+## InvestorCountryCodeRule (6)
+
+> If Investor is used with a country code, then the country code specifies the nationality of the investor, for example, for the settlement of certain securities (that is, airlines, defence manufacturers) under the EU legislation.
+
+Not checked because explains what a country code means (the nationality of the investor); it states no check on the data
+
+Types: `OtherParties33`, `OtherParties34`, `OtherParties35`, `OtherParties37`, `OtherParties43`, `OtherParties44`
+
+## PhysicalInstructionDetailsUsageRule (6)
+
+> AdditionalPhysicalOrRegistrationDetails can only be used with free of payment instructions.
+
+Not checked because names AdditionalPhysicalOrRegistrationDetails and the free of payment instruction, neither of which is a member of this type (it holds only ModifiedTransactionDetails and UpdateType): the rule is of the transaction details nested in the update, and the specification's text does not say where; no reading is guessed
+
+Types: `SecuritiesSettlementTransactionModificationRequest002V08`, `SecuritiesSettlementTransactionModificationRequest002V09`, `SecuritiesSettlementTransactionModificationRequestV08`, `SecuritiesSettlementTransactionModificationRequestV09`, `SecuritiesSettlementTransactionModificationRequestV10`, `SecuritiesSettlementTransactionModificationRequestV11`
+
 ## PlaceOfTradeRule (6)
 
-> If PlaceOfTrade is used and a ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used.
+> If PlaceOfTrade is present and an ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used.
 
 Not checked because whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data
 
-Types: `Order14`, `Order16`, `Order17`, `Order18`, `Order23`, `Order24`
+Types: `SecuritiesTradeDetails117`, `SecuritiesTradeDetails145`, `SecuritiesTradeDetails153`, `SecuritiesTradeDetails67`, `SecuritiesTradeDetails75`, `SecuritiesTradeDetails93`
 
 ## PlaceOfTradeRule (6)
 
@@ -430,6 +966,14 @@ Types: `Order14`, `Order16`, `Order17`, `Order18`, `Order23`, `Order24`
 Not checked because whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated
 
 Types: `MarketIdentification13`, `MarketIdentification77`, `MarketIdentification79`, `MarketIdentification80`, `MarketIdentification93`, `MarketIdentification97`
+
+## PreviousReferenceRule (6)
+
+> If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014.
+
+Not checked because checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.
+
+Types: `MessageAndBusinessReference11`, `MessageAndBusinessReference12`, `MessageAndBusinessReference13`, `MessageAndBusinessReference14`, `MessageAndBusinessReference7`, `MessageAndBusinessReference8`
 
 ## ReportNumberRule (6)
 
@@ -447,13 +991,13 @@ Not checked because that the time is the local time of the place of trade (or of
 
 Types: `SecuritiesTradeDetails122`, `SecuritiesTradeDetails137`, `SecuritiesTradeDetails141`, `SecuritiesTradeDetails152`, `SecuritiesTradeDetails71`, `SecuritiesTradeDetails95`
 
-## TradeDateTimeUTCRule (6)
+## TwoLegTransactionOpeningClosingRule (6)
 
-> If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.
+> For transactions settling in two legs (Securities Financing), the opening/initiation and closing/return information of the transaction is provided by sending the following combination of SecuritiesMovementType codes and SecuritiesFinancingTransactionType codes: Repo Opening SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: Repo (REPU) Repo Closing SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: Repo (REPU) Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: ReverseRepo (RVPO) Securities Lending Initiation SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: SecuritiesLending (SECL) Securities Lending Return SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: SecuritiesBorrowing (SECB).
 
-Not checked because that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
+Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
 
-Types: `Order14`, `Order16`, `Order17`, `Order18`, `Order23`, `Order24`
+Types: `SecuritiesFinancingTransactionDetails44`, `SecuritiesFinancingTransactionDetails49`, `SecuritiesFinancingTransactionDetails52`, `SecuritiesFinancingTransactionDetails53`, `SecuritiesFinancingTransactionDetails57`, `SecuritiesFinancingTransactionDetails59`
 
 ## ValidMICRule (6)
 
@@ -463,22 +1007,6 @@ Not checked because whether a market identification code was an active market at
 
 Types: `TransparencyDataReport12`, `TransparencyDataReport14`, `TransparencyDataReport17`, `TransparencyDataReport18`, `TransparencyDataReport20`, `TransparencyDataReport22`
 
-## AdditionalDetailsRule (5)
-
-> Unless bilaterally agreed between the sender and receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `IntraPositionDetails52`, `IntraPositionDetails53`, `IntraPositionDetails59`, `IntraPositionDetails61`, `IntraPositionDetails65`
-
-## AdditionalReasonInformationRule (5)
-
-> The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
-
-Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
-
-Types: `AcceptedStatusReason7`, `PendingProcessingStatusReason1`, `ProprietaryStatusAndReason5`, `ReceivedStatusReason1`, `RejectedStatusReason12`
-
 ## AdditionalReasonInforrmationRule (5)
 
 > The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
@@ -486,6 +1014,14 @@ Types: `AcceptedStatusReason7`, `PendingProcessingStatusReason1`, `ProprietarySt
 Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
 
 Types: `ProprietaryReason1`, `ProprietaryReason4`, `ProprietaryReason5`, `StatusAndReason10`, `StatusAndReason46`
+
+## CoexistencePartyProprietaryIdentificationRule (5)
+
+> During ISO 15022 – 20022 coexistence, Party ProprietaryIdentification must be 34 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+
+Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+
+Types: `OtherParties12`, `OtherParties19`, `OtherParties2`, `OtherParties8`, `OtherParties9`
 
 ## ContractDates1Rule (5)
 
@@ -503,6 +1039,14 @@ Not checked because a recommendation ('should not be used') about the business p
 
 Types: `AccountReport1`, `AccountReport15`, `AccountReport23`, `AccountReport28`, `AccountReport36`
 
+## InvestorCountryCodeRule (5)
+
+> If Investor is present with a country code, then the country code specifies the nationality of the investor, for example, for the settlement of certain securities (that is, airlines, defence manufacturers) under the EU legislation.
+
+Not checked because describes what the country code of an investor means (the nationality, for settlement under certain legislation): a meaning, not a constraint the message data can break
+
+Types: `TransactionDetails113`, `TransactionDetails134`, `TransactionDetails148`, `TransactionDetails166`, `TransactionDetails177`
+
 ## MarketTypeAndIdentificationRule (5)
 
 > If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.
@@ -510,6 +1054,22 @@ Types: `AccountReport1`, `AccountReport15`, `AccountReport23`, `AccountReport28`
 Not checked because names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence
 
 Types: `MarketIdentification13`, `MarketIdentification4`, `MarketIdentification5`, `MarketIdentification77`, `MarketIdentification88`
+
+## NomineeAccountServicerRule (5)
+
+> NomineeAccount/Servicer must be present when and only when different from ClientAccount/Servicer.
+
+Not checked because 'Present when and only when different from ClientAccount/Servicer' compares two structured Servicer elements, and the 'when' half (different, therefore present) says nothing that can be checked when the element is absent: no reading is guessed.
+
+Types: `PEPISATransfer7`, `PEPOrISAOrPortfolioInformationV01`, `PEPOrISAOrPortfolioTransferConfirmationV02`, `PEPOrISAOrPortfolioTransferInstructionV02`, `RequestForPEPOrISAOrPortfolioInformationV01`
+
+## SettlementStatusAndMatchedRule (5)
+
+> If SettlementStatus is present alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).
+
+Not checked because gives the meaning of a status used alone (the transaction is matched), and depends on whether a matching process exists in the market: not a constraint on the data
+
+Types: `SecuritiesFinancingStatusAdviceV07`, `SecuritiesFinancingStatusAdviceV08`, `SecuritiesFinancingStatusAdviceV09`, `SecuritiesFinancingStatusAdviceV10`, `SecuritiesFinancingStatusAdviceV11`
 
 ## StatementBasisRule (5)
 
@@ -526,6 +1086,22 @@ Types: `Statement16`, `Statement42`, `Statement54`, `Statement83`, `Statement84`
 Not checked because depends on which statement is requested (a SecuritiesBalanceAccountingReport, a SecuritiesBalanceCustodyReport or a SecuritiesTransactionPostingReport), which is the kind of message and not an element of this type
 
 Types: `Statement16`, `Statement42`, `Statement54`, `Statement83`, `Statement84`
+
+## TotalUnitsNumberRule (5)
+
+> Quantity/TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber when UnitsDetails is present.
+
+Not checked because checkable (Quantity/TotalUnitsNumber equals the sum of UnitsDetails/Units/UnitsNumber), but the reading vocabulary has a sum only over the occurrences of one collection and one element, not through the choice Units: a follow-up of the area work.
+
+Types: `Transfer27`, `Transfer30`, `Transfer34`, `Transfer36`, `Transfer39`
+
+## TradeDateTimeUTCRule (5)
+
+> If Trade Date/Time is present with a time or a time + UTC indicator, then it must be the local time of the place of trade, for example, of the stock exchange, or of the selling broker for OTC.
+
+Not checked because says that the time must be the local time of the place of trade: depends on meaning and on external information (the place of trade).
+
+Types: `SecuritiesTradeDetails117`, `SecuritiesTradeDetails145`, `SecuritiesTradeDetails153`, `SecuritiesTradeDetails75`, `SecuritiesTradeDetails93`
 
 ## UnderlyingCustomerCreditTransferRule (5)
 
@@ -569,6 +1145,14 @@ Types: `IntraBalanceCancellation5`, `IntraBalanceCancellation7`, `IntraBalanceMo
 
 ## CashClearingSystemRule (4)
 
+> The CashClearingSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSDs and central banks.
+
+Not checked because guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data
+
+Types: `SettlementDetails168`, `SettlementDetails187`, `SettlementDetails224`, `SettlementDetails234`
+
+## CashClearingSystemRule (4)
+
 > The CashClearingSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks.
 
 Not checked because usage guidance: who may use the codes (agents directly involved in the settlement process) is a role of the sender, not in the message data
@@ -607,13 +1191,21 @@ Not checked because the text names DBIT, which is not a value of ObligationDirec
 
 Types: `NetObligation1`, `NetObligation2`, `NetObligation3`, `NetObligation4`
 
-## InvestorCountryCodeRule (4)
+## DeliverersIntermediaryDetailsRule (4)
 
-> If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.
+> If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersIntermediaryDetails is not allowed.
 
-Not checked because explains what a country code means (the nationality of the investor); it states no check on the data
+Not checked because on DeliverInformation16, DeliverInformation17, DeliverInformation18, DeliverInformation19 the text names an element or path that the type does not have (IDeliveringPartiesAndAccount13 has no member DeliverersIntermediaryDetails; IDeliveringPartiesAndAccount17 has no member DeliverersIntermediaryDetails): a defect of the specification for these types, whose meaning is not guessed
 
-Types: `OtherParties11`, `OtherParties28`, `OtherParties3`, `OtherParties31`
+Types: `DeliverInformation16`, `DeliverInformation17`, `DeliverInformation18`, `DeliverInformation19`
+
+## ISO8532AndIssuerSchemeNameRule (4)
+
+> If Number is ISO 8532 (Format for transmission of certificate numbers), then Issuer and SchemeName must not be used.
+
+Not checked because whether Number is in the format of ISO 8532 (Format for transmission of certificate numbers) cannot be told from the data: the standard is not in the data
+
+Types: `SecuritiesCertificate1`, `SecuritiesCertificate3`, `SecuritiesCertificate4`, `SecuritiesCertificate5`
 
 ## LateDeliveryDateRule (4)
 
@@ -622,6 +1214,14 @@ Types: `OtherParties11`, `OtherParties28`, `OtherParties3`, `OtherParties31`
 Not checked because depends on the meaning of the transaction (a pool trade resulting from an original TBA), which is not in the message data; the closing sentence (a date after the settlement date) is a description of the element, not a condition of the rule
 
 Types: `SecuritiesTradeDetails68`, `SecuritiesTradeDetails71`, `TransactionDetails104`, `TransactionDetails96`
+
+## LateDeliveryDateRule (4)
+
+> If LateDeliveryDate is present, then the transaction must be a pool trade that results from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late.
+
+Not checked because depends on the meaning of the transaction (a pool trade that results from an original TBA), which is not in the message data; the closing sentences (the original TBA is offset, the date is after the settlement date) describe the element and are not a condition of the rule
+
+Types: `SecuritiesTradeDetails117`, `SecuritiesTradeDetails145`, `SecuritiesTradeDetails153`, `SecuritiesTradeDetails93`
 
 ## OrderOriginatorEligibility2Rule (4)
 
@@ -639,6 +1239,22 @@ Not checked because the text says 'should be only present', a recommendation, an
 
 Types: `SwitchExecution7`, `SwitchExecution8`, `SwitchOrder7`, `SwitchOrder8`
 
+## PorfolioRule (4)
+
+> If any occurrence of ProductTransfer\Portfolio is present, then one or more elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present If any occurrence of ProductTransfer\Portfolio is present, then one or more elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.
+
+Not checked because the text only says what 'may be present' (one or more elements of a list): it gives permission and forbids nothing, so there is nothing to check
+
+Types: `PortfolioTransferConfirmationV06`, `PortfolioTransferConfirmationV07`, `PortfolioTransferConfirmationV08`, `PortfolioTransferInstructionV06`
+
+## PortfolioRule (4)
+
+> If ProductTransfer/Portfolio is present, then one or more message elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present. If ProductTransfer/Portfolio is present, then one or more message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.
+
+Not checked because only says what may be present ('may be present'); it forbids nothing, so there is nothing to check
+
+Types: `AccountHoldingInformationRequestV04`, `AccountHoldingInformationRequestV05`, `AccountHoldingInformationV05`, `AccountHoldingInformationV06`
+
 ## ReinvestmentPercentageRule (4)
 
 > Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100.
@@ -646,6 +1262,22 @@ Types: `SwitchExecution7`, `SwitchExecution8`, `SwitchOrder7`, `SwitchOrder8`
 Not checked because checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.
 
 Types: `InvestmentAccount47`, `InvestmentAccount51`, `InvestmentAccount63`, `InvestmentAccount75`
+
+## RelatedReferenceRule (4)
+
+> If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014.
+
+Not checked because checkable (MessageName starts with one of sese.002, sese.006, sese.009 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.
+
+Types: `TransferCancellationStatusReportV04`, `TransferCancellationStatusReportV05`, `TransferCancellationStatusReportV06`, `TransferCancellationStatusReportV07`
+
+## SettlementPlaceRule (4)
+
+> PlaceOfSettlementDetails/AccountIdentification is not allowed.
+
+Not checked because the text names PlaceOfSettlementDetails/AccountIdentification, which the type does not have (PlaceOfSettlementDetails is a party identification without AccountIdentification): a defect of the specification; no reading is guessed.
+
+Types: `DeliveringPartiesAndAccount1`, `DeliveringPartiesAndAccount4`, `ReceivingPartiesAndAccount1`, `ReceivingPartiesAndAccount4`
 
 ## ValidMICRule (4)
 
@@ -759,6 +1391,22 @@ Not checked because a recommendation ('it is recommended') about what the accoun
 
 Types: `Organisation14`, `Organisation34`, `Organisation44`
 
+## OtherReferenceRule (3)
+
+> OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+
+Not checked because usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', etc.) of the contents of MessageName: not checkable.
+
+Types: `MessageAndBusinessReference6`, `TransferInstructionStatusReportV02`, `TransferInstructionStatusReportV03`
+
+## OtherReferenceRule (3)
+
+> Reference/OtherReference should be used to reference a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, References/OtherReference/MessageName must contain, for example, 'fax' or 'phone' or 'email'.
+
+Not checked because usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', for example) of the contents of MessageName: not checkable.
+
+Types: `TransferCancellationStatusReportV05`, `TransferCancellationStatusReportV06`, `TransferCancellationStatusReportV07`
+
 ## PartialFillsRule (3)
 
 > A SecuritiesTradeConfirmation should not be used as a TradeExecution report. PartialFills aims at providing a for information summary of the different executions that the confirmation consisted of.
@@ -767,6 +1415,14 @@ Not checked because usage guidance (a confirmation should not be used as a Trade
 
 Types: `PartialFill1`, `PartialFill2`, `PartialFill4`
 
+## PorfolioRule (3)
+
+> If ProductTransfer/Portfolio is present, then one or more message elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present If ProductTransfer/Portfolio is present, then one or more message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.
+
+Not checked because both sentences only say that elements 'may be present' if ProductTransfer/Portfolio is present: they forbid nothing, so there is nothing to check.
+
+Types: `AccountHoldingInformationRequestV03`, `AccountHoldingInformationV04`, `ISATransfer12`
+
 ## PriceDetailsRule (3)
 
 > If SuspendedIndicator is "true" or "1" (Yes), then PriceDetails is optional. If SuspendedIndicator is "false" or "0" (No), and if FinancialInstrumentDetails /DualFundIndicator is "false" or "0" (No), then PriceDetails must be present at least once. If SuspendedIndicator is "false" or "0" (No), and if FinancialInstrumentDetails /DualFundIndicator is "true" or "1" (Yes), then PriceDetails must be present two or more times and PriceDetails/Type must be present with the values "BIDE" and "OFFR".
@@ -774,14 +1430,6 @@ Types: `PartialFill1`, `PartialFill2`, `PartialFill4`
 Not checked because one branch needs 'two or more occurrences' and 'BIDE and OFFR both present', which the vocabulary cannot say (a count is exact only): a follow-up of the area work.
 
 Types: `PriceValuation3`, `PriceValuation4`, `PriceValuation5`
-
-## QualifiedForeignIntermediaryRule (3)
-
-> If Qualified Foreign Intermediary is used, then the instruction must be a delivery.
-
-Not checked because 'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed
-
-Types: `OtherParties18`, `OtherParties32`, `OtherParties45`
 
 ## SettlementSessionIdentifierRule (3)
 
@@ -798,14 +1446,6 @@ Types: `ForeignExchangeTradeBulkStatusNotificationV04`, `ForeignExchangeTradeBul
 Not checked because on the types (SubscriptionMultipleExecution5, 6, 7) that have IndividualExecutionDetails and not the IndividualOrderDetails the text names: a defect of the specification's text, no meaning is guessed
 
 Types: `SubscriptionMultipleExecution5`, `SubscriptionMultipleExecution6`, `SubscriptionMultipleExecution7`
-
-## TradeDateRule (3)
-
-> If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, for example, of the stock exchange, or of the selling broker for OTC.
-
-Not checked because that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
-
-Types: `SecuritiesTradeDetails105`, `SecuritiesTradeDetails127`, `SecuritiesTradeDetails140`
 
 ## ValidDebtMaturityDateRule (3)
 
@@ -838,6 +1478,30 @@ Types: `SwitchOrderConfirmationV02`, `SwitchOrderConfirmationV03`
 Not checked because the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
 
 Types: `SwitchOrderV02`, `SwitchOrderV03`
+
+## AdditionalDetailsRule (2)
+
+> Unless bilaterally agreed between the Sender and Receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.
+
+Not checked because depends on the meaning of the free text (whether it holds information that can be provided in a structured field) and on a bilateral agreement between Sender and Receiver: not checkable on the message.
+
+Types: `SecuritiesTradeDetails67`, `SecuritiesTradeDetails75`
+
+## AdditionalDetailsRule (2)
+
+> Unless bilaterally agreed between the Sender and Receiver, if DeclarationlDetails and/or PartyContactDetails are present, then they must not contain information that can be provided in a structured field.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `PartyTextInformation2`, `PartyTextInformation4`
+
+## AdditionalDetailsRule (2)
+
+> Unless bilaterally agreed between the sender and receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured element.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `SecuritiesTradeDetails116`, `SecuritiesTradeDetails125`
 
 ## AddressRule (2)
 
@@ -895,14 +1559,6 @@ Not checked because the text names Movement(*)/AccountOwner where CashAccountSer
 
 Types: `IntraBalanceMovements3`, `IntraBalanceMovements4`
 
-## CashClearingSystemRule (2)
-
-> The CashClearingSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSDs and central banks.
-
-Not checked because guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data
-
-Types: `SettlementDetails168`, `SettlementDetails234`
-
 ## Coexistence35to30TextFieldRule (2)
 
 > During ISO 15022 – 20022 coexistence, Identification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’.
@@ -919,6 +1575,14 @@ Not checked because applies only during the ISO 15022-20022 coexistence (a state
 
 Types: `AmountAndQuantityRatio3`, `AmountPricePerFinancialInstrumentQuantity4`
 
+## CurrentInstructionNumberRule (2)
+
+> If the Sender wants to indicate that this instruction is linked to one or more settlement instruction, then the CurrentInstructionNumber must be specified.
+
+Not checked because whether the sender wants to indicate a link is not in the message data (and on the choice NumberCount1Choice the chosen variant is that indication)
+
+Types: `TotalNumber1`, `TotalNumber2`
+
 ## DeltaIndicatorRule (2)
 
 > If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot) or'FORW' (Foreign Exchange Forward), then DeltaIndicator must be present.
@@ -926,6 +1590,14 @@ Types: `AmountAndQuantityRatio3`, `AmountPricePerFinancialInstrumentQuantity4`
 Not checked because names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
 
 Types: `Trade7`, `Trade8`
+
+## DesignationRule (2)
+
+> If any occurrence of ProductTransfer/Portfolio/ISA is present, then TransferorAccount/Designation is not allowed. If any occurrence of ProductTransfer/Portfolio/Portfolio is present, then TransferorAccount/Designation is allowed.
+
+Not checked because on ISATransfer19, ISATransfer24 the text names an element or path that the type does not have (IISATransfer19 has no member ProductTransfer; IISATransfer24 has no member ProductTransfer): a defect of the specification for these types, whose meaning is not guessed
+
+Types: `ISATransfer19`, `ISATransfer24`
 
 ## EarliestExerciseDateRule (2)
 
@@ -942,6 +1614,14 @@ Types: `Option10`, `Option16`
 Not checked because guideline on who may use the element ((I)CSD-participant communication or bilaterally agreed): the kind of communication is not in the message data
 
 Types: `BalanceAmounts3`, `BalanceAmounts4`
+
+## FeeTaxElementRule (2)
+
+> One of the elements (CommercialAgreementReference, IndividualFee, IndividualTax) must be present.
+
+Not checked because on Fees1, Fees2 the text names an element or path that the type does not have (IFees1 has no member IndividualTax; IFees2 has no member IndividualTax): a defect of the specification for these types, whose meaning is not guessed
+
+Types: `Fees1`, `Fees2`
 
 ## FixingCurrencyAndFixingDateRule (2)
 
@@ -975,21 +1655,13 @@ Not checked because it never applies to this type: its condition is about an ele
 
 Types: `CreditorPaymentActivationRequestV01`, `CreditorPaymentActivationRequestV02`
 
-## ISO8532AndIssuerSchemeNameRule (2)
-
-> If Number is ISO 8532 (Format for transmission of certificate numbers), then Issuer and SchemeName must not be used.
-
-Not checked because whether Number is in the format of ISO 8532 (Format for transmission of certificate numbers) cannot be told from the data: the standard is not in the data
-
-Types: `SecuritiesCertificate1`, `SecuritiesCertificate3`
-
 ## InvestorCountryCodeRule (2)
 
-> If Investor is used with a country code, then the country code specifies the nationality of the investor, for example, for the settlement of certain securities (that is, airlines, defence manufacturers) under the EU legislation.
+> If Investor is present with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.
 
-Not checked because explains what a country code means (the nationality of the investor); it states no check on the data
+Not checked because states what a country code means (the nationality of the investor), not a condition on elements: depends on meaning.
 
-Types: `OtherParties34`, `OtherParties37`
+Types: `TransactionDetails105`, `TransactionDetails97`
 
 ## IssuanceType3Rule (2)
 
@@ -998,6 +1670,14 @@ Types: `OtherParties34`, `OtherParties37`
 Not checked because the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on
 
 Types: `UndertakingAdvice2`, `UndertakingIssuanceV01`
+
+## LateDeliveryDateRule (2)
+
+> If LateDeliveryDate is present, then the transaction must be a pool trades that result from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late.
+
+Not checked because depends on the meaning of the transaction (a pool trade resulting from an original TBA), which is not in the message data; the closing sentence (a date after the settlement date) is a description of the element, not a condition of the rule
+
+Types: `SecuritiesTradeDetails67`, `SecuritiesTradeDetails75`
 
 ## LinkedMessageReferenceRule (2)
 
@@ -1039,6 +1719,14 @@ Not checked because checkable (a count of at least two occurrences), but the rea
 
 Types: `SwitchOrderV04`, `SwitchOrderV05`
 
+## NonStandardSLAReferenceRule (2)
+
+> For each value of IndividualFee/Type, NonStandardSLAReference may only be present once.
+
+Not checked because checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `TotalFeesAndTaxes41`, `TotalFeesAndTaxes44`
+
 ## OneElementPresentRule (2)
 
 > At least one of the 6 elements must be present.
@@ -1071,6 +1759,22 @@ Not checked because governance and mapping guidance for extending DTCC agent blo
 
 Types: `PartyIdentificationSD1`, `PartyIdentificationSD5`
 
+## OtherReferenceRule (2)
+
+> OtherReference should be used to reference a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+
+Not checked because 'etc.' leaves the list of the words open ('fax', 'phone', 'email', ...), and MessageName is a free text: the rule is a usage guidance, and a check that the text contains one of some words is not in the reading vocabulary
+
+Types: `TransferCancellationStatusReportV02`, `TransferCancellationStatusReportV03`
+
+## PortfolioRule (2)
+
+> If any occurrence of ProductTransfer\Portfolio is present, then one or more elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present. If any occurrence of ProductTransfer\Portfolio is present, then one or more elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.
+
+Not checked because both sentences only say that elements 'may be present' if ProductTransfer/Portfolio is present: they forbid nothing, so there is nothing to check.
+
+Types: `PortfolioTransferInstructionV07`, `PortfolioTransferInstructionV08`
+
 ## PriceCorrectionRepeatRule (2)
 
 > All information that was sent in a Price Report message should be repeated in the Price Report Correction message. Only price information that has been corrected should be quoted in CorrectedPriceDetails.
@@ -1094,6 +1798,14 @@ Types: `IntraBalanceModification5`, `IntraBalanceModification7`
 Not checked because the text names PaymentObligation (BPO), which LineItemDetails does not have (it is of the message, 'in this transaction'): a defect of the specification's text for this type, no meaning is guessed
 
 Types: `LineItemDetails13`, `LineItemDetails14`
+
+## ReceiversIntermediaryDetailsRule (2)
+
+> If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversIntermediaryDetails is not allowed.
+
+Not checked because on ReceiveInformation17, ReceiveInformation18 the text names an element or path that the type does not have (IReceivingPartiesAndAccount13 has no member ReceiversIntermediaryDetails; IReceivingPartiesAndAccount17 has no member ReceiversIntermediaryDetails): a defect of the specification for these types, whose meaning is not guessed
+
+Types: `ReceiveInformation17`, `ReceiveInformation18`
 
 ## RegistrationAddressIndicator1Rule (2)
 
@@ -1134,6 +1846,22 @@ Types: `AccountParties4`, `AccountParties7`
 Not checked because checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.
 
 Types: `InvestmentAccount38`, `InvestmentAccount46`
+
+## RelatedReferenceRule (2)
+
+> If RelatedReference/MessageName is present, it must contain 540 or 542 or must start with sese.001, sese.002, sese.005, sese.006 or sese.009 and the RelatedReference/Reference must contain the reference of a message in this list.
+
+Not checked because checkable in part (MessageName contains 540 or 542, or starts with the given message identifiers), but the reading vocabulary has no text contains or starts-with; and Reference must hold a reference of another message (the Application Header or a message in the list), which is not in this message: a follow-up of the area work.
+
+Types: `TransferInstructionStatusReportV02`, `TransferInstructionStatusReportV03`
+
+## RelatedReferenceRule (2)
+
+> If RelatedReference/MessageName is present, it must contain 540 or 542 or must start with sese.002, sese.006 or sese.009 and the RelatedReference/Reference must contain the reference of a message in this list.
+
+Not checked because checkable in part (MessageName contains 540 or 542, or starts with the given message identifiers), but the reading vocabulary has no text contains or starts-with; and Reference must hold a reference of another message (the Application Header or a message in the list), which is not in this message: a follow-up of the area work.
+
+Types: `TransferCancellationStatusReportV02`, `TransferCancellationStatusReportV03`
 
 ## ReportIdentificationRule (2)
 
@@ -1191,6 +1919,14 @@ Not checked because a rule about what the cancellation of a switch order must be
 
 Types: `SwitchOrderCancellationRequestV04`, `SwitchOrderCancellationRequestV05`
 
+## TotalAmountYearToDateRule (2)
+
+> TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present.
+
+Not checked because checkable (the total equals the sum of EquityComponent and CashComponent, when present), but the reading vocabulary has no sum of two different elements, only of the occurrences of one: a follow-up of the area work.
+
+Types: `SubscriptionInformation1`, `SubscriptionInformation2`
+
 ## TotalEligibleCollateralValueRule (2)
 
 > Total eligible collateral value is only to be used in (I)CSD-participant communication or if bilaterally agreed between the sender and receiver.
@@ -1206,6 +1942,22 @@ Types: `TotalValueInPageAndStatement1`, `TotalValueInPageAndStatement3`
 Not checked because the text requires 'Trade Information', which the type does not have (it has TradeDetail): a defect of the specification's text, no meaning is guessed
 
 Types: `ForeignExchangeTradeCaptureReportV01`, `ForeignExchangeTradeCaptureReportV02`
+
+## TransferStatusEventType1Rule (2)
+
+> If at least one occurence of TransferEventType is Information (INFO) then TransferStatus/Status/Status must be equal to Received (RECE).
+
+Not checked because the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.
+
+Types: `TransferStatusAndReason09`, `TransferStatusAndReason8`
+
+## TransferStatusEventType2Rule (2)
+
+> If at least one occurence of TransferEventType is ConversionStatus (CONV) then TransferStatus/Status/Status must be equal to Received (RECE).
+
+Not checked because the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.
+
+Types: `TransferStatusAndReason09`, `TransferStatusAndReason8`
 
 ## TripartyAgentIdentificationRule (2)
 
@@ -1318,14 +2070,6 @@ Types: `CancelledStatusReason16`
 Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
 
 Types: `IntraBalance5`
-
-## AdditionalDetailsRule (1)
-
-> Unless bilaterally agreed between the Sender and Receiver, if DeclarationlDetails and/or PartyContactDetails are present, then they must not contain information that can be provided in a structured field.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `PartyTextInformation2`
 
 ## AddressRule (1)
 
@@ -1455,13 +2199,13 @@ Not checked because grants a permission ('MAY') and forbids nothing; whether a d
 
 Types: `QualifiedDocumentInformation1`
 
-## CurrentInstructionNumberRule (1)
+## CounterpartyReferenceRule (1)
 
-> If the Sender wants to indicate that this instruction is linked to one or more settlement instruction, then the CurrentInstructionNumber must be specified.
+> Only one instance of References/CounterpartyReference is allowed.
 
-Not checked because whether the sender wants to indicate a link is not in the message data (and on the choice NumberCount1Choice the chosen variant is that indication)
+Not checked because the rule holds by the structure: CounterpartyReference is an element of 0..1 occurrences in the type, so a second instance cannot be built; nothing to check
 
-Types: `TotalNumber1`
+Types: `References11`
 
 ## DeltaIndicatorRule (1)
 
@@ -1487,6 +2231,14 @@ Not checked because names DeltaIndicator as an element of the type, but it is an
 
 Types: `Trade2`
 
+## DesignationRule (1)
+
+> If ProductTransfer/Portfolio/ISA is present, then TransferorAccount/Designation is not allowed. If ProductTransfer/Portfolio/Portfolio is present, then TransferorAccount/Designation is allowed.
+
+Not checked because on ISATransfer12 the text names an element or path that the type does not have (IISATransfer12 has no member ProductTransfer): a defect of the specification for these types, whose meaning is not guessed
+
+Types: `ISATransfer12`
+
 ## DigestCalculationRule (1)
 
 > A digest is calculated over the uncompressed version of a document.
@@ -1502,6 +2254,14 @@ Types: `QualifiedDocumentInformation1`
 Not checked because usage guidance ('SHOULD'), conditional on the document being part of a signed element and not present in the message
 
 Types: `QualifiedDocumentInformation1`
+
+## EffectiveTradeDateRule (1)
+
+> If Function is ADVI (Advice) or Function is not present, and Reversal/TransferInConfirmationDetails is present, then EffectiveTransferDate must be present.
+
+Not checked because the text requires EffectiveTransferDate, an element that the message does not have (the confirmation details carry EffectiveSettlementDate): a defect of the specification; no reading is guessed.
+
+Types: `ReversalOfTransferInConfirmationV07`
 
 ## ExtensionRule (1)
 
@@ -1543,6 +2303,22 @@ Not checked because about how a signature is created (IDREFs and IDs not exclude
 
 Types: `QualifiedPartyAndXMLSignature1`
 
+## ISARule (1)
+
+> If ProductTransfer/Portfolio/ISA or ProductTransfer/Portfolio/Portfolio is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If ProductTransfer/Portfolio/ISA or ProductTransfer/Portfolio/Portfolio is present then the message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed.
+
+Not checked because on AccountHoldingInformationRequestV03 the text names an element or path that the type does not have (IAccountHoldingInformationRequestV03 has no member ProductTransferAndReference): a defect of the specification for these types, whose meaning is not guessed
+
+Types: `AccountHoldingInformationRequestV03`
+
+## ISARule (1)
+
+> If any occurrence of ProductTransfer/Portfolio/ISA is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If any occurrence of ProductTransfer/Portfolio/ISA is present then the elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed.
+
+Not checked because on ISATransfer24 the text names an element or path that the type does not have (IISATransfer24 has no member ProductTransfer): a defect of the specification for these types, whose meaning is not guessed
+
+Types: `ISATransfer24`
+
 ## ISINIdentificationRule (1)
 
 > If CountryOfDomicile is AT, BE, CH, DE, ES, FR, GB, IE, IT, LU or NL then Identification\ISIN must be present.
@@ -1575,14 +2351,6 @@ Not checked because the text names MarketType and Identification/MarketIdentific
 
 Types: `MarketIdentification20`
 
-## ModificationRequestPresenceRule (1)
-
-> At least one securities settlement conditions modification request type must be present.
-
-Not checked because the text does not say which members are the 'modification request types' (the type mixes request types with references and settings): a specification defect, no reading is guessed
-
-Types: `RequestDetails33`
-
 ## MultiplierRule (1)
 
 > Multiplier cannot be equal to zero.
@@ -1599,6 +2367,14 @@ Not checked because whether the name space is one of the registered ISO 20022 me
 
 Types: `EncapsulatedBusinessMessage1`
 
+## NetworkFeeCashSettlementQuantityRule (1)
+
+> The network fee quantity can appear in only one occurence of Digital Cash Payment. The cash settlement quantity can appear in only one occurence of Digital Cash Payment.
+
+Not checked because the text names 'network fee quantity', 'cash settlement quantity' and 'Digital Cash Payment' without giving the elements of the type (DigitalPaymentSettlement is the collection): which elements are meant is not said, and no meaning is guessed; to be ruled on
+
+Types: `SecuritiesSettlementTransactionInstructionV13`
+
 ## NewSettlementDateRule (1)
 
 > The New Settlement Date element is only to be used when there has been an amendment to the Settlement Date. For example, when there has been a currency calendar amendment or a settlement deferral event.
@@ -1606,14 +2382,6 @@ Types: `EncapsulatedBusinessMessage1`
 Not checked because usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data
 
 Types: `TradeData8`
-
-## NonStandardSLAReferenceRule (1)
-
-> For each value of IndividualFee/Type, NonStandardSLAReference may only be present once.
-
-Not checked because checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `TotalFeesAndTaxes44`
 
 ## ObjectionActionRule (1)
 
@@ -1657,19 +2425,35 @@ Types: `OrderConfirmationDetails1`
 
 ## OtherProcessingRule (1)
 
-> If OtherProcessing is used, then its usage must be pre-agreed between the sender and receiver.
-
-Not checked because whether the use of OtherProcessing was pre-agreed between sender and receiver is not in the message data (usage guidance)
-
-Types: `RequestDetails33`
-
-## OtherProcessingRule (1)
-
 > If OtherProcessing is used, then its usage must be pre-agreed between the sender and the receiver.
 
 Not checked because pre-agreement between the sender and the receiver is not in the message data
 
 Types: `RequestDetails22`
+
+## OtherReferenceRule (1)
+
+> Reference/OtherReference should be used to reference a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, References/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+
+Not checked because 'etc.' leaves the list of the words open ('fax', 'phone', 'email', ...), and MessageName is a free text: the rule is a usage guidance, and a check that the text contains one of some words is not in the reading vocabulary
+
+Types: `TransferCancellationStatusReportV04`
+
+## OtherReferenceRule (1)
+
+> OtherReference should be used for transfers sent by proprietary way or for system references. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', for example.
+
+Not checked because usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked
+
+Types: `MessageAndBusinessReference1`
+
+## OtherRule (1)
+
+> If Reason/Code/OTHE (Other) is present, then AdditionReasonInformation must be present and the reason for the rejection status must be provided.
+
+Not checked because the text names the code OTHE, which is not a value of RejectedStatusReason12Code: a mistake in the specification's text, and which value is meant has to be ruled on
+
+Types: `RejectionReason50`
 
 ## OvernightFrequencyRateFixingForFloatingOnly (1)
 
@@ -1719,6 +2503,22 @@ Not checked because the text names PlaceOfPresentation and AdditionalParty/TypeC
 
 Types: `Undertaking3`
 
+## PorfolioRule (1)
+
+> If any occurrence of ProductTransfer/Portfolio is present, then one or more elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present If any occurrence of ProductTransfer/Portfolio is present, then one or more message in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.
+
+Not checked because only says what may be present ('may be present'); it forbids nothing, so there is nothing to check
+
+Types: `ISATransfer19`
+
+## PortfolioRule (1)
+
+> If any occurrence of ProductTransfer/Portfolio is present, then one or more elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present. If any occurrence of ProductTransfer/Portfolio is present, then one or more message in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.
+
+Not checked because the text only says what 'may be present' (one or more elements of a list): it gives permission and forbids nothing, so there is nothing to check
+
+Types: `ISATransfer24`
+
 ## PostingAmountRule (1)
 
 > If the instruction is against payment, PostingAmount must be present. .
@@ -1726,6 +2526,22 @@ Types: `Undertaking3`
 Not checked because the text names an element, PostingAmount, that the type (TransactionDetails187) does not have, and does not say which element tells that the instruction is against payment: a defect of the specification, not guessed
 
 Types: `TransactionDetails187`
+
+## PreviousReferenceRule (1)
+
+> If PreviousReference/MessageName is present, it must contain 540 or 542 or must start with sese.001 or sese.002 or sese.005 or sese.006 and Reference must contain the MessageReference from the Application Header.
+
+Not checked because checkable in part (MessageName contains 540 or 542, or starts with the given message identifiers), but the reading vocabulary has no text contains or starts-with; and Reference must hold a reference of another message (the Application Header or a message in the list), which is not in this message: a follow-up of the area work.
+
+Types: `MessageAndBusinessReference1`
+
+## PreviousReferenceRule (1)
+
+> If PreviousReference/MessageName is present, it must contain 540 or 542 or must start with sese.001, sese.002, sese.005 or sese.006 and and PreviousReference/Reference must contain the reference of a message in this list.
+
+Not checked because says that Reference must contain the reference of a message of a list of other messages (540, 542, sese.001...): a rule about other messages, not checkable on one message.
+
+Types: `MessageAndBusinessReference6`
 
 ## QueryTypeAndStatusReasonRule (1)
 
@@ -1758,14 +2574,6 @@ Types: `IntraPositionReport4`
 Not checked because the format of an attached document (self-defining, e.g. PDF/A or jpeg) is not checkable on the message data: a usage rule (MUST) about the content of an attachment
 
 Types: `QualifiedDocumentInformation1`
-
-## SettlementConditionModificationApplicabilityRule (1)
-
-> All settlement condition modification request types do not apply to all account servicers.
-
-Not checked because states that not every request type applies to every account servicer: a matter between the parties and not in the message data (and it names no element)
-
-Types: `RequestDetails33`
 
 ## SettlementCurrency1Rule (1)
 
@@ -1855,6 +2663,14 @@ Not checked because that the time is the local time of the place of trade (or of
 
 Types: `SecuritiesTradeDetails68`
 
+## TradeDateTimeUTCRule (1)
+
+> If Trade Date/Time is present with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.
+
+Not checked because that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
+
+Types: `SecuritiesTradeDetails67`
+
 ## TransactionAndPurchaseOrderRule (1)
 
 > The transaction identification and purchase order must match, that is, the purchase order must be the one contained in the baseline/transaction, identified by the transaction identification.
@@ -1870,6 +2686,14 @@ Types: `ReportLine1`
 Not checked because the text is that of another type: it names StatementGeneralDetails/ActivityIndicator, TransactionOnAccount and SubAccountDetails, which SubAccountIdentification4 does not have (it has Identification, ActivityIndicator and TransactionOnSubAccount): a defect of the specification, not guessed
 
 Types: `SubAccountIdentification4`
+
+## TransferScopeTrancheIdentification1Rule (1)
+
+> If TransferScope/Code/SDDT is present, then DrawdownTrancheIdentification may be present.
+
+Not checked because only says that DrawdownTrancheIdentification 'may be present' if TransferScope is SDDT: it forbids nothing, so there is nothing to check.
+
+Types: `Pension2`
 
 ## URLRetrievalPolicyRule (1)
 

@@ -1,0 +1,7 @@
+{
+ "rule": "PreviousReferenceRule",
+ "text": "If PreviousReference/MessageName is present, it must contain 540 or 542 or must start with sese.001, sese.002, sese.005 or sese.006 and and PreviousReference/Reference must contain the reference of a message in this list.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Says that Reference must contain the reference of a message of a list of other messages (540, 542, sese.001...): a rule about other messages, not checkable on one message."
+}

@@ -1,0 +1,28 @@
+{
+ "rule": "AdditionalPhysicalOrRegistrationDetailsRule",
+ "text": "If AdditionalPhysicalOrRegistrationDetails is present then the transaction must be free of payment.",
+ "reading": "if AdditionalPhysicalOrRegistrationDetails is present, Payment (TransactionIdentificationDetails) is FREE (free of payment)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/TransactionIdentificationDetails/Payment",
+      "FREE"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AdditionalPhysicalOrRegistrationDetails"
+     ]
+    ]
+   }
+  }
+ ]
+}

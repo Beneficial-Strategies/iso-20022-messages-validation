@@ -1,0 +1,49 @@
+{
+ "rule": "PhysicalTransferDetailsRule",
+ "text": "If PhysicalTransfer is PHYS (Physical), then PhysicalTransferDetails must be present. If PhysicalTransfer is DEMT (Dematerialised), then PhysicalTransferDetails is not allowed.",
+ "reading": "if PhysicalTransfer is PHYS, PhysicalTransferDetails is present; if it is DEMT, PhysicalTransferDetails is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PhysicalTransferDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/PhysicalTransfer",
+      "PHYS"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/PhysicalTransferDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/PhysicalTransfer",
+      "DEMT"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "PortfolioRule",
+ "text": "If ProductTransfer/Portfolio is present, then one or more message elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present. If ProductTransfer/Portfolio is present, then one or more message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.",
+ "reading": "",
+ "known_issue": "only says what may be present ('may be present'); it forbids nothing, so there is nothing to check",
+ "rules": []
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "OtherReferenceRule",
+ "text": "OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', etc.) of the contents of MessageName: not checkable."
+}

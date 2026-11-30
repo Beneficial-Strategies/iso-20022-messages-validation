@@ -1,0 +1,22 @@
+{
+ "rule": "IdentificationCountryOfResidenceRule",
+ "text": "Identification and/or CountryOfResidence must be present.",
+ "reading": "at least one of Identification and CountryOfResidence is present (both may be)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Identification"
+     ],
+     [
+      "Presence",
+      "/CountryOfResidence"
+     ]
+    ]
+   }
+  }
+ ]
+}

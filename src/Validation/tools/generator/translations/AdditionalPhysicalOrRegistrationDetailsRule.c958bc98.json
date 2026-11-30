@@ -1,0 +1,28 @@
+{
+ "rule": "AdditionalPhysicalOrRegistrationDetailsRule",
+ "text": "If AdditionalPhysicalOrRegistrationDetails is present, then the instruction must be free of payment.",
+ "reading": "if AdditionalPhysicalOrRegistrationDetails is present, Payment (SettlementTypeAndAdditionalParameters) is FREE (free of payment)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/SettlementTypeAndAdditionalParameters/Payment",
+      "FREE"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AdditionalPhysicalOrRegistrationDetails"
+     ]
+    ]
+   }
+  }
+ ]
+}

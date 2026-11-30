@@ -1,0 +1,28 @@
+{
+ "rule": "BlockTransferTaxFreeCashProtectionRule",
+ "text": "If BlockTransfer is \"false\" or \"0\" (No), then TaxFreeCashProtection is not allowed.",
+ "reading": "if BlockTransfer is false (No), TaxFreeCashProtection is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/TaxFreeCashProtection"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/BlockTransfer",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

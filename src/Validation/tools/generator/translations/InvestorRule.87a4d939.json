@@ -1,0 +1,31 @@
+{
+ "rule": "InvestorRule",
+ "text": "If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed.",
+ "reading": "if PrimaryIndividualInvestor is absent, SecondaryIndividualInvestor and OtherIndividualInvestor are absent; if it is present they may be present (nothing to check)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/SecondaryIndividualInvestor"
+     ],
+     [
+      "Absence",
+      "/OtherIndividualInvestor"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/PrimaryIndividualInvestor"
+     ]
+    ]
+   }
+  }
+ ]
+}

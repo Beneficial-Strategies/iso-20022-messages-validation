@@ -1,0 +1,49 @@
+{
+ "rule": "PhysicalTransferDetailsRule",
+ "text": "If PhysicalTransferIndicator is \"true\" or \"1\" (Yes), then PhysicalTransferDetails must be present. If PhysicalTransferIndicator is \"false\" or \"0\" (No), then PhysicalTransferDetails is not allowed.",
+ "reading": "if PhysicalTransferIndicator is true, PhysicalTransferDetails is present; if false, it is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PhysicalTransferDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/PhysicalTransferIndicator",
+      "true"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/PhysicalTransferDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/PhysicalTransferIndicator",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

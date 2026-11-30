@@ -1,0 +1,7 @@
+{
+ "rule": "CashClearingSystemRule",
+ "text": "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSDs and central banks.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Governance of who may use the codes (only agents directly involved in the settlement process): not checkable on the message."
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "NetworkFeeCashSettlementQuantityRule",
+ "text": "The network fee quantity can appear in only one occurence of Digital Cash Payment. The cash settlement quantity can appear in only one occurence of Digital Cash Payment.",
+ "reading": "",
+ "known_issue": "the text names 'network fee quantity', 'cash settlement quantity' and 'Digital Cash Payment' without giving the elements of the type (DigitalPaymentSettlement is the collection): which elements are meant is not said, and no meaning is guessed; to be ruled on",
+ "rules": []
+}

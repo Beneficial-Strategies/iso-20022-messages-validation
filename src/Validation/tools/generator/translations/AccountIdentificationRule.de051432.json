@@ -1,0 +1,26 @@
+{
+ "rule": "AccountIdentificationRule",
+ "text": "At least one occurrence of one message element in the list (OwnerIdentification, AccountIdentification, AccountName) must be present. If an element in the list is repetitive, more than one occurrence of this message element may be present. More than one message element in the list may be present.",
+ "reading": "at least one of OwnerIdentification, AccountIdentification and AccountName is present (more than one may be)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/OwnerIdentification"
+     ],
+     [
+      "Presence",
+      "/AccountIdentification"
+     ],
+     [
+      "Presence",
+      "/AccountName"
+     ]
+    ]
+   }
+  }
+ ]
+}

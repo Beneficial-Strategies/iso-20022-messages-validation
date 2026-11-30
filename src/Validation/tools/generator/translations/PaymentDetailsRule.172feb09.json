@@ -1,0 +1,27 @@
+{
+ "rule": "PaymentDetailsRule",
+ "text": "Either PaymentDetails or one or more occurrences of FinancialInstrumentAssetForTransfer/PaymentDetails may be present, but not both.",
+ "reading": "PaymentDetails and the PaymentDetails of the FinancialInstrumentAssetForTransfer items are not both present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/FinancialInstrumentAssetForTransfer[*]/PaymentDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PaymentDetails"
+     ]
+    ]
+   }
+  }
+ ]
+}

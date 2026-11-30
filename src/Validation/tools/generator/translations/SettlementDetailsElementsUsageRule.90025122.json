@@ -1,0 +1,7 @@
+{
+ "rule": "SettlementDetailsElementsUsageRule",
+ "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer.",
+ "reading": "",
+ "known_issue": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
+ "rules": []
+}

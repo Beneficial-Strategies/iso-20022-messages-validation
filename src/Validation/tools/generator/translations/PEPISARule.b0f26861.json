@@ -1,0 +1,47 @@
+{
+ "rule": "PEPISARule",
+ "text": "If ProductTransfer\\ISA or ProductTransfer\\PEP is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If ProductTransfer\\ISA or ProductTransfer\\PEP is present then the message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed.",
+ "reading": "if ProductTransfer/ISA or ProductTransfer/PEP is present, SecondaryIndividualInvestor and OtherIndividualInvestor and the three corporate investors are absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/SecondaryIndividualInvestor"
+     ],
+     [
+      "Absence",
+      "/OtherIndividualInvestor"
+     ],
+     [
+      "Absence",
+      "/PrimaryCorporateInvestor"
+     ],
+     [
+      "Absence",
+      "/SecondaryCorporateInvestor"
+     ],
+     [
+      "Absence",
+      "/OtherCorporateInvestor"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/ProductTransfer/ISA"
+     ],
+     [
+      "Presence",
+      "/ProductTransfer/PEP"
+     ]
+    ]
+   }
+  }
+ ]
+}

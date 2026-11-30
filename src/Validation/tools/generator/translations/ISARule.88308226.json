@@ -1,0 +1,44 @@
+{
+ "rule": "ISARule",
+ "text": "If any occurrence of ProductTransfer/Portfolio/ISA is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If any occurrence of ProductTransfer/Portfolio/ISA is present then the elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed.",
+ "reading": "if any ProductTransfer has Portfolio/ISA, SecondaryIndividualInvestor, OtherIndividualInvestor, PrimaryCorporateInvestor, SecondaryCorporateInvestor and OtherCorporateInvestor are all absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/SecondaryIndividualInvestor"
+     ],
+     [
+      "Absence",
+      "/OtherIndividualInvestor"
+     ],
+     [
+      "Absence",
+      "/PrimaryCorporateInvestor"
+     ],
+     [
+      "Absence",
+      "/SecondaryCorporateInvestor"
+     ],
+     [
+      "Absence",
+      "/OtherCorporateInvestor"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ProductTransfer[*]/Portfolio/ISA"
+     ]
+    ]
+   }
+  }
+ ],
+ "known_issue": "on ISATransfer24 the text names an element or path that the type does not have (IISATransfer24 has no member ProductTransfer): a defect of the specification for these types, whose meaning is not guessed"
+}

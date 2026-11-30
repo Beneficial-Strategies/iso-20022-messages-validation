@@ -1,0 +1,7 @@
+{
+ "rule": "TotalUnitsNumberRule",
+ "text": "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Checkable (the sum of UnitsDetails/UnitsNumber equals TotalUnitsNumber), but the reading vocabulary has no sum over members that are choices (TotalUnitsNumber and UnitsNumber are choices of quantity kinds on this type): a follow-up of the area work."
+}

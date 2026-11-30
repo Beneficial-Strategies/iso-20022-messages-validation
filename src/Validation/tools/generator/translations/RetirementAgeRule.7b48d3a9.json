@@ -1,0 +1,28 @@
+{
+ "rule": "RetirementAgeRule",
+ "text": "If RetirementAgeProtection is \"false\" or \"0\" (No), then RetirementAge is not allowed.",
+ "reading": "if RetirementAgeProtection is false, RetirementAge is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/RetirementAge"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/RetirementAgeProtection",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}
