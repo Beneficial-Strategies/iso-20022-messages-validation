@@ -143,18 +143,16 @@ over 100 KB are saved to a file by the client; `save_census_page.py <file> <name
 
 `run_oracle.py` runs the **hand-written tests** of `tests/Validation.Tests` against the generated validators, in a scratch
 project under `artifacts/`. A test that fails is a difference between a hand-written validator and the specification (or a
-generator bug), and each has to be read. `known_differences/<message>.tsv` lists, with the reason, the ones that are understood;
+generator bug), and each has to be read. `known_differences/<message>.tsv` (absent when there is none) lists, with the reason, the ones that are understood;
 the run fails on any other, and on a listed one that stops failing.
 
-For `pacs.008.001.14`: 232 tests, 218 pass, 14 are known differences. Eleven are rules of the specification the hand-written
-validators do not have (and whose tests use data that breaks them); two are a rule the hand-written validator adds that the
-specification's constraints do not state (an amount of zero is refused).
-
-For `pain.001.001.13` (a second message; 67 generated validators): 195 tests, 190 pass, 5 are known differences, all one rule of the
-specification (`NonChequePaymentMethodRule`) that the hand-written validator lacks.
-
-`pain.008.001.12`: 178 tests, 177 pass, 1 known difference. All 214 messages of `pacs` and `pain` (1,095 types) generate and compile together: 1,019 tests (6 of them of the helpers in `tests/Validation.Tests/Support/`, 162 of the behavioural cases of the prose readings, below), 916 pass, 103 are known differences (`known_differences/pacs,pain.tsv`, each with its reason). `head.001.001.02` (the business application header, which has no
-hand-written validators at all) generates and compiles, including the validators of four open codes that were generated.
+All 214 messages of `pacs` and `pain` (1,095 types) generate and compile together, and the oracle runs 1,042 tests (6 of them of the helpers in
+`tests/Validation.Tests/Support/`, 162 of the behavioural cases of the prose readings, below): all pass, with no known difference. The
+hand-written validators the generated ones replaced differed from the specification (rules they lacked, an amount of zero they refused,
+guidelines they enforced), and the tests of each were corrected, batch by batch, with the reason in the pull request; the lists
+`known_differences/<message>.tsv` are empty and so removed (the mechanism stays for the next area). `head.001.001.02` (the business
+application header, which has no hand-written validators at all) generates and compiles, including the validators of four open codes
+that were generated.
 
 ### Behavioural cases of the readings
 
