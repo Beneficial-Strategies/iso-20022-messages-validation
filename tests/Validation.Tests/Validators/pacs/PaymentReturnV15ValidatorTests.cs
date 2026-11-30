@@ -56,14 +56,16 @@ public class PaymentReturnV15ValidatorTests
     // ── GroupReturnAndReturnReasonRule ────────────────────────────────────────────
 
     [Fact]
-    public void GroupReturnTrue_NoReturnReason_HasValidationError()
+    public void GroupReturnTrue_NoReturnReason_IsNotRefused_BecauseTheExpressionOfTheSpecificationAddsACondition()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
                 .Set(x2 => x2.GroupReturn).To(true)))
             .Set(x => x.TransactionInformation).To([]));
-        var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupReturnAndReturnReasonRule");
+        // The text of the rule refuses this; its expression adds a condition ("AdditionalInformation present") that the text does not
+        // have, and the generated rule follows the expression, so it does not fire (a defect of the specification:
+        // docs/KnownRuleChallenges.md). Not refused until the ruling.
+        Assert.DoesNotContain(_sut.Validate(msg).Errors, e => e.ErrorMessage.Contains("(GroupReturnAndReturnReasonRule)"));
     }
 
     [Fact]
@@ -189,7 +191,10 @@ public class PaymentReturnV15ValidatorTests
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
-                .Set(x2 => x2.TotalReturnedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m }))));
+                .Set(x2 => x2.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
+                .Set(x2 => x2.TotalReturnedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m })))
+            // the date is in the group header, so not in the transaction (GroupHeaderInterbankSettlementDateRule)
+            .Set(x => x.TransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2.Set(x2 => x2.InterbankSettlementDate).To(null))]));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
 

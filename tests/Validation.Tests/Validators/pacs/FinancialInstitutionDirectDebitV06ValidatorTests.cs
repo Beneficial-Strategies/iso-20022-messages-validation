@@ -20,7 +20,8 @@ public class FinancialInstitutionDirectDebitV06ValidatorTests
     private static IDirectDebitTransactionInformation33 ValidDirectDebitTransactionInformation() =>
         IsoDataFactory.Make<IDirectDebitTransactionInformation33>(b => b
             .Set(x => x.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification13>(b2 => b2
-                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")))
+                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")
+                .Set(x2 => x2.TransactionIdentification).To("TX-E2E-001")))
             .Set(x => x.Debtor).To(ValidAgent("DEUTDEFFXXX"))
             .Set(x => x.InterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m }));
 

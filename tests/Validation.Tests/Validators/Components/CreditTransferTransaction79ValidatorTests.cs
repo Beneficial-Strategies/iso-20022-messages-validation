@@ -14,7 +14,8 @@ public class CreditTransferTransaction79ValidatorTests
     private static ICreditTransferTransaction79 ValidMessage() =>
         IsoDataFactory.Make<ICreditTransferTransaction79>(b => b
             .Set(x => x.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification13>(b2 => b2
-                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")))
+                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")
+                .Set(x2 => x2.TransactionIdentification).To("TX-E2E-001")))
             .Set(x => x.InterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m })
             .Set(x => x.Debtor).To(ValidAgent("DEUTDEFFXXX"))
             .Set(x => x.Creditor).To(ValidAgent("CHASUS33XXX")));
@@ -52,7 +53,8 @@ public class CreditTransferTransaction79ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.UnderlyingFinancialInstitutionCreditTransfer).To(IsoDataFactory.Make<ICreditTransferTransaction80>(b2 => b2
                 .Set(x2 => x2.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification13>(b3 => b3
-                    .Set(x3 => x3.EndToEndIdentification).To("E2E-002")))
+                    .Set(x3 => x3.EndToEndIdentification).To("E2E-002")
+                .Set(x3 => x3.TransactionIdentification).To("TX-E2E-002")))
                 .Set(x2 => x2.InterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 50m })
                 .Set(x2 => x2.Debtor).To(ValidAgent("DEUTDEFFXXX"))
                 .Set(x2 => x2.Creditor).To(ValidAgent("CHASUS33XXX")))));

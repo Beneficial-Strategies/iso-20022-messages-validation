@@ -49,6 +49,7 @@ public class GroupHeader127ValidatorTests
     public void TotalReversedInterbankSettlementAmount_UnsetCurrency_HasValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
             .Set(x => x.TotalReversedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = default, Amount = 100m }));
         var result = _sut.Validate(msg);
         Assert.Contains(result.Errors, e => e.PropertyName == "TotalReversedInterbankSettlementAmount.Currency");
@@ -58,6 +59,7 @@ public class GroupHeader127ValidatorTests
     public void TotalReversedInterbankSettlementAmount_Valid_NoValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
             .Set(x => x.TotalReversedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m }));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }

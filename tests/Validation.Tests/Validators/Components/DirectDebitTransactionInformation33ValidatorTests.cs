@@ -9,7 +9,8 @@ public class DirectDebitTransactionInformation33ValidatorTests
     private static IDirectDebitTransactionInformation33 ValidMessage() =>
         IsoDataFactory.Make<IDirectDebitTransactionInformation33>(b => b
             .Set(x => x.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification13>(b2 => b2
-                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")))
+                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")
+                .Set(x2 => x2.TransactionIdentification).To("TX-E2E-001")))
             .Set(x => x.Debtor).To(IsoDataFactory.Make<IBranchAndFinancialInstitutionIdentification8>(b2 => b2
                 .Set(x2 => x2.FinancialInstitutionIdentification).To(IsoDataFactory.Make<IFinancialInstitutionIdentification23>(b3 => b3
                     .Set(x3 => x3.BICFI).To("DEUTDEFFXXX")))))
@@ -33,12 +34,13 @@ public class DirectDebitTransactionInformation33ValidatorTests
     }
 
     [Fact]
-    public void InterbankSettlementAmount_ZeroAmount_HasValidationError()
+    public void InterbankSettlementAmount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.InterbankSettlementAmount).To(ValidMessage().InterbankSettlementAmount with { Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "InterbankSettlementAmount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "InterbankSettlementAmount.Amount");
     }
 
     // ── Optional building blocks ──────────────────────────────────────────────────

@@ -14,7 +14,8 @@ public class CreditTransferTransaction66ValidatorTests
     private static IDirectDebitTransactionInformation33 ValidDirectDebitTransactionInformation() =>
         IsoDataFactory.Make<IDirectDebitTransactionInformation33>(b => b
             .Set(x => x.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification13>(b2 => b2
-                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")))
+                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")
+                .Set(x2 => x2.TransactionIdentification).To("TX-E2E-001")))
             .Set(x => x.Debtor).To(ValidAgent("DEUTDEFFXXX"))
             .Set(x => x.InterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m }));
 
@@ -53,12 +54,13 @@ public class CreditTransferTransaction66ValidatorTests
     }
 
     [Fact]
-    public void TotalInterbankSettlementAmount_ZeroAmount_HasValidationError()
+    public void TotalInterbankSettlementAmount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.TotalInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalInterbankSettlementAmount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "TotalInterbankSettlementAmount.Amount");
     }
 
     [Fact]
@@ -91,6 +93,7 @@ public class CreditTransferTransaction66ValidatorTests
             "CreditorAgent" => IsoDataFactory.With(ValidMessage(), b => b
                 .Set(x => x.CreditorAgent).To(ValidAgent("CHASUS33XXX"))),
             "CreditorAgentAccount" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.CreditorAgent).To(ValidAgent("CHASUS33XXX"))
                 .Set(x => x.CreditorAgentAccount).To(ValidIban())),
             "CreditorAccount" => IsoDataFactory.With(ValidMessage(), b => b
                 .Set(x => x.CreditorAccount).To(ValidIban())),
@@ -101,16 +104,31 @@ public class CreditTransferTransaction66ValidatorTests
             "InstructedAgent" => IsoDataFactory.With(ValidMessage(), b => b
                 .Set(x => x.InstructedAgent).To(ValidAgent("CHASUS33XXX"))),
             "IntermediaryAgent1" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.CreditorAgent).To(ValidAgent("CHASUS33XXX"))
                 .Set(x => x.IntermediaryAgent1).To(ValidAgent("CHASUS33XXX"))),
             "IntermediaryAgent1Account" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.CreditorAgent).To(ValidAgent("CHASUS33XXX"))
+                .Set(x => x.IntermediaryAgent1).To(ValidAgent("CHASUS33XXX"))
                 .Set(x => x.IntermediaryAgent1Account).To(ValidIban())),
             "IntermediaryAgent2" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.CreditorAgent).To(ValidAgent("CHASUS33XXX"))
+                .Set(x => x.IntermediaryAgent1).To(ValidAgent("CHASUS33XXX"))
                 .Set(x => x.IntermediaryAgent2).To(ValidAgent("CHASUS33XXX"))),
             "IntermediaryAgent2Account" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.CreditorAgent).To(ValidAgent("CHASUS33XXX"))
+                .Set(x => x.IntermediaryAgent1).To(ValidAgent("CHASUS33XXX"))
+                .Set(x => x.IntermediaryAgent2).To(ValidAgent("CHASUS33XXX"))
                 .Set(x => x.IntermediaryAgent2Account).To(ValidIban())),
             "IntermediaryAgent3" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.CreditorAgent).To(ValidAgent("CHASUS33XXX"))
+                .Set(x => x.IntermediaryAgent1).To(ValidAgent("CHASUS33XXX"))
+                .Set(x => x.IntermediaryAgent2).To(ValidAgent("CHASUS33XXX"))
                 .Set(x => x.IntermediaryAgent3).To(ValidAgent("CHASUS33XXX"))),
             "IntermediaryAgent3Account" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.CreditorAgent).To(ValidAgent("CHASUS33XXX"))
+                .Set(x => x.IntermediaryAgent1).To(ValidAgent("CHASUS33XXX"))
+                .Set(x => x.IntermediaryAgent2).To(ValidAgent("CHASUS33XXX"))
+                .Set(x => x.IntermediaryAgent3).To(ValidAgent("CHASUS33XXX"))
                 .Set(x => x.IntermediaryAgent3Account).To(ValidIban())),
             _ => throw new ArgumentOutOfRangeException(nameof(fieldName)),
         };

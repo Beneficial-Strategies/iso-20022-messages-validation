@@ -31,7 +31,9 @@ public class GroupHeader104ValidatorTests
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.SettlementInformation).To(IsoDataFactory.Make<ISettlementInstruction14>(b2 => b2
-                .Set(x2 => x2.SettlementMethod).To(SettlementMethod2Code.ClearingSystem))));
+                .Set(x2 => x2.SettlementMethod).To(SettlementMethod2Code.ClearingSystem)
+                .Set(x2 => x2.ClearingSystem).To(IsoDataFactory.Make<Choices.ClearingSystemIdentification3Choice.ICode>(b3 => b3
+                    .Set(x3 => x3.Value).To(ExternalCashClearingSystem1Code.Target))))));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
 }

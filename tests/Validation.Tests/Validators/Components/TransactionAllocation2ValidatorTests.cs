@@ -33,12 +33,13 @@ public class TransactionAllocation2ValidatorTests
     }
 
     [Fact]
-    public void Amount_ZeroAmount_HasValidationError()
+    public void Amount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.Amount).To(ValidMessage().Amount with { Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "Amount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "Amount.Amount");
     }
 
     [Fact]

@@ -35,12 +35,13 @@ public class PaymentTransaction168ValidatorTests
     }
 
     [Fact]
-    public void ReturnedInterbankSettlementAmount_ZeroAmount_HasValidationError()
+    public void ReturnedInterbankSettlementAmount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.ReturnedInterbankSettlementAmount).To(ValidMessage().ReturnedInterbankSettlementAmount with { Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ReturnedInterbankSettlementAmount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ReturnedInterbankSettlementAmount.Amount");
     }
 
     [Fact]
@@ -71,19 +72,20 @@ public class PaymentTransaction168ValidatorTests
     }
 
     [Fact]
-    public void ReturnedInstructedAmount_ZeroAmount_HasValidationError()
+    public void ReturnedInstructedAmount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.ReturnedInstructedAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ReturnedInstructedAmount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ReturnedInstructedAmount.Amount");
     }
 
     [Fact]
     public void ReturnedInstructedAmount_Valid_NoValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
-            .Set(x => x.ReturnedInstructedAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 50m }));
+            .Set(x => x.ReturnedInstructedAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "EUR", Amount = 50m }));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
 
@@ -116,6 +118,7 @@ public class PaymentTransaction168ValidatorTests
     public void ChargesInformation_Present_NoValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.ReturnedInstructedAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "EUR", Amount = 100m })
             .Set(x => x.ChargesInformation).To([
                 IsoDataFactory.Make<ICharges16>(b2 => b2
                     .Set(x2 => x2.Agent).To(ValidAgent("BOFAUS3NXXX"))
@@ -167,5 +170,25 @@ public class PaymentTransaction168ValidatorTests
             .Set(x => x.SupplementaryData).To([IsoDataFactory.Make<ISupplementaryData1>(b2 => b2
                 .Set(x2 => x2.Envelope).To(new SupplementaryDataEnvelope1()))]));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void ReturnedInstructedAmount_InAnotherCurrency_WithoutExchangeRate_BreaksTheExchangeRateRule()
+    {
+        var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.ReturnedInstructedAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 50m }));
+        Assert.Contains(_sut.TestValidate(msg).Errors, e => e.ErrorMessage.Contains("(ReturnedInstructedAmountAndExchangeRate1Rule)"));
+    }
+
+    [Fact]
+    public void ChargesInformation_WithoutReturnedInstructedAmount_BreaksTheChargesRule()
+    {
+        var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.ChargesInformation).To([
+                IsoDataFactory.Make<ICharges16>(b2 => b2
+                    .Set(x2 => x2.Agent).To(ValidAgent("BOFAUS3NXXX"))
+                    .Set(x2 => x2.Amount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "EUR", Amount = 5m })),
+            ]));
+        Assert.Contains(_sut.TestValidate(msg).Errors, e => e.ErrorMessage.Contains("(ChargesInformationAndReturnedInstructedAmountRule)"));
     }
 }
