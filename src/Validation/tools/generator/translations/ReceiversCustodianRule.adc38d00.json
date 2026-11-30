@@ -1,0 +1,27 @@
+{
+ "rule": "ReceiversCustodianRule",
+ "text": "If ReceiversIntermediaryDetails is present, then ReceiversCustodianDetails must be present. If ReceiversIntermediaryDetails is not present, then ReceiversCustodianDetails is optional.",
+ "reading": "if ReceiversIntermediaryDetails is present, ReceiversCustodianDetails is present (otherwise optional: nothing is required)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ReceiversCustodianDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ReceiversIntermediaryDetails"
+     ]
+    ]
+   }
+  }
+ ]
+}

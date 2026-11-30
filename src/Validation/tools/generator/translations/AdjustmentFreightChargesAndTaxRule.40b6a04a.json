@@ -1,0 +1,7 @@
+{
+ "rule": "AdjustmentFreightChargesAndTaxRule",
+ "text": "Adjustments, freight charges and taxes must be entered at this level, or adjustments, freight charges and taxes must be entered at line item level.",
+ "reading": "",
+ "known_issue": "ambiguous: without 'only' the text does not forbid both levels, and read literally it would make adjustments, freight charges or taxes mandatory on every message; the sibling text of the same rule on other types (AdjustmentFreightChargesAndTaxRule.6cbfb6ea) says 'only'. No meaning is guessed",
+ "rules": []
+}

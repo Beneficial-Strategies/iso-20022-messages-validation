@@ -1,0 +1,30 @@
+{
+ "rule": "FeeTaxElementRule",
+ "text": "One of the elements (CommercialAgreementReference, IndividualFee, IndividualTax, DigitalNetworkFee) must be present.",
+ "reading": "at least one of the 4 elements named is present ('one of' without 'not both' is read as at least one)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/CommercialAgreementReference"
+     ],
+     [
+      "Presence",
+      "/IndividualFee"
+     ],
+     [
+      "Presence",
+      "/IndividualTax"
+     ],
+     [
+      "Presence",
+      "/DigitalNetworkFee"
+     ]
+    ]
+   }
+  }
+ ]
+}

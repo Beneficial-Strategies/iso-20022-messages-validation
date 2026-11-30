@@ -1,0 +1,38 @@
+{
+ "rule": "TransactionOverheadElementRule",
+ "text": "One of the elements (TotalOverheadApplied, TotalFees, TotalTaxes, CommercialAgreementReference, IndividualFee, IndividualTax) must be present.",
+ "reading": "at least one of the 6 elements named is present (DigitalNetworkFee, which the type also has, is not named by the text and does not count)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/TotalOverheadApplied"
+     ],
+     [
+      "Presence",
+      "/TotalFees"
+     ],
+     [
+      "Presence",
+      "/TotalTaxes"
+     ],
+     [
+      "Presence",
+      "/CommercialAgreementReference"
+     ],
+     [
+      "Presence",
+      "/IndividualFee"
+     ],
+     [
+      "Presence",
+      "/IndividualTax"
+     ]
+    ]
+   }
+  }
+ ]
+}

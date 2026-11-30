@@ -1,0 +1,5 @@
+{
+ "rule": "PartialFillsRule",
+ "text": "A SecuritiesTradeConfirmation should not be used as a TradeExecution report. PartialFills aims at providing a for information summary of the different executions that the confirmation consisted of.",
+ "known_issue": "usage guidance (a confirmation should not be used as a TradeExecution report), not a condition on elements"
+}

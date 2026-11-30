@@ -1,0 +1,27 @@
+{
+ "rule": "IncotermsRule",
+ "text": "If Incoterms is present, then Incoterms is not allowed within each occurrence of LineItemDetails. If Incoterms is not present, then Incoterms is allowed within each occurrence of LineItemDetails.",
+ "reading": "if Incoterms is present, no LineItemDetails has Incoterms (the second sentence grants permission and forbids nothing)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/LineItemDetails[*]/Incoterms"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Incoterms"
+     ]
+    ]
+   }
+  }
+ ]
+}

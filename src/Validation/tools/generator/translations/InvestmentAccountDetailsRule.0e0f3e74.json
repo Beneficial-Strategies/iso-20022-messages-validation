@@ -1,0 +1,55 @@
+{
+ "rule": "InvestmentAccountDetailsRule",
+ "text": "Either InvestmentAccountDetails or all occurrences of SubscriptionLegDetails/InvestmentAccountDetails and RedemptionLegDetails/InvestmentAccountDetails must be present, but not both. Either InvestmentAccountDetails or all occurrences of SubscriptionLegDetails/InvestmentAccountDetails and RedemptionLegDetails/InvestmentAccountDetails must be present, but not both.",
+ "reading": "InvestmentAccountDetails is present, or every SubscriptionLegDetails and every RedemptionLegDetails has it, and not both",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/SubscriptionLegDetails[*]/InvestmentAccountDetails"
+     ],
+     [
+      "Presence",
+      "/RedemptionLegDetails[*]/InvestmentAccountDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/InvestmentAccountDetails"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/SubscriptionLegDetails[*]/InvestmentAccountDetails"
+     ],
+     [
+      "Absence",
+      "/RedemptionLegDetails[*]/InvestmentAccountDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/InvestmentAccountDetails"
+     ]
+    ]
+   }
+  }
+ ]
+}

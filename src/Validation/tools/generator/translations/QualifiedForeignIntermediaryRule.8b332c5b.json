@@ -1,0 +1,5 @@
+{
+ "rule": "QualifiedForeignIntermediaryRule",
+ "text": "If Qualified Foreign Intermediary is used, then the instruction must be a delivery.",
+ "known_issue": "'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed"
+}

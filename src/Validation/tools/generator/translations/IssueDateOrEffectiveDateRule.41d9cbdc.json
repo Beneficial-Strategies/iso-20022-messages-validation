@@ -1,0 +1,22 @@
+{
+ "rule": "IssueDateOrEffectiveDateRule",
+ "text": "At least one of IssueDate or EffectiveDate must be present.",
+ "reading": "at least one of IssueDate and EffectiveDate is present (IssueDate is mandatory on this type, so the rule always holds)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/IssueDate"
+     ],
+     [
+      "Presence",
+      "/EffectiveDate"
+     ]
+    ]
+   }
+  }
+ ]
+}

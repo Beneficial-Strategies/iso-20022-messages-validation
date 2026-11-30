@@ -1,0 +1,7 @@
+{
+ "rule": "MultipleSwitchOrderRule",
+ "text": "If SwitchOrderDetails is present more than once, then SwitchOrderDetails/RedemptionLegDetails and SwitchOrderDetails/SubscriptionLegDetails must only be present once.",
+ "reading": "",
+ "known_issue": "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.",
+ "rules": []
+}

@@ -1,0 +1,22 @@
+{
+ "rule": "ReferenceRule",
+ "text": "At least OrderReference or DealReference must be present.",
+ "reading": "at least one of the 2 elements named is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/OrderReference"
+     ],
+     [
+      "Presence",
+      "/DealReference"
+     ]
+    ]
+   }
+  }
+ ]
+}

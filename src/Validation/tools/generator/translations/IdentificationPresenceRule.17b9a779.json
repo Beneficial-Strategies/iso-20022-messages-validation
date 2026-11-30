@@ -1,0 +1,29 @@
+{
+ "rule": "IdentificationPresenceRule",
+ "text": "If Type is not VARIOUS then Identification must be present.",
+ "reading": "if Type is not VARI (Various), Identification is present (a proprietary Type has no code, so it is 'not VARI')",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Identification"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/Type/Code",
+      "VARI"
+     ]
+    ]
+   }
+  }
+ ],
+ "lenient_codes": true
+}

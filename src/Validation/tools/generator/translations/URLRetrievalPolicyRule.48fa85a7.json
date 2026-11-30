@@ -1,0 +1,5 @@
+{
+ "rule": "URLRetrievalPolicyRule",
+ "text": "URL retrieval SHOULD NOT be totally automatic.",
+ "known_issue": "usage guidance (SHOULD NOT) about how a receiver retrieves a URL, not a condition on elements"
+}

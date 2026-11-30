@@ -1,0 +1,7 @@
+{
+ "rule": "DigestPresenceRule",
+ "text": "When a referenced document is part of the element signed by a digital signature and the document is not directly present in the message, the digest of the document SHOULD be used to provide integrity protection.",
+ "reading": "",
+ "known_issue": "usage guidance ('SHOULD'), conditional on the document being part of a signed element and not present in the message",
+ "rules": []
+}

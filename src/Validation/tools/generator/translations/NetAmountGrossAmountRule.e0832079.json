@@ -1,0 +1,31 @@
+{
+ "rule": "NetAmountGrossAmountRule",
+ "text": "If NetAmount or GrossAmount is present, then Rounding is not allowed.",
+ "reading": "if NetAmount or GrossAmount is present, Rounding is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/Rounding"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/NetAmount"
+     ],
+     [
+      "Presence",
+      "/GrossAmount"
+     ]
+    ]
+   }
+  }
+ ]
+}

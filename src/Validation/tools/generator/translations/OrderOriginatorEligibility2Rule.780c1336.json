@@ -1,0 +1,5 @@
+{
+ "rule": "OrderOriginatorEligibility2Rule",
+ "text": "OrderOriginatorEligibility may only be present if one or more of the parties identified in OwnerIdentification is/are the originator of the order.",
+ "known_issue": "whether a party of OwnerIdentification is the originator of the order is not in the message data: nothing to check the presence of OrderOriginatorEligibility against"
+}

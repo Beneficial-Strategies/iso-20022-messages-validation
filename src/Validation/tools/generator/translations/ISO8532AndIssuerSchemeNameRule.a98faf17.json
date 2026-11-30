@@ -1,0 +1,7 @@
+{
+ "rule": "ISO8532AndIssuerSchemeNameRule",
+ "text": "If Number is ISO 8532 (Format for transmission of certificate numbers), then Issuer and SchemeName must not be used.",
+ "reading": "",
+ "known_issue": "whether Number is in the format of ISO 8532 (Format for transmission of certificate numbers) cannot be told from the data: the standard is not in the data",
+ "rules": []
+}

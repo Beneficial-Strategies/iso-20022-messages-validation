@@ -1,0 +1,5 @@
+{
+ "rule": "SwitchRule",
+ "text": "The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed, for example, the cancellation of a given leg.",
+ "known_issue": "a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message"
+}

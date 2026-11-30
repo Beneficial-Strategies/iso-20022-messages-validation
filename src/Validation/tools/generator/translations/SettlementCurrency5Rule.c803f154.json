@@ -1,0 +1,5 @@
+{
+ "rule": "SettlementCurrency5Rule",
+ "text": "If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same as IndividualOrderDetails/RequestedSettlementCurrency in all occurrences of IndividualOrderDetails.",
+ "known_issue": "the text names IndividualOrderDetails/RequestedSettlementCurrency, which the items of SubscriptionMultipleOrder2 do not have: a defect of the specification's text, no meaning is guessed"
+}

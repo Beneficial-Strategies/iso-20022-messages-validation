@@ -1,0 +1,50 @@
+{
+ "rule": "FeeElementRule",
+ "text": "One of the elements (Type, RepairedStandardAmount, RepairedStandardRate, RepairedDiscountAmount, RepairedDiscountRate, RepairedRequestedAmount, RepairedRequestedRate, CommercialAgreementReference, NewCommercialAgreementReferenceIndicator) must be present.",
+ "reading": "at least one of the 9 elements named is present ('one of' without 'not both' is read as at least one)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Type"
+     ],
+     [
+      "Presence",
+      "/RepairedStandardAmount"
+     ],
+     [
+      "Presence",
+      "/RepairedStandardRate"
+     ],
+     [
+      "Presence",
+      "/RepairedDiscountAmount"
+     ],
+     [
+      "Presence",
+      "/RepairedDiscountRate"
+     ],
+     [
+      "Presence",
+      "/RepairedRequestedAmount"
+     ],
+     [
+      "Presence",
+      "/RepairedRequestedRate"
+     ],
+     [
+      "Presence",
+      "/CommercialAgreementReference"
+     ],
+     [
+      "Presence",
+      "/NewCommercialAgreementReferenceIndicator"
+     ]
+    ]
+   }
+  }
+ ]
+}

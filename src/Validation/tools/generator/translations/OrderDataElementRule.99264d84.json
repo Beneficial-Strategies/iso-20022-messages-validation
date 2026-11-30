@@ -1,0 +1,50 @@
+{
+ "rule": "OrderDataElementRule",
+ "text": "One of the elements (InvestmentAccountDetails, FinancialInstrumentDetails, UnitsNumber, NetAmount, GrossAmount, HoldingsRedemptionRate, SettlementAmount, UnitCurrency, QuotedCurrency) must be present.",
+ "reading": "at least one of the 9 elements named is present (DigitalTokenUnit, which the type also has, is not named by the text and does not count)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/InvestmentAccountDetails"
+     ],
+     [
+      "Presence",
+      "/FinancialInstrumentDetails"
+     ],
+     [
+      "Presence",
+      "/UnitsNumber"
+     ],
+     [
+      "Presence",
+      "/NetAmount"
+     ],
+     [
+      "Presence",
+      "/GrossAmount"
+     ],
+     [
+      "Presence",
+      "/HoldingsRedemptionRate"
+     ],
+     [
+      "Presence",
+      "/SettlementAmount"
+     ],
+     [
+      "Presence",
+      "/UnitCurrency"
+     ],
+     [
+      "Presence",
+      "/QuotedCurrency"
+     ]
+    ]
+   }
+  }
+ ]
+}

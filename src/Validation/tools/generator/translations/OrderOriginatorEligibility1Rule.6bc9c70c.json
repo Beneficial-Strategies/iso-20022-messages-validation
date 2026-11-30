@@ -1,0 +1,66 @@
+{
+ "rule": "OrderOriginatorEligibility1Rule",
+ "text": "OrderOriginatorEligibility may only be present if Role is either UCL1 or UCL2.",
+ "reading": "if Role is not UCL1 or UCL2 (or is absent), OrderOriginatorEligibility is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/OrderOriginatorEligibility"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/Role",
+      "UCL1"
+     ],
+     [
+      "DifferentFromValue",
+      "/Role",
+      "UCL2"
+     ]
+    ]
+   }
+  }
+ ],
+ "alternatives": [
+  {
+   "reading": "if Role is not UCL1 or UCL2 (or is absent), OrderOriginatorEligibility is absent (Role is a choice here: its code is read)",
+   "rules": [
+    {
+     "must": {
+      "connector": "AND",
+      "rules": [
+       [
+        "Absence",
+        "/OrderOriginatorEligibility"
+       ]
+      ]
+     },
+     "when": {
+      "connector": "AND",
+      "rules": [
+       [
+        "DifferentFromValue",
+        "/Role/Code",
+        "UCL1"
+       ],
+       [
+        "DifferentFromValue",
+        "/Role/Code",
+        "UCL2"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

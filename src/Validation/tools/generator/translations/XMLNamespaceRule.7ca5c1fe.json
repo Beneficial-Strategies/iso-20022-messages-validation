@@ -1,0 +1,5 @@
+{
+ "rule": "XMLNamespaceRule",
+ "text": "Documents in XML format MUST contain a known name space.",
+ "known_issue": "a rule about the content of the attached document (a known name space in an XML document), which is not in the message data"
+}

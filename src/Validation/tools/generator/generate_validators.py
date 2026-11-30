@@ -408,6 +408,10 @@ class Gen:
                 # instead of stating it, and compared literally they would refuse every message. Not generated; reported.
                 raise Unsupported(f"the expression compares with a phrase, '{lit}', which describes the rule rather than expressing it")
             def cmp(e, t, c):
+                if c:
+                    # a collection (a list of codes): "equals" holds when some item equals, "differs from" when no item equals
+                    v = self.var()
+                    return f"({e} ?? []).{'All' if neg else 'Any'}({v} => {cmp(v, t, False)})"
                 e, t = self.unwrap(e, t)
                 k = self.m.kind(t)
                 if k == "enum":
@@ -557,6 +561,11 @@ def emit_type(g, e, report):
     if area and len(glob.glob(MSGS + f"MessageDefinitions/*/{itype}.cs")) > 1:
         itype_cs = f"BeneficialStrategies.Iso20022.{area}.{itype}"
         ns = namespace_of("message", area)
+        # the members are those of the interface of this area (load_interfaces keeps one of the two under the bare name)
+        own = MSGS + f"MessageDefinitions/{area}/{itype}.cs"
+        if os.path.exists(own):
+            with open(own, encoding="utf-8") as fh:
+                props = m.ifaces[itype] = parse_props(fh.read())
     # children of kind messageElement / messageBuildingBlock
     elems = [c for c in e.get("children", []) if c.get("xmlElementName") in ("messageElement", "messageBuildingBlock")]
     consts = ri.type_rules(e)

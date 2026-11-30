@@ -1,0 +1,7 @@
+{
+ "rule": "CompressedFormatRule",
+ "text": "An attached document MAY be compressed in a self-describing format.",
+ "reading": "",
+ "known_issue": "grants a permission ('MAY') and forbids nothing; whether a document is compressed is not in the message data",
+ "rules": []
+}

@@ -23,5 +23,32 @@
     ]
    }
   }
+ ],
+ "alternatives": [
+  {
+   "reading": "on a type whose element is RelatedPartyDetails (the text's RelatedPartiesDetails is read as it, the only such element): InvestmentAccountDetails/OrderOriginatorEligibility and the one of the items are not both present",
+   "rules": [
+    {
+     "must": {
+      "connector": "AND",
+      "rules": [
+       [
+        "Absence",
+        "/IndividualOrderDetails[*]/RelatedPartyDetails[*]/OrderOriginatorEligibility"
+       ]
+      ]
+     },
+     "when": {
+      "connector": "AND",
+      "rules": [
+       [
+        "Presence",
+        "/InvestmentAccountDetails/OrderOriginatorEligibility"
+       ]
+      ]
+     }
+    }
+   ]
+  }
  ]
 }
