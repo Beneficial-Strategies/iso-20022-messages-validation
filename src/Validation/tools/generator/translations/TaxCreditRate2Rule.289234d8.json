@@ -1,0 +1,7 @@
+{
+ "rule": "TaxCreditRate2Rule",
+ "text": "Only a single occurrence of either TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C7).",
+ "reading": "",
+ "known_issue": "Checkable (at most one occurrence of TaxCreditRate is Amount or NotSpecifiedRate; the occurrences of the other alternatives are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.",
+ "rules": []
+}

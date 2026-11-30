@@ -1,0 +1,27 @@
+{
+ "rule": "ElectionCancellationRequestStatusRule",
+ "text": "If AgentCAElectionCancellationRequestIdentification is present, then ElectionCancellationRequestStatus must be present.",
+ "reading": "if AgentCAElectionCancellationRequestIdentification is present, ElectionCancellationRequestStatus is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ElectionCancellationRequestStatus"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AgentCAElectionCancellationRequestIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

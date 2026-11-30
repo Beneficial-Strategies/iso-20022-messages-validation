@@ -1,0 +1,7 @@
+{
+ "rule": "PreviousNextFactorRule",
+ "text": "In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption.",
+ "reading": "",
+ "known_issue": "a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks",
+ "rules": []
+}

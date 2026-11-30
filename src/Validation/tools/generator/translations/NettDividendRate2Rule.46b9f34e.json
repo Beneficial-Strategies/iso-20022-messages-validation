@@ -1,0 +1,7 @@
+{
+ "rule": "NettDividendRate2Rule",
+ "text": "Only a single occurrence of NettDividendRate/Amount may be present. (MT 566 NVR C3).",
+ "reading": "",
+ "known_issue": "Checkable (at most one occurrence of NettDividendRate is Amount; the occurrences of the other alternative are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work. The text names NettDividendRate, which the type spells NetDividendRate.",
+ "rules": []
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "OptionType1Rule",
+ "text": "If for an exercise of warrants or an exercise of rights, the proceeds are known, the more precise OptionType/Code values like CASH, SECU, CASE or NOAC must be used. If the proceeds are at issuer choice, ie, the proceeds are not known upfront, then OptionType/Code EXER must be used.",
+ "reading": "",
+ "known_issue": "depends on whether the proceeds are known or at the issuer's choice, a meaning that is not in the message data; no element condition is named",
+ "rules": []
+}

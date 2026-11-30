@@ -1,0 +1,34 @@
+{
+ "rule": "AppliedOptionRule",
+ "text": "If CorporateActionMovementDetails/AppliedOptionIndicator value is 'true' or '1' (Yes) in one or more occurrences of CorporateActionMovementDetails, then CorporateActionGeneralInformation/MandatoryVoluntaryEventType/Code value must be CHOS (MandatoryWithOptions) and at least one of the CorporateActionDetails/AdditionalBusinessProcessIndicator/Code value must be REAC (RequiredAction).",
+ "reading": "if AppliedOptionIndicator is true in some CorporateActionMovementDetails, the mandatory/voluntary event type is CHOS and the additional business process indicator is REAC",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionGeneralInformation/MandatoryVoluntaryEventType/Code",
+      "CHOS"
+     ],
+     [
+      "EqualToValue",
+      "/CorporateActionDetails/AdditionalBusinessProcessIndicator/Code",
+      "REAC"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionMovementDetails/AppliedOptionIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

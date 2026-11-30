@@ -1,0 +1,7 @@
+{
+ "rule": "OtherDocumentIdentificationRule",
+ "text": "If CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/IndemnityAmount is present, then OtherDocumentationIdentification must be present to refer to the linked settlement confirmation.",
+ "reading": "",
+ "known_issue": "the text names 'CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/IndemnityAmount' and 'OtherDocumentationIdentification', which the type does not have (CashMovementDetails has no AmountDetails; the element is OtherDocumentIdentification): a defect of the specification's text, no meaning is guessed",
+ "rules": []
+}

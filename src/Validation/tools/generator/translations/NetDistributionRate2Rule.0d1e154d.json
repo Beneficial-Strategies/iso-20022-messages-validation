@@ -1,0 +1,7 @@
+{
+ "rule": "NetDistributionRate2Rule",
+ "text": "Only a single occurrence of either NetDistributionRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3).",
+ "reading": "",
+ "known_issue": "the text names one element only ('either NetDistributionRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
+ "rules": []
+}

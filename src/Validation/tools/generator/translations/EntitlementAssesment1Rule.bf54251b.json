@@ -1,0 +1,58 @@
+{
+ "rule": "EntitlementAssesment1Rule",
+ "text": "At least one message element in the list SecuritiesBlockingDeadline, SecuritiesBlockingMarketDeadline, SecuritiesBlockingSTPDeadline, SecuritiesBlockingPeriodEndDate, EntitlementFixingDate, RegistrationSecuritiesDeadline, RegistrationSecuritiesSTPDeadline, RegistrationSecuritiesMarketDeadline, RegistrationParticipationDeadline, RegistrationParticipationSTPDeadline, RegistrationParticipationMarketDeadline must be present. More than one message element in the list may be present.",
+ "reading": "at least one of the eleven deadline and date elements of the list is present (more than one may be)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/SecuritiesBlockingDeadline"
+     ],
+     [
+      "Presence",
+      "/SecuritiesBlockingMarketDeadline"
+     ],
+     [
+      "Presence",
+      "/SecuritiesBlockingSTPDeadline"
+     ],
+     [
+      "Presence",
+      "/SecuritiesBlockingPeriodEndDate"
+     ],
+     [
+      "Presence",
+      "/EntitlementFixingDate"
+     ],
+     [
+      "Presence",
+      "/RegistrationSecuritiesDeadline"
+     ],
+     [
+      "Presence",
+      "/RegistrationSecuritiesSTPDeadline"
+     ],
+     [
+      "Presence",
+      "/RegistrationSecuritiesMarketDeadline"
+     ],
+     [
+      "Presence",
+      "/RegistrationParticipationDeadline"
+     ],
+     [
+      "Presence",
+      "/RegistrationParticipationSTPDeadline"
+     ],
+     [
+      "Presence",
+      "/RegistrationParticipationMarketDeadline"
+     ]
+    ]
+   }
+  }
+ ]
+}

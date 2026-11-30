@@ -1,0 +1,7 @@
+{
+ "rule": "RevocabilityPeriodRule",
+ "text": "If WithdrawalIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.",
+ "reading": "",
+ "known_issue": "the text names WithdrawalIndicator, which is not an element of the type (it has WithdrawalAllowedIndicator): a defect of the specification's text; which element is meant is not said, so no meaning is guessed",
+ "rules": []
+}

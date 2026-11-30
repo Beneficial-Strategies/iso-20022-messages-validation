@@ -1,0 +1,27 @@
+{
+ "rule": "DeactivationCancellationRequestStatusRule",
+ "text": "If AgentCADeactivationCancellationRequestIdentification is present, then DeactivationCancellationRequestStatus must be present.",
+ "reading": "if AgentCADeactivationCancellationRequestIdentification is present, DeactivationCancellationRequestStatus is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/DeactivationCancellationRequestStatus"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AgentCADeactivationCancellationRequestIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

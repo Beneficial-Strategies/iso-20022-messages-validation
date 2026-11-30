@@ -1,0 +1,34 @@
+{
+ "rule": "MiniOddLotOfferUsageRule",
+ "text": "If CorporateActionDetails/OfferType/Code is present with the value MINI (MiniOddLotOffer) or if in any occurrence of CorporateActionOptionDetails/OfferType/Code is present with the value MINI (MiniOddLotOffer), then CorporateActionGeneralInformation/EventType/Code value must be ODLT (OddLotSalePurchase).",
+ "reading": "if an OfferType of the details or of some option is MINI, the event type is ODLT",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionGeneralInformation/EventType/Code",
+      "ODLT"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionDetails/OfferType/Code",
+      "MINI"
+     ],
+     [
+      "EqualToValue",
+      "/CorporateActionOptionDetails/OfferType/Code",
+      "MINI"
+     ]
+    ]
+   }
+  }
+ ]
+}

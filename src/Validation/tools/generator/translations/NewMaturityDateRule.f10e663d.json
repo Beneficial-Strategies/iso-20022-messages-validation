@@ -1,0 +1,28 @@
+{
+ "rule": "NewMaturityDateRule",
+ "text": "If CorporateActionDetails/DateDetails/NewMaturityDate is present, then CorporateActionGeneralInformation/EventType/Code is EXTM (Maturity Extension).",
+ "reading": "if CorporateActionDetails/DateDetails/NewMaturityDate is present, the EventType is EXTM (Maturity Extension)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionGeneralInformation/EventType/Code",
+      "EXTM"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/CorporateActionDetails/DateDetails/NewMaturityDate"
+     ]
+    ]
+   }
+  }
+ ]
+}

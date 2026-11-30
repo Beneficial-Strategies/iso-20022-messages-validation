@@ -1,0 +1,27 @@
+{
+ "rule": "StandingInstructionRequestStatusRule",
+ "text": "If AgentCAStandingInstructionRequestIdentification is present, then StandingInstructionRequestStatus must be present.",
+ "reading": "if AgentCAStandingInstructionRequestIdentification is present, StandingInstructionRequestStatus is present (both are required by the type, so the rule always holds)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/StandingInstructionRequestStatus"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AgentCAStandingInstructionRequestIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

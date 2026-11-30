@@ -1,0 +1,27 @@
+{
+ "rule": "NotificationAdviceStatusRule",
+ "text": "If AgentCANotificationAdviceIdentification is present then NotificationAdviceStatus must be present.",
+ "reading": "if AgentCANotificationAdviceIdentification is present, NotificationAdviceStatus is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/NotificationAdviceStatus"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AgentCANotificationAdviceIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

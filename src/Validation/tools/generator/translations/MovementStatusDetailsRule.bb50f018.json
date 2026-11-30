@@ -1,0 +1,35 @@
+{
+ "rule": "MovementStatusDetailsRule",
+ "text": "If AgentCAElectionStatusAdviceIdentification, AgentCAGlobalDistributionStatusAdviceIdentification or AgentCAMovementInstructionIdentification is present, then MovementStatusDetails must be present.",
+ "reading": "if any of the three identifications (election status advice, global distribution status advice, movement instruction) is present, MovementStatusDetails is present (all four are required by the type, so the rule always holds)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/MovementStatusDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/AgentCAElectionStatusAdviceIdentification"
+     ],
+     [
+      "Presence",
+      "/AgentCAGlobalDistributionStatusAdviceIdentification"
+     ],
+     [
+      "Presence",
+      "/AgentCAMovementInstructionIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

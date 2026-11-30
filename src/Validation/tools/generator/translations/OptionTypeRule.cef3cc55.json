@@ -1,0 +1,7 @@
+{
+ "rule": "OptionTypeRule",
+ "text": "If ElectionDetails/OptionType is present, then OptionType is not allowed in any occurrences of ElectionDetails/SecuritiesMovementDetails/DebitAccountDetails and/or ElectionDetails/SecuritiesMovementDetails/CreditAccountDetails. If ElectionDetails/SecuritiesMovementDetails/DebitAccountDetails/OptionType is present at least once and/or ElectionDetails/SecuritiesMovementDetails/CreditAccountDetails/OptionType is present at least once then ElectionDetails/CorporateActionOptionType is not allowed.",
+ "reading": "",
+ "known_issue": "the text names SecuritiesMovementDetails/DebitAccountDetails and CreditAccountDetails (CorporateActionSecuritiesMovement2 has only AccountDetails among its accounts) and ElectionDetails/CorporateActionOptionType (CorporateActionElection3 has OptionType): a defect of the specification's text for this type, and which elements it means is not guessed (to be ruled on)",
+ "rules": []
+}

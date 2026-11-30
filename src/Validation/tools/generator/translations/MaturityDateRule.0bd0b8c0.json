@@ -1,0 +1,7 @@
+{
+ "rule": "MaturityDateRule",
+ "text": "Maturity date may only provide generic information about the final maturity of the underlying instrument.",
+ "reading": "",
+ "known_issue": "usage guidance on what the date may contain ('generic information about the final maturity'): a meaning, not in the message data",
+ "rules": []
+}

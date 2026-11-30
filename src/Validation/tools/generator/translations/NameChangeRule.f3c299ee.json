@@ -1,0 +1,7 @@
+{
+ "rule": "NameChangeRule",
+ "text": "If CorporateActionDetails/AdditionalInformation/NewCompanyName/AdditionalInformation is present, then CorporateActionGeneralInformation/EventType/Code/PlainCorporateEventType value CHAN (Change) must be present and CorporateActionDetails/ChangeType/Code value NAME (Name) must be present in at least one occurrence of CorporateActionDetails/ChangeType. (MT 564 NVR C10).",
+ "reading": "",
+ "known_issue": "the path CorporateActionDetails/AdditionalInformation/NewCompanyName/AdditionalInformation does not exist: NewCompanyName is a text (Max350Text) and has no AdditionalInformation. A defect of the specification's text; which element is meant is not said, so no meaning is guessed",
+ "rules": []
+}

@@ -1,0 +1,29 @@
+{
+ "rule": "AcceptancePriorityLevelUGRule",
+ "text": "If OfferType/Code is equal to AcceptancePriority (ACPR), then AcceptancePriorityLevel must be present.",
+ "reading": "if an OfferType is the code ACPR, AcceptancePriorityLevel is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AcceptancePriorityLevel"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/OfferType/Code",
+      "ACPR"
+     ]
+    ]
+   }
+  }
+ ],
+ "lenient_codes": true
+}

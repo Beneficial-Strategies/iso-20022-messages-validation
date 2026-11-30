@@ -1,0 +1,43 @@
+{
+ "rule": "StatusQuantity3UGRule",
+ "text": "If InstructionProcessingStatus/Cancelled/CancelledQuantity or InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity or InstructionProcessingStatus/Rejected or InstructionProcessingStatus/Pending are present, then CorporateActionInstruction/StatusCashAmount and CorporateActionInstruction/StatusQuantity must be absent. (MT 567 C5 and C7).",
+ "reading": "if a processing status is cancelled with a quantity, accepted with a quantity, rejected or pending, the instruction has no StatusCashAmount and no StatusQuantity",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/CorporateActionInstruction/StatusCashAmount"
+     ],
+     [
+      "Absence",
+      "/CorporateActionInstruction/StatusQuantity"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/InstructionProcessingStatus/Cancelled/CancelledQuantity"
+     ],
+     [
+      "Presence",
+      "/InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity"
+     ],
+     [
+      "Presence",
+      "/InstructionProcessingStatus/Rejected"
+     ],
+     [
+      "Presence",
+      "/InstructionProcessingStatus/Pending"
+     ]
+    ]
+   }
+  }
+ ]
+}

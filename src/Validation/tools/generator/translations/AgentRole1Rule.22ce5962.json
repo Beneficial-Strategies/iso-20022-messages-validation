@@ -1,0 +1,7 @@
+{
+ "rule": "AgentRole1Rule",
+ "text": "IssuerAgent/Role PRIN (Principal Agent) can only be present in a single occurrence of Issuer Agent.",
+ "reading": "",
+ "known_issue": "Checkable (at most one IssuerAgent has the role PRIN), but the reading vocabulary has no count of the occurrences that carry a value: a follow-up of the area work.",
+ "rules": []
+}

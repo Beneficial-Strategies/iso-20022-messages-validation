@@ -1,0 +1,7 @@
+{
+ "rule": "DeemedRate2Rule",
+ "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate may be present, only one of those elements may be present. (MT 566 NVR C3).",
+ "reading": "",
+ "known_issue": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of DeemedRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
+ "rules": []
+}

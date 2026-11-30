@@ -20,7 +20,7 @@ public partial class EncapsulatedBusinessMessage1Validator : AbstractValidator<I
         RuleFor(x => x.Partial).NotDefaultValue().WithMessage("EncapsulatedBusinessMessage1.Partial is required (1..1)."); 
         RuleFor(x => x.Message).NotNull().WithMessage("EncapsulatedBusinessMessage1.Message is required (1..1)."); 
 
-        // NameSpaceRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the name space is one of the registered ISO 20022 messages depends on the register of messages, which is not in the message data (the type's own message is an embedded document of any message)
+        // NameSpaceRule: a known issue (docs/KnownRuleChallenges.md), not checked: The element Msg holds a document of another message; whether its namespace is one of the registered ISO 20022 messages needs the register of messages, which is not in the data of this message.
         //   The name space of the Msg MUST be one of the registered ISO 20022 messages.
 
         AddHandWrittenRules();

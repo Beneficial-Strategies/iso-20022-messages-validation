@@ -1,0 +1,7 @@
+{
+ "rule": "CorporateActionEventIdentificationRule",
+ "text": "If the CorporateActionInstruction message was unsolicited (that is, this instruction has not been preceded by a CorporateActionNotification), then, CorporateActionGeneralInformation/CorporateActionEventIdentification must be NONREF.",
+ "reading": "",
+ "known_issue": "whether the instruction was unsolicited (not preceded by a CorporateActionNotification) is a relation to another message and is not in the message data, so the condition cannot be evaluated",
+ "rules": []
+}
