@@ -5,6 +5,8 @@ global using BeneficialStrategies.Iso20022.admi;
 global using BeneficialStrategies.Iso20022.remt;
 global using BeneficialStrategies.Iso20022.trck;
 global using BeneficialStrategies.Iso20022.camt;
+global using BeneficialStrategies.Iso20022.caam;
+global using BeneficialStrategies.Iso20022.catp;
 global using BeneficialStrategies.Iso20022.head;
 global using BeneficialStrategies.Iso20022.pacs;
 global using BeneficialStrategies.Iso20022.pain;

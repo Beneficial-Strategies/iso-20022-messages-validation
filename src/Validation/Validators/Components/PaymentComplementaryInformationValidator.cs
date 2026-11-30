@@ -13,6 +13,7 @@ public partial class PaymentComplementaryInformationValidator : AbstractValidato
 {
     /// <summary>Validates with the given validators of its members.</summary>
     public PaymentComplementaryInformationValidator(
+        IValidator<IRemittanceInformation3Choice> remittanceInformation3ChoiceValidator,
         IValidator<IPartyIdentification1> partyIdentification1Validator,
         IValidator<ICashAccount3> cashAccount3Validator,
         IValidator<IBranchAndFinancialInstitutionIdentification> branchAndFinancialInstitutionIdentificationValidator,
@@ -20,6 +21,7 @@ public partial class PaymentComplementaryInformationValidator : AbstractValidato
         IValidator<IIntermediary1> intermediary1Validator
     )
     {
+        RuleFor(x => x.RemittanceChoice_).SetValidator(remittanceInformation3ChoiceValidator!);
         RuleFor(x => x.Debtor).SetValidator(partyIdentification1Validator!);
         RuleFor(x => x.DebtorAccount).SetValidator(cashAccount3Validator!);
         RuleFor(x => x.FirstAgent).SetValidator(branchAndFinancialInstitutionIdentificationValidator!);
@@ -40,5 +42,5 @@ public partial class PaymentComplementaryInformationValidator : AbstractValidato
 
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentComplementaryInformationValidator()
-        : this(new PartyIdentification1Validator(), new CashAccount3Validator(), new BranchAndFinancialInstitutionIdentificationValidator(), new AmountType1Choice_Validator(), new Intermediary1Validator()) { }
+        : this(new RemittanceInformation3Choice_Validator(), new PartyIdentification1Validator(), new CashAccount3Validator(), new BranchAndFinancialInstitutionIdentificationValidator(), new AmountType1Choice_Validator(), new Intermediary1Validator()) { }
 }
