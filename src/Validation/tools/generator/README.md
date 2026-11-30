@@ -1,8 +1,8 @@
-# The validator generator (prototype)
+# The validator generator
 
-Writes the validators of the interfaces from the ISO 20022 specification, as plain C# that a reader can follow. This is the
-prototype of #19: **no abbreviated validators; every interface has one, derived in full from the specification.**
-Nothing here is used by the package yet.
+Writes the validators of the interfaces from the ISO 20022 specification, as plain C# that a reader can follow: **no abbreviated validators;
+every interface has one, derived in full from the specification** (#19). The validators of every message of `pacs` and `pain`, in every
+version, are generated with it and checked in (`--package`, below); the guidance for working with it is in `docs/Validators.md`.
 
 ## What it does
 
@@ -184,8 +184,9 @@ python3 -m unittest -q test_generator
 
 ## Not done
 
-* The constraints with no expression (about half), and the facets of the simple types (not in the data).
-* More than one message at a time (each message is generated and checked on its own so far), the choices' own constraints (none seen), the hand-written rules themselves (none written yet), and the index that lets the DI load a family of messages (or one component) with what it needs.
+* The facets of the simple types (not in the data; the types check them themselves).
+* The areas other than `pacs` and `pain` (each is generated in turn), the choices' own constraints (none seen), the hand-written rules
+  themselves (none is needed so far), and the index that lets the dependency injection load the messages a consumer names, with what each needs.
 
 ## How much is implemented
 
