@@ -23,5 +23,6 @@
     ]
    }
   }
- ]
+ ],
+ "known_issue": "on AccountParties6 the text names CustodianForMinor, an element that the type does not have: a defect of the specification for this type"
 }

@@ -1,0 +1,5 @@
+{
+ "rule": "FixingCurrencyAndFixingDateRule",
+ "text": "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward), then FixingCurrency and FixingDate must be present.",
+ "known_issue": "names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said"
+}

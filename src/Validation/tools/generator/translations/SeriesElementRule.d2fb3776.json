@@ -1,0 +1,22 @@
+{
+ "rule": "SeriesElementRule",
+ "text": "Either SeriesDate or SeriesName must be present. Both may be present.",
+ "reading": "SeriesDate or SeriesName is present (or both)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/SeriesDate"
+     ],
+     [
+      "Presence",
+      "/SeriesName"
+     ]
+    ]
+   }
+  }
+ ]
+}

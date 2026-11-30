@@ -313,7 +313,7 @@ class Gen:
     def present(self, e, t, coll):
         if coll:
             return f"({e}?.Any() ?? false)"
-        if self.m.kind(t) in ("struct", "extcode") and re.match(r"^i\d+$", e):
+        if self.m.kind(t) in ("struct", "extcode", "enum") and re.match(r"^i\d+$", e):
             return f"RuleOps.Has({e})"  # an element of a collection of structs: it cannot be compared with null
         nth = re.match(r"^(.*)\?\.Skip\((\d+)\)\.FirstOrDefault\(\)$", e)
         if nth and self.m.kind(t) in ("struct", "extcode"):
@@ -368,7 +368,7 @@ class Gen:
             return f"RuleOps.IsBranchOf({self.expr_of(x, itype, left)[0]}, {self.expr_of(x, itype, right)[0]})"
         if typ == "CountEquals":
             # (ours) the number of occurrences at the path is the number on the right
-            return f"{self.values_of(x, itype, left)}.Count(v => v is not null) == {int(right)}"
+            return f"{self.values_of(x, itype, left)}.Count(v => (object?)v is not null) == {int(right)}"
         if typ == "SameInAll":
             # (not one of the specification's rule types) the values at the path, and at the second one if there is one, are one value
             both = self.values_of(x, itype, left) + (f".Concat({self.values_of(x, itype, right)})" if right else "")
@@ -385,7 +385,7 @@ class Gen:
                 if what.lower().startswith("number"):
                     if "[*]" in p:
                         # (a reading) a path that goes through collections: the number of occurrences over all of them
-                        rhs = f"{self.values_of(x, itype, p)}.Count(v => v is not null)"
+                        rhs = f"{self.values_of(x, itype, p)}.Count(v => (object?)v is not null)"
                     else:
                         rhs = f"(({self.expr_of(x, itype, p)[0]}) ?? []).Count()"
                 else:

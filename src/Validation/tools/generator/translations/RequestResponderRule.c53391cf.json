@@ -1,0 +1,61 @@
+{
+ "rule": "RequestResponderRule",
+ "text": "If RequestResponder is \"true\" or \"1\" (Yes), then Reference and Request Rejected must be present. If RequestResponder is \"false\" or \"0\" (No), then TradeDetail and TradingSideIdentification and CounterpartySideIdentification must be present.",
+ "reading": "if RequestResponder is true, Reference and RequestRejected are present; if it is false, TradeDetail, TradingSideIdentification and CounterpartySideIdentification are present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Reference"
+     ],
+     [
+      "Presence",
+      "/RequestRejected"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/RequestResponder",
+      "true"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/TradeDetail"
+     ],
+     [
+      "Presence",
+      "/TradingSideIdentification"
+     ],
+     [
+      "Presence",
+      "/CounterpartySideIdentification"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/RequestResponder",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "rule": "CalculationBasisRule",
+ "text": "If Type is not NonAdjustedUnpublished, then CalculationBasis is not allowed. If Type is NonAdjustedUnpublished, then CalculationBasis may be present.",
+ "reading": "if Type is not NonAdjustedUnpublished (NAUP), CalculationBasis is absent; if it is, CalculationBasis may be present (nothing to check). On UnitPrice24 the type is PriceType/Code (a PriceType that is proprietary has no code, so it is 'not NAUP')",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/CalculationBasis"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/Type",
+      "NAUP"
+     ]
+    ]
+   }
+  }
+ ],
+ "alternatives": [
+  {
+   "reading": "if PriceType/Code is not NAUP, CalculationBasis is absent (the type's element is PriceType, a choice)",
+   "rules": [
+    {
+     "must": {
+      "connector": "AND",
+      "rules": [
+       [
+        "Absence",
+        "/CalculationBasis"
+       ]
+      ]
+     },
+     "when": {
+      "connector": "AND",
+      "rules": [
+       [
+        "DifferentFromValue",
+        "/PriceType/Code",
+        "NAUP"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

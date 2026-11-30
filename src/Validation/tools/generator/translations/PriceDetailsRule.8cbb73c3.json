@@ -1,0 +1,28 @@
+{
+ "rule": "PriceDetailsRule",
+ "text": "If SuspendedIndicator is \"false\" or \"0\" (No), then PriceDetails must be present. If SuspendedIndicator is \"true\" or \"1\" (Yes), then PriceDetails is optional.",
+ "reading": "if SuspendedIndicator is false, PriceDetails is present (when it is true, PriceDetails is optional: nothing to check)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PriceDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/SuspendedIndicator",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "rule": "OneElementPresentRule",
+ "text": "Following Must be True /ReferenceRate Must be present Or /Term Must be present Or /PaymentFrequency Must be present Or /ResetFrequency Must be present Or /Spread Must be present Or /RateAdjustment Must be present Or /DayCountBasis Must be present",
+ "reading": "at least one of the 7 elements named is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/ReferenceRate"
+     ],
+     [
+      "Presence",
+      "/Term"
+     ],
+     [
+      "Presence",
+      "/PaymentFrequency"
+     ],
+     [
+      "Presence",
+      "/ResetFrequency"
+     ],
+     [
+      "Presence",
+      "/Spread"
+     ],
+     [
+      "Presence",
+      "/RateAdjustment"
+     ],
+     [
+      "Presence",
+      "/DayCountBasis"
+     ]
+    ]
+   }
+  }
+ ]
+}

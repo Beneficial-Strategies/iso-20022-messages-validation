@@ -1,0 +1,5 @@
+{
+ "rule": "MarketTypeAndIdentificationRule",
+ "text": "If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.",
+ "known_issue": "names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence"
+}

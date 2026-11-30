@@ -1,0 +1,27 @@
+{
+ "rule": "PutableDateAndPutableIndicatorRule",
+ "text": "If PutableIndicator is present, then PutableDate must be present.",
+ "reading": "if PutableIndicator is present, PutableDate is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PutableDate"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PutableIndicator"
+     ]
+    ]
+   }
+  }
+ ]
+}

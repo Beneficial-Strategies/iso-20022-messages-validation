@@ -1,0 +1,46 @@
+{
+ "rule": "AccountDataElementRule",
+ "text": "One of the elements (Name, Designation, FundType, FundFamilyName, SecurityDetails, AccountOwner, Intermediary, Account Servicer) must be present.",
+ "reading": "at least one of Name, Designation, FundType, FundFamilyName, SecurityDetails, AccountOwner, Intermediary, AccountServicer is present ('Account Servicer' in the text is the element AccountServicer; the text says 'one of', read as at least one)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Name"
+     ],
+     [
+      "Presence",
+      "/Designation"
+     ],
+     [
+      "Presence",
+      "/FundType"
+     ],
+     [
+      "Presence",
+      "/FundFamilyName"
+     ],
+     [
+      "Presence",
+      "/SecurityDetails"
+     ],
+     [
+      "Presence",
+      "/AccountOwner"
+     ],
+     [
+      "Presence",
+      "/Intermediary"
+     ],
+     [
+      "Presence",
+      "/AccountServicer"
+     ]
+    ]
+   }
+  }
+ ]
+}

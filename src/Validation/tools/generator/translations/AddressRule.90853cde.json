@@ -1,0 +1,5 @@
+{
+ "rule": "AddressRule",
+ "text": "If ModificationScopeIndication is INSE, then at least one occurrence of Organisation/ModifiedAddress or IndividualPerson/ModifiedAddress must be present with Organisation/ModifiedAddress/ModificationScopeIndication being INSE or IndividualPerson/ModifiedAddres/ModificationScopeIndication being INSE respectively.",
+ "known_issue": "the paths (Organisation/ModifiedAddress, IndividualPerson/ModifiedAddres) do not say which party they belong to, and ModifiedAddres is misspelled: which elements the rule means is not said"
+}

@@ -1,0 +1,5 @@
+{
+ "rule": "DeltaIndicatorRule",
+ "text": "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot) or 'FORW' (Foreign Exchange Forward) , then DeltaIndicator must be present.",
+ "known_issue": "names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said"
+}

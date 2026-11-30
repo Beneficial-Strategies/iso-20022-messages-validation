@@ -1,0 +1,32 @@
+{
+ "rule": "BaseAndTargetAmountRule",
+ "text": "If ForeignExchangeTradeProduct is equal to 'SWAP' (Foreign Exchange Swap), then BaseCurrencyOrAmount/Amount and TargetCurrencyOrAmount/Amount must be absent.",
+ "reading": "if ForeignExchangeTradeProduct is SWAP, BaseCurrencyOrAmount/Amount and TargetCurrencyOrAmount/Amount are absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/BaseCurrencyOrAmount/Amount"
+     ],
+     [
+      "Absence",
+      "/TargetCurrencyOrAmount/Amount"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ForeignExchangeTradeProduct",
+      "SWAP"
+     ]
+    ]
+   }
+  }
+ ]
+}

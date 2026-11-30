@@ -1,0 +1,5 @@
+{
+ "rule": "RegistrationAddressIndicator2Rule",
+ "text": "If SecondaryOwner is present, then all occurrences of SecondaryOwner/Organisation/ModifiedAddress/Address/RegistrationAddressIndicator or of SecondaryOwner/IndividualPerson/ModifiedAddress/Address/RegistrationAddressIndicator must be \"false\" or \"0\" (No).",
+ "known_issue": "the text names paths SecondaryOwner/Organisation/ModifiedAddress/Address/..., but under SecondaryOwner the type has Party first (and then Organisation or IndividualPerson): the paths do not exist; a defect of the specification's text, no meaning is guessed"
+}

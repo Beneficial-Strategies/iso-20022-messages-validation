@@ -1,0 +1,22 @@
+{
+ "rule": "ReasonElementRule",
+ "text": "Either Code or AdditionalInformation must be present. Both may be present.",
+ "reading": "Code or AdditionalInformation is present (or both)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Code"
+     ],
+     [
+      "Presence",
+      "/AdditionalInformation"
+     ]
+    ]
+   }
+  }
+ ]
+}

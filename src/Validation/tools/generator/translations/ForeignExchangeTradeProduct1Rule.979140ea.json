@@ -1,0 +1,38 @@
+{
+ "rule": "ForeignExchangeTradeProduct1Rule",
+ "text": "If ForeignExchangeTradeProduct is equal to 'FORW' (Foreign Exchange Forward) or'NDFO' (Foreign Exchange Non Deliverable Forward) or 'SPOT' (Foreign Exchange Spot), then ForeignExchangeDetails must be present.",
+ "reading": "if ForeignExchangeTradeProduct is FORW, NDFO or SPOT, ForeignExchangeDetails is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ForeignExchangeDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ForeignExchangeTradeProduct",
+      "FORW"
+     ],
+     [
+      "EqualToValue",
+      "/ForeignExchangeTradeProduct",
+      "NDFO"
+     ],
+     [
+      "EqualToValue",
+      "/ForeignExchangeTradeProduct",
+      "SPOT"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "rule": "StatusReasonRule",
+ "text": "If Status equals \"Rejected\" then StatusReason must be present.",
+ "reading": "if Status is REJT (Rejected), StatusReason is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/StatusReason"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/Status",
+      "REJT"
+     ]
+    ]
+   }
+  }
+ ]
+}

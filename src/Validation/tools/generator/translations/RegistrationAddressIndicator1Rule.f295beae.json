@@ -1,0 +1,34 @@
+{
+ "rule": "RegistrationAddressIndicator1Rule",
+ "text": "If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Party/Organisation/PostalAddress/RegistrationAddressIndicator must be \"true\" or \"1\" (Yes), or, at least one occurrence of PrimaryOwner/Party/IndividualPerson/PostalAddress/RegistrationAddressIndicator must be \"true\" or \"1\" (Yes).",
+ "reading": "if PrimaryOwner is present, at least one RegistrationAddressIndicator under PrimaryOwner/Party/Organisation/PostalAddress or under PrimaryOwner/Party/IndividualPerson/PostalAddress is true",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "EqualToValue",
+      "/PrimaryOwner/Party/Organisation/PostalAddress/RegistrationAddressIndicator",
+      "true"
+     ],
+     [
+      "EqualToValue",
+      "/PrimaryOwner/Party/IndividualPerson/PostalAddress/RegistrationAddressIndicator",
+      "true"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PrimaryOwner"
+     ]
+    ]
+   }
+  }
+ ],
+ "known_issue": "the paths of the text do not exist under PrimaryOwner of this type, or the reading does not fit it: a defect of the specification's text, no meaning is guessed"
+}

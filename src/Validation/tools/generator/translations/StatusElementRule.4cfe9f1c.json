@@ -1,0 +1,46 @@
+{
+ "rule": "StatusElementRule",
+ "text": "One of the elements (Enabled, Disabled, Pending, PendingOpening, Proforma, Closed, ClosurePending, Other) must be present.",
+ "reading": "at least one of the eight status elements is present ('one of' read as at least one; the vocabulary does not make the others absent and the text does not say they must be)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Enabled"
+     ],
+     [
+      "Presence",
+      "/Disabled"
+     ],
+     [
+      "Presence",
+      "/Pending"
+     ],
+     [
+      "Presence",
+      "/PendingOpening"
+     ],
+     [
+      "Presence",
+      "/Proforma"
+     ],
+     [
+      "Presence",
+      "/Closed"
+     ],
+     [
+      "Presence",
+      "/ClosurePending"
+     ],
+     [
+      "Presence",
+      "/Other"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -7,10 +7,10 @@ per group of rules with the same profile.
 The numbers are produced by `src/Validation/tools/generator/rule_coverage.py` from the specification as the ISO 20022 MCP server
 serves it (snapshot of 2026-09-04). Run it again before a release; do not edit the numbers by hand.
 
-## Scope of the first release: admi, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, head, pacs, pain, remt, secl, supl, trck and tsrv
+## Scope of the first release: acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, pacs, pain, reda, remt, secl, supl, trck and tsrv
 
-Every message of the business areas `admi`, `caaa`, `caad`, `caam`, `cafc`, `cafm`, `cafr`, `cain`, `camt`, `canm`, `casp`, `casr`, `catm`, `catp`, `colr`, `head`, `pacs`, `pain`, `remt`, `secl`, `supl`, `trck` and `tsrv`, in every version the model has (1,541 message definitions in all),
-and every component and choice they reach: **8,473 types**. The rest of the standard follows.
+Every message of the business areas `acmt`, `admi`, `auth`, `caaa`, `caad`, `caam`, `cafc`, `cafm`, `cafr`, `cain`, `camt`, `canm`, `casp`, `casr`, `catm`, `catp`, `colr`, `fxtr`, `head`, `pacs`, `pain`, `reda`, `remt`, `secl`, `supl`, `trck` and `tsrv`, in every version the model has (2,017 message definitions in all),
+and every component and choice they reach: **11,878 types**. The rest of the standard follows.
 
 ## What is counted
 
@@ -26,28 +26,28 @@ and every component and choice they reach: **8,473 types**. The rest of the stan
 
 | | |
 |---|---:|
-| **Rules of the specification** (guidelines excluded) | **4,012** |
-| Implemented, from the specification's expression | 3,302 |
-| Implemented, read from the specification's prose (`translations/`) | 385 |
-| **Implemented** | **3,687 (91.9%)** |
-| Not checkable on the message: the known issues of this file | 325 (8.1%) |
+| **Rules of the specification** (guidelines excluded) | **4,853** |
+| Implemented, from the specification's expression | 3,813 |
+| Implemented, read from the specification's prose (`translations/`) | 540 |
+| **Implemented** | **4,353 (89.7%)** |
+| Not checkable on the message: the known issues of this file | 500 (10.3%) |
 | Still to do | 0 |
 | | |
-| Guidelines, credited to the UI layer | 571 |
-| Members checked by the type system (facets, codes, currencies), over 1109 simple types | 23,499 |
-| Members checked by the validators (required, multiplicity, validator of their own) | 29,056 |
+| Guidelines, credited to the UI layer | 687 |
+| Members checked by the type system (facets, codes, currencies), over 1528 simple types | 30,052 |
+| Members checked by the validators (required, multiplicity, validator of their own) | 37,638 |
 
-Run `rule_coverage.py --areas admi,caaa,caad,caam,cafc,cafm,cafr,cain,camt,canm,casp,casr,catm,catp,colr,head,pacs,pain,remt,secl,supl,trck,tsrv` for the figures; do not edit them by hand. For the whole standard (15,747 rules) the same
+Run `rule_coverage.py --areas acmt,admi,auth,caaa,caad,caam,cafc,cafm,cafr,cain,camt,canm,casp,casr,catm,catp,colr,fxtr,head,pacs,pain,reda,remt,secl,supl,trck,tsrv` for the figures; do not edit them by hand. For the whole standard (15,747 rules) the same
 script says 50.6% are implemented so far.
 
 ## The sentence for the release
 
-> Of the **4,012** rules specified in the standard for payments, cash management, ATM, card, collateral, trade services, securities clearing and administration (admi, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, head, pacs, pain, remt, secl, supl, trck and tsrv), **325** cannot easily be implemented because of
-> interpretive or derivative challenges. This represents **8.1%** of the rules. The type system enforces a further 23,499 members
-> (the formats, lengths and code sets of the standard), and 571 guidelines are left to the user interface. The rules for these will
+> Of the **4,853** rules specified in the standard for payments, cash management, ATM, card, collateral, trade services, securities clearing, reference data, foreign exchange, account management, authorities and administration (acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, pacs, pain, reda, remt, secl, supl, trck and tsrv), **500** cannot easily be implemented because of
+> interpretive or derivative challenges. This represents **10.3%** of the rules. The type system enforces a further 30,052 members
+> (the formats, lengths and code sets of the standard), and 687 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
 
-The 325 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
+The 500 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
 
 ## The rule for a known issue
 
@@ -59,7 +59,7 @@ this file, and as a comment in the validator.
 A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 118 of the 120 distinct readings, 3,139 cases, run against the generated validators, none differs), and
 when it is doubtful moved here and relaxed, not kept as an error.
 
-## The known issues of admi, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, head, pacs, pain, remt, secl, supl, trck and tsrv (325)
+## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, pacs, pain, reda, remt, secl, supl, trck and tsrv (500)
 
 | Rule | Where | Why it cannot be checked |
 |---|---:|---|

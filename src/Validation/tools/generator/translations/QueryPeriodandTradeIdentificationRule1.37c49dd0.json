@@ -1,0 +1,27 @@
+{
+ "rule": "QueryPeriodandTradeIdentificationRule1",
+ "text": "Either QueryTradeIdentification or QueryPeriod may be present, but not both.",
+ "reading": "QueryTradeIdentification and QueryPeriod are not both present (neither is required by this text)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/QueryTradeIdentification"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/QueryPeriod"
+     ]
+    ]
+   }
+  }
+ ]
+}

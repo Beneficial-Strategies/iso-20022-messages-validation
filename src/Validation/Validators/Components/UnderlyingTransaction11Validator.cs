@@ -31,7 +31,7 @@ public partial class UnderlyingTransaction11Validator : AbstractValidator<IUnder
         // If OriginalGroupInformationAndCancellation/GroupCancellation is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation.
         // (the rule is read from the prose (translations/GroupCancellationAndNumberOfTransactionsRule.375675ce.json))
         RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.OriginalGroupInformationAndCancellation?.GroupCancellation, "false")) || (RuleOps.Number(x?.OriginalGroupInformationAndCancellation?.NumberOfTransactions) == (x?.OriginalPaymentInformationAndCancellation ?? []).SelectMany(i1 => i1?.TransactionInformation ?? []).Count(v => v is not null)))
+            .Must(x => !(RuleOps.IsText(x?.OriginalGroupInformationAndCancellation?.GroupCancellation, "false")) || (RuleOps.Number(x?.OriginalGroupInformationAndCancellation?.NumberOfTransactions) == (x?.OriginalPaymentInformationAndCancellation ?? []).SelectMany(i1 => i1?.TransactionInformation ?? []).Count(v => (object?)v is not null)))
             .WithName("GroupCancellationAndNumberOfTransactionsRule")
             .WithMessage("UnderlyingTransaction11: If OriginalGroupInformationAndCancellation/GroupCancellation is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation. (GroupCancellationAndNumberOfTransactionsRule).");
 

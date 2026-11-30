@@ -50,7 +50,7 @@ public partial class CustomerCreditTransferInitiationV02Validator : AbstractVali
         // If GroupHeader/Grouping is present and equals GRPD, then one and only one occurrence of PaymentInformation must be present.
         // (the rule is read from the prose (translations/Grouping1Rule.1093a913.json))
         RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.Grouping == Grouping1Code.Grouped) || ((x?.PaymentInformation ?? []).Count(v => v is not null) == 1))
+            .Must(x => !(x?.GroupHeader?.Grouping == Grouping1Code.Grouped) || ((x?.PaymentInformation ?? []).Count(v => (object?)v is not null) == 1))
             .WithName("Grouping1Rule")
             .WithMessage("CustomerCreditTransferInitiationV02: If GroupHeader/Grouping is present and equals GRPD, then one and only one occurrence of PaymentInformation must be present. (Grouping1Rule).");
 
@@ -58,7 +58,7 @@ public partial class CustomerCreditTransferInitiationV02Validator : AbstractVali
         // If GroupHeader/Grouping is present and equals SNGL, then each occurrence of PaymentInformation must contain one and only one occurrence of PaymentInformation/CreditTransferTransactionInformation.
         // (the rule is read from the prose (translations/Grouping2Rule.96892124.json))
         RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.Grouping == Grouping1Code.Single) || ((x?.PaymentInformation ?? []).All(i1 => (i1?.CreditTransferTransactionInformation ?? []).Count(v => v is not null) == 1)))
+            .Must(x => !(x?.GroupHeader?.Grouping == Grouping1Code.Single) || ((x?.PaymentInformation ?? []).All(i1 => (i1?.CreditTransferTransactionInformation ?? []).Count(v => (object?)v is not null) == 1)))
             .WithName("Grouping2Rule")
             .WithMessage("CustomerCreditTransferInitiationV02: If GroupHeader/Grouping is present and equals SNGL, then each occurrence of PaymentInformation must contain one and only one occurrence of PaymentInformation/CreditTransferTransactionInformation. (Grouping2Rule).");
 

@@ -1,0 +1,27 @@
+{
+ "rule": "IssuerAndOrMessageNameRule",
+ "text": "If MessageName is not present, then ReferenceIssuer is mandatory. If MessageName is present, then ReferenceIssuer is optional.",
+ "reading": "if MessageName is absent, ReferenceIssuer is present (if MessageName is present, ReferenceIssuer is optional: nothing to check)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ReferenceIssuer"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/MessageName"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "rule": "CurrencyPredefinedPeriodsRule",
+ "text": "Currency in ByPredefinedTimePeriods/HighestPriceValue12Months/Amount, ByPredefinedTimePeriods/LowestPriceValue12Months/Amount, ByPredefinedTimePeriods/OneYearPriceChange/Amount, ByPredefinedTimePeriods/ThreeYearPriceChange/Amount and ByPredefinedTimePeriods/FiveYearPriceChange/Amount must be the same as Currency.",
+ "reading": "the currency of each of the five amounts of ByPredefinedTimePeriods (HighestPriceValue12Months, LowestPriceValue12Months, OneYearPriceChange, ThreeYearPriceChange, FiveYearPriceChange) is Currency",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "SameInAll",
+      "/ByPredefinedTimePeriods/HighestPriceValue12Months/Amount/@Currency",
+      "/Currency"
+     ],
+     [
+      "SameInAll",
+      "/ByPredefinedTimePeriods/LowestPriceValue12Months/Amount/@Currency",
+      "/Currency"
+     ],
+     [
+      "SameInAll",
+      "/ByPredefinedTimePeriods/OneYearPriceChange/Amount/@Currency",
+      "/Currency"
+     ],
+     [
+      "SameInAll",
+      "/ByPredefinedTimePeriods/ThreeYearPriceChange/Amount/@Currency",
+      "/Currency"
+     ],
+     [
+      "SameInAll",
+      "/ByPredefinedTimePeriods/FiveYearPriceChange/Amount/@Currency",
+      "/Currency"
+     ]
+    ]
+   }
+  }
+ ]
+}

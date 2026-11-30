@@ -1,0 +1,31 @@
+{
+ "rule": "InstrumentDescription1Rule",
+ "text": "InstrumentDescription may be present if either Identification/ISIN or Identification/OtherIdentification or UnderlyingInstrumentIdentification/ISIN or UnderlyingInstrumentIdentification/OtherIdentification is present. InstrumentDescription may not be present if Identification/InstrumentDescription or UnderlyingInstrumentIdentification/InstrumentDescription is present.",
+ "reading": "InstrumentDescription is absent if Identification/InstrumentDescription or UnderlyingInstrumentIdentification/InstrumentDescription is present. The first sentence ('may be present if ...') only gives permission and forbids nothing, so it is not checked.",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/InstrumentDescription"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Identification/InstrumentDescription"
+     ],
+     [
+      "Presence",
+      "/UnderlyingInstrumentIdentification/InstrumentDescription"
+     ]
+    ]
+   }
+  }
+ ]
+}

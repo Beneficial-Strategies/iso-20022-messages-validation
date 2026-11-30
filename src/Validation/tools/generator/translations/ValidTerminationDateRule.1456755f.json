@@ -1,0 +1,7 @@
+{
+ "rule": "ValidTerminationDateRule",
+ "text": "TerminationDate cannot be a date earlier than FirstTradeDate, RequestForAdmissionDate or AdmissionApprovalDate.",
+ "reading": "",
+ "known_issue": "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.",
+ "rules": []
+}

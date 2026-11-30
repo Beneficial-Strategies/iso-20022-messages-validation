@@ -1,0 +1,32 @@
+{
+ "rule": "InvestmentPlanRule",
+ "text": "If PlanType/Code is not INVP the AdditionalSubscription and AdditionalSubscriptionFunction must not be present.",
+ "reading": "if PlanType/Code is not INVP, AdditionalSubscription and AdditionalSubscriptionFunction are absent (a proprietary PlanType has no Code, so it is 'not INVP')",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/AdditionalSubscription"
+     ],
+     [
+      "Absence",
+      "/AdditionalSubscriptionFunction"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/PlanType/Code",
+      "INVP"
+     ]
+    ]
+   }
+  }
+ ]
+}
