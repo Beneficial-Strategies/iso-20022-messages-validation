@@ -2,18 +2,50 @@
 
 # Rules of the specification that no validator checks
 
-23 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+180 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
 
-## SupplementaryDataRule (20)
+## SupplementaryDataRule (168)
 
 > The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
 
 Not checked because whether the information is about a transaction is a matter of meaning, not of the message's data
 
-Types: `CreditorPaymentActivationRequestStatusReportV12`, `CreditorPaymentActivationRequestV12`, `CustomerCreditTransferInitiationV13`, `CustomerDirectDebitInitiationV12`, `CustomerPaymentReversalV13`, `CustomerPaymentStatusReportV15`, `FIToFICustomerCreditTransferV14`, `FIToFICustomerDirectDebitV12`, `FIToFIPaymentReversalV14`, `FIToFIPaymentStatusReportV16`, `FIToFIPaymentStatusRequestV07`, `FinancialInstitutionCreditTransferV13`, `FinancialInstitutionDirectDebitV06`, `MandateAcceptanceReportV08`, `MandateAmendmentRequestV08`, `MandateCancellationRequestV08`, `MandateCopyRequestV04`, `MandateInitiationRequestV08`, `MandateSuspensionRequestV04`, `PaymentReturnV15`
+Types: `CreditorPaymentActivationRequestStatusReportV03`, `CreditorPaymentActivationRequestStatusReportV04`, `CreditorPaymentActivationRequestStatusReportV05`, `CreditorPaymentActivationRequestStatusReportV06`, `CreditorPaymentActivationRequestStatusReportV07`, `CreditorPaymentActivationRequestStatusReportV08`, `CreditorPaymentActivationRequestStatusReportV09`, `CreditorPaymentActivationRequestStatusReportV10`, `CreditorPaymentActivationRequestStatusReportV11`, `CreditorPaymentActivationRequestStatusReportV12`, `CreditorPaymentActivationRequestV03`, `CreditorPaymentActivationRequestV04`, `CreditorPaymentActivationRequestV05`, `CreditorPaymentActivationRequestV06`, `CreditorPaymentActivationRequestV07`, `CreditorPaymentActivationRequestV08`, `CreditorPaymentActivationRequestV09`, `CreditorPaymentActivationRequestV10`, `CreditorPaymentActivationRequestV11`, `CreditorPaymentActivationRequestV12`, `CustomerCreditTransferInitiationV05`, `CustomerCreditTransferInitiationV06`, `CustomerCreditTransferInitiationV07`, `CustomerCreditTransferInitiationV08`, `CustomerCreditTransferInitiationV09`, `CustomerCreditTransferInitiationV10`, `CustomerCreditTransferInitiationV11`, `CustomerCreditTransferInitiationV12`, `CustomerCreditTransferInitiationV13`, `CustomerDirectDebitInitiationV04`, `CustomerDirectDebitInitiationV05`, `CustomerDirectDebitInitiationV06`, `CustomerDirectDebitInitiationV07`, `CustomerDirectDebitInitiationV08`, `CustomerDirectDebitInitiationV09`, `CustomerDirectDebitInitiationV10`, `CustomerDirectDebitInitiationV11`, `CustomerDirectDebitInitiationV12`, `CustomerPaymentReversalV04`, `CustomerPaymentReversalV05`, `CustomerPaymentReversalV06`, `CustomerPaymentReversalV07`, `CustomerPaymentReversalV08`, `CustomerPaymentReversalV09`, `CustomerPaymentReversalV10`, `CustomerPaymentReversalV11`, `CustomerPaymentReversalV12`, `CustomerPaymentReversalV13`, `CustomerPaymentStatusReportV05`, `CustomerPaymentStatusReportV06`, `CustomerPaymentStatusReportV07`, `CustomerPaymentStatusReportV08`, `CustomerPaymentStatusReportV09`, `CustomerPaymentStatusReportV10`, `CustomerPaymentStatusReportV11`, `CustomerPaymentStatusReportV12`, `CustomerPaymentStatusReportV13`, `CustomerPaymentStatusReportV14`, `CustomerPaymentStatusReportV15`, `FIToFICustomerCreditTransferV04`, `FIToFICustomerCreditTransferV05`, `FIToFICustomerCreditTransferV06`, `FIToFICustomerCreditTransferV07`, `FIToFICustomerCreditTransferV08`, `FIToFICustomerCreditTransferV09`, `FIToFICustomerCreditTransferV10`, `FIToFICustomerCreditTransferV11`, `FIToFICustomerCreditTransferV12`, `FIToFICustomerCreditTransferV13`, `FIToFICustomerCreditTransferV14`, `FIToFICustomerDirectDebitV04`, `FIToFICustomerDirectDebitV05`, `FIToFICustomerDirectDebitV06`, `FIToFICustomerDirectDebitV07`, `FIToFICustomerDirectDebitV08`, `FIToFICustomerDirectDebitV09`, `FIToFICustomerDirectDebitV10`, `FIToFICustomerDirectDebitV11`, `FIToFICustomerDirectDebitV12`, `FIToFIPaymentReversalV04`, `FIToFIPaymentReversalV05`, `FIToFIPaymentReversalV06`, `FIToFIPaymentReversalV07`, `FIToFIPaymentReversalV08`, `FIToFIPaymentReversalV09`, `FIToFIPaymentReversalV10`, `FIToFIPaymentReversalV11`, `FIToFIPaymentReversalV12`, `FIToFIPaymentReversalV13`, `FIToFIPaymentReversalV14`, `FIToFIPaymentStatusReportV05`, `FIToFIPaymentStatusReportV06`, `FIToFIPaymentStatusReportV07`, `FIToFIPaymentStatusReportV08`, `FIToFIPaymentStatusReportV09`, `FIToFIPaymentStatusReportV10`, `FIToFIPaymentStatusReportV11`, `FIToFIPaymentStatusReportV12`, `FIToFIPaymentStatusReportV13`, `FIToFIPaymentStatusReportV14`, `FIToFIPaymentStatusReportV15`, `FIToFIPaymentStatusReportV16`, `FIToFIPaymentStatusRequestV01`, `FIToFIPaymentStatusRequestV02`, `FIToFIPaymentStatusRequestV03`, `FIToFIPaymentStatusRequestV04`, `FIToFIPaymentStatusRequestV05`, `FIToFIPaymentStatusRequestV06`, `FIToFIPaymentStatusRequestV07`, `FinancialInstitutionCreditTransferV04`, `FinancialInstitutionCreditTransferV05`, `FinancialInstitutionCreditTransferV06`, `FinancialInstitutionCreditTransferV07`, `FinancialInstitutionCreditTransferV08`, `FinancialInstitutionCreditTransferV09`, `FinancialInstitutionCreditTransferV10`, `FinancialInstitutionCreditTransferV11`, `FinancialInstitutionCreditTransferV12`, `FinancialInstitutionCreditTransferV13`, `FinancialInstitutionDirectDebitV02`, `FinancialInstitutionDirectDebitV03`, `FinancialInstitutionDirectDebitV04`, `FinancialInstitutionDirectDebitV05`, `FinancialInstitutionDirectDebitV06`, `MandateAcceptanceReportV03`, `MandateAcceptanceReportV04`, `MandateAcceptanceReportV05`, `MandateAcceptanceReportV06`, `MandateAcceptanceReportV07`, `MandateAcceptanceReportV08`, `MandateAmendmentRequestV03`, `MandateAmendmentRequestV04`, `MandateAmendmentRequestV05`, `MandateAmendmentRequestV06`, `MandateAmendmentRequestV07`, `MandateAmendmentRequestV08`, `MandateCancellationRequestV03`, `MandateCancellationRequestV04`, `MandateCancellationRequestV05`, `MandateCancellationRequestV06`, `MandateCancellationRequestV07`, `MandateCancellationRequestV08`, `MandateCopyRequestV01`, `MandateCopyRequestV02`, `MandateCopyRequestV03`, `MandateCopyRequestV04`, `MandateInitiationRequestV03`, `MandateInitiationRequestV04`, `MandateInitiationRequestV05`, `MandateInitiationRequestV06`, `MandateInitiationRequestV07`, `MandateInitiationRequestV08`, `MandateSuspensionRequestV01`, `MandateSuspensionRequestV02`, `MandateSuspensionRequestV03`, `MandateSuspensionRequestV04`, `PaymentReturnV04`, `PaymentReturnV05`, `PaymentReturnV06`, `PaymentReturnV07`, `PaymentReturnV08`, `PaymentReturnV09`, `PaymentReturnV10`, `PaymentReturnV11`, `PaymentReturnV12`, `PaymentReturnV13`, `PaymentReturnV14`, `PaymentReturnV15`
+
+## UnderlyingCustomerCreditTransferRule (5)
+
+> The UnderlyingCustomerCreditTransfer element can only be present if present in the original transaction being returned.
+
+Not checked because depends on the original transaction that is being returned, which is not in the message
+
+Types: `OriginalTransactionReference32`, `OriginalTransactionReference36`, `OriginalTransactionReference41`, `OriginalTransactionReference44`, `OriginalTransactionReference45`
+
+## Grouping1Rule (2)
+
+> If GroupHeader/Grouping is present and equals GRPD, then one and only one occurrence of PaymentInformation must be present.
+
+Not checked because it never applies to this type: its condition is about an element the type does not have
+
+Types: `CreditorPaymentActivationRequestV01`, `CreditorPaymentActivationRequestV02`
+
+## Grouping2Rule (2)
+
+> If GroupHeader/Grouping is present and equals SNGL, then each occurrence of PaymentInformation must contain one and only one occurrence of PaymentInformation/CreditTransferTransactionInformation.
+
+Not checked because it never applies to this type: its condition is about an element the type does not have
+
+Types: `CreditorPaymentActivationRequestV01`, `CreditorPaymentActivationRequestV02`
+
+## UnderlyingFinancialInstitutionCreditTransferRule (2)
+
+> The UnderlyingFinancialInstitutionCreditTransfer element can only be present if present in the original transaction being returned.
+
+Not checked because depends on the original transaction that is being returned, which is not in the message
+
+Types: `OriginalTransactionReference44`, `OriginalTransactionReference45`
 
 ## SupplementaryDataRule (1)
 
@@ -22,19 +54,3 @@ Types: `CreditorPaymentActivationRequestStatusReportV12`, `CreditorPaymentActiva
 Not checked because a matter of governance (approval of a standards evaluation group), not of the message's data
 
 Types: `SupplementaryData1`
-
-## UnderlyingCustomerCreditTransferRule (1)
-
-> The UnderlyingCustomerCreditTransfer element can only be present if present in the original transaction being returned.
-
-Not checked because depends on the original transaction that is being returned, which is not in the message
-
-Types: `OriginalTransactionReference45`
-
-## UnderlyingFinancialInstitutionCreditTransferRule (1)
-
-> The UnderlyingFinancialInstitutionCreditTransfer element can only be present if present in the original transaction being returned.
-
-Not checked because depends on the original transaction that is being returned, which is not in the message
-
-Types: `OriginalTransactionReference45`

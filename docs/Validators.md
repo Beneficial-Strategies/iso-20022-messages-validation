@@ -11,7 +11,7 @@ The validators of the messages that are checked in as "generated" (the first lin
 are not edited: a change to a rule is made in the generator or in its `translations/` and the files are regenerated
 (`src/Validation/tools/generator/README.md`, "Writing the package"). `Validators/generated-files.json` lists them with a hash of each, and
 `GeneratedValidatorsTests` fails for an edited file. The guidance below is for the validators that are still hand-written, and for the
-policy: which messages are claimed complete, and how that is checked. Done so far: `pain.014.001.12`, `pain.002.001.15`, `pacs.028.001.07`, `pacs.002.001.16`, `pain.008.001.12`, `pain.013.001.12`, `pain.007.001.13`, `pain.001.001.13`, `pain.009.001.08`, `pain.012.001.08`, `pain.010.001.08`, `pain.011.001.08`, `pain.017.001.04`, `pain.018.001.04`, `pacs.007.001.14`, `pacs.004.001.15`, `pacs.029.001.02`, `pacs.010.001.06`, `pacs.008.001.14`, `pacs.009.001.13`, `pacs.003.001.12`.
+policy: which messages are claimed complete, and how that is checked. Done: every message of `pacs` and `pain`, in every version of the model (214 message definitions, 1,095 types), is generated; the list of the rules no validator checks is `src/Validation/Validators/known-issues.md`.
 
 ## Purpose
 
