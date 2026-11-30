@@ -1,0 +1,27 @@
+{
+ "rule": "ElectionAmendmentRequestStatusRule",
+ "text": "If AgentCAElectionAmendmentRequestIdentification is present, then ElectionAmendmentRequestStatus must be present.",
+ "reading": "if AgentCAElectionAmendmentRequestIdentification is present, ElectionAmendmentRequestStatus is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ElectionAmendmentRequestStatus"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AgentCAElectionAmendmentRequestIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

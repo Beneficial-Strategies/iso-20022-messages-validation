@@ -2,18 +2,18 @@
 
 # Rules of the specification that no validator checks
 
-3,589 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+6,063 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
 
-## CoexistenceIdentificationRule (267)
+## CoexistenceIdentificationRule (383)
 
 > During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
 
 Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
 
-Types: `AdditionalInformation3`, `AdditionalInformation7`, `AdditionalInformation9`, `AdditionalParameters10`, `AdditionalParameters12`, `AdditionalParameters14`, `AdditionalParameters17`, `AdditionalParameters18`, `AdditionalParameters2`, `AdditionalParameters3`, `AdditionalParameters4`, `AdditionalParameters8`, `GenericDocumentIdentification1`, `Identification1`, `Identification11`, `Identification2`, `Identification6`, `Identification7`, `IntraPositionDetails19`, `IntraPositionDetails4`, `IntraPositionDetails9`, `IntraPositionMovementConfirmationV01`, `IntraPositionMovementConfirmationV02`, `IntraPositionMovementConfirmationV03`, `IntraPositionMovementConfirmationV04`, `IntraPositionMovementInstructionV01`, `IntraPositionMovementInstructionV02`, `IntraPositionMovementInstructionV03`, `IntraPositionMovementPostingReportV01`, `IntraPositionMovementPostingReportV02`, `IntraPositionMovementPostingReportV03`, `IntraPositionMovementPostingReportV04`, `IntraPositionMovementStatusAdviceV01`, `IntraPositionMovementStatusAdviceV02`, `IntraPositionMovementStatusAdviceV03`, `PartyIdentification2`, `PartyIdentification36`, `PartyIdentification46`, `PartyIdentification48`, `PartyIdentificationAndAccount1`, `PartyIdentificationAndAccount16`, `PartyIdentificationAndAccount19`, `PartyIdentificationAndAccount21`, `PartyIdentificationAndAccount35`, `PartyIdentificationAndAccount36`, `PartyIdentificationAndAccount37`, `PartyIdentificationAndAccount40`, `PartyIdentificationAndAccount41`, `PartyIdentificationAndAccount42`, `PartyIdentificationAndAccount43`, `PartyIdentificationAndAccount44`, `PartyIdentificationAndAccount45`, `PartyIdentificationAndAccount46`, `PartyIdentificationAndAccount47`, `PartyIdentificationAndAccount81`, `PartyIdentificationAndAccount86`, `PortfolioTransferNotificationV01`, `PortfolioTransferNotificationV02`, `PortfolioTransferNotificationV03`, `References1`, `References16`, `References7`, `References9`, `RegistrationParameters1`, `SecuritiesBalanceAccountingReportV03`, `SecuritiesBalanceAccountingReportV04`, `SecuritiesBalanceAccountingReportV05`, `SecuritiesBalanceAccountingReportV06`, `SecuritiesBalanceAccountingReportV07`, `SecuritiesBalanceAccountingReportV08`, `SecuritiesBalanceCustodyReportV03`, `SecuritiesBalanceCustodyReportV04`, `SecuritiesBalanceCustodyReportV05`, `SecuritiesBalanceCustodyReportV06`, `SecuritiesBalanceCustodyReportV07`, `SecuritiesBalanceCustodyReportV08`, `SecuritiesFinancingConfirmationV01`, `SecuritiesFinancingConfirmationV02`, `SecuritiesFinancingConfirmationV03`, `SecuritiesFinancingConfirmationV04`, `SecuritiesFinancingConfirmationV05`, `SecuritiesFinancingInstructionV01`, `SecuritiesFinancingInstructionV02`, `SecuritiesFinancingInstructionV03`, `SecuritiesFinancingInstructionV04`, `SecuritiesFinancingInstructionV05`, `SecuritiesFinancingModificationInstructionV01`, `SecuritiesFinancingModificationInstructionV02`, `SecuritiesFinancingModificationInstructionV03`, `SecuritiesFinancingModificationInstructionV04`, `SecuritiesFinancingStatusAdviceV01`, `SecuritiesFinancingStatusAdviceV02`, `SecuritiesFinancingStatusAdviceV03`, `SecuritiesFinancingStatusAdviceV04`, `SecuritiesFinancingStatusAdviceV05`, `SecuritiesFinancingTransactionDetails1`, `SecuritiesFinancingTransactionDetails11`, `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactionDetails19`, `SecuritiesFinancingTransactionDetails2`, `SecuritiesFinancingTransactionDetails21`, `SecuritiesFinancingTransactionDetails24`, `SecuritiesFinancingTransactionDetails3`, `SecuritiesFinancingTransactionDetails7`, `SecuritiesFinancingTransactionDetails8`, `SecuritiesMessageCancellationAdviceV01`, `SecuritiesMessageCancellationAdviceV02`, `SecuritiesMessageCancellationAdviceV03`, `SecuritiesMessageCancellationAdviceV04`, `SecuritiesSettlementAllegementRemovalAdviceV01`, `SecuritiesSettlementAllegementRemovalAdviceV02`, `SecuritiesSettlementAllegementRemovalAdviceV03`, `SecuritiesSettlementConditionModificationStatusAdviceV01`, `SecuritiesSettlementConditionModificationStatusAdviceV02`, `SecuritiesSettlementConditionModificationStatusAdviceV03`, `SecuritiesSettlementConditionModificationStatusAdviceV04`, `SecuritiesSettlementConditionModificationStatusAdviceV05`, `SecuritiesSettlementConditionModificationStatusAdviceV06`, `SecuritiesSettlementConditionsModificationRequestV01`, `SecuritiesSettlementConditionsModificationRequestV02`, `SecuritiesSettlementConditionsModificationRequestV03`, `SecuritiesSettlementConditionsModificationRequestV04`, `SecuritiesSettlementConditionsModificationRequestV05`, `SecuritiesSettlementTransactionAllegementNotificationV01`, `SecuritiesSettlementTransactionAllegementNotificationV02`, `SecuritiesSettlementTransactionAllegementNotificationV03`, `SecuritiesSettlementTransactionAllegementNotificationV04`, `SecuritiesSettlementTransactionAllegementReportV01`, `SecuritiesSettlementTransactionAllegementReportV02`, `SecuritiesSettlementTransactionAllegementReportV03`, `SecuritiesSettlementTransactionAllegementReportV04`, `SecuritiesSettlementTransactionAuditTrailReportV01`, `SecuritiesSettlementTransactionAuditTrailReportV02`, `SecuritiesSettlementTransactionConfirmationV01`, `SecuritiesSettlementTransactionConfirmationV02`, `SecuritiesSettlementTransactionConfirmationV03`, `SecuritiesSettlementTransactionConfirmationV04`, `SecuritiesSettlementTransactionConfirmationV05`, `SecuritiesSettlementTransactionGenerationNotificationV01`, `SecuritiesSettlementTransactionGenerationNotificationV02`, `SecuritiesSettlementTransactionGenerationNotificationV03`, `SecuritiesSettlementTransactionGenerationNotificationV04`, `SecuritiesSettlementTransactionGenerationNotificationV05`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionReversalAdviceV01`, `SecuritiesSettlementTransactionReversalAdviceV02`, `SecuritiesSettlementTransactionReversalAdviceV03`, `SecuritiesSettlementTransactionReversalAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV01`, `SecuritiesSettlementTransactionStatusAdviceV02`, `SecuritiesSettlementTransactionStatusAdviceV03`, `SecuritiesSettlementTransactionStatusAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV05`, `SecuritiesSettlementTransactionStatusAdviceV06`, `SecuritiesStatementQueryV01`, `SecuritiesStatementQueryV02`, `SecuritiesStatementQueryV03`, `SecuritiesStatementQueryV04`, `SecuritiesStatementQueryV05`, `SecuritiesStatusOrStatementQueryStatusAdviceV01`, `SecuritiesStatusOrStatementQueryStatusAdviceV02`, `SecuritiesStatusOrStatementQueryStatusAdviceV03`, `SecuritiesTradeDetails1`, `SecuritiesTradeDetails17`, `SecuritiesTradeDetails18`, `SecuritiesTradeDetails19`, `SecuritiesTradeDetails2`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails24`, `SecuritiesTradeDetails25`, `SecuritiesTradeDetails26`, `SecuritiesTradeDetails31`, `SecuritiesTradeDetails32`, `SecuritiesTradeDetails33`, `SecuritiesTradeDetails34`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails36`, `SecuritiesTradeDetails4`, `SecuritiesTradeDetails7`, `SecuritiesTradeDetails8`, `SecuritiesTransactionCancellationRequestStatusAdviceV01`, `SecuritiesTransactionCancellationRequestStatusAdviceV02`, `SecuritiesTransactionCancellationRequestStatusAdviceV03`, `SecuritiesTransactionCancellationRequestStatusAdviceV04`, `SecuritiesTransactionCancellationRequestV01`, `SecuritiesTransactionCancellationRequestV02`, `SecuritiesTransactionCancellationRequestV03`, `SecuritiesTransactionCancellationRequestV04`, `SecuritiesTransactionPendingReportV01`, `SecuritiesTransactionPendingReportV02`, `SecuritiesTransactionPendingReportV03`, `SecuritiesTransactionPendingReportV04`, `SecuritiesTransactionPendingReportV05`, `SecuritiesTransactionPendingReportV06`, `SecuritiesTransactionPostingReportV01`, `SecuritiesTransactionPostingReportV02`, `SecuritiesTransactionPostingReportV03`, `SecuritiesTransactionPostingReportV04`, `SecuritiesTransactionPostingReportV05`, `SecuritiesTransactionStatusQueryV01`, `SecuritiesTransactionStatusQueryV02`, `SecuritiesTransactionStatusQueryV03`, `SettlementTypeAndAdditionalParameters1`, `SettlementTypeAndAdditionalParameters2`, `SettlementTypeAndAdditionalParameters5`, `SettlementTypeAndAdditionalParameters6`, `SettlementTypeAndAdditionalParameters9`, `SettlementTypeAndIdentification1`, `SettlementTypeAndIdentification10`, `SettlementTypeAndIdentification13`, `SettlementTypeAndIdentification15`, `SettlementTypeAndIdentification3`, `SettlementTypeAndIdentification4`, `SettlementTypeAndIdentification9`, `Statement11`, `Statement14`, `Statement15`, `Statement17`, `Statement19`, `Transaction12`, `Transaction13`, `Transaction14`, `Transaction18`, `Transaction19`, `Transaction20`, `Transaction27`, `Transaction28`, `Transaction29`, `Transaction34`, `Transaction35`, `Transaction36`, `Transaction40`, `Transaction41`, `Transaction6`, `Transaction7`, `Transaction8`, `TransactionAndDocumentIdentification1`, `TransactionDetails11`, `TransactionDetails12`, `TransactionDetails13`, `TransactionDetails22`, `TransactionDetails36`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails61`, `TransactionDetails70`, `TransactionIdentification2`, `TransactionIdentifications1`, `TransactionIdentifications10`, `TransactionIdentifications11`, `TransactionIdentifications15`, `TransactionIdentifications16`, `TransactionIdentifications17`, `TransactionIdentifications18`, `TransactionIdentifications2`, `TransactionIdentifications25`, `TransactionIdentifications3`, `TransactionIdentifications4`, `TransactionIdentifications9`, `TransactionTypeAndAdditionalParameters1`, `TransactionTypeAndAdditionalParameters2`, `TransactionTypeAndAdditionalParameters3`, `TransactionTypeAndAdditionalParameters7`
+Types: `AdditionalInformation3`, `AdditionalInformation7`, `AdditionalInformation9`, `AdditionalParameters10`, `AdditionalParameters12`, `AdditionalParameters14`, `AdditionalParameters17`, `AdditionalParameters18`, `AdditionalParameters2`, `AdditionalParameters3`, `AdditionalParameters4`, `AdditionalParameters8`, `CorporateActionCancellationAdviceV01`, `CorporateActionCancellationAdviceV02`, `CorporateActionCancellationAdviceV03`, `CorporateActionCancellationAdviceV04`, `CorporateActionCancellationAdviceV05`, `CorporateActionEventProcessingStatusAdviceV01`, `CorporateActionEventProcessingStatusAdviceV02`, `CorporateActionEventProcessingStatusAdviceV03`, `CorporateActionEventProcessingStatusAdviceV04`, `CorporateActionGeneralInformation10`, `CorporateActionGeneralInformation11`, `CorporateActionGeneralInformation21`, `CorporateActionGeneralInformation22`, `CorporateActionGeneralInformation23`, `CorporateActionGeneralInformation24`, `CorporateActionGeneralInformation25`, `CorporateActionGeneralInformation26`, `CorporateActionGeneralInformation3`, `CorporateActionGeneralInformation33`, `CorporateActionGeneralInformation34`, `CorporateActionGeneralInformation35`, `CorporateActionGeneralInformation36`, `CorporateActionGeneralInformation37`, `CorporateActionGeneralInformation38`, `CorporateActionGeneralInformation39`, `CorporateActionGeneralInformation4`, `CorporateActionGeneralInformation40`, `CorporateActionGeneralInformation49`, `CorporateActionGeneralInformation50`, `CorporateActionGeneralInformation51`, `CorporateActionGeneralInformation52`, `CorporateActionGeneralInformation53`, `CorporateActionGeneralInformation54`, `CorporateActionGeneralInformation55`, `CorporateActionGeneralInformation56`, `CorporateActionGeneralInformation6`, `CorporateActionGeneralInformation69`, `CorporateActionGeneralInformation7`, `CorporateActionGeneralInformation70`, `CorporateActionGeneralInformation71`, `CorporateActionGeneralInformation79`, `CorporateActionGeneralInformation8`, `CorporateActionGeneralInformation9`, `CorporateActionInstructionCancellationRequestStatusAdviceV01`, `CorporateActionInstructionCancellationRequestStatusAdviceV02`, `CorporateActionInstructionCancellationRequestStatusAdviceV03`, `CorporateActionInstructionCancellationRequestStatusAdviceV04`, `CorporateActionInstructionCancellationRequestStatusAdviceV05`, `CorporateActionInstructionCancellationRequestV01`, `CorporateActionInstructionCancellationRequestV02`, `CorporateActionInstructionCancellationRequestV03`, `CorporateActionInstructionCancellationRequestV04`, `CorporateActionInstructionCancellationRequestV05`, `CorporateActionInstructionStatementReportV01`, `CorporateActionInstructionStatementReportV02`, `CorporateActionInstructionStatementReportV03`, `CorporateActionInstructionStatementReportV04`, `CorporateActionInstructionStatusAdviceV01`, `CorporateActionInstructionStatusAdviceV02`, `CorporateActionInstructionStatusAdviceV03`, `CorporateActionInstructionStatusAdviceV04`, `CorporateActionInstructionStatusAdviceV05`, `CorporateActionInstructionStatusAdviceV06`, `CorporateActionInstructionV01`, `CorporateActionInstructionV02`, `CorporateActionInstructionV03`, `CorporateActionInstructionV04`, `CorporateActionInstructionV05`, `CorporateActionMovementConfirmationV01`, `CorporateActionMovementConfirmationV02`, `CorporateActionMovementConfirmationV03`, `CorporateActionMovementConfirmationV04`, `CorporateActionMovementConfirmationV05`, `CorporateActionMovementConfirmationV06`, `CorporateActionMovementPreliminaryAdviceCancellationAdviceV01`, `CorporateActionMovementPreliminaryAdviceCancellationAdviceV02`, `CorporateActionMovementPreliminaryAdviceCancellationAdviceV03`, `CorporateActionMovementPreliminaryAdviceCancellationAdviceV04`, `CorporateActionMovementPreliminaryAdviceCancellationAdviceV05`, `CorporateActionMovementPreliminaryAdviceV01`, `CorporateActionMovementPreliminaryAdviceV02`, `CorporateActionMovementPreliminaryAdviceV03`, `CorporateActionMovementPreliminaryAdviceV04`, `CorporateActionMovementPreliminaryAdviceV05`, `CorporateActionMovementPreliminaryAdviceV06`, `CorporateActionMovementReversalAdviceV01`, `CorporateActionMovementReversalAdviceV02`, `CorporateActionMovementReversalAdviceV03`, `CorporateActionMovementReversalAdviceV04`, `CorporateActionMovementReversalAdviceV05`, `CorporateActionMovementReversalAdviceV06`, `CorporateActionNarrativeV01`, `CorporateActionNarrativeV02`, `CorporateActionNarrativeV03`, `CorporateActionNotificationV01`, `CorporateActionNotificationV02`, `CorporateActionNotificationV03`, `CorporateActionNotificationV04`, `CorporateActionNotificationV05`, `DocumentIdentification12`, `DocumentIdentification15`, `EventInformation1`, `EventInformation3`, `EventInformation5`, `GenericDocumentIdentification1`, `Identification1`, `Identification11`, `Identification2`, `Identification6`, `Identification7`, `IntraPositionDetails19`, `IntraPositionDetails4`, `IntraPositionDetails9`, `IntraPositionMovementConfirmationV01`, `IntraPositionMovementConfirmationV02`, `IntraPositionMovementConfirmationV03`, `IntraPositionMovementConfirmationV04`, `IntraPositionMovementInstructionV01`, `IntraPositionMovementInstructionV02`, `IntraPositionMovementInstructionV03`, `IntraPositionMovementPostingReportV01`, `IntraPositionMovementPostingReportV02`, `IntraPositionMovementPostingReportV03`, `IntraPositionMovementPostingReportV04`, `IntraPositionMovementStatusAdviceV01`, `IntraPositionMovementStatusAdviceV02`, `IntraPositionMovementStatusAdviceV03`, `NotificationIdentification1`, `PartyIdentification2`, `PartyIdentification35`, `PartyIdentification36`, `PartyIdentification46`, `PartyIdentification47`, `PartyIdentification48`, `PartyIdentificationAndAccount1`, `PartyIdentificationAndAccount101`, `PartyIdentificationAndAccount14`, `PartyIdentificationAndAccount16`, `PartyIdentificationAndAccount17`, `PartyIdentificationAndAccount18`, `PartyIdentificationAndAccount19`, `PartyIdentificationAndAccount21`, `PartyIdentificationAndAccount35`, `PartyIdentificationAndAccount36`, `PartyIdentificationAndAccount37`, `PartyIdentificationAndAccount40`, `PartyIdentificationAndAccount41`, `PartyIdentificationAndAccount42`, `PartyIdentificationAndAccount43`, `PartyIdentificationAndAccount44`, `PartyIdentificationAndAccount45`, `PartyIdentificationAndAccount46`, `PartyIdentificationAndAccount47`, `PartyIdentificationAndAccount51`, `PartyIdentificationAndAccount52`, `PartyIdentificationAndAccount54`, `PartyIdentificationAndAccount81`, `PartyIdentificationAndAccount86`, `PortfolioTransferNotificationV01`, `PortfolioTransferNotificationV02`, `PortfolioTransferNotificationV03`, `References1`, `References16`, `References7`, `References9`, `RegistrationParameters1`, `SecuritiesBalanceAccountingReportV03`, `SecuritiesBalanceAccountingReportV04`, `SecuritiesBalanceAccountingReportV05`, `SecuritiesBalanceAccountingReportV06`, `SecuritiesBalanceAccountingReportV07`, `SecuritiesBalanceAccountingReportV08`, `SecuritiesBalanceCustodyReportV03`, `SecuritiesBalanceCustodyReportV04`, `SecuritiesBalanceCustodyReportV05`, `SecuritiesBalanceCustodyReportV06`, `SecuritiesBalanceCustodyReportV07`, `SecuritiesBalanceCustodyReportV08`, `SecuritiesFinancingConfirmationV01`, `SecuritiesFinancingConfirmationV02`, `SecuritiesFinancingConfirmationV03`, `SecuritiesFinancingConfirmationV04`, `SecuritiesFinancingConfirmationV05`, `SecuritiesFinancingInstructionV01`, `SecuritiesFinancingInstructionV02`, `SecuritiesFinancingInstructionV03`, `SecuritiesFinancingInstructionV04`, `SecuritiesFinancingInstructionV05`, `SecuritiesFinancingModificationInstructionV01`, `SecuritiesFinancingModificationInstructionV02`, `SecuritiesFinancingModificationInstructionV03`, `SecuritiesFinancingModificationInstructionV04`, `SecuritiesFinancingStatusAdviceV01`, `SecuritiesFinancingStatusAdviceV02`, `SecuritiesFinancingStatusAdviceV03`, `SecuritiesFinancingStatusAdviceV04`, `SecuritiesFinancingStatusAdviceV05`, `SecuritiesFinancingTransactionDetails1`, `SecuritiesFinancingTransactionDetails11`, `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactionDetails19`, `SecuritiesFinancingTransactionDetails2`, `SecuritiesFinancingTransactionDetails21`, `SecuritiesFinancingTransactionDetails24`, `SecuritiesFinancingTransactionDetails3`, `SecuritiesFinancingTransactionDetails7`, `SecuritiesFinancingTransactionDetails8`, `SecuritiesMessageCancellationAdviceV01`, `SecuritiesMessageCancellationAdviceV02`, `SecuritiesMessageCancellationAdviceV03`, `SecuritiesMessageCancellationAdviceV04`, `SecuritiesSettlementAllegementRemovalAdviceV01`, `SecuritiesSettlementAllegementRemovalAdviceV02`, `SecuritiesSettlementAllegementRemovalAdviceV03`, `SecuritiesSettlementConditionModificationStatusAdviceV01`, `SecuritiesSettlementConditionModificationStatusAdviceV02`, `SecuritiesSettlementConditionModificationStatusAdviceV03`, `SecuritiesSettlementConditionModificationStatusAdviceV04`, `SecuritiesSettlementConditionModificationStatusAdviceV05`, `SecuritiesSettlementConditionModificationStatusAdviceV06`, `SecuritiesSettlementConditionsModificationRequestV01`, `SecuritiesSettlementConditionsModificationRequestV02`, `SecuritiesSettlementConditionsModificationRequestV03`, `SecuritiesSettlementConditionsModificationRequestV04`, `SecuritiesSettlementConditionsModificationRequestV05`, `SecuritiesSettlementTransactionAllegementNotificationV01`, `SecuritiesSettlementTransactionAllegementNotificationV02`, `SecuritiesSettlementTransactionAllegementNotificationV03`, `SecuritiesSettlementTransactionAllegementNotificationV04`, `SecuritiesSettlementTransactionAllegementReportV01`, `SecuritiesSettlementTransactionAllegementReportV02`, `SecuritiesSettlementTransactionAllegementReportV03`, `SecuritiesSettlementTransactionAllegementReportV04`, `SecuritiesSettlementTransactionAuditTrailReportV01`, `SecuritiesSettlementTransactionAuditTrailReportV02`, `SecuritiesSettlementTransactionConfirmationV01`, `SecuritiesSettlementTransactionConfirmationV02`, `SecuritiesSettlementTransactionConfirmationV03`, `SecuritiesSettlementTransactionConfirmationV04`, `SecuritiesSettlementTransactionConfirmationV05`, `SecuritiesSettlementTransactionGenerationNotificationV01`, `SecuritiesSettlementTransactionGenerationNotificationV02`, `SecuritiesSettlementTransactionGenerationNotificationV03`, `SecuritiesSettlementTransactionGenerationNotificationV04`, `SecuritiesSettlementTransactionGenerationNotificationV05`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionReversalAdviceV01`, `SecuritiesSettlementTransactionReversalAdviceV02`, `SecuritiesSettlementTransactionReversalAdviceV03`, `SecuritiesSettlementTransactionReversalAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV01`, `SecuritiesSettlementTransactionStatusAdviceV02`, `SecuritiesSettlementTransactionStatusAdviceV03`, `SecuritiesSettlementTransactionStatusAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV05`, `SecuritiesSettlementTransactionStatusAdviceV06`, `SecuritiesStatementQueryV01`, `SecuritiesStatementQueryV02`, `SecuritiesStatementQueryV03`, `SecuritiesStatementQueryV04`, `SecuritiesStatementQueryV05`, `SecuritiesStatusOrStatementQueryStatusAdviceV01`, `SecuritiesStatusOrStatementQueryStatusAdviceV02`, `SecuritiesStatusOrStatementQueryStatusAdviceV03`, `SecuritiesTradeDetails1`, `SecuritiesTradeDetails17`, `SecuritiesTradeDetails18`, `SecuritiesTradeDetails19`, `SecuritiesTradeDetails2`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails24`, `SecuritiesTradeDetails25`, `SecuritiesTradeDetails26`, `SecuritiesTradeDetails31`, `SecuritiesTradeDetails32`, `SecuritiesTradeDetails33`, `SecuritiesTradeDetails34`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails36`, `SecuritiesTradeDetails4`, `SecuritiesTradeDetails7`, `SecuritiesTradeDetails8`, `SecuritiesTransactionCancellationRequestStatusAdviceV01`, `SecuritiesTransactionCancellationRequestStatusAdviceV02`, `SecuritiesTransactionCancellationRequestStatusAdviceV03`, `SecuritiesTransactionCancellationRequestStatusAdviceV04`, `SecuritiesTransactionCancellationRequestV01`, `SecuritiesTransactionCancellationRequestV02`, `SecuritiesTransactionCancellationRequestV03`, `SecuritiesTransactionCancellationRequestV04`, `SecuritiesTransactionPendingReportV01`, `SecuritiesTransactionPendingReportV02`, `SecuritiesTransactionPendingReportV03`, `SecuritiesTransactionPendingReportV04`, `SecuritiesTransactionPendingReportV05`, `SecuritiesTransactionPendingReportV06`, `SecuritiesTransactionPostingReportV01`, `SecuritiesTransactionPostingReportV02`, `SecuritiesTransactionPostingReportV03`, `SecuritiesTransactionPostingReportV04`, `SecuritiesTransactionPostingReportV05`, `SecuritiesTransactionStatusQueryV01`, `SecuritiesTransactionStatusQueryV02`, `SecuritiesTransactionStatusQueryV03`, `SettlementTypeAndAdditionalParameters1`, `SettlementTypeAndAdditionalParameters2`, `SettlementTypeAndAdditionalParameters5`, `SettlementTypeAndAdditionalParameters6`, `SettlementTypeAndAdditionalParameters9`, `SettlementTypeAndIdentification1`, `SettlementTypeAndIdentification10`, `SettlementTypeAndIdentification13`, `SettlementTypeAndIdentification15`, `SettlementTypeAndIdentification2`, `SettlementTypeAndIdentification3`, `SettlementTypeAndIdentification4`, `SettlementTypeAndIdentification9`, `Statement11`, `Statement12`, `Statement14`, `Statement15`, `Statement17`, `Statement19`, `Transaction12`, `Transaction13`, `Transaction14`, `Transaction18`, `Transaction19`, `Transaction20`, `Transaction27`, `Transaction28`, `Transaction29`, `Transaction34`, `Transaction35`, `Transaction36`, `Transaction40`, `Transaction41`, `Transaction6`, `Transaction7`, `Transaction8`, `TransactionAndDocumentIdentification1`, `TransactionDetails11`, `TransactionDetails12`, `TransactionDetails13`, `TransactionDetails22`, `TransactionDetails36`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails61`, `TransactionDetails70`, `TransactionIdentification2`, `TransactionIdentifications1`, `TransactionIdentifications10`, `TransactionIdentifications11`, `TransactionIdentifications15`, `TransactionIdentifications16`, `TransactionIdentifications17`, `TransactionIdentifications18`, `TransactionIdentifications2`, `TransactionIdentifications25`, `TransactionIdentifications3`, `TransactionIdentifications4`, `TransactionIdentifications9`, `TransactionTypeAndAdditionalParameters1`, `TransactionTypeAndAdditionalParameters2`, `TransactionTypeAndAdditionalParameters3`, `TransactionTypeAndAdditionalParameters7`
 
 ## SupplementaryDataRule (234)
 
@@ -23,6 +23,30 @@ Not checked because whether the information is about a transaction is a matter o
 
 Types: `BankToCustomerAccountReportV04`, `BankToCustomerAccountReportV05`, `BankToCustomerAccountReportV06`, `BankToCustomerAccountReportV07`, `BankToCustomerAccountReportV08`, `BankToCustomerAccountReportV09`, `BankToCustomerAccountReportV10`, `BankToCustomerAccountReportV11`, `BankToCustomerAccountReportV12`, `BankToCustomerAccountReportV13`, `BankToCustomerAccountReportV14`, `BankToCustomerDebitCreditNotificationV04`, `BankToCustomerDebitCreditNotificationV05`, `BankToCustomerDebitCreditNotificationV06`, `BankToCustomerDebitCreditNotificationV07`, `BankToCustomerDebitCreditNotificationV08`, `BankToCustomerDebitCreditNotificationV09`, `BankToCustomerDebitCreditNotificationV10`, `BankToCustomerDebitCreditNotificationV11`, `BankToCustomerDebitCreditNotificationV12`, `BankToCustomerDebitCreditNotificationV13`, `BankToCustomerDebitCreditNotificationV14`, `BankToCustomerStatementV04`, `BankToCustomerStatementV05`, `BankToCustomerStatementV06`, `BankToCustomerStatementV07`, `BankToCustomerStatementV08`, `BankToCustomerStatementV09`, `BankToCustomerStatementV10`, `BankToCustomerStatementV11`, `BankToCustomerStatementV12`, `BankToCustomerStatementV13`, `BankToCustomerStatementV14`, `CreditorPaymentActivationRequestStatusReportV03`, `CreditorPaymentActivationRequestStatusReportV04`, `CreditorPaymentActivationRequestStatusReportV05`, `CreditorPaymentActivationRequestStatusReportV06`, `CreditorPaymentActivationRequestStatusReportV07`, `CreditorPaymentActivationRequestStatusReportV08`, `CreditorPaymentActivationRequestStatusReportV09`, `CreditorPaymentActivationRequestStatusReportV10`, `CreditorPaymentActivationRequestStatusReportV11`, `CreditorPaymentActivationRequestStatusReportV12`, `CreditorPaymentActivationRequestV03`, `CreditorPaymentActivationRequestV04`, `CreditorPaymentActivationRequestV05`, `CreditorPaymentActivationRequestV06`, `CreditorPaymentActivationRequestV07`, `CreditorPaymentActivationRequestV08`, `CreditorPaymentActivationRequestV09`, `CreditorPaymentActivationRequestV10`, `CreditorPaymentActivationRequestV11`, `CreditorPaymentActivationRequestV12`, `CustomerCreditTransferInitiationV05`, `CustomerCreditTransferInitiationV06`, `CustomerCreditTransferInitiationV07`, `CustomerCreditTransferInitiationV08`, `CustomerCreditTransferInitiationV09`, `CustomerCreditTransferInitiationV10`, `CustomerCreditTransferInitiationV11`, `CustomerCreditTransferInitiationV12`, `CustomerCreditTransferInitiationV13`, `CustomerDirectDebitInitiationV04`, `CustomerDirectDebitInitiationV05`, `CustomerDirectDebitInitiationV06`, `CustomerDirectDebitInitiationV07`, `CustomerDirectDebitInitiationV08`, `CustomerDirectDebitInitiationV09`, `CustomerDirectDebitInitiationV10`, `CustomerDirectDebitInitiationV11`, `CustomerDirectDebitInitiationV12`, `CustomerPaymentCancellationRequestV03`, `CustomerPaymentCancellationRequestV04`, `CustomerPaymentCancellationRequestV05`, `CustomerPaymentCancellationRequestV06`, `CustomerPaymentCancellationRequestV07`, `CustomerPaymentCancellationRequestV08`, `CustomerPaymentCancellationRequestV09`, `CustomerPaymentCancellationRequestV10`, `CustomerPaymentCancellationRequestV11`, `CustomerPaymentCancellationRequestV12`, `CustomerPaymentCancellationRequestV13`, `CustomerPaymentReversalV04`, `CustomerPaymentReversalV05`, `CustomerPaymentReversalV06`, `CustomerPaymentReversalV07`, `CustomerPaymentReversalV08`, `CustomerPaymentReversalV09`, `CustomerPaymentReversalV10`, `CustomerPaymentReversalV11`, `CustomerPaymentReversalV12`, `CustomerPaymentReversalV13`, `CustomerPaymentStatusReportV05`, `CustomerPaymentStatusReportV06`, `CustomerPaymentStatusReportV07`, `CustomerPaymentStatusReportV08`, `CustomerPaymentStatusReportV09`, `CustomerPaymentStatusReportV10`, `CustomerPaymentStatusReportV11`, `CustomerPaymentStatusReportV12`, `CustomerPaymentStatusReportV13`, `CustomerPaymentStatusReportV14`, `CustomerPaymentStatusReportV15`, `FIToFICustomerCreditTransferV04`, `FIToFICustomerCreditTransferV05`, `FIToFICustomerCreditTransferV06`, `FIToFICustomerCreditTransferV07`, `FIToFICustomerCreditTransferV08`, `FIToFICustomerCreditTransferV09`, `FIToFICustomerCreditTransferV10`, `FIToFICustomerCreditTransferV11`, `FIToFICustomerCreditTransferV12`, `FIToFICustomerCreditTransferV13`, `FIToFICustomerCreditTransferV14`, `FIToFICustomerDirectDebitV04`, `FIToFICustomerDirectDebitV05`, `FIToFICustomerDirectDebitV06`, `FIToFICustomerDirectDebitV07`, `FIToFICustomerDirectDebitV08`, `FIToFICustomerDirectDebitV09`, `FIToFICustomerDirectDebitV10`, `FIToFICustomerDirectDebitV11`, `FIToFICustomerDirectDebitV12`, `FIToFIPaymentCancellationRequestV03`, `FIToFIPaymentCancellationRequestV04`, `FIToFIPaymentCancellationRequestV05`, `FIToFIPaymentCancellationRequestV06`, `FIToFIPaymentCancellationRequestV07`, `FIToFIPaymentCancellationRequestV08`, `FIToFIPaymentCancellationRequestV09`, `FIToFIPaymentCancellationRequestV10`, `FIToFIPaymentCancellationRequestV11`, `FIToFIPaymentCancellationRequestV12`, `FIToFIPaymentReversalV04`, `FIToFIPaymentReversalV05`, `FIToFIPaymentReversalV06`, `FIToFIPaymentReversalV07`, `FIToFIPaymentReversalV08`, `FIToFIPaymentReversalV09`, `FIToFIPaymentReversalV10`, `FIToFIPaymentReversalV11`, `FIToFIPaymentReversalV12`, `FIToFIPaymentReversalV13`, `FIToFIPaymentReversalV14`, `FIToFIPaymentStatusReportV05`, `FIToFIPaymentStatusReportV06`, `FIToFIPaymentStatusReportV07`, `FIToFIPaymentStatusReportV08`, `FIToFIPaymentStatusReportV09`, `FIToFIPaymentStatusReportV10`, `FIToFIPaymentStatusReportV11`, `FIToFIPaymentStatusReportV12`, `FIToFIPaymentStatusReportV13`, `FIToFIPaymentStatusReportV14`, `FIToFIPaymentStatusReportV15`, `FIToFIPaymentStatusReportV16`, `FIToFIPaymentStatusRequestV01`, `FIToFIPaymentStatusRequestV02`, `FIToFIPaymentStatusRequestV03`, `FIToFIPaymentStatusRequestV04`, `FIToFIPaymentStatusRequestV05`, `FIToFIPaymentStatusRequestV06`, `FIToFIPaymentStatusRequestV07`, `FinancialInstitutionCreditTransferV04`, `FinancialInstitutionCreditTransferV05`, `FinancialInstitutionCreditTransferV06`, `FinancialInstitutionCreditTransferV07`, `FinancialInstitutionCreditTransferV08`, `FinancialInstitutionCreditTransferV09`, `FinancialInstitutionCreditTransferV10`, `FinancialInstitutionCreditTransferV11`, `FinancialInstitutionCreditTransferV12`, `FinancialInstitutionCreditTransferV13`, `FinancialInstitutionDirectDebitV02`, `FinancialInstitutionDirectDebitV03`, `FinancialInstitutionDirectDebitV04`, `FinancialInstitutionDirectDebitV05`, `FinancialInstitutionDirectDebitV06`, `MandateAcceptanceReportV03`, `MandateAcceptanceReportV04`, `MandateAcceptanceReportV05`, `MandateAcceptanceReportV06`, `MandateAcceptanceReportV07`, `MandateAcceptanceReportV08`, `MandateAmendmentRequestV03`, `MandateAmendmentRequestV04`, `MandateAmendmentRequestV05`, `MandateAmendmentRequestV06`, `MandateAmendmentRequestV07`, `MandateAmendmentRequestV08`, `MandateCancellationRequestV03`, `MandateCancellationRequestV04`, `MandateCancellationRequestV05`, `MandateCancellationRequestV06`, `MandateCancellationRequestV07`, `MandateCancellationRequestV08`, `MandateCopyRequestV01`, `MandateCopyRequestV02`, `MandateCopyRequestV03`, `MandateCopyRequestV04`, `MandateInitiationRequestV03`, `MandateInitiationRequestV04`, `MandateInitiationRequestV05`, `MandateInitiationRequestV06`, `MandateInitiationRequestV07`, `MandateInitiationRequestV08`, `MandateSuspensionRequestV01`, `MandateSuspensionRequestV02`, `MandateSuspensionRequestV03`, `MandateSuspensionRequestV04`, `PaymentReturnV04`, `PaymentReturnV05`, `PaymentReturnV06`, `PaymentReturnV07`, `PaymentReturnV08`, `PaymentReturnV09`, `PaymentReturnV10`, `PaymentReturnV11`, `PaymentReturnV12`, `PaymentReturnV13`, `PaymentReturnV14`, `PaymentReturnV15`, `RequestToPayCreditorEnrolmentAmendmentRequestV01`, `RequestToPayCreditorEnrolmentAmendmentRequestV02`, `RequestToPayCreditorEnrolmentCancellationRequestV01`, `RequestToPayCreditorEnrolmentCancellationRequestV02`, `RequestToPayCreditorEnrolmentStatusReportV01`, `RequestToPayCreditorEnrolmentStatusReportV02`, `RequestToPayDebtorActivationAmendmentRequestV01`, `RequestToPayDebtorActivationAmendmentRequestV02`, `RequestToPayDebtorActivationCancellationRequestV01`, `RequestToPayDebtorActivationCancellationRequestV02`, `RequestToPayDebtorActivationStatusReportV01`, `RequestToPayDebtorActivationStatusReportV02`
 
+## CoexistenceAmountRule (192)
+
+> During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
+
+Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+
+Types: `AggregateBalanceInformation12`, `AggregateBalanceInformation13`, `AggregateBalanceInformation16`, `AggregateBalanceInformation17`, `AggregateBalanceInformation21`, `AggregateBalanceInformation22`, `AggregateBalanceInformation25`, `AggregateBalanceInformation26`, `AggregateBalanceInformation8`, `AggregateBalanceInformation9`, `AggregateBalancePerSafekeepingPlace11`, `AggregateBalancePerSafekeepingPlace12`, `AggregateBalancePerSafekeepingPlace15`, `AggregateBalancePerSafekeepingPlace16`, `AggregateBalancePerSafekeepingPlace20`, `AggregateBalancePerSafekeepingPlace21`, `AggregateBalancePerSafekeepingPlace24`, `AggregateBalancePerSafekeepingPlace25`, `AggregateBalancePerSafekeepingPlace7`, `AggregateBalancePerSafekeepingPlace8`, `AmountAndDirection10`, `AmountAndDirection2`, `AmountAndDirection22`, `AmountAndDirection23`, `AmountAndDirection32`, `AmountAndDirection36`, `AmountAndDirection37`, `AmountAndDirection4`, `AmountAndDirection7`, `AmountAndDirection8`, `AmountAndDirection9`, `AmountAndQuantityRatio2`, `CashOption10`, `CashOption11`, `CashOption12`, `CashOption16`, `CashOption17`, `CashOption18`, `CashOption19`, `CashOption2`, `CashOption24`, `CashOption25`, `CashOption26`, `CashOption3`, `CashOption30`, `CashOption31`, `CashOption32`, `CashOption39`, `CashOption4`, `CashOption5`, `CorporateActionAmounts10`, `CorporateActionAmounts11`, `CorporateActionAmounts15`, `CorporateActionAmounts17`, `CorporateActionAmounts2`, `CorporateActionAmounts21`, `CorporateActionAmounts23`, `CorporateActionAmounts27`, `CorporateActionAmounts29`, `CorporateActionAmounts4`, `CorporateActionOption10`, `CorporateActionOption100`, `CorporateActionOption101`, `CorporateActionOption102`, `CorporateActionOption103`, `CorporateActionOption111`, `CorporateActionOption19`, `CorporateActionOption20`, `CorporateActionOption23`, `CorporateActionOption25`, `CorporateActionOption3`, `CorporateActionOption35`, `CorporateActionOption36`, `CorporateActionOption37`, `CorporateActionOption38`, `CorporateActionOption4`, `CorporateActionOption5`, `CorporateActionOption51`, `CorporateActionOption52`, `CorporateActionOption53`, `CorporateActionOption57`, `ForeignExchangeTerms11`, `ForeignExchangeTerms13`, `OriginalAndCurrentQuantities2`, `OtherAmounts12`, `OtherAmounts14`, `OtherAmounts15`, `OtherAmounts17`, `OtherAmounts18`, `OtherAmounts2`, `OtherAmounts3`, `OtherAmounts4`, `OtherAmounts8`, `OtherAmounts9`, `QuantityAndAccount15`, `QuantityAndAccount18`, `QuantityAndAccount2`, `QuantityAndAccount28`, `QuantityAndAccount6`, `QuantityBreakdown14`, `QuantityBreakdown24`, `QuantityBreakdown4`, `RateTypeAndAmountAndStatus1`, `RateTypeAndAmountAndStatus11`, `RateTypeAndAmountAndStatus13`, `RateTypeAndAmountAndStatus14`, `RateTypeAndAmountAndStatus15`, `RateTypeAndAmountAndStatus16`, `RateTypeAndAmountAndStatus3`, `RateTypeAndAmountAndStatus4`, `RateTypeAndAmountAndStatus5`, `RateTypeAndAmountAndStatus6`, `SecuritiesFinancingConfirmationV01`, `SecuritiesFinancingConfirmationV02`, `SecuritiesFinancingConfirmationV03`, `SecuritiesFinancingConfirmationV04`, `SecuritiesFinancingConfirmationV05`, `SecuritiesFinancingInstructionV01`, `SecuritiesFinancingInstructionV02`, `SecuritiesFinancingInstructionV03`, `SecuritiesFinancingInstructionV04`, `SecuritiesFinancingInstructionV05`, `SecuritiesFinancingModificationInstructionV01`, `SecuritiesFinancingModificationInstructionV02`, `SecuritiesFinancingModificationInstructionV03`, `SecuritiesFinancingModificationInstructionV04`, `SecuritiesFinancingTransactionDetails1`, `SecuritiesFinancingTransactionDetails11`, `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactionDetails19`, `SecuritiesFinancingTransactionDetails2`, `SecuritiesFinancingTransactionDetails21`, `SecuritiesFinancingTransactionDetails24`, `SecuritiesFinancingTransactionDetails3`, `SecuritiesFinancingTransactionDetails7`, `SecuritiesFinancingTransactionDetails8`, `SecuritiesSettlementTransactionAllegementNotificationV01`, `SecuritiesSettlementTransactionAllegementNotificationV02`, `SecuritiesSettlementTransactionAllegementNotificationV03`, `SecuritiesSettlementTransactionAllegementNotificationV04`, `SecuritiesSettlementTransactionConfirmationV01`, `SecuritiesSettlementTransactionConfirmationV02`, `SecuritiesSettlementTransactionConfirmationV03`, `SecuritiesSettlementTransactionConfirmationV04`, `SecuritiesSettlementTransactionConfirmationV05`, `SecuritiesSettlementTransactionGenerationNotificationV01`, `SecuritiesSettlementTransactionGenerationNotificationV02`, `SecuritiesSettlementTransactionGenerationNotificationV03`, `SecuritiesSettlementTransactionGenerationNotificationV04`, `SecuritiesSettlementTransactionGenerationNotificationV05`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionReversalAdviceV01`, `SecuritiesSettlementTransactionReversalAdviceV02`, `SecuritiesSettlementTransactionReversalAdviceV03`, `SecuritiesSettlementTransactionReversalAdviceV04`, `SecuritiesTradeDetails17`, `SecuritiesTradeDetails19`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails24`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails4`, `SecuritiesTradeDetails7`, `TransactionDetails10`, `TransactionDetails22`, `TransactionDetails24`, `TransactionDetails25`, `TransactionDetails26`, `TransactionDetails28`, `TransactionDetails29`, `TransactionDetails30`, `TransactionDetails36`, `TransactionDetails37`, `TransactionDetails39`, `TransactionDetails4`, `TransactionDetails40`, `TransactionDetails45`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails56`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails61`, `TransactionDetails62`, `TransactionDetails63`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails70`, `TransactionDetails8`
+
+## CoexistenceCharacterSetXRule (183)
+
+> During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
+
+Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+
+Types: `CorporateActionCancellationAdviceV01`, `CorporateActionCancellationAdviceV02`, `CorporateActionCancellationAdviceV03`, `CorporateActionCancellationAdviceV04`, `CorporateActionCancellationAdviceV05`, `CorporateActionEventProcessingStatusAdviceV01`, `CorporateActionEventProcessingStatusAdviceV02`, `CorporateActionEventProcessingStatusAdviceV03`, `CorporateActionEventProcessingStatusAdviceV04`, `CorporateActionInstructionCancellationRequestStatusAdviceV01`, `CorporateActionInstructionCancellationRequestStatusAdviceV02`, `CorporateActionInstructionCancellationRequestStatusAdviceV03`, `CorporateActionInstructionCancellationRequestStatusAdviceV04`, `CorporateActionInstructionCancellationRequestStatusAdviceV05`, `CorporateActionInstructionCancellationRequestV01`, `CorporateActionInstructionCancellationRequestV02`, `CorporateActionInstructionCancellationRequestV03`, `CorporateActionInstructionCancellationRequestV04`, `CorporateActionInstructionCancellationRequestV05`, `CorporateActionInstructionStatementReportV01`, `CorporateActionInstructionStatementReportV02`, `CorporateActionInstructionStatementReportV03`, `CorporateActionInstructionStatementReportV04`, `CorporateActionInstructionStatusAdviceV01`, `CorporateActionInstructionStatusAdviceV02`, `CorporateActionInstructionStatusAdviceV03`, `CorporateActionInstructionStatusAdviceV04`, `CorporateActionInstructionStatusAdviceV05`, `CorporateActionInstructionStatusAdviceV06`, `CorporateActionInstructionV01`, `CorporateActionInstructionV02`, `CorporateActionInstructionV03`, `CorporateActionInstructionV04`, `CorporateActionInstructionV05`, `CorporateActionMovementConfirmationV01`, `CorporateActionMovementConfirmationV02`, `CorporateActionMovementConfirmationV03`, `CorporateActionMovementConfirmationV04`, `CorporateActionMovementConfirmationV05`, `CorporateActionMovementConfirmationV06`, `CorporateActionMovementPreliminaryAdviceV01`, `CorporateActionMovementPreliminaryAdviceV02`, `CorporateActionMovementPreliminaryAdviceV03`, `CorporateActionMovementPreliminaryAdviceV04`, `CorporateActionMovementPreliminaryAdviceV05`, `CorporateActionMovementPreliminaryAdviceV06`, `CorporateActionMovementReversalAdviceV01`, `CorporateActionMovementReversalAdviceV02`, `CorporateActionMovementReversalAdviceV03`, `CorporateActionMovementReversalAdviceV04`, `CorporateActionMovementReversalAdviceV05`, `CorporateActionMovementReversalAdviceV06`, `IntraPositionMovementConfirmationV01`, `IntraPositionMovementConfirmationV02`, `IntraPositionMovementConfirmationV03`, `IntraPositionMovementConfirmationV04`, `IntraPositionMovementInstructionV01`, `IntraPositionMovementInstructionV02`, `IntraPositionMovementInstructionV03`, `IntraPositionMovementPostingReportV01`, `IntraPositionMovementPostingReportV02`, `IntraPositionMovementPostingReportV03`, `IntraPositionMovementPostingReportV04`, `IntraPositionMovementStatusAdviceV01`, `IntraPositionMovementStatusAdviceV02`, `IntraPositionMovementStatusAdviceV03`, `PortfolioTransferNotificationV01`, `PortfolioTransferNotificationV02`, `PortfolioTransferNotificationV03`, `SecuritiesBalanceAccountingReportV03`, `SecuritiesBalanceAccountingReportV04`, `SecuritiesBalanceAccountingReportV05`, `SecuritiesBalanceAccountingReportV06`, `SecuritiesBalanceAccountingReportV07`, `SecuritiesBalanceAccountingReportV08`, `SecuritiesBalanceCustodyReportV03`, `SecuritiesBalanceCustodyReportV04`, `SecuritiesBalanceCustodyReportV05`, `SecuritiesBalanceCustodyReportV06`, `SecuritiesBalanceCustodyReportV07`, `SecuritiesBalanceCustodyReportV08`, `SecuritiesFinancingConfirmationV01`, `SecuritiesFinancingConfirmationV02`, `SecuritiesFinancingConfirmationV03`, `SecuritiesFinancingConfirmationV04`, `SecuritiesFinancingConfirmationV05`, `SecuritiesFinancingInstructionV01`, `SecuritiesFinancingInstructionV02`, `SecuritiesFinancingInstructionV03`, `SecuritiesFinancingInstructionV04`, `SecuritiesFinancingInstructionV05`, `SecuritiesFinancingModificationInstructionV01`, `SecuritiesFinancingModificationInstructionV02`, `SecuritiesFinancingModificationInstructionV03`, `SecuritiesFinancingModificationInstructionV04`, `SecuritiesFinancingStatusAdviceV01`, `SecuritiesFinancingStatusAdviceV02`, `SecuritiesFinancingStatusAdviceV03`, `SecuritiesFinancingStatusAdviceV04`, `SecuritiesFinancingStatusAdviceV05`, `SecuritiesMessageCancellationAdviceV01`, `SecuritiesMessageCancellationAdviceV02`, `SecuritiesMessageCancellationAdviceV03`, `SecuritiesMessageCancellationAdviceV04`, `SecuritiesSettlementAllegementRemovalAdviceV01`, `SecuritiesSettlementAllegementRemovalAdviceV02`, `SecuritiesSettlementAllegementRemovalAdviceV03`, `SecuritiesSettlementConditionModificationStatusAdviceV01`, `SecuritiesSettlementConditionModificationStatusAdviceV02`, `SecuritiesSettlementConditionModificationStatusAdviceV03`, `SecuritiesSettlementConditionModificationStatusAdviceV04`, `SecuritiesSettlementConditionModificationStatusAdviceV05`, `SecuritiesSettlementConditionModificationStatusAdviceV06`, `SecuritiesSettlementConditionsModificationRequestV01`, `SecuritiesSettlementConditionsModificationRequestV02`, `SecuritiesSettlementConditionsModificationRequestV03`, `SecuritiesSettlementConditionsModificationRequestV04`, `SecuritiesSettlementConditionsModificationRequestV05`, `SecuritiesSettlementTransactionAllegementNotificationV01`, `SecuritiesSettlementTransactionAllegementNotificationV02`, `SecuritiesSettlementTransactionAllegementNotificationV03`, `SecuritiesSettlementTransactionAllegementNotificationV04`, `SecuritiesSettlementTransactionAllegementReportV01`, `SecuritiesSettlementTransactionAllegementReportV02`, `SecuritiesSettlementTransactionAllegementReportV03`, `SecuritiesSettlementTransactionAllegementReportV04`, `SecuritiesSettlementTransactionAuditTrailReportV01`, `SecuritiesSettlementTransactionAuditTrailReportV02`, `SecuritiesSettlementTransactionConfirmationV01`, `SecuritiesSettlementTransactionConfirmationV02`, `SecuritiesSettlementTransactionConfirmationV03`, `SecuritiesSettlementTransactionConfirmationV04`, `SecuritiesSettlementTransactionConfirmationV05`, `SecuritiesSettlementTransactionGenerationNotificationV01`, `SecuritiesSettlementTransactionGenerationNotificationV02`, `SecuritiesSettlementTransactionGenerationNotificationV03`, `SecuritiesSettlementTransactionGenerationNotificationV04`, `SecuritiesSettlementTransactionGenerationNotificationV05`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionReversalAdviceV01`, `SecuritiesSettlementTransactionReversalAdviceV02`, `SecuritiesSettlementTransactionReversalAdviceV03`, `SecuritiesSettlementTransactionReversalAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV01`, `SecuritiesSettlementTransactionStatusAdviceV02`, `SecuritiesSettlementTransactionStatusAdviceV03`, `SecuritiesSettlementTransactionStatusAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV05`, `SecuritiesSettlementTransactionStatusAdviceV06`, `SecuritiesStatementQueryV01`, `SecuritiesStatementQueryV02`, `SecuritiesStatementQueryV03`, `SecuritiesStatementQueryV04`, `SecuritiesStatementQueryV05`, `SecuritiesStatusOrStatementQueryStatusAdviceV01`, `SecuritiesStatusOrStatementQueryStatusAdviceV02`, `SecuritiesStatusOrStatementQueryStatusAdviceV03`, `SecuritiesTransactionCancellationRequestStatusAdviceV01`, `SecuritiesTransactionCancellationRequestStatusAdviceV02`, `SecuritiesTransactionCancellationRequestStatusAdviceV03`, `SecuritiesTransactionCancellationRequestStatusAdviceV04`, `SecuritiesTransactionCancellationRequestV01`, `SecuritiesTransactionCancellationRequestV02`, `SecuritiesTransactionCancellationRequestV03`, `SecuritiesTransactionCancellationRequestV04`, `SecuritiesTransactionPendingReportV01`, `SecuritiesTransactionPendingReportV02`, `SecuritiesTransactionPendingReportV03`, `SecuritiesTransactionPendingReportV04`, `SecuritiesTransactionPendingReportV05`, `SecuritiesTransactionPendingReportV06`, `SecuritiesTransactionPostingReportV01`, `SecuritiesTransactionPostingReportV02`, `SecuritiesTransactionPostingReportV03`, `SecuritiesTransactionPostingReportV04`, `SecuritiesTransactionPostingReportV05`, `SecuritiesTransactionStatusQueryV01`, `SecuritiesTransactionStatusQueryV02`, `SecuritiesTransactionStatusQueryV03`
+
+## CoexistenceQuantityRule (166)
+
+> During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
+
+Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+
+Types: `AdditionalBalanceInformation11`, `AdditionalBalanceInformation5`, `AdditionalBalanceInformation6`, `AdditionalBalanceInformation9`, `AdditionalInformation3`, `AdditionalInformation7`, `AdditionalInformation9`, `AmountAndQuantityRatio2`, `AmountPricePerFinancialInstrumentQuantity3`, `Balance1`, `Balance4`, `CorporateAction10`, `CorporateAction12`, `CorporateAction3`, `CorporateAction5`, `CorporateAction7`, `CorporateActionOption10`, `CorporateActionOption100`, `CorporateActionOption101`, `CorporateActionOption103`, `CorporateActionOption19`, `CorporateActionOption20`, `CorporateActionOption25`, `CorporateActionOption3`, `CorporateActionOption35`, `CorporateActionOption36`, `CorporateActionOption38`, `CorporateActionOption5`, `CorporateActionOption51`, `CorporateActionOption52`, `CorporateActionOption57`, `CorporateActionQuantity1`, `CorporateActionQuantity3`, `CorporateActionQuantity5`, `FinancialInstrumentAttributes15`, `FinancialInstrumentAttributes16`, `FinancialInstrumentAttributes17`, `FinancialInstrumentAttributes18`, `FinancialInstrumentAttributes19`, `FinancialInstrumentAttributes20`, `FinancialInstrumentAttributes21`, `FinancialInstrumentAttributes3`, `FinancialInstrumentAttributes32`, `FinancialInstrumentAttributes33`, `FinancialInstrumentAttributes34`, `FinancialInstrumentAttributes35`, `FinancialInstrumentAttributes36`, `FinancialInstrumentAttributes4`, `FinancialInstrumentAttributes43`, `FinancialInstrumentAttributes46`, `FinancialInstrumentAttributes48`, `FinancialInstrumentAttributes49`, `FinancialInstrumentAttributes5`, `FinancialInstrumentAttributes50`, `FinancialInstrumentAttributes6`, `FinancialInstrumentAttributes7`, `FinancialInstrumentAttributes8`, `IntraPositionDetails1`, `IntraPositionDetails11`, `IntraPositionDetails12`, `IntraPositionDetails19`, `IntraPositionDetails2`, `IntraPositionDetails21`, `IntraPositionDetails22`, `IntraPositionDetails27`, `IntraPositionDetails4`, `IntraPositionDetails9`, `IntraPositionMovementDetails1`, `IntraPositionMovementDetails5`, `IntraPositionMovementDetails7`, `IntraPositionMovementDetails9`, `Linkages1`, `Linkages17`, `Linkages7`, `Linkages9`, `ProprietaryQuantity2`, `ProprietaryQuantity3`, `Quantity5`, `Quantity7`, `QuantityAndAccount1`, `QuantityAndAccount13`, `QuantityAndAccount14`, `QuantityAndAccount15`, `QuantityAndAccount16`, `QuantityAndAccount17`, `QuantityAndAccount18`, `QuantityAndAccount2`, `QuantityAndAccount25`, `QuantityAndAccount26`, `QuantityAndAccount27`, `QuantityAndAccount28`, `QuantityAndAccount29`, `QuantityAndAccount3`, `QuantityAndAccount30`, `QuantityAndAccount6`, `QuantityAndAccount7`, `QuantityAndAccount8`, `QuantityBreakdown12`, `QuantityBreakdown13`, `QuantityBreakdown14`, `QuantityBreakdown15`, `QuantityBreakdown16`, `QuantityBreakdown23`, `QuantityBreakdown24`, `QuantityBreakdown3`, `QuantityBreakdown4`, `QuantityBreakdown5`, `QuantityBreakdown9`, `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactionDetails2`, `SecuritiesFinancingTransactionDetails21`, `SecuritiesFinancingTransactionDetails24`, `SecuritiesFinancingTransactionDetails8`, `SecuritiesOption1`, `SecuritiesOption13`, `SecuritiesOption14`, `SecuritiesOption15`, `SecuritiesOption18`, `SecuritiesOption19`, `SecuritiesOption2`, `SecuritiesOption23`, `SecuritiesOption24`, `SecuritiesOption25`, `SecuritiesOption26`, `SecuritiesOption27`, `SecuritiesOption3`, `SecuritiesOption33`, `SecuritiesOption35`, `SecuritiesOption38`, `SecuritiesOption4`, `SecuritiesOption40`, `SecuritiesOption42`, `SecuritiesOption5`, `SecuritiesOption6`, `SignedQuantityFormat1`, `SignedQuantityFormat2`, `SubBalanceInformation11`, `SubBalanceInformation5`, `SubBalanceInformation6`, `SubBalanceInformation9`, `TransactionDetails10`, `TransactionDetails22`, `TransactionDetails24`, `TransactionDetails25`, `TransactionDetails26`, `TransactionDetails28`, `TransactionDetails29`, `TransactionDetails30`, `TransactionDetails36`, `TransactionDetails37`, `TransactionDetails39`, `TransactionDetails4`, `TransactionDetails40`, `TransactionDetails45`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails56`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails61`, `TransactionDetails62`, `TransactionDetails63`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails70`, `TransactionDetails8`
+
 ## SettlementDetailsRule (150)
 
 > If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer.
@@ -30,22 +54,6 @@ Types: `BankToCustomerAccountReportV04`, `BankToCustomerAccountReportV05`, `Bank
 Not checked because the conditions of use must be pre-agreed between account owner and account servicer: a bilateral agreement, not in the data
 
 Types: `SettlementDetails1`, `SettlementDetails10`, `SettlementDetails100`, `SettlementDetails101`, `SettlementDetails103`, `SettlementDetails104`, `SettlementDetails105`, `SettlementDetails106`, `SettlementDetails107`, `SettlementDetails108`, `SettlementDetails110`, `SettlementDetails111`, `SettlementDetails112`, `SettlementDetails115`, `SettlementDetails116`, `SettlementDetails117`, `SettlementDetails119`, `SettlementDetails120`, `SettlementDetails121`, `SettlementDetails125`, `SettlementDetails126`, `SettlementDetails127`, `SettlementDetails128`, `SettlementDetails130`, `SettlementDetails131`, `SettlementDetails132`, `SettlementDetails133`, `SettlementDetails134`, `SettlementDetails137`, `SettlementDetails139`, `SettlementDetails141`, `SettlementDetails142`, `SettlementDetails143`, `SettlementDetails144`, `SettlementDetails145`, `SettlementDetails147`, `SettlementDetails148`, `SettlementDetails149`, `SettlementDetails150`, `SettlementDetails151`, `SettlementDetails152`, `SettlementDetails153`, `SettlementDetails155`, `SettlementDetails156`, `SettlementDetails157`, `SettlementDetails160`, `SettlementDetails161`, `SettlementDetails162`, `SettlementDetails163`, `SettlementDetails164`, `SettlementDetails166`, `SettlementDetails167`, `SettlementDetails168`, `SettlementDetails170`, `SettlementDetails171`, `SettlementDetails172`, `SettlementDetails173`, `SettlementDetails174`, `SettlementDetails176`, `SettlementDetails177`, `SettlementDetails178`, `SettlementDetails180`, `SettlementDetails181`, `SettlementDetails184`, `SettlementDetails185`, `SettlementDetails186`, `SettlementDetails187`, `SettlementDetails188`, `SettlementDetails190`, `SettlementDetails191`, `SettlementDetails192`, `SettlementDetails194`, `SettlementDetails196`, `SettlementDetails197`, `SettlementDetails198`, `SettlementDetails199`, `SettlementDetails2`, `SettlementDetails201`, `SettlementDetails202`, `SettlementDetails203`, `SettlementDetails204`, `SettlementDetails207`, `SettlementDetails209`, `SettlementDetails210`, `SettlementDetails211`, `SettlementDetails212`, `SettlementDetails213`, `SettlementDetails214`, `SettlementDetails215`, `SettlementDetails216`, `SettlementDetails217`, `SettlementDetails219`, `SettlementDetails22`, `SettlementDetails220`, `SettlementDetails221`, `SettlementDetails222`, `SettlementDetails223`, `SettlementDetails224`, `SettlementDetails225`, `SettlementDetails226`, `SettlementDetails227`, `SettlementDetails228`, `SettlementDetails23`, `SettlementDetails231`, `SettlementDetails232`, `SettlementDetails234`, `SettlementDetails235`, `SettlementDetails236`, `SettlementDetails24`, `SettlementDetails25`, `SettlementDetails26`, `SettlementDetails27`, `SettlementDetails28`, `SettlementDetails29`, `SettlementDetails3`, `SettlementDetails30`, `SettlementDetails31`, `SettlementDetails4`, `SettlementDetails42`, `SettlementDetails43`, `SettlementDetails44`, `SettlementDetails45`, `SettlementDetails47`, `SettlementDetails48`, `SettlementDetails49`, `SettlementDetails5`, `SettlementDetails6`, `SettlementDetails60`, `SettlementDetails61`, `SettlementDetails62`, `SettlementDetails67`, `SettlementDetails69`, `SettlementDetails7`, `SettlementDetails70`, `SettlementDetails71`, `SettlementDetails72`, `SettlementDetails73`, `SettlementDetails74`, `SettlementDetails75`, `SettlementDetails8`, `SettlementDetails9`, `SettlementDetails90`, `SettlementDetails91`, `SettlementDetails92`, `SettlementDetails93`, `SettlementDetails95`, `SettlementDetails96`, `SettlementDetails97`, `SettlementDetails98`, `SettlementDetails99`
-
-## CoexistenceCharacterSetXRule (131)
-
-> During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
-
-Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-
-Types: `IntraPositionMovementConfirmationV01`, `IntraPositionMovementConfirmationV02`, `IntraPositionMovementConfirmationV03`, `IntraPositionMovementConfirmationV04`, `IntraPositionMovementInstructionV01`, `IntraPositionMovementInstructionV02`, `IntraPositionMovementInstructionV03`, `IntraPositionMovementPostingReportV01`, `IntraPositionMovementPostingReportV02`, `IntraPositionMovementPostingReportV03`, `IntraPositionMovementPostingReportV04`, `IntraPositionMovementStatusAdviceV01`, `IntraPositionMovementStatusAdviceV02`, `IntraPositionMovementStatusAdviceV03`, `PortfolioTransferNotificationV01`, `PortfolioTransferNotificationV02`, `PortfolioTransferNotificationV03`, `SecuritiesBalanceAccountingReportV03`, `SecuritiesBalanceAccountingReportV04`, `SecuritiesBalanceAccountingReportV05`, `SecuritiesBalanceAccountingReportV06`, `SecuritiesBalanceAccountingReportV07`, `SecuritiesBalanceAccountingReportV08`, `SecuritiesBalanceCustodyReportV03`, `SecuritiesBalanceCustodyReportV04`, `SecuritiesBalanceCustodyReportV05`, `SecuritiesBalanceCustodyReportV06`, `SecuritiesBalanceCustodyReportV07`, `SecuritiesBalanceCustodyReportV08`, `SecuritiesFinancingConfirmationV01`, `SecuritiesFinancingConfirmationV02`, `SecuritiesFinancingConfirmationV03`, `SecuritiesFinancingConfirmationV04`, `SecuritiesFinancingConfirmationV05`, `SecuritiesFinancingInstructionV01`, `SecuritiesFinancingInstructionV02`, `SecuritiesFinancingInstructionV03`, `SecuritiesFinancingInstructionV04`, `SecuritiesFinancingInstructionV05`, `SecuritiesFinancingModificationInstructionV01`, `SecuritiesFinancingModificationInstructionV02`, `SecuritiesFinancingModificationInstructionV03`, `SecuritiesFinancingModificationInstructionV04`, `SecuritiesFinancingStatusAdviceV01`, `SecuritiesFinancingStatusAdviceV02`, `SecuritiesFinancingStatusAdviceV03`, `SecuritiesFinancingStatusAdviceV04`, `SecuritiesFinancingStatusAdviceV05`, `SecuritiesMessageCancellationAdviceV01`, `SecuritiesMessageCancellationAdviceV02`, `SecuritiesMessageCancellationAdviceV03`, `SecuritiesMessageCancellationAdviceV04`, `SecuritiesSettlementAllegementRemovalAdviceV01`, `SecuritiesSettlementAllegementRemovalAdviceV02`, `SecuritiesSettlementAllegementRemovalAdviceV03`, `SecuritiesSettlementConditionModificationStatusAdviceV01`, `SecuritiesSettlementConditionModificationStatusAdviceV02`, `SecuritiesSettlementConditionModificationStatusAdviceV03`, `SecuritiesSettlementConditionModificationStatusAdviceV04`, `SecuritiesSettlementConditionModificationStatusAdviceV05`, `SecuritiesSettlementConditionModificationStatusAdviceV06`, `SecuritiesSettlementConditionsModificationRequestV01`, `SecuritiesSettlementConditionsModificationRequestV02`, `SecuritiesSettlementConditionsModificationRequestV03`, `SecuritiesSettlementConditionsModificationRequestV04`, `SecuritiesSettlementConditionsModificationRequestV05`, `SecuritiesSettlementTransactionAllegementNotificationV01`, `SecuritiesSettlementTransactionAllegementNotificationV02`, `SecuritiesSettlementTransactionAllegementNotificationV03`, `SecuritiesSettlementTransactionAllegementNotificationV04`, `SecuritiesSettlementTransactionAllegementReportV01`, `SecuritiesSettlementTransactionAllegementReportV02`, `SecuritiesSettlementTransactionAllegementReportV03`, `SecuritiesSettlementTransactionAllegementReportV04`, `SecuritiesSettlementTransactionAuditTrailReportV01`, `SecuritiesSettlementTransactionAuditTrailReportV02`, `SecuritiesSettlementTransactionConfirmationV01`, `SecuritiesSettlementTransactionConfirmationV02`, `SecuritiesSettlementTransactionConfirmationV03`, `SecuritiesSettlementTransactionConfirmationV04`, `SecuritiesSettlementTransactionConfirmationV05`, `SecuritiesSettlementTransactionGenerationNotificationV01`, `SecuritiesSettlementTransactionGenerationNotificationV02`, `SecuritiesSettlementTransactionGenerationNotificationV03`, `SecuritiesSettlementTransactionGenerationNotificationV04`, `SecuritiesSettlementTransactionGenerationNotificationV05`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionReversalAdviceV01`, `SecuritiesSettlementTransactionReversalAdviceV02`, `SecuritiesSettlementTransactionReversalAdviceV03`, `SecuritiesSettlementTransactionReversalAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV01`, `SecuritiesSettlementTransactionStatusAdviceV02`, `SecuritiesSettlementTransactionStatusAdviceV03`, `SecuritiesSettlementTransactionStatusAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV05`, `SecuritiesSettlementTransactionStatusAdviceV06`, `SecuritiesStatementQueryV01`, `SecuritiesStatementQueryV02`, `SecuritiesStatementQueryV03`, `SecuritiesStatementQueryV04`, `SecuritiesStatementQueryV05`, `SecuritiesStatusOrStatementQueryStatusAdviceV01`, `SecuritiesStatusOrStatementQueryStatusAdviceV02`, `SecuritiesStatusOrStatementQueryStatusAdviceV03`, `SecuritiesTransactionCancellationRequestStatusAdviceV01`, `SecuritiesTransactionCancellationRequestStatusAdviceV02`, `SecuritiesTransactionCancellationRequestStatusAdviceV03`, `SecuritiesTransactionCancellationRequestStatusAdviceV04`, `SecuritiesTransactionCancellationRequestV01`, `SecuritiesTransactionCancellationRequestV02`, `SecuritiesTransactionCancellationRequestV03`, `SecuritiesTransactionCancellationRequestV04`, `SecuritiesTransactionPendingReportV01`, `SecuritiesTransactionPendingReportV02`, `SecuritiesTransactionPendingReportV03`, `SecuritiesTransactionPendingReportV04`, `SecuritiesTransactionPendingReportV05`, `SecuritiesTransactionPendingReportV06`, `SecuritiesTransactionPostingReportV01`, `SecuritiesTransactionPostingReportV02`, `SecuritiesTransactionPostingReportV03`, `SecuritiesTransactionPostingReportV04`, `SecuritiesTransactionPostingReportV05`, `SecuritiesTransactionStatusQueryV01`, `SecuritiesTransactionStatusQueryV02`, `SecuritiesTransactionStatusQueryV03`
-
-## CoexistenceAmountRule (130)
-
-> During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
-
-Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-
-Types: `AggregateBalanceInformation12`, `AggregateBalanceInformation13`, `AggregateBalanceInformation16`, `AggregateBalanceInformation17`, `AggregateBalanceInformation21`, `AggregateBalanceInformation22`, `AggregateBalanceInformation25`, `AggregateBalanceInformation26`, `AggregateBalanceInformation8`, `AggregateBalanceInformation9`, `AggregateBalancePerSafekeepingPlace11`, `AggregateBalancePerSafekeepingPlace12`, `AggregateBalancePerSafekeepingPlace15`, `AggregateBalancePerSafekeepingPlace16`, `AggregateBalancePerSafekeepingPlace20`, `AggregateBalancePerSafekeepingPlace21`, `AggregateBalancePerSafekeepingPlace24`, `AggregateBalancePerSafekeepingPlace25`, `AggregateBalancePerSafekeepingPlace7`, `AggregateBalancePerSafekeepingPlace8`, `AmountAndDirection10`, `AmountAndDirection2`, `AmountAndDirection22`, `AmountAndDirection23`, `AmountAndDirection32`, `AmountAndDirection36`, `AmountAndDirection37`, `AmountAndDirection4`, `AmountAndDirection7`, `AmountAndDirection8`, `AmountAndDirection9`, `ForeignExchangeTerms11`, `OtherAmounts12`, `OtherAmounts14`, `OtherAmounts15`, `OtherAmounts17`, `OtherAmounts18`, `OtherAmounts2`, `OtherAmounts3`, `OtherAmounts4`, `OtherAmounts8`, `OtherAmounts9`, `QuantityAndAccount15`, `QuantityAndAccount18`, `QuantityAndAccount2`, `QuantityAndAccount28`, `QuantityAndAccount6`, `QuantityBreakdown14`, `QuantityBreakdown24`, `QuantityBreakdown4`, `SecuritiesFinancingConfirmationV01`, `SecuritiesFinancingConfirmationV02`, `SecuritiesFinancingConfirmationV03`, `SecuritiesFinancingConfirmationV04`, `SecuritiesFinancingConfirmationV05`, `SecuritiesFinancingInstructionV01`, `SecuritiesFinancingInstructionV02`, `SecuritiesFinancingInstructionV03`, `SecuritiesFinancingInstructionV04`, `SecuritiesFinancingInstructionV05`, `SecuritiesFinancingModificationInstructionV01`, `SecuritiesFinancingModificationInstructionV02`, `SecuritiesFinancingModificationInstructionV03`, `SecuritiesFinancingModificationInstructionV04`, `SecuritiesFinancingTransactionDetails1`, `SecuritiesFinancingTransactionDetails11`, `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactionDetails19`, `SecuritiesFinancingTransactionDetails2`, `SecuritiesFinancingTransactionDetails21`, `SecuritiesFinancingTransactionDetails24`, `SecuritiesFinancingTransactionDetails3`, `SecuritiesFinancingTransactionDetails7`, `SecuritiesFinancingTransactionDetails8`, `SecuritiesSettlementTransactionAllegementNotificationV01`, `SecuritiesSettlementTransactionAllegementNotificationV02`, `SecuritiesSettlementTransactionAllegementNotificationV03`, `SecuritiesSettlementTransactionAllegementNotificationV04`, `SecuritiesSettlementTransactionConfirmationV01`, `SecuritiesSettlementTransactionConfirmationV02`, `SecuritiesSettlementTransactionConfirmationV03`, `SecuritiesSettlementTransactionConfirmationV04`, `SecuritiesSettlementTransactionConfirmationV05`, `SecuritiesSettlementTransactionGenerationNotificationV01`, `SecuritiesSettlementTransactionGenerationNotificationV02`, `SecuritiesSettlementTransactionGenerationNotificationV03`, `SecuritiesSettlementTransactionGenerationNotificationV04`, `SecuritiesSettlementTransactionGenerationNotificationV05`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionReversalAdviceV01`, `SecuritiesSettlementTransactionReversalAdviceV02`, `SecuritiesSettlementTransactionReversalAdviceV03`, `SecuritiesSettlementTransactionReversalAdviceV04`, `SecuritiesTradeDetails17`, `SecuritiesTradeDetails19`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails24`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails4`, `SecuritiesTradeDetails7`, `TransactionDetails10`, `TransactionDetails22`, `TransactionDetails24`, `TransactionDetails25`, `TransactionDetails26`, `TransactionDetails28`, `TransactionDetails29`, `TransactionDetails30`, `TransactionDetails36`, `TransactionDetails37`, `TransactionDetails39`, `TransactionDetails4`, `TransactionDetails40`, `TransactionDetails45`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails56`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails61`, `TransactionDetails62`, `TransactionDetails63`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails70`, `TransactionDetails8`
 
 ## NoAccountOwnerTransactionIdentificationRule (111)
 
@@ -55,13 +63,21 @@ Not checked because whether a reference is available to the sender is not in the
 
 Types: `IntraBalanceMovement5`, `IntraBalanceMovement7`, `IntraBalancePending6`, `IntraBalancePosting6`, `IntraPositionMovement10`, `IntraPositionPending12`, `SettlementTypeAndIdentification1`, `SettlementTypeAndIdentification10`, `SettlementTypeAndIdentification15`, `SettlementTypeAndIdentification19`, `SettlementTypeAndIdentification24`, `SettlementTypeAndIdentification27`, `SettlementTypeAndIdentification28`, `SettlementTypeAndIdentification29`, `SettlementTypeAndIdentification9`, `Transaction108`, `Transaction109`, `Transaction110`, `Transaction111`, `Transaction112`, `Transaction113`, `Transaction114`, `Transaction115`, `Transaction116`, `Transaction117`, `Transaction118`, `Transaction119`, `Transaction12`, `Transaction121`, `Transaction122`, `Transaction123`, `Transaction125`, `Transaction126`, `Transaction127`, `Transaction13`, `Transaction14`, `Transaction161`, `Transaction162`, `Transaction163`, `Transaction164`, `Transaction165`, `Transaction166`, `Transaction167`, `Transaction169`, `Transaction18`, `Transaction19`, `Transaction20`, `Transaction27`, `Transaction28`, `Transaction29`, `Transaction34`, `Transaction35`, `Transaction36`, `Transaction40`, `Transaction41`, `Transaction45`, `Transaction46`, `Transaction47`, `Transaction48`, `Transaction49`, `Transaction50`, `Transaction52`, `Transaction53`, `Transaction54`, `Transaction55`, `Transaction56`, `Transaction57`, `Transaction6`, `Transaction60`, `Transaction61`, `Transaction62`, `Transaction63`, `Transaction64`, `Transaction65`, `Transaction67`, `Transaction68`, `Transaction69`, `Transaction7`, `Transaction70`, `Transaction71`, `Transaction72`, `Transaction8`, `TransactionIdentifications1`, `TransactionIdentifications10`, `TransactionIdentifications11`, `TransactionIdentifications15`, `TransactionIdentifications16`, `TransactionIdentifications17`, `TransactionIdentifications18`, `TransactionIdentifications2`, `TransactionIdentifications24`, `TransactionIdentifications29`, `TransactionIdentifications3`, `TransactionIdentifications30`, `TransactionIdentifications31`, `TransactionIdentifications32`, `TransactionIdentifications34`, `TransactionIdentifications35`, `TransactionIdentifications38`, `TransactionIdentifications39`, `TransactionIdentifications4`, `TransactionIdentifications47`, `TransactionIdentifications48`, `TransactionIdentifications49`, `TransactionIdentifications50`, `TransactionIdentifications52`, `TransactionIdentifications53`, `TransactionIdentifications54`, `TransactionIdentifications55`, `TransactionIdentifications56`, `TransactionIdentifications9`
 
-## CoexistenceQuantityRule (100)
+## OfficialCorporateActionEventReference (106)
 
-> During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
+> The Securities Market Practice Group (SMPG) has published market practice recommendations on the structure and usage of the Official Corporate Action Event Reference (COAF). Those recommendations are available in the SMPG Global Market Practices Part 1 document on www.smpg.info.
 
-Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+Not checked because a recommendation: points to market practice documents of the SMPG; it states no check on the data
 
-Types: `AdditionalBalanceInformation11`, `AdditionalBalanceInformation5`, `AdditionalBalanceInformation6`, `AdditionalBalanceInformation9`, `AdditionalInformation3`, `AdditionalInformation7`, `AdditionalInformation9`, `Balance1`, `Balance4`, `FinancialInstrumentAttributes15`, `FinancialInstrumentAttributes20`, `FinancialInstrumentAttributes21`, `FinancialInstrumentAttributes35`, `FinancialInstrumentAttributes36`, `FinancialInstrumentAttributes4`, `FinancialInstrumentAttributes8`, `IntraPositionDetails1`, `IntraPositionDetails11`, `IntraPositionDetails12`, `IntraPositionDetails19`, `IntraPositionDetails2`, `IntraPositionDetails21`, `IntraPositionDetails22`, `IntraPositionDetails27`, `IntraPositionDetails4`, `IntraPositionDetails9`, `IntraPositionMovementDetails1`, `IntraPositionMovementDetails5`, `IntraPositionMovementDetails7`, `IntraPositionMovementDetails9`, `Linkages1`, `Linkages17`, `Linkages7`, `Linkages9`, `Quantity5`, `Quantity7`, `QuantityAndAccount1`, `QuantityAndAccount13`, `QuantityAndAccount14`, `QuantityAndAccount15`, `QuantityAndAccount16`, `QuantityAndAccount17`, `QuantityAndAccount18`, `QuantityAndAccount2`, `QuantityAndAccount25`, `QuantityAndAccount26`, `QuantityAndAccount27`, `QuantityAndAccount28`, `QuantityAndAccount29`, `QuantityAndAccount3`, `QuantityAndAccount30`, `QuantityAndAccount6`, `QuantityAndAccount7`, `QuantityAndAccount8`, `QuantityBreakdown12`, `QuantityBreakdown13`, `QuantityBreakdown14`, `QuantityBreakdown15`, `QuantityBreakdown16`, `QuantityBreakdown23`, `QuantityBreakdown24`, `QuantityBreakdown3`, `QuantityBreakdown4`, `QuantityBreakdown5`, `QuantityBreakdown9`, `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactionDetails2`, `SecuritiesFinancingTransactionDetails21`, `SecuritiesFinancingTransactionDetails24`, `SecuritiesFinancingTransactionDetails8`, `SubBalanceInformation11`, `SubBalanceInformation5`, `SubBalanceInformation6`, `SubBalanceInformation9`, `TransactionDetails10`, `TransactionDetails22`, `TransactionDetails24`, `TransactionDetails25`, `TransactionDetails26`, `TransactionDetails28`, `TransactionDetails29`, `TransactionDetails30`, `TransactionDetails36`, `TransactionDetails37`, `TransactionDetails39`, `TransactionDetails4`, `TransactionDetails40`, `TransactionDetails45`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails56`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails61`, `TransactionDetails62`, `TransactionDetails63`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails70`, `TransactionDetails8`
+Types: `CorporateActionGeneralInformation100`, `CorporateActionGeneralInformation102`, `CorporateActionGeneralInformation103`, `CorporateActionGeneralInformation104`, `CorporateActionGeneralInformation105`, `CorporateActionGeneralInformation106`, `CorporateActionGeneralInformation107`, `CorporateActionGeneralInformation108`, `CorporateActionGeneralInformation109`, `CorporateActionGeneralInformation110`, `CorporateActionGeneralInformation111`, `CorporateActionGeneralInformation112`, `CorporateActionGeneralInformation113`, `CorporateActionGeneralInformation114`, `CorporateActionGeneralInformation115`, `CorporateActionGeneralInformation117`, `CorporateActionGeneralInformation118`, `CorporateActionGeneralInformation120`, `CorporateActionGeneralInformation121`, `CorporateActionGeneralInformation123`, `CorporateActionGeneralInformation124`, `CorporateActionGeneralInformation126`, `CorporateActionGeneralInformation127`, `CorporateActionGeneralInformation128`, `CorporateActionGeneralInformation129`, `CorporateActionGeneralInformation130`, `CorporateActionGeneralInformation131`, `CorporateActionGeneralInformation132`, `CorporateActionGeneralInformation135`, `CorporateActionGeneralInformation137`, `CorporateActionGeneralInformation138`, `CorporateActionGeneralInformation139`, `CorporateActionGeneralInformation140`, `CorporateActionGeneralInformation141`, `CorporateActionGeneralInformation142`, `CorporateActionGeneralInformation143`, `CorporateActionGeneralInformation144`, `CorporateActionGeneralInformation146`, `CorporateActionGeneralInformation148`, `CorporateActionGeneralInformation149`, `CorporateActionGeneralInformation150`, `CorporateActionGeneralInformation151`, `CorporateActionGeneralInformation154`, `CorporateActionGeneralInformation155`, `CorporateActionGeneralInformation156`, `CorporateActionGeneralInformation158`, `CorporateActionGeneralInformation159`, `CorporateActionGeneralInformation161`, `CorporateActionGeneralInformation162`, `CorporateActionGeneralInformation163`, `CorporateActionGeneralInformation164`, `CorporateActionGeneralInformation166`, `CorporateActionGeneralInformation167`, `CorporateActionGeneralInformation168`, `CorporateActionGeneralInformation174`, `CorporateActionGeneralInformation177`, `CorporateActionGeneralInformation178`, `CorporateActionGeneralInformation179`, `CorporateActionGeneralInformation180`, `CorporateActionGeneralInformation182`, `CorporateActionGeneralInformation183`, `CorporateActionGeneralInformation184`, `CorporateActionGeneralInformation185`, `CorporateActionGeneralInformation186`, `CorporateActionGeneralInformation187`, `CorporateActionGeneralInformation188`, `CorporateActionGeneralInformation189`, `CorporateActionGeneralInformation190`, `CorporateActionGeneralInformation191`, `CorporateActionGeneralInformation192`, `CorporateActionGeneralInformation193`, `CorporateActionGeneralInformation197`, `CorporateActionGeneralInformation33`, `CorporateActionGeneralInformation34`, `CorporateActionGeneralInformation35`, `CorporateActionGeneralInformation36`, `CorporateActionGeneralInformation37`, `CorporateActionGeneralInformation38`, `CorporateActionGeneralInformation39`, `CorporateActionGeneralInformation40`, `CorporateActionGeneralInformation49`, `CorporateActionGeneralInformation50`, `CorporateActionGeneralInformation51`, `CorporateActionGeneralInformation52`, `CorporateActionGeneralInformation53`, `CorporateActionGeneralInformation54`, `CorporateActionGeneralInformation55`, `CorporateActionGeneralInformation56`, `CorporateActionGeneralInformation69`, `CorporateActionGeneralInformation70`, `CorporateActionGeneralInformation71`, `CorporateActionGeneralInformation79`, `CorporateActionGeneralInformation84`, `CorporateActionGeneralInformation85`, `CorporateActionGeneralInformation86`, `CorporateActionGeneralInformation87`, `CorporateActionGeneralInformation88`, `CorporateActionGeneralInformation89`, `CorporateActionGeneralInformation90`, `CorporateActionGeneralInformation91`, `CorporateActionGeneralInformation92`, `CorporateActionGeneralInformation93`, `CorporateActionGeneralInformation94`, `CorporateActionGeneralInformation97`, `CorporateActionGeneralInformation98`, `CorporateActionGeneralInformation99`
+
+## AdditionalReasonInforrmationRule (100)
+
+> The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+
+Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
+
+Types: `AcceptedStatusReason1`, `AcceptedStatusReason10`, `AcceptedStatusReason14`, `AcceptedStatusReason3`, `AcceptedStatusReason9`, `CancelledStatusReason11`, `CancelledStatusReason12`, `CancelledStatusReason13`, `CancelledStatusReason14`, `CancelledStatusReason17`, `CancelledStatusReason4`, `CancelledStatusReason6`, `CancelledStatusReason8`, `CorporateActionReversalReason1`, `CorporateActionReversalReason10`, `CorporateActionReversalReason3`, `CorporateActionReversalReason4`, `CorporateActionReversalReason5`, `CorporateActionReversalReason6`, `CorporateActionReversalReason7`, `CorporateActionReversalReason8`, `CorporateActionReversalReason9`, `PendingCancellationStatusReason1`, `PendingCancellationStatusReason11`, `PendingCancellationStatusReason12`, `PendingCancellationStatusReason13`, `PendingCancellationStatusReason16`, `PendingCancellationStatusReason17`, `PendingCancellationStatusReason3`, `PendingCancellationStatusReason5`, `PendingCancellationStatusReason6`, `PendingCancellationStatusReason7`, `PendingCancellationStatusReason8`, `PendingCancellationStatusReason9`, `PendingStatusReason1`, `PendingStatusReason10`, `PendingStatusReason11`, `PendingStatusReason12`, `PendingStatusReason13`, `PendingStatusReason15`, `PendingStatusReason17`, `PendingStatusReason18`, `PendingStatusReason19`, `PendingStatusReason2`, `PendingStatusReason20`, `PendingStatusReason21`, `PendingStatusReason22`, `PendingStatusReason23`, `PendingStatusReason24`, `PendingStatusReason25`, `PendingStatusReason27`, `PendingStatusReason28`, `PendingStatusReason29`, `PendingStatusReason30`, `PendingStatusReason31`, `PendingStatusReason32`, `PendingStatusReason33`, `PendingStatusReason35`, `PendingStatusReason36`, `PendingStatusReason5`, `PendingStatusReason7`, `PendingStatusReason9`, `ProprietaryReason1`, `ProprietaryReason4`, `ProprietaryReason5`, `RejectedStatusReason10`, `RejectedStatusReason13`, `RejectedStatusReason14`, `RejectedStatusReason17`, `RejectedStatusReason18`, `RejectedStatusReason19`, `RejectedStatusReason20`, `RejectedStatusReason21`, `RejectedStatusReason22`, `RejectedStatusReason23`, `RejectedStatusReason24`, `RejectedStatusReason25`, `RejectedStatusReason26`, `RejectedStatusReason29`, `RejectedStatusReason30`, `RejectedStatusReason31`, `RejectedStatusReason32`, `RejectedStatusReason33`, `RejectedStatusReason35`, `RejectedStatusReason36`, `RejectedStatusReason37`, `RejectedStatusReason38`, `RejectedStatusReason39`, `RejectedStatusReason40`, `RejectedStatusReason41`, `RejectedStatusReason43`, `RejectedStatusReason44`, `RejectedStatusReason45`, `RejectedStatusReason52`, `RejectedStatusReason53`, `RejectedStatusReason61`, `RejectedStatusReason64`, `RejectedStatusReason8`, `StatusAndReason10`, `StatusAndReason46`
 
 ## CashClearingSystemRule (99)
 
@@ -70,6 +86,22 @@ Types: `AdditionalBalanceInformation11`, `AdditionalBalanceInformation5`, `Addit
 Not checked because guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data
 
 Types: `SettlementDetails1`, `SettlementDetails10`, `SettlementDetails101`, `SettlementDetails104`, `SettlementDetails105`, `SettlementDetails106`, `SettlementDetails107`, `SettlementDetails108`, `SettlementDetails110`, `SettlementDetails111`, `SettlementDetails112`, `SettlementDetails115`, `SettlementDetails116`, `SettlementDetails117`, `SettlementDetails119`, `SettlementDetails120`, `SettlementDetails121`, `SettlementDetails126`, `SettlementDetails127`, `SettlementDetails128`, `SettlementDetails130`, `SettlementDetails131`, `SettlementDetails132`, `SettlementDetails133`, `SettlementDetails134`, `SettlementDetails137`, `SettlementDetails139`, `SettlementDetails142`, `SettlementDetails143`, `SettlementDetails144`, `SettlementDetails145`, `SettlementDetails147`, `SettlementDetails148`, `SettlementDetails149`, `SettlementDetails150`, `SettlementDetails151`, `SettlementDetails152`, `SettlementDetails153`, `SettlementDetails155`, `SettlementDetails156`, `SettlementDetails157`, `SettlementDetails160`, `SettlementDetails161`, `SettlementDetails162`, `SettlementDetails172`, `SettlementDetails174`, `SettlementDetails184`, `SettlementDetails190`, `SettlementDetails191`, `SettlementDetails197`, `SettlementDetails198`, `SettlementDetails2`, `SettlementDetails22`, `SettlementDetails226`, `SettlementDetails228`, `SettlementDetails23`, `SettlementDetails231`, `SettlementDetails232`, `SettlementDetails235`, `SettlementDetails24`, `SettlementDetails25`, `SettlementDetails26`, `SettlementDetails27`, `SettlementDetails28`, `SettlementDetails29`, `SettlementDetails3`, `SettlementDetails30`, `SettlementDetails31`, `SettlementDetails42`, `SettlementDetails44`, `SettlementDetails45`, `SettlementDetails47`, `SettlementDetails48`, `SettlementDetails49`, `SettlementDetails5`, `SettlementDetails6`, `SettlementDetails60`, `SettlementDetails61`, `SettlementDetails62`, `SettlementDetails67`, `SettlementDetails69`, `SettlementDetails7`, `SettlementDetails70`, `SettlementDetails71`, `SettlementDetails72`, `SettlementDetails73`, `SettlementDetails74`, `SettlementDetails75`, `SettlementDetails8`, `SettlementDetails9`, `SettlementDetails90`, `SettlementDetails91`, `SettlementDetails92`, `SettlementDetails93`, `SettlementDetails95`, `SettlementDetails96`, `SettlementDetails97`, `SettlementDetails98`, `SettlementDetails99`
+
+## ExemptionTypeUsageRule (80)
+
+> The lists of exemption type codes to be used in ExemptionType are provided in the document "ETYP-ITYP Exemption & Income Type Codes" available on the SMPG website at www.smpg.info.
+
+Not checked because the allowed exemption type codes are in a document of the SMPG (ETYP-ITYP Exemption & Income Type Codes), a register that is not in the data of the message
+
+Types: `CashOption100`, `CashOption104`, `CashOption105`, `CashOption107`, `CashOption108`, `CashOption110`, `CashOption111`, `CashOption113`, `CashOption115`, `CashOption116`, `CashOption117`, `CashOption118`, `CashOption56`, `CashOption57`, `CashOption58`, `CashOption60`, `CashOption61`, `CashOption63`, `CashOption64`, `CashOption65`, `CashOption66`, `CashOption67`, `CashOption68`, `CashOption69`, `CashOption70`, `CashOption71`, `CashOption72`, `CashOption73`, `CashOption74`, `CashOption75`, `CashOption77`, `CashOption78`, `CashOption79`, `CashOption80`, `CashOption81`, `CashOption82`, `CashOption83`, `CashOption84`, `CashOption85`, `CashOption87`, `CashOption88`, `CashOption90`, `CashOption93`, `CashOption95`, `CashOption96`, `CashOption97`, `CashOption98`, `SecuritiesOption101`, `SecuritiesOption102`, `SecuritiesOption103`, `SecuritiesOption104`, `SecuritiesOption105`, `SecuritiesOption107`, `SecuritiesOption110`, `SecuritiesOption112`, `SecuritiesOption113`, `SecuritiesOption114`, `SecuritiesOption115`, `SecuritiesOption116`, `SecuritiesOption117`, `SecuritiesOption120`, `SecuritiesOption121`, `SecuritiesOption122`, `SecuritiesOption64`, `SecuritiesOption65`, `SecuritiesOption67`, `SecuritiesOption68`, `SecuritiesOption70`, `SecuritiesOption71`, `SecuritiesOption74`, `SecuritiesOption75`, `SecuritiesOption77`, `SecuritiesOption78`, `SecuritiesOption85`, `SecuritiesOption87`, `SecuritiesOption92`, `SecuritiesOption93`, `SecuritiesOption95`, `SecuritiesOption96`, `SecuritiesOption98`
+
+## IncomeTypeUsageRule (80)
+
+> The lists of income type codes to be used in IncomeType are provided in the document "ETYP-ITYP Exemption & Income Type Codes" available on the SMPG website at www.smpg.info.
+
+Not checked because the lists of income type codes are in an external document of the SMPG (ETYP-ITYP Exemption & Income Type Codes), which is not in the data
+
+Types: `CashOption100`, `CashOption104`, `CashOption105`, `CashOption107`, `CashOption108`, `CashOption110`, `CashOption111`, `CashOption113`, `CashOption115`, `CashOption116`, `CashOption117`, `CashOption118`, `CashOption56`, `CashOption57`, `CashOption58`, `CashOption60`, `CashOption61`, `CashOption63`, `CashOption64`, `CashOption65`, `CashOption66`, `CashOption67`, `CashOption68`, `CashOption69`, `CashOption70`, `CashOption71`, `CashOption72`, `CashOption73`, `CashOption74`, `CashOption75`, `CashOption77`, `CashOption78`, `CashOption79`, `CashOption80`, `CashOption81`, `CashOption82`, `CashOption83`, `CashOption84`, `CashOption85`, `CashOption87`, `CashOption88`, `CashOption90`, `CashOption93`, `CashOption95`, `CashOption96`, `CashOption97`, `CashOption98`, `SecuritiesOption101`, `SecuritiesOption102`, `SecuritiesOption103`, `SecuritiesOption104`, `SecuritiesOption105`, `SecuritiesOption107`, `SecuritiesOption110`, `SecuritiesOption112`, `SecuritiesOption113`, `SecuritiesOption114`, `SecuritiesOption115`, `SecuritiesOption116`, `SecuritiesOption117`, `SecuritiesOption120`, `SecuritiesOption121`, `SecuritiesOption122`, `SecuritiesOption64`, `SecuritiesOption65`, `SecuritiesOption67`, `SecuritiesOption68`, `SecuritiesOption70`, `SecuritiesOption71`, `SecuritiesOption74`, `SecuritiesOption75`, `SecuritiesOption77`, `SecuritiesOption78`, `SecuritiesOption85`, `SecuritiesOption87`, `SecuritiesOption92`, `SecuritiesOption93`, `SecuritiesOption95`, `SecuritiesOption96`, `SecuritiesOption98`
 
 ## DenominationRule (73)
 
@@ -87,6 +119,14 @@ Not checked because the use of the codes of InvestorCapacity must be bilaterally
 
 Types: `SecuritiesTradeDetails1`, `SecuritiesTradeDetails101`, `SecuritiesTradeDetails102`, `SecuritiesTradeDetails106`, `SecuritiesTradeDetails107`, `SecuritiesTradeDetails108`, `SecuritiesTradeDetails109`, `SecuritiesTradeDetails110`, `SecuritiesTradeDetails115`, `SecuritiesTradeDetails116`, `SecuritiesTradeDetails118`, `SecuritiesTradeDetails119`, `SecuritiesTradeDetails120`, `SecuritiesTradeDetails121`, `SecuritiesTradeDetails124`, `SecuritiesTradeDetails125`, `SecuritiesTradeDetails128`, `SecuritiesTradeDetails130`, `SecuritiesTradeDetails131`, `SecuritiesTradeDetails132`, `SecuritiesTradeDetails133`, `SecuritiesTradeDetails142`, `SecuritiesTradeDetails143`, `SecuritiesTradeDetails146`, `SecuritiesTradeDetails147`, `SecuritiesTradeDetails149`, `SecuritiesTradeDetails150`, `SecuritiesTradeDetails2`, `SecuritiesTradeDetails25`, `SecuritiesTradeDetails26`, `SecuritiesTradeDetails3`, `SecuritiesTradeDetails31`, `SecuritiesTradeDetails32`, `SecuritiesTradeDetails33`, `SecuritiesTradeDetails34`, `SecuritiesTradeDetails37`, `SecuritiesTradeDetails38`, `SecuritiesTradeDetails50`, `SecuritiesTradeDetails51`, `SecuritiesTradeDetails52`, `SecuritiesTradeDetails53`, `SecuritiesTradeDetails55`, `SecuritiesTradeDetails56`, `SecuritiesTradeDetails58`, `SecuritiesTradeDetails59`, `SecuritiesTradeDetails6`, `SecuritiesTradeDetails62`, `SecuritiesTradeDetails63`, `SecuritiesTradeDetails65`, `SecuritiesTradeDetails66`, `SecuritiesTradeDetails70`, `SecuritiesTradeDetails73`, `SecuritiesTradeDetails74`, `SecuritiesTradeDetails76`, `SecuritiesTradeDetails77`, `SecuritiesTradeDetails78`, `SecuritiesTradeDetails79`, `SecuritiesTradeDetails82`, `SecuritiesTradeDetails83`, `SecuritiesTradeDetails86`, `SecuritiesTradeDetails87`, `SecuritiesTradeDetails88`, `SecuritiesTradeDetails89`, `SecuritiesTradeDetails90`, `SecuritiesTradeDetails91`, `SecuritiesTradeDetails92`, `SecuritiesTradeDetails96`, `SecuritiesTradeDetails97`, `SecuritiesTradeDetails98`, `SecuritiesTradeDetails99`
 
+## EventTypeRule (65)
+
+> EventType/Code OTHR must only be used in case no other corporate action event code is appropriate. EventType/Code CHAN must only be used in case no other corporate action event code is appropriate and only for an event which relates to a change. EventType/Code REDM must only be used when the redemption is decided by the issuer and not by the securities holders.
+
+Not checked because usage guidance: the codes OTHR and CHAN must be used only when no other code is appropriate, and REDM only when the issuer decides the redemption; whether another code is appropriate, and who decides, is not in the message data
+
+Types: `CorporateActionGeneralInformation103`, `CorporateActionGeneralInformation104`, `CorporateActionGeneralInformation105`, `CorporateActionGeneralInformation107`, `CorporateActionGeneralInformation109`, `CorporateActionGeneralInformation11`, `CorporateActionGeneralInformation110`, `CorporateActionGeneralInformation111`, `CorporateActionGeneralInformation113`, `CorporateActionGeneralInformation114`, `CorporateActionGeneralInformation115`, `CorporateActionGeneralInformation118`, `CorporateActionGeneralInformation121`, `CorporateActionGeneralInformation137`, `CorporateActionGeneralInformation138`, `CorporateActionGeneralInformation139`, `CorporateActionGeneralInformation144`, `CorporateActionGeneralInformation146`, `CorporateActionGeneralInformation148`, `CorporateActionGeneralInformation154`, `CorporateActionGeneralInformation155`, `CorporateActionGeneralInformation156`, `CorporateActionGeneralInformation158`, `CorporateActionGeneralInformation159`, `CorporateActionGeneralInformation161`, `CorporateActionGeneralInformation164`, `CorporateActionGeneralInformation166`, `CorporateActionGeneralInformation180`, `CorporateActionGeneralInformation182`, `CorporateActionGeneralInformation183`, `CorporateActionGeneralInformation185`, `CorporateActionGeneralInformation186`, `CorporateActionGeneralInformation187`, `CorporateActionGeneralInformation188`, `CorporateActionGeneralInformation189`, `CorporateActionGeneralInformation197`, `CorporateActionGeneralInformation21`, `CorporateActionGeneralInformation22`, `CorporateActionGeneralInformation24`, `CorporateActionGeneralInformation26`, `CorporateActionGeneralInformation33`, `CorporateActionGeneralInformation34`, `CorporateActionGeneralInformation36`, `CorporateActionGeneralInformation37`, `CorporateActionGeneralInformation39`, `CorporateActionGeneralInformation4`, `CorporateActionGeneralInformation49`, `CorporateActionGeneralInformation50`, `CorporateActionGeneralInformation51`, `CorporateActionGeneralInformation52`, `CorporateActionGeneralInformation55`, `CorporateActionGeneralInformation6`, `CorporateActionGeneralInformation7`, `CorporateActionGeneralInformation70`, `CorporateActionGeneralInformation71`, `CorporateActionGeneralInformation79`, `CorporateActionGeneralInformation85`, `CorporateActionGeneralInformation88`, `CorporateActionGeneralInformation89`, `CorporateActionGeneralInformation9`, `CorporateActionGeneralInformation90`, `CorporateActionGeneralInformation91`, `CorporateActionGeneralInformation94`, `CorporateActionGeneralInformation97`, `CorporateActionGeneralInformation98`
+
 ## SafekeepingPlaceRule (62)
 
 > The SafekeepingPlace functionality in the settlement instructions is only to be used for global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD.
@@ -94,6 +134,14 @@ Types: `SecuritiesTradeDetails1`, `SecuritiesTradeDetails101`, `SecuritiesTradeD
 Not checked because usage guidance: who may use the SafekeepingPlace functionality (global custodians that let clients choose where securities are held) is not in the message data
 
 Types: `QuantityAndAccount1`, `QuantityAndAccount101`, `QuantityAndAccount104`, `QuantityAndAccount106`, `QuantityAndAccount107`, `QuantityAndAccount108`, `QuantityAndAccount112`, `QuantityAndAccount113`, `QuantityAndAccount114`, `QuantityAndAccount115`, `QuantityAndAccount116`, `QuantityAndAccount117`, `QuantityAndAccount13`, `QuantityAndAccount14`, `QuantityAndAccount15`, `QuantityAndAccount17`, `QuantityAndAccount2`, `QuantityAndAccount25`, `QuantityAndAccount26`, `QuantityAndAccount27`, `QuantityAndAccount28`, `QuantityAndAccount3`, `QuantityAndAccount30`, `QuantityAndAccount39`, `QuantityAndAccount41`, `QuantityAndAccount42`, `QuantityAndAccount43`, `QuantityAndAccount45`, `QuantityAndAccount47`, `QuantityAndAccount49`, `QuantityAndAccount50`, `QuantityAndAccount51`, `QuantityAndAccount55`, `QuantityAndAccount56`, `QuantityAndAccount57`, `QuantityAndAccount58`, `QuantityAndAccount60`, `QuantityAndAccount63`, `QuantityAndAccount64`, `QuantityAndAccount65`, `QuantityAndAccount67`, `QuantityAndAccount68`, `QuantityAndAccount69`, `QuantityAndAccount70`, `QuantityAndAccount71`, `QuantityAndAccount72`, `QuantityAndAccount76`, `QuantityAndAccount77`, `QuantityAndAccount79`, `QuantityAndAccount8`, `QuantityAndAccount82`, `QuantityAndAccount83`, `QuantityAndAccount84`, `QuantityAndAccount86`, `QuantityAndAccount88`, `QuantityAndAccount89`, `QuantityAndAccount90`, `QuantityAndAccount94`, `QuantityAndAccount95`, `QuantityAndAccount96`, `QuantityAndAccount98`, `QuantityAndAccount99`
+
+## IssuerOfferorTaxabilityIndicatorUsageRule (61)
+
+> The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest. The list of proprietary IssuerOfferorTaxabilityIndicator codes that may be used are provided in the document " TXAP Taxability Codes" available on the SMPG website at www.smpg.info.
+
+Not checked because usage guidance (may only be used when no tax rate is given, not in events such as dividend or interest) and a list of proprietary codes kept in an external document of the SMPG: depends on the meaning of the event and on a register that is not in the data
+
+Types: `CashOption104`, `CashOption105`, `CashOption110`, `CashOption111`, `CashOption117`, `CashOption118`, `CashOption57`, `CashOption58`, `CashOption60`, `CashOption61`, `CashOption64`, `CashOption66`, `CashOption67`, `CashOption68`, `CashOption70`, `CashOption72`, `CashOption73`, `CashOption74`, `CashOption78`, `CashOption79`, `CashOption80`, `CashOption81`, `CashOption84`, `CashOption85`, `CashOption87`, `CashOption88`, `CashOption93`, `CashOption95`, `CashOption97`, `CashOption98`, `SecuritiesOption101`, `SecuritiesOption102`, `SecuritiesOption103`, `SecuritiesOption104`, `SecuritiesOption105`, `SecuritiesOption107`, `SecuritiesOption110`, `SecuritiesOption112`, `SecuritiesOption113`, `SecuritiesOption115`, `SecuritiesOption116`, `SecuritiesOption117`, `SecuritiesOption121`, `SecuritiesOption122`, `SecuritiesOption64`, `SecuritiesOption65`, `SecuritiesOption67`, `SecuritiesOption68`, `SecuritiesOption70`, `SecuritiesOption71`, `SecuritiesOption74`, `SecuritiesOption75`, `SecuritiesOption77`, `SecuritiesOption78`, `SecuritiesOption85`, `SecuritiesOption87`, `SecuritiesOption92`, `SecuritiesOption93`, `SecuritiesOption95`, `SecuritiesOption96`, `SecuritiesOption98`
 
 ## LateDeliveryDateRule (56)
 
@@ -111,6 +159,14 @@ Not checked because that the time is the local time of the place of trade (or of
 
 Types: `SecuritiesTradeDetails100`, `SecuritiesTradeDetails101`, `SecuritiesTradeDetails102`, `SecuritiesTradeDetails103`, `SecuritiesTradeDetails104`, `SecuritiesTradeDetails106`, `SecuritiesTradeDetails107`, `SecuritiesTradeDetails108`, `SecuritiesTradeDetails109`, `SecuritiesTradeDetails110`, `SecuritiesTradeDetails115`, `SecuritiesTradeDetails116`, `SecuritiesTradeDetails118`, `SecuritiesTradeDetails119`, `SecuritiesTradeDetails120`, `SecuritiesTradeDetails121`, `SecuritiesTradeDetails123`, `SecuritiesTradeDetails124`, `SecuritiesTradeDetails125`, `SecuritiesTradeDetails126`, `SecuritiesTradeDetails128`, `SecuritiesTradeDetails130`, `SecuritiesTradeDetails131`, `SecuritiesTradeDetails132`, `SecuritiesTradeDetails133`, `SecuritiesTradeDetails142`, `SecuritiesTradeDetails143`, `SecuritiesTradeDetails144`, `SecuritiesTradeDetails146`, `SecuritiesTradeDetails147`, `SecuritiesTradeDetails149`, `SecuritiesTradeDetails150`, `SecuritiesTradeDetails151`, `SecuritiesTradeDetails73`, `SecuritiesTradeDetails74`, `SecuritiesTradeDetails76`, `SecuritiesTradeDetails77`, `SecuritiesTradeDetails78`, `SecuritiesTradeDetails79`, `SecuritiesTradeDetails80`, `SecuritiesTradeDetails82`, `SecuritiesTradeDetails83`, `SecuritiesTradeDetails84`, `SecuritiesTradeDetails86`, `SecuritiesTradeDetails88`, `SecuritiesTradeDetails89`, `SecuritiesTradeDetails90`, `SecuritiesTradeDetails91`, `SecuritiesTradeDetails92`, `SecuritiesTradeDetails94`, `SecuritiesTradeDetails96`, `SecuritiesTradeDetails97`, `SecuritiesTradeDetails98`, `SecuritiesTradeDetails99`
 
+## SafekeepingPlaceRule (51)
+
+> The SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD.
+
+Not checked because usage guidance: who may use the element (global custodians that let clients choose where securities are held); the role of the sender is not in the message data
+
+Types: `AccountAndBalance41`, `AccountAndBalance42`, `AccountAndBalance43`, `AccountAndBalance44`, `AccountAndBalance45`, `AccountAndBalance46`, `AccountAndBalance47`, `AccountAndBalance48`, `AccountAndBalance49`, `AccountAndBalance51`, `AccountAndBalance52`, `AccountAndBalance53`, `AccountAndBalance55`, `AccountAndBalance56`, `AccountAndBalance58`, `AccountAndBalance59`, `AccountAndBalance60`, `AccountAndBalance61`, `AccountAndBalance62`, `AccountAndBalance63`, `AccountAndBalance64`, `AccountAndBalance65`, `AccountIdentification31`, `AccountIdentification32`, `AccountIdentification33`, `AccountIdentification34`, `AccountIdentification35`, `AccountIdentification37`, `AccountIdentification39`, `AccountIdentification40`, `AccountIdentification41`, `AccountIdentification42`, `AccountIdentification46`, `AccountIdentification47`, `AccountIdentification48`, `AccountIdentification49`, `AccountIdentification52`, `AccountIdentification59`, `AccountIdentification60`, `AccountIdentification61`, `AccountIdentification62`, `AccountIdentification65`, `AccountIdentification69`, `AccountIdentification70`, `AccountIdentification71`, `AccountIdentification72`, `AccountIdentification73`, `AccountIdentification75`, `AccountIdentification76`, `CorporateActionOption116`, `CorporateActionOption121`
+
 ## PlaceOfTradeRule (45)
 
 > If PlaceOfTrade is used and a ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used.
@@ -127,6 +183,22 @@ Not checked because depends on the register of ISO 10383 market identifier codes
 
 Types: `SecuritiesTradeDetails101`, `SecuritiesTradeDetails102`, `SecuritiesTradeDetails104`, `SecuritiesTradeDetails106`, `SecuritiesTradeDetails107`, `SecuritiesTradeDetails108`, `SecuritiesTradeDetails109`, `SecuritiesTradeDetails110`, `SecuritiesTradeDetails115`, `SecuritiesTradeDetails116`, `SecuritiesTradeDetails118`, `SecuritiesTradeDetails119`, `SecuritiesTradeDetails120`, `SecuritiesTradeDetails121`, `SecuritiesTradeDetails123`, `SecuritiesTradeDetails124`, `SecuritiesTradeDetails125`, `SecuritiesTradeDetails126`, `SecuritiesTradeDetails128`, `SecuritiesTradeDetails130`, `SecuritiesTradeDetails131`, `SecuritiesTradeDetails132`, `SecuritiesTradeDetails133`, `SecuritiesTradeDetails142`, `SecuritiesTradeDetails143`, `SecuritiesTradeDetails144`, `SecuritiesTradeDetails146`, `SecuritiesTradeDetails147`, `SecuritiesTradeDetails149`, `SecuritiesTradeDetails150`, `SecuritiesTradeDetails151`, `SecuritiesTradeDetails51`, `SecuritiesTradeDetails63`, `SecuritiesTradeDetails70`, `SecuritiesTradeDetails73`, `SecuritiesTradeDetails87`, `SecuritiesTradeDetails88`, `SecuritiesTradeDetails91`, `SecuritiesTradeDetails92`, `SecuritiesTradeDetails94`, `SecuritiesTradeDetails96`, `SecuritiesTradeDetails97`, `SecuritiesTradeDetails98`, `SecuritiesTradeDetails99`
 
+## AdditionalInforrmationRule (43)
+
+> The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `CorporateActionNarrative11`, `CorporateActionNarrative20`, `CorporateActionNarrative24`, `CorporateActionNarrative3`, `CorporateActionNarrative5`, `CorporateActionNarrative6`, `PartyIdentification102`, `PartyIdentification120`, `PartyIdentification143`, `PartyIdentification155`, `PartyIdentification316`, `PartyIdentification318`, `PartyIdentification35`, `PartyIdentification47`, `PartyIdentification92`, `PartyIdentificationAndAccount101`, `PartyIdentificationAndAccount120`, `PartyIdentificationAndAccount121`, `PartyIdentificationAndAccount122`, `PartyIdentificationAndAccount128`, `PartyIdentificationAndAccount129`, `PartyIdentificationAndAccount130`, `PartyIdentificationAndAccount14`, `PartyIdentificationAndAccount155`, `PartyIdentificationAndAccount162`, `PartyIdentificationAndAccount163`, `PartyIdentificationAndAccount17`, `PartyIdentificationAndAccount172`, `PartyIdentificationAndAccount173`, `PartyIdentificationAndAccount174`, `PartyIdentificationAndAccount175`, `PartyIdentificationAndAccount18`, `PartyIdentificationAndAccount204`, `PartyIdentificationAndAccount205`, `PartyIdentificationAndAccount218`, `PartyIdentificationAndAccount225`, `PartyIdentificationAndAccount226`, `PartyIdentificationAndAccount231`, `PartyIdentificationAndAccount232`, `PartyIdentificationAndAccount34`, `PartyIdentificationAndAccount51`, `PartyIdentificationAndAccount52`, `PartyIdentificationAndAccount54`
+
+## AdditionalInformationRule (42)
+
+> All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in AdditionalInformation/NarrativeVersion.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `CorporateActionMovementConfirmation002V07`, `CorporateActionMovementConfirmation002V08`, `CorporateActionMovementConfirmation002V09`, `CorporateActionMovementConfirmation002V10`, `CorporateActionMovementConfirmation002V11`, `CorporateActionMovementConfirmation002V12`, `CorporateActionMovementConfirmation002V13`, `CorporateActionMovementConfirmation002V14`, `CorporateActionMovementConfirmation002V15`, `CorporateActionMovementConfirmation002V16`, `CorporateActionMovementConfirmationV07`, `CorporateActionMovementConfirmationV08`, `CorporateActionMovementConfirmationV09`, `CorporateActionMovementConfirmationV10`, `CorporateActionMovementConfirmationV11`, `CorporateActionMovementConfirmationV12`, `CorporateActionMovementConfirmationV13`, `CorporateActionMovementConfirmationV14`, `CorporateActionMovementConfirmationV15`, `CorporateActionMovementConfirmationV16`, `CorporateActionMovementConfirmationV17`, `CorporateActionMovementReversalAdvice002V07`, `CorporateActionMovementReversalAdvice002V08`, `CorporateActionMovementReversalAdvice002V09`, `CorporateActionMovementReversalAdvice002V10`, `CorporateActionMovementReversalAdvice002V11`, `CorporateActionMovementReversalAdvice002V12`, `CorporateActionMovementReversalAdvice002V13`, `CorporateActionMovementReversalAdvice002V14`, `CorporateActionMovementReversalAdvice002V15`, `CorporateActionMovementReversalAdvice002V16`, `CorporateActionMovementReversalAdviceV07`, `CorporateActionMovementReversalAdviceV08`, `CorporateActionMovementReversalAdviceV09`, `CorporateActionMovementReversalAdviceV10`, `CorporateActionMovementReversalAdviceV11`, `CorporateActionMovementReversalAdviceV12`, `CorporateActionMovementReversalAdviceV13`, `CorporateActionMovementReversalAdviceV14`, `CorporateActionMovementReversalAdviceV15`, `CorporateActionMovementReversalAdviceV16`, `CorporateActionMovementReversalAdviceV17`
+
 ## CurrencyToBuyOrSellRule (42)
 
 > CurrencyToBuy and CurrencyToSell in the TradeDetails message component, provides an instruction to the account servicer to execute a foreign exchange deal on behalf of the account owner. The purpose of the forex deal is to fund the purchase of securities. This field is not to be used when standing instructions have been established. If CurrencyToSell is used, then it implies the following: - the instruction is a receive. - the currency required for funding a purchase of securities, for example, the currency to be purchased, is the currency of the settlement amount. The currency to be sold to obtain settlement currency is provided by the currency to sell message element. Normally, this is the base currency of the portfolio. - the amount of currency to be bought is equal to the settlement amount of the transaction. This implies the forex will not be used for other transactions and that a bulk forex deal must be instructed by other means. - a forex deal to fund the purchase of securities should be executed in time for the currency to be available on the settlement date of the securities transaction. - a bilateral agreement regarding the use of this field has been established. If CurrencyToBuy is used, then it implies the following: - the instruction is a delivery - the currency received as proceeds from the sale of securities, for example, the currency to be sold, is the currency of the settlement amount. The currency to be bought is provided by the currency to buy message element. If proceeds are repatriated, this is in the base currency of the portfolio. - the amount of currency to be sold is equal to the settlement amount of the transaction. This implies a bulk forex deal must be instructed by other means. - a forex deal to repatriate proceeds after the sale of securities should be executed for the soonest possible value date after settlement of the securities, as permitted by market convention. - a bilateral agreement regarding the use of this field has been established.
@@ -134,6 +206,38 @@ Types: `SecuritiesTradeDetails101`, `SecuritiesTradeDetails102`, `SecuritiesTrad
 Not checked because usage guidance in prose (not to be used when standing instructions have been established, what the elements imply, what the normal base currency is, timing of the forex deal, a bilateral agreement); standing instructions and agreements are outside the message
 
 Types: `SecuritiesTradeDetails101`, `SecuritiesTradeDetails102`, `SecuritiesTradeDetails107`, `SecuritiesTradeDetails108`, `SecuritiesTradeDetails109`, `SecuritiesTradeDetails110`, `SecuritiesTradeDetails115`, `SecuritiesTradeDetails116`, `SecuritiesTradeDetails117`, `SecuritiesTradeDetails119`, `SecuritiesTradeDetails120`, `SecuritiesTradeDetails121`, `SecuritiesTradeDetails124`, `SecuritiesTradeDetails125`, `SecuritiesTradeDetails130`, `SecuritiesTradeDetails131`, `SecuritiesTradeDetails132`, `SecuritiesTradeDetails133`, `SecuritiesTradeDetails142`, `SecuritiesTradeDetails145`, `SecuritiesTradeDetails146`, `SecuritiesTradeDetails147`, `SecuritiesTradeDetails149`, `SecuritiesTradeDetails153`, `SecuritiesTradeDetails73`, `SecuritiesTradeDetails74`, `SecuritiesTradeDetails75`, `SecuritiesTradeDetails77`, `SecuritiesTradeDetails78`, `SecuritiesTradeDetails79`, `SecuritiesTradeDetails82`, `SecuritiesTradeDetails83`, `SecuritiesTradeDetails87`, `SecuritiesTradeDetails88`, `SecuritiesTradeDetails89`, `SecuritiesTradeDetails90`, `SecuritiesTradeDetails91`, `SecuritiesTradeDetails92`, `SecuritiesTradeDetails93`, `SecuritiesTradeDetails97`, `SecuritiesTradeDetails98`, `SecuritiesTradeDetails99`
+
+## PreviousNextFactorRule (42)
+
+> In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption.
+
+Not checked because a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks
+
+Types: `FinancialInstrumentAttributes107`, `FinancialInstrumentAttributes108`, `FinancialInstrumentAttributes109`, `FinancialInstrumentAttributes114`, `FinancialInstrumentAttributes115`, `FinancialInstrumentAttributes120`, `FinancialInstrumentAttributes126`, `FinancialInstrumentAttributes128`, `FinancialInstrumentAttributes129`, `FinancialInstrumentAttributes130`, `FinancialInstrumentAttributes131`, `FinancialInstrumentAttributes132`, `FinancialInstrumentAttributes133`, `FinancialInstrumentAttributes134`, `FinancialInstrumentAttributes135`, `FinancialInstrumentAttributes136`, `FinancialInstrumentAttributes137`, `FinancialInstrumentAttributes16`, `FinancialInstrumentAttributes18`, `FinancialInstrumentAttributes19`, `FinancialInstrumentAttributes32`, `FinancialInstrumentAttributes33`, `FinancialInstrumentAttributes34`, `FinancialInstrumentAttributes43`, `FinancialInstrumentAttributes48`, `FinancialInstrumentAttributes49`, `FinancialInstrumentAttributes5`, `FinancialInstrumentAttributes50`, `FinancialInstrumentAttributes6`, `FinancialInstrumentAttributes65`, `FinancialInstrumentAttributes66`, `FinancialInstrumentAttributes67`, `FinancialInstrumentAttributes69`, `FinancialInstrumentAttributes7`, `FinancialInstrumentAttributes70`, `FinancialInstrumentAttributes71`, `FinancialInstrumentAttributes79`, `FinancialInstrumentAttributes80`, `FinancialInstrumentAttributes81`, `FinancialInstrumentAttributes83`, `FinancialInstrumentAttributes84`, `FinancialInstrumentAttributes85`
+
+## SecondLevelTax1Rule (41)
+
+> If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 564 NVR C8).
+
+Not checked because checkable (the RateType codes of the occurrences of SecondLevelTax all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+
+Types: `CorporateActionRate100`, `CorporateActionRate101`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate119`, `CorporateActionRate120`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate131`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate140`, `CorporateActionRate141`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate98`, `CorporateActionRate99`, `Rate36`, `Rate38`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`, `RateDetails31`, `RateDetails34`
+
+## SecondLevelTax2Rule (41)
+
+> Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).
+
+Not checked because the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
+
+Types: `CorporateActionRate100`, `CorporateActionRate101`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate119`, `CorporateActionRate120`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate131`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate140`, `CorporateActionRate141`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate98`, `CorporateActionRate99`, `Rate36`, `Rate38`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`, `RateDetails31`, `RateDetails34`
+
+## WithholdingTaxRate1Rule (41)
+
+> If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 564 NVR C8).
+
+Not checked because checkable (the RateType/Code values of WithholdingTaxRate/RateTypeAndRate are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `CorporateActionRate100`, `CorporateActionRate101`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate119`, `CorporateActionRate120`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate131`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate140`, `CorporateActionRate141`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate98`, `CorporateActionRate99`, `Rate36`, `Rate38`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`, `RateDetails31`, `RateDetails34`
 
 ## AdditionalDetailsRule (40)
 
@@ -183,6 +287,22 @@ Not checked because the text names SubBalanceAdditionnalDetails, which the type 
 
 Types: `AggregateBalanceInformation12`, `AggregateBalanceInformation13`, `AggregateBalanceInformation16`, `AggregateBalanceInformation17`, `AggregateBalanceInformation21`, `AggregateBalanceInformation22`, `AggregateBalanceInformation25`, `AggregateBalanceInformation26`, `AggregateBalanceInformation30`, `AggregateBalanceInformation31`, `AggregateBalanceInformation32`, `AggregateBalanceInformation33`, `AggregateBalanceInformation35`, `AggregateBalanceInformation37`, `AggregateBalanceInformation38`, `AggregateBalanceInformation39`, `AggregateBalanceInformation40`, `AggregateBalanceInformation42`, `AggregateBalanceInformation43`, `AggregateBalanceInformation44`, `AggregateBalanceInformation45`, `AggregateBalanceInformation46`, `AggregateBalanceInformation8`, `AggregateBalanceInformation9`, `AggregateBalancePerSafekeepingPlace12`, `AggregateBalancePerSafekeepingPlace16`, `AggregateBalancePerSafekeepingPlace21`, `AggregateBalancePerSafekeepingPlace25`, `AggregateBalancePerSafekeepingPlace29`, `AggregateBalancePerSafekeepingPlace30`, `AggregateBalancePerSafekeepingPlace34`, `AggregateBalancePerSafekeepingPlace35`, `AggregateBalancePerSafekeepingPlace37`, `AggregateBalancePerSafekeepingPlace40`, `AggregateBalancePerSafekeepingPlace42`, `AggregateBalancePerSafekeepingPlace7`
 
+## OptionNumberRule (34)
+
+> The CorporateActionConfirmationDetails/OptionNumber value provided must be the same as the one provided in the related CorporateActionOptionDetails/OptionNumber element of the CorporateActionNotification or CorporateActionMovementPreliminaryAdvice messages previously sent.
+
+Not checked because compares the OptionNumber with the one in a CorporateActionNotification or CorporateActionMovementPreliminaryAdvice sent earlier: a rule about other messages, which are not in this one
+
+Types: `CorporateActionMovementConfirmation002V09`, `CorporateActionMovementConfirmation002V10`, `CorporateActionMovementConfirmation002V11`, `CorporateActionMovementConfirmation002V12`, `CorporateActionMovementConfirmation002V13`, `CorporateActionMovementConfirmation002V14`, `CorporateActionMovementConfirmation002V15`, `CorporateActionMovementConfirmation002V16`, `CorporateActionMovementConfirmationV09`, `CorporateActionMovementConfirmationV10`, `CorporateActionMovementConfirmationV11`, `CorporateActionMovementConfirmationV12`, `CorporateActionMovementConfirmationV13`, `CorporateActionMovementConfirmationV14`, `CorporateActionMovementConfirmationV15`, `CorporateActionMovementConfirmationV16`, `CorporateActionMovementConfirmationV17`, `CorporateActionMovementReversalAdvice002V09`, `CorporateActionMovementReversalAdvice002V10`, `CorporateActionMovementReversalAdvice002V11`, `CorporateActionMovementReversalAdvice002V12`, `CorporateActionMovementReversalAdvice002V13`, `CorporateActionMovementReversalAdvice002V14`, `CorporateActionMovementReversalAdvice002V15`, `CorporateActionMovementReversalAdvice002V16`, `CorporateActionMovementReversalAdviceV09`, `CorporateActionMovementReversalAdviceV10`, `CorporateActionMovementReversalAdviceV11`, `CorporateActionMovementReversalAdviceV12`, `CorporateActionMovementReversalAdviceV13`, `CorporateActionMovementReversalAdviceV14`, `CorporateActionMovementReversalAdviceV15`, `CorporateActionMovementReversalAdviceV16`, `CorporateActionMovementReversalAdviceV17`
+
+## SafekeepingPlaceRule (33)
+
+> The SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, eg, in an ICSD account versus an account at the local CSD.
+
+Not checked because usage guidance: who may use the element (global custodians that let their clients specify where securities are held) is not in the message data
+
+Types: `AccountAndBalance1`, `AccountAndBalance10`, `AccountAndBalance11`, `AccountAndBalance15`, `AccountAndBalance16`, `AccountAndBalance17`, `AccountAndBalance2`, `AccountAndBalance21`, `AccountAndBalance22`, `AccountAndBalance25`, `AccountAndBalance26`, `AccountAndBalance3`, `AccountAndBalance33`, `AccountAndBalance34`, `AccountAndBalance35`, `AccountAndBalance37`, `AccountAndBalance38`, `AccountAndBalance39`, `AccountAndBalance9`, `AccountIdentification15`, `AccountIdentification16`, `AccountIdentification17`, `AccountIdentification18`, `AccountIdentification23`, `AccountIdentification25`, `AccountIdentification6`, `AccountIdentification7`, `AccountIdentification8`, `AccountIdentification9`, `CorporateActionOption22`, `CorporateActionOption26`, `CorporateActionOption41`, `CorporateActionOption9`
+
 ## AdditionalDetailsRule (32)
 
 > Unless bilaterally agreed between the sender and receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.
@@ -199,6 +319,14 @@ Not checked because explains what a country code means (the nationality of the i
 
 Types: `OtherParties10`, `OtherParties11`, `OtherParties12`, `OtherParties19`, `OtherParties2`, `OtherParties26`, `OtherParties27`, `OtherParties28`, `OtherParties29`, `OtherParties3`, `OtherParties30`, `OtherParties31`, `OtherParties39`, `OtherParties4`, `OtherParties42`, `OtherParties8`, `OtherParties9`, `TransactionDetails100`, `TransactionDetails110`, `TransactionDetails121`, `TransactionDetails142`, `TransactionDetails161`, `TransactionDetails22`, `TransactionDetails36`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails61`, `TransactionDetails70`, `TransactionDetails79`, `TransactionDetails87`
 
+## MaturityDateRule (30)
+
+> Maturity date may only provide generic information about the final maturity of the underlying instrument.
+
+Not checked because usage guidance on what the date may contain ('generic information about the final maturity'): a meaning, not in the message data
+
+Types: `FinancialInstrumentAttributes107`, `FinancialInstrumentAttributes108`, `FinancialInstrumentAttributes114`, `FinancialInstrumentAttributes115`, `FinancialInstrumentAttributes126`, `FinancialInstrumentAttributes128`, `FinancialInstrumentAttributes129`, `FinancialInstrumentAttributes130`, `FinancialInstrumentAttributes131`, `FinancialInstrumentAttributes134`, `FinancialInstrumentAttributes135`, `FinancialInstrumentAttributes136`, `FinancialInstrumentAttributes137`, `FinancialInstrumentAttributes16`, `FinancialInstrumentAttributes19`, `FinancialInstrumentAttributes33`, `FinancialInstrumentAttributes34`, `FinancialInstrumentAttributes43`, `FinancialInstrumentAttributes48`, `FinancialInstrumentAttributes49`, `FinancialInstrumentAttributes5`, `FinancialInstrumentAttributes66`, `FinancialInstrumentAttributes67`, `FinancialInstrumentAttributes7`, `FinancialInstrumentAttributes70`, `FinancialInstrumentAttributes71`, `FinancialInstrumentAttributes79`, `FinancialInstrumentAttributes80`, `FinancialInstrumentAttributes83`, `FinancialInstrumentAttributes85`
+
 ## SettlementStatusAndMatchedRule (30)
 
 > If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).
@@ -206,6 +334,14 @@ Types: `OtherParties10`, `OtherParties11`, `OtherParties12`, `OtherParties19`, `
 Not checked because describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data
 
 Types: `SecuritiesFinancingStatusAdvice002V06`, `SecuritiesFinancingStatusAdvice002V07`, `SecuritiesFinancingStatusAdvice002V08`, `SecuritiesFinancingStatusAdvice002V09`, `SecuritiesFinancingStatusAdviceV01`, `SecuritiesFinancingStatusAdviceV02`, `SecuritiesFinancingStatusAdviceV03`, `SecuritiesFinancingStatusAdviceV04`, `SecuritiesFinancingStatusAdviceV05`, `SecuritiesFinancingStatusAdviceV06`, `SecuritiesSettlementTransactionStatusAdvice002V07`, `SecuritiesSettlementTransactionStatusAdvice002V08`, `SecuritiesSettlementTransactionStatusAdvice002V09`, `SecuritiesSettlementTransactionStatusAdvice002V10`, `SecuritiesSettlementTransactionStatusAdvice002V11`, `SecuritiesSettlementTransactionStatusAdvice002V12`, `SecuritiesSettlementTransactionStatusAdviceV01`, `SecuritiesSettlementTransactionStatusAdviceV02`, `SecuritiesSettlementTransactionStatusAdviceV03`, `SecuritiesSettlementTransactionStatusAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV05`, `SecuritiesSettlementTransactionStatusAdviceV06`, `SecuritiesSettlementTransactionStatusAdviceV07`, `StatusAndReason12`, `StatusAndReason19`, `StatusAndReason28`, `StatusAndReason29`, `StatusAndReason3`, `StatusAndReason48`, `StatusAndReason50`
+
+## WithholdingTaxRate2Rule (30)
+
+> Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).
+
+Not checked because checkable (at most one occurrence of WithholdingTaxRate is Amount, Rate or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndRate, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
+
+Types: `CorporateActionRate100`, `CorporateActionRate101`, `CorporateActionRate102`, `CorporateActionRate106`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate109`, `CorporateActionRate119`, `CorporateActionRate120`, `CorporateActionRate131`, `CorporateActionRate133`, `CorporateActionRate140`, `CorporateActionRate141`, `CorporateActionRate86`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate94`, `CorporateActionRate98`, `Rate36`, `Rate38`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`, `RateDetails31`, `RateDetails34`
 
 ## SubBalanceAdditionalDetailsRule (29)
 
@@ -215,6 +351,22 @@ Not checked because whether the free text holds information that a structured fi
 
 Types: `AdditionalBalanceBreakdown1`, `AdditionalBalanceInformation11`, `AdditionalBalanceInformation14`, `AdditionalBalanceInformation15`, `AdditionalBalanceInformation16`, `AdditionalBalanceInformation17`, `AdditionalBalanceInformation18`, `AdditionalBalanceInformation19`, `AdditionalBalanceInformation20`, `AdditionalBalanceInformation22`, `AdditionalBalanceInformation23`, `AdditionalBalanceInformation24`, `AdditionalBalanceInformation5`, `AdditionalBalanceInformation6`, `AdditionalBalanceInformation9`, `SubBalanceInformation11`, `SubBalanceInformation14`, `SubBalanceInformation15`, `SubBalanceInformation16`, `SubBalanceInformation17`, `SubBalanceInformation18`, `SubBalanceInformation19`, `SubBalanceInformation20`, `SubBalanceInformation22`, `SubBalanceInformation23`, `SubBalanceInformation24`, `SubBalanceInformation5`, `SubBalanceInformation6`, `SubBalanceInformation9`
 
+## GrossDividendRate2Rule (28)
+
+> If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8).
+
+Not checked because checkable (the RateType codes of the occurrences of GrossDividendRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+
+Types: `CorporateActionRate100`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate67`, `CorporateActionRate68`, `CorporateActionRate76`, `CorporateActionRate79`, `CorporateActionRate80`, `CorporateActionRate81`, `CorporateActionRate83`, `CorporateActionRate84`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate99`, `Rate36`, `Rate38`, `RateDetails22`, `RateDetails25`, `RateDetails26`, `RateDetails28`, `RateDetails31`, `RateDetails34`
+
+## GrossDividendRate2Rule (26)
+
+> If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C4 ).
+
+Not checked because checkable (the RateType/Code values of GrossDividendRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `CorporateActionRate101`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate20`, `CorporateActionRate26`, `CorporateActionRate38`, `CorporateActionRate46`, `CorporateActionRate70`, `CorporateActionRate74`, `CorporateActionRate82`, `CorporateActionRate85`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate98`, `Rate35`, `Rate37`, `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails23`, `RateDetails24`, `RateDetails27`, `RateDetails30`, `RateDetails32`, `RateDetails33`, `RateDetails7`
+
 ## AdditionalDetailsRule (25)
 
 > Unless bilaterally agreed between the Sender and Receiver, if TransactionAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
@@ -223,6 +375,38 @@ Not checked because whether the free text holds information that a structured fi
 
 Types: `TransactionDetails103`, `TransactionDetails104`, `TransactionDetails111`, `TransactionDetails112`, `TransactionDetails24`, `TransactionDetails25`, `TransactionDetails26`, `TransactionDetails37`, `TransactionDetails39`, `TransactionDetails56`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails62`, `TransactionDetails63`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails75`, `TransactionDetails78`, `TransactionDetails8`, `TransactionDetails90`, `TransactionDetails91`, `TransactionDetails95`, `TransactionDetails96`, `TransactionDetails98`, `TransactionDetails99`
 
+## AdditionalInformationRule (25)
+
+> The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise (bilaterally, or as the element definition advises), is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `CorporateActionNarrative27`, `CorporateActionNarrative28`, `CorporateActionNarrative29`, `CorporateActionNarrative36`, `CorporateActionNarrative37`, `CorporateActionNarrative41`, `CorporateActionNarrative42`, `CorporateActionNarrative43`, `CorporateActionNarrative45`, `CorporateActionNarrative46`, `CorporateActionNarrative48`, `CorporateActionNarrative49`, `CorporateActionNarrative51`, `CorporateActionNarrative52`, `CorporateActionNarrative53`, `CorporateActionNarrative55`, `CorporateActionNarrative56`, `CorporateActionNarrative57`, `CorporateActionNarrative59`, `CorporateActionNarrative60`, `CorporateActionNarrative61`, `CorporateActionNarrative62`, `CorporateActionNarrative64`, `CorporateActionNarrative65`, `CorporateActionNarrative66`
+
+## AdditionalInformationRule (25)
+
+> All elements in the AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `CorporateActionInstructionStatusAdvice002V07`, `CorporateActionInstructionStatusAdvice002V08`, `CorporateActionInstructionStatusAdvice002V09`, `CorporateActionInstructionStatusAdvice002V10`, `CorporateActionInstructionStatusAdvice002V11`, `CorporateActionInstructionStatusAdvice002V12`, `CorporateActionInstructionStatusAdvice002V13`, `CorporateActionInstructionStatusAdvice002V14`, `CorporateActionInstructionStatusAdvice002V15`, `CorporateActionInstructionStatusAdviceV01`, `CorporateActionInstructionStatusAdviceV02`, `CorporateActionInstructionStatusAdviceV03`, `CorporateActionInstructionStatusAdviceV04`, `CorporateActionInstructionStatusAdviceV05`, `CorporateActionInstructionStatusAdviceV06`, `CorporateActionInstructionStatusAdviceV07`, `CorporateActionInstructionStatusAdviceV08`, `CorporateActionInstructionStatusAdviceV09`, `CorporateActionInstructionStatusAdviceV10`, `CorporateActionInstructionStatusAdviceV11`, `CorporateActionInstructionStatusAdviceV12`, `CorporateActionInstructionStatusAdviceV13`, `CorporateActionInstructionStatusAdviceV14`, `CorporateActionInstructionStatusAdviceV15`, `CorporateActionInstructionStatusAdviceV16`
+
+## ScripOrDividendReinvestment2Rule (25)
+
+> If CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/NotionalDividendPayableAmount or CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/NotionalTaxAmount is present, then CorporateActionGeneralInformation/EventType/Code value must be DVSC (ScripDividend).
+
+Not checked because the text names CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/NotionalDividendPayableAmount and NotionalTaxAmount, but CashOption45 has no AmountDetails (its amount is PostingAmount): a defect of the specification's text for this type, and which elements it means is not guessed (to be ruled on)
+
+Types: `CorporateActionMovementConfirmation002V07`, `CorporateActionMovementConfirmation002V08`, `CorporateActionMovementConfirmation002V09`, `CorporateActionMovementConfirmation002V10`, `CorporateActionMovementConfirmation002V11`, `CorporateActionMovementConfirmation002V12`, `CorporateActionMovementConfirmation002V13`, `CorporateActionMovementConfirmation002V14`, `CorporateActionMovementConfirmation002V15`, `CorporateActionMovementConfirmation002V16`, `CorporateActionMovementConfirmationV07`, `CorporateActionMovementConfirmationV08`, `CorporateActionMovementConfirmationV09`, `CorporateActionMovementConfirmationV10`, `CorporateActionMovementConfirmationV11`, `CorporateActionMovementConfirmationV12`, `CorporateActionMovementConfirmationV13`, `CorporateActionMovementConfirmationV14`, `CorporateActionMovementConfirmationV15`, `CorporateActionMovementConfirmationV16`, `CorporateActionMovementConfirmationV17`, `CorporateActionMovementReversalAdvice002V07`, `CorporateActionMovementReversalAdvice002V08`, `CorporateActionMovementReversalAdviceV07`, `CorporateActionMovementReversalAdviceV08`
+
+## AdditionalInformationRule (24)
+
+> All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `CorporateActionInstructionCancellationRequestStatusAdvice002V06`, `CorporateActionInstructionCancellationRequestStatusAdvice002V07`, `CorporateActionInstructionCancellationRequestStatusAdvice002V08`, `CorporateActionInstructionCancellationRequestStatusAdvice002V09`, `CorporateActionInstructionCancellationRequestStatusAdvice002V10`, `CorporateActionInstructionCancellationRequestStatusAdvice002V11`, `CorporateActionInstructionCancellationRequestStatusAdvice002V12`, `CorporateActionInstructionCancellationRequestStatusAdvice002V13`, `CorporateActionInstructionCancellationRequestStatusAdvice002V14`, `CorporateActionInstructionCancellationRequestStatusAdviceV01`, `CorporateActionInstructionCancellationRequestStatusAdviceV02`, `CorporateActionInstructionCancellationRequestStatusAdviceV03`, `CorporateActionInstructionCancellationRequestStatusAdviceV04`, `CorporateActionInstructionCancellationRequestStatusAdviceV05`, `CorporateActionInstructionCancellationRequestStatusAdviceV06`, `CorporateActionInstructionCancellationRequestStatusAdviceV07`, `CorporateActionInstructionCancellationRequestStatusAdviceV08`, `CorporateActionInstructionCancellationRequestStatusAdviceV09`, `CorporateActionInstructionCancellationRequestStatusAdviceV10`, `CorporateActionInstructionCancellationRequestStatusAdviceV11`, `CorporateActionInstructionCancellationRequestStatusAdviceV12`, `CorporateActionInstructionCancellationRequestStatusAdviceV13`, `CorporateActionInstructionCancellationRequestStatusAdviceV14`, `CorporateActionInstructionCancellationRequestStatusAdviceV15`
+
 ## NoAccountOwnerTransactionIdentificationRule (24)
 
 > If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.
@@ -230,6 +414,14 @@ Types: `TransactionDetails103`, `TransactionDetails104`, `TransactionDetails111`
 Not checked because whether a reference is available to the sender is not in the message data
 
 Types: `SecuritiesTransactionCancellationRequest002V05`, `SecuritiesTransactionCancellationRequest002V06`, `SecuritiesTransactionCancellationRequest002V07`, `SecuritiesTransactionCancellationRequestV04`, `SecuritiesTransactionCancellationRequestV05`, `SecuritiesTransactionCancellationRequestV06`, `SecuritiesTransactionCancellationRequestV07`, `SecuritiesTransactionCancellationRequestV08`, `SecuritiesTransactionCancellationRequestV09`, `TransactionDetails101`, `TransactionDetails106`, `TransactionDetails108`, `TransactionDetails116`, `TransactionDetails119`, `TransactionDetails150`, `TransactionDetails159`, `TransactionDetails176`, `TransactionDetails181`, `TransactionDetails64`, `TransactionDetails76`, `TransactionDetails85`, `TransactionIdentifications25`, `TransactionIdentifications33`, `TransactionIdentifications37`
+
+## OtherDocumentIdentificationRule (24)
+
+> If CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/IndemnityAmount is present, then OtherDocumentationIdentification must be present to refer to the linked settlement confirmation.
+
+Not checked because the text names 'CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/IndemnityAmount' and 'OtherDocumentationIdentification', which the type does not have (CashMovementDetails has no AmountDetails; the element is OtherDocumentIdentification): a defect of the specification's text, no meaning is guessed
+
+Types: `CorporateActionMovementConfirmation002V07`, `CorporateActionMovementConfirmation002V08`, `CorporateActionMovementConfirmation002V09`, `CorporateActionMovementConfirmation002V10`, `CorporateActionMovementConfirmation002V11`, `CorporateActionMovementConfirmation002V12`, `CorporateActionMovementConfirmation002V13`, `CorporateActionMovementConfirmation002V14`, `CorporateActionMovementConfirmation002V15`, `CorporateActionMovementConfirmation002V16`, `CorporateActionMovementConfirmationV07`, `CorporateActionMovementConfirmationV08`, `CorporateActionMovementConfirmationV09`, `CorporateActionMovementConfirmationV10`, `CorporateActionMovementConfirmationV11`, `CorporateActionMovementConfirmationV12`, `CorporateActionMovementConfirmationV13`, `CorporateActionMovementConfirmationV14`, `CorporateActionMovementConfirmationV15`, `CorporateActionMovementConfirmationV16`, `CorporateActionMovementReversalAdvice002V07`, `CorporateActionMovementReversalAdvice002V08`, `CorporateActionMovementReversalAdviceV07`, `CorporateActionMovementReversalAdviceV08`
 
 ## TwoLegTransactionOpeningClosing1Rule (24)
 
@@ -263,6 +455,14 @@ Not checked because whether the free text holds information that a structured fi
 
 Types: `TransactionDetails114`, `TransactionDetails115`, `TransactionDetails123`, `TransactionDetails124`, `TransactionDetails128`, `TransactionDetails129`, `TransactionDetails130`, `TransactionDetails131`, `TransactionDetails132`, `TransactionDetails133`, `TransactionDetails144`, `TransactionDetails145`, `TransactionDetails147`, `TransactionDetails154`, `TransactionDetails164`, `TransactionDetails165`, `TransactionDetails169`, `TransactionDetails170`, `TransactionDetails184`, `TransactionDetails185`, `TransactionDetails186`, `TransactionDetails187`
 
+## CorporateActionEventIdentificationRule (22)
+
+> If the CorporateActionInstruction message is unsolicited (that is, this instruction has not been preceded by an CorporateActionNotification), then, CorporateActionGeneralInformation/CorporateActionEventIdentification must be NONREF.
+
+Not checked because whether the message was solicited by the receiver (preceded by a CorporateActionNotification) is not in the message data (no element says it), so the condition cannot be evaluated
+
+Types: `CorporateActionInstruction002V06`, `CorporateActionInstruction002V07`, `CorporateActionInstruction002V08`, `CorporateActionInstruction002V09`, `CorporateActionInstruction002V10`, `CorporateActionInstruction002V11`, `CorporateActionInstruction002V12`, `CorporateActionInstruction002V13`, `CorporateActionInstructionV01`, `CorporateActionInstructionV02`, `CorporateActionInstructionV03`, `CorporateActionInstructionV04`, `CorporateActionInstructionV05`, `CorporateActionInstructionV06`, `CorporateActionInstructionV07`, `CorporateActionInstructionV08`, `CorporateActionInstructionV09`, `CorporateActionInstructionV10`, `CorporateActionInstructionV11`, `CorporateActionInstructionV12`, `CorporateActionInstructionV13`, `CorporateActionInstructionV14`
+
 ## CurrencyToBuyOrSellRule (22)
 
 > CurrencyToBuy and CurrencyToSell in the TradeDetails message component, provides an instruction to the account servicer to execute a foreign exchange deal on behalf of the account owner. The purpose of the forex deal is to fund the purchase of securities. This field is not to be used when standing instructions have been established. If CurrencyToSell is used, then it implies the following: - the instruction is a receive. - the currency required for funding a purchase of securities, eg, the currency to be purchased, is the currency of the settlement amount. The currency to be sold to obtain settlement currency is provided by the currency to sell message element. Normally, this is the base currency of the portfolio. - the amount of currency to be bought is equal to the settlement amount of the transaction. This implies the forex will not be used for other transactions and that a bulk forex deal must be instructed by other means. - a forex deal to fund the purchase of securities should be executed in time for the currency to be available on the settlement date of the securities transaction. - a bilateral agreement regarding the use of this field has been established. If CurrencyToBuy is used, then it implies the following: - the instruction is a delivery - the currency received as proceeds from the sale of securities, eg, the currency to be sold, is the currency of the settlement amount. The currency to be bought is provided by the currency to buy message element. If proceeds are repatriated, this is in the base currency of the portfolio. - the amount of currency to be sold is equal to the settlement amount of the transaction. This implies a bulk forex deal must be instructed by other means. - a forex deal to repatriate proceeds after the sale of securities should be executed for the soonest possible value date after settlement of the securities, as permitted by market convention. - a bilateral agreement regarding the use of this field has been established.
@@ -287,6 +487,54 @@ Not checked because the text does not say which elements are meant ('at least on
 
 Types: `CompareEnergyDeliveryAttribute1`, `ContractMatchingCriteria3`, `ContractType14`, `ContractType15`, `Counterparty45`, `EnergyDeliveryAttribute10`, `FloatingRate13`, `MarginPortfolio4`, `OptionOrSwaption10`, `OptionOrSwaption11`, `PositionSetCollateralDimensions3`, `PositionSetDimensions16`, `TradeAdditionalQueryCriteria9`, `TradeDateTimeQueryCriteria5`, `TradeDateTimeQueryCriteria6`, `TradePartyQueryCriteria6`, `TradePartyQueryCriteria7`, `TradeReportHeader4`, `TradeSecurityIdentificationQueryCriteria3`, `TradeTransaction49`, `TradeTransaction50`, `TradeTransactionIdentification24`
 
+## CorporateActionEventIdentificationRule (21)
+
+> If the CorporateActionInstruction message was unsolicited (that is, this instruction has not been preceded by a CorporateActionNotification), then, CorporateActionGeneralInformation/CorporateActionEventIdentification must be NONREF.
+
+Not checked because whether the instruction was unsolicited (not preceded by a CorporateActionNotification) is a relation to another message and is not in the message data, so the condition cannot be evaluated
+
+Types: `CorporateActionInstructionCancellationRequest002V06`, `CorporateActionInstructionCancellationRequest002V07`, `CorporateActionInstructionCancellationRequest002V08`, `CorporateActionInstructionCancellationRequest002V09`, `CorporateActionInstructionCancellationRequest002V10`, `CorporateActionInstructionCancellationRequest002V11`, `CorporateActionInstructionCancellationRequest002V12`, `CorporateActionInstructionCancellationRequest002V13`, `CorporateActionInstructionCancellationRequestV01`, `CorporateActionInstructionCancellationRequestV02`, `CorporateActionInstructionCancellationRequestV03`, `CorporateActionInstructionCancellationRequestV04`, `CorporateActionInstructionCancellationRequestV05`, `CorporateActionInstructionCancellationRequestV06`, `CorporateActionInstructionCancellationRequestV07`, `CorporateActionInstructionCancellationRequestV08`, `CorporateActionInstructionCancellationRequestV09`, `CorporateActionInstructionCancellationRequestV10`, `CorporateActionInstructionCancellationRequestV11`, `CorporateActionInstructionCancellationRequestV12`, `CorporateActionInstructionCancellationRequestV13`
+
+## NameChangeRule (21)
+
+> If CorporateActionDetails/AdditionalInformation/NewCompanyName/AdditionalInformation is present, then CorporateActionGeneralInformation/EventType/Code value CHAN (Change) must be present and CorporateActionDetails/ChangeType/Code value NAME (Name) must be present in at least one occurrence of CorporateActionDetails/ChangeType. (MT 564 NVR C10).
+
+Not checked because the text names 'CorporateActionDetails/AdditionalInformation/NewCompanyName/AdditionalInformation', but NewCompanyName is a text without an AdditionalInformation below it: a defect of the specification's text, no meaning is guessed
+
+Types: `CorporateActionNotification002V06`, `CorporateActionNotification002V07`, `CorporateActionNotification002V08`, `CorporateActionNotification002V09`, `CorporateActionNotification002V10`, `CorporateActionNotification002V11`, `CorporateActionNotification002V12`, `CorporateActionNotification002V13`, `CorporateActionNotification002V14`, `CorporateActionNotification002V15`, `CorporateActionNotificationV06`, `CorporateActionNotificationV07`, `CorporateActionNotificationV08`, `CorporateActionNotificationV09`, `CorporateActionNotificationV10`, `CorporateActionNotificationV11`, `CorporateActionNotificationV12`, `CorporateActionNotificationV13`, `CorporateActionNotificationV14`, `CorporateActionNotificationV15`, `CorporateActionNotificationV16`
+
+## TotalEligibleBalanceRule (21)
+
+> If NotificationGeneralInformation/EligibleBalanceIndicator is 'true' or '1' (Yes), then at least one occurrence of AccountDetails/AccountsListAndBalanceDetails must be present and TotalEligibleBalance must be present in all occurrences of AccountDetails/AccountsListAndBalanceDetails/Balance. If NotificationGeneralInformation/EligibleBalanceIndicator is 'false' or '0' (No) or is not present, then TotalEligibleBalance may or may not be present in all occurrences of AccountDetails/AccountsListAndBalanceDetails/Balance but it will not necessarily be the final eligible balance quantity.
+
+Not checked because the condition names NotificationGeneralInformation/EligibleBalanceIndicator, which this type does not have (only older versions of the notification have it): a defect of the specification's text for this type, no meaning is guessed. The second sentence only says that TotalEligibleBalance 'may or may not be present', which forbids nothing.
+
+Types: `CorporateActionNotification002V06`, `CorporateActionNotification002V07`, `CorporateActionNotification002V08`, `CorporateActionNotification002V09`, `CorporateActionNotification002V10`, `CorporateActionNotification002V11`, `CorporateActionNotification002V12`, `CorporateActionNotification002V13`, `CorporateActionNotification002V14`, `CorporateActionNotification002V15`, `CorporateActionNotificationV06`, `CorporateActionNotificationV07`, `CorporateActionNotificationV08`, `CorporateActionNotificationV09`, `CorporateActionNotificationV10`, `CorporateActionNotificationV11`, `CorporateActionNotificationV12`, `CorporateActionNotificationV13`, `CorporateActionNotificationV14`, `CorporateActionNotificationV15`, `CorporateActionNotificationV16`
+
+## ExemptionTypeUsageRule (20)
+
+> The lists of exemption type codes to be used in ExemptionType are provided in the document titled "ETYP-ITYP Exemption & Income Type Codes" that is available on the SMPG website at www.smpg.info.
+
+Not checked because usage guidance: says where the lists of exemption type codes are published (a document on the SMPG website); it states no check on the data
+
+Types: `CashOption42`, `CashOption43`, `CashOption44`, `CashOption46`, `CashOption47`, `CashOption49`, `CashOption50`, `CashOption51`, `CashOption52`, `CashOption53`, `CashOption54`, `CashOption55`, `SecuritiesOption49`, `SecuritiesOption50`, `SecuritiesOption55`, `SecuritiesOption57`, `SecuritiesOption59`, `SecuritiesOption60`, `SecuritiesOption61`, `SecuritiesOption63`
+
+## IncomeTypeUsageRule (20)
+
+> The lists of income type codes to be used in IncomeType are provided in the document titled "ETYP-ITYP Exemption & Income Type Codes" that is available on the SMPG website at www.smpg.info.
+
+Not checked because names a list of codes kept in an external document (ETYP-ITYP Exemption & Income Type Codes of the SMPG), a register that is not in the data
+
+Types: `CashOption42`, `CashOption43`, `CashOption44`, `CashOption46`, `CashOption47`, `CashOption49`, `CashOption50`, `CashOption51`, `CashOption52`, `CashOption53`, `CashOption54`, `CashOption55`, `SecuritiesOption49`, `SecuritiesOption50`, `SecuritiesOption55`, `SecuritiesOption57`, `SecuritiesOption59`, `SecuritiesOption60`, `SecuritiesOption61`, `SecuritiesOption63`
+
+## OptionNumberRule (20)
+
+> The CorporateActionConfirmationDetails/OptionNumber value provided must be the same as the one provided into the related CorporateActionOptionDetails/OptionNumber element of the CorporateActionNotification or CorporateActionMovementPreliminaryAdvice messages previously sent.
+
+Not checked because compares the OptionNumber with the one of messages sent earlier (a CorporateActionNotification or CorporateActionMovementPreliminaryAdvice): a rule about other messages, not checkable on this one
+
+Types: `CorporateActionMovementConfirmation002V07`, `CorporateActionMovementConfirmation002V08`, `CorporateActionMovementConfirmationV01`, `CorporateActionMovementConfirmationV02`, `CorporateActionMovementConfirmationV03`, `CorporateActionMovementConfirmationV04`, `CorporateActionMovementConfirmationV05`, `CorporateActionMovementConfirmationV06`, `CorporateActionMovementConfirmationV07`, `CorporateActionMovementConfirmationV08`, `CorporateActionMovementReversalAdvice002V07`, `CorporateActionMovementReversalAdvice002V08`, `CorporateActionMovementReversalAdviceV01`, `CorporateActionMovementReversalAdviceV02`, `CorporateActionMovementReversalAdviceV03`, `CorporateActionMovementReversalAdviceV04`, `CorporateActionMovementReversalAdviceV05`, `CorporateActionMovementReversalAdviceV06`, `CorporateActionMovementReversalAdviceV07`, `CorporateActionMovementReversalAdviceV08`
+
 ## LinkedQuantityRule (19)
 
 > If linked quantity for partial pair-off and turned quantity for partial turns is used, then its usage must be pre-agreed between the message account owner and account servicer.
@@ -303,6 +551,38 @@ Not checked because usage guidance: the SettlementInstruction is for the plain v
 
 Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlementTransactionInstruction002V07`, `SecuritiesSettlementTransactionInstruction002V08`, `SecuritiesSettlementTransactionInstruction002V09`, `SecuritiesSettlementTransactionInstruction002V10`, `SecuritiesSettlementTransactionInstruction002V11`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionInstructionV06`, `SecuritiesSettlementTransactionInstructionV07`, `SecuritiesSettlementTransactionInstructionV08`, `SecuritiesSettlementTransactionInstructionV09`, `SecuritiesSettlementTransactionInstructionV10`, `SecuritiesSettlementTransactionInstructionV11`, `SecuritiesSettlementTransactionInstructionV12`, `SecuritiesSettlementTransactionInstructionV13`
 
+## AdditionalReasonInforrmationRule (18)
+
+> AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+
+Not checked because whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `PendingStatusReason16`, `PendingStatusReason26`, `PendingStatusReason34`, `RejectedStatusReason27`, `RejectedStatusReason28`, `RejectedStatusReason34`, `RejectedStatusReason42`, `RejectedStatusReason54`, `RejectedStatusReason56`, `RejectedStatusReason57`, `RejectedStatusReason58`, `RejectedStatusReason59`, `RejectedStatusReason60`, `RejectedStatusReason62`, `RejectedStatusReason63`, `RejectedStatusReason65`, `ReturnedStatusReason1`, `ReturnedStatusReason2`
+
+## GrossDividendRate3Rule (18)
+
+> Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3).
+
+Not checked because the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
+
+Types: `CorporateActionRate101`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate70`, `CorporateActionRate74`, `CorporateActionRate82`, `CorporateActionRate85`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate98`, `Rate35`, `Rate37`, `RateDetails23`, `RateDetails24`, `RateDetails27`, `RateDetails30`, `RateDetails32`, `RateDetails33`
+
+## OptionNumberRule (18)
+
+> For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option.
+
+Not checked because checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.
+
+Types: `CorporateActionOption141`, `CorporateActionOption144`, `CorporateActionOption151`, `CorporateActionOption156`, `CorporateActionOption167`, `CorporateActionOption169`, `CorporateActionOption182`, `CorporateActionOption184`, `CorporateActionOption186`, `CorporateActionOption187`, `CorporateActionOption196`, `CorporateActionOption197`, `CorporateActionOption201`, `CorporateActionOption203`, `CorporateActionOption238`, `CorporateActionOption239`, `CorporateActionOption241`, `CorporateActionOption242`
+
+## SafekeepingPlaceRule (18)
+
+> SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD.
+
+Not checked because usage guidance: SafekeepingPlace is only for global custodians that let clients choose where the securities are held; the role of the sender is not in the message data
+
+Types: `CorporateActionOption141`, `CorporateActionOption144`, `CorporateActionOption151`, `CorporateActionOption156`, `CorporateActionOption167`, `CorporateActionOption169`, `CorporateActionOption182`, `CorporateActionOption184`, `CorporateActionOption186`, `CorporateActionOption187`, `CorporateActionOption196`, `CorporateActionOption197`, `CorporateActionOption201`, `CorporateActionOption203`, `CorporateActionOption238`, `CorporateActionOption239`, `CorporateActionOption241`, `CorporateActionOption242`
+
 ## TwoLegTransactionOpeningClosing2Rule (18)
 
 > For settlement of two part transactions (buy-sell back, sell buy-back, collateral in and out), the opening/initiation and closing/return of the transaction is identified by the providing of the following combination of SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Sell-Buy Back: Sell SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (giver) Out Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI) Collateral (taker) In Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: CollateralIn (COLI).
@@ -310,6 +590,14 @@ Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlement
 Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
 
 Types: `TransactionDetails113`, `TransactionDetails115`, `TransactionDetails121`, `TransactionDetails123`, `TransactionDetails128`, `TransactionDetails130`, `TransactionDetails133`, `TransactionDetails134`, `TransactionDetails142`, `TransactionDetails144`, `TransactionDetails147`, `TransactionDetails148`, `TransactionDetails161`, `TransactionDetails164`, `TransactionDetails166`, `TransactionDetails170`, `TransactionDetails177`, `TransactionDetails185`
+
+## AdditionalInformationRule (17)
+
+> Elements in AdditionalInformation and CorporateActionInstruction/AdditionalInformation must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `CorporateActionInstruction002V06`, `CorporateActionInstruction002V07`, `CorporateActionInstruction002V08`, `CorporateActionInstruction002V09`, `CorporateActionInstruction002V10`, `CorporateActionInstruction002V11`, `CorporateActionInstruction002V12`, `CorporateActionInstruction002V13`, `CorporateActionInstructionV06`, `CorporateActionInstructionV07`, `CorporateActionInstructionV08`, `CorporateActionInstructionV09`, `CorporateActionInstructionV10`, `CorporateActionInstructionV11`, `CorporateActionInstructionV12`, `CorporateActionInstructionV13`, `CorporateActionInstructionV14`
 
 ## LinkagesUsageRule (17)
 
@@ -319,6 +607,14 @@ Not checked because usage rule about which message to use for which purpose (mod
 
 Types: `SecuritiesSettlementTransactionModificationRequest002V04`, `SecuritiesSettlementTransactionModificationRequest002V05`, `SecuritiesSettlementTransactionModificationRequest002V06`, `SecuritiesSettlementTransactionModificationRequest002V07`, `SecuritiesSettlementTransactionModificationRequest002V08`, `SecuritiesSettlementTransactionModificationRequest002V09`, `SecuritiesSettlementTransactionModificationRequestV01`, `SecuritiesSettlementTransactionModificationRequestV02`, `SecuritiesSettlementTransactionModificationRequestV03`, `SecuritiesSettlementTransactionModificationRequestV04`, `SecuritiesSettlementTransactionModificationRequestV05`, `SecuritiesSettlementTransactionModificationRequestV06`, `SecuritiesSettlementTransactionModificationRequestV07`, `SecuritiesSettlementTransactionModificationRequestV08`, `SecuritiesSettlementTransactionModificationRequestV09`, `SecuritiesSettlementTransactionModificationRequestV10`, `SecuritiesSettlementTransactionModificationRequestV11`
 
+## OptionTypeUnknownProceedsUsageRule (17)
+
+> When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event.
+
+Not checked because a rule on the whole life cycle of the event (the code PRUN is to be maintained throughout), across messages, and a recommendation ('should'): not checkable on one message
+
+Types: `CorporateActionOption138`, `CorporateActionOption150`, `CorporateActionOption152`, `CorporateActionOption161`, `CorporateActionOption163`, `CorporateActionOption176`, `CorporateActionOption177`, `CorporateActionOption191`, `CorporateActionOption193`, `CorporateActionOption208`, `CorporateActionOption210`, `CorporateActionOption216`, `CorporateActionOption224`, `CorporateActionOption228`, `CorporateActionOption236`, `CorporateActionOption247`, `CorporateActionOption251`
+
 ## ValidISINRule (17)
 
 > ISIN code must pass checksum validation.
@@ -326,6 +622,22 @@ Types: `SecuritiesSettlementTransactionModificationRequest002V04`, `SecuritiesSe
 Not checked because the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here
 
 Types: `CreditDefaultSwapDerivative4`, `CreditDefaultSwapDerivative6`, `SecurityInstrumentDescription17`, `SecurityInstrumentDescription9`, `TransparencyDataReport10`, `TransparencyDataReport11`, `TransparencyDataReport12`, `TransparencyDataReport13`, `TransparencyDataReport14`, `TransparencyDataReport15`, `TransparencyDataReport16`, `TransparencyDataReport17`, `TransparencyDataReport18`, `TransparencyDataReport20`, `TransparencyDataReport21`, `TransparencyDataReport22`, `VolumeCapReport2`
+
+## NetDistributionRate2Rule (16)
+
+> Only a single occurrence of either NetDistributionRate/Amount or NetDistributionRate/AmountAndRateStatus or NetDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7).
+
+Not checked because checkable (at most one occurrence of NetDistributionRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
+
+Types: `CorporateActionRate119`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate140`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`
+
+## NetDividendRate2Rule (16)
+
+> Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7).
+
+Not checked because checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.
+
+Types: `CorporateActionRate100`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate99`, `Rate36`, `Rate38`, `RateDetails31`, `RateDetails34`
 
 ## OpeningClosingUsageRule (16)
 
@@ -359,6 +671,30 @@ Not checked because describes which combinations of SecuritiesMovementType and S
 
 Types: `SecuritiesSettlementTransactionAllegementNotification002V08`, `SecuritiesSettlementTransactionAllegementNotification002V09`, `SecuritiesSettlementTransactionAllegementNotification002V10`, `SecuritiesSettlementTransactionAllegementNotificationV08`, `SecuritiesSettlementTransactionAllegementNotificationV09`, `SecuritiesSettlementTransactionAllegementNotificationV10`, `SecuritiesSettlementTransactionAllegementNotificationV11`, `SecuritiesSettlementTransactionAllegementNotificationV12`, `SecuritiesSettlementTransactionInstruction002V09`, `SecuritiesSettlementTransactionInstruction002V10`, `SecuritiesSettlementTransactionInstruction002V11`, `SecuritiesSettlementTransactionInstructionV09`, `SecuritiesSettlementTransactionInstructionV10`, `SecuritiesSettlementTransactionInstructionV11`, `SecuritiesSettlementTransactionInstructionV12`, `SecuritiesSettlementTransactionInstructionV13`
 
+## HoldingBalanceTypeRule (15)
+
+> In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible).
+
+Not checked because checkable (at most one occurrence of HoldingBalance has the BalanceType ELIG; the text says 'one and only one ... may be'), but the reading vocabulary has no count of the items that meet a condition: a follow-up of the area work.
+
+Types: `EligiblePosition10`, `EligiblePosition11`, `EligiblePosition12`, `EligiblePosition13`, `EligiblePosition14`, `EligiblePosition15`, `EligiblePosition16`, `EligiblePosition17`, `EligiblePosition18`, `EligiblePosition19`, `EligiblePosition20`, `EligiblePosition21`, `EligiblePosition7`, `EligiblePosition8`, `EligiblePosition9`
+
+## IssuerOfferorTaxabilityIndicatorUsageRule (15)
+
+> The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest. The list of proprietary IssuerOfferorTaxabilityIndicator codes that may be used are provided in the document "TXAP Taxability Codes" available on the SMPG website at www.smpg.info.
+
+Not checked because usage guidance and an external list: whether a tax rate is provided is checkable, but 'events such as dividend or interest' is not a list of events, and the codes are in an external SMPG document (TXAP Taxability Codes) that is not in the data
+
+Types: `CashOption100`, `CashOption107`, `CashOption113`, `CashOption116`, `CashOption56`, `CashOption63`, `CashOption65`, `CashOption69`, `CashOption71`, `CashOption75`, `CashOption77`, `CashOption82`, `CashOption83`, `CashOption90`, `CashOption96`
+
+## SafekeepingPlaceRule (15)
+
+> SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD.
+
+Not checked because usage guidance: who may use SafekeepingPlace (global custodians that let clients choose where the securities are held) is not in the message data
+
+Types: `AccountIdentification43`, `AccountIdentification44`, `AccountIdentification45`, `AccountIdentification50`, `AccountIdentification53`, `AccountIdentification54`, `AccountIdentification56`, `AccountIdentification57`, `AccountIdentification58`, `AccountIdentification63`, `AccountIdentification66`, `AccountIdentification67`, `AccountIdentification68`, `AccountIdentification74`, `AccountIdentification77`
+
 ## TwoLegTransactionOpeningClosingRule (15)
 
 > For transactions settling in two legs (Securities Financing), the opening/initiation and closing/return information of the transaction is provided by sending the below combination of SecuritiesMovementType codes and SecuritiesFinancingTransactionType codes: Repo Opening SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: Repo (REPU) Repo Closing SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: Repo (REPU) Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: ReverseRepo (RVPO) Securities Lending Initiation SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: SecuritiesLending (SECL) Securities Lending Return SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: SecuritiesBorrowing (SECB).
@@ -366,6 +702,14 @@ Types: `SecuritiesSettlementTransactionAllegementNotification002V08`, `Securitie
 Not checked because describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
 
 Types: `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactionDetails2`, `SecuritiesFinancingTransactionDetails21`, `SecuritiesFinancingTransactionDetails24`, `SecuritiesFinancingTransactionDetails26`, `SecuritiesFinancingTransactionDetails33`, `SecuritiesFinancingTransactionDetails35`, `SecuritiesFinancingTransactionDetails36`, `SecuritiesFinancingTransactionDetails8`, `TransactionTypeAndAdditionalParameters10`, `TransactionTypeAndAdditionalParameters12`, `TransactionTypeAndAdditionalParameters16`, `TransactionTypeAndAdditionalParameters19`, `TransactionTypeAndAdditionalParameters22`, `TransactionTypeAndAdditionalParameters3`
+
+## InterestPaymentRule (14)
+
+> CorporateActionDetails/RateAndAmountDetails/InterestRate and CorporateActionOptionsDetails/RateAndAmountDetails/InterestRateUsedforPayment must not be mixed. InterestRate is used to provide the annual rate of the financial instrument. InterestRateUsedforPayment is used to provide the applicable rate for the current payment, after all calculations have been performed, that is, application of period and method of interest computation.
+
+Not checked because the text does not say what 'must not be mixed' forbids (both present in one message? in one option?) and names CorporateActionOptionsDetails, which is not an element of the type (it has CorporateActionOptionDetails), and InterestRateUsedforPayment in a different case; the rest of the text is a definition of the two elements: no meaning is guessed
+
+Types: `CorporateActionNotification002V08`, `CorporateActionNotification002V09`, `CorporateActionNotification002V10`, `CorporateActionNotification002V11`, `CorporateActionNotification002V12`, `CorporateActionNotification002V13`, `CorporateActionNotification002V14`, `CorporateActionNotificationV08`, `CorporateActionNotificationV09`, `CorporateActionNotificationV10`, `CorporateActionNotificationV11`, `CorporateActionNotificationV12`, `CorporateActionNotificationV13`, `CorporateActionNotificationV14`
 
 ## ModificationRequestPresenceRule (14)
 
@@ -415,6 +759,14 @@ Not checked because the text names the element 'TypeOfPriceCode', which the type
 
 Types: `PriceInformation12`, `PriceInformation13`, `PriceInformation14`, `PriceInformation16`, `PriceInformation18`, `PriceInformation19`, `PriceInformation20`, `PriceInformation21`, `PriceInformation22`, `PriceInformation24`, `PriceInformation29`, `PriceInformation30`, `PriceInformation5`, `PriceInformation6`
 
+## DeclarationDetailsRule (13)
+
+> Unless bilaterally agreed, DeclarionDetails must not contain information that can be provided in a structured field.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `PartyIdentification101`, `PartyIdentification142`, `PartyIdentification154`, `PartyIdentification233`, `PartyIdentification234`, `PartyIdentification236`, `PartyIdentification244`, `PartyIdentification251`, `PartyIdentification252`, `PartyIdentification33`, `PartyIdentification50`, `PartyIdentification56`, `PartyIdentification93`
+
 ## HoldingAdditionalDetailsRule (13)
 
 > Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.
@@ -422,6 +774,14 @@ Types: `PriceInformation12`, `PriceInformation13`, `PriceInformation14`, `PriceI
 Not checked because the text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text
 
 Types: `AggregateBalancePerSafekeepingPlace11`, `AggregateBalancePerSafekeepingPlace15`, `AggregateBalancePerSafekeepingPlace20`, `AggregateBalancePerSafekeepingPlace24`, `AggregateBalancePerSafekeepingPlace28`, `AggregateBalancePerSafekeepingPlace31`, `AggregateBalancePerSafekeepingPlace32`, `AggregateBalancePerSafekeepingPlace36`, `AggregateBalancePerSafekeepingPlace39`, `AggregateBalancePerSafekeepingPlace41`, `AggregateBalancePerSafekeepingPlace43`, `AggregateBalancePerSafekeepingPlace44`, `AggregateBalancePerSafekeepingPlace8`
+
+## OfficialCorporateActionEventReference (13)
+
+> The Securities Market Practice Group (SMPG) has published market practice recommendations on the structure and usage of the Official Corporate Action Event Reference (COAF). These recommendations are available in the SMPG Global Market Practices Part 1 document on www.smpg.info.
+
+Not checked because governance: the SMPG market practice recommendations on the Official Corporate Action Event Reference are guidance, not a constraint on the data
+
+Types: `CorporateActionGeneralInformation125`, `CorporateActionGeneralInformation134`, `CorporateActionGeneralInformation136`, `CorporateActionGeneralInformation153`, `CorporateActionGeneralInformation165`, `CorporateActionGeneralInformation170`, `CorporateActionGeneralInformation171`, `CorporateActionGeneralInformation172`, `CorporateActionGeneralInformation175`, `CorporateActionGeneralInformation176`, `CorporateActionGeneralInformation194`, `CorporateActionGeneralInformation195`, `CorporateActionGeneralInformation196`
 
 ## OtherReferenceRule (13)
 
@@ -463,6 +823,14 @@ Not checked because the condition (the message is linked to an account opening r
 
 Types: `RedemptionMultipleOrderConfirmationV02`, `RedemptionOrderConfirmationAmendmentV01`, `RedemptionOrderConfirmationV03`, `RedemptionOrderConfirmationV04`, `RedemptionOrderConfirmationV05`, `RedemptionOrderConfirmationV06`, `SubscriptionMultipleOrderConfirmationV02`, `SubscriptionOrderConfirmationAmendmentV01`, `SubscriptionOrderConfirmationV03`, `SubscriptionOrderConfirmationV04`, `SubscriptionOrderConfirmationV05`, `SubscriptionOrderConfirmationV06`
 
+## AdditionalInformationRule (12)
+
+> All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `CorporateActionMovementConfirmationV01`, `CorporateActionMovementConfirmationV02`, `CorporateActionMovementConfirmationV03`, `CorporateActionMovementConfirmationV04`, `CorporateActionMovementConfirmationV05`, `CorporateActionMovementConfirmationV06`, `CorporateActionMovementReversalAdviceV01`, `CorporateActionMovementReversalAdviceV02`, `CorporateActionMovementReversalAdviceV03`, `CorporateActionMovementReversalAdviceV04`, `CorporateActionMovementReversalAdviceV05`, `CorporateActionMovementReversalAdviceV06`
+
 ## AdditionalPhysicalOrRegistrationDetailsRule (12)
 
 > If AdditionalPhysicalOrRegistrationDetails is used, then the instruction must be free of payment.
@@ -479,6 +847,78 @@ Not checked because checkable (a Linkage is present when SettlementTransactionCo
 
 Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlementTransactionInstruction002V07`, `SecuritiesSettlementTransactionInstruction002V08`, `SecuritiesSettlementTransactionInstruction002V09`, `SecuritiesSettlementTransactionInstruction002V10`, `SecuritiesSettlementTransactionInstruction002V11`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionInstructionV06`
 
+## DeemedRate1Rule (12)
+
+> If DeemedRate is repeated, then DeemedRate/RateTypeAndAmountAndRateStatus/RateType/Code values and DeemedRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of DeemedRate. (MT 564 NVR C8).
+
+Not checked because checkable (the RateType codes of the occurrences of DeemedRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+
+Types: `Rate36`, `Rate38`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`, `RateDetails31`, `RateDetails34`
+
+## DeemedRate2Rule (12)
+
+> Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).
+
+Not checked because checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.
+
+Types: `Rate36`, `Rate38`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`, `RateDetails31`, `RateDetails34`
+
+## GrossDividendRate3Rule (12)
+
+> Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).
+
+Not checked because checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.
+
+Types: `CorporateActionRate100`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate99`
+
+## NetDividendRate1Rule (12)
+
+> If NetDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 564 NVR C8).
+
+Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of NetDividendRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
+
+Types: `CorporateActionRate100`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate99`
+
+## NetDividendRate2Rule (12)
+
+> Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7).
+
+Not checked because the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of NetDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
+
+Types: `CorporateActionRate67`, `CorporateActionRate68`, `CorporateActionRate76`, `CorporateActionRate79`, `CorporateActionRate80`, `CorporateActionRate81`, `CorporateActionRate83`, `CorporateActionRate84`, `RateDetails22`, `RateDetails25`, `RateDetails26`, `RateDetails28`
+
+## OptionNumber1Rule (12)
+
+> For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option.
+
+Not checked because checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+
+Types: `CorporateActionOption142`, `CorporateActionOption146`, `CorporateActionOption155`, `CorporateActionOption158`, `CorporateActionOption165`, `CorporateActionOption172`, `CorporateActionOption180`, `CorporateActionOption188`, `CorporateActionOption198`, `CorporateActionOption204`, `CorporateActionOption237`, `CorporateActionOption243`
+
+## OptionNumber2Rule (12)
+
+> When the CorporateActionInstruction is unsolicited, ie, the instruction has not been preceded by an Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited).
+
+Not checked because whether the instruction is unsolicited (not preceded by a CorporateActionNotification) is not in the message data (no element says it), so the condition cannot be evaluated
+
+Types: `CorporateActionOption103`, `CorporateActionOption118`, `CorporateActionOption123`, `CorporateActionOption131`, `CorporateActionOption134`, `CorporateActionOption21`, `CorporateActionOption25`, `CorporateActionOption38`, `CorporateActionOption42`, `CorporateActionOption5`, `CorporateActionOption57`, `CorporateActionOption6`
+
+## OptionNumber2Rule (12)
+
+> When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by a Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited).
+
+Not checked because whether the instruction is unsolicited, that is, has not been preceded by a Corporate Action Notification, depends on another message and is not in the message data
+
+Types: `CorporateActionOption142`, `CorporateActionOption146`, `CorporateActionOption155`, `CorporateActionOption158`, `CorporateActionOption165`, `CorporateActionOption172`, `CorporateActionOption180`, `CorporateActionOption188`, `CorporateActionOption198`, `CorporateActionOption204`, `CorporateActionOption237`, `CorporateActionOption243`
+
+## OtherDocumentIdentificationRule (12)
+
+> If CorporateActionConfirmationdetails/CashMovementDetails/AmountDetails/IndemnityAmount is present, then OtherDocumentationIdentification must be present to refer to the linked settlement confirmation.
+
+Not checked because the text names CorporateActionConfirmationdetails/CashMovementDetails/AmountDetails/IndemnityAmount (CashOption19 has no AmountDetails; its amount is PostingAmount) and OtherDocumentationIdentification (the member is OtherDocumentIdentification): a defect of the specification's text for this type, and which elements it means is not guessed (to be ruled on)
+
+Types: `CorporateActionMovementConfirmationV01`, `CorporateActionMovementConfirmationV02`, `CorporateActionMovementConfirmationV03`, `CorporateActionMovementConfirmationV04`, `CorporateActionMovementConfirmationV05`, `CorporateActionMovementConfirmationV06`, `CorporateActionMovementReversalAdviceV01`, `CorporateActionMovementReversalAdviceV02`, `CorporateActionMovementReversalAdviceV03`, `CorporateActionMovementReversalAdviceV04`, `CorporateActionMovementReversalAdviceV05`, `CorporateActionMovementReversalAdviceV06`
+
 ## RegistrationDetailsRule (12)
 
 > If SettlementParameters/Registration is used with code YREG (Registration to take place), then additional registration details must be specified in the AdditonalInformation/RegistrationDetails field of the Party (Receiving or DeliveringSettlementParties) under whom the registration must take place, unless this information is already available at the account servicer via standing instruction/SLA.
@@ -486,6 +926,30 @@ Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlement
 Not checked because whether additional registration details are specified in the RegistrationDetails of the party under whom the registration takes place, unless the account servicer already has them by standing instruction or SLA, depends on information outside the message (a standing instruction or SLA)
 
 Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlementTransactionInstruction002V07`, `SecuritiesSettlementTransactionInstruction002V08`, `SecuritiesSettlementTransactionInstruction002V09`, `SecuritiesSettlementTransactionInstruction002V10`, `SecuritiesSettlementTransactionInstruction002V11`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionInstructionV06`
+
+## ScripOrDividendReinvestment1Rule (12)
+
+> If CorporateActionConfirmationdetails/CashMovementDetails/AmountDetails/CashAmountCarriedForward or CorporateActionConfirmationdetails/CashMovementDetails/AmountDetails/CashAmountBroughtForward is present, then GeneralInformation/EventType/Code value must be either DVSC (ScripDividend) or DRIP (DividendReinvestment).
+
+Not checked because the text names GeneralInformation/EventType/Code, but the type has no GeneralInformation (it has CorporateActionGeneralInformation), and writes CorporateActionConfirmationdetails for CorporateActionConfirmationDetails: a defect of the specification's text; no meaning is guessed
+
+Types: `CorporateActionMovementConfirmationV01`, `CorporateActionMovementConfirmationV02`, `CorporateActionMovementConfirmationV03`, `CorporateActionMovementConfirmationV04`, `CorporateActionMovementConfirmationV05`, `CorporateActionMovementConfirmationV06`, `CorporateActionMovementReversalAdviceV01`, `CorporateActionMovementReversalAdviceV02`, `CorporateActionMovementReversalAdviceV03`, `CorporateActionMovementReversalAdviceV04`, `CorporateActionMovementReversalAdviceV05`, `CorporateActionMovementReversalAdviceV06`
+
+## ScripOrDividendReinvestment2Rule (12)
+
+> If CorporateActionConfirmationdetails/CashMovementDetails/AmountDetails/NotionalDividendPayableAmount or CorporateActionConfirmationdetails/CashMovementDetails/AmountDetails/NotionalTaxAmount is present, then GeneralInformation/EventType/Code value must be DVSC (ScripDividend).
+
+Not checked because the text names 'CorporateActionConfirmationdetails/CashMovementDetails/AmountDetails/...' and 'GeneralInformation/EventType/Code', which the type does not have (CashMovementDetails has no AmountDetails; the member is CorporateActionGeneralInformation): a defect of the specification's text, no meaning is guessed
+
+Types: `CorporateActionMovementConfirmationV01`, `CorporateActionMovementConfirmationV02`, `CorporateActionMovementConfirmationV03`, `CorporateActionMovementConfirmationV04`, `CorporateActionMovementConfirmationV05`, `CorporateActionMovementConfirmationV06`, `CorporateActionMovementReversalAdviceV01`, `CorporateActionMovementReversalAdviceV02`, `CorporateActionMovementReversalAdviceV03`, `CorporateActionMovementReversalAdviceV04`, `CorporateActionMovementReversalAdviceV05`, `CorporateActionMovementReversalAdviceV06`
+
+## ScripOrDividendReinvestment3Rule (12)
+
+> If CorporateActionConfirmationdetails/CashMovementDetails/TaxVoucherDetails/BargainDate or CorporateActionConfirmationdetails/CashMovementDetails/TaxVoucherDetails/BargainSettlementDate is present, then GeneralInformation/EventType/Code value must be DRIP (DividendReinvestment).
+
+Not checked because the text names GeneralInformation/EventType/Code, but the type has no GeneralInformation (it has CorporateActionGeneralInformation), and writes CorporateActionConfirmationdetails for CorporateActionConfirmationDetails: a defect of the specification's text; no meaning is guessed
+
+Types: `CorporateActionMovementConfirmationV01`, `CorporateActionMovementConfirmationV02`, `CorporateActionMovementConfirmationV03`, `CorporateActionMovementConfirmationV04`, `CorporateActionMovementConfirmationV05`, `CorporateActionMovementConfirmationV06`, `CorporateActionMovementReversalAdviceV01`, `CorporateActionMovementReversalAdviceV02`, `CorporateActionMovementReversalAdviceV03`, `CorporateActionMovementReversalAdviceV04`, `CorporateActionMovementReversalAdviceV05`, `CorporateActionMovementReversalAdviceV06`
 
 ## TwoLegTransactionOpeningClosing1Rule (12)
 
@@ -502,6 +966,22 @@ Types: `TransactionDetails103`, `TransactionDetails112`, `TransactionDetails187`
 Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
 
 Types: `TransactionDetails103`, `TransactionDetails112`, `TransactionDetails187`, `TransactionDetails24`, `TransactionDetails37`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails63`, `TransactionDetails78`, `TransactionDetails91`, `TransactionDetails95`, `TransactionDetails98`
+
+## GrossDistributionRate2Rule (11)
+
+> If GrossDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDistributionRate. (MT 564 NVR C8).
+
+Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of GrossDistributionRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
+
+Types: `CorporateActionRate119`, `CorporateActionRate126`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate139`, `CorporateActionRate140`, `Rate43`, `Rate44`, `Rate47`, `Rate48`, `Rate49`
+
+## IssuerOfferorTaxabilityIndicatorUsageRule (11)
+
+> The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest.
+
+Not checked because usage guidance: whether no tax rate is provided in the message and whether the event is 'such as dividend or interest' depend on the meaning of the event, which no element of this type states
+
+Types: `CashOption16`, `CashOption17`, `CashOption24`, `CashOption25`, `CashOption31`, `CashOption32`, `SecuritiesOption24`, `SecuritiesOption25`, `SecuritiesOption33`, `SecuritiesOption38`, `SecuritiesOption40`
 
 ## LateDeliveryDateRule (11)
 
@@ -599,6 +1079,14 @@ Not checked because describes which combinations of SecuritiesMovementType and S
 
 Types: `SecuritiesSettlementTransactionConfirmation002V06`, `SecuritiesSettlementTransactionConfirmation002V07`, `SecuritiesSettlementTransactionConfirmation002V08`, `SecuritiesSettlementTransactionConfirmationV01`, `SecuritiesSettlementTransactionConfirmationV02`, `SecuritiesSettlementTransactionConfirmationV03`, `SecuritiesSettlementTransactionConfirmationV04`, `SecuritiesSettlementTransactionConfirmationV05`, `SecuritiesSettlementTransactionConfirmationV06`, `SecuritiesSettlementTransactionConfirmationV07`, `SecuritiesSettlementTransactionConfirmationV08`
 
+## WithholdingTaxRate2Rule (11)
+
+> Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7).
+
+Not checked because the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
+
+Types: `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate111`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate87`, `CorporateActionRate97`, `CorporateActionRate99`
+
 ## AccountIdentificationRule (10)
 
 > If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN.
@@ -614,6 +1102,30 @@ Types: `RedemptionBulkOrderConfirmationAmendmentV01`, `RedemptionBulkOrderConfir
 Not checked because the text names AllegementStatus, which the type does not have, and UpdateType, which is not in the type either (a specification defect: no reading is guessed); it also depends on a bilateral agreement and on whether an allegement was removed or cancelled, which is not in the message data
 
 Types: `SecuritiesTradeDetails17`, `SecuritiesTradeDetails23`, `SecuritiesTradeDetails35`, `SecuritiesTradeDetails4`, `SecuritiesTradeDetails49`, `SecuritiesTradeDetails61`, `SecuritiesTradeDetails68`, `SecuritiesTradeDetails69`, `SecuritiesTradeDetails71`, `SecuritiesTradeDetails85`
+
+## IssuerOfferorTaxabilityIndicatorUsageRule (10)
+
+> The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest. The list of IssuerOfferorTaxabilityIndicator codes to be used are provided in the document titled " TXAP Taxability Codes" that is available on the SMPG website at www.smpg.info.
+
+Not checked because usage guidance and an external list: whether a tax rate is provided is checkable, but 'events such as dividend or interest' is not a list of events, and the codes are in an external SMPG document (TXAP Taxability Codes) that is not in the data
+
+Types: `CashOption42`, `CashOption43`, `CashOption44`, `CashOption46`, `CashOption47`, `CashOption49`, `SecuritiesOption49`, `SecuritiesOption50`, `SecuritiesOption55`, `SecuritiesOption57`
+
+## IssuerOfferorTaxabilityIndicatorUsageRule (10)
+
+> The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest. The list of proprietary IssuerOfferorTaxabilityIndicator codes that may be used are provided in the document titled " TXAP Taxability Codes" that is available on the SMPG website at www.smpg.info.
+
+Not checked because usage guidance: whether a tax rate is provided is not named as an element, 'events such as dividend or interest' is a meaning, and the list of proprietary codes is in a document outside the message
+
+Types: `CashOption50`, `CashOption51`, `CashOption52`, `CashOption53`, `CashOption54`, `CashOption55`, `SecuritiesOption59`, `SecuritiesOption60`, `SecuritiesOption61`, `SecuritiesOption63`
+
+## NettDividendRate2Rule (10)
+
+> Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3).
+
+Not checked because the text names one element only ('either NetDividendRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed
+
+Types: `CorporateActionRate101`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate70`, `CorporateActionRate74`, `CorporateActionRate82`, `CorporateActionRate85`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate98`
 
 ## OrderReferenceRule (10)
 
@@ -638,6 +1150,14 @@ Types: `FinancialInstrumentAttributes111`, `FinancialInstrumentAttributes112`, `
 Not checked because gives the meaning of an absent 'Shortlong' (a default of long, balance positive), but the element of the type is ShortLongIndicator and it is mandatory (1..1), so the case cannot occur: a defect of the specification, not guessed
 
 Types: `ClosingBalance1`, `ClosingBalance3`, `ClosingBalance4`, `ClosingBalance5`, `ClosingBalance6`, `OpeningBalance1`, `OpeningBalance3`, `OpeningBalance4`, `OpeningBalance5`, `OpeningBalance6`
+
+## TaxRelatedRateRule (10)
+
+> If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 564 NVR C9).
+
+Not checked because checkable (the codes at RateType/Code are all different in the occurrences of TaxRelatedRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
+
+Types: `CorporateActionRate15`, `CorporateActionRate25`, `CorporateActionRate36`, `CorporateActionRate37`, `CorporateActionRate44`, `CorporateActionRate45`, `CorporateActionRate5`, `RateDetails10`, `RateDetails14`, `RateDetails3`
 
 ## TwoLegTransactionOpeningClosing1Rule (10)
 
@@ -687,6 +1207,22 @@ Not checked because the paths of the text (ProductTransfer\Portfolio\..., Transf
 
 Types: `ISATransfer1`, `ISATransfer10`, `ISATransfer2`, `ISATransfer4`, `ISATransfer5`, `ISATransfer6`, `ISATransfer7`, `ISATransfer9`, `PEPISATransfer11`
 
+## GrossDividendRate2Rule (9)
+
+> If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C9).
+
+Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of GrossDividendRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
+
+Types: `CorporateActionRate15`, `CorporateActionRate25`, `CorporateActionRate36`, `CorporateActionRate37`, `CorporateActionRate44`, `CorporateActionRate45`, `RateDetails10`, `RateDetails14`, `RateDetails3`
+
+## GrossDividendRate3Rule (9)
+
+> Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8).
+
+Not checked because checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.
+
+Types: `CorporateActionRate15`, `CorporateActionRate25`, `CorporateActionRate36`, `CorporateActionRate37`, `CorporateActionRate44`, `CorporateActionRate45`, `RateDetails10`, `RateDetails14`, `RateDetails3`
+
 ## ISARule (9)
 
 > If ProductTransfer\Portfolio\ISA or ProductTransfer\Portfolio\Portfolio is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If ProductTransfer\Portfolio\ISA or ProductTransfer\Portfolio\Portfolio is present then the message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed.
@@ -727,6 +1263,14 @@ Not checked because the condition (the message is linked to an account opening r
 
 Types: `RedemptionMultipleOrderV02`, `RedemptionOrderV03`, `RedemptionOrderV04`, `RedemptionOrderV05`, `SubscriptionMultipleOrderV02`, `SubscriptionOrderV03`, `SubscriptionOrderV04`, `SubscriptionOrderV05`
 
+## AdditionalInformationRule (8)
+
+> The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise (bilaterally, or as the element definition advises), is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `CorporateActionNarrative26`, `CorporateActionNarrative39`, `CorporateActionNarrative44`, `CorporateActionNarrative47`, `CorporateActionNarrative50`, `CorporateActionNarrative54`, `CorporateActionNarrative58`, `CorporateActionNarrative63`
+
 ## AdditionalReasonInformationRule (8)
 
 > The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
@@ -734,6 +1278,22 @@ Types: `RedemptionMultipleOrderV02`, `RedemptionOrderV03`, `RedemptionOrderV04`,
 Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
 
 Types: `AcceptedStatusReason11`, `AcceptedStatusReason4`, `AcceptedStatusReason7`, `AcceptedStatusReason8`, `PendingProcessingStatusReason1`, `ProprietaryStatusAndReason5`, `ReceivedStatusReason1`, `RejectedStatusReason12`
+
+## AffectedAndUnaffectedBalanceRule (8)
+
+> Unaffected balance and Affected balances should only be mentioned as a result of the process that was run through the event. For instance lottery results, Dutch auction results or tender offer results.
+
+Not checked because usage guidance ('should only be mentioned as a result of the process that was run through the event'): whether a lottery, Dutch auction or tender offer ran is not in the message data, and 'should' is a recommendation
+
+Types: `CorporateActionBalanceDetails11`, `CorporateActionBalanceDetails18`, `CorporateActionBalanceDetails2`, `CorporateActionBalanceDetails22`, `CorporateActionBalanceDetails31`, `CorporateActionBalanceDetails35`, `CorporateActionBalanceDetails41`, `CorporateActionBalanceDetails45`
+
+## AffectedAndUnaffectedBalanceRule (8)
+
+> UnaffectedBalance and AffectedBalance should only be mentioned as a result of the process that was run through the event. For instance lottery results, Dutch auction results or tender offer results.
+
+Not checked because usage guidance ('should only be mentioned as a result of the process that was run through the event'): which process produced the balances is not in the message data, and the text gives no condition on the elements
+
+Types: `CorporateActionBalanceDetails1`, `CorporateActionBalanceDetails10`, `CorporateActionBalanceDetails17`, `CorporateActionBalanceDetails21`, `CorporateActionBalanceDetails29`, `CorporateActionBalanceDetails36`, `CorporateActionBalanceDetails43`, `CorporateActionBalanceDetails46`
 
 ## AllegementStatusRule (8)
 
@@ -759,6 +1319,94 @@ Not checked because usage guidance: says who is to use the cash settlement syste
 
 Types: `SettlementDetails113`, `SettlementDetails122`, `SettlementDetails138`, `SettlementDetails146`, `SettlementDetails158`, `SettlementDetails50`, `SettlementDetails68`, `SettlementDetails94`
 
+## GrossDistributionRate3Rule (8)
+
+> Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus or GrossDistributionRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).
+
+Not checked because checkable (at most one occurrence of GrossDistributionRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
+
+Types: `CorporateActionRate119`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate140`
+
+## GrossDividendRate3Rule (8)
+
+> Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7).
+
+Not checked because checkable (at most one occurrence of GrossDividendRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
+
+Types: `CorporateActionRate67`, `CorporateActionRate68`, `CorporateActionRate76`, `CorporateActionRate79`, `CorporateActionRate80`, `CorporateActionRate81`, `CorporateActionRate83`, `CorporateActionRate84`
+
+## GrossDividendRate3Rule (8)
+
+> Only a single occurrence of GrossDividendRate/Amount may be present. (MT 566 NVR C3).
+
+Not checked because checkable (at most one occurrence of GrossDividendRate is Amount; the occurrences of the other alternative are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
+
+Types: `CorporateActionRate20`, `CorporateActionRate26`, `CorporateActionRate38`, `CorporateActionRate46`, `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails7`
+
+## InterestPaymentRule (8)
+
+> CorporateActionDetails/RateAndAmountDetails/Interest and CorporateActionOptionsDetails/RateAndAmountDetails/InterestRateUsedforPayment must not be mixed. Interest is used to provide the annual rate of the financial instrument. InterestRateUsedforPayment is used to provide the applicable rate for the current payment, after all calculations have been performed, that is, application of period and method of interest computation.
+
+Not checked because 'must not be mixed' does not say what is forbidden (not both present, or not in one option and the other in the details), the text names CorporateActionOptionsDetails and InterestRateUsedforPayment (the type has CorporateActionOptionDetails and InterestRateUsedForPayment), and the rest only explains what the two elements are for: no meaning is guessed (to be ruled on)
+
+Types: `CorporateActionNotification002V06`, `CorporateActionNotification002V07`, `CorporateActionNotificationV02`, `CorporateActionNotificationV03`, `CorporateActionNotificationV04`, `CorporateActionNotificationV05`, `CorporateActionNotificationV06`, `CorporateActionNotificationV07`
+
+## InterestPeriodRule (8)
+
+> InterestPeriod must be used only if it is different from a normal accrued interest period.
+
+Not checked because usage guidance: InterestPeriod is to be used only if it differs from a normal accrued interest period; what a normal period is is not in the message data
+
+Types: `CorporateActionPeriod10`, `CorporateActionPeriod14`, `CorporateActionPeriod15`, `CorporateActionPeriod16`, `CorporateActionPeriod17`, `CorporateActionPeriod3`, `CorporateActionPeriod6`, `CorporateActionPeriod8`
+
+## NetDistributionRate1Rule (8)
+
+> If NetDistributionRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 564 NVR C8).
+
+Not checked because checkable (the RateType codes of the occurrences of NetDistributionRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+
+Types: `CorporateActionRate119`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate140`
+
+## NetDistributionRate1Rule (8)
+
+> If NetDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 564 NVR C8).
+
+Not checked because checkable (the RateType/Code values of the occurrences of NetDistributionRate are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`
+
+## NetDividendRate1Rule (8)
+
+> If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 564 NVR C8).
+
+Not checked because checkable (the RateType/Code values of NetDividendRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `Rate36`, `Rate38`, `RateDetails22`, `RateDetails25`, `RateDetails26`, `RateDetails28`, `RateDetails31`, `RateDetails34`
+
+## NetDividendRate1Rule (8)
+
+> NetDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 564 NVR C8).
+
+Not checked because checkable (the RateType/Code values of NetDividendRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `CorporateActionRate67`, `CorporateActionRate68`, `CorporateActionRate76`, `CorporateActionRate79`, `CorporateActionRate80`, `CorporateActionRate81`, `CorporateActionRate83`, `CorporateActionRate84`
+
+## NetDividendRate1Rule (8)
+
+> If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 566 NVR C4 ).
+
+Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of NetDividendRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
+
+Types: `Rate35`, `Rate37`, `RateDetails23`, `RateDetails24`, `RateDetails27`, `RateDetails30`, `RateDetails32`, `RateDetails33`
+
+## NetDividendRate2Rule (8)
+
+> Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3).
+
+Not checked because the text names only NetDividendRate/Amount, yet says 'both elements may not be present together': the second element is not named, a defect of the specification's text, and which element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.
+
+Types: `Rate35`, `Rate37`, `RateDetails23`, `RateDetails24`, `RateDetails27`, `RateDetails30`, `RateDetails32`, `RateDetails33`
+
 ## OneElementPresenceRule (8)
 
 > At least one of these subelements mut be present.
@@ -766,6 +1414,38 @@ Types: `SettlementDetails113`, `SettlementDetails122`, `SettlementDetails138`, `
 Not checked because the text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.
 
 Types: `AcceptorConfigurationContent14`, `AcceptorConfigurationContent15`, `CardPaymentEnvironment81`, `CardPaymentEnvironment82`, `CreditTransferContext1`, `MaintenanceDelegateAction10`, `MaintenanceDelegateAction11`, `PaymentContext30`
+
+## OptionNumber1Rule (8)
+
+> For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
+
+Not checked because checkable (the OptionNumber is different for each option), but the reading vocabulary has no uniqueness over the occurrences of a collection, and the type here is one option, the options being in its parent: a follow-up of the area work.
+
+Types: `CorporateActionOption103`, `CorporateActionOption21`, `CorporateActionOption25`, `CorporateActionOption38`, `CorporateActionOption42`, `CorporateActionOption5`, `CorporateActionOption57`, `CorporateActionOption6`
+
+## OptionNumber1Rule (8)
+
+> For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType for example in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
+
+Not checked because checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.
+
+Types: `CorporateActionOption120`, `CorporateActionOption128`, `CorporateActionOption166`, `CorporateActionOption170`, `CorporateActionOption181`, `CorporateActionOption192`, `CorporateActionOption200`, `CorporateActionOption202`
+
+## OptionNumber2Rule (8)
+
+> When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by an Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited).
+
+Not checked because whether the instruction is unsolicited (not preceded by a notification) is a relation to another message and not in the message data; the text also names OptionNumber/code, and OptionNumber is not a code
+
+Types: `CorporateActionOption120`, `CorporateActionOption128`, `CorporateActionOption166`, `CorporateActionOption170`, `CorporateActionOption181`, `CorporateActionOption192`, `CorporateActionOption200`, `CorporateActionOption202`
+
+## RevocabilityPeriodRule (8)
+
+> If WithdrawalIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.
+
+Not checked because the text names WithdrawalIndicator, which is not an element of the type (it has WithdrawalAllowedIndicator): a defect of the specification's text; which element is meant is not said, so no meaning is guessed
+
+Types: `CorporateActionOption10`, `CorporateActionOption19`, `CorporateActionOption20`, `CorporateActionOption3`, `CorporateActionOption35`, `CorporateActionOption36`, `CorporateActionOption51`, `CorporateActionOption52`
 
 ## SecuritiesFinancingSettlementUsageRule (8)
 
@@ -782,6 +1462,30 @@ Types: `SecuritiesSettlementTransactionModificationRequest002V07`, `SecuritiesSe
 Not checked because a guideline that gives permission (a reference may be repeated across TransferDetails): it forbids nothing, so there is nothing to check
 
 Types: `Transfer13`, `Transfer18`, `Transfer23`, `Transfer26`, `Transfer28`, `Transfer29`, `Transfer31`, `Transfer33`
+
+## TaxCreditRate1Rule (8)
+
+> If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C4 ).
+
+Not checked because checkable (the RateType/Code values of TaxCreditRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails23`, `RateDetails24`, `RateDetails27`, `RateDetails30`, `RateDetails7`
+
+## TaxCreditRate2Rule (8)
+
+> Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount may be present, both elements may not be present together. (MT 566 NVR C3).
+
+Not checked because checkable (at most one occurrence of TaxCreditRate is Rate or Amount; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
+
+Types: `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails23`, `RateDetails24`, `RateDetails27`, `RateDetails30`, `RateDetails7`
+
+## TaxRelatedRateRule (8)
+
+> If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 566 NVR C4 ).
+
+Not checked because checkable (the RateType/Code values of the occurrences of TaxRelatedRate are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `CorporateActionRate20`, `CorporateActionRate26`, `CorporateActionRate38`, `CorporateActionRate46`, `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails7`
 
 ## TotalAmountAndAmount2Rule (8)
 
@@ -847,6 +1551,14 @@ Not checked because whether the free text holds information that a structured fi
 
 Types: `IntraPositionDetails52`, `IntraPositionDetails53`, `IntraPositionDetails59`, `IntraPositionDetails61`, `IntraPositionDetails65`, `SecuritiesTradeDetails100`, `SecuritiesTradeDetails103`
 
+## BeneficialOwnerBreakdownRequestUGRule (7)
+
+> If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23).
+
+Not checked because on the preliminary advice versions V14 to V17 and 002V14 to 002V16 the text names CorporateActionOptionDetails, an element those types do not have (they have CorporateActionMovementDetails): a defect of the specification for these types, whose meaning is not guessed
+
+Types: `CorporateActionMovementPreliminaryAdvice002V14`, `CorporateActionMovementPreliminaryAdvice002V15`, `CorporateActionMovementPreliminaryAdvice002V16`, `CorporateActionMovementPreliminaryAdviceV14`, `CorporateActionMovementPreliminaryAdviceV15`, `CorporateActionMovementPreliminaryAdviceV16`, `CorporateActionMovementPreliminaryAdviceV17`
+
 ## BuyToCoverRule (7)
 
 > If SettlementParameters/SettlementTransactionCondition BuyToCover (BUTC) is present then at least one Linkage must be present with the reference of the sell instruction (may be more than one) to be covered by the concerned buy.
@@ -855,6 +1567,22 @@ Not checked because the linkage must carry the reference of the sell instruction
 
 Types: `SecuritiesSettlementTransactionInstructionV07`, `SecuritiesSettlementTransactionInstructionV08`, `SecuritiesSettlementTransactionInstructionV09`, `SecuritiesSettlementTransactionInstructionV10`, `SecuritiesSettlementTransactionInstructionV11`, `SecuritiesSettlementTransactionInstructionV12`, `SecuritiesSettlementTransactionInstructionV13`
 
+## DeemedRate1Rule (7)
+
+> If DeemedRate is repeated, then DeemedRate/RateTypeAndAmountAndRateStatus/RateType/Code values and DeemedRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of DeemedRate. (MT 566 NVR C4).
+
+Not checked because checkable (the RateType/Code values of DeemedRate/RateTypeAndAmountAndRateStatus and DeemedRate/RateTypeAndRate are all different across the occurrences of DeemedRate), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `Rate35`, `Rate37`, `Rate41`, `Rate45`, `Rate51`, `RateDetails32`, `RateDetails33`
+
+## DeemedRate2Rule (7)
+
+> Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate may be present, only one of those elements may be present. (MT 566 NVR C3).
+
+Not checked because the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of DeemedRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
+
+Types: `Rate35`, `Rate37`, `Rate41`, `Rate45`, `Rate51`, `RateDetails32`, `RateDetails33`
+
 ## MasterAndTransferReferencesGuideline1 (7)
 
 > TransferReference, ClientReference and CounterpartyReference may each be repeated across multiple instances of the TransferDetails component where the respective party has allocated only a single reference to all transfers within the instruction. Where the instructing party allocates a master reference to link several transfers together, but does not allocate individual references at transfer level, it should repeat that reference in the MasterReference and each instance of TransferReference.
@@ -862,6 +1590,14 @@ Types: `SecuritiesSettlementTransactionInstructionV07`, `SecuritiesSettlementTra
 Not checked because a guideline: says when a reference may be repeated across transfers and what the instructing party should do with a master reference; advice, not a constraint on the data
 
 Types: `Transfer11`, `Transfer15`, `Transfer19`, `Transfer21`, `Transfer27`, `Transfer30`, `Transfer32`
+
+## OptionTypeUnknownProceedsUsageRule (7)
+
+> When used, the corporate action option code Unknown Proceeds should be maintained throughout the full lifecycle of the event.
+
+Not checked because usage guidance ('should be maintained throughout the full lifecycle of the event'): a recommendation about what is sent in other messages of the event
+
+Types: `CorporateActionOption101`, `CorporateActionOption114`, `CorporateActionOption127`, `CorporateActionOption130`, `CorporateActionOption133`, `CorporateActionOption36`, `CorporateActionOption51`
 
 ## RegistrationDetailsRule (7)
 
@@ -887,6 +1623,22 @@ Not checked because checkable (MessageName starts with one of sese.001, sese.002
 
 Types: `TransferInstructionStatusReportV04`, `TransferInstructionStatusReportV05`, `TransferInstructionStatusReportV06`, `TransferInstructionStatusReportV07`, `TransferInstructionStatusReportV08`, `TransferInstructionStatusReportV09`, `TransferInstructionStatusReportV10`
 
+## SecondLevelTax1Rule (7)
+
+> If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 566 NVR C4).
+
+Not checked because checkable (the RateType/Code values of SecondLevelTax/RateTypeAndRate are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `Rate35`, `Rate37`, `Rate41`, `Rate45`, `Rate51`, `RateDetails32`, `RateDetails33`
+
+## SecondLevelTax2Rule (7)
+
+> Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3).
+
+Not checked because the text names SecondLevelTax/NotSpecifiedRate, which the choice of SecondLevelTax does not have (RateTypeAndRate, Amount, Rate): a defect of the specification's text for this type; no meaning is guessed. Also: Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.
+
+Types: `Rate35`, `Rate37`, `Rate41`, `Rate45`, `Rate51`, `RateDetails32`, `RateDetails33`
+
 ## SettlementStatusAndMatchedRule (7)
 
 > If settlement status/reason is present alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).
@@ -903,6 +1655,22 @@ Not checked because checkable (TotalUnitsNumber equals the sum of the UnitsNumbe
 
 Types: `Transfer28`, `Transfer29`, `Transfer31`, `Transfer33`, `Transfer35`, `Transfer37`, `Transfer38`
 
+## WithholdingTaxRate1Rule (7)
+
+> If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 566 NVR C4).
+
+Not checked because checkable (the codes at RateTypeAndRate/RateType/Code are all different in the occurrences of WithholdingTaxRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
+
+Types: `Rate35`, `Rate37`, `Rate41`, `Rate45`, `Rate51`, `RateDetails32`, `RateDetails33`
+
+## WithholdingTaxRate2Rule (7)
+
+> Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3).
+
+Not checked because checkable (at most one occurrence of WithholdingTaxRate is Amount, Rate or NotSpecifiedRate; the occurrences of the other alternatives are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
+
+Types: `Rate35`, `Rate37`, `Rate41`, `Rate45`, `Rate51`, `RateDetails32`, `RateDetails33`
+
 ## AdditionalDetailsRule (6)
 
 > Unless bilaterally agreed between the sender and receiver, if SettlementInstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
@@ -910,6 +1678,30 @@ Types: `Transfer28`, `Transfer29`, `Transfer31`, `Transfer33`, `Transfer35`, `Tr
 Not checked because whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
 
 Types: `SecuritiesFinancingTransactionDetails44`, `SecuritiesFinancingTransactionDetails49`, `SecuritiesFinancingTransactionDetails52`, `SecuritiesFinancingTransactionDetails53`, `SecuritiesFinancingTransactionDetails57`, `SecuritiesFinancingTransactionDetails59`
+
+## AdditionalInformationRule (6)
+
+> The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+
+Not checked because whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `UpdatedAdditionalInformation10`, `UpdatedAdditionalInformation13`, `UpdatedAdditionalInformation16`, `UpdatedAdditionalInformation20`, `UpdatedAdditionalInformation26`, `UpdatedAdditionalInformation8`
+
+## AgentRole1Rule (6)
+
+> IssuerAgent/Role PRIN (PrincipalAgent) can only be present in a single occurrence of IssuerAgent.
+
+Not checked because checkable (at most one occurrence of IssuerAgent has the Role PRIN), but the reading vocabulary has no count of the items that meet a condition: a follow-up of the area work.
+
+Types: `MeetingNotificationV08`, `MeetingNotificationV09`, `MeetingNotificationV10`, `MeetingNotificationV11`, `MeetingNotificationV12`, `MeetingNotificationV13`
+
+## CoexistenceIssuerSchemeNameRule (6)
+
+> During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName.
+
+Not checked because applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names
+
+Types: `GenericIdentification19`, `GenericIdentification20`, `GenericIdentification22`, `ProprietaryQuantity2`, `ProprietaryQuantity3`, `SecuritiesCertificate1`
 
 ## CurrencyToBuyOrSellRule (6)
 
@@ -919,6 +1711,14 @@ Not checked because usage guidance in prose (not to be used when standing instru
 
 Types: `Order14`, `Order16`, `Order17`, `Order18`, `Order23`, `Order24`
 
+## DeclaredRateRule (6)
+
+> DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one or if the dividend or the interest event makes it possible to elect amongst multiple currency options.
+
+Not checked because usage guidance ('may only be used if the dividend or interest is actually paid in a different currency, or the event allows several currency options'): what is actually paid, and whether the event offers currency options, are not in this type's data
+
+Types: `CorporateActionRate105`, `CorporateActionRate110`, `CorporateActionRate122`, `CorporateActionRate135`, `CorporateActionRate91`, `CorporateActionRate96`
+
 ## EDSMessagingEligibilityRule (6)
 
 > Applies only to distribution events that may be eligible for EDS ISO 20022 messaging services. It will not be present for Redemption or Reorganisation events.
@@ -926,6 +1726,30 @@ Types: `Order14`, `Order16`, `Order17`, `Order18`, `Order23`, `Order24`
 Not checked because the text does not say which elements show that the event is a distribution (or a redemption or reorganisation), so the condition is not in the message data; no meaning is guessed
 
 Types: `CorporateActionGeneralInformationSD13`, `CorporateActionGeneralInformationSD28`, `CorporateActionGeneralInformationSD33`, `CorporateActionGeneralInformationSD41`, `CorporateActionGeneralInformationSD47`, `CorporateActionGeneralInformationSD55`
+
+## EffectiveDateRule (6)
+
+> Effective date is to be used in events where there is no concept of entitlement, for instance Name Change (CHAN) or Place of Incorporation (PLAC), and in events where there is a sense of eligibility but with a legal obligation, for instance Merger (MRGR).
+
+Not checked because usage guidance on which events the element is for (events with no concept of entitlement, or with a legal obligation): the event is not in this type's data, and the text states no condition on elements
+
+Types: `CorporateActionDate1`, `CorporateActionDate14`, `CorporateActionDate22`, `CorporateActionDate27`, `CorporateActionDate44`, `CorporateActionDate58`
+
+## GrossDistributionRate2Rule (6)
+
+> If GrossDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDistributionRate. (MT 566 NVR C4 ).
+
+Not checked because checkable (the RateType/Code values of the occurrences of GrossDistributionRate are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `CorporateActionRate120`, `CorporateActionRate131`, `CorporateActionRate141`, `Rate41`, `Rate45`, `Rate51`
+
+## GrossDistributionRate3Rule (6)
+
+> Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3).
+
+Not checked because checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.
+
+Types: `CorporateActionRate120`, `CorporateActionRate131`, `CorporateActionRate141`, `Rate41`, `Rate45`, `Rate51`
 
 ## InvestorCapacityRule (6)
 
@@ -942,6 +1766,30 @@ Types: `SecuritiesTradeDetails117`, `SecuritiesTradeDetails145`, `SecuritiesTrad
 Not checked because explains what a country code means (the nationality of the investor); it states no check on the data
 
 Types: `OtherParties33`, `OtherParties34`, `OtherParties35`, `OtherParties37`, `OtherParties43`, `OtherParties44`
+
+## NetDistributionRate2Rule (6)
+
+> Only a single occurrence of either NetDistributionRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3).
+
+Not checked because the text names one element only ('either NetDistributionRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed
+
+Types: `CorporateActionRate120`, `CorporateActionRate131`, `CorporateActionRate141`, `Rate41`, `Rate45`, `Rate51`
+
+## NettDividendRate1Rule (6)
+
+> If NetDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 566 NVR C4 ).
+
+Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of NetDividendRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
+
+Types: `CorporateActionRate101`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate98`
+
+## OptionTypeRule (6)
+
+> If for an exercise of warrants or an exercise of rights, the proceeds are known, the more precise OptionType/Code values like CASH, SECU, CASE or NOAC must be used. If the proceeds are at issuer choice, ie, the proceeds are not known upfront, then OptionType/Code EXER must be used.
+
+Not checked because depends on whether the proceeds of the exercise are known or at the issuer's choice, which is not in the message data
+
+Types: `CorporateActionOption10`, `CorporateActionOption12`, `CorporateActionOption3`, `CorporateActionOption4`, `CorporateActionOption6`, `CorporateActionOption9`
 
 ## PhysicalInstructionDetailsUsageRule (6)
 
@@ -1007,13 +1855,37 @@ Not checked because whether a market identification code was an active market at
 
 Types: `TransparencyDataReport12`, `TransparencyDataReport14`, `TransparencyDataReport17`, `TransparencyDataReport18`, `TransparencyDataReport20`, `TransparencyDataReport22`
 
-## AdditionalReasonInforrmationRule (5)
+## AdditionalInformationRule (5)
 
-> The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+> Elements in AdditionalInformation and CorporateActionInstruction/CorporateActionAdditionalInformation must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.
 
-Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
+Not checked because whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
 
-Types: `ProprietaryReason1`, `ProprietaryReason4`, `ProprietaryReason5`, `StatusAndReason10`, `StatusAndReason46`
+Types: `CorporateActionInstructionV01`, `CorporateActionInstructionV02`, `CorporateActionInstructionV03`, `CorporateActionInstructionV04`, `CorporateActionInstructionV05`
+
+## Coexistence35to30TextFieldRule (5)
+
+> During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+
+Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+
+Types: `MarketIdentification2`, `MarketIdentification4`, `MarketIdentification5`, `MarketIdentification6`, `MarketIdentification78`
+
+## CoexistenceCharacterSetXRule (5)
+
+> During ISO 15022 – 20022 coexistence, characters used in all fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
+
+Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+
+Types: `CorporateActionMovementPreliminaryAdviceCancellationAdviceV01`, `CorporateActionMovementPreliminaryAdviceCancellationAdviceV02`, `CorporateActionMovementPreliminaryAdviceCancellationAdviceV03`, `CorporateActionMovementPreliminaryAdviceCancellationAdviceV04`, `CorporateActionMovementPreliminaryAdviceCancellationAdviceV05`
+
+## CoexistenceCharacterSetXRule (5)
+
+> During ISO 15022 – 20022 coexistence, characters used in all text fields (except for CorporateActionDetails/CorporateActionAdditionalInformation/URLAddress) must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
+
+Not checked because applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message): not checked (a coexistence rule)
+
+Types: `CorporateActionNotificationV01`, `CorporateActionNotificationV02`, `CorporateActionNotificationV03`, `CorporateActionNotificationV04`, `CorporateActionNotificationV05`
 
 ## CoexistencePartyProprietaryIdentificationRule (5)
 
@@ -1055,6 +1927,22 @@ Not checked because names Identification/MarketIdentificationCode, which is not 
 
 Types: `MarketIdentification13`, `MarketIdentification4`, `MarketIdentification5`, `MarketIdentification77`, `MarketIdentification88`
 
+## NetDividendRate1Rule (5)
+
+> NettDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of Nett DividendRate. (MT 564 NVR C9).
+
+Not checked because checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `CorporateActionRate25`, `CorporateActionRate36`, `CorporateActionRate37`, `CorporateActionRate44`, `CorporateActionRate45`
+
+## NetDividendRate2Rule (5)
+
+> Only a single occurrence of either NettDividendRate/Amount or NettDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8).
+
+Not checked because the text names NettDividendRate/Amount and NettDividendRate/NotSpecifiedRate, but CorporateActionRate44 has NetDividendRate and no NettDividendRate: a defect of the specification's text, and the element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.
+
+Types: `CorporateActionRate25`, `CorporateActionRate36`, `CorporateActionRate37`, `CorporateActionRate44`, `CorporateActionRate45`
+
 ## NomineeAccountServicerRule (5)
 
 > NomineeAccount/Servicer must be present when and only when different from ClientAccount/Servicer.
@@ -1062,6 +1950,14 @@ Types: `MarketIdentification13`, `MarketIdentification4`, `MarketIdentification5
 Not checked because 'Present when and only when different from ClientAccount/Servicer' compares two structured Servicer elements, and the 'when' half (different, therefore present) says nothing that can be checked when the element is absent: no reading is guessed.
 
 Types: `PEPISATransfer7`, `PEPOrISAOrPortfolioInformationV01`, `PEPOrISAOrPortfolioTransferConfirmationV02`, `PEPOrISAOrPortfolioTransferInstructionV02`, `RequestForPEPOrISAOrPortfolioInformationV01`
+
+## ScripOrDividendReinvestment3Rule (5)
+
+> If CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainDate or CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainSettlementDate is present, then CorporateActionGeneralInformation/EventType/Code value must be DRIP (DividendReinvestment).
+
+Not checked because it never applies to this type: its condition is about an element the type does not have
+
+Types: `CorporateActionMovementConfirmationV17`, `CorporateActionMovementReversalAdvice002V07`, `CorporateActionMovementReversalAdvice002V08`, `CorporateActionMovementReversalAdviceV07`, `CorporateActionMovementReversalAdviceV08`
 
 ## SettlementStatusAndMatchedRule (5)
 
@@ -1159,22 +2055,6 @@ Not checked because usage guidance: who may use the codes (agents directly invol
 
 Types: `SettlementDetails125`, `SettlementDetails141`, `SettlementDetails213`, `SettlementDetails43`
 
-## Coexistence35to30TextFieldRule (4)
-
-> During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
-
-Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-
-Types: `MarketIdentification4`, `MarketIdentification5`, `MarketIdentification6`, `MarketIdentification78`
-
-## CoexistenceIssuerSchemeNameRule (4)
-
-> During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName.
-
-Not checked because applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names
-
-Types: `GenericIdentification19`, `GenericIdentification20`, `GenericIdentification22`, `SecuritiesCertificate1`
-
 ## CounterpartyIdentificationRule (4)
 
 > NetServiceCounterpartyIdentification must be present at this level in all obligations if one or more counterparties are involved in the calculation of the net report, i.e.NetServiceCounterpartyIdentification is not used in NetReport level.
@@ -1191,6 +2071,14 @@ Not checked because the text names DBIT, which is not a value of ObligationDirec
 
 Types: `NetObligation1`, `NetObligation2`, `NetObligation3`, `NetObligation4`
 
+## DeclaredRateRule (4)
+
+> The DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one.
+
+Not checked because usage guidance: whether the dividend or interest is actually paid in a currency other than the declared one is not in the message data
+
+Types: `CorporateActionRate35`, `CorporateActionRate43`, `CorporateActionRate66`, `CorporateActionRate78`
+
 ## DeliverersIntermediaryDetailsRule (4)
 
 > If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersIntermediaryDetails is not allowed.
@@ -1198,6 +2086,30 @@ Types: `NetObligation1`, `NetObligation2`, `NetObligation3`, `NetObligation4`
 Not checked because on DeliverInformation16, DeliverInformation17, DeliverInformation18, DeliverInformation19 the text names an element or path that the type does not have (IDeliveringPartiesAndAccount13 has no member DeliverersIntermediaryDetails; IDeliveringPartiesAndAccount17 has no member DeliverersIntermediaryDetails): a defect of the specification for these types, whose meaning is not guessed
 
 Types: `DeliverInformation16`, `DeliverInformation17`, `DeliverInformation18`, `DeliverInformation19`
+
+## EffectiveDateRule (4)
+
+> Effective date is to be used in events where there is no concept of entitlement, for example Name Change (CHAN) or Place of Incorporation (PLAC), and in events where there is a sense of eligibility but with a legal obligation, for example Merger (MRGR).
+
+Not checked because usage guidance: says in which events the effective date is to be used; it names no condition on the message data and forbids nothing that can be checked
+
+Types: `CorporateActionDate61`, `CorporateActionDate74`, `CorporateActionDate83`, `CorporateActionDate96`
+
+## GrossDividendRate3Rule (4)
+
+> Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7).
+
+Not checked because checkable (at most one occurrence of GrossDividendRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
+
+Types: `Rate36`, `Rate38`, `RateDetails31`, `RateDetails34`
+
+## GrossDividendRate3Rule (4)
+
+> Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7).
+
+Not checked because the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
+
+Types: `RateDetails22`, `RateDetails25`, `RateDetails26`, `RateDetails28`
 
 ## ISO8532AndIssuerSchemeNameRule (4)
 
@@ -1222,6 +2134,62 @@ Types: `SecuritiesTradeDetails68`, `SecuritiesTradeDetails71`, `TransactionDetai
 Not checked because depends on the meaning of the transaction (a pool trade that results from an original TBA), which is not in the message data; the closing sentences (the original TBA is offset, the date is after the settlement date) describe the element and are not a condition of the rule
 
 Types: `SecuritiesTradeDetails117`, `SecuritiesTradeDetails145`, `SecuritiesTradeDetails153`, `SecuritiesTradeDetails93`
+
+## MaturityDateRule (4)
+
+> If CorporateActionDetails/DateDetails/MaturityDate is present, then CorporateActionGeneralInformation/EventType/Code is EXTM (Maturity Extension).
+
+Not checked because the text names 'CorporateActionDetails/DateDetails/MaturityDate', which the type does not have (DateDetails has NewMaturityDate): a defect of the specification's text, no meaning is guessed
+
+Types: `CorporateActionNotificationV01`, `CorporateActionNotificationV02`, `CorporateActionNotificationV03`, `CorporateActionNotificationV04`
+
+## MultipleAccountAndStatementDetailsRule (4)
+
+> If StatementGeneralDetails/ReportingType is MASE then AccountAndStatementDetails may be repeated and AccountAndStatementDetails/CorporateActionEventAndBalance must not be repeated in any occurrences of AccountAndStatementDetails. If StatementGeneralDetails/ReportingType is SAME then AccountAndStatementDetails must not be repeated, and AccountAndStatementDetails/CorporateActionEventAndBalance may be repeated.
+
+Not checked because checkable (when ReportingType is MASE, no AccountAndStatementDetails has more than one CorporateActionEventAndBalance, which is 0..n; when it is SAME, there is one AccountAndStatementDetails), but the reading vocabulary has no count of at most one: a follow-up of the area work.
+
+Types: `CorporateActionInstructionStatementReportV01`, `CorporateActionInstructionStatementReportV02`, `CorporateActionInstructionStatementReportV03`, `CorporateActionInstructionStatementReportV04`
+
+## NetDividendRate1Rule (4)
+
+> If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 566 NVR C4 ).
+
+Not checked because checkable (the RateType codes of the occurrences of NettDividendRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work. The text also names NettDividendRate, which the type spells NetDividendRate.
+
+Types: `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails7`
+
+## NetDividendRate2Rule (4)
+
+> Only a single occurrence of NetDividendRate/Amount may be present. (MT 566 NVR C3).
+
+Not checked because checkable (at most one occurrence of NetDividendRate is Amount; the occurrences of the other alternative are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
+
+Types: `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails7`
+
+## NettDividendRate1Rule (4)
+
+> NetDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 566 NVR C4 ).
+
+Not checked because checkable (the RateType/Code values of NetDividendRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `CorporateActionRate70`, `CorporateActionRate74`, `CorporateActionRate82`, `CorporateActionRate85`
+
+## OptionNumber1Rule (4)
+
+> For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
+
+Not checked because checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `CorporateActionOption118`, `CorporateActionOption123`, `CorporateActionOption131`, `CorporateActionOption134`
+
+## OptionNumberRule (4)
+
+> For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
+
+Not checked because checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `CorporateActionOption22`, `CorporateActionOption26`, `CorporateActionOption41`, `CorporateActionOption9`
 
 ## OrderOriginatorEligibility2Rule (4)
 
@@ -1271,6 +2239,14 @@ Not checked because checkable (MessageName starts with one of sese.002, sese.006
 
 Types: `TransferCancellationStatusReportV04`, `TransferCancellationStatusReportV05`, `TransferCancellationStatusReportV06`, `TransferCancellationStatusReportV07`
 
+## ScripOrDividendReinvestment1Rule (4)
+
+> If CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/CashAmountCarriedForward or CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/CashAmountBroughtForward is present, then CorporateActionGeneralInformation/EventType/Code value must be either DVSC (ScripDividend) or DRIP (DividendReinvestment).
+
+Not checked because it never applies to this type: its condition is about an element the type does not have
+
+Types: `CorporateActionMovementReversalAdvice002V07`, `CorporateActionMovementReversalAdvice002V08`, `CorporateActionMovementReversalAdviceV07`, `CorporateActionMovementReversalAdviceV08`
+
 ## SettlementPlaceRule (4)
 
 > PlaceOfSettlementDetails/AccountIdentification is not allowed.
@@ -1278,6 +2254,38 @@ Types: `TransferCancellationStatusReportV04`, `TransferCancellationStatusReportV
 Not checked because the text names PlaceOfSettlementDetails/AccountIdentification, which the type does not have (PlaceOfSettlementDetails is a party identification without AccountIdentification): a defect of the specification; no reading is guessed.
 
 Types: `DeliveringPartiesAndAccount1`, `DeliveringPartiesAndAccount4`, `ReceivingPartiesAndAccount1`, `ReceivingPartiesAndAccount4`
+
+## TaxCreditRate1Rule (4)
+
+> If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8).
+
+Not checked because checkable (the RateType codes of the occurrences of TaxCreditRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+
+Types: `RateDetails22`, `RateDetails25`, `RateDetails26`, `RateDetails28`
+
+## TaxCreditRate1Rule (4)
+
+> If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C4 ).
+
+Not checked because checkable (the RateType/Code values of the occurrences of TaxCreditRate are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `CorporateActionRate29`, `CorporateActionRate49`, `CorporateActionRate72`, `CorporateActionRate75`
+
+## TaxCreditRate2Rule (4)
+
+> Only a single occurrence of TaxCreditRate/Amount may be present. (MT 566 NVR C3).
+
+Not checked because checkable (at most one occurrence of TaxCreditRate has an Amount), but the reading vocabulary has no count of at most one: a follow-up of the area work.
+
+Types: `CorporateActionRate29`, `CorporateActionRate49`, `CorporateActionRate72`, `CorporateActionRate75`
+
+## TaxCreditRate2Rule (4)
+
+> Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present and only one of those elements may be present. (MT 564 NVR C7).
+
+Not checked because checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.
+
+Types: `RateDetails22`, `RateDetails25`, `RateDetails26`, `RateDetails28`
 
 ## ValidMICRule (4)
 
@@ -1303,14 +2311,6 @@ Not checked because the condition (the message is linked to an account opening r
 
 Types: `RedemptionMultipleOrderCancellationInstructionV02`, `RedemptionOrderCancellationRequestV03`, `SubscriptionMultipleOrderCancellationInstructionV02`
 
-## AdditionalInforrmationRule (3)
-
-> The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `PartyIdentificationAndAccount155`, `PartyIdentificationAndAccount218`, `PartyIdentificationAndAccount34`
-
 ## AdjustmentFreightChargesAndTaxRule (3)
 
 > Adjustments, freight charges and taxes must be entered at this level, or adjustments, freight charges and taxes must be entered at line item level.
@@ -1318,6 +2318,14 @@ Types: `PartyIdentificationAndAccount155`, `PartyIdentificationAndAccount218`, `
 Not checked because ambiguous: without 'only' the text does not forbid both levels, and read literally it would make adjustments, freight charges or taxes mandatory on every message; the sibling text of the same rule on other types (AdjustmentFreightChargesAndTaxRule.6cbfb6ea) says 'only'. No meaning is guessed
 
 Types: `LineItem11`, `LineItem13`, `LineItem7`
+
+## CoexistenceCharacterSetXRule (3)
+
+> During ISO 15022 – 20022 coexistence, characters used in all text fields (except AdditionalInformation/AdditionalInformation) must correspond to ISO 15022 character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
+
+Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+
+Types: `CorporateActionNarrativeV01`, `CorporateActionNarrativeV02`, `CorporateActionNarrativeV03`
 
 ## FixingCurrencyAndFixingDateRule (3)
 
@@ -1334,6 +2342,38 @@ Types: `Trade7`, `Trade8`, `Trade9`
 Not checked because names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
 
 Types: `Trade7`, `Trade8`, `Trade9`
+
+## GrossDistributionRate2Rule (3)
+
+> If GrossDDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDistributionRate. (MT 564 NVR C8).
+
+Not checked because checkable (the RateType codes of the occurrences of GrossDistributionRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+
+Types: `Rate42`, `Rate46`, `Rate50`
+
+## GrossDistributionRate3Rule (3)
+
+> Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus or GrossDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7).
+
+Not checked because checkable (at most one occurrence of GrossDistributionRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
+
+Types: `Rate43`, `Rate47`, `Rate48`
+
+## GrossDistributionRate3Rule (3)
+
+> Only a single occurrence of either GrossDistributionRate/Amount or GrossGrossDistributionRate/AmountAndRateStatus or GrossGrossDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7).
+
+Not checked because the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDistributionRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on; the text also names GrossGrossDistributionRate, which the type does not have (a doubled word)
+
+Types: `Rate42`, `Rate46`, `Rate50`
+
+## InterestPaymentRule (3)
+
+> CorporateActionDetails/RateAndAmountDetails/InterestRate and CorporateActionOptionsDetails/RateAndAmountDetails/GrossInterestRateUsedforPayment must not be mixed. InterestRate is used to provide the annual rate of the financial instrument. InterestRateUsedforPayment is used to provide the applicable rate for the current payment, after all calculations have been performed, that is, application of period and method of interest computation.
+
+Not checked because 'must not be mixed' is not defined (which combination of InterestRate and GrossInterestRateUsedForPayment is forbidden), and the text names CorporateActionOptionsDetails and GrossInterestRateUsedforPayment, which are not the names of the type's elements (CorporateActionOptionDetails, GrossInterestRateUsedForPayment); the rest only explains what the elements are for: no meaning is guessed, to be ruled on
+
+Types: `CorporateActionNotification002V15`, `CorporateActionNotificationV15`, `CorporateActionNotificationV16`
 
 ## InvestorUsageRule (3)
 
@@ -1358,6 +2398,54 @@ Types: `LineItem11`, `LineItem13`, `LineItem7`
 Not checked because checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.
 
 Types: `SwitchOrderConfirmation1`, `SwitchOrderConfirmationAmendmentV01`, `SwitchOrderConfirmationV03`
+
+## NetDistributionRate1Rule (3)
+
+> If NetDistributionRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 566 NVR C4 ).
+
+Not checked because checkable (the RateType/Code values of NetDistributionRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `CorporateActionRate120`, `CorporateActionRate131`, `CorporateActionRate141`
+
+## NetDistributionRate1Rule (3)
+
+> If NetDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 566 NVR C4 ).
+
+Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of NetDistributionRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
+
+Types: `Rate41`, `Rate45`, `Rate51`
+
+## NetDividendRate1Rule (3)
+
+> If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C9).
+
+Not checked because checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `RateDetails10`, `RateDetails14`, `RateDetails3`
+
+## NetDividendRate2Rule (3)
+
+> Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8).
+
+Not checked because checkable (at most one occurrence of NetDividendRate is Amount or NotSpecifiedRate; the occurrences of the other alternative are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
+
+Types: `RateDetails10`, `RateDetails14`, `RateDetails3`
+
+## NettDividendRate1Rule (3)
+
+> NettDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 566 NVR C4 ).
+
+Not checked because checkable (the RateType codes of the occurrences of NettDividendRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work. The text also names NettDividendRate, which the type spells NetDividendRate.
+
+Types: `CorporateActionRate26`, `CorporateActionRate38`, `CorporateActionRate46`
+
+## NettDividendRate2Rule (3)
+
+> Only a single occurrence of NettDividendRate/Amount may be present. (MT 566 NVR C3).
+
+Not checked because checkable (at most one occurrence of NettDividendRate is Amount; the occurrences of the other alternative are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work. The text names NettDividendRate, which the type spells NetDividendRate.
+
+Types: `CorporateActionRate26`, `CorporateActionRate38`, `CorporateActionRate46`
 
 ## NewSettlementDateRule (3)
 
@@ -1439,6 +2527,22 @@ Not checked because whether all the trades of the report were generated from a s
 
 Types: `ForeignExchangeTradeBulkStatusNotificationV04`, `ForeignExchangeTradeBulkStatusNotificationV05`, `ForeignExchangeTradeBulkStatusNotificationV06`
 
+## TaxCreditRate1Rule (3)
+
+> If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C9).
+
+Not checked because checkable (the RateType/Code values of TaxCreditRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `RateDetails10`, `RateDetails14`, `RateDetails3`
+
+## TaxCreditRate2Rule (3)
+
+> Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present and any one of the three previous elements may not be present together. (MT 564 NVR C8).
+
+Not checked because the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of TaxCreditRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
+
+Types: `RateDetails10`, `RateDetails14`, `RateDetails3`
+
 ## TotalSettlementCurrencyRule (3)
 
 > If TotalSettlementAmount is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails.
@@ -1462,6 +2566,14 @@ Types: `SecuritiesReferenceDataReport5`, `SecuritiesReferenceDataReport6`, `Secu
 Not checked because checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.
 
 Types: `SecuritiesReferenceDataReport5`, `SecuritiesReferenceDataReport6`, `SecuritiesReferenceDataReport7`
+
+## VotingRightsTresholdForApproval1Rule (3)
+
+> If VotingRightThresholdForApproval is present more than once, then ThresholdBasis is mandatory in each occurrence of VotingRightThresholdForApproval and the value of the ThresholdBasis/Code element must be different in each occurrence.
+
+Not checked because checkable (when VotingRightsThresholdForApproval is repeated, each has ThresholdBasis and the ThresholdBasis/Code values are all different; the text writes VotingRightThresholdForApproval, the element is VotingRightsThresholdForApproval), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `Resolution6`, `Resolution7`, `Resolution8`
 
 ## AccountIdentificationRule (2)
 
@@ -1503,6 +2615,14 @@ Not checked because whether the free text holds information that a structured fi
 
 Types: `SecuritiesTradeDetails116`, `SecuritiesTradeDetails125`
 
+## AdditionalReasonInforrmationRule (2)
+
+> AdditionalReasonInformation must not contain information that can be provided in a structured field unless bilaterally agreed.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `PendingCancellationStatusReason10`, `PendingCancellationStatusReason14`
+
 ## AddressRule (2)
 
 > If ModificationScopeIndication is INSE, then at least one occurrence of Organisation/ModifiedAddress or IndividualPerson/ModifiedAddress must be present with Organisation/ModifiedAddress/ModificationScopeIndication being INSE or IndividualPerson/ModifiedAddres/ModificationScopeIndication being INSE respectively.
@@ -1518,6 +2638,22 @@ Types: `AccountParties4`, `AccountParties7`
 Not checked because the paths contain '.' (as in Party/./ModifiedPostalAddress), which does not name an element, so which elements the rule means is not said
 
 Types: `AccountParties16`, `AccountParties18`
+
+## AgentRole1Rule (2)
+
+> IssuerAgent/Role PRIN (Principal Agent) can only be present in a single occurrence of Issuer Agent.
+
+Not checked because checkable (at most one IssuerAgent has the role PRIN), but the reading vocabulary has no count of the occurrences that carry a value: a follow-up of the area work.
+
+Types: `MeetingNotificationV06`, `MeetingNotificationV07`
+
+## AgentRole1Rule (2)
+
+> PRIN can only be present in a single occurrence of Role.
+
+Not checked because role has at most one occurrence in the types that carry the rule (IssuerAgent1 and IssuerAgent2: Role is 0..1 and a single code), so 'PRIN in a single occurrence of Role' cannot be broken: nothing to check
+
+Types: `IssuerAgent1`, `IssuerAgent2`
 
 ## Applicant5Rule (2)
 
@@ -1639,6 +2775,22 @@ Not checked because names ForwardPoints as an element of the type, but it is an 
 
 Types: `Trade1`, `Trade2`
 
+## GrossDistributionRate2Rule (2)
+
+> If GrossDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8).
+
+Not checked because checkable (the RateType/Code values of GrossDistributionRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work. The text also says 'each occurrence of GrossDividendRate', an element that CorporateActionRate138 does not have (it has GrossDistributionRate): a defect of the text, whose meaning is not guessed.
+
+Types: `CorporateActionRate124`, `CorporateActionRate138`
+
+## GrossDistributionRate3Rule (2)
+
+> Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus or GrossDDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7).
+
+Not checked because checkable (at most one occurrence of GrossDistributionRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
+
+Types: `Rate44`, `Rate49`
+
 ## Grouping1Rule (2)
 
 > If GroupHeader/Grouping is present and equals GRPD, then one and only one occurrence of PaymentInformation must be present.
@@ -1654,6 +2806,14 @@ Types: `CreditorPaymentActivationRequestV01`, `CreditorPaymentActivationRequestV
 Not checked because it never applies to this type: its condition is about an element the type does not have
 
 Types: `CreditorPaymentActivationRequestV01`, `CreditorPaymentActivationRequestV02`
+
+## InterestPaymentRule (2)
+
+> CorporateActionDetails/RateAndAmountDetails/InterestRate and CorporateActionOptionsDetails/RateAndAmountDetails/GrossInterestRateUsedforPayment must not be mixed. InterestRate is used to provide the annual rate of the financial instrument. GrossInterestRateUsedforPayment is used to provide the applicable rate for the current payment, after all calculations have been performed, that is, application of period and method of interest computation.
+
+Not checked because the text names 'GrossInterestRateUsedforPayment', which the type does not have (its element is GrossInterestRateUsedForPayment, in another spelling), and 'must not be mixed' is not said as a condition; the rest is a description of the elements: a defect of the specification's text, no meaning is guessed
+
+Types: `AgentCANotificationAdviceV02`, `AgentCANotificationAdviceV03`
 
 ## InvestorCountryCodeRule (2)
 
@@ -1695,6 +2855,14 @@ Not checked because compares the ReportIdentification of the pages, which are se
 
 Types: `ReportHeader3`, `ReportHeader6`
 
+## MinimumExercisableQuantityRule (2)
+
+> MinimumExercisableQuantity and MinimumExercisableMultipleQuantity are different from MinimumExercisableQuantity and MinimumExercisableMultipleQuantity used in the CorporateActionNotificationV01/CorporateActionGeneralIndformation/UnderlyingSecurity financial instrument attributes as they give indication on quantity of financial instrument in the precise context of the described corporate actions for a given account servicer. In CorporateActionNotificationV01/CorporateActionGeneralIndformation/UnderlyingSecurity, the quantity given are the quantity pertaining to the financial instrument in general, not specifics to the corporate action processing.
+
+Not checked because a definition of what the two elements mean in comparison with the same-named elements of another message: a definition of meaning, not a constraint that a message breaks
+
+Types: `CorporateActionQuantity1`, `CorporateActionQuantity3`
+
 ## MultipleSwitchExecutionRule (2)
 
 > If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails must only be present once.
@@ -1719,6 +2887,14 @@ Not checked because checkable (a count of at least two occurrences), but the rea
 
 Types: `SwitchOrderV04`, `SwitchOrderV05`
 
+## NameChangeRule (2)
+
+> If CorporateActionDetails/AdditionalInformation/NewCompanyName/AdditionalInformation is present, then CorporateActionGeneralInformation/EventType/Code/PlainCorporateEventType value CHAN (Change) must be present and CorporateActionDetails/ChangeType/Code value NAME (Name) must be present in at least one occurrence of CorporateActionDetails/ChangeType. (MT 564 NVR C10).
+
+Not checked because the path CorporateActionDetails/AdditionalInformation/NewCompanyName/AdditionalInformation does not exist: NewCompanyName is a text (Max350Text) and has no AdditionalInformation. A defect of the specification's text; which element is meant is not said, so no meaning is guessed
+
+Types: `AgentCANotificationAdviceV02`, `AgentCANotificationAdviceV03`
+
 ## NonStandardSLAReferenceRule (2)
 
 > For each value of IndividualFee/Type, NonStandardSLAReference may only be present once.
@@ -1742,6 +2918,22 @@ Types: `TradeAdditionalQueryCriteria3`, `TradeAdditionalQueryCriteria6`
 Not checked because the text requires OptionIndicator, which Trade1 and Trade2 do not have: a defect of the specification's text
 
 Types: `Trade1`, `Trade2`
+
+## OptionNumberRule (2)
+
+> For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
+
+Not checked because checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+
+Types: `CorporateActionOption116`, `CorporateActionOption121`
+
+## OptionTypeUnknownProceedsUsageRule (2)
+
+> When used, the corporate action option type code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event.
+
+Not checked because usage guidance: the code PRUN should be kept throughout the life cycle of the event; the other messages of the event are not in this message's data (a rule about other messages)
+
+Types: `CorporateActionOption235`, `CorporateActionOption250`
 
 ## OrderReferenceRule (2)
 
@@ -1919,6 +3111,38 @@ Not checked because a rule about what the cancellation of a switch order must be
 
 Types: `SwitchOrderCancellationRequestV04`, `SwitchOrderCancellationRequestV05`
 
+## TaxCreditRate1Rule (2)
+
+> If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C9).
+
+Not checked because checkable (the RateType codes of the occurrences of TaxCreditRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+
+Types: `CorporateActionRate28`, `CorporateActionRate48`
+
+## TaxCreditRate1Rule (2)
+
+> If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8).
+
+Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of TaxCreditRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
+
+Types: `CorporateActionRate69`, `CorporateActionRate77`
+
+## TaxCreditRate2Rule (2)
+
+> Only a single occurrence of either TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C7).
+
+Not checked because checkable (at most one occurrence of TaxCreditRate is Amount or NotSpecifiedRate; the occurrences of the other alternatives are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
+
+Types: `CorporateActionRate69`, `CorporateActionRate77`
+
+## TaxCreditRate2Rule (2)
+
+> Only a single occurrence of either TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8).
+
+Not checked because checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.
+
+Types: `CorporateActionRate28`, `CorporateActionRate48`
+
 ## TotalAmountYearToDateRule (2)
 
 > TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present.
@@ -2071,6 +3295,14 @@ Not checked because whether free text holds what a structured field could carry,
 
 Types: `IntraBalance5`
 
+## AdditionalInforrmationRule (1)
+
+> The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+
+Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+
+Types: `UpdatedAdditionalInformation2`
+
 ## AddressRule (1)
 
 > If ModificationScopeIndication is INSE, then one of the following must be present: PrincipalAccountParty/PrimaryOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/PrimaryOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Trustee/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Trustee/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/CustodianForMinor/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/CustodianForMinor/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Nominee/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Nominee/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/JointOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/JointOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE SecondaryOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE SecondaryOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Beneficiary/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Beneficiary/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PowerOfAttorney/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PowerOfAttorney/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE LegalGuardian/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE LegalGuardian/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE SuccessorOnDeath/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE SuccessorOnDeath/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Administrator/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Administrator/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Granter/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Granter/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Settlor/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Settlor/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE OtherParty/OtherPartyDetails/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE OtherParty/OtherPartyDetails/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE.
@@ -2110,6 +3342,30 @@ Types: `PartyIdentificationSD2`
 Not checked because a recommendation ('should') about which aggregations a complete report carries; it does not say which elements, and whether a report is complete is not in the message data
 
 Types: `TripartyCollateralAndExposureReportV01`
+
+## AttendeeEmailRequiredIndicator1Rule (1)
+
+> If participation method is VIRT, then AttendeeEmailRequiredIndicator must be set to Y.
+
+Not checked because checkable (in each item of Meeting/Participation, which holds both ParticipationMethod and AttendeeEmailRequiredIndicator: if the method code is VIRT, the indicator is true), but the reading vocabulary has no each over a path through a component (Meeting/Participation): a follow-up of the area work. The text names no path, and the type has neither element at its top level.
+
+Types: `MeetingNotificationV13`
+
+## AttendeeEmailRequiredIndicator2Rule (1)
+
+> If participation method is VIRT, then the email address of the party who will attend the virtual meeting must be provided in the Meeting Instruction.
+
+Not checked because the text names no element of the notification: the participation method and the email address of the attendee are in the Meeting Instruction, another message, so the rule cannot be checked on this one
+
+Types: `MeetingNotificationV13`
+
+## BalanceQall1Rule (1)
+
+> If SubAccountDetails/SubAccountIdentification is present, then InstructedBalance/Balance/Code "QALL" is not allowed in any occurrence of InstructedBalance.
+
+Not checked because the text names SubAccountDetails/SubAccountIdentification, but SubAccountDetails (SubAccount2) has no SubAccountIdentification (its member is Identification): a defect of the specification's text for this type, and the element it means is not guessed (to be ruled on)
+
+Types: `SafekeepingAccount3`
 
 ## BalanceTypeGuideline1 (1)
 
@@ -2167,6 +3423,14 @@ Not checked because usage guidance on where cash is reported (cash fail amount o
 
 Types: `CollateralAmount15`
 
+## ChangeAllowedRule (1)
+
+> If the value of ChangeAllowedIndicator is true, then PerdioDetails/RevocabilityPeriod is Mandatory.
+
+Not checked because the text names 'PerdioDetails/RevocabilityPeriod', a misspelling of PeriodDetails that the type does not have: a defect of the specification's text, no meaning is guessed
+
+Types: `CorporateActionOption1`
+
 ## Coexistence35to30TextFieldRule (1)
 
 > During ISO 15022 – 20022 coexistence, AlternateIdentification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
@@ -2174,6 +3438,14 @@ Types: `CollateralAmount15`
 Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
 
 Types: `AlternatePartyIdentification2`
+
+## Coexistence35to30TextFieldRule (1)
+
+> During ISO 15022 – 20022 coexistence, Identification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+
+Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+
+Types: `SafekeepingPlaceTypeAndText2`
 
 ## Coexistence35to30TextFieldRule (1)
 
@@ -2191,6 +3463,30 @@ Not checked because applies only during the ISO 15022-20022 coexistence (a state
 
 Types: `AmountAndQuantityRatio3`
 
+## CoexistenceCharacterSetZRule (1)
+
+> During ISO 15022 – 20022 coexistence, characters used in URLAdress must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF.
+
+Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+
+Types: `UpdatedURLlnformation`
+
+## CoexistenceCharacterSetZRule (1)
+
+> During ISO 15022 – 20022 coexistence, characters used in AdditionalInformation must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF.
+
+Not checked because applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message): not checked (a coexistence rule)
+
+Types: `UpdatedAdditionalInformation2`
+
+## CoexistenceIssuerSchemeNameRule (1)
+
+> During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName. In this message subset, a restricted data type was implemented to comply with this coexistence rule.
+
+Not checked because applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message); the restricted data type is what implements it
+
+Types: `GenericIdentification25`
+
 ## CompressedFormatRule (1)
 
 > An attached document MAY be compressed in a self-describing format.
@@ -2198,6 +3494,22 @@ Types: `AmountAndQuantityRatio3`
 Not checked because grants a permission ('MAY') and forbids nothing; whether a document is compressed is not in the message data
 
 Types: `QualifiedDocumentInformation1`
+
+## ConcurrentCallRule (1)
+
+> If ConcurrentCallIndicator is Yes, then Lottery FeatureType must be present.
+
+Not checked because the text names 'Lottery FeatureType', an element that the type does not have (it holds only indicators): a defect of the specification's text, no meaning is guessed
+
+Types: `CorporateActionSupplementaryIndicators2`
+
+## CorporateActionIdentificationRule (1)
+
+> At least one element in the list (IssuerCorporateActionReference, OfficialCorporateActionReference, CorporateActionProcessingIdentifier) must be present. They may all be may be present.
+
+Not checked because the text lists IssuerCorporateActionReference, OfficialCorporateActionReference and CorporateActionProcessingIdentifier, but CorporateActionInformation1 has IssuerCorporateActionIdentification and CorporateActionProcessingIdentification and no official reference: the names of the text are not the members of the type, a defect of the specification's text, and which elements it means is not guessed (to be ruled on)
+
+Types: `CorporateActionInformation1`
 
 ## CounterpartyReferenceRule (1)
 
@@ -2263,6 +3575,22 @@ Not checked because the text requires EffectiveTransferDate, an element that the
 
 Types: `ReversalOfTransferInConfirmationV07`
 
+## ElectionType2Rule (1)
+
+> If ElectionAdviceTypeAndLinkages/ElectionType is CHAN, then ElectionDetails/SecuritiesMovementDetails/CreditAccountDetails/OptionNumber, ElectionDetails/SecuritiesMovementDetails/CreditAccountDetails/OptionType, ElectionDetails/SecuritiesMovementDetails/DebitAccountDetails/OptionNumber and ElectionDetails/SecuritiesMovementDetails/DebitAccountDetails/OptionType must be present.
+
+Not checked because the text names ElectionAdviceTypeAndLinkages (the type has ElectionAdviceTypeAndLinkage) and CreditAccountDetails and DebitAccountDetails under ElectionDetails/SecuritiesMovementDetails (CorporateActionSecuritiesMovement2 has only SecurityIdentification, PostingDateTime, PostingIdentification, PostingQuantity and AccountDetails): a defect of the specification's text for this type, and which elements it means is not guessed (to be ruled on)
+
+Types: `AgentCAElectionAdviceV01`
+
+## EntitlementFixingDate1Rule (1)
+
+> If Confirmation of Holding Required in MeetingNotification is set to Y, then Entitlement Fixing Date must be provided.
+
+Not checked because the condition (Confirmation of Holding Required) is an element of the MeetingNotification, another message, and the text names no element of this type for it or for the Entitlement Fixing Date: not checkable on this message
+
+Types: `MeetingInstructionV11`
+
 ## ExtensionRule (1)
 
 > This component may not be used without the explicit approval of the Registration Authority and without strict usage rules published by the Registration Authority.
@@ -2294,6 +3622,22 @@ Types: `BankTransactionCodeStructure4`
 Not checked because states what the responder is expected to return when the criteria are absent (the full set of reference data), not a condition on the message's own elements
 
 Types: `SecurityQueryV01`
+
+## GrossDividendRate2Rule (1)
+
+> If GrossDividendRate is repeated, then: - GrossDividendRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C3 and C4).
+
+Not checked because checkable (GrossDividendRate/RateTypeAndAmountAndRateStatus is present and the RateType/Code values of the occurrences are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work. The first part (the element is present) alone is checkable.
+
+Types: `CorporateActionRate4`
+
+## GrossDividendRate2Rule (1)
+
+> If GrossDividendRate is repeated, then: - GrossDividendRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8 and C9).
+
+Not checked because checkable (each occurrence of GrossDividendRate has RateTypeAndAmountAndRateStatus, and their RateType/Code values are all different), but the reading vocabulary has no uniqueness operator, and a reading of the first half alone would leave the rule half checked: a follow-up of the area work.
+
+Types: `CorporateActionRate5`
 
 ## IDRule (1)
 
@@ -2327,6 +3671,14 @@ Not checked because names CountryOfDomicile and Identification/ISIN, elements th
 
 Types: `FinancialInstrument20`
 
+## InstructionCancellationRequestIdentificationRule (1)
+
+> If Identification/ChangeInstructionIndicator is YES (True), then InstructionCancellationRequestIdentification must be present.
+
+Not checked because it never applies to this type: its condition is about an element the type does not have
+
+Types: `CorporateActionInstructionV01`
+
 ## LiquidityHorizonRule (1)
 
 > In each iteration, the value of LiquidityHorizon must be different.
@@ -2351,6 +3703,14 @@ Not checked because the text names MarketType and Identification/MarketIdentific
 
 Types: `MarketIdentification20`
 
+## MinimumExercisableQuantityRule (1)
+
+> MinimumExercisableQuantity and MinimumExercisableMultipleQuantity are different from MinimumExercisableQuantity and MinimumExercisableMultipleQuantity used in the CorporateActionGeneralIndformation/UnderlyingSecurity financial instrument attributes as they give indication on quantity of financial instrument in the precise context of the described corporate actions for a given account servicer. In CorporateActionGeneralIndformation/UnderlyingSecurity, the quantity given are the quantity pertaining to the financial instrument in general, not specifics to the corporate action processing.
+
+Not checked because explains how two elements differ from elements of the same name in the underlying security (a definition of meaning), not a constraint on the data; the text also names CorporateActionGeneralIndformation, which is misspelled
+
+Types: `CorporateActionQuantity5`
+
 ## MultiplierRule (1)
 
 > Multiplier cannot be equal to zero.
@@ -2363,9 +3723,25 @@ Types: `SecurityInstrumentDescription2`
 
 > The name space of the Msg MUST be one of the registered ISO 20022 messages.
 
-Not checked because whether the name space is one of the registered ISO 20022 messages depends on the register of messages, which is not in the message data (the type's own message is an embedded document of any message)
+Not checked because the element Msg holds a document of another message; whether its namespace is one of the registered ISO 20022 messages needs the register of messages, which is not in the data of this message.
 
 Types: `EncapsulatedBusinessMessage1`
+
+## NetDividendRateRule (1)
+
+> If NettDividendRate is repeated, then: - NettDividendRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 566 NVR C3 and C4).
+
+Not checked because checkable (NetDividendRate/RateTypeAndAmountAndRateStatus is present and the RateType/Code values of the occurrences are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+
+Types: `CorporateActionRate4`
+
+## NetDividendRateRule (1)
+
+> If NettDividendRate is repeated, then: - NettDividendRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C8 and C9).
+
+Not checked because the text names NettDividendRate, which is not an element of the type (it has NetDividendRate): a defect of the specification's text; which element is meant is not said, so no meaning is guessed
+
+Types: `CorporateActionRate5`
 
 ## NetworkFeeCashSettlementQuantityRule (1)
 
@@ -2414,6 +3790,46 @@ Types: `Trade8`
 Not checked because the text requires OptionIndicator, which Trade9 does not have: a defect of the specification's text
 
 Types: `Trade9`
+
+## OptionNumberRule (1)
+
+> If ElectionDetails/OptionNumber is present, then OptionNumber is not allowed in any occurrences of ElectionDetails/SecuritiesMovementDetails/DebitAccountDetails and/or ElectionDetails/SecuritiesMovementDetails/CreditAccountDetails. If ElectionDetails/SecuritiesMovementDetails/DebitAccountDetails/OptionNumber is present at least once and/or ElectionDetails/SecuritiesMovementDetails/CreditAccountDetails/OptionNumber is present at least once then ElectionDetails/CorporateActionOptionNumber is not allowed.
+
+Not checked because the text names DebitAccountDetails and CreditAccountDetails under SecuritiesMovementDetails and 'ElectionDetails/CorporateActionOptionNumber', which the type does not have: a defect of the specification's text, no meaning is guessed
+
+Types: `AgentCAElectionAdviceV01`
+
+## OptionRule1 (1)
+
+> IF MovementGeneralInformation/OrderType is CHAN (OptionChangeOrder) then OptionNumber and OptionType must be present in each occurrence of UnderlyingSecuritiesMovementDetails/CreditAccountDetails and UnderlyingSecuritiesMovement/DebitAccountDetails and OptionNumber and OptionType cannot be present in MovementGeneralInformation.
+
+Not checked because the text names UnderlyingSecuritiesMovementDetails/CreditAccountDetails and UnderlyingSecuritiesMovement/DebitAccountDetails, but UnderlyingSecurityMovement1 has neither (it has SecurityIdentification, SecuritiesQuantity and AccountDetails) and the type has no UnderlyingSecuritiesMovement: a defect of the specification's text for this type, and which elements it means is not guessed (to be ruled on)
+
+Types: `AgentCAMovementInstructionV01`
+
+## OptionRule2 (1)
+
+> IF MovementGeneralInformation/OrderType is not CHAN (OptionChangeOrder), then OptionNumber and OptionType must be present in MovementGeneralInformation and cannot be present in any occurrence of UnderlyingSecuritiesMovementDetails/CreditAccountDetails neither in UnderlyingSecuritiesMovement/DebitAccountDetails.
+
+Not checked because the text names UnderlyingSecuritiesMovementDetails/CreditAccountDetails and UnderlyingSecuritiesMovement/DebitAccountDetails, which the type does not have (UnderlyingSecuritiesMovementDetails has SecurityIdentification, SecuritiesQuantity and AccountDetails, and no OptionNumber or OptionType): a defect of the specification's text for this type; no meaning is guessed
+
+Types: `AgentCAMovementInstructionV01`
+
+## OptionType1Rule (1)
+
+> If for an exercise of warrants or an exercise of rights, the proceeds are known, the more precise OptionType/Code values like CASH, SECU, CASE or NOAC must be used. If the proceeds are at issuer choice, ie, the proceeds are not known upfront, then OptionType/Code EXER must be used.
+
+Not checked because depends on whether the proceeds are known or at the issuer's choice, a meaning that is not in the message data; no element condition is named
+
+Types: `CorporateActionOption5`
+
+## OptionTypeRule (1)
+
+> If ElectionDetails/OptionType is present, then OptionType is not allowed in any occurrences of ElectionDetails/SecuritiesMovementDetails/DebitAccountDetails and/or ElectionDetails/SecuritiesMovementDetails/CreditAccountDetails. If ElectionDetails/SecuritiesMovementDetails/DebitAccountDetails/OptionType is present at least once and/or ElectionDetails/SecuritiesMovementDetails/CreditAccountDetails/OptionType is present at least once then ElectionDetails/CorporateActionOptionType is not allowed.
+
+Not checked because the text names SecuritiesMovementDetails/DebitAccountDetails and CreditAccountDetails (CorporateActionSecuritiesMovement2 has only AccountDetails among its accounts) and ElectionDetails/CorporateActionOptionType (CorporateActionElection3 has OptionType): a defect of the specification's text for this type, and which elements it means is not guessed (to be ruled on)
+
+Types: `AgentCAElectionAdviceV01`
 
 ## OrderReferenceRule (1)
 
@@ -2551,6 +3967,14 @@ Not checked because the text names the element 'StatusReaon' (a misspelling), wh
 
 Types: `SecuritiesSettlementTransactionQueryResponseV01`
 
+## RateAndCorporateActionEventRule (1)
+
+> If CorporateActionOptionDetails/RateAndAmountDetails/GrossDividendRate/RateTypeAndAmountAndRateStatus/RateType/Code value or CorporateActionOptionDetails/RateAndAmountDetails/InterestRateUsedForPayment/RateTypeAndAmountAndRateStatus/RateType/Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment).
+
+Not checked because the text names the code NILP, which is not a value of the code sets of the rate types of this type (GrossDividendRateType1Code, RateType7Code): a mistake in the specification's text, and which value is meant has to be ruled on
+
+Types: `CorporateActionNotificationV01`
+
 ## ReinvestmentPercentage1Rule (1)
 
 > Sum of all occurrences of Reinvestment Details/ReinvestmentPercentage must not be greater than 100.
@@ -2566,6 +3990,14 @@ Types: `InvestmentAccount37`
 Not checked because the same on all pages and different from the reports sent before compare separate messages, and the type does not have the long number and UpdateType that a similar text names: not checkable on one message
 
 Types: `IntraPositionReport4`
+
+## RevocabilityPeriodRule (1)
+
+> If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.
+
+Not checked because on CorporateActionOption252 the text names PeriodDetails, an element that type does not have: a defect of the specification for this type, whose meaning is not guessed
+
+Types: `CorporateActionOption252`
 
 ## SelfDefiningRule (1)
 
@@ -2654,6 +4086,30 @@ Types: `FinancialBenchmarkReportV01`
 Not checked because usage guidance on what the message-level SupplementaryData must not carry (information about a party); the meaning of free supplementary content is not in the message data
 
 Types: `FinancialSupervisedPartyIdentityReportV01`
+
+## TaxCreditRateRule (1)
+
+> If TaxCreditRate is repeated, then: - TaxCreditRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8 and C9).
+
+Not checked because checkable (each occurrence of TaxCreditRate has RateTypeAndAmountAndRateStatus, and their RateType/Code values are all different), but the reading vocabulary has no uniqueness operator, and a reading of the first half alone would leave the rule half checked: a follow-up of the area work.
+
+Types: `CorporateActionRate5`
+
+## TaxCreditRateRule (1)
+
+> If TaxCreditRate is repeated, then: - TaxCreditRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C3 and C4).
+
+Not checked because checkable (the RateType codes of the occurrences of TaxCreditRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+
+Types: `CorporateActionRate4`
+
+## TaxRelatedRateRule (1)
+
+> If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 566 NVR C3 and C4).
+
+Not checked because checkable (the RateType codes of the occurrences of TaxRelatedRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+
+Types: `CorporateActionRate4`
 
 ## TradeDateRule (1)
 

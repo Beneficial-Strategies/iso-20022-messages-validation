@@ -1,0 +1,49 @@
+{
+ "rule": "CorporateActionEventAndBalanceRule",
+ "text": "If StatementGeneralDetails/ActivityIndicator is 'true' or '1' (Yes) then at least one occurrence of AccountAndStatementDetails/CorporateActionEventAndBalance must be present. If StatementGeneralDetails/ActivityIndicator is 'false' or '0' (No) then AccountAndStatementDetails/CorporateActionEventAndBalance must not be present in any occurrences of AccountAndStatementDetails.",
+ "reading": "if StatementGeneralDetails/ActivityIndicator is true, at least one AccountAndStatementDetails has a CorporateActionEventAndBalance; if it is false, none has one",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AccountAndStatementDetails/CorporateActionEventAndBalance"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/StatementGeneralDetails/ActivityIndicator",
+      "true"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/AccountAndStatementDetails/CorporateActionEventAndBalance"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/StatementGeneralDetails/ActivityIndicator",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "NetDividendRate2Rule",
+ "text": "Only a single occurrence of either NettDividendRate/Amount or NettDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8).",
+ "reading": "",
+ "known_issue": "the text names NettDividendRate/Amount and NettDividendRate/NotSpecifiedRate, but CorporateActionRate44 has NetDividendRate and no NettDividendRate: a defect of the specification's text, and the element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.",
+ "rules": []
+}

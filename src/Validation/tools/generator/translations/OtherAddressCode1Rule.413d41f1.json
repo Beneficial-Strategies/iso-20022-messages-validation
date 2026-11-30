@@ -1,0 +1,28 @@
+{
+ "rule": "OtherAddressCode1Rule",
+ "text": "If DeliveryMethod is OADR, then OtherAddress must be present.",
+ "reading": "if DeliveryMethod is OADR, OtherAddress is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/OtherAddress"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/DeliveryMethod",
+      "OADR"
+     ]
+    ]
+   }
+  }
+ ]
+}

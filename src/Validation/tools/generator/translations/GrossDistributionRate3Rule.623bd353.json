@@ -1,0 +1,7 @@
+{
+ "rule": "GrossDistributionRate3Rule",
+ "text": "Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus or GrossDDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7).",
+ "reading": "",
+ "known_issue": "Checkable (at most one occurrence of GrossDistributionRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.",
+ "rules": []
+}

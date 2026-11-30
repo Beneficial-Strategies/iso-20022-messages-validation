@@ -1,0 +1,27 @@
+{
+ "rule": "MovementCancellationStatusDetailsRule",
+ "text": "If AgentCAMovementCancellationRequestIdentification is present then MovementCancellationStatusDetails must be present.",
+ "reading": "if AgentCAMovementCancellationRequestIdentification is present, MovementCancellationStatusDetails is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/MovementCancellationStatusDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AgentCAMovementCancellationRequestIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

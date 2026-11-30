@@ -1,0 +1,32 @@
+{
+ "rule": "ElectionTypeRule",
+ "text": "If ElectionType is CHAN, then PreviousAgentCAElectionAdviceIdentification and AgentCAElectionStatusAdviceIdentification are mandatory.",
+ "reading": "if ElectionType is CHAN, PreviousAgentCAElectionAdviceIdentification and AgentCAElectionStatusAdviceIdentification are present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PreviousAgentCAElectionAdviceIdentification"
+     ],
+     [
+      "Presence",
+      "/AgentCAElectionStatusAdviceIdentification"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ElectionType",
+      "CHAN"
+     ]
+    ]
+   }
+  }
+ ]
+}

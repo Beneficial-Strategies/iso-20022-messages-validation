@@ -1,0 +1,30 @@
+{
+ "rule": "BeneficialOwnerBreakdownRequestUGRule",
+ "text": "If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23).",
+ "reading": "if the OptionType code is BOBD in some CorporateActionOptionDetails, the event type code is WTRC",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionGeneralInformation/EventType/Code",
+      "WTRC"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionOptionDetails/OptionType/Code",
+      "BOBD"
+     ]
+    ]
+   }
+  }
+ ],
+ "known_issue": "on the preliminary advice versions V14 to V17 and 002V14 to 002V16 the text names CorporateActionOptionDetails, an element those types do not have (they have CorporateActionMovementDetails): a defect of the specification for these types, whose meaning is not guessed"
+}

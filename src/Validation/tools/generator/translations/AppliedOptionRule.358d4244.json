@@ -1,0 +1,29 @@
+{
+ "rule": "AppliedOptionRule",
+ "text": "If DefaultProcessingOrStandingInstruction/DefaultOptionIndicator is present and its value is '1' or 'true' (Yes), then AppliedOptionIndicator value must not be '1' or 'true' (Yes).",
+ "reading": "if DefaultOptionIndicator is true, AppliedOptionIndicator is not true",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/AppliedOptionIndicator",
+      "true"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/DefaultProcessingOrStandingInstruction/DefaultOptionIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "rule": "StandingInstructionCancellationRequestStatusRule",
+ "text": "If AgentCAStandingInstructionCancellationRequestIdentification is present, then StandingInstructionCancellationRequestStatus must be present.",
+ "reading": "if AgentCAStandingInstructionCancellationRequestIdentification is present, StandingInstructionCancellationRequestStatus is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/StandingInstructionCancellationRequestStatus"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AgentCAStandingInstructionCancellationRequestIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

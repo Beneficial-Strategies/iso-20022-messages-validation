@@ -1,0 +1,7 @@
+{
+ "rule": "AffectedAndUnaffectedBalanceRule",
+ "text": "Unaffected balance and Affected balances should only be mentioned as a result of the process that was run through the event. For instance lottery results, Dutch auction results or tender offer results.",
+ "reading": "",
+ "known_issue": "usage guidance ('should only be mentioned as a result of the process that was run through the event'): whether a lottery, Dutch auction or tender offer ran is not in the message data, and 'should' is a recommendation",
+ "rules": []
+}

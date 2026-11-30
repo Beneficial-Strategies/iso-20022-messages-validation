@@ -1,0 +1,7 @@
+{
+ "rule": "EntitlementFixingDate1Rule",
+ "text": "If Confirmation of Holding Required in MeetingNotification is set to Y, then Entitlement Fixing Date must be provided.",
+ "reading": "",
+ "known_issue": "the condition (Confirmation of Holding Required) is an element of the MeetingNotification, another message, and the text names no element of this type for it or for the Entitlement Fixing Date: not checkable on this message",
+ "rules": []
+}

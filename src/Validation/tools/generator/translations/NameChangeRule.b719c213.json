@@ -1,0 +1,33 @@
+{
+ "rule": "NameChangeRule",
+ "text": "If CorporateActionDetails/AdditionalInformation/NewCompanyName/AdditionalInformation is present, then CorporateActionGeneralInformation/EventType/Code value CHAN must be present and CorporateActionDetails/ChangeType/Code value NAME must be present in at least one occurrence of CorporateActionDetails/ChangeType. (MT 564 NVR C11).",
+ "reading": "if the new company name has AdditionalInformation, the EventType is CHAN and at least one ChangeType of the corporate action details is NAME",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionGeneralInformation/EventType/Code",
+      "CHAN"
+     ],
+     [
+      "EqualToValue",
+      "/CorporateActionDetails/ChangeType/Code",
+      "NAME"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/CorporateActionDetails/AdditionalInformation/NewCompanyName/AdditionalInformation"
+     ]
+    ]
+   }
+  }
+ ]
+}

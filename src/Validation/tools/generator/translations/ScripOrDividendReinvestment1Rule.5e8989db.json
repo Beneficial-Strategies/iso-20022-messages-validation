@@ -1,0 +1,7 @@
+{
+ "rule": "ScripOrDividendReinvestment1Rule",
+ "text": "If CorporateActionConfirmationdetails/CashMovementDetails/AmountDetails/CashAmountCarriedForward or CorporateActionConfirmationdetails/CashMovementDetails/AmountDetails/CashAmountBroughtForward is present, then GeneralInformation/EventType/Code value must be either DVSC (ScripDividend) or DRIP (DividendReinvestment).",
+ "reading": "",
+ "known_issue": "the text names GeneralInformation/EventType/Code, but the type has no GeneralInformation (it has CorporateActionGeneralInformation), and writes CorporateActionConfirmationdetails for CorporateActionConfirmationDetails: a defect of the specification's text; no meaning is guessed",
+ "rules": []
+}

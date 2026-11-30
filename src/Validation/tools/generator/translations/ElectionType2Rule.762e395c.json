@@ -1,0 +1,7 @@
+{
+ "rule": "ElectionType2Rule",
+ "text": "If ElectionAdviceTypeAndLinkages/ElectionType is CHAN, then ElectionDetails/SecuritiesMovementDetails/CreditAccountDetails/OptionNumber, ElectionDetails/SecuritiesMovementDetails/CreditAccountDetails/OptionType, ElectionDetails/SecuritiesMovementDetails/DebitAccountDetails/OptionNumber and ElectionDetails/SecuritiesMovementDetails/DebitAccountDetails/OptionType must be present.",
+ "reading": "",
+ "known_issue": "the text names ElectionAdviceTypeAndLinkages (the type has ElectionAdviceTypeAndLinkage) and CreditAccountDetails and DebitAccountDetails under ElectionDetails/SecuritiesMovementDetails (CorporateActionSecuritiesMovement2 has only SecurityIdentification, PostingDateTime, PostingIdentification, PostingQuantity and AccountDetails): a defect of the specification's text for this type, and which elements it means is not guessed (to be ruled on)",
+ "rules": []
+}

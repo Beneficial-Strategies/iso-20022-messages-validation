@@ -1,0 +1,33 @@
+{
+ "rule": "RevocabilityPeriodRule",
+ "text": "If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.",
+ "reading": "if WithdrawalAllowedIndicator or ChangeAllowedIndicator is true, PeriodDetails has a RevocabilityPeriod",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PeriodDetails/RevocabilityPeriod"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "EqualToValue",
+      "/WithdrawalAllowedIndicator",
+      "true"
+     ],
+     [
+      "EqualToValue",
+      "/ChangeAllowedIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

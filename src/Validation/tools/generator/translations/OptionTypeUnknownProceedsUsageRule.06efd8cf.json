@@ -1,0 +1,7 @@
+{
+ "rule": "OptionTypeUnknownProceedsUsageRule",
+ "text": "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event.",
+ "reading": "",
+ "known_issue": "a rule on the whole life cycle of the event (the code PRUN is to be maintained throughout), across messages, and a recommendation ('should'): not checkable on one message",
+ "rules": []
+}

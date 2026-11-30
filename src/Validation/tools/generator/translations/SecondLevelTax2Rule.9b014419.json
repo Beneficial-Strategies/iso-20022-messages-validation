@@ -1,0 +1,7 @@
+{
+ "rule": "SecondLevelTax2Rule",
+ "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3).",
+ "reading": "",
+ "known_issue": "the text names SecondLevelTax/NotSpecifiedRate, which the choice of SecondLevelTax does not have (RateTypeAndRate, Amount, Rate): a defect of the specification's text for this type; no meaning is guessed. Also: Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
+ "rules": []
+}

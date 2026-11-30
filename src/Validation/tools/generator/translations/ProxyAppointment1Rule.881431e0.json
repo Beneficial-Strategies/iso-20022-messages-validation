@@ -1,0 +1,33 @@
+{
+ "rule": "ProxyAppointment1Rule",
+ "text": "If ProxyType is DISC or HLDR, then PersonDetails must be present.",
+ "reading": "if ProxyType is DISC or HLDR, PersonDetails is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PersonDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ProxyType",
+      "DISC"
+     ],
+     [
+      "EqualToValue",
+      "/ProxyType",
+      "HLDR"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "OptionTypeUnknownProceedsUsageRule",
+ "text": "When used, the corporate action option code Unknown Proceeds should be maintained throughout the full lifecycle of the event.",
+ "reading": "",
+ "known_issue": "usage guidance ('should be maintained throughout the full lifecycle of the event'): a recommendation about what is sent in other messages of the event",
+ "rules": []
+}

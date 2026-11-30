@@ -1,0 +1,7 @@
+{
+ "rule": "GrossDividendRate2Rule",
+ "text": "If GrossDividendRate is repeated, then: - GrossDividendRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C3 and C4).",
+ "reading": "",
+ "known_issue": "Checkable (GrossDividendRate/RateTypeAndAmountAndRateStatus is present and the RateType/Code values of the occurrences are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work. The first part (the element is present) alone is checkable.",
+ "rules": []
+}

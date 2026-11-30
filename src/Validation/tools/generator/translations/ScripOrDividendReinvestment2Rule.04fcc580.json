@@ -1,0 +1,7 @@
+{
+ "rule": "ScripOrDividendReinvestment2Rule",
+ "text": "If CorporateActionConfirmationdetails/CashMovementDetails/AmountDetails/NotionalDividendPayableAmount or CorporateActionConfirmationdetails/CashMovementDetails/AmountDetails/NotionalTaxAmount is present, then GeneralInformation/EventType/Code value must be DVSC (ScripDividend).",
+ "reading": "",
+ "known_issue": "the text names 'CorporateActionConfirmationdetails/CashMovementDetails/AmountDetails/...' and 'GeneralInformation/EventType/Code', which the type does not have (CashMovementDetails has no AmountDetails; the member is CorporateActionGeneralInformation): a defect of the specification's text, no meaning is guessed",
+ "rules": []
+}

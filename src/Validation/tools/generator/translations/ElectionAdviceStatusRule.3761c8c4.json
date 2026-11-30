@@ -1,0 +1,27 @@
+{
+ "rule": "ElectionAdviceStatusRule",
+ "text": "If AgentCAElectionAdviceIdentification is present, then ElectionAdviceStatus must be present.",
+ "reading": "if AgentCAElectionAdviceIdentification is present, ElectionAdviceStatus is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ElectionAdviceStatus"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AgentCAElectionAdviceIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

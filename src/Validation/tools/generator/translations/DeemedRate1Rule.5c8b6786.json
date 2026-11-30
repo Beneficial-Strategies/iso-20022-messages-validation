@@ -1,0 +1,7 @@
+{
+ "rule": "DeemedRate1Rule",
+ "text": "If DeemedRate is repeated, then DeemedRate/RateTypeAndAmountAndRateStatus/RateType/Code values and DeemedRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of DeemedRate. (MT 566 NVR C4).",
+ "reading": "",
+ "known_issue": "Checkable (the RateType/Code values of DeemedRate/RateTypeAndAmountAndRateStatus and DeemedRate/RateTypeAndRate are all different across the occurrences of DeemedRate), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+ "rules": []
+}

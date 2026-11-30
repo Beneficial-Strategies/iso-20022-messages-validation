@@ -1,0 +1,29 @@
+{
+ "rule": "Reminder1Rule",
+ "text": "If InstructionIdentification/Identification is \"NONREF\", then InstructionStatus/GlobalInstructionStatus/ProcessingStatus/Status must be NOIN.",
+ "reading": "if InstructionIdentification/Identification is NONREF, the processing status of the global instruction status is NOIN",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/InstructionStatus/GlobalInstructionStatus/ProcessingStatus/Status",
+      "NOIN"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/InstructionIdentification/Identification",
+      "NONREF"
+     ]
+    ]
+   }
+  }
+ ]
+}

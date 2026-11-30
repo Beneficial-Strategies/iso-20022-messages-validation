@@ -1,0 +1,50 @@
+{
+ "rule": "MultipleAccountAndStatementDetailsRule",
+ "text": "If StatementGeneralDetails/ReportingType is MASE (Multiple Accounts) then AccountAndStatementDetails may be repeated and AccountAndStatementDetails/CorporateActionEventAndBalance must not be repeated in any occurrences of AccountAndStatementDetails. If StatementGeneralDetails/ReportingType is SAME (Multiple Events) then AccountAndStatementDetails must not be repeated, and AccountAndStatementDetails/CorporateActionEventAndBalance may be repeated.",
+ "reading": "if ReportingType is MASE, no AccountAndStatementDetails has more than one CorporateActionEventAndBalance; if it is SAME, AccountAndStatementDetails is not repeated (what may be repeated is permission and forbids nothing)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/CorporateActionEventAndBalance[2]"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/StatementGeneralDetails/ReportingType",
+      "MASE"
+     ]
+    ]
+   },
+   "each": "/AccountAndStatementDetails"
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/AccountAndStatementDetails[2]"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/StatementGeneralDetails/ReportingType",
+      "SAME"
+     ]
+    ]
+   }
+  }
+ ]
+}

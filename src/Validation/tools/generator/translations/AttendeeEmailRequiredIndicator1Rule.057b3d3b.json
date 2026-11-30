@@ -1,0 +1,7 @@
+{
+ "rule": "AttendeeEmailRequiredIndicator1Rule",
+ "text": "If participation method is VIRT, then AttendeeEmailRequiredIndicator must be set to Y.",
+ "reading": "",
+ "known_issue": "Checkable (in each item of Meeting/Participation, which holds both ParticipationMethod and AttendeeEmailRequiredIndicator: if the method code is VIRT, the indicator is true), but the reading vocabulary has no each over a path through a component (Meeting/Participation): a follow-up of the area work. The text names no path, and the type has neither element at its top level.",
+ "rules": []
+}

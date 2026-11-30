@@ -1,0 +1,7 @@
+{
+ "rule": "NetDistributionRate1Rule",
+ "text": "If NetDistributionRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 566 NVR C4 ).",
+ "reading": "",
+ "known_issue": "Checkable (the RateType/Code values of NetDistributionRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+ "rules": []
+}

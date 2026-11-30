@@ -1,0 +1,27 @@
+{
+ "rule": "NotificationCancellationRequestStatusRule",
+ "text": "If AgentCANotificationCancellationRequestIdentification is present then NotificationCancellationRequestStatus must be present.",
+ "reading": "if AgentCANotificationCancellationRequestIdentification is present, NotificationCancellationRequestStatus is present (both are required by the type, so the rule always holds)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/NotificationCancellationRequestStatus"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AgentCANotificationCancellationRequestIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

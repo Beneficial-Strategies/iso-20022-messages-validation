@@ -1,0 +1,7 @@
+{
+ "rule": "ChangeAllowedRule",
+ "text": "If the value of ChangeAllowedIndicator is true, then PerdioDetails/RevocabilityPeriod is Mandatory.",
+ "reading": "",
+ "known_issue": "the text names 'PerdioDetails/RevocabilityPeriod', a misspelling of PeriodDetails that the type does not have: a defect of the specification's text, no meaning is guessed",
+ "rules": []
+}

@@ -1,0 +1,33 @@
+{
+ "rule": "ReversalReasonRule",
+ "text": "If CorporateActionDetails/AdditionalBusinessProcessIndicator/Code value is equal to REVR (ReversalReason), then ReversalReason must be present and MovementPreliminaryAdviceGeneralInformation/Function code value is equal to CAPA (PreadviceOfMovement).",
+ "reading": "if some AdditionalBusinessProcessIndicator of the corporate action details is REVR (ReversalReason), ReversalReason is present and the Function of the general information is CAPA (PreadviceOfMovement)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ReversalReason"
+     ],
+     [
+      "EqualToValue",
+      "/MovementPreliminaryAdviceGeneralInformation/Function",
+      "CAPA"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionDetails/AdditionalBusinessProcessIndicator/Code",
+      "REVR"
+     ]
+    ]
+   }
+  }
+ ]
+}

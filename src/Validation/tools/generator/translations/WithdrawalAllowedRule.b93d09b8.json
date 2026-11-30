@@ -1,0 +1,28 @@
+{
+ "rule": "WithdrawalAllowedRule",
+ "text": "If the value of WithdrawalAllowedIndicator is true, then PeriodDetails/RevocabilityPeriod is Mandatory.",
+ "reading": "if WithdrawalAllowedIndicator is true, PeriodDetails/RevocabilityPeriod is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PeriodDetails/RevocabilityPeriod"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/WithdrawalAllowedIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

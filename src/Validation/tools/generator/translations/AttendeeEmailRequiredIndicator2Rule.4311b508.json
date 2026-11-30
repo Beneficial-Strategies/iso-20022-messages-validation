@@ -1,0 +1,7 @@
+{
+ "rule": "AttendeeEmailRequiredIndicator2Rule",
+ "text": "If participation method is VIRT, then the email address of the party who will attend the virtual meeting must be provided in the Meeting Instruction.",
+ "reading": "",
+ "known_issue": "the text names no element of the notification: the participation method and the email address of the attendee are in the Meeting Instruction, another message, so the rule cannot be checked on this one",
+ "rules": []
+}

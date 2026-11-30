@@ -1,0 +1,22 @@
+{
+ "rule": "MarketInfrastructureOrProcessorTransactionIdentificationRule",
+ "text": "Either MarketInfrastructureTransactionIdentification or ProcessorTransactionIdentification must be present, both may be present.",
+ "reading": "MarketInfrastructureTransactionIdentification or ProcessorTransactionIdentification is present (both may be)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/MarketInfrastructureTransactionIdentification"
+     ],
+     [
+      "Presence",
+      "/ProcessorTransactionIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

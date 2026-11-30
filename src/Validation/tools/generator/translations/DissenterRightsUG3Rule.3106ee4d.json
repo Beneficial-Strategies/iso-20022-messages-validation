@@ -1,0 +1,40 @@
+{
+ "rule": "DissenterRightsUG3Rule",
+ "text": "If OfferType/Code value is equal to NDIS (DissenterRightsNotApplicable) or DISS (DissenterRights) in any occurrence of CorporateActionOptionDetails, then in CorporateActionDetails, OfferType/Code values NDIS (DissenterRightsNotApplicable) and DISS (DissenterRights) are not allowed. (MT 564 NVR C28)",
+ "reading": "if the OfferType code is NDIS or DISS in some CorporateActionOptionDetails, no OfferType code of CorporateActionDetails is NDIS or DISS",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/CorporateActionDetails/OfferType/Code",
+      "NDIS"
+     ],
+     [
+      "DifferentFromValue",
+      "/CorporateActionDetails/OfferType/Code",
+      "DISS"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionOptionDetails/OfferType/Code",
+      "NDIS"
+     ],
+     [
+      "EqualToValue",
+      "/CorporateActionOptionDetails/OfferType/Code",
+      "DISS"
+     ]
+    ]
+   }
+  }
+ ],
+ "lenient_codes": true
+}

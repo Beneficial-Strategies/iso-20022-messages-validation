@@ -1,0 +1,7 @@
+{
+ "rule": "IssuerOfferorTaxabilityIndicatorUsageRule",
+ "text": "The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest. The list of proprietary IssuerOfferorTaxabilityIndicator codes that may be used are provided in the document \"TXAP Taxability Codes\" available on the SMPG website at www.smpg.info.",
+ "reading": "",
+ "known_issue": "usage guidance and an external list: whether a tax rate is provided is checkable, but 'events such as dividend or interest' is not a list of events, and the codes are in an external SMPG document (TXAP Taxability Codes) that is not in the data",
+ "rules": []
+}
