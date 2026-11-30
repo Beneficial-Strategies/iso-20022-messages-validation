@@ -80,7 +80,9 @@ FAMILY_VERSION_RE = re.compile(r"^(.*)V(\d+)$")
 # families are expected pre-existing backlog, not a sync-introduced regression. The NEW_FAMILY
 # check below only makes sense against an area with a "we call this done" claim to protect.
 # Update this set (and the README/memory) together whenever a new area reaches 100%.
-FULLY_COVERED_AREAS = {"pain", "pacs"}
+# pacs and pain are no longer here: CoverageCompletenessTests derives their messages from the model (every message, every version), so a
+# message that a snapshot adds fails that test until its validator is generated. Put an area here only if it is claimed in the list.
+FULLY_COVERED_AREAS = set()
 
 # Message names permanently excluded from FullySupportedMessages by deliberate policy decision,
 # not because they're unbuilt — see README.md's coverage-table footnote. Both are pre-ISO20022-
