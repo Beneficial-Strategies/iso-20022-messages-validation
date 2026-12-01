@@ -1,7 +1,19 @@
 {
  "rule": "ReinvestmentPercentage1Rule",
  "text": "Sum of all occurrences of Reinvestment Details/ReinvestmentPercentage must not be greater than 100.",
- "reading": "",
- "known_issue": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
- "rules": []
+ "reading": "the ReinvestmentPercentage values of the occurrences of ReinvestmentDetails sum to at most 100",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "SumAtMost",
+      "/ReinvestmentDetails[*]/ReinvestmentPercentage",
+      "100"
+     ]
+    ]
+   }
+  }
+ ]
 }

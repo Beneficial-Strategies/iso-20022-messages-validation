@@ -1,7 +1,28 @@
 {
  "rule": "RelatedReferenceRule",
  "text": "If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014.",
- "reading": "",
- "rules": [],
- "known_issue": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.009, sese.012, sese.014), but the reading vocabulary has no starts-with test: a follow-up of the area work."
+ "reading": "if Reference.RelatedReference.MessageName is present, it starts with one of sese.001, sese.002, sese.005, sese.006, sese.009, sese.012, sese.014",
+ "rules": [
+  {
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Reference/RelatedReference/MessageName"
+     ]
+    ]
+   },
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "StartsWithOne",
+      "/Reference/RelatedReference/MessageName",
+      "sese.001,sese.002,sese.005,sese.006,sese.009,sese.012,sese.014"
+     ]
+    ]
+   }
+  }
+ ]
 }

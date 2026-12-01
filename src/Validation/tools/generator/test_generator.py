@@ -445,6 +445,18 @@ class TranslationTests(unittest.TestCase):
         e = g.section("x", "IA", ("AND", [("AtMostOne", "/Coll[*]/X", None)]))
         self.assertEqual(e, 'RuleOps.AtMostOne((x?.Coll ?? []).Select((i1, n) => ("Coll[" + n + "].X", (object?)(new object?[] { i1?.X }.FirstOrDefault()), n)))')
 
+    def test_starts_with_one_compares_the_text_with_each_prefix(self):
+        g = gv.Gen(FakeModel())
+        e = g.section("x", "IA", ("AND", [("StartsWithOne", "/Name", "sese.001, sese.002")]))
+        self.assertIn('RuleOps.StartsWithAny(', e)
+        self.assertIn('"sese.001", "sese.002"', e)
+
+    def test_a_sum_at_most_needs_a_collection_and_names_the_rows_it_sums(self):
+        g = gv.Gen(FakeModel())
+        e = g.section("x", "IA", ("AND", [("SumAtMost", "/Coll[*]/X", "100")]))
+        self.assertTrue(e.startswith("RuleOps.SumOver((x?.Coll ?? []).Select((i1, n) =>"))
+        self.assertTrue(e.endswith(", 100).Count() == 0"))
+
 
 class TranslationFilesTests(unittest.TestCase):
     """The files in translations/ are data that a generator run trusts, so they are checked as such."""
@@ -471,7 +483,7 @@ class TranslationFilesTests(unittest.TestCase):
 
     def test_each_reading_uses_only_the_rule_types_the_generator_knows(self):
         known = {"Presence", "Absence", "EqualToValue", "DifferentFromValue", "EqualToNode", "DifferentFromNode", "WithInList",
-                 "NotWithInList", "SameInAll", "AllDifferent", "AtMostOne", "CountEquals", "IsBranchOf"}
+                 "NotWithInList", "SameInAll", "AllDifferent", "AtMostOne", "StartsWithOne", "SumAtMost", "CountEquals", "IsBranchOf"}
         for f in self.files():
             with open(os.path.join(ri.TRANSLATIONS_DIR, f), encoding="utf-8") as fh:
                 raw = json.load(fh)

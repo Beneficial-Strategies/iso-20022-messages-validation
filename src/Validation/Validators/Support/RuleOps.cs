@@ -62,6 +62,18 @@ internal static class RuleOps
         }
     }
 
+    /// <summary>The text of the value starts with one of the prefixes (compared exactly).</summary>
+    internal static bool StartsWithAny(object? v, params string[] prefixes) =>
+        v is not null && prefixes.Any(p => v.ToString()!.StartsWith(p, StringComparison.Ordinal));
+
+    /// <summary>The sum of the values of the rows, with how many rows had a value, when it is greater than the limit (nothing when it is not).</summary>
+    internal static IEnumerable<(decimal Total, int Rows)> SumOver(IEnumerable<(string Property, object? Value, int Row)> rows, decimal limit)
+    {
+        var numbers = rows.Select(r => Number(r.Value)).Where(n => n is not null).Select(n => n!.Value).ToList();
+        var total = numbers.Sum();
+        if (total > limit) yield return (total, numbers.Count);
+    }
+
     /// <summary>At most one of the rows has a value (an absent value is not an occurrence).</summary>
     internal static bool AtMostOne(IEnumerable<(string Property, object? Value, int Row)> rows) => rows.Count(r => r.Value is not null) <= 1;
 

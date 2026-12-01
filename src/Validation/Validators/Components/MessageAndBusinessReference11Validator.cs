@@ -26,8 +26,13 @@ public partial class MessageAndBusinessReference11Validator : AbstractValidator<
         // OtherReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked
         //   Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
 
-        // PreviousReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.
-        //   If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014.
+        // ── PreviousReferenceRule ── if Reference.PreviousReference.MessageName is present: Reference.PreviousReference.MessageName starts with one of sese.001,sese.002,sese.005,sese.006,sese.012,sese.014
+        // If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014.
+        // (the rule is read from the prose (translations/PreviousReferenceRule.ff4de30b.json))
+        RuleFor(x => x)
+            .Must(x => !((x?.Reference as BeneficialStrategies.Iso20022.Choices.References63Choice.IPreviousReference)?.MessageName is not null) || (RuleOps.StartsWithAny((x?.Reference as BeneficialStrategies.Iso20022.Choices.References63Choice.IPreviousReference)?.MessageName, "sese.001", "sese.002", "sese.005", "sese.006", "sese.012", "sese.014")))
+            .WithName("PreviousReferenceRule")
+            .WithMessage("MessageAndBusinessReference11: If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014. (PreviousReferenceRule).");
 
         AddHandWrittenRules();
     }

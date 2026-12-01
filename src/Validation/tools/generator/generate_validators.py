@@ -402,6 +402,16 @@ class Gen:
         if typ == "CountEquals":
             # (ours) the number of occurrences at the path is the number on the right
             return f"{self.values_of(x, itype, left)}.Count(v => (object?)v is not null) == {int(right)}"
+        if typ == "StartsWithOne":
+            # (ours) the text at the path starts with one of the prefixes on the right (separated by commas), compared exactly (message identifiers)
+            prefixes = ", ".join('"' + cs_str(q.strip()) + '"' for q in right.split(","))
+            return self.walk(x, itype, left, lambda e, t, c: f"RuleOps.StartsWithAny({self.unwrap(e, t)[0]}, {prefixes})")
+        if typ == "SumAtMost":
+            # (ours) the sum of the values at the path (over the occurrences of a collection) is not greater than the number on the right
+            rows = self.rows_of(x, itype, left, True)
+            if rows is None or rows == []:
+                raise Unsupported(f"a sum over {left}: not a collection followed by single elements")
+            return f"RuleOps.SumOver({rows}, {int(right)}).Count() == 0"
         if typ == "AtMostOne":
             # (ours) at most one occurrence is there among the paths (left, and right: more paths, separated by commas; "path=CODE" counts the items whose value is CODE)
             parts = [self.rows_of(x, itype, q.partition("=")[0], True, q.partition("=")[2] or None) for q in [left] + (right.split(",") if right else [])]
@@ -495,7 +505,7 @@ class Gen:
     def english(self, sec):
         conn, brs = sec
         w = {"Presence": "{} is present", "Absence": "{} is absent", "EqualToNode": "{} equals {r}", "DifferentFromNode": "{} differs from {r}",
-             "IsBranchOf": "{} is a branch of {r}", "SameInAll": "{} is one value in all items (with {r})", "AllDifferent": "{} are all different", "AtMostOne": "at most one of {} {r} is there", "CountEquals": "{} occurs {r} time(s)", "EqualToValue": "{} equals {r}", "DifferentFromValue": "{} differs from {r}", "WithInList": "{} is in {r}", "NotWithInList": "{} is not in {r}"}
+             "IsBranchOf": "{} is a branch of {r}", "SameInAll": "{} is one value in all items (with {r})", "AllDifferent": "{} are all different", "AtMostOne": "at most one of {} {r} is there", "StartsWithOne": "{} starts with one of {r}", "SumAtMost": "the sum of {} is at most {r}", "CountEquals": "{} occurs {r} time(s)", "EqualToValue": "{} equals {r}", "DifferentFromValue": "{} differs from {r}", "WithInList": "{} is in {r}", "NotWithInList": "{} is not in {r}"}
         s = [w[t].format(l.strip("/").replace("/", "."), r=(r or "")) for t, l, r in brs]
         return (" " + conn.lower() + " ").join(s)
 
@@ -865,6 +875,23 @@ def emit_type(g, e, report):
             rule_lines.append("});")
             rule_lines.append("")
             continue
+        if len(rules) == 1 and rules[0][2] is None and not (len(rules[0]) > 3 and rules[0][3]) and len(rules[0][1][1]) == 1 and rules[0][1][1][0][0] == "SumAtMost":
+            # a sum over a collection: one failure for the collection (it is the rows together that are too much), naming the collection and the limit
+            _t, left, right = rules[0][1][1][0]
+            sum_rows = g.rows_of("x", itype, left, True)
+            if sum_rows:
+                coll = left.strip("/").split("[")[0]
+                member = left.strip("/").split("/")[-1]
+                rule_lines.append(f"// ── {cname} ── {reading(rules)}")
+                rule_lines.append(f"// {prose}")
+                rule_lines.append(f"// (the rule is {source}; the failure names the collection)")
+                rule_lines.append("RuleFor(x => x).Custom((x, ctx) =>")
+                rule_lines.append("{")
+                rule_lines.append(f"    foreach (var sum in RuleOps.SumOver({sum_rows}, {int(right)}))")
+                rule_lines.append(f'        ctx.AddFailure(new ValidationFailure("{coll}", "{name}: {cs_str(prose)} ({cname}). {coll}: the sum of {member} over its " + sum.Rows + " occurrences is " + sum.Total.ToString(System.Globalization.CultureInfo.InvariantCulture) + ", more than {int(right)}.") {{ ErrorCode = "{cname}" }});')
+                rule_lines.append("});")
+                rule_lines.append("")
+                continue
         if len(rules) == 1 and rules[0][2] is None and not (len(rules[0]) > 3 and rules[0][3]) and len(rules[0][1][1]) == 1 and rules[0][1][1][0][0] == "AllDifferent":
             # "all different" over the occurrences of one collection: each repeat is a failure that names its row and the row it repeats
             _t, left, right = rules[0][1][1][0]
@@ -1086,6 +1113,18 @@ internal static class RuleOps
             if (first.TryGetValue(key, out var of)) yield return (property, of, held is Enum ? key : null);
             else first[key] = property;
         }
+    }
+
+    /// <summary>The text of the value starts with one of the prefixes (compared exactly).</summary>
+    internal static bool StartsWithAny(object? v, params string[] prefixes) =>
+        v is not null && prefixes.Any(p => v.ToString()!.StartsWith(p, StringComparison.Ordinal));
+
+    /// <summary>The sum of the values of the rows, with how many rows had a value, when it is greater than the limit (nothing when it is not).</summary>
+    internal static IEnumerable<(decimal Total, int Rows)> SumOver(IEnumerable<(string Property, object? Value, int Row)> rows, decimal limit)
+    {
+        var numbers = rows.Select(r => Number(r.Value)).Where(n => n is not null).Select(n => n!.Value).ToList();
+        var total = numbers.Sum();
+        if (total > limit) yield return (total, numbers.Count);
     }
 
     /// <summary>At most one of the rows has a value (an absent value is not an occurrence).</summary>
