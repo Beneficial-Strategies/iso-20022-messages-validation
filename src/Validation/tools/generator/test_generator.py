@@ -437,9 +437,12 @@ class TranslationFilesTests(unittest.TestCase):
         for f in self.files():
             with open(os.path.join(ri.TRANSLATIONS_DIR, f), encoding="utf-8") as fh:
                 t = json.load(fh)
-            self.assertTrue(t.get("rules") or t.get("known_issue") or t.get("hand"), f)
-            if t.get("rules"):
+            self.assertTrue(t.get("rules") or t.get("check") or t.get("known_issue") or t.get("hand"), f)
+            if t.get("rules") or t.get("check"):
                 self.assertTrue(t.get("reading"), f)
+            if t.get("check"):
+                checks = open(os.path.join(gv.REPO_ROOT, "src", "Validation", "Context", "CoexistenceChecks.cs"), encoding="utf-8").read()
+                self.assertIn(f" {t['check']}(", checks, f)  # the check a reading names exists
 
     def test_each_reading_uses_only_the_rule_types_the_generator_knows(self):
         known = {"Presence", "Absence", "EqualToValue", "DifferentFromValue", "EqualToNode", "DifferentFromNode", "WithInList",
