@@ -63,12 +63,13 @@ jobs:
 
       # The integration branch (feature/full-coverage) is tested on net10.0 only: the work there does not depend on the framework, and a full
       # run takes most of an hour. Everything that reaches main is tested on every framework (here net8.0 and net10.0, and net48 below).
+      # The minimal-sample test (GeneratedSamplesAreValidTests) builds a class for each of about 7,000 interfaces, which is most of the time of a run and does not
+      # depend on the framework: it runs on net10.0 only. Everything else runs on net8.0 too.
       - name: Test (net10.0 on the integration branch; net8.0 and net10.0 everywhere else)
         run: |
-          if [ "${{ github.event_name == 'pull_request' && github.base_ref || github.ref_name }}" = "feature/full-coverage" ]; then
-            dotnet test -c Release --no-build -f net10.0
-          else
-            dotnet test -c Release --no-build
+          dotnet test -c Release --no-build -f net10.0
+          if [ "${{ github.event_name == 'pull_request' && github.base_ref || github.ref_name }}" != "feature/full-coverage" ]; then
+            dotnet test -c Release --no-build -f net8.0 --filter "FullyQualifiedName!~GeneratedSamplesAreValidTests"
           fi
 
       - name: Build and run the examples against the packed package
