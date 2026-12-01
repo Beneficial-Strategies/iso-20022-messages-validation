@@ -8087,65 +8087,9 @@
   "why": "whether a party of OwnerIdentification is the originator of the order is not in the message data: nothing to check the presence of OrderOriginatorEligibility against",
   "text": "OrderOriginatorEligibility may only be present if one or more of the parties identified in OwnerIdentification is/are the originator of the order."
  },
- "InvestmentAccount37.ReinvestmentPercentage1Rule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of Reinvestment Details/ReinvestmentPercentage must not be greater than 100."
- },
- "InvestmentAccount38.ReinvestmentPercentage1Rule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of Reinvestment Details/Reinvestment Percentage must not be greater than 100."
- },
- "InvestmentAccount39.ReinvestmentPercentage1Rule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
- },
- "InvestmentAccount46.ReinvestmentPercentage1Rule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of Reinvestment Details/Reinvestment Percentage must not be greater than 100."
- },
- "InvestmentAccount47.ReinvestmentPercentageRule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
- },
- "InvestmentAccount49.ReinvestmentPercentage1Rule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
- },
- "InvestmentAccount50.ReinvestmentPercentage1Rule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
- },
- "InvestmentAccount51.ReinvestmentPercentageRule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
- },
  "InvestmentAccount58.OrderOriginatorEligibility2Rule": {
   "why": "whether a party of OwnerIdentification is the originator of the order is not in the message data: nothing to check the presence of OrderOriginatorEligibility against",
   "text": "OrderOriginatorEligibility may only be present if one or more of the parties identified in OwnerIdentification is/are the originator of the order."
- },
- "InvestmentAccount61.ReinvestmentPercentage1Rule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
- },
- "InvestmentAccount62.ReinvestmentPercentage1Rule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
- },
- "InvestmentAccount63.ReinvestmentPercentageRule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
- },
- "InvestmentAccount73.ReinvestmentPercentage1Rule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
- },
- "InvestmentAccount74.ReinvestmentPercentage1Rule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
- },
- "InvestmentAccount75.ReinvestmentPercentageRule": {
-  "why": "Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.",
-  "text": "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100."
  },
  "InvestmentAccount78.OrderOriginatorEligibility2Rule": {
   "why": "whether a party of OwnerIdentification is the originator of the order is not in the message data: nothing to check the presence of OrderOriginatorEligibility against",
@@ -8563,33 +8507,17 @@
   "why": "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked",
   "text": "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
  },
- "MessageAndBusinessReference11.PreviousReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.",
-  "text": "If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014."
- },
  "MessageAndBusinessReference12.OtherReferenceRule": {
   "why": "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked",
   "text": "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
- },
- "MessageAndBusinessReference12.PreviousReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.",
-  "text": "If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014."
  },
  "MessageAndBusinessReference13.OtherReferenceRule": {
   "why": "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked",
   "text": "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
  },
- "MessageAndBusinessReference13.PreviousReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.",
-  "text": "If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014."
- },
  "MessageAndBusinessReference14.OtherReferenceRule": {
   "why": "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked",
   "text": "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
- },
- "MessageAndBusinessReference14.PreviousReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.",
-  "text": "If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014."
  },
  "MessageAndBusinessReference6.OtherReferenceRule": {
   "why": "Usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', etc.) of the contents of MessageName: not checkable.",
@@ -8603,17 +8531,9 @@
   "why": "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked",
   "text": "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
  },
- "MessageAndBusinessReference7.PreviousReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.",
-  "text": "If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014."
- },
  "MessageAndBusinessReference8.OtherReferenceRule": {
   "why": "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked",
   "text": "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
- },
- "MessageAndBusinessReference8.PreviousReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.",
-  "text": "If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014."
  },
  "MovementReport1.ReportIdentificationRule": {
   "why": "the type has neither the long number nor UpdateType the text names, and the rest (same on all pages, unique across reports) compares separate messages",
@@ -19923,33 +19843,17 @@
   "why": "'etc.' leaves the list of the words open ('fax', 'phone', 'email', ...), and MessageName is a free text: the rule is a usage guidance, and a check that the text contains one of some words is not in the reading vocabulary",
   "text": "Reference/OtherReference should be used to reference a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, References/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
  },
- "TransferCancellationStatusReportV04.RelatedReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.002, sese.006, sese.009 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.",
-  "text": "If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014."
- },
  "TransferCancellationStatusReportV05.OtherReferenceRule": {
   "why": "Usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', for example) of the contents of MessageName: not checkable.",
   "text": "Reference/OtherReference should be used to reference a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, References/OtherReference/MessageName must contain, for example, 'fax' or 'phone' or 'email'."
- },
- "TransferCancellationStatusReportV05.RelatedReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.002, sese.006, sese.009 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.",
-  "text": "If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014."
  },
  "TransferCancellationStatusReportV06.OtherReferenceRule": {
   "why": "Usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', for example) of the contents of MessageName: not checkable.",
   "text": "Reference/OtherReference should be used to reference a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, References/OtherReference/MessageName must contain, for example, 'fax' or 'phone' or 'email'."
  },
- "TransferCancellationStatusReportV06.RelatedReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.002, sese.006, sese.009 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.",
-  "text": "If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014."
- },
  "TransferCancellationStatusReportV07.OtherReferenceRule": {
   "why": "Usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', for example) of the contents of MessageName: not checkable.",
   "text": "Reference/OtherReference should be used to reference a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, References/OtherReference/MessageName must contain, for example, 'fax' or 'phone' or 'email'."
- },
- "TransferCancellationStatusReportV07.RelatedReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.002, sese.006, sese.009 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.",
-  "text": "If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014."
  },
  "TransferInstructionStatusReportV02.OtherReferenceRule": {
   "why": "Usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', etc.) of the contents of MessageName: not checkable.",
@@ -19971,57 +19875,29 @@
   "why": "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked",
   "text": "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
  },
- "TransferInstructionStatusReportV04.RelatedReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.009, sese.012, sese.014), but the reading vocabulary has no starts-with test: a follow-up of the area work.",
-  "text": "If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014."
- },
  "TransferInstructionStatusReportV05.OtherReferenceRule": {
   "why": "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked",
   "text": "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
- },
- "TransferInstructionStatusReportV05.RelatedReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.009, sese.012, sese.014), but the reading vocabulary has no starts-with test: a follow-up of the area work.",
-  "text": "If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014."
  },
  "TransferInstructionStatusReportV06.OtherReferenceRule": {
   "why": "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked",
   "text": "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
  },
- "TransferInstructionStatusReportV06.RelatedReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.009, sese.012, sese.014), but the reading vocabulary has no starts-with test: a follow-up of the area work.",
-  "text": "If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014."
- },
  "TransferInstructionStatusReportV07.OtherReferenceRule": {
   "why": "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked",
   "text": "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
- },
- "TransferInstructionStatusReportV07.RelatedReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.009, sese.012, sese.014), but the reading vocabulary has no starts-with test: a follow-up of the area work.",
-  "text": "If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014."
  },
  "TransferInstructionStatusReportV08.OtherReferenceRule": {
   "why": "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked",
   "text": "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
  },
- "TransferInstructionStatusReportV08.RelatedReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.009, sese.012, sese.014), but the reading vocabulary has no starts-with test: a follow-up of the area work.",
-  "text": "If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014."
- },
  "TransferInstructionStatusReportV09.OtherReferenceRule": {
   "why": "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked",
   "text": "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
  },
- "TransferInstructionStatusReportV09.RelatedReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.009, sese.012, sese.014), but the reading vocabulary has no starts-with test: a follow-up of the area work.",
-  "text": "If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014."
- },
  "TransferInstructionStatusReportV10.OtherReferenceRule": {
   "why": "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked",
   "text": "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."
- },
- "TransferInstructionStatusReportV10.RelatedReferenceRule": {
-  "why": "Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.009, sese.012, sese.014), but the reading vocabulary has no starts-with test: a follow-up of the area work.",
-  "text": "If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014."
  },
  "TransferStatusAndReason09.TransferStatusEventType1Rule": {
   "why": "the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.",

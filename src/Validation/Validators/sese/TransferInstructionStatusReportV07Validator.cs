@@ -53,8 +53,13 @@ public partial class TransferInstructionStatusReportV07Validator : AbstractValid
         // OtherReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked
         //   Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
 
-        // RelatedReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.009, sese.012, sese.014), but the reading vocabulary has no starts-with test: a follow-up of the area work.
-        //   If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014.
+        // ── RelatedReferenceRule ── if Reference.RelatedReference.MessageName is present: Reference.RelatedReference.MessageName starts with one of sese.001,sese.002,sese.005,sese.006,sese.009,sese.012,sese.014
+        // If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014.
+        // (the rule is read from the prose (translations/RelatedReferenceRule.71a6b800.json))
+        RuleFor(x => x)
+            .Must(x => !((x?.Reference as BeneficialStrategies.Iso20022.Choices.References64Choice.IRelatedReference)?.MessageName is not null) || (RuleOps.StartsWithAny((x?.Reference as BeneficialStrategies.Iso20022.Choices.References64Choice.IRelatedReference)?.MessageName, "sese.001", "sese.002", "sese.005", "sese.006", "sese.009", "sese.012", "sese.014")))
+            .WithName("RelatedReferenceRule")
+            .WithMessage("TransferInstructionStatusReportV07: If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014. (RelatedReferenceRule).");
 
         AddHandWrittenRules();
     }

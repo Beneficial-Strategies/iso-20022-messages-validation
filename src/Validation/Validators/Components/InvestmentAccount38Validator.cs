@@ -68,8 +68,14 @@ public partial class InvestmentAccount38Validator : AbstractValidator<IInvestmen
             .WithName("IncomePreferenceReinvestment1Rule")
             .WithMessage("InvestmentAccount38: If IncomePreference is CASH, then ReinvestmentDetails is not allowed. (IncomePreferenceReinvestment1Rule).");
 
-        // ReinvestmentPercentage1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.
-        //   Sum of all occurrences of Reinvestment Details/Reinvestment Percentage must not be greater than 100.
+        // ── ReinvestmentPercentage1Rule ── the sum of ReinvestmentDetails[*].ReinvestmentPercentage is at most 100
+        // Sum of all occurrences of Reinvestment Details/Reinvestment Percentage must not be greater than 100.
+        // (the rule is read from the prose (translations/ReinvestmentPercentage1Rule.1cb238d9.json); the failure names the collection)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var sum in RuleOps.SumOver((x?.ReinvestmentDetails ?? []).Select((i2, n) => ("ReinvestmentDetails[" + n + "].ReinvestmentPercentage", (object?)(new object?[] { i2?.ReinvestmentPercentage }.FirstOrDefault()), n)), 100))
+                ctx.AddFailure(new ValidationFailure("ReinvestmentDetails", "InvestmentAccount38: Sum of all occurrences of Reinvestment Details/Reinvestment Percentage must not be greater than 100. (ReinvestmentPercentage1Rule). ReinvestmentDetails: the sum of ReinvestmentPercentage over its " + sum.Rows + " occurrences is " + sum.Total.ToString(System.Globalization.CultureInfo.InvariantCulture) + ", more than 100.") { ErrorCode = "ReinvestmentPercentage1Rule" });
+        });
 
         AddHandWrittenRules();
     }

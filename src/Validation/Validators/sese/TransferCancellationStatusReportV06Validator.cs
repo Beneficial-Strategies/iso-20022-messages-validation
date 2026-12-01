@@ -44,8 +44,13 @@ public partial class TransferCancellationStatusReportV06Validator : AbstractVali
         // OtherReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: Usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', for example) of the contents of MessageName: not checkable.
         //   Reference/OtherReference should be used to reference a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, References/OtherReference/MessageName must contain, for example, 'fax' or 'phone' or 'email'.
 
-        // RelatedReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (MessageName starts with one of sese.002, sese.006, sese.009 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.
-        //   If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014.
+        // ── RelatedReferenceRule ── if Reference.RelatedReference.MessageName is present: Reference.RelatedReference.MessageName starts with one of sese.002,sese.006,sese.009,sese.014
+        // If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014.
+        // (the rule is read from the prose (translations/RelatedReferenceRule.6b94c1fc.json))
+        RuleFor(x => x)
+            .Must(x => !((x?.Reference as BeneficialStrategies.Iso20022.Choices.References61Choice.IRelatedReference)?.MessageName is not null) || (RuleOps.StartsWithAny((x?.Reference as BeneficialStrategies.Iso20022.Choices.References61Choice.IRelatedReference)?.MessageName, "sese.002", "sese.006", "sese.009", "sese.014")))
+            .WithName("RelatedReferenceRule")
+            .WithMessage("TransferCancellationStatusReportV06: If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014. (RelatedReferenceRule).");
 
         AddHandWrittenRules();
     }

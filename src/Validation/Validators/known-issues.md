@@ -2,7 +2,7 @@
 
 # Rules of the specification that no validator checks
 
-5,054 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+5,023 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
@@ -1399,22 +1399,6 @@ Not checked because requires registration details in a field of a party under wh
 
 Types: `SecuritiesSettlementTransactionInstructionV07`, `SecuritiesSettlementTransactionInstructionV08`, `SecuritiesSettlementTransactionInstructionV09`, `SecuritiesSettlementTransactionInstructionV10`, `SecuritiesSettlementTransactionInstructionV11`, `SecuritiesSettlementTransactionInstructionV12`, `SecuritiesSettlementTransactionInstructionV13`
 
-## ReinvestmentPercentage1Rule (7)
-
-> Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100.
-
-Not checked because checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.
-
-Types: `InvestmentAccount39`, `InvestmentAccount49`, `InvestmentAccount50`, `InvestmentAccount61`, `InvestmentAccount62`, `InvestmentAccount73`, `InvestmentAccount74`
-
-## RelatedReferenceRule (7)
-
-> If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014.
-
-Not checked because checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.009, sese.012, sese.014), but the reading vocabulary has no starts-with test: a follow-up of the area work.
-
-Types: `TransferInstructionStatusReportV04`, `TransferInstructionStatusReportV05`, `TransferInstructionStatusReportV06`, `TransferInstructionStatusReportV07`, `TransferInstructionStatusReportV08`, `TransferInstructionStatusReportV09`, `TransferInstructionStatusReportV10`
-
 ## SecondLevelTax2Rule (7)
 
 > Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3).
@@ -1558,14 +1542,6 @@ Types: `SecuritiesTradeDetails117`, `SecuritiesTradeDetails145`, `SecuritiesTrad
 Not checked because whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated
 
 Types: `MarketIdentification13`, `MarketIdentification77`, `MarketIdentification79`, `MarketIdentification80`, `MarketIdentification93`, `MarketIdentification97`
-
-## PreviousReferenceRule (6)
-
-> If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014.
-
-Not checked because checkable (MessageName starts with one of sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.
-
-Types: `MessageAndBusinessReference11`, `MessageAndBusinessReference12`, `MessageAndBusinessReference13`, `MessageAndBusinessReference14`, `MessageAndBusinessReference7`, `MessageAndBusinessReference8`
 
 ## ReportNumberRule (6)
 
@@ -1926,22 +1902,6 @@ Types: `PortfolioTransferConfirmationV06`, `PortfolioTransferConfirmationV07`, `
 Not checked because only says what may be present ('may be present'); it forbids nothing, so there is nothing to check
 
 Types: `AccountHoldingInformationRequestV04`, `AccountHoldingInformationRequestV05`, `AccountHoldingInformationV05`, `AccountHoldingInformationV06`
-
-## ReinvestmentPercentageRule (4)
-
-> Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100.
-
-Not checked because checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.
-
-Types: `InvestmentAccount47`, `InvestmentAccount51`, `InvestmentAccount63`, `InvestmentAccount75`
-
-## RelatedReferenceRule (4)
-
-> If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014.
-
-Not checked because checkable (MessageName starts with one of sese.002, sese.006, sese.009 or sese.014), but the reading vocabulary has no test that a text starts with a given prefix: a follow-up of the area work.
-
-Types: `TransferCancellationStatusReportV04`, `TransferCancellationStatusReportV05`, `TransferCancellationStatusReportV06`, `TransferCancellationStatusReportV07`
 
 ## ScripOrDividendReinvestment1Rule (4)
 
@@ -2646,14 +2606,6 @@ Types: `AccountParties5`, `AccountParties6`
 Not checked because the text names paths SecondaryOwner/Organisation/ModifiedAddress/Address/..., but under SecondaryOwner the type has Party first (and then Organisation or IndividualPerson): the paths do not exist; a defect of the specification's text, no meaning is guessed
 
 Types: `AccountParties4`, `AccountParties7`
-
-## ReinvestmentPercentage1Rule (2)
-
-> Sum of all occurrences of Reinvestment Details/Reinvestment Percentage must not be greater than 100.
-
-Not checked because checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.
-
-Types: `InvestmentAccount38`, `InvestmentAccount46`
 
 ## RelatedReferenceRule (2)
 
@@ -3582,14 +3534,6 @@ Types: `SecuritiesSettlementTransactionQueryResponseV01`
 Not checked because the text names the code NILP, which is not a value of the code sets of the rate types of this type (GrossDividendRateType1Code, RateType7Code): a mistake in the specification's text, and which value is meant has to be ruled on
 
 Types: `CorporateActionNotificationV01`
-
-## ReinvestmentPercentage1Rule (1)
-
-> Sum of all occurrences of Reinvestment Details/ReinvestmentPercentage must not be greater than 100.
-
-Not checked because checkable (the percentages sum to at most 100), but the vocabulary has a sum only inside an equality: a sum with an upper bound is a follow-up of the area work.
-
-Types: `InvestmentAccount37`
 
 ## ReportIdentificationRule (1)
 
