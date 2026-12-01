@@ -218,10 +218,29 @@ public static class Iso20022ServiceCollectionExtensions
             }
         }
 
+        // The state of the validation (see IsoValidationContext): the default, changed by ConfigureIsoValidationContext, unless the application registers its own.
+        services.TryAddIsoValidationContext();
+
+        var rootSet = new HashSet<Type>(roots);
         foreach (var validatedType in reachable)
         {
             var (validatorType, interfaceType) = byValidatedType[validatedType];
-            services.Add(new ServiceDescriptor(interfaceType, validatorType, lifetime));
+            if (rootSet.Contains(validatedType))
+            {
+                // The validator a caller asks for starts every validation from the registered state; the validators below it are as they were.
+                services.Add(new ServiceDescriptor(validatorType, validatorType, lifetime));
+                services.Add(new ServiceDescriptor(
+                    interfaceType,
+                    provider => IsoSeedingValidator.Wrap(
+                        validatedType,
+                        (IValidator)provider.GetRequiredService(validatorType),
+                        provider.GetRequiredService<IsoValidationContext>()),
+                    lifetime));
+            }
+            else
+            {
+                services.Add(new ServiceDescriptor(interfaceType, validatorType, lifetime));
+            }
         }
 
         return services;
@@ -251,6 +270,35 @@ public static class Iso20022ServiceCollectionExtensions
         services.AddIso20022MessageValidators(messageIdentifiers, ServiceLifetime.Scoped);
 
     /// <summary>A message record is accepted for a root as well as its interface; the validators are those of the interface.</summary>
+    /// <summary>
+    /// Changes the state that every validation starts from (see <see cref="IsoValidationContext"/>), for the whole application: for example
+    /// <c>services.ConfigureIsoValidationContext(iso =&gt; iso with { Iso15022CoexistenceEnabled = () =&gt; true })</c>. It can be called any number of times,
+    /// before or after the validators are registered; the changes are applied in the order of the calls, starting from <see cref="IsoValidationContext.Default"/>.
+    /// A caller can still supply another state for one call (<see cref="IsoValidationContextExtensions.UseIsoContext{T}"/>), and a container
+    /// that needs other values below it sets them for its own validation.
+    /// </summary>
+    /// <remarks>
+    /// An <see cref="IsoValidationContext"/> that the application registers itself (for a state of its own derived from the record) replaces this
+    /// configuration: the container hands out the last one registered.
+    /// </remarks>
+    /// <param name="services">The service collection.</param>
+    /// <param name="configure">Makes the changed copy of the state it is given (<c>iso with { ... }</c>).</param>
+    /// <returns><paramref name="services"/>, for chaining.</returns>
+    public static IServiceCollection ConfigureIsoValidationContext(
+        this IServiceCollection services,
+        Func<IsoValidationContext, IsoValidationContext> configure
+    )
+    {
+        services.AddSingleton(new IsoValidationContextConfiguration(configure ?? throw new ArgumentNullException(nameof(configure))));
+        services.TryAddIsoValidationContext();
+        return services;
+    }
+
+    private static void TryAddIsoValidationContext(this IServiceCollection services) =>
+        services.TryAddSingleton(provider => provider
+            .GetServices<IsoValidationContextConfiguration>()
+            .Aggregate(IsoValidationContext.Default, (iso, configuration) => configuration.Apply(iso)));
+
     private static Type ToMessageInterface(Type type) =>
         type.IsInterface
             ? type

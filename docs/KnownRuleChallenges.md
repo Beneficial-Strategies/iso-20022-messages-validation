@@ -29,8 +29,9 @@ and every component and choice they reach: **21,734 types**. The rest of the sta
 | **Rules of the specification** (guidelines excluded) | **15,341** |
 | Implemented, from the specification's expression | 7,380 |
 | Implemented, read from the specification's prose (`translations/`) | 1,890 |
-| **Implemented** | **9,270 (60.4%)** |
-| Not checkable on the message: the known issues of this file | 6,071 (39.6%) |
+| Implemented, written by hand (`<Type>Validator.Rules.cs`) | 2 |
+| **Implemented** | **9,272 (60.4%)** |
+| Not checkable on the message: the known issues of this file | 6,069 (39.6%) |
 | Still to do | 0 |
 | | |
 | Guidelines, credited to the UI layer | 1,768 |
@@ -42,12 +43,12 @@ script says 50.6% are implemented so far.
 
 ## The sentence for the release
 
-> Of the **15,341** rules specified in the standard for payments, cash management, ATM, card, collateral, trade services, securities clearing, reference data, foreign exchange, account management, authorities and administration (acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv), **6,071** cannot easily be implemented because of
+> Of the **15,341** rules specified in the standard for payments, cash management, ATM, card, collateral, trade services, securities clearing, reference data, foreign exchange, account management, authorities and administration (acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv), **6,069** cannot easily be implemented because of
 > interpretive or derivative challenges. This represents **39.6%** of the rules. The type system enforces a further 48,449 members
 > (the formats, lengths and code sets of the standard), and 1,768 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
 
-The 6,071 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
+The 6,069 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
 
 ## The rule for a known issue
 
@@ -59,7 +60,7 @@ this file, and as a comment in the validator.
 A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 118 of the 120 distinct readings, 3,139 cases, run against the generated validators, none differs), and
 when it is doubtful moved here and relaxed, not kept as an error.
 
-## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (6,071)
+## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (6,069)
 
 | Rule | Where | Why it cannot be checked |
 |---|---:|---|
@@ -106,8 +107,11 @@ Rules whose satisfaction cannot (or cannot completely) be measured on the messag
 * **A live register.** "The market identification code must be an active market at the time of reporting" (`ValidMICRule`): needs
   the register of MICs as an external source (the mechanism exists, `AddIso20022LiveExternalCodes`; the host does not serve that list).
 * **ISO 15022 coexistence.** "During ISO 15022 - 20022 coexistence, Amount length must not be greater than 15" and the character-set
-  rules: measurable, but they apply only to messages in a coexistence with the older standard, which the message does not say.
-  Plan: not applied unless the consumer asks for them.
+  rules: measurable, but they apply only to messages in a coexistence with the older standard, which the message does not say, and whether and
+  until when an organization communicates in both is its own decision: the package presumes no date. They read the state of the validation
+  (`IsoValidationContext.Iso15022CoexistenceEnabled`, off by default; see `docs/Validators.md`) and are checked when the application turns it on.
+  Two are written so far (`Coexistence35to30TextFieldRule` of `AlternatePartyIdentification2` and `SafekeepingPlaceTypeAndText2`); the others
+  (962) stay known issues until they are written the same way.
 * **Interdependence across occurrences** ("one and only one BalanceType may be ELIG in all occurrences of HoldingBalance",
   "present in one or in all, not both"): measurable; wait for the reading.
 
@@ -139,5 +143,5 @@ batch, with the tests of the old validators it corrected):
 
 1. How a warning is told from an error (`Severity.Warning` still makes `IsValid` false).
 2. When a warning is raised (only when the rule's elements are present, not on every message).
-3. Whether coexistence rules are opt-in.
+3. Whether coexistence rules are opt-in (they are: off unless the application turns them on).
 4. The ruling on each defect above, and which are reported to the maintainers of the standard.

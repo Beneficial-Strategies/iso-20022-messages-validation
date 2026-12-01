@@ -79,8 +79,67 @@ the repository, so CI cannot regenerate and compare; the manifest is what it can
   `partial` class that ends its constructor with `AddHandWrittenRules()`, so the rule goes in a new file,
   `<Type>Validator.Rules.cs`, next to the generated one, which the generator never touches. The rule keeps its ISO name, and that is how the
   generator finds it: a rule it neither generates nor finds there is **pending**, listed in `report.json` and marked `NOT IMPLEMENTED`
-  in the generated file; a validator with a pending rule is not complete. None is needed at the moment (`pending: 0`).
+  in the generated file; a validator with a pending rule is not complete. Mark the rule `"hand": "why"` in its `translations/` file so that the generator looks for it in
+  `<Type>Validator.Rules.cs`. There are two so far (`Coexistence35to30TextFieldRule` of `AlternatePartyIdentification2` and `SafekeepingPlaceTypeAndText2`), and they are the
+  examples to copy: both read the state of the validation, described below (`pending: 0`).
 * **A known issue**: a `known_issue` in `translations/`, recorded in `known-issues.md` as above.
+
+## The state of the validation
+
+Some rules depend on something that is not in the message: whether the period of coexistence with ISO 15022 is in force, the date of processing, a
+register. Whether it is in force is a decision of each organization, and the package presumes nothing: the state is a record, `IsoValidationContext`,
+whose properties are delegates (`Func<bool> Iso15022CoexistenceEnabled`, `Func<DateTime> CurrentProcessingDate`), so a value can be fixed once or computed
+when it is read. The record is not sealed: derive from it for the state that only your rules read.
+
+**Where it comes from.** The application sets it at start-up (`services.ConfigureIsoValidationContext(iso => iso.WithCoexistence(true))`, see
+`docs/RegisteringValidators.md`), a caller can supply another for one call (`new ValidationContext<T>(x).UseIsoContext(iso)`), and a container can change
+it for what is below it. Without any of these the default applies: the coexistence rules are not checked.
+
+**How a rule reads it.** The state travels in FluentValidation's per-call context, so no validator takes a new parameter. A rule written by hand asks for
+it with `ctx.Iso()`:
+
+```C#
+partial void AddHandWrittenRules()
+{
+    RuleFor(x => x)
+        .Must((_, x, ctx) => !ctx.Iso().Iso15022CoexistenceEnabled() || CoexistenceChecks.IsValidTextField(x.AlternateIdentification.Value, 30))
+        .WithName("Coexistence35to30TextFieldRule")
+        .WithMessage("...");
+}
+```
+
+`ctx.Iso()` returns the state set by the nearest container being validated, else the state of the call, else the default. It is read when the rule is
+evaluated, so a delegate can change between validations.
+
+**A container that changes the state for what is below it** overrides `PreValidate` in its `<Type>Validator.Rules.cs` (a generated validator is a partial class) and sets
+the scope of its own validation; the children read it and know nothing of the container:
+
+```C#
+protected override bool PreValidate(ValidationContext<IChannel> context, ValidationResult result)
+{
+    if (context.InstanceToValidate.Legacy) ((IValidationContext)context).SetIsoScope(iso => iso.WithCoexistence(true));
+    return true;
+}
+```
+
+The scope is kept for this validation of this object only, so concurrent validations through the same validator never see each other's state (a test runs
+thousands of them in parallel). Setting a scope for every item of a collection of 100,000 costs about 15% of the validation of the items themselves
+(about 400 ns and 64 bytes an item); a container that sets none costs nothing.
+
+**A rule that validates another object** must keep the state: use `ctx.ValidateChild(validator, child)` (the failures of the child become failures of the
+validation in progress, as `SetValidator` does) or `ctx.ValidateChildSeparately(validator, child)` (the child is judged on its own, with the same state, to
+use as a condition). Do **not** call `validator.Validate(child)`: it starts a new validation that knows nothing of the state and silently applies the default.
+
+**Testing a rule with different states.** One line for each case, with no context to build:
+
+```C#
+sut.ValidateWith(party, iso => iso.WithCoexistence(true));
+sut.TestValidateWith(party, iso => iso.WithProcessingDate(new DateTime(2026, 1, 31))).ShouldHaveAnyValidationError();
+await sut.ValidateWithAsync(party, IsoValidationContext.Default.WithCoexistence(false));
+```
+
+`TestValidateWith` is FluentValidation's `TestValidate` with a state. To test what a container passes down, put `IsoStateProbe<T>` (in the tests of this repository) where the child
+would be and read what it saw.
 
 ## Checking the generator
 

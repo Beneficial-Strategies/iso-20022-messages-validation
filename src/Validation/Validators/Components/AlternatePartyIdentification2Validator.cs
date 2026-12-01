@@ -23,7 +23,7 @@ public partial class AlternatePartyIdentification2Validator : AbstractValidator<
         RuleFor(x => x.Country).SetValidator(countryCodeValidator!);
         RuleFor(x => x.AlternateIdentification).NotDefaultValue().WithMessage("AlternatePartyIdentification2.AlternateIdentification is required (1..1)."); 
 
-        // Coexistence35to30TextFieldRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+        // Coexistence35to30TextFieldRule: implemented by hand in AlternatePartyIdentification2Validator.Rules.cs (AlternateIdentification of AlternatePartyIdentification2: checked when the coexistence is in force (IsoValidationContext.Iso15022CoexistenceEnabled)).
         //   During ISO 15022 – 20022 coexistence, AlternateIdentification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
 
         AddHandWrittenRules();

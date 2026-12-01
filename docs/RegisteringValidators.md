@@ -82,6 +82,25 @@ services.AddIso20022Validators(filter: validatorType => validatorType.Namespace!
 Filtering out a validator that another registered validator depends on makes resolution of the dependent one throw at first use, not at
 registration; prefer the identifier or `rootTypes` forms, which cannot do that.
 
+## The state of the validation
+
+The rules that depend on something outside the message (whether the period of coexistence with ISO 15022 is in force, the date of processing) read a
+record, `IsoValidationContext`, that the container hands out. It is registered when you name messages, and the default applies unless you change it:
+
+```C#
+services.ConfigureIsoValidationContext(iso => iso.WithCoexistence(true));      // every validation starts from this
+services.AddIso20022MessageValidators(["pain.001.001.13"]);
+```
+
+* `ConfigureIsoValidationContext` can be called any number of times, before or after the validators are registered; the changes apply in the order of the calls.
+* To use a state of your own (a record derived from `IsoValidationContext`), register it yourself: `services.AddSingleton<IsoValidationContext>(new CompanyState())`. The last one
+  registered is the one the container hands out, and it replaces what `ConfigureIsoValidationContext` made.
+* A caller can supply another state for one call, which wins over the registered one: `validator.Validate(new ValidationContext<T>(message).UseIsoContext(iso))`.
+* The message validators you name start from the registered state. The validators registered by `AddIso20022Validators()` (the components, on their own) do not:
+  validate a component with the state of the call, or the default.
+
+How a rule reads the state and how to test with different values is in `docs/Validators.md`.
+
 ## Migrating from a business-area registration
 
 `AddIso20022Validators(businessAreas: ["pain"])` is no longer supported (calling it is a compile error, and a caller built against an older

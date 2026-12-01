@@ -59,4 +59,27 @@ public class NetStandardBuildTests
 
         Assert.True(sut.Validate(new OwnBirth("US")).IsValid);
     }
+
+    private sealed class OwnPlace(string? identification) : ISafekeepingPlaceTypeAndText2
+    {
+        public SafekeepingPlace2Code SafekeepingPlaceType => default;
+        public Max35Text? Identification => identification is null ? (Max35Text?)null : new Max35Text(identification);
+    }
+
+    [Fact]
+    public void TheStateOfTheValidation_IsReadByARuleOfAnOwnClass()
+    {
+        var sut = new SafekeepingPlaceTypeAndText2Validator();
+        var coexistenceOn = new IsoValidationContext { Iso15022CoexistenceEnabled = () => true };
+
+        bool Refused(IsoValidationContext? iso)
+        {
+            var context = new ValidationContext<ISafekeepingPlaceTypeAndText2>(new OwnPlace("a//b"));
+            if (iso is not null) context.UseIsoContext(iso);
+            return sut.Validate(context).Errors.Any(e => e.ErrorMessage.Contains("(Coexistence35to30TextFieldRule)"));
+        }
+
+        Assert.False(Refused(null));
+        Assert.True(Refused(coexistenceOn));
+    }
 }

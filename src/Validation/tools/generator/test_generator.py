@@ -277,6 +277,7 @@ class HandWrittenRuleTests(unittest.TestCase):
                 f.write('public partial class EValidator { partial void AddHandWrittenRules() { RuleFor(x => x).Must(x => true).WithName("ProseRule"); } }')
             report, code = self.emit(d)
         self.assertEqual(report["pending"], [])
+        self.assertEqual(report["hand_rules"], ["E.ProseRule"])  # counted as implemented
         self.assertIn("ProseRule: implemented by hand in EValidator.Rules.cs", code)
 
     def test_in_the_package_every_validator_of_a_type_is_partial_with_the_hook(self):
