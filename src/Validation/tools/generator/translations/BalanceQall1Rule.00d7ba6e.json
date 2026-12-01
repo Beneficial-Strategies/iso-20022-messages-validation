@@ -1,0 +1,7 @@
+{
+ "rule": "BalanceQall1Rule",
+ "text": "If SubAccountDetails/SubAccountIdentification is present, then InstructedBalance/Balance/Code \"QALL\" is not allowed in any occurrence of InstructedBalance.",
+ "reading": "",
+ "known_issue": "the text names SubAccountDetails/SubAccountIdentification, but SubAccountDetails (SubAccount2) has no SubAccountIdentification (its member is Identification): a defect of the specification's text for this type, and the element it means is not guessed (to be ruled on)",
+ "rules": []
+}

@@ -1,0 +1,39 @@
+{
+ "rule": "ForeignExchangeTradeProductRule",
+ "text": "If ForeignExchangeTradeProduct is present, then TradingCurrency, SettlementCurrency, TradingMode and PlaceOfConfirmation must be present.",
+ "reading": "if ForeignExchangeTradeProduct is present, TradingCurrency, SettlementCurrency, TradingMode and PlaceOfConfirmation are present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/TradingCurrency"
+     ],
+     [
+      "Presence",
+      "/SettlementCurrency"
+     ],
+     [
+      "Presence",
+      "/TradingMode"
+     ],
+     [
+      "Presence",
+      "/PlaceOfConfirmation"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ForeignExchangeTradeProduct"
+     ]
+    ]
+   }
+  }
+ ]
+}

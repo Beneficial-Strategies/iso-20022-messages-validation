@@ -1,0 +1,7 @@
+{
+ "rule": "IncomeTypeUsageRule",
+ "text": "The lists of income type codes to be used in IncomeType are provided in the document titled \"ETYP-ITYP Exemption & Income Type Codes\" that is available on the SMPG website at www.smpg.info.",
+ "reading": "",
+ "known_issue": "names a list of codes kept in an external document (ETYP-ITYP Exemption & Income Type Codes of the SMPG), a register that is not in the data",
+ "rules": []
+}

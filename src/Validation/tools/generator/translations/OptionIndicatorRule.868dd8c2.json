@@ -1,0 +1,5 @@
+{
+ "rule": "OptionIndicatorRule",
+ "text": "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot), then OptionIndicator Must be present.",
+ "known_issue": "the text requires OptionIndicator, which Trade9 does not have: a defect of the specification's text"
+}

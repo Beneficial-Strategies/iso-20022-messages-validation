@@ -1,0 +1,27 @@
+{
+ "rule": "CurrentYearRule",
+ "text": "If CurrentYear is not present, then PreviousYears is mandatory. If CurrentYear is present then PreviousYears is optional.",
+ "reading": "if CurrentYear is absent, PreviousYears is present; if CurrentYear is present, PreviousYears is optional (nothing to check)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PreviousYears"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/CurrentYear"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -208,6 +208,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
+                .Set(x2 => x2.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
                 .Set(x2 => x2.TotalReversedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "USD", Amount = 100m }))));
         var result = _sut.Validate(msg);
         Assert.Contains(result.Errors, e => e.PropertyName == "TotalReversedInterbankSettlementAmountRule");
@@ -218,6 +219,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
+                .Set(x2 => x2.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
                 .Set(x2 => x2.TotalReversedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 999m }))));
         var result = _sut.Validate(msg);
         Assert.Contains(result.Errors, e => e.PropertyName == "TotalReversedInterbankSettlementAmountAndSumRule");
@@ -228,7 +230,10 @@ public class FIToFIPaymentReversalV14ValidatorTests
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
-                .Set(x2 => x2.TotalReversedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m }))));
+                .Set(x2 => x2.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
+                .Set(x2 => x2.TotalReversedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m })))
+            // the date is in the group header, so not in the transaction (GroupHeaderInterbankSettlementDateRule)
+            .Set(x => x.TransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2.Set(x2 => x2.InterbankSettlementDate).To(null))]));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
 

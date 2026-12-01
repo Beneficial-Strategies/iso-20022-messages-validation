@@ -19,13 +19,14 @@ public class MovementRecord2ValidatorTests
     }
 
     [Fact]
-    public void Amount_Invalid_HasValidationError()
+    public void Amount_Invalid_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.Amount).To(IsoDataFactory.With(ValidMessage().Amount, b2 => b2
                 .Set(x2 => x2.Amount).To(ValidMessage().Amount.Amount with { Amount = 0m }))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "Amount.Amount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "Amount.Amount.Amount");
     }
 
     [Fact]

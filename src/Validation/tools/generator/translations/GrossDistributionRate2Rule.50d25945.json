@@ -1,0 +1,7 @@
+{
+ "rule": "GrossDistributionRate2Rule",
+ "text": "If GrossDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8).",
+ "reading": "",
+ "known_issue": "Checkable (the RateType/Code values of GrossDistributionRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work. The text also says 'each occurrence of GrossDividendRate', an element that CorporateActionRate138 does not have (it has GrossDistributionRate): a defect of the text, whose meaning is not guessed.",
+ "rules": []
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "OptionNumberRule",
+ "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.",
+ "reading": "",
+ "known_issue": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+ "rules": []
+}

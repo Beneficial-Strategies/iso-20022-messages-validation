@@ -7,9 +7,19 @@ public class StandingOrder10ValidatorTests
     private readonly StandingOrder10Validator _sut = new();
 
     [Fact]
-    public void EmptyMessage_NoValidationErrors()
+    public void EmptyMessage_Violates_ModifyStandingOrderValueSetRule()
     {
-        _sut.TestValidate(IsoDataFactory.Make<IStandingOrder10>()).ShouldNotHaveAnyValidationErrors();
+        // The specification: "At a minimum, one of these elements must be present" (ModifyStandingOrderValueSetRule).
+        // The old hand-written validator accepted an empty StandingOrder10.
+        var result = _sut.Validate(IsoDataFactory.Make<IStandingOrder10>());
+        Assert.Contains(result.Errors, e => e.ErrorMessage.Contains("(ModifyStandingOrderValueSetRule)"));
+    }
+
+    [Fact]
+    public void OneElementOnly_NoValidationErrors()
+    {
+        var msg = IsoDataFactory.Make<IStandingOrder10>(b => b.Set(x => x.ZeroSweepIndicator).To(true));
+        _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
 
     [Fact]

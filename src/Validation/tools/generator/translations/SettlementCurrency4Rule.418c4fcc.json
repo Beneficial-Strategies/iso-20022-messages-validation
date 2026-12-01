@@ -1,0 +1,5 @@
+{
+ "rule": "SettlementCurrency4Rule",
+ "text": "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails.",
+ "known_issue": "the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed"
+}

@@ -1,0 +1,5 @@
+{
+ "rule": "ObjectionActionRule",
+ "text": "External code RQOB for Request Objection can only be populated in Action/Code when Requestor has already received a response from the Responder.",
+ "known_issue": "depends on whether the requestor has already received a response, a fact of the exchange between the parties and not of the message"
+}

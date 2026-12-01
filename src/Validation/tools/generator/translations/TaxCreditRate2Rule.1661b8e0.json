@@ -1,0 +1,7 @@
+{
+ "rule": "TaxCreditRate2Rule",
+ "text": "Only a single occurrence of TaxCreditRate/Amount may be present. (MT 566 NVR C3).",
+ "reading": "",
+ "known_issue": "Checkable (at most one occurrence of TaxCreditRate has an Amount), but the reading vocabulary has no count of at most one: a follow-up of the area work.",
+ "rules": []
+}

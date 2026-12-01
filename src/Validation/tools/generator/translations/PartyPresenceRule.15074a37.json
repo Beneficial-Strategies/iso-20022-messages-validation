@@ -1,0 +1,5 @@
+{
+ "rule": "PartyPresenceRule",
+ "text": "If Status equals 'Completed' then RelatedPartyIdentification must be present and ResponsiblePartyIdentification must be present.",
+ "known_issue": "the text names RelatedPartyIdentification and ResponsiblePartyIdentification, which PartyStatus2 does not have (it has SystemPartyIdentification): a defect of the specification's text, no meaning is guessed"
+}

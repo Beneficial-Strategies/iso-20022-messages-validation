@@ -1,0 +1,31 @@
+{
+ "rule": "CorporateRule",
+ "text": "If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed.",
+ "reading": "if PrimaryCorporateInvestor is not present, SecondaryCorporateInvestor and OtherCorporateInvestor are absent; the 'may be present' sentences forbid nothing",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/SecondaryCorporateInvestor"
+     ],
+     [
+      "Absence",
+      "/OtherCorporateInvestor"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/PrimaryCorporateInvestor"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "rule": "BalanceForSubAccountRule",
+ "text": "If SubAccountIdentification2/ActivityIndicator is \"true\" or \"1\" (Yes), then SubAccountIdentification2/BalanceForSubAccount must be present.",
+ "reading": "if ActivityIndicator is true, BalanceForSubAccount has at least one occurrence",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/BalanceForSubAccount"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ActivityIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

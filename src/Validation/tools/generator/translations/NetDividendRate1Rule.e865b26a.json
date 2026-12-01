@@ -1,0 +1,7 @@
+{
+ "rule": "NetDividendRate1Rule",
+ "text": "If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C9).",
+ "reading": "",
+ "known_issue": "Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+ "rules": []
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "QuantityRule",
+ "text": "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message."
+}

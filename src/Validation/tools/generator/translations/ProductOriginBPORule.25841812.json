@@ -1,0 +1,5 @@
+{
+ "rule": "ProductOriginBPORule",
+ "text": "ProductOrigin is mandatory if PaymentObligation (BPO) is used in this transaction.",
+ "known_issue": "the text names PaymentObligation (BPO), which LineItemDetails does not have (it is of the message, 'in this transaction'): a defect of the specification's text for this type, no meaning is guessed"
+}

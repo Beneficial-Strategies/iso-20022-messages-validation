@@ -1,0 +1,7 @@
+{
+ "rule": "LinkagesUsageRule",
+ "text": "The linkages can only be used when modifying the Paired or Turned Quantity. For the changes of linking and unlinking messages this must be done with the SecuritiesSettlementConditionsModificationRequest.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Usage rule about which message to use for which purpose (modifying quantities versus linking and unlinking): a rule about other messages and about intent, not checkable."
+}

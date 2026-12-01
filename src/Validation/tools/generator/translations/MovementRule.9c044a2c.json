@@ -1,0 +1,22 @@
+{
+ "rule": "MovementRule",
+ "text": "At least one occurrence of either CashMovement or SecuritiesMovement must be present. Both may be present.",
+ "reading": "at least one CashMovement or SecuritiesMovement is present (both may be)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/CashMovement"
+     ],
+     [
+      "Presence",
+      "/SecuritiesMovement"
+     ]
+    ]
+   }
+  }
+ ]
+}

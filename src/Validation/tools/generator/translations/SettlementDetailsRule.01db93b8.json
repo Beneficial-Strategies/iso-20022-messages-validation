@@ -1,0 +1,5 @@
+{
+ "rule": "SettlementDetailsRule",
+ "text": "If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer.",
+ "known_issue": "the conditions of use must be pre-agreed between account owner and account servicer: a bilateral agreement, not in the data"
+}

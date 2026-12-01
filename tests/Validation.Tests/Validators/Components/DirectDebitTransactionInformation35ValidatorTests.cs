@@ -19,7 +19,8 @@ public class DirectDebitTransactionInformation35ValidatorTests
     private static IDirectDebitTransactionInformation35 ValidMessage() =>
         IsoDataFactory.Make<IDirectDebitTransactionInformation35>(b => b
             .Set(x => x.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification13>(b2 => b2
-                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")))
+                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")
+                .Set(x2 => x2.TransactionIdentification).To("TX-E2E-001")))
             .Set(x => x.InterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m })
             .Set(x => x.ChargeBearer).To(ChargeBearerType1Code.Shared)
             .Set(x => x.Creditor).To(IsoDataFactory.Make<IPartyIdentification272>())
@@ -46,12 +47,13 @@ public class DirectDebitTransactionInformation35ValidatorTests
     }
 
     [Fact]
-    public void InterbankSettlementAmount_ZeroAmount_HasValidationError()
+    public void InterbankSettlementAmount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.InterbankSettlementAmount).To(ValidMessage().InterbankSettlementAmount with { Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "InterbankSettlementAmount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "InterbankSettlementAmount.Amount");
     }
 
     // ── InstructedAmount (optional) ───────────────────────────────────────────────
@@ -60,17 +62,18 @@ public class DirectDebitTransactionInformation35ValidatorTests
     public void InstructedAmount_Valid_NoValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
-            .Set(x => x.InstructedAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 50m }));
+            .Set(x => x.InstructedAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "EUR", Amount = 50m }));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
 
     [Fact]
-    public void InstructedAmount_ZeroAmount_HasValidationError()
+    public void InstructedAmount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.InstructedAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "InstructedAmount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "InstructedAmount.Amount");
     }
 
     // ── Other optional building blocks ────────────────────────────────────────────
@@ -95,6 +98,7 @@ public class DirectDebitTransactionInformation35ValidatorTests
     public void ChargesInformation_Present_NoValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.InstructedAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "EUR", Amount = 100m })
             .Set(x => x.ChargesInformation).To([
                 IsoDataFactory.Make<ICharges16>(b2 => b2
                     .Set(x2 => x2.Agent).To(ValidAgent("BOFAUS3NXXX"))
@@ -150,9 +154,12 @@ public class DirectDebitTransactionInformation35ValidatorTests
                 .Set(x => x.IntermediaryAgent1).To(ValidAgent("BOFAUS3NXXX"))
                 .Set(x => x.IntermediaryAgent1Account).To(ValidAccount())),
             "IntermediaryAgent2" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.IntermediaryAgent1).To(ValidAgent("BOFAUS3NXXX"))
                 .Set(x => x.IntermediaryAgent2).To(ValidAgent("BOFAUS3NXXX"))
                 .Set(x => x.IntermediaryAgent2Account).To(ValidAccount())),
             "IntermediaryAgent3" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.IntermediaryAgent1).To(ValidAgent("BOFAUS3NXXX"))
+                .Set(x => x.IntermediaryAgent2).To(ValidAgent("BOFAUS3NXXX"))
                 .Set(x => x.IntermediaryAgent3).To(ValidAgent("BOFAUS3NXXX"))
                 .Set(x => x.IntermediaryAgent3Account).To(ValidAccount())),
             _ => throw new ArgumentOutOfRangeException(nameof(fieldName)),
@@ -196,5 +203,13 @@ public class DirectDebitTransactionInformation35ValidatorTests
             .Set(x => x.SupplementaryData).To([IsoDataFactory.Make<ISupplementaryData1>(b2 => b2
                 .Set(x2 => x2.Envelope).To(new SupplementaryDataEnvelope1()))]));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void InstructedAmount_InAnotherCurrency_WithoutExchangeRate_BreaksTheExchangeRateRule()
+    {
+        var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.InstructedAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 50m }));
+        Assert.Contains(_sut.TestValidate(msg).Errors, e => e.ErrorMessage.Contains("(InstructedAmountAndExchangeRate1Rule)"));
     }
 }

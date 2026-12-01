@@ -1,0 +1,27 @@
+{
+ "rule": "FeeTaxElementRule",
+ "text": "One of the elements (CommercialAgreementReference, IndividualFee, IndividualTax) must be present.",
+ "reading": "at least one of CommercialAgreementReference, IndividualFee and IndividualTax is present ('one of' without 'not both' is read as at least one)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/CommercialAgreementReference"
+     ],
+     [
+      "Presence",
+      "/IndividualFee"
+     ],
+     [
+      "Presence",
+      "/IndividualTax"
+     ]
+    ]
+   }
+  }
+ ],
+ "known_issue": "on Fees1, Fees2 the text names an element or path that the type does not have (IFees1 has no member IndividualTax; IFees2 has no member IndividualTax): a defect of the specification for these types, whose meaning is not guessed"
+}

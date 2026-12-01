@@ -1,0 +1,29 @@
+{
+ "rule": "GroupCancellationAndNumberOfTransactionsRule",
+ "text": "If OriginalGroupInformationAndCancellation/GroupCancellation is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation.",
+ "reading": "if the group is not cancelled as a whole, NumberOfTransactions of the group equals the number of TransactionInformation in all the payment information (the text's TransactionInformation is nested in OriginalPaymentInformationAndCancellation)",
+ "rules": [
+  {
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/OriginalGroupInformationAndCancellation/GroupCancellation",
+      "false"
+     ]
+    ]
+   },
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/OriginalGroupInformationAndCancellation/NumberOfTransactions",
+      "number occurrences /OriginalPaymentInformationAndCancellation[*]/TransactionInformation[*]"
+     ]
+    ]
+   }
+  }
+ ]
+}

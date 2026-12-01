@@ -1,0 +1,26 @@
+{
+ "rule": "Request1Rule",
+ "text": "If the status message refers to the technical validation result related to a financing request, then only Status Identification and Original Request Information blocks must be present. If the status message refers to the business status related to a financing request, then the FinancingInformationAndStatus block is mandatory.",
+ "reading": "",
+ "first_seen_in": "InvoiceFinancingRequestStatusV01",
+ "also_in": [],
+ "members": [
+  {
+   "name": "StatusIdentification",
+   "min": "1",
+   "max": "1"
+  },
+  {
+   "name": "OriginalRequestInformationAndStatus",
+   "min": "1",
+   "max": "1"
+  },
+  {
+   "name": "FinancingInformationAndStatus",
+   "min": "0",
+   "max": "1"
+  }
+ ],
+ "rules": [],
+ "known_issue": "Depends on meaning: what the status refers to (the technical validation result or the business status of a financing request) is not an element of the type, so the condition cannot be checked on the message."
+}

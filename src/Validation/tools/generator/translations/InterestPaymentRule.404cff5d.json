@@ -1,0 +1,7 @@
+{
+ "rule": "InterestPaymentRule",
+ "text": "CorporateActionDetails/RateAndAmountDetails/Interest and CorporateActionOptionsDetails/RateAndAmountDetails/InterestRateUsedforPayment must not be mixed. Interest is used to provide the annual rate of the financial instrument. InterestRateUsedforPayment is used to provide the applicable rate for the current payment, after all calculations have been performed, that is, application of period and method of interest computation.",
+ "reading": "",
+ "known_issue": "'must not be mixed' does not say what is forbidden (not both present, or not in one option and the other in the details), the text names CorporateActionOptionsDetails and InterestRateUsedforPayment (the type has CorporateActionOptionDetails and InterestRateUsedForPayment), and the rest only explains what the two elements are for: no meaning is guessed (to be ruled on)",
+ "rules": []
+}

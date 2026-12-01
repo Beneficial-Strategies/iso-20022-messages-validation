@@ -12,7 +12,9 @@ public class PaymentInstruction51ValidatorTests
                 .Set(x2 => x2.EndToEndIdentification).To("E2E-001")))
             .Set(x => x.Amount).To(IsoDataFactory.Make<Choices.AmountType4Choice.IInstructedAmount>(b2 => b2
                 .Set(x2 => x2.Currency).To("USD")
-                .Set(x2 => x2.Amount).To(100m))));
+                .Set(x2 => x2.Amount).To(100m)))
+            .Set(x => x.Creditor).To(IsoDataFactory.Make<IPartyIdentification272>(b2 => b2
+                .Set(x2 => x2.Name).To("Creditor Co"))));
 
     private static IPaymentInstruction51 ValidMessage() =>
         IsoDataFactory.Make<IPaymentInstruction51>(b => b
@@ -33,6 +35,20 @@ public class PaymentInstruction51ValidatorTests
     public void ValidMessage_NoValidationErrors()
     {
         _sut.TestValidate(ValidMessage()).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void Transfer_WithoutCreditorAndCreditorAccount_BreaksNonChequePaymentMethodRule()
+    {
+        var tx = IsoDataFactory.Make<ICreditTransferTransaction76>(b => b
+            .Set(x => x.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification6>(b2 => b2
+                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")))
+            .Set(x => x.Amount).To(IsoDataFactory.Make<Choices.AmountType4Choice.IInstructedAmount>(b2 => b2
+                .Set(x2 => x2.Currency).To("USD")
+                .Set(x2 => x2.Amount).To(100m))));
+        var msg = IsoDataFactory.With(ValidMessage(), b => b.Set(x => x.CreditTransferTransactionInformation).To([tx]));
+        var result = _sut.TestValidate(msg);
+        Assert.Contains(result.Errors, e => e.ErrorMessage.Contains("(NonChequePaymentMethodRule)"));
     }
 
     [Fact]

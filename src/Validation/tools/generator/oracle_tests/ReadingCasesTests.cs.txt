@@ -1,0 +1,326 @@
+// Runs cases.json (made by reading_cases.py from the IR) against the generated validators: for each rule read from the prose, on each
+// type that has cases, a small object is built from the tree of the case and the rule must be (or not be) broken, as the case says.
+// Kept as .cs.txt so that the package does not compile it; run_oracle.py copies it next to the other oracle tests.
+using System.Reflection;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using BeneficialStrategies.Iso20022.Messages.Samples;
+using Xunit.Abstractions;
+
+namespace Gen.OracleTests;
+
+public class ReadingCasesTests
+{
+    private static readonly JsonSerializerOptions Options = MakeOptions();
+
+    private static JsonSerializerOptions MakeOptions()
+    {
+        var o = new JsonSerializerOptions(Iso20022JsonSerializerOptions.Default);
+        o.Converters.Add(new Iso20022InterfaceJsonConverterFactory(IsoDataFactory.Shared));
+        return o;
+    }
+
+    private static readonly Type[] ModelTypes = LoadModel();
+
+    private static Type[] LoadModel()
+    {
+        var asm = typeof(PaymentIdentification13Validator).Assembly;
+        var list = new List<Type>();
+        foreach (var r in asm.GetReferencedAssemblies())
+        {
+            try
+            {
+                var a = Assembly.Load(r);
+                list.AddRange(a.GetTypes());
+            }
+            catch
+            {
+            }
+        }
+
+        return list.ToArray();
+    }
+
+    private static readonly MethodInfo ValueOf = typeof(IsoSample).Assembly
+        .GetType("BeneficialStrategies.Iso20022.Messages.Samples.SampleBuilder")!
+        .GetMethod("Value", BindingFlags.NonPublic | BindingFlags.Static)!;
+
+    private readonly ITestOutputHelper _output;
+
+    public ReadingCasesTests(ITestOutputHelper output) => _output = output;
+
+    private sealed record Case(string Type, string? Area, string Rule, string Text, JsonElement Cases);
+
+    private static readonly List<Case> All = Load();
+
+    private static List<Case> Load()
+    {
+        var f = Path.Combine(AppContext.BaseDirectory, "cases.json");
+        if (!File.Exists(f))
+        {
+            return new();
+        }
+
+        var list = new List<Case>();
+        foreach (var e in JsonDocument.Parse(File.ReadAllText(f)).RootElement.EnumerateArray())
+        {
+            list.Add(new Case(
+                e.GetProperty("type").GetString()!,
+                e.TryGetProperty("area", out var a) && a.ValueKind == JsonValueKind.String ? a.GetString() : null,
+                e.GetProperty("rule").GetString()!,
+                e.GetProperty("text").GetString()!,
+                e.GetProperty("cases")));
+        }
+
+        return list;
+    }
+
+    private static string Label(Case c) => c.Area is null ? $"{c.Type}.{c.Rule}" : $"{c.Type}.{c.Rule} ({c.Area})";
+
+    // a message without a rule read from the prose has no cases: one placeholder keeps the theory from having no data
+    public static IEnumerable<object[]> Rules() => All.Count == 0 ? new[] { new object[] { "(none)" } } : All.Select(c => new object[] { Label(c) });
+
+    [Theory]
+    [MemberData(nameof(Rules))]
+    public void RuleCases(string rule)
+    {
+        if (All.Count == 0)
+        {
+            return;
+        }
+
+        var c = All.First(x => Label(x) == rule);
+        var iface = ModelTypes.Where(t => t.IsInterface && t.Name == "I" + c.Type)
+            .OrderBy(t => c.Area is not null && t.Namespace!.EndsWith("." + c.Area) ? 0 : 1).First();
+        var vname = (c.Area is not null && ModelTypes.Count(t => t.IsInterface && t.Name == "I" + c.Type) > 1 ? $"Gen.{c.Area}." : "Gen.") + c.Type + "Validator";
+        var vtype = typeof(ReadingCasesTests).Assembly.GetType(vname) ?? throw new InvalidOperationException(vname);
+        var mismatches = new List<string>();
+        var unbuildable = new List<string>();
+        var ok = 0;
+        var absentCodes = 0;
+        foreach (var k in c.Cases.EnumerateArray())
+        {
+            var tree = JsonNode.Parse(k.GetProperty("tree").GetRawText())!.AsObject();
+            var valid = k.GetProperty("valid").GetBoolean();
+            object obj;
+            try
+            {
+                var json = (JsonObject)Sample(iface);
+                Apply(json, iface, tree);
+                obj = JsonSerializer.Deserialize(json.ToJsonString(), iface, Options)!;
+            }
+            catch (Exception e)
+            {
+                // a code of the rule that this version of the type does not have (the reading says it is then never the value, so a
+                // case that sets it describes nothing): counted, not run
+                if (e.Message.Contains("Unknown ") && e.Message.Contains(" value: "))
+                {
+                    absentCodes++;
+                }
+                else
+                {
+                    unbuildable.Add($"{tree.ToJsonString()}: {e.GetType().Name}: {e.Message}");
+                }
+
+                continue;
+            }
+
+            var validator = (IValidator)Activator.CreateInstance(vtype)!;
+            var result = validator.Validate(new ValidationContext<object>(obj));
+            var broken = result.Errors.Any(e => e.ErrorMessage.StartsWith(c.Type + ": ") && e.ErrorMessage.Contains($"({c.Rule})."));
+            if (broken == valid)
+            {
+                mismatches.Add($"{(valid ? "valid per the reading, refused" : "not valid per the reading, accepted")}: {tree.ToJsonString()}");
+            }
+            else
+            {
+                ok++;
+            }
+        }
+
+        _output.WriteLine($"RAN {ok} of {c.Cases.GetArrayLength()} ({absentCodes} set a code that this version of the type does not have)");
+        foreach (var u in unbuildable.Take(3))
+        {
+            _output.WriteLine("could not build: " + u);
+        }
+
+        Assert.True(mismatches.Count == 0, $"{mismatches.Count} of {c.Cases.GetArrayLength()} cases differ ({unbuildable.Count} could not be built):\n" + string.Join("\n", mismatches.Take(5)));
+        Assert.True(ok > 0, $"no case could be run ({absentCodes} set a code that the type does not have)");
+        Assert.True(unbuildable.Count == 0, $"{unbuildable.Count} cases could not be built ({ok} ran):\n" + string.Join("\n", unbuildable.Take(3)));
+    }
+
+    // ---- building the object of a case
+
+    private static JsonNode Sample(Type t) =>
+        JsonSerializer.SerializeToNode(ValueOf.Invoke(null, new object[] { t, new List<Type>(), t.Name })!, t, Options)!;
+
+    private static Type Unwrap(Type t, out bool collection)
+    {
+        collection = false;
+        t = Nullable.GetUnderlyingType(t) ?? t;
+        if (t.IsGenericType && t.GetGenericTypeDefinition() == typeof(IEnumerable<>))
+        {
+            collection = true;
+            t = t.GetGenericArguments()[0];
+            t = Nullable.GetUnderlyingType(t) ?? t;
+        }
+
+        return t;
+    }
+
+    private static string Name(string member) => Options.PropertyNamingPolicy?.ConvertName(member) ?? member;
+
+    private static void Apply(JsonObject target, Type type, JsonObject tree)
+    {
+        foreach (var (key, value) in tree)
+        {
+            var prop = key == "@Currency" ? type.GetProperty("Currency")! : type.GetProperty(key) ?? throw new InvalidOperationException($"{type.Name} has no {key}");
+            var ptype = Unwrap(prop.PropertyType, out var coll);
+            var jname = Name(prop.Name);
+            if (value is JsonValue v && v.TryGetValue<string>(out var token) && token == "$absent")
+            {
+                target[jname] = null;
+            }
+            else if (coll)
+            {
+                var arr = new JsonArray();
+                foreach (var item in value!.AsArray())
+                {
+                    if (item is JsonObject io && IsChoice(ptype))
+                    {
+                        arr.Add(ChoiceNode(ptype, io));
+                    }
+                    else if (item is JsonObject io2)
+                    {
+                        var node = Sample(ptype);
+                        Apply((JsonObject)node, ptype, io2);
+                        arr.Add(node);
+                    }
+                    else
+                    {
+                        arr.Add(Leaf(ptype, item!.GetValue<string>()));
+                    }
+                }
+
+                target[jname] = arr;
+            }
+            else if (value is JsonObject oc && IsChoice(ptype))
+            {
+                target[jname] = ChoiceNode(ptype, oc);
+            }
+            else if (value is JsonObject o)
+            {
+                var node = target[jname] is JsonObject existing ? existing : Sample(ptype);
+                Apply((JsonObject)node, ptype, o);
+                target[jname] = node;
+            }
+            else
+            {
+                target[jname] = Leaf(ptype, value!.GetValue<string>());
+            }
+        }
+    }
+
+    // a choice is an interface without members; its alternatives are interfaces in the namespace named after it
+    private static bool IsChoice(Type t) => t.IsInterface && t.GetProperties().Length == 0;
+
+    private static List<Type> Variants(Type choice) =>
+        ModelTypes.Where(t => t.IsInterface && t != choice && t.Namespace == choice.Namespace + "." + choice.Name[1..]).OrderBy(t => t.Name).ToList();
+
+    /// <summary>The alternative the tree names (or the first that it does not name), with what the tree says of it.</summary>
+    private static JsonNode ChoiceNode(Type choice, JsonObject tree)
+    {
+        var variants = Variants(choice);
+        if (tree.TryGetPropertyValue("$none_of", out var none))
+        {
+            var named = none!.AsArray().Select(n => n!.GetValue<string>()).ToHashSet();
+            var other = variants.First(v => !named.Contains(v.Name[1..]));
+            var o = (JsonObject)Sample(other);
+            o["$type"] = other.Name[1..];
+            return o;
+        }
+
+        var (key, value) = tree.First();
+        var vt = variants.FirstOrDefault(v => v.Name[1..] == key) ?? throw new InvalidOperationException($"{choice.Name} has no alternative {key}");
+        var node = (JsonObject)Sample(vt);
+        node["$type"] = key;
+        if (value is JsonObject sub)
+        {
+            Apply(node, vt, sub);
+        }
+        else if (value is JsonValue v && v.TryGetValue<string>(out var token) && token != "$absent")
+        {
+            node["value"] = Leaf(Unwrap(vt.GetProperty("Value")!.PropertyType, out _), token);
+        }
+
+        return node;
+    }
+
+    private static bool Same(JsonNode? a, string b) => string.Equals(a?.ToString(), b, StringComparison.OrdinalIgnoreCase);
+
+    private static JsonNode Leaf(Type t, string token)
+    {
+        if (!token.StartsWith("$"))
+        {
+            // an amount takes a number as its value: the amount of the sample, with the number
+            if (!t.IsInterface && t.GetProperty("Amount") is not null && Sample(t) is JsonObject amount)
+            {
+                amount[Name("Amount")] = JsonValue.Create(token);
+                return amount;
+            }
+
+            return JsonValue.Create(token)!;
+        }
+
+        var sample = Sample(t);
+        if (token == "$present")
+        {
+            return sample;
+        }
+
+        var avoid = token == "$other" ? new[] { sample.ToString() } : token[5..].Split('|', StringSplitOptions.RemoveEmptyEntries);
+        if (token != "$other" && !avoid.Any(a => Same(sample, a)))
+        {
+            return sample;
+        }
+
+        var seen = new List<string>(avoid);
+        JsonNode cur = sample;
+        for (var i = 0; i < 40; i++)
+        {
+            cur = Other(t, cur);
+            if (!seen.Any(a => Same(cur, a)))
+            {
+                return cur;
+            }
+        }
+
+        throw new InvalidOperationException($"no value of {t.Name} other than {string.Join(",", avoid)}");
+    }
+
+    /// <summary>A value of the type that is not this one: the next member of a code set, the next digit or letter of a text.</summary>
+    private static JsonNode Other(Type t, JsonNode current)
+    {
+        if (t.IsEnum)
+        {
+            var names = Enum.GetValues(t).Cast<object>().Select(e => JsonSerializer.SerializeToNode(e, t, Options)!).ToList();
+            var i = names.FindIndex(n => Same(n, current.ToString()));
+            return names[(i + 1) % names.Count];
+        }
+
+        var s = current.ToString();
+        if (string.Equals(s, "true", StringComparison.OrdinalIgnoreCase) || string.Equals(s, "false", StringComparison.OrdinalIgnoreCase))
+        {
+            return JsonValue.Create(string.Equals(s, "true", StringComparison.OrdinalIgnoreCase) ? "false" : "true")!;
+        }
+
+        if (current is JsonValue && s.Length > 0)
+        {
+            var c = s[^1];
+            var n = c switch { '9' => '8', 'z' => 'y', 'Z' => 'Y', _ when char.IsLetterOrDigit(c) => (char)(c + 1), _ => 'A' };
+            return JsonValue.Create(s[..^1] + n)!;
+        }
+
+        throw new InvalidOperationException($"no other value for {t.Name}");
+    }
+}

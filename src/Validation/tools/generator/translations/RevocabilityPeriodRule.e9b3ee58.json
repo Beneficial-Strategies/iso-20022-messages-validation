@@ -1,0 +1,34 @@
+{
+ "rule": "RevocabilityPeriodRule",
+ "text": "If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.",
+ "reading": "if WithdrawalAllowedIndicator or ChangeAllowedIndicator is true, PeriodDetails/RevocabilityPeriod is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PeriodDetails/RevocabilityPeriod"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "EqualToValue",
+      "/WithdrawalAllowedIndicator",
+      "true"
+     ],
+     [
+      "EqualToValue",
+      "/ChangeAllowedIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ],
+ "known_issue": "on CorporateActionOption252 the text names PeriodDetails, an element that type does not have: a defect of the specification for this type, whose meaning is not guessed"
+}

@@ -1,0 +1,5 @@
+{
+ "rule": "ContractDates2Rule",
+ "text": "ContractDates/ClosingDate should not be used as part of an account opening and maintenance process.",
+ "known_issue": "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process"
+}

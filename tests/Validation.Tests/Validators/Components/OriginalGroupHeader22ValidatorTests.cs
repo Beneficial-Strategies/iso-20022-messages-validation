@@ -33,4 +33,29 @@ public class OriginalGroupHeader22ValidatorTests
             .Set(x => x.StatusReasonInformation).To([IsoDataFactory.Make<IStatusReasonInformation14>()]));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
+
+    private static IOriginalGroupHeader22 WithStatusAndInformation(ExternalPaymentGroupStatus1Code status) =>
+        IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.GroupStatus).To(status)
+            .Set(x => x.StatusReasonInformation).To([
+                IsoDataFactory.Make<IStatusReasonInformation14>(b2 => b2.Set(x2 => x2.AdditionalInformation).To(["Note"])),
+            ]));
+
+    [Theory]
+    [InlineData(ExternalPaymentGroupStatus1Code.AcceptedCustomerProfile)]
+    [InlineData(ExternalPaymentGroupStatus1Code.AcceptedTechnicalValidation)]
+    public void StatusOtherThanRejectedOrPending_WithAdditionalInformation_BreaksStatusReasonInformationRule(ExternalPaymentGroupStatus1Code status)
+    {
+        var result = _sut.TestValidate(WithStatusAndInformation(status));
+        Assert.Contains(result.Errors, e => e.ErrorMessage.EndsWith("(StatusReasonInformationRule)."));
+    }
+
+    [Theory]
+    [InlineData(ExternalPaymentGroupStatus1Code.Rejected)]
+    [InlineData(ExternalPaymentGroupStatus1Code.Pending)]
+    public void StatusRejectedOrPending_WithAdditionalInformation_KeepsStatusReasonInformationRule(ExternalPaymentGroupStatus1Code status)
+    {
+        var result = _sut.TestValidate(WithStatusAndInformation(status));
+        Assert.DoesNotContain(result.Errors, e => e.ErrorMessage.EndsWith("(StatusReasonInformationRule)."));
+    }
 }

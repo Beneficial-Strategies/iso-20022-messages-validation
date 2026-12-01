@@ -1,0 +1,7 @@
+{
+ "rule": "OptionRule1",
+ "text": "IF MovementGeneralInformation/OrderType is CHAN (OptionChangeOrder) then OptionNumber and OptionType must be present in each occurrence of UnderlyingSecuritiesMovementDetails/CreditAccountDetails and UnderlyingSecuritiesMovement/DebitAccountDetails and OptionNumber and OptionType cannot be present in MovementGeneralInformation.",
+ "reading": "",
+ "known_issue": "the text names UnderlyingSecuritiesMovementDetails/CreditAccountDetails and UnderlyingSecuritiesMovement/DebitAccountDetails, but UnderlyingSecurityMovement1 has neither (it has SecurityIdentification, SecuritiesQuantity and AccountDetails) and the type has no UnderlyingSecuritiesMovement: a defect of the specification's text for this type, and which elements it means is not guessed (to be ruled on)",
+ "rules": []
+}

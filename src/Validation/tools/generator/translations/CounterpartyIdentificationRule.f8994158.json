@@ -1,0 +1,5 @@
+{
+ "rule": "CounterpartyIdentificationRule",
+ "text": "NetServiceCounterpartyIdentification must be present at this level in all obligations if one or more counterparties are involved in the calculation of the net report, i.e.NetServiceCounterpartyIdentification is not used in NetReport level.",
+ "known_issue": "checkable, but the condition is on NetServiceCounterpartyIdentification of the NetReport, the parent of NetObligation4, which this type cannot see: the rule is of the message that contains it"
+}

@@ -1,0 +1,22 @@
+{
+ "rule": "MarginPresenceRule",
+ "text": "At least one margin (initial or variation) must be present.",
+ "reading": "at least one of InitialMarginRequirement and VariationMarginRequirement is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/InitialMarginRequirement"
+     ],
+     [
+      "Presence",
+      "/VariationMarginRequirement"
+     ]
+    ]
+   }
+  }
+ ]
+}

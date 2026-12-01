@@ -1,0 +1,5 @@
+{
+ "rule": "OneElementPresentRule",
+ "text": "At least one of the 6 elements must be present.",
+ "known_issue": "the text does not name the six elements it means ('the 6 elements'): no reading is guessed"
+}

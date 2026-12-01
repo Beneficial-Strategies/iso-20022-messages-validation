@@ -1,0 +1,22 @@
+{
+ "rule": "IdentificationNationalityOfInvestorRule",
+ "text": "Identification and/or Nationality must be present.",
+ "reading": "Identification or Nationality is present (at least one; both may be)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Identification"
+     ],
+     [
+      "Presence",
+      "/Nationality"
+     ]
+    ]
+   }
+  }
+ ]
+}

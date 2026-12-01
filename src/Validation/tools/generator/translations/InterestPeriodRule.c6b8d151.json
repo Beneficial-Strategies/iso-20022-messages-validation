@@ -1,0 +1,7 @@
+{
+ "rule": "InterestPeriodRule",
+ "text": "InterestPeriod must be used only if it is different from a normal accrued interest period.",
+ "reading": "",
+ "known_issue": "usage guidance: InterestPeriod is to be used only if it differs from a normal accrued interest period; what a normal period is is not in the message data",
+ "rules": []
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "CoexistenceQuantityRule",
+ "text": "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)"
+}

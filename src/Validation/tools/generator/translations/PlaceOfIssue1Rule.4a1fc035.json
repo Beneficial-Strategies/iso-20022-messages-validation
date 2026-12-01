@@ -1,0 +1,5 @@
+{
+ "rule": "PlaceOfIssue1Rule",
+ "text": "Place of Issue must be specified when the address is different from the address specified for the issuer.",
+ "known_issue": "whether the place of issue differs from the address of the issuer needs a comparison of addresses, and the text does not say which issuer address or what makes two addresses different: no meaning is guessed"
+}

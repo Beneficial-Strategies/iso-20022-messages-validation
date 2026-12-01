@@ -14,7 +14,8 @@ public class CreditTransferTransaction82ValidatorTests
     private static ICreditTransferTransaction82 ValidMessage() =>
         IsoDataFactory.Make<ICreditTransferTransaction82>(b => b
             .Set(x => x.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification13>(b2 => b2
-                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")))
+                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")
+                .Set(x2 => x2.TransactionIdentification).To("TX-E2E-001")))
             .Set(x => x.InterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m })
             .Set(x => x.Debtor).To(ValidAgent("DEUTDEFFXXX"))
             .Set(x => x.Creditor).To(ValidAgent("CHASUS33XXX")));
@@ -35,12 +36,13 @@ public class CreditTransferTransaction82ValidatorTests
     }
 
     [Fact]
-    public void InterbankSettlementAmount_ZeroAmount_HasValidationError()
+    public void InterbankSettlementAmount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.InterbankSettlementAmount).To(ValidMessage().InterbankSettlementAmount with { Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "InterbankSettlementAmount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "InterbankSettlementAmount.Amount");
     }
 
     [Fact]
@@ -92,14 +94,23 @@ public class CreditTransferTransaction82ValidatorTests
             "PreviousInstructingAgent1" => IsoDataFactory.With(ValidMessage(), b => b
                 .Set(x => x.PreviousInstructingAgent1).To(ValidAgent("BOFAUS3NXXX"))),
             "PreviousInstructingAgent2" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.PreviousInstructingAgent1).To(ValidAgent("BOFAUS3NXXX"))
                 .Set(x => x.PreviousInstructingAgent2).To(ValidAgent("BOFAUS3NXXX"))),
             "PreviousInstructingAgent3" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.PreviousInstructingAgent1).To(ValidAgent("BOFAUS3NXXX"))
+                .Set(x => x.PreviousInstructingAgent2).To(ValidAgent("BOFAUS3NXXX"))
                 .Set(x => x.PreviousInstructingAgent3).To(ValidAgent("BOFAUS3NXXX"))),
             "IntermediaryAgent1" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.CreditorAgent).To(ValidAgent("BOFAUS3NXXX"))
                 .Set(x => x.IntermediaryAgent1).To(ValidAgent("BOFAUS3NXXX"))),
             "IntermediaryAgent2" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.CreditorAgent).To(ValidAgent("BOFAUS3NXXX"))
+                .Set(x => x.IntermediaryAgent1).To(ValidAgent("BOFAUS3NXXX"))
                 .Set(x => x.IntermediaryAgent2).To(ValidAgent("BOFAUS3NXXX"))),
             "IntermediaryAgent3" => IsoDataFactory.With(ValidMessage(), b => b
+                .Set(x => x.CreditorAgent).To(ValidAgent("BOFAUS3NXXX"))
+                .Set(x => x.IntermediaryAgent1).To(ValidAgent("BOFAUS3NXXX"))
+                .Set(x => x.IntermediaryAgent2).To(ValidAgent("BOFAUS3NXXX"))
                 .Set(x => x.IntermediaryAgent3).To(ValidAgent("BOFAUS3NXXX"))),
             _ => throw new ArgumentOutOfRangeException(nameof(fieldName)),
         };

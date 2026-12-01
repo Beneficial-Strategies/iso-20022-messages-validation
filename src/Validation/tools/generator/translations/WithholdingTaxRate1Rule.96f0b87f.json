@@ -1,0 +1,7 @@
+{
+ "rule": "WithholdingTaxRate1Rule",
+ "text": "If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 566 NVR C4).",
+ "reading": "",
+ "known_issue": "Checkable (the codes at RateTypeAndRate/RateType/Code are all different in the occurrences of WithholdingTaxRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.",
+ "rules": []
+}

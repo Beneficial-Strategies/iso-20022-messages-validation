@@ -151,7 +151,7 @@ The Factory also reads XML into the interfaces, so a document can be validated w
 
 ### Registering the validators
 
-`AddIso20022Validators()` registers all of them with a standard `IServiceCollection`; narrower overloads register one business area, the exact closure one message needs, or whatever a predicate selects. See [docs/RegisteringValidators.md](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/RegisteringValidators.md).
+`AddIso20022MessageValidators(["pain.001.001.12", "pain.001.001.13"])` registers the messages you name, each with everything it needs, and nothing else: the versions you validate are yours to choose, and a version a later release adds is never loaded unless you name it. `AddIso20022Validators()` registers the component, choice and code set validators and no message. See [docs/RegisteringValidators.md](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/RegisteringValidators.md).
 
 ### Code sets that live outside the library
 

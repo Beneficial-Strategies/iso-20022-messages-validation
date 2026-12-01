@@ -1,0 +1,7 @@
+{
+ "rule": "HoldingAdditionalDetailsRule",
+ "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text"
+}

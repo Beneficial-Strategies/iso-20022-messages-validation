@@ -1,0 +1,27 @@
+{
+ "rule": "CommercialAgreementRule",
+ "text": "If CommercialAgreementReference is present, then NewCommercialAgreementReferenceIndicator must be present too.",
+ "reading": "if CommercialAgreementReference is present, NewCommercialAgreementReferenceIndicator is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/NewCommercialAgreementReferenceIndicator"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/CommercialAgreementReference"
+     ]
+    ]
+   }
+  }
+ ]
+}

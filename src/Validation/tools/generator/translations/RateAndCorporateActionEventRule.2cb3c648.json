@@ -1,0 +1,72 @@
+{
+ "rule": "RateAndCorporateActionEventRule",
+ "text": "If CorporateActionMovementDetails/RateAndAmountDetails/GrossDistributionRate/NotSpecifiedRate Code value or CorporateActionMovementDetails/RateAndAmountDetails/GrossInterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment). If CorporateActionMovementDetails/CashMovementDetails/RateAndAmountDetails/GrossDistributionRate/NotSpecifiedRate Code value or CorporateActionMovementDetails/CashMovementDetails/RateAndAmountDetails/GrossInterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment).",
+ "reading": "if a gross distribution rate or a gross interest rate used for payment, in the movement or in its cash movement, is NILP (nil payment), the event type is DVCA or INTR",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionGeneralInformation/EventType/Code",
+      "DVCA"
+     ],
+     [
+      "EqualToValue",
+      "/CorporateActionGeneralInformation/EventType/Code",
+      "INTR"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionMovementDetails/RateAndAmountDetails/GrossDistributionRate/NotSpecifiedRate",
+      "NILP"
+     ],
+     [
+      "EqualToValue",
+      "/CorporateActionMovementDetails/RateAndAmountDetails/GrossInterestRateUsedForPayment/NotSpecifiedRate",
+      "NILP"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionGeneralInformation/EventType/Code",
+      "DVCA"
+     ],
+     [
+      "EqualToValue",
+      "/CorporateActionGeneralInformation/EventType/Code",
+      "INTR"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionMovementDetails/CashMovementDetails/RateAndAmountDetails/GrossDistributionRate/NotSpecifiedRate",
+      "NILP"
+     ],
+     [
+      "EqualToValue",
+      "/CorporateActionMovementDetails/CashMovementDetails/RateAndAmountDetails/GrossInterestRateUsedForPayment/NotSpecifiedRate",
+      "NILP"
+     ]
+    ]
+   }
+  }
+ ],
+ "lenient_codes": true
+}

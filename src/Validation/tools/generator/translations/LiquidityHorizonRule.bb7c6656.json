@@ -1,0 +1,7 @@
+{
+ "rule": "LiquidityHorizonRule",
+ "text": "In each iteration, the value of LiquidityHorizon must be different.",
+ "reading": "",
+ "known_issue": "Checkable only across the repetitions of the type, which the parent holds (not the type itself): the rule is the parent's.",
+ "rules": []
+}

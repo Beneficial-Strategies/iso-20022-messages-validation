@@ -1,0 +1,32 @@
+{
+ "rule": "QueryTypeStatusRule",
+ "text": "If ReportGeneralDetails/QueryType is equal to Status, then ReportOrError/Modifications(*)/Modification/UnderlyingIntraBalance must be absent.",
+ "reading": "if QueryType is STTS (status), no Modification has UnderlyingIntraBalance",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/ReportOrError/Modifications/Modification[*]/UnderlyingIntraBalance"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/QueryType",
+      "STTS"
+     ],
+     [
+      "Presence",
+      "/ReportOrError/Modifications"
+     ]
+    ]
+   }
+  }
+ ]
+}

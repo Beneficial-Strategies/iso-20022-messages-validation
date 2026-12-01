@@ -1,0 +1,27 @@
+{
+ "rule": "ReceiversIntermediary1DetailsRule",
+ "text": "If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversIntermediary1Details is not allowed.",
+ "reading": "if PhysicalTransferDetails is present, SettlementPartiesDetails/ReceiversIntermediary1Details is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/SettlementPartiesDetails/ReceiversIntermediary1Details"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PhysicalTransferDetails"
+     ]
+    ]
+   }
+  }
+ ]
+}

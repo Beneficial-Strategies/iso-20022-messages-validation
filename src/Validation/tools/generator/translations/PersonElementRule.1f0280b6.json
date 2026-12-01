@@ -1,0 +1,34 @@
+{
+ "rule": "PersonElementRule",
+ "text": "One of the elements (Name, BirthDate, CountryAndResidentialStatus, BeneficiaryCertificationCompletion, OtherIdentification) must be present.",
+ "reading": "at least one of the 5 elements named is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Name"
+     ],
+     [
+      "Presence",
+      "/BirthDate"
+     ],
+     [
+      "Presence",
+      "/CountryAndResidentialStatus"
+     ],
+     [
+      "Presence",
+      "/BeneficiaryCertificationCompletion"
+     ],
+     [
+      "Presence",
+      "/OtherIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

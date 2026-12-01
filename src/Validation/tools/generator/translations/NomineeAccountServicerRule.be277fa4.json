@@ -1,0 +1,28 @@
+{
+ "rule": "NomineeAccountServicerRule",
+ "text": "NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer.",
+ "reading": "if NomineeAccount/Servicer is present, it differs from TransferorAccount/Servicer (the other direction, 'present when different', is satisfied when the servicer is present and differs; an absent servicer cannot be told from an equal one)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromNode",
+      "/NomineeAccount/Servicer",
+      "/TransferorAccount/Servicer"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/NomineeAccount/Servicer"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -13,7 +13,7 @@ public class DeleteLimitV08ValidatorTests
         IsoDataFactory.Make<Choices.LimitStructure3Choice.ICurrentLimitIdentification>(b => b
             .Set(x => x.Value).To(IsoDataFactory.Make<ILimitIdentification8>(b2 => b2
                 .Set(x2 => x2.Type).To(IsoDataFactory.Make<Choices.LimitType1Choice.ICode>(b3 => b3
-                    .Set(x3 => x3.Value).To(LimitType3Code.Bilateral))))));
+                    .Set(x3 => x3.Value).To(LimitType3Code.Multilateral))))));
 
     private static IDeleteLimitV08 ValidMessage() =>
         IsoDataFactory.Make<IDeleteLimitV08>(b => b

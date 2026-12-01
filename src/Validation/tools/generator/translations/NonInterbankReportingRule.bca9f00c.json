@@ -1,0 +1,5 @@
+{
+ "rule": "NonInterbankReportingRule",
+ "text": "When the reported transaction is not an interbank transaction and the counterparty is not a supranational authority and the transaction is not conducted via a central clearing counterparty, please refer to the relevant reporting instructions.",
+ "known_issue": "instruction to refer to the relevant reporting instructions (another document), for a case the type's elements do not tell"
+}

@@ -1,0 +1,34 @@
+{
+ "rule": "ScripOrDividendReinvestment3Rule",
+ "text": "If CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainDate or CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainSettlementDate is present, then CorporateActionGeneralInformation/EventType/Code value must be DRIP (DividendReinvestment).",
+ "reading": "if BargainDate or BargainSettlementDate is present in a CashMovementDetails of the confirmation, the event type code is DRIP (this type has no TaxVoucherDetails in its cash movement, so the condition never holds here)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionGeneralInformation/EventType/Code",
+      "DRIP"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainDate"
+     ],
+     [
+      "Presence",
+      "/CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainSettlementDate"
+     ]
+    ]
+   }
+  }
+ ],
+ "lenient_codes": true,
+ "vacuous_without_condition_element": true
+}

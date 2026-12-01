@@ -1,0 +1,7 @@
+{
+ "rule": "TaxCreditRateRule",
+ "text": "If TaxCreditRate is repeated, then: - TaxCreditRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8 and C9).",
+ "reading": "",
+ "known_issue": "Checkable (each occurrence of TaxCreditRate has RateTypeAndAmountAndRateStatus, and their RateType/Code values are all different), but the reading vocabulary has no uniqueness operator, and a reading of the first half alone would leave the rule half checked: a follow-up of the area work.",
+ "rules": []
+}

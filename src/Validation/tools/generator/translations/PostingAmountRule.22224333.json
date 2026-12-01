@@ -1,0 +1,7 @@
+{
+ "rule": "PostingAmountRule",
+ "text": "If the instruction is against payment, PostingAmount must be present. .",
+ "reading": "",
+ "known_issue": "the text names an element, PostingAmount, that the type (TransactionDetails187) does not have, and does not say which element tells that the instruction is against payment: a defect of the specification, not guessed",
+ "rules": []
+}

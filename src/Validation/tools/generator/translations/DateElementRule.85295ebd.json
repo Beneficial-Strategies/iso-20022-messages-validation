@@ -1,0 +1,22 @@
+{
+ "rule": "DateElementRule",
+ "text": "Either ExpectedTradeDateTime or ExpectedCashSettlementDate must be present. Both may be present.",
+ "reading": "at least one of ExpectedTradeDateTime and ExpectedCashSettlementDate is present (both may be)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/ExpectedTradeDateTime"
+     ],
+     [
+      "Presence",
+      "/ExpectedCashSettlementDate"
+     ]
+    ]
+   }
+  }
+ ]
+}

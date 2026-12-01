@@ -1,0 +1,38 @@
+{
+ "rule": "OneElementPresentRule",
+ "text": "At least one of ReportingCounterparty,OtherCounterparty, Beneficiary, SubmittingAgent, Broker or CCP must be present.",
+ "reading": "at least one of ReportingCounterparty, OtherCounterparty, Beneficiary, SubmittingAgent, Broker and CCP is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/ReportingCounterparty"
+     ],
+     [
+      "Presence",
+      "/OtherCounterparty"
+     ],
+     [
+      "Presence",
+      "/Beneficiary"
+     ],
+     [
+      "Presence",
+      "/SubmittingAgent"
+     ],
+     [
+      "Presence",
+      "/Broker"
+     ],
+     [
+      "Presence",
+      "/CCP"
+     ]
+    ]
+   }
+  }
+ ]
+}

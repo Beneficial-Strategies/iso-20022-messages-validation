@@ -1,0 +1,28 @@
+{
+ "rule": "QueryTypeFullRule",
+ "text": "If ReportGeneralDetails/QueryType is equal to Full, then Movements(*)/Movement/MovementDetails must be present.",
+ "reading": "if QueryType is FULL, every Movement of every Movements item has MovementDetails",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Movements[*]/Movement[*]/MovementDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/QueryType",
+      "FULL"
+     ]
+    ]
+   }
+  }
+ ]
+}

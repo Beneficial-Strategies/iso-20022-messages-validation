@@ -19,7 +19,7 @@ public class CreateStandingOrderV03ValidatorTests
         IsoDataFactory.Make<ICreateStandingOrderV03>(b => b
             .Set(x => x.MessageHeader).To(ValidMessageHeader())
             .Set(x => x.StandingOrderIdentification).To(ValidStandingOrderIdentification())
-            .Set(x => x.ValueSet).To(IsoDataFactory.Make<IStandingOrder10>()));
+            .Set(x => x.ValueSet).To(IsoDataFactory.Make<IStandingOrder10>(b2 => b2.Set(x2 => x2.ZeroSweepIndicator).To(true))));
 
     [Fact]
     public void ValidMessage_NoValidationErrors()
@@ -34,5 +34,14 @@ public class CreateStandingOrderV03ValidatorTests
             .Set(x => x.SupplementaryData).To([IsoDataFactory.Make<ISupplementaryData1>(b2 => b2
                 .Set(x2 => x2.Envelope).To(new SupplementaryDataEnvelope1()))]));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void EmptyValueSet_Violates_ModifyStandingOrderValueSetRule()
+    {
+        // StandingOrder10: "At a minimum, one of these elements must be present"; the old hand-written validator accepted an empty value set.
+        var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.ValueSet).To(IsoDataFactory.Make<IStandingOrder10>()));
+        Assert.Contains(_sut.Validate(msg).Errors, e => e.ErrorMessage.Contains("(ModifyStandingOrderValueSetRule)"));
     }
 }

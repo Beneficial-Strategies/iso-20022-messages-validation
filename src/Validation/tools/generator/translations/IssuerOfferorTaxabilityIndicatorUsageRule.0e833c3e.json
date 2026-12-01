@@ -1,0 +1,7 @@
+{
+ "rule": "IssuerOfferorTaxabilityIndicatorUsageRule",
+ "text": "The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest.",
+ "reading": "",
+ "known_issue": "usage guidance: whether no tax rate is provided in the message and whether the event is 'such as dividend or interest' depend on the meaning of the event, which no element of this type states",
+ "rules": []
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "PlaceOfListingRule",
+ "text": "If PlaceOfListing is used and an ISO 10383 MIC exists for the market to be identified, the ISO 10383 Market Identifier Code (MIC) must be used.",
+ "reading": "",
+ "known_issue": "whether an ISO 10383 MIC exists for the market is a register (ISO 10383) that is not in the message data: not checkable",
+ "rules": []
+}

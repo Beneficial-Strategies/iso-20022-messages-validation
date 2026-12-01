@@ -1,0 +1,19 @@
+{
+ "rule": "CurrencyPriceChangeRule",
+ "text": "Currency in PriceChange/Amount must be the same as Currency.",
+ "reading": "the currency of PriceChange/Amount is Currency",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "SameInAll",
+      "/PriceChange/Amount/@Currency",
+      "/Currency"
+     ]
+    ]
+   }
+  }
+ ]
+}

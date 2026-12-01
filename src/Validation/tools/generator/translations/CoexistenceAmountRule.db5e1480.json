@@ -1,0 +1,5 @@
+{
+ "rule": "CoexistenceAmountRule",
+ "text": "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point. In this message subset, a restricted data type was implemented to comply with this coexistence rule.",
+ "known_issue": "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message); the restricted data type is what implements it"
+}

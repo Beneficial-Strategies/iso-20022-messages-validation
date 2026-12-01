@@ -1,0 +1,28 @@
+{
+ "rule": "CalculationBasisRule",
+ "text": "If Type/Structured is not NonAdjustedUnpublished, then CalculationBasis is not allowed. If Type/Structured is NonAdjustedUnpublished, then CalculationBasis may be present.",
+ "reading": "if Type/Structured is not NonAdjustedUnpublished (NAUP), CalculationBasis is absent; if it is, CalculationBasis may be present (nothing to check)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/CalculationBasis"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/Type/Structured",
+      "NAUP"
+     ]
+    ]
+   }
+  }
+ ]
+}

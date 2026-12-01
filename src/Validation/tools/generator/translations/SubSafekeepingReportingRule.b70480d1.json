@@ -1,0 +1,7 @@
+{
+ "rule": "SubSafekeepingReportingRule",
+ "text": "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver.",
+ "reading": "",
+ "known_issue": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
+ "rules": []
+}

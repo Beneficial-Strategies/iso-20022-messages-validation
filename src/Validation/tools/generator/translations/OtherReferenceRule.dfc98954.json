@@ -1,0 +1,7 @@
+{
+ "rule": "OtherReferenceRule",
+ "text": "Reference/OtherReference should be used to reference a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, References/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.",
+ "reading": "",
+ "known_issue": "'etc.' leaves the list of the words open ('fax', 'phone', 'email', ...), and MessageName is a free text: the rule is a usage guidance, and a check that the text contains one of some words is not in the reading vocabulary",
+ "rules": []
+}

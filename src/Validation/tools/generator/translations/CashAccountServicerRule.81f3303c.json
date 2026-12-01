@@ -1,0 +1,5 @@
+{
+ "rule": "CashAccountServicerRule",
+ "text": "CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both.",
+ "known_issue": "the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)"
+}

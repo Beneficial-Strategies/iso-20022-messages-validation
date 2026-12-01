@@ -1,0 +1,7 @@
+{
+ "rule": "OptionNumberRule",
+ "text": "The CorporateActionConfirmationDetails/OptionNumber value provided must be the same as the one provided into the related CorporateActionOptionDetails/OptionNumber element of the CorporateActionNotification or CorporateActionMovementPreliminaryAdvice messages previously sent.",
+ "reading": "",
+ "known_issue": "compares the OptionNumber with the one of messages sent earlier (a CorporateActionNotification or CorporateActionMovementPreliminaryAdvice): a rule about other messages, not checkable on this one",
+ "rules": []
+}

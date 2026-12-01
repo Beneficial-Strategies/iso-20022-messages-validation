@@ -1,0 +1,28 @@
+{
+ "rule": "DesignationRule",
+ "text": "If any occurrence of ProductTransfer/Portfolio/ISA is present, then TransferorAccount/Designation is not allowed. If any occurrence of ProductTransfer/Portfolio/Portfolio is present, then TransferorAccount/Designation is allowed.",
+ "reading": "if any ProductTransfer has Portfolio/ISA, TransferorAccount/Designation is absent; if any has Portfolio/Portfolio, Designation is allowed (nothing to check)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/TransferorAccount/Designation"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ProductTransfer[*]/Portfolio/ISA"
+     ]
+    ]
+   }
+  }
+ ],
+ "known_issue": "on ISATransfer19, ISATransfer24 the text names an element or path that the type does not have (IISATransfer19 has no member ProductTransfer; IISATransfer24 has no member ProductTransfer): a defect of the specification for these types, whose meaning is not guessed"
+}

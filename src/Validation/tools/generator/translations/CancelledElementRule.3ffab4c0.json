@@ -1,0 +1,22 @@
+{
+ "rule": "CancelledElementRule",
+ "text": "Either Reason or AdditionalInformation must be present. Both may be present.",
+ "reading": "at least one of Reason and AdditionalInformation is present (both may be)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Reason"
+     ],
+     [
+      "Presence",
+      "/AdditionalInformation"
+     ]
+    ]
+   }
+  }
+ ]
+}

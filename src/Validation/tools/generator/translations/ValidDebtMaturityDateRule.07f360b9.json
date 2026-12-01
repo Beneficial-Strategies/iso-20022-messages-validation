@@ -1,0 +1,7 @@
+{
+ "rule": "ValidDebtMaturityDateRule",
+ "text": "DebtInstrumentAttributes/MaturityDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate.",
+ "reading": "",
+ "known_issue": "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.",
+ "rules": []
+}

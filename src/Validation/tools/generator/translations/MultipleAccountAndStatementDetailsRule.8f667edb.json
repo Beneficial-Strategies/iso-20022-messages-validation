@@ -1,0 +1,7 @@
+{
+ "rule": "MultipleAccountAndStatementDetailsRule",
+ "text": "If StatementGeneralDetails/ReportingType is MASE then AccountAndStatementDetails may be repeated and AccountAndStatementDetails/CorporateActionEventAndBalance must not be repeated in any occurrences of AccountAndStatementDetails. If StatementGeneralDetails/ReportingType is SAME then AccountAndStatementDetails must not be repeated, and AccountAndStatementDetails/CorporateActionEventAndBalance may be repeated.",
+ "reading": "",
+ "known_issue": "Checkable (when ReportingType is MASE, no AccountAndStatementDetails has more than one CorporateActionEventAndBalance, which is 0..n; when it is SAME, there is one AccountAndStatementDetails), but the reading vocabulary has no count of at most one: a follow-up of the area work.",
+ "rules": []
+}

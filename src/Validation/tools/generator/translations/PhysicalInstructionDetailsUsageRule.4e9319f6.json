@@ -1,0 +1,7 @@
+{
+ "rule": "PhysicalInstructionDetailsUsageRule",
+ "text": "PhysicalInstructionDetails can only be used with free of payment instructions.",
+ "reading": "",
+ "known_issue": "names PhysicalInstructionDetails and the free of payment instruction, neither of which is a member of this type (it holds only ModifiedTransactionDetails and UpdateType): the rule is of the transaction details nested in the update, and the specification's text does not say where; no reading is guessed",
+ "rules": []
+}

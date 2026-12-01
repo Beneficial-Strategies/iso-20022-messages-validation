@@ -1,0 +1,49 @@
+{
+ "rule": "PhysicalDeliveryDetailsRule",
+ "text": "If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present.",
+ "reading": "PhysicalDeliveryDetails is present exactly when PhysicalDeliveryIndicator is true",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/PhysicalDeliveryDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/PhysicalDeliveryIndicator",
+      "false"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PhysicalDeliveryDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/PhysicalDeliveryIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

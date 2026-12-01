@@ -1,0 +1,7 @@
+{
+ "rule": "NameSpaceRule",
+ "text": "The name space of the Msg MUST be one of the registered ISO 20022 messages.",
+ "reading": "",
+ "known_issue": "The element Msg holds a document of another message; whether its namespace is one of the registered ISO 20022 messages needs the register of messages, which is not in the data of this message.",
+ "rules": []
+}

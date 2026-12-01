@@ -1,0 +1,7 @@
+{
+ "rule": "InterestPaymentRule",
+ "text": "CorporateActionDetails/RateAndAmountDetails/InterestRate and CorporateActionOptionsDetails/RateAndAmountDetails/GrossInterestRateUsedforPayment must not be mixed. InterestRate is used to provide the annual rate of the financial instrument. InterestRateUsedforPayment is used to provide the applicable rate for the current payment, after all calculations have been performed, that is, application of period and method of interest computation.",
+ "reading": "",
+ "known_issue": "'must not be mixed' is not defined (which combination of InterestRate and GrossInterestRateUsedForPayment is forbidden), and the text names CorporateActionOptionsDetails and GrossInterestRateUsedforPayment, which are not the names of the type's elements (CorporateActionOptionDetails, GrossInterestRateUsedForPayment); the rest only explains what the elements are for: no meaning is guessed, to be ruled on",
+ "rules": []
+}

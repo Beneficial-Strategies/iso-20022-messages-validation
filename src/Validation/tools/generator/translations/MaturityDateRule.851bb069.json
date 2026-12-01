@@ -1,0 +1,7 @@
+{
+ "rule": "MaturityDateRule",
+ "text": "If CorporateActionDetails/DateDetails/MaturityDate is present, then CorporateActionGeneralInformation/EventType/Code is EXTM (Maturity Extension).",
+ "reading": "",
+ "known_issue": "the text names 'CorporateActionDetails/DateDetails/MaturityDate', which the type does not have (DateDetails has NewMaturityDate): a defect of the specification's text, no meaning is guessed",
+ "rules": []
+}

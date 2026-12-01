@@ -1,0 +1,7 @@
+{
+ "rule": "GrossDividendRate3Rule",
+ "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3).",
+ "reading": "",
+ "known_issue": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
+ "rules": []
+}

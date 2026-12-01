@@ -1,0 +1,34 @@
+{
+ "rule": "InstructionDetailsElementRule",
+ "text": "One of the elements (ModificationReason, AccountApplicationIdentification, ClientReference, CounterpartyReference, ExistingAccountIdentification) must be present.",
+ "reading": "at least one of ModificationReason, AccountApplicationIdentification, ClientReference, CounterpartyReference and ExistingAccountIdentification is present (the text says 'one of', read as at least one)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/ModificationReason"
+     ],
+     [
+      "Presence",
+      "/AccountApplicationIdentification"
+     ],
+     [
+      "Presence",
+      "/ClientReference"
+     ],
+     [
+      "Presence",
+      "/CounterpartyReference"
+     ],
+     [
+      "Presence",
+      "/ExistingAccountIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

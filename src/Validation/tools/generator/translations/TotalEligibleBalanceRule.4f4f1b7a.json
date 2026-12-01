@@ -1,0 +1,7 @@
+{
+ "rule": "TotalEligibleBalanceRule",
+ "text": "If NotificationGeneralInformation/EligibleBalanceIndicator is 'true' or '1' (Yes), then at least one occurrence of AccountDetails/AccountsListAndBalanceDetails must be present and TotalEligibleBalance must be present in all occurrences of AccountDetails/AccountsListAndBalanceDetails/Balance. If NotificationGeneralInformation/EligibleBalanceIndicator is 'false' or '0' (No) or is not present, then TotalEligibleBalance may or may not be present in all occurrences of AccountDetails/AccountsListAndBalanceDetails/Balance but it will not necessarily be the final eligible balance quantity.",
+ "reading": "",
+ "known_issue": "the condition names NotificationGeneralInformation/EligibleBalanceIndicator, which this type does not have (only older versions of the notification have it): a defect of the specification's text for this type, no meaning is guessed. The second sentence only says that TotalEligibleBalance 'may or may not be present', which forbids nothing.",
+ "rules": []
+}

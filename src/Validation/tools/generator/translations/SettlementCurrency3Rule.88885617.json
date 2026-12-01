@@ -1,0 +1,5 @@
+{
+ "rule": "SettlementCurrency3Rule",
+ "text": "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionOrderDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualExecutionDetails.",
+ "known_issue": "the text names IndividualExecutionOrderDetails, which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed"
+}

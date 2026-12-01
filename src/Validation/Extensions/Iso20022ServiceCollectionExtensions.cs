@@ -32,7 +32,10 @@ internal sealed class AssemblyMarker { }
 public static class Iso20022ServiceCollectionExtensions
 {
     /// <summary>
-    /// Registers every ISO 20022 validator in this assembly as <c>IValidator&lt;T&gt;</c>.
+    /// Registers every ISO 20022 component, choice and code set validator in this assembly as <c>IValidator&lt;T&gt;</c>, and <b>no message
+    /// validator</b>: a consumer decides which versions of which messages it validates, and a version that a later snapshot adds is never
+    /// loaded unless it is asked for. Name the messages with <see cref="AddIso20022MessageValidators(IServiceCollection, IEnumerable{string}, ServiceLifetime)"/> or the <c>rootTypes</c> overload.
+    /// With a <paramref name="filter"/>, the filter alone decides (it is an explicit request).
     /// </summary>
     /// <param name="services">The service collection to register validators with.</param>
     /// <param name="lifetime">
@@ -44,7 +47,7 @@ public static class Iso20022ServiceCollectionExtensions
     /// <param name="filter">
     /// Optional predicate over each concrete validator type (e.g. <c>typeof(Case6Validator)</c>) —
     /// return <see langword="true"/> to register that validator, <see langword="false"/> to skip
-    /// it. Pass <see langword="null"/> (the default) to register every validator in the assembly.
+    /// it. Pass <see langword="null"/> (the default) to register every validator that is not a message validator.
     /// </param>
     /// <returns><paramref name="services"/>, for chaining.</returns>
     /// <remarks>
@@ -68,59 +71,71 @@ public static class Iso20022ServiceCollectionExtensions
 
         services.AddValidatorsFromAssemblyContaining<AssemblyMarker>(
             lifetime,
-            filter is null ? null : scanResult => filter(scanResult.ValidatorType)
+            filter is null
+                ? scanResult => !IsMessageValidator(scanResult.InterfaceType.GetGenericArguments()[0])
+                : scanResult => filter(scanResult.ValidatorType)
         );
 
         return services;
     }
 
     /// <summary>
-    /// Registers ISO 20022 validators for only the given business areas (e.g. <c>"camt"</c>,
-    /// <c>"pain"</c>) — matching the <c>Validators/{area}/</c> folder and
-    /// <c>BeneficialStrategies.Iso20022.Messages.Validation.{area}</c> namespace convention documented in
-    /// this project's own <c>CLAUDE.md</c>.
+    /// No longer supported: a business area names no version, and registering every message of an area would load a version that a later
+    /// snapshot adds. Name the messages: <see cref="AddIso20022MessageValidators(IServiceCollection, IEnumerable{string}, ServiceLifetime)"/> (<c>"pain.001.001.13"</c>) or the <c>rootTypes</c> overload.
     /// </summary>
-    /// <param name="services">The service collection to register validators with.</param>
-    /// <param name="businessAreas">
-    /// One or more ISO 20022 business area codes, e.g. <c>"camt"</c>, <c>"pain"</c>, <c>"pacs"</c>
-    /// — case-sensitive, matching the lowercase folder/namespace name exactly. Only message
-    /// validators from these areas are registered.
-    /// </param>
-    /// <param name="lifetime">
-    /// The DI lifetime to register validators with. Defaults to <see cref="ServiceLifetime.Scoped"/>.
-    /// </param>
-    /// <returns><paramref name="services"/>, for chaining.</returns>
-    /// <remarks>
-    /// Component and choice validators (<c>Validation.Components</c>, <c>Validation.ChoiceValidators</c>)
-    /// are always registered regardless of which areas are requested — message validators in any
-    /// area may depend on them, and omitting them would break DI resolution for the very areas you
-    /// asked to keep. Only the per-area message validators are actually filtered by
-    /// <paramref name="businessAreas"/>.
-    /// </remarks>
+    /// <param name="services">The service collection.</param>
+    /// <param name="businessAreas">Ignored.</param>
+    /// <param name="lifetime">Ignored.</param>
+    /// <returns>Never returns.</returns>
+    /// <exception cref="NotSupportedException">Always.</exception>
+    [Obsolete("A business area names no version. Name the messages: AddIso20022MessageValidators([\"pain.001.001.13\"]) or AddIso20022Validators(rootTypes: [typeof(ICustomerCreditTransferInitiationV13)]).", error: true)]
     public static IServiceCollection AddIso20022Validators(
         this IServiceCollection services,
         IEnumerable<string> businessAreas,
         ServiceLifetime lifetime = ServiceLifetime.Scoped
+    ) =>
+        throw new NotSupportedException(
+            "A business area names no version of a message. Use AddIso20022MessageValidators with the message identifiers (for example \"pain.001.001.13\"), or the rootTypes overload."
+        );
+
+    /// <summary>
+    /// Registers the validators of exactly the messages named by their ISO 20022 identifiers (<c>"pain.001.001.12"</c>, <c>"pain.001.001.13"</c>),
+    /// each with everything it needs, and nothing else. A newer version of a message is never loaded unless it is named here.
+    /// </summary>
+    /// <param name="services">The service collection to register validators with.</param>
+    /// <param name="messageIdentifiers">The identifiers of the messages, as written in the specification (<c>area.number.001.version</c>).</param>
+    /// <param name="lifetime">The DI lifetime to register validators with. Defaults to <see cref="ServiceLifetime.Scoped"/>.</param>
+    /// <returns><paramref name="services"/>, for chaining.</returns>
+    /// <exception cref="ArgumentException">An identifier names no message that has a validator in this assembly.</exception>
+    public static IServiceCollection AddIso20022MessageValidators(
+        this IServiceCollection services,
+        IEnumerable<string> messageIdentifiers,
+        ServiceLifetime lifetime = ServiceLifetime.Scoped
     )
     {
-        var areas = new HashSet<string>(businessAreas, StringComparer.Ordinal);
+        var byIdentifier = AssemblyScanner
+            .FindValidatorsInAssemblyContaining<AssemblyMarker>()
+            .Select(result => result.InterfaceType.GetGenericArguments()[0])
+            .Select(type => (Type: type, Message: IsoMessageAttribute.Find(type)))
+            .Where(x => x.Message is not null)
+            .GroupBy(x => x.Message!.IsoIdentifier, StringComparer.Ordinal)
+            .ToDictionary(g => g.Key, g => g.First().Type, StringComparer.Ordinal);
 
-        return services.AddIso20022Validators(
-            lifetime,
-            validatorType =>
-            {
-                var ns = validatorType.Namespace ?? string.Empty;
-                const string prefix = "BeneficialStrategies.Iso20022.Messages.Validation.";
-                if (!ns.StartsWith(prefix, StringComparison.Ordinal))
-                {
-                    return false;
-                }
+        var identifiers = messageIdentifiers.ToList();
+        var unknown = identifiers.Where(id => !byIdentifier.ContainsKey(id)).ToList();
+        if (unknown.Count > 0)
+        {
+            throw new ArgumentException(
+                $"No validator for the message(s) {string.Join(", ", unknown)} in this assembly.",
+                nameof(messageIdentifiers)
+            );
+        }
 
-                var suffix = ns[prefix.Length..];
-                return suffix is "Components" or "ChoiceValidators" || areas.Contains(suffix);
-            }
-        );
+        return services.AddIso20022Validators(identifiers.Select(id => byIdentifier[id]).ToList(), lifetime);
     }
+
+    /// <summary>A message validator is the validator of a type that is a message (it carries the identifier of a message definition).</summary>
+    private static bool IsMessageValidator(Type validatedType) => IsoMessageAttribute.Find(validatedType) is not null;
 
     /// <summary>
     /// Registers ISO 20022 validators for exactly the transitive dependency closure of the given
@@ -212,6 +227,29 @@ public static class Iso20022ServiceCollectionExtensions
         return services;
     }
 
+    /// <summary>
+    /// Registers the validators of exactly the messages given, each with everything it needs, and nothing else:
+    /// <c>AddIso20022Validators(typeof(ICustomerPaymentStatusReportV11), typeof(ICustomerPaymentStatusReportV12))</c>.
+    /// The same as the <c>rootTypes</c> overload, with the messages as a parameter list.
+    /// </summary>
+    /// <param name="services">The service collection to register validators with.</param>
+    /// <param name="messageTypes">The message types (interfaces, or the records that implement them) to validate.</param>
+    /// <returns><paramref name="services"/>, for chaining.</returns>
+    /// <exception cref="ArgumentException">A type has no validator in this assembly.</exception>
+    public static IServiceCollection AddIso20022Validators(this IServiceCollection services, params Type[] messageTypes) =>
+        services.AddIso20022Validators(rootTypes: messageTypes, ServiceLifetime.Scoped);
+
+    /// <summary>
+    /// Registers the validators of exactly the messages named by their ISO 20022 identifiers, as a parameter list:
+    /// <c>AddIso20022MessageValidators("pain.002.001.11", "pain.002.001.12")</c>. The same as the overload that takes a collection.
+    /// </summary>
+    /// <param name="services">The service collection to register validators with.</param>
+    /// <param name="messageIdentifiers">The identifiers of the messages, as written in the specification (<c>area.number.001.version</c>).</param>
+    /// <returns><paramref name="services"/>, for chaining.</returns>
+    /// <exception cref="ArgumentException">An identifier names no message that has a validator in this assembly.</exception>
+    public static IServiceCollection AddIso20022MessageValidators(this IServiceCollection services, params string[] messageIdentifiers) =>
+        services.AddIso20022MessageValidators(messageIdentifiers, ServiceLifetime.Scoped);
+
     /// <summary>A message record is accepted for a root as well as its interface; the validators are those of the interface.</summary>
     private static Type ToMessageInterface(Type type) =>
         type.IsInterface
@@ -239,6 +277,33 @@ public static class Iso20022ServiceCollectionExtensions
         static bool IsValidatorParameter(ParameterInfo parameter) =>
             parameter.ParameterType.IsGenericType
             && parameter.ParameterType.GetGenericTypeDefinition() == typeof(IValidator<>);
+    }
+
+    /// <summary>
+    /// Checks every external code set against its live list, read from a host that serves ISO's external code sets
+    /// (by default <c>https://iso-20022-external-codesets.beneficialstrategies.com</c>), instead of the values the library was built with.
+    /// Call it after <c>AddIso20022Validators</c>; a registry you registered for one code set still wins for that one.
+    /// </summary>
+    /// <param name="services">The service collection.</param>
+    /// <param name="baseAddress">The host; the public one when <see langword="null"/>. A company can run its own copy.</param>
+    /// <param name="configure">Changes the refresh interval, the first-read timeout, or what happens while the host cannot be read.</param>
+    /// <param name="client">The HTTP client to read with; a new one (with a five-second timeout) when <see langword="null"/>.</param>
+    /// <returns>The service collection.</returns>
+    public static IServiceCollection AddIso20022LiveExternalCodes(
+        this IServiceCollection services,
+        Uri? baseAddress = null,
+        Action<LiveExternalCodeOptions>? configure = null,
+        HttpClient? client = null
+    )
+    {
+        var options = new LiveExternalCodeOptions();
+        configure?.Invoke(options);
+        services.AddSingleton(options);
+        services.AddSingleton<IExternalCodeSource>(_ =>
+            new HttpExternalCodeSource(client ?? new HttpClient { Timeout = TimeSpan.FromSeconds(5) }, baseAddress)
+        );
+        services.AddSingleton(typeof(IExternalCodeRegistry<>), typeof(LiveExternalCodeRegistry<>));
+        return services;
     }
 
     /// <summary>

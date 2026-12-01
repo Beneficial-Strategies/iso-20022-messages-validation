@@ -1,0 +1,28 @@
+{
+ "rule": "OptionTypeRule",
+ "text": "If CorporateActionInstruction/OptionType/Code value is TAXI, then at least one occurrence of BeneficialOwnerDetails must be present.",
+ "reading": "if the OptionType of the instruction is TAXI, there is at least one BeneficialOwnerDetails",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/BeneficialOwnerDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionInstruction/OptionType/Code",
+      "TAXI"
+     ]
+    ]
+   }
+  }
+ ]
+}

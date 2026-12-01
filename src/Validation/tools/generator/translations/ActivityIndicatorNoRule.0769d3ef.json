@@ -1,0 +1,28 @@
+{
+ "rule": "ActivityIndicatorNoRule",
+ "text": "If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then Cancellations must be absent.",
+ "reading": "if ReportGeneralDetails/ActivityIndicator is false, Cancellations is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/Cancellations"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/ActivityIndicator",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

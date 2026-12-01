@@ -1,0 +1,7 @@
+{
+ "rule": "ManifestRule",
+ "text": "When a signature is created for a message component that contains IDREFs or IDs, a manifest must be used to include the referenced data.",
+ "reading": "",
+ "known_issue": "about how a signature is created (a manifest includes the referenced data): not checkable on the message data",
+ "rules": []
+}

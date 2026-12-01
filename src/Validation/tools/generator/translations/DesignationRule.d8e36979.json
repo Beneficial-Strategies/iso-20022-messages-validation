@@ -1,0 +1,31 @@
+{
+ "rule": "DesignationRule",
+ "text": "If ProductTransfer\\ISA or ProductTransfer\\PEP is present, then ClientAccount\\Designation is not allowed. If ProductTransfer\\Portfolio is present, then ClientAccount\\Designation is allowed.",
+ "reading": "if ProductTransfer/ISA or ProductTransfer/PEP is present, ClientAccount/Designation is absent; if ProductTransfer/Portfolio is present it is allowed (nothing to check)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/ClientAccount/Designation"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/ProductTransfer/ISA"
+     ],
+     [
+      "Presence",
+      "/ProductTransfer/PEP"
+     ]
+    ]
+   }
+  }
+ ]
+}

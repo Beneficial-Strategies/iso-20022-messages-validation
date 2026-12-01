@@ -1,0 +1,34 @@
+{
+ "rule": "SwitchOrderDataElementRule",
+ "text": "One of the elements (SettlementAmount, SettlementMethod, AdditionalAmount, UnitCurrency, QuotedCurrency) must be present.",
+ "reading": "at least one of the 5 elements named is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/SettlementAmount"
+     ],
+     [
+      "Presence",
+      "/SettlementMethod"
+     ],
+     [
+      "Presence",
+      "/AdditionalAmount"
+     ],
+     [
+      "Presence",
+      "/UnitCurrency"
+     ],
+     [
+      "Presence",
+      "/QuotedCurrency"
+     ]
+    ]
+   }
+  }
+ ]
+}

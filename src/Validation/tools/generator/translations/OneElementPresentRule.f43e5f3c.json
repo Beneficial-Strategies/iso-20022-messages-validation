@@ -1,0 +1,78 @@
+{
+ "rule": "OneElementPresentRule",
+ "text": "Following Must be True /UniqueTradeIdentifier Must be present Or /EventDate Must be present Or /ExecutionDateTime Must be present Or /ClearingStatus Must be present Or /TradingVenue Must be present Or /MasterAgreement Must be present Or /ValueDate Must be present Or /MinimumNoticePeriod Must be present Or /EarliestCallBackDate Must be present Or /GeneralCollateral Must be present Or /DeliveryByValue Must be present Or /CollateralDeliveryMethod Must be present Or /Term Must be present Or /InterestRate Must be present Or /PrincipalAmount Must be present Or /TerminationDate Must be present",
+ "reading": "at least one of the 16 elements named is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/UniqueTradeIdentifier"
+     ],
+     [
+      "Presence",
+      "/EventDate"
+     ],
+     [
+      "Presence",
+      "/ExecutionDateTime"
+     ],
+     [
+      "Presence",
+      "/ClearingStatus"
+     ],
+     [
+      "Presence",
+      "/TradingVenue"
+     ],
+     [
+      "Presence",
+      "/MasterAgreement"
+     ],
+     [
+      "Presence",
+      "/ValueDate"
+     ],
+     [
+      "Presence",
+      "/MinimumNoticePeriod"
+     ],
+     [
+      "Presence",
+      "/EarliestCallBackDate"
+     ],
+     [
+      "Presence",
+      "/GeneralCollateral"
+     ],
+     [
+      "Presence",
+      "/DeliveryByValue"
+     ],
+     [
+      "Presence",
+      "/CollateralDeliveryMethod"
+     ],
+     [
+      "Presence",
+      "/Term"
+     ],
+     [
+      "Presence",
+      "/InterestRate"
+     ],
+     [
+      "Presence",
+      "/PrincipalAmount"
+     ],
+     [
+      "Presence",
+      "/TerminationDate"
+     ]
+    ]
+   }
+  }
+ ]
+}

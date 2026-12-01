@@ -1,0 +1,7 @@
+{
+ "rule": "ExemptionTypeUsageRule",
+ "text": "The lists of exemption type codes to be used in ExemptionType are provided in the document \"ETYP-ITYP Exemption & Income Type Codes\" available on the SMPG website at www.smpg.info.",
+ "reading": "",
+ "known_issue": "the allowed exemption type codes are in a document of the SMPG (ETYP-ITYP Exemption & Income Type Codes), a register that is not in the data of the message",
+ "rules": []
+}

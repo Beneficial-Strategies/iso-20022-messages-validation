@@ -1,0 +1,7 @@
+{
+ "rule": "PlaceOfTradeRule",
+ "text": "If PlaceOfTrade is used and an ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Depends on the register of ISO 10383 market identifier codes (whether a MIC exists for the market), which is not in the data: not checkable."
+}

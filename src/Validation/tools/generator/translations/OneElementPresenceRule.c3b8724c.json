@@ -1,0 +1,58 @@
+{
+ "rule": "OneElementPresenceRule",
+ "text": "BuySellInidicator must be present or OrderValidityStatus must be present or OrderStatus must be present or InitialQuantity must be present or RemainingQuantity must be present or DisplayedQuantity must be present or MinimumAcceptableQuantity must be present or MinimumExecutable must be present or PassiveOnlyIndicator must be present or SelfExecutionPrevention must be present or RoutingStrategy must be present.",
+ "reading": "at least one of the eleven elements is present (the text writes 'BuySellInidicator', a misspelling of BuySellIndicator, the only element of the type that is not otherwise listed)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/BuySellIndicator"
+     ],
+     [
+      "Presence",
+      "/OrderValidityStatus"
+     ],
+     [
+      "Presence",
+      "/OrderStatus"
+     ],
+     [
+      "Presence",
+      "/InitialQuantity"
+     ],
+     [
+      "Presence",
+      "/RemainingQuantity"
+     ],
+     [
+      "Presence",
+      "/DisplayedQuantity"
+     ],
+     [
+      "Presence",
+      "/MinimumAcceptableQuantity"
+     ],
+     [
+      "Presence",
+      "/MinimumExecutable"
+     ],
+     [
+      "Presence",
+      "/PassiveOnlyIndicator"
+     ],
+     [
+      "Presence",
+      "/SelfExecutionPrevention"
+     ],
+     [
+      "Presence",
+      "/RoutingStrategy"
+     ]
+    ]
+   }
+  }
+ ]
+}

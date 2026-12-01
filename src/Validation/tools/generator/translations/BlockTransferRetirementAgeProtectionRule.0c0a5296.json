@@ -1,0 +1,28 @@
+{
+ "rule": "BlockTransferRetirementAgeProtectionRule",
+ "text": "If BlockTransfer is \"false\" or \"0\" (No), then RetirementAgeProtection is not allowed.",
+ "reading": "if BlockTransfer is false, RetirementAgeProtection is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/RetirementAgeProtection"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/BlockTransfer",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

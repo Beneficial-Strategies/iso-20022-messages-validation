@@ -1,0 +1,7 @@
+{
+ "rule": "OtherProcessingRule",
+ "text": "If OtherProcessing is used, then its usage must be pre-agreed between the sender and receiver.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "Whether the use of OtherProcessing was pre-agreed between sender and receiver is not in the message data (usage guidance)"
+}

@@ -61,13 +61,24 @@ public class EstimatedFundCashForecast2ValidatorTests
     // ── ExceptionalCashFlowIndicatorRule ──────────────────────────────────────
 
     [Fact]
-    public void ExceptionalIndicatorTrue_NoMatchingNestedIndicator_Violates_Rule()
+    public void ExceptionalIndicatorTrue_NoNestedIndicator_Violates_Rule()
+    {
+        var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.ExceptionalNetCashFlowIndicator).To(true)
+            .Set(x => x.SortingCriteriaDetails).To([ValidSortingCriteria(exceptional: null)]));
+        var result = _sut.Validate(msg);
+        Assert.Contains(result.Errors, e => e.PropertyName == "ExceptionalCashFlowIndicatorRule");
+    }
+
+    [Fact]
+    public void ExceptionalIndicatorTrue_NestedIndicatorFalse_DoesNotViolate_Rule()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.ExceptionalNetCashFlowIndicator).To(true)
             .Set(x => x.SortingCriteriaDetails).To([ValidSortingCriteria(exceptional: false)]));
+        // The specification asks for the indicator to be present, not to be true: the old hand-written validator wanted it true.
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ExceptionalCashFlowIndicatorRule");
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ExceptionalCashFlowIndicatorRule");
     }
 
     [Fact]

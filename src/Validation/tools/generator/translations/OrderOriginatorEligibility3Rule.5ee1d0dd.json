@@ -1,0 +1,27 @@
+{
+ "rule": "OrderOriginatorEligibility3Rule",
+ "text": "Either IndividualOrderDetails/RelatedPartiesDetails/OrderOriginatorEligibility or (one or more instances of InvestmentAccountDetails/OrderOriginatorEligibility) may be present, but not both.",
+ "reading": "InvestmentAccountDetails/OrderOriginatorEligibility and IndividualOrderDetails/RelatedPartyDetails/OrderOriginatorEligibility are not both present (the text's RelatedPartiesDetails is read as RelatedPartyDetails, the only such element)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/IndividualOrderDetails[*]/RelatedPartyDetails[*]/OrderOriginatorEligibility"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/InvestmentAccountDetails/OrderOriginatorEligibility"
+     ]
+    ]
+   }
+  }
+ ]
+}

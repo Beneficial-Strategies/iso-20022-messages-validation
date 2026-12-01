@@ -1,0 +1,53 @@
+{
+ "rule": "TotalEligibleBalanceRule",
+ "text": "If NotificationGeneralInformation/EligibleBalanceIndicator is 'Yes' ('true' or '1'), then at least one occurrence of AccountDetails/AccountsListAndBalanceDetails must be present and TotalEligibleBalance must be present in all occurrences of AccountDetails/AccountsListAndBalanceDetails/Balance. If NotificationGeneralInformation/EligibleBalanceIndicator is 'No' ('false' or '0') or is not present, then TotalEligibleBalance may or may not be present in all occurrences of AccountDetails/AccountsListAndBalanceDetails/Balance but it will not necessarily be the final eligible balance quantity.",
+ "reading": "if EligibleBalanceIndicator is true, the account details are AccountsListAndBalanceDetails, and when it has a Balance the Balance has TotalEligibleBalance; the second sentence (indicator false or absent) only gives permission and forbids nothing, so it is not checked",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AccountDetails/AccountsListAndBalanceDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/NotificationGeneralInformation/EligibleBalanceIndicator",
+      "true"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AccountDetails/AccountsListAndBalanceDetails/Balance/TotalEligibleBalance"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/NotificationGeneralInformation/EligibleBalanceIndicator",
+      "true"
+     ],
+     [
+      "Presence",
+      "/AccountDetails/AccountsListAndBalanceDetails/Balance"
+     ]
+    ]
+   }
+  }
+ ]
+}

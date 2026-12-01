@@ -1,0 +1,28 @@
+{
+ "rule": "SettlementCurrency2Rule",
+ "text": "If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualOrderDetails.",
+ "reading": "if BulkCashSettlementDetails is present, the currency of NetAmount and GrossAmount is one in all IndividualOrderDetails",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "SameInAll",
+      "/IndividualOrderDetails[*]/NetAmount/@Currency",
+      "/IndividualOrderDetails[*]/GrossAmount/@Currency"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/BulkCashSettlementDetails"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "rule": "CurrencyUserDefinedPeriodsRule",
+ "text": "Currency in ByUserDefinedTimePeriod/HighestPriceValue/Amount, ByUserDefinedTimePeriod/LowestPriceValue/Amount and ByUserDefinedTimePeriod/PriceChange/Amount must be the same as Currency.",
+ "reading": "the currency of the Amount of HighestPriceValue, LowestPriceValue and PriceChange in each ByUserDefinedTimePeriod is Currency",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "SameInAll",
+      "/ByUserDefinedTimePeriod[*]/HighestPriceValue/Amount/@Currency",
+      "/Currency"
+     ],
+     [
+      "SameInAll",
+      "/ByUserDefinedTimePeriod[*]/LowestPriceValue/Amount/@Currency",
+      "/Currency"
+     ],
+     [
+      "SameInAll",
+      "/ByUserDefinedTimePeriod[*]/PriceChange/Amount/@Currency",
+      "/Currency"
+     ]
+    ]
+   }
+  }
+ ]
+}

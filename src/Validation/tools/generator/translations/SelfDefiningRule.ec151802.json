@@ -1,0 +1,5 @@
+{
+ "rule": "SelfDefiningRule",
+ "text": "Documents MUST be in a self-defining format; their interpretation MUST NOT depend on external information. Examples are PDF/A or jpeg.",
+ "known_issue": "the format of an attached document (self-defining, e.g. PDF/A or jpeg) is not checkable on the message data: a usage rule (MUST) about the content of an attachment"
+}

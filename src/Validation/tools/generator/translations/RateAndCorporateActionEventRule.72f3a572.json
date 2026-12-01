@@ -1,0 +1,7 @@
+{
+ "rule": "RateAndCorporateActionEventRule",
+ "text": "If CorporateActionOptionDetails/RateAndAmountDetails/GrossDividendRate/RateTypeAndAmountAndRateStatus/RateType/Code value or CorporateActionOptionDetails/RateAndAmountDetails/InterestRateUsedForPayment/RateTypeAndAmountAndRateStatus/RateType/Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment).",
+ "reading": "",
+ "known_issue": "the text names the code NILP, which is not a value of the code sets of the rate types of this type (GrossDividendRateType1Code, RateType7Code): a mistake in the specification's text, and which value is meant has to be ruled on",
+ "rules": []
+}

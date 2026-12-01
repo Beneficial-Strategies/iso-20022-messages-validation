@@ -1,0 +1,28 @@
+{
+ "rule": "ActivityIndicatorYesRule",
+ "text": "If ActivityIndicator is equal to Yes (true or 1) then SubBalances must be present.",
+ "reading": "if ActivityIndicator is Yes, there is a SubBalance (the text says SubBalances, the element is SubBalance)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/SubBalance"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ReportGeneralDetails/ActivityIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

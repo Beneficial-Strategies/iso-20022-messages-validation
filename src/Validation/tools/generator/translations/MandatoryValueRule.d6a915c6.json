@@ -1,0 +1,26 @@
+{
+ "rule": "MandatoryValueRule",
+ "text": "The NewMemberValueSet consists of a MemberReturnAddress, a CommunicationAddress or a ContactReference. At a minimum, one of these elements must be present.",
+ "reading": "NewMemberValueSet has at least one of MemberReturnAddress, CommunicationAddress and ContactReference",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/NewMemberValueSet/MemberReturnAddress"
+     ],
+     [
+      "Presence",
+      "/NewMemberValueSet/CommunicationAddress"
+     ],
+     [
+      "Presence",
+      "/NewMemberValueSet/ContactReference"
+     ]
+    ]
+   }
+  }
+ ]
+}

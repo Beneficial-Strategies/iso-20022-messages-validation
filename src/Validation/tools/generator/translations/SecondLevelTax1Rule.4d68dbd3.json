@@ -1,0 +1,7 @@
+{
+ "rule": "SecondLevelTax1Rule",
+ "text": "If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 564 NVR C8).",
+ "reading": "",
+ "known_issue": "Checkable (the RateType codes of the occurrences of SecondLevelTax all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+ "rules": []
+}

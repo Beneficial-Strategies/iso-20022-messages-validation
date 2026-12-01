@@ -1,0 +1,5 @@
+{
+ "rule": "FamilyAndSubFamilyRule",
+ "text": "If a specific (non-generic) Family code is not present, then a specific (non-generic) SubFamily code is not allowed.",
+ "known_issue": "checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry"
+}

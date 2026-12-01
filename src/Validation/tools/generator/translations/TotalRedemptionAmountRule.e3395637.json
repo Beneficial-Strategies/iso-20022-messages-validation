@@ -1,0 +1,27 @@
+{
+ "rule": "TotalRedemptionAmountRule",
+ "text": "If SubscriptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalRedemptionAmount is present, then TotalRedemptionAmount must also be present. If SubscriptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalRedemptionAmount is not present, then TotalRedemptionAmount is optional.",
+ "reading": "if a SubscriptionLegDetails has PercentageOfTotalRedemptionAmount, TotalRedemptionAmount is present (otherwise optional)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/TotalRedemptionAmount"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/SubscriptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalRedemptionAmount"
+     ]
+    ]
+   }
+  }
+ ]
+}

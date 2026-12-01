@@ -1,0 +1,5 @@
+{
+ "rule": "ISINIdentificationRule",
+ "text": "If CountryOfDomicile is AT, BE, CH, DE, ES, FR, GB, IE, IT, LU or NL then Identification\\ISIN must be present.",
+ "known_issue": "names CountryOfDomicile and Identification/ISIN, elements that the type (FinancialInstrument20) does not have: a defect of the specification for this type"
+}

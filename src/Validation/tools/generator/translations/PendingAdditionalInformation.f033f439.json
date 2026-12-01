@@ -1,0 +1,28 @@
+{
+ "rule": "PendingAdditionalInformation",
+ "text": "If Status is Pending, then AdditionalInformation is allowed. If Status is not Pending, then AdditionalInformation is not allowed.",
+ "reading": "if Status is not CANP (Pending), AdditionalInformation is absent; if it is Pending it is allowed (nothing to check)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/AdditionalInformation"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/Status",
+      "CANP"
+     ]
+    ]
+   }
+  }
+ ]
+}

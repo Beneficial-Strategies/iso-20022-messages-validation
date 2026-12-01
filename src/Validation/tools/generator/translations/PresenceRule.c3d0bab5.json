@@ -1,0 +1,28 @@
+{
+ "rule": "PresenceRule",
+ "text": "If Status equals COMP (Completed) then RelatedSecuritiesAccount must be present.",
+ "reading": "if Status is COMP (Completed), RelatedSecuritiesAccount is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/RelatedSecuritiesAccount"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/Status",
+      "COMP"
+     ]
+    ]
+   }
+  }
+ ]
+}

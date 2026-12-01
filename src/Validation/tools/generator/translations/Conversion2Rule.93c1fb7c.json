@@ -1,0 +1,28 @@
+{
+ "rule": "Conversion2Rule",
+ "text": "If TransferType/Code/CONV is not present, then Conversion is not allowed.",
+ "reading": "if TransferType/Code is not CONV (a proprietary transfer type has no code, so it is 'not CONV'), Conversion is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/Conversion"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/TransferType/Code",
+      "CONV"
+     ]
+    ]
+   }
+  }
+ ]
+}

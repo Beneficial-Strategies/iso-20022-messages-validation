@@ -1,0 +1,32 @@
+{
+ "rule": "DefaultOptionRule",
+ "text": "If the value of CorporateActionGeneralInformation/MandatoryVoluntaryEventType is Mandatory, then CorporateActionDetails/DefaultOptionNumber and CorporateActionDetails/DefaultOptionType must be present. .",
+ "reading": "if the event is mandatory (MAND), the default option number and the default option type are present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/CorporateActionDetails/DefaultOptionNumber"
+     ],
+     [
+      "Presence",
+      "/CorporateActionDetails/DefaultOptionType"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionGeneralInformation/MandatoryVoluntaryEventType/Code",
+      "MAND"
+     ]
+    ]
+   }
+  }
+ ]
+}

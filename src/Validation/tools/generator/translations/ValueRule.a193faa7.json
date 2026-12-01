@@ -1,0 +1,28 @@
+{
+ "rule": "ValueRule",
+ "text": "If Type is not MRKT, then Value may not be expressed with UnknownIndicator.",
+ "reading": "if Type is not MRKT, Value is not the UnknownIndicator alternative",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/Value/UnknownIndicator"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/Type",
+      "MRKT"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "rule": "Status2Rule",
+ "text": "If InstructionCancellationIdentification is present, then CancellationStatus must be present.",
+ "reading": "if InstructionCancellationIdentification is present, CancellationStatus is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/CancellationStatus"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/InstructionCancellationIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

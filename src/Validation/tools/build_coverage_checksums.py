@@ -114,7 +114,7 @@ CHOICE_INTERFACES = set()
 
 ISOID_RE = re.compile(r'\[IsoId\("([^"]+)"\)\]')
 VALIDATOR_DECL_RE = re.compile(
-    r'public\s+(?:sealed\s+)?class\s+(\w+)\s*:\s*(?:AbstractValidator|ExternalCodesetAbstractValidator)<([\w\.]+)>'
+    r'public\s+(?:sealed\s+)?(?:partial\s+)?class\s+(\w+)\s*:\s*(?:[\w\.]+\.)?(?:AbstractValidator|ExternalCodesetAbstractValidator)<([\w\.]+)>'
 )
 
 # Record types the MCP snapshot carries a checksum for: (statusColIdx, baselineFieldCount),
@@ -194,7 +194,9 @@ def build_type_to_isoid():
 def scan_validators(validators_root=None):
     """Every validator file's (relpath, validatorClassName, validatedTypeSimpleName)."""
     results = []
-    for dirpath, _, filenames in os.walk(validators_root or os.path.join(FV_ROOT, "Validators")):
+    for dirpath, dirnames, filenames in os.walk(validators_root or os.path.join(FV_ROOT, "Validators")):
+        # Support/ holds the helpers that the generated validators read through (RuleOps, CodeLists): not validators
+        dirnames[:] = [d for d in dirnames if d != "Support"]
         for fn in filenames:
             if not fn.endswith(".cs"):
                 continue

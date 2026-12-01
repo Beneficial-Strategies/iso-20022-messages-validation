@@ -1,0 +1,38 @@
+{
+ "rule": "OneElementPresentRule",
+ "text": "Following Must be True /ReportType Must be present Or /BothCounterpartiesReporting Must be present Or /PairedStatus Must be present Or /LoanReconciliationStatus Must be present Or /CollateralReconciliationStatus Must be present Or /ModificationStatus Must be present",
+ "reading": "at least one of the 6 elements named is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/ReportType"
+     ],
+     [
+      "Presence",
+      "/BothCounterpartiesReporting"
+     ],
+     [
+      "Presence",
+      "/PairedStatus"
+     ],
+     [
+      "Presence",
+      "/LoanReconciliationStatus"
+     ],
+     [
+      "Presence",
+      "/CollateralReconciliationStatus"
+     ],
+     [
+      "Presence",
+      "/ModificationStatus"
+     ]
+    ]
+   }
+  }
+ ]
+}

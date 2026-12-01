@@ -1,0 +1,28 @@
+{
+ "rule": "Frequency1Rule",
+ "text": "If FrequencyType is Adhoc (ADHO), then DeliveryDay must be present.",
+ "reading": "if FrequencyType is ADHO, DeliveryDay is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/DeliveryDay"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/FrequencyType",
+      "ADHO"
+     ]
+    ]
+   }
+  }
+ ]
+}

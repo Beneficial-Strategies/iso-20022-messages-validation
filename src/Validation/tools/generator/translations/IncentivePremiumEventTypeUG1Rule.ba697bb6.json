@@ -1,0 +1,30 @@
+{
+ "rule": "IncentivePremiumEventTypeUG1Rule",
+ "text": "If Code value is equal to INCP (IncentivePremiumPayment) in any occurrence of CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 564 NVR C26)",
+ "reading": "if the AdditionalBusinessProcessIndicator code is INCP, the event type code is CONS",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionGeneralInformation/EventType/Code",
+      "CONS"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/CorporateActionDetails/AdditionalBusinessProcessIndicator/Code",
+      "INCP"
+     ]
+    ]
+   }
+  }
+ ],
+ "lenient_codes": true
+}

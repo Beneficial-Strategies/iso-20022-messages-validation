@@ -1,0 +1,46 @@
+{
+ "rule": "FeeElementRule",
+ "text": "One of the elements (Basis, StandardAmount, StandardRate, DiscountDetails, RequestedAmount, RequestedRate, NonStandardSLAReference, RecipientIdentification) must be present.",
+ "reading": "at least one of the 8 elements named is present ('one of' without 'not both' is read as at least one)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Basis"
+     ],
+     [
+      "Presence",
+      "/StandardAmount"
+     ],
+     [
+      "Presence",
+      "/StandardRate"
+     ],
+     [
+      "Presence",
+      "/DiscountDetails"
+     ],
+     [
+      "Presence",
+      "/RequestedAmount"
+     ],
+     [
+      "Presence",
+      "/RequestedRate"
+     ],
+     [
+      "Presence",
+      "/NonStandardSLAReference"
+     ],
+     [
+      "Presence",
+      "/RecipientIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

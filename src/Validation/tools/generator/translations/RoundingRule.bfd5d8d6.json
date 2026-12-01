@@ -1,0 +1,27 @@
+{
+ "rule": "RoundingRule",
+ "text": "Rounding may only be present if PortfolioTransferOutRate is present.",
+ "reading": "if Rounding is present, PortfolioTransferOutRate is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PortfolioTransferOutRate"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Rounding"
+     ]
+    ]
+   }
+  }
+ ]
+}

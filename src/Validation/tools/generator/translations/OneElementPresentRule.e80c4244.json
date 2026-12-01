@@ -1,0 +1,38 @@
+{
+ "rule": "OneElementPresentRule",
+ "text": "Following Must be True /Beneficiary Must be present Or /TripartyAgent Must be present Or /Broker Must be present Or /ClearingMember Must be present Or /SettlementParties Must be present Or /AgentLender Must be present",
+ "reading": "at least one of the 6 elements named is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Beneficiary"
+     ],
+     [
+      "Presence",
+      "/TripartyAgent"
+     ],
+     [
+      "Presence",
+      "/Broker"
+     ],
+     [
+      "Presence",
+      "/ClearingMember"
+     ],
+     [
+      "Presence",
+      "/SettlementParties"
+     ],
+     [
+      "Presence",
+      "/AgentLender"
+     ]
+    ]
+   }
+  }
+ ]
+}

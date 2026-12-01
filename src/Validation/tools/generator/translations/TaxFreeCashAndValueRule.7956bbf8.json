@@ -1,0 +1,32 @@
+{
+ "rule": "TaxFreeCashAndValueRule",
+ "text": "If TaxFreeCashProtection is \"true\" or \"1\" (Yes), then TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme must be present.",
+ "reading": "if TaxFreeCashProtection is true, TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme are present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/TaxFreeCashAmount"
+     ],
+     [
+      "Presence",
+      "/ValueOfPensionPolicyOrPlanOrScheme"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/TaxFreeCashProtection",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

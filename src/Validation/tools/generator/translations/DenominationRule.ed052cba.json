@@ -1,0 +1,7 @@
+{
+ "rule": "DenominationRule",
+ "text": "Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "whether DenominationChoice holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)"
+}

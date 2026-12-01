@@ -1,0 +1,5 @@
+{
+ "rule": "SettlementSessionIdentifierRule",
+ "text": "SettlementSessionIdentifier must only be present in StatusDetails if all of the trades within the bulk status report have been generated from a single settlement session.",
+ "known_issue": "whether all the trades of the report were generated from a single settlement session is about how the trades came to be and is not an element; the text does not say which element of a trade identifies its session, nor that it must equal the one in StatusDetails (no meaning is guessed)"
+}

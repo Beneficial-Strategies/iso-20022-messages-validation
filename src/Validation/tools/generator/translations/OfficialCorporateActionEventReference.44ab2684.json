@@ -1,0 +1,7 @@
+{
+ "rule": "OfficialCorporateActionEventReference",
+ "text": "The Securities Market Practice Group (SMPG) has published market practice recommendations on the structure and usage of the Official Corporate Action Event Reference (COAF). Those recommendations are available in the SMPG Global Market Practices Part 1 document on www.smpg.info.",
+ "reading": "",
+ "known_issue": "a recommendation: points to market practice documents of the SMPG; it states no check on the data",
+ "rules": []
+}

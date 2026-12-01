@@ -1,0 +1,47 @@
+{
+ "rule": "FinancialInstrumentQuantity1Rule",
+ "text": "If SubscriptionLegDetails/FinancialInstrumentQuantityChoice is not present, then RedemptionLegDetails/FinancialInstrumentQuantityChoice is mandatory. If SubscriptionLegDetails/FinancialInstrumentQuantityChoice is present, then it must be present in each occurrence of SubscriptionLegDetails.",
+ "reading": "if no SubscriptionLegDetails has FinancialInstrumentQuantityChoice, every RedemptionLegDetails has it; if any SubscriptionLegDetails has it, every SubscriptionLegDetails has it",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/RedemptionLegDetails[*]/FinancialInstrumentQuantityChoice"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/SubscriptionLegDetails/FinancialInstrumentQuantityChoice"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/SubscriptionLegDetails[*]/FinancialInstrumentQuantityChoice"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/SubscriptionLegDetails/FinancialInstrumentQuantityChoice"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "rule": "TransactionTypeLegIdentificationRule",
+ "text": "If TransactionType is SWII or SWIO, then LegIdentification is mandatory. If TransactionType is not SWII and not SWIO, then LegIdentification is not allowed.",
+ "reading": "if TransactionType is SWII or SWIO, LegIdentification is present; otherwise it is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/LegIdentification"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "EqualToValue",
+      "/TransactionType",
+      "SWII"
+     ],
+     [
+      "EqualToValue",
+      "/TransactionType",
+      "SWIO"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/LegIdentification"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/TransactionType",
+      "SWII"
+     ],
+     [
+      "DifferentFromValue",
+      "/TransactionType",
+      "SWIO"
+     ]
+    ]
+   }
+  }
+ ]
+}

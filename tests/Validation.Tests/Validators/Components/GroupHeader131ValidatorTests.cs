@@ -63,6 +63,7 @@ public class GroupHeader131ValidatorTests
     public void TotalInterbankSettlementAmount_Valid_NoValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
             .Set(x => x.TotalInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m }));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }

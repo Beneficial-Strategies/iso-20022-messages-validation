@@ -1,0 +1,7 @@
+{
+ "rule": "BuyToCoverRule",
+ "text": "If SettlementParameters/SettlementTransactionCondition BuyToCover (BUTC) is present then at least one Linkage must be present with the reference of the sell instruction (may be more than one) to be covered by the concerned buy.",
+ "reading": "",
+ "known_issue": "the linkage must carry the reference of the sell instruction to be covered: that a referenced instruction is a sell is a meaning of another transaction, not in the message data (the presence of a Linkage alone would be a weaker rule than the text)",
+ "rules": []
+}

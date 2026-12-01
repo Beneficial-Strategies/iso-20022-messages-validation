@@ -1,0 +1,5 @@
+{
+ "rule": "FullSetRules",
+ "text": "If SmallSetReturnCriteria is not present then the full set of security reference data is expected.",
+ "known_issue": "states what the responder is expected to return when the criteria are absent (the full set of reference data), not a condition on the message's own elements"
+}

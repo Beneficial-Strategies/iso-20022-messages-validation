@@ -1,0 +1,5 @@
+{
+ "rule": "IssuanceType3Rule",
+ "text": "If IssuanceType is \"CRQB\" then LocalUndertakingDetails must be present.",
+ "known_issue": "the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on"
+}

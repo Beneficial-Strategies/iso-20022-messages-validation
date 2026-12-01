@@ -1,0 +1,27 @@
+{
+ "rule": "Status1Rule",
+ "text": "If InstructionIdentification is present, then InstructionStatus must be present.",
+ "reading": "if InstructionIdentification is present, InstructionStatus is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/InstructionStatus"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/InstructionIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

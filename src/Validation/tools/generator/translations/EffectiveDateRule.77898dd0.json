@@ -1,0 +1,7 @@
+{
+ "rule": "EffectiveDateRule",
+ "text": "Effective date is to be used in events where there is no concept of entitlement, for example Name Change (CHAN) or Place of Incorporation (PLAC), and in events where there is a sense of eligibility but with a legal obligation, for example Merger (MRGR).",
+ "reading": "",
+ "known_issue": "usage guidance: says in which events the effective date is to be used; it names no condition on the message data and forbids nothing that can be checked",
+ "rules": []
+}

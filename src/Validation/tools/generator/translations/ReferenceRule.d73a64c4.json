@@ -1,0 +1,22 @@
+{
+ "rule": "ReferenceRule",
+ "text": "At least TransferReference or TransferConfirmationReference must be present.",
+ "reading": "at least one of TransferReference and TransferConfirmationReference is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/TransferReference"
+     ],
+     [
+      "Presence",
+      "/TransferConfirmationReference"
+     ]
+    ]
+   }
+  }
+ ]
+}

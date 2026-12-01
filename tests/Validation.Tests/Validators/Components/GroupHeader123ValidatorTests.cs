@@ -85,24 +85,28 @@ public class GroupHeader123ValidatorTests
     public void TotalReturnedInterbankSettlementAmount_UnsetCurrency_HasValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
             .Set(x => x.TotalReturnedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = default, Amount = 100m }));
         var result = _sut.Validate(msg);
         Assert.Contains(result.Errors, e => e.PropertyName == "TotalReturnedInterbankSettlementAmount.Currency");
     }
 
     [Fact]
-    public void TotalReturnedInterbankSettlementAmount_ZeroAmount_HasValidationError()
+    public void TotalReturnedInterbankSettlementAmount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
             .Set(x => x.TotalReturnedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalReturnedInterbankSettlementAmount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "TotalReturnedInterbankSettlementAmount.Amount");
     }
 
     [Fact]
     public void TotalReturnedInterbankSettlementAmount_Valid_NoValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
+            .Set(x => x.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
             .Set(x => x.TotalReturnedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m }));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }

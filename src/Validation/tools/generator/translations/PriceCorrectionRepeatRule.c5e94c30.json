@@ -1,0 +1,5 @@
+{
+ "rule": "PriceCorrectionRepeatRule",
+ "text": "All information that was sent in a Price Report message should be repeated in the Price Report Correction message. Only price information that has been corrected should be quoted in CorrectedPriceDetails.",
+ "known_issue": "'should' about what the correction repeats from the earlier Price Report message, which is another message and not in this one"
+}

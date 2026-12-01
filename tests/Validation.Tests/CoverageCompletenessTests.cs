@@ -43,12 +43,10 @@ public class CoverageCompletenessTests
     [
         typeof(ICancelCaseAssignmentV05),
         typeof(IRequestForDuplicateV07),
-        typeof(IMandateCopyRequestV04),
         typeof(ICaseStatusReportRequestV05),
         typeof(IPayInEventAcknowledgementV02),
         typeof(IDebitAuthorisationResponseV06),
         typeof(IRejectInvestigationV07),
-        typeof(IMandateInitiationRequestV08),
         typeof(ICaseStatusReportV06),
         typeof(INotificationOfCaseAssignmentV06),
         typeof(IDeleteLimitV08),
@@ -60,30 +58,11 @@ public class CoverageCompletenessTests
         typeof(IDeleteReservationV07),
         typeof(ILiquidityCreditTransferV07),
         typeof(ILiquidityDebitTransferV07),
-        typeof(IMandateCancellationRequestV08),
-        typeof(IMandateSuspensionRequestV04),
         typeof(ICreateLimitV02),
         typeof(ICreateReservationV03),
         typeof(ICreateStandingOrderV03),
         typeof(IModifyStandingOrderV08),
         typeof(IModifyReservationV07),
-        typeof(IMandateAcceptanceReportV08),
-        typeof(IMandateAmendmentRequestV08),
-        typeof(ICreditorPaymentActivationRequestV12),
-        typeof(ICustomerPaymentReversalV13),
-        typeof(ICustomerDirectDebitInitiationV12),
-        typeof(ICustomerCreditTransferInitiationV13),
-        typeof(ICustomerPaymentStatusReportV15),
-        typeof(ICreditorPaymentActivationRequestStatusReportV12),
-        typeof(IMultilateralSettlementRequestV02),
-        typeof(IFinancialInstitutionDirectDebitV06),
-        typeof(IFIToFIPaymentStatusRequestV07),
-        typeof(IFIToFIPaymentReversalV14),
-        typeof(IFIToFIPaymentStatusReportV16),
-        typeof(IFIToFICustomerCreditTransferV14),
-        typeof(IFinancialInstitutionCreditTransferV13),
-        typeof(IFIToFICustomerDirectDebitV12),
-        typeof(IPaymentReturnV15),
     ];
 
     [Theory]
@@ -107,6 +86,67 @@ public class CoverageCompletenessTests
 
     public static IEnumerable<object[]> FullySupportedMessageCases() =>
         FullySupportedMessages.Select(t => new object[] { t });
+
+    /// <summary>
+    /// The business areas whose coverage is derived from the model, not listed: every message of the area, in every version the model
+    /// has, must be fully supported. A message a snapshot sync adds to the model fails the test below until its validator is generated.
+    /// </summary>
+    public static readonly string[] AreasDerivedFromTheModel = ["nvlp", "trea", "tsin", "seev", "sese", "semt", "setr", "tsmt", "acmt", "auth", "fxtr", "reda", "admi", "colr", "secl", "supl", "tsrv", "caaa", "caad", "caam", "camt", "canm", "casp", "casr", "catm", "catp", "cafc", "cafm", "cafr", "cain", "head", "pacs", "pain", "remt", "trck"];
+
+    /// <summary>
+    /// The messages of <see cref="AreasDerivedFromTheModel"/> that are not yet fully supported, as <c>area.IMessageName</c>. It can only
+    /// shrink: a message left out of it must pass, and a message in it that passes must be removed (the second test below). Empty today.
+    /// </summary>
+    public static readonly HashSet<string> NotYetFullySupported = new(StringComparer.Ordinal)
+    {
+    };
+
+    private static readonly System.Text.RegularExpressions.Regex MessageName = new(@"^I\w+V\d+$");
+
+    /// <summary>Every message interface of the derived areas, found in the model (<c>area.IMessageName</c> to its type).</summary>
+    public static IReadOnlyDictionary<string, Type> DerivedMessages() =>
+        typeof(IMandateInitiationRequestV08).Assembly.GetTypes()
+            .Where(t => t.IsInterface && t.IsPublic && t.Namespace is not null
+                && AreasDerivedFromTheModel.Any(a => t.Namespace == "BeneficialStrategies.Iso20022." + a) && MessageName.IsMatch(t.Name))
+            .ToDictionary(t => t.Namespace!.Split('.')[^1] + "." + t.Name, t => t, StringComparer.Ordinal);
+
+    public static IEnumerable<object[]> DerivedMessageCases() =>
+        DerivedMessages().Where(m => !NotYetFullySupported.Contains(m.Key)).OrderBy(m => m.Key, StringComparer.Ordinal).Select(m => new object[] { m.Key });
+
+    [Fact]
+    public void TheDerivedAreasHaveMessages_AndTheAllowlistNamesRealOnes()
+    {
+        var messages = DerivedMessages();
+        foreach (var area in AreasDerivedFromTheModel)
+        {
+            Assert.True(messages.Keys.Count(k => k.StartsWith(area + ".")) >= 3, $"too few messages found in {area}: the search is not finding the model");
+        }
+
+        var unknown = NotYetFullySupported.Where(k => !messages.ContainsKey(k)).ToList();
+        Assert.True(unknown.Count == 0, "the allowlist names messages the model does not have: " + string.Join(", ", unknown));
+    }
+
+    [Theory]
+    [MemberData(nameof(DerivedMessageCases))]
+    public void EveryMessageOfADerivedArea_HasAWiredValidatorForEveryReachableModelType(string message)
+    {
+        var messageType = DerivedMessages()[message];
+        var gaps = GetModelReachableTypes(messageType).Select(ToValidatedType).ToHashSet().Except(GetWiredValidatedTypes(messageType)).ToList();
+        Assert.True(
+            gaps.Count == 0,
+            $"{message}: {gaps.Count} model type(s) reachable from it have no validator wired into the DI closure: {string.Join(", ", gaps.Select(t => t.Name))}. "
+                + $"Generate them (docs/Validators.md), or add {message} to {nameof(NotYetFullySupported)} (it can only shrink)."
+        );
+    }
+
+    [Fact]
+    public void NoMessageInTheAllowlistIsFullySupportedAlready()
+    {
+        var messages = DerivedMessages();
+        var passing = NotYetFullySupported.Where(k => messages.ContainsKey(k))
+            .Where(k => !GetModelReachableTypes(messages[k]).Select(ToValidatedType).ToHashSet().Except(GetWiredValidatedTypes(messages[k])).Any()).ToList();
+        Assert.True(passing.Count == 0, "fully supported now: remove from NotYetFullySupported: " + string.Join(", ", passing));
+    }
 
     /// <summary>
     /// Walks the ISO 20022 model's own property graph — not any validator's constructor — to find

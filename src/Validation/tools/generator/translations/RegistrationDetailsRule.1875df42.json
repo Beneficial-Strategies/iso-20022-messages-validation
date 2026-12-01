@@ -1,0 +1,7 @@
+{
+ "rule": "RegistrationDetailsRule",
+ "text": "If SettlementParameters/Registration is used with code YREG (Registration to take place), then additional registration details must be specified in the AdditonalInformation/RegistrationDetails field of the Party (Receiving or DeliveringSettlementParties) under whom the registration must take place, unless this information is already available at the account servicer via standing instruction/SLA.",
+ "reading": "",
+ "known_issue": "whether additional registration details are specified in the RegistrationDetails of the party under whom the registration takes place, unless the account servicer already has them by standing instruction or SLA, depends on information outside the message (a standing instruction or SLA)",
+ "rules": []
+}

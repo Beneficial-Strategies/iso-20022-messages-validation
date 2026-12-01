@@ -1,0 +1,7 @@
+{
+ "rule": "SettlementPlaceRule",
+ "text": "PlaceOfSettlementDetails/AccountIdentification is not allowed.",
+ "reading": "",
+ "rules": [],
+ "known_issue": "The text names PlaceOfSettlementDetails/AccountIdentification, which the type does not have (PlaceOfSettlementDetails is a party identification without AccountIdentification): a defect of the specification; no reading is guessed."
+}

@@ -17,6 +17,8 @@ public class OriginalNotificationReference14ValidatorTests
             .Set(x => x.Amount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = currency, Amount = amount }));
 
     private static IOriginalNotificationReference14 ValidMessage() => IsoDataFactory.Make<IOriginalNotificationReference14>(b => b
+        // MandatoryDebtorRule: Debtor, or the Debtor of every item, must be present (the old hand-written validator did not ask for it).
+        .Set(x => x.Debtor).To(BeneficialStrategies.Iso20022.Messages.Samples.IsoSample.Minimal<BeneficialStrategies.Iso20022.Choices.IParty50Choice>())
         .Set(x => x.OriginalItem).To([MinimalItem()]));
 
     [Fact]

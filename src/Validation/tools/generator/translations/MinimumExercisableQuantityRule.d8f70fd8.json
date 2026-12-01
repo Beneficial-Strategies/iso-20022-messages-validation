@@ -1,0 +1,7 @@
+{
+ "rule": "MinimumExercisableQuantityRule",
+ "text": "MinimumExercisableQuantity and MinimumExercisableMultipleQuantity are different from MinimumExercisableQuantity and MinimumExercisableMultipleQuantity used in the CorporateActionNotificationV01/CorporateActionGeneralIndformation/UnderlyingSecurity financial instrument attributes as they give indication on quantity of financial instrument in the precise context of the described corporate actions for a given account servicer. In CorporateActionNotificationV01/CorporateActionGeneralIndformation/UnderlyingSecurity, the quantity given are the quantity pertaining to the financial instrument in general, not specifics to the corporate action processing.",
+ "reading": "",
+ "known_issue": "a definition of what the two elements mean in comparison with the same-named elements of another message: a definition of meaning, not a constraint that a message breaks",
+ "rules": []
+}

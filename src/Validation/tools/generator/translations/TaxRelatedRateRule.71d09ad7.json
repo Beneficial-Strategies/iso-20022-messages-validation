@@ -1,0 +1,7 @@
+{
+ "rule": "TaxRelatedRateRule",
+ "text": "If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 566 NVR C4 ).",
+ "reading": "",
+ "known_issue": "Checkable (the RateType/Code values of the occurrences of TaxRelatedRate are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+ "rules": []
+}

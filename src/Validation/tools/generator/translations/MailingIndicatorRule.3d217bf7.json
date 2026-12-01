@@ -1,0 +1,29 @@
+{
+ "rule": "MailingIndicatorRule",
+ "text": "If RegistrationAddressIndicator is \"true\" or \"1\" (Yes), then MailingIndicator must be \"true\" or \"1\".",
+ "reading": "if RegistrationAddressIndicator is true, MailingIndicator is true",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/MailingIndicator",
+      "true"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/RegistrationAddressIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ]
+}

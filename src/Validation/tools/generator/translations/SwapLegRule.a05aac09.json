@@ -1,0 +1,28 @@
+{
+ "rule": "SwapLegRule",
+ "text": "If ForeignExchangeTradeProduct is equal to 'SWAP' (Foreign Exchange Swap), then SwapLeg must be present.",
+ "reading": "if ForeignExchangeTradeProduct is SWAP, SwapLeg is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/SwapLeg"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ForeignExchangeTradeProduct",
+      "SWAP"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{
+ "rule": "ActivityindicatorUsageRule",
+ "text": "It is present to indicate whether any information is reported in the report or whether it is a blank report with no information present as there is nothing to report. For example, there may not be any transaction present to report, but the report needs to be done as a part of commitment.",
+ "known_issue": "usage guidance on when the indicator is used (to say that a report is blank on purpose); the reason for sending a blank report is not in the message data"
+}

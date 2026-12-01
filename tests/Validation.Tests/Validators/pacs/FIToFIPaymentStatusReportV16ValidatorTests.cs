@@ -25,10 +25,21 @@ public class FIToFIPaymentStatusReportV16ValidatorTests
     private static IFIToFIPaymentStatusReportV16 ValidMessage() => IsoDataFactory.Make<IFIToFIPaymentStatusReportV16>(b => b
         .Set(x => x.GroupHeader).To(ValidGroupHeader()));
 
+    private static IFIToFIPaymentStatusReportV16 MessageWithOriginalGroup() =>
+        IsoDataFactory.With(ValidMessage(), b => b.Set(x => x.OriginalGroupInformationAndStatus).To([ValidOriginalGroup()]));
+
     [Fact]
-    public void EmptyCollections_NoValidationErrors()
+    public void NoTransactions_WithAnOriginalGroup_NoValidationErrors()
     {
-        _sut.TestValidate(ValidMessage()).ShouldNotHaveAnyValidationErrors();
+        _sut.TestValidate(MessageWithOriginalGroup()).ShouldNotHaveAnyValidationErrors();
+    }
+
+    [Fact]
+    public void NoOriginalGroupAndNoTransaction_BreaksOriginalGroupInformationAbsenceRule()
+    {
+        // "If OriginalGroupInformation is absent, then TransactionInformationAndStatus/OriginalGroupInformation must be present":
+        // with no transaction there is none to be present (the reading of a presence over every item: each has it, and there is one).
+        Assert.Contains(_sut.Validate(ValidMessage()).Errors, e => e.PropertyName == "OriginalGroupInformationAbsenceRule");
     }
 
     // ── OriginalGroupInformationAbsenceRule (count = 0) ──────────────────────────
@@ -194,7 +205,7 @@ public class FIToFIPaymentStatusReportV16ValidatorTests
     [Fact]
     public void SupplementaryData_Present_NoValidationError()
     {
-        var msg = IsoDataFactory.With(ValidMessage(), b => b
+        var msg = IsoDataFactory.With(MessageWithOriginalGroup(), b => b
             .Set(x => x.SupplementaryData).To([IsoDataFactory.Make<ISupplementaryData1>(b2 => b2
                 .Set(x2 => x2.Envelope).To(new SupplementaryDataEnvelope1()))]));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();

@@ -1,0 +1,7 @@
+{
+ "rule": "CoexistenceCharacterSetZRule",
+ "text": "During ISO 15022 – 20022 coexistence, characters used in AdditionalInformation must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF.",
+ "reading": "",
+ "known_issue": "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message): not checked (a coexistence rule)",
+ "rules": []
+}

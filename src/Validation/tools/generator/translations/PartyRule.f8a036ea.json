@@ -1,0 +1,7 @@
+{
+ "rule": "PartyRule",
+ "text": "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified.",
+ "reading": "",
+ "known_issue": "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data",
+ "rules": []
+}

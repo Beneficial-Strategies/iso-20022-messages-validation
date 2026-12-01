@@ -1,0 +1,29 @@
+{
+ "rule": "DissenterRights1UGRule",
+ "text": "If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27)",
+ "reading": "if some OfferType has the code DISS (DissenterRights), no OfferType has the code NDIS (DissenterRightsNotApplicable)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/OfferType[*]/Code",
+      "NDIS"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/OfferType/Code",
+      "DISS"
+     ]
+    ]
+   }
+  }
+ ]
+}

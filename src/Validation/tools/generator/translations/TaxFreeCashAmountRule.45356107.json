@@ -1,0 +1,28 @@
+{
+ "rule": "TaxFreeCashAmountRule",
+ "text": "If TaxFreeCashProtection is \"false\" or \"0\" (No), then TaxFreeCashAmount is not allowed.",
+ "reading": "if TaxFreeCashProtection is false, TaxFreeCashAmount is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/TaxFreeCashAmount"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/TaxFreeCashProtection",
+      "false"
+     ]
+    ]
+   }
+  }
+ ]
+}

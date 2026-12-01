@@ -1,0 +1,63 @@
+{
+ "rule": "TypeAmountRateRule",
+ "text": "If Type or ExtendedType is present, then either Amount or Rate must be present. If Amount or Rate is present, then either Type or Extended Type must be present.",
+ "reading": "Type or ExtendedType present means Amount or Rate present, and Amount or Rate present means Type or ExtendedType present (the text's 'Extended Type' is read as ExtendedType, the only such element)",
+ "rules": [
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Amount"
+     ],
+     [
+      "Presence",
+      "/Rate"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Type"
+     ],
+     [
+      "Presence",
+      "/ExtendedType"
+     ]
+    ]
+   }
+  },
+  {
+   "must": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Type"
+     ],
+     [
+      "Presence",
+      "/ExtendedType"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "OR",
+    "rules": [
+     [
+      "Presence",
+      "/Amount"
+     ],
+     [
+      "Presence",
+      "/Rate"
+     ]
+    ]
+   }
+  }
+ ]
+}

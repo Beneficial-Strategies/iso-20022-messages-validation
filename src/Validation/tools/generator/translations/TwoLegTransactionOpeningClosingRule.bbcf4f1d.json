@@ -1,0 +1,7 @@
+{
+ "rule": "TwoLegTransactionOpeningClosingRule",
+ "text": "For transactions settling in two legs (Securities Financing), the opening/initiation and closing/return information of the transaction is provided by sending the below combination of SecuritiesMovementType codes and SecuritiesFinancingTransactionType codes: Repo Opening SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: Repo (REPU) Repo Closing SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: Repo (REPU) Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: ReverseRepo (RVPO) Securities Lending Initiation SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: SecuritiesLending (SECL) Securities Lending Return SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: SecuritiesBorrowing (SECB).",
+ "reading": "",
+ "known_issue": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
+ "rules": []
+}

@@ -18,6 +18,8 @@ public class OriginalNotificationReference5ValidatorTests
             .Set(x => x.ItemStatus).To(Codesets.NotificationStatus3Code.Received));
 
     private static IOriginalNotificationReference5 ValidMessage() => IsoDataFactory.Make<IOriginalNotificationReference5>(b => b
+        // MandatoryDebtorRule: Debtor, or the Debtor of every item, must be present (the old hand-written validator did not ask for it).
+        .Set(x => x.Debtor).To(BeneficialStrategies.Iso20022.Messages.Samples.IsoSample.Minimal<BeneficialStrategies.Iso20022.Choices.IParty12Choice>())
         .Set(x => x.OriginalItemAndStatus).To([MinimalItem()]));
 
     [Fact]
@@ -84,13 +86,14 @@ public class OriginalNotificationReference5ValidatorTests
     // ── TotalAmountAndAmount2Rule: TotalAmount must equal sum of OriginalItemAndStatus/Amount ─
 
     [Fact]
-    public void TotalAmountNotEqualToSum_Violates_TotalAmountAndAmount2Rule()
+    public void TotalAmountNotEqualToSum_NotRefused_TotalAmountAndAmount2Rule()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.TotalAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 999m })
             .Set(x => x.OriginalItemAndStatus).To([MinimalItem(amount: 100m)]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalAmountAndAmount2Rule");
+        // Known issue (docs/KnownRuleChallenges.md): the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem, so the generated validator does not check the rule; not refused until the ruling (the old hand-written validator guessed OriginalItemAndStatus/Amount).
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "TotalAmountAndAmount2Rule");
     }
 
     [Fact]

@@ -1,0 +1,7 @@
+{
+ "rule": "NonStandardSLAReferenceRule",
+ "text": "For each value of IndividualFee/Type, NonStandardSLAReference may only be present once.",
+ "reading": "",
+ "known_issue": "Checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+ "rules": []
+}

@@ -30,7 +30,12 @@ public class CustomerPaymentReversalV13ValidatorTests
             .Set(x => x.OriginalPaymentInformationAndReversal).To([
                 IsoDataFactory.Make<IOriginalPaymentInstruction53>(b2 => b2
                     .Set(x2 => x2.OriginalPaymentInformationIdentification).To("PMTINF-001")
-                    .Set(x2 => x2.PaymentInformationReversal).To(true)),
+                    .Set(x2 => x2.PaymentInformationReversal).To(true)
+                    .Set(x2 => x2.ReversalReasonInformation).To([
+                        IsoDataFactory.Make<IPaymentReversalReason10>(b3 => b3
+                            .Set(x3 => x3.Reason).To(IsoDataFactory.Make<Choices.ReversalReason4Choice.IProprietary>(b4 => b4
+                                .Set(x4 => x4.Value).To("MYREVREASON")))),
+                    ])),
             ]));
 
     [Fact]
@@ -93,7 +98,7 @@ public class CustomerPaymentReversalV13ValidatorTests
     }
 
     [Fact]
-    public void GroupReversalFalse_NumberOfTransactionsMismatch_HasValidationError()
+    public void GroupReversalFalse_NumberOfTransactionsMismatch_IsAGuideline_NoValidationError()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.GroupHeader).To(ValidGroupHeader(numberOfTransactions: "5"))
@@ -103,9 +108,8 @@ public class CustomerPaymentReversalV13ValidatorTests
                     .Set(x2 => x2.PaymentInformationReversal).To(false)
                     .Set(x2 => x2.TransactionInformation).To([IsoDataFactory.Make<IPaymentTransaction174>(), IsoDataFactory.Make<IPaymentTransaction174>()])),
             ]));
-        var result = _sut.Validate(msg);
-        Assert.False(result.IsValid);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupReversalAndNumberOfTransactionsGuideline");
+        // the count is a guideline of the specification (left to the user interface), not a rule a message can break
+        _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
 
     [Fact]

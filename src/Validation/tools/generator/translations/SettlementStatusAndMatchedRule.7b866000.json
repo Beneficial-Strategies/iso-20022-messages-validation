@@ -1,0 +1,7 @@
+{
+ "rule": "SettlementStatusAndMatchedRule",
+ "text": "If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).",
+ "reading": "",
+ "known_issue": "describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data",
+ "rules": []
+}

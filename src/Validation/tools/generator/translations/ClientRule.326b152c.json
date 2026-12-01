@@ -1,0 +1,28 @@
+{
+ "rule": "ClientRule",
+ "text": "If Capacity is Agent (AGEN), then Client must be present.",
+ "reading": "if Capacity is AGEN, Client is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Client"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/Capacity",
+      "AGEN"
+     ]
+    ]
+   }
+  }
+ ]
+}

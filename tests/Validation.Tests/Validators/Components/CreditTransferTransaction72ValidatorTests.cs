@@ -29,7 +29,8 @@ public class CreditTransferTransaction72ValidatorTests
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification13>(b2 => b2
-                .Set(x2 => x2.EndToEndIdentification).To("E2E-001"))));
+                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")
+                .Set(x2 => x2.TransactionIdentification).To("TX-E2E-001"))));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
 
@@ -52,12 +53,13 @@ public class CreditTransferTransaction72ValidatorTests
     }
 
     [Fact]
-    public void InstructedAmount_ZeroAmount_HasValidationError()
+    public void InstructedAmount_ZeroAmount_IsAccepted()
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.InstructedAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 0m }));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "InstructedAmount.Amount");
+        // the specification has no constraint on the value of an amount: only its currency is required
+        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "InstructedAmount.Amount");
     }
 
     [Fact]

@@ -1,0 +1,28 @@
+{
+ "rule": "TransferScopeTrancheIdentification2Rule",
+ "text": "If TransferScope/Code/SDDT is not present, then DrawdownTrancheIdentification is not allowed.",
+ "reading": "if TransferScope is not the code SDDT, DrawdownTrancheIdentification is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/DrawdownTrancheIdentification"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "DifferentFromValue",
+      "/TransferScope/Code",
+      "SDDT"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "rule": "MessageNameRule",
+ "text": "If MasterReference is present, then MasterReference/MessageName is not allowed.",
+ "reading": "if MasterReference is present, its MessageName is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/MasterReference/MessageName"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/MasterReference"
+     ]
+    ]
+   }
+  }
+ ]
+}

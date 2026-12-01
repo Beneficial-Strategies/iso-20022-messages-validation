@@ -1,0 +1,7 @@
+{
+ "rule": "OptionNumber2Rule",
+ "text": "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by a Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited).",
+ "reading": "",
+ "known_issue": "whether the instruction is unsolicited, that is, has not been preceded by a Corporate Action Notification, depends on another message and is not in the message data",
+ "rules": []
+}

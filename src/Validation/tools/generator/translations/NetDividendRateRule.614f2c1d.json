@@ -1,0 +1,7 @@
+{
+ "rule": "NetDividendRateRule",
+ "text": "If NettDividendRate is repeated, then: - NettDividendRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C8 and C9).",
+ "reading": "",
+ "known_issue": "the text names NettDividendRate, which is not an element of the type (it has NetDividendRate): a defect of the specification's text; which element is meant is not said, so no meaning is guessed",
+ "rules": []
+}

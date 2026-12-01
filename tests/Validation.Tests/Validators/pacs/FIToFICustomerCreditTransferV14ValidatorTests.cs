@@ -22,7 +22,8 @@ public class FIToFICustomerCreditTransferV14ValidatorTests
     private static ICreditTransferTransaction73 ValidTransaction() =>
         IsoDataFactory.Make<ICreditTransferTransaction73>(b => b
             .Set(x => x.PaymentIdentification).To(IsoDataFactory.Make<IPaymentIdentification13>(b2 => b2
-                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")))
+                .Set(x2 => x2.EndToEndIdentification).To("E2E-001")
+                .Set(x2 => x2.TransactionIdentification).To("TX-E2E-001")))
             .Set(x => x.InterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m })
             .Set(x => x.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
             .Set(x => x.ChargeBearer).To(ChargeBearerType1Code.Shared)
@@ -95,7 +96,10 @@ public class FIToFICustomerCreditTransferV14ValidatorTests
     {
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
-                .Set(x2 => x2.TotalInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m }))));
+                .Set(x2 => x2.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
+                .Set(x2 => x2.TotalInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 100m })))
+            // the date is in the group header, so not in the transactions (GroupHeaderInterbankSettlementDateRule)
+            .Set(x => x.CreditTransferTransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2.Set(x2 => x2.InterbankSettlementDate).To(null))]));
         _sut.TestValidate(msg).ShouldNotHaveAnyValidationErrors();
     }
 

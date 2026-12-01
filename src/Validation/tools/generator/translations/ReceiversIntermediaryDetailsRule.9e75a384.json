@@ -1,0 +1,28 @@
+{
+ "rule": "ReceiversIntermediaryDetailsRule",
+ "text": "If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversIntermediaryDetails is not allowed.",
+ "reading": "if PhysicalTransferDetails is present, SettlementPartiesDetails/ReceiversIntermediaryDetails is absent",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/SettlementPartiesDetails/ReceiversIntermediaryDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/PhysicalTransferDetails"
+     ]
+    ]
+   }
+  }
+ ],
+ "known_issue": "on ReceiveInformation17, ReceiveInformation18 the text names an element or path that the type does not have (IReceivingPartiesAndAccount13 has no member ReceiversIntermediaryDetails; IReceivingPartiesAndAccount17 has no member ReceiversIntermediaryDetails): a defect of the specification for these types, whose meaning is not guessed"
+}

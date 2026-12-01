@@ -1,0 +1,28 @@
+{
+ "rule": "InvestmentAccountIdentificationRule",
+ "text": "If InstructionDetails/OpeningType is SUPA, then InvestmentAccount/Identification must be present and must contain the identification of the main account to which the supplementary account is related.",
+ "reading": "if InstructionDetails/OpeningType is SUPA, InvestmentAccount/Identification is present (that it holds the identification of the main account is meaning, and is not checked)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/InvestmentAccount/Identification"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/InstructionDetails/OpeningType",
+      "SUPA"
+     ]
+    ]
+   }
+  }
+ ]
+}

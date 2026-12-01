@@ -1,0 +1,7 @@
+{
+ "rule": "GrossDividendRate2Rule",
+ "text": "If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C9).",
+ "reading": "",
+ "known_issue": "Checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of GrossDividendRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.",
+ "rules": []
+}

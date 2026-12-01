@@ -1,0 +1,28 @@
+{
+ "rule": "ReportNumberRule",
+ "text": "If Long number (Exact5NumericTest) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc.",
+ "reading": "only the first sentence is read: if ReportNumber is the long number, UpdateType is DELT; the page and uniqueness sentences compare separate messages and are not checked",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/UpdateType/Code",
+      "DELT"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ReportNumber/Long"
+     ]
+    ]
+   }
+  }
+ ]
+}

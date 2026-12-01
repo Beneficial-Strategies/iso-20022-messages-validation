@@ -1,0 +1,7 @@
+{
+ "rule": "HoldingBalanceTypeRule",
+ "text": "In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible).",
+ "reading": "",
+ "known_issue": "Checkable (at most one occurrence of HoldingBalance has the BalanceType ELIG; the text says 'one and only one ... may be'), but the reading vocabulary has no count of the items that meet a condition: a follow-up of the area work.",
+ "rules": []
+}

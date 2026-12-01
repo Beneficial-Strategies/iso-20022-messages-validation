@@ -1,0 +1,18 @@
+{
+ "rule": "PriceDifferenceReasonRule",
+ "text": "Any occurrence of InformativePriceDetails/PriceDifferenceReason may not be present.",
+ "reading": "no InformativePriceDetails has a PriceDifferenceReason",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/InformativePriceDetails[*]/PriceDifferenceReason"
+     ]
+    ]
+   }
+  }
+ ]
+}

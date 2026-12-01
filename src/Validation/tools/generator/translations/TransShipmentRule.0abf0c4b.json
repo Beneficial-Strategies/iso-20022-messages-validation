@@ -1,0 +1,27 @@
+{
+ "rule": "TransShipmentRule",
+ "text": "If TransportDataSetRequired is present, then Goods/TransShipment is mandatory. If TransportDataSetRequired is absent, then Goods/TransShipment is optional.",
+ "reading": "if TransportDataSetRequired is present, Goods/TransShipment is present (otherwise optional)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/Goods/TransShipment"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/TransportDataSetRequired"
+     ]
+    ]
+   }
+  }
+ ]
+}

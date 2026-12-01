@@ -1,0 +1,27 @@
+{
+ "rule": "AmountSignRule",
+ "text": "If Amount is present, then AmountSign is optional. If Amount is not present, then AmountSign is not allowed.",
+ "reading": "if Amount is absent, AmountSign is absent (if Amount is present, AmountSign is optional: nothing to check)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/AmountSign"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Absence",
+      "/Amount"
+     ]
+    ]
+   }
+  }
+ ]
+}

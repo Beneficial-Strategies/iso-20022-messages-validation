@@ -1,0 +1,27 @@
+{
+ "rule": "DeactivationInstructionStatusRule",
+ "text": "If AgentCADeactivationInstructionIdentification is present, then at least one occurrence of DeactivationInstructionStatus must be present.",
+ "reading": "if AgentCADeactivationInstructionIdentification is present, there is at least one DeactivationInstructionStatus",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/DeactivationInstructionStatus"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AgentCADeactivationInstructionIdentification"
+     ]
+    ]
+   }
+  }
+ ]
+}

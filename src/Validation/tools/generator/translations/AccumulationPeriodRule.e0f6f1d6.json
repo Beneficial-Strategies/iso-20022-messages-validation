@@ -1,0 +1,27 @@
+{
+ "rule": "AccumulationPeriodRule",
+ "text": "AccumulationPeriod must be present if CumulativeCorporateActionFactor is present.",
+ "reading": "if CumulativeCorporateActionFactor is present, AccumulationPeriod is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/AccumulationPeriod"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/CumulativeCorporateActionFactor"
+     ]
+    ]
+   }
+  }
+ ]
+}

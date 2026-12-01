@@ -1,0 +1,27 @@
+{
+ "rule": "ReceiversCustodianDetailsRule",
+ "text": "If ReceiversIntermediaryDetails is present, then ReceiversCustodianDetails must also be present in the same occurrence of ReceivingPartiesAndAccount1.",
+ "reading": "if ReceiversIntermediaryDetails is present, ReceiversCustodianDetails is present",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ReceiversCustodianDetails"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/ReceiversIntermediaryDetails"
+     ]
+    ]
+   }
+  }
+ ]
+}

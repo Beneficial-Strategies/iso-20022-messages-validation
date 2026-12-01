@@ -1,0 +1,29 @@
+{
+ "rule": "InstructionCancellationRequestIdentificationRule",
+ "text": "If Identification/ChangeInstructionIndicator is YES (True), then InstructionCancellationRequestIdentification must be present.",
+ "reading": "if ChangeInstructionIndicator is true, InstructionCancellationRequestIdentification is present (the text's Identification/ is not a level of the type)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/InstructionCancellationRequestIdentification"
+     ]
+    ]
+   },
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualToValue",
+      "/ChangeInstructionIndicator",
+      "true"
+     ]
+    ]
+   }
+  }
+ ],
+ "vacuous_without_condition_element": true
+}

@@ -1,0 +1,7 @@
+{
+ "rule": "DesignationRule",
+ "text": "If ProductTransfer\\Portfolio\\ISA is present, then TransferorAccount\\Designation is not allowed. If ProductTransfer\\Portfolio\\Portfolio is present, then TransferorAccount\\Designation is allowed.",
+ "reading": "",
+ "known_issue": "the paths of the text (ProductTransfer\\Portfolio\\..., TransferorAccount\\Designation, the investors) do not exist in this type: the rule is of the message that contains it, a defect of the specification's text for this type, no meaning is guessed",
+ "rules": []
+}

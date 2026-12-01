@@ -1,10 +1,11 @@
 name: CI
 
+# feature/full-coverage is the integration branch of the work on full coverage (#19): its pull requests are checked like those into main.
 on:
   push:
-    branches: [main]
+    branches: [main, feature/full-coverage]
   pull_request:
-    branches: [main]
+    branches: [main, feature/full-coverage]
 
 jobs:
   build-and-test:
@@ -21,8 +22,15 @@ jobs:
       - name: Build (every target framework, zero warnings)
         run: dotnet build -c Release
 
-      - name: Test (net8.0 and net10.0)
-        run: dotnet test -c Release --no-build
+      # The integration branch (feature/full-coverage) is tested on net10.0 only: the work there does not depend on the framework, and a full
+      # run takes most of an hour. Everything that reaches main is tested on every framework (here net8.0 and net10.0, and net48 below).
+      - name: Test (net10.0 on the integration branch; net8.0 and net10.0 everywhere else)
+        run: |
+          if [ "${{ github.event_name == 'pull_request' && github.base_ref || github.ref_name }}" = "feature/full-coverage" ]; then
+            dotnet test -c Release --no-build -f net10.0
+          else
+            dotnet test -c Release --no-build
+          fi
 
       - name: Build and run the examples against the packed package
         run: tools/run-examples.sh
@@ -56,6 +64,10 @@ jobs:
           ISO20022_MESSAGES_REPO: ${{ github.workspace }}/_models/iso-20022-messages
           ISO20022_PRIMITIVES_REPO: ${{ github.workspace }}/_models/iso-20022-primitives
 
+      - name: Test the validator generator (prototype)
+        run: python3 -m unittest -q test_generator
+        working-directory: src/Validation/tools/generator
+
       - name: Test the release and package tooling
         run: |
           python3 -m unittest -q test_prepare_release
@@ -66,7 +78,9 @@ jobs:
 
   # The netstandard2.0 build of the validators is for .NET Framework (4.6.1 and later), Mono and Unity. Its tests run on .NET Framework 4.8,
   # which needs Windows. The tests project adds net48 to its target frameworks on Windows.
+  # It is skipped on the integration branch (feature/full-coverage), like net8.0 above, and runs for everything that reaches main.
   netstandard-net48:
+    if: ${{ (github.event_name == 'pull_request' && github.base_ref || github.ref_name) != 'feature/full-coverage' }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4

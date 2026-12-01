@@ -8,7 +8,7 @@ public class LimitStructure3Choice_ValidatorTests
 
     private static BeneficialStrategies.Iso20022.Choices.ILimitType1Choice ValidType() =>
         IsoDataFactory.Make<Choices.LimitType1Choice.ICode>(b => b
-            .Set(x => x.Value).To(LimitType3Code.Bilateral));
+            .Set(x => x.Value).To(LimitType3Code.Multilateral));
 
     [Fact]
     public void AllCurrentLimitsVariant_NoValidationErrors()
