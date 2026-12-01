@@ -200,6 +200,8 @@ def scan_validators(validators_root=None):
         for fn in filenames:
             if not fn.endswith(".cs"):
                 continue
+            if fn.endswith(".Rules.cs"):
+                continue  # the rules written by hand: the other half of a partial validator that is scanned in its own file, with no base class here
             path = os.path.join(dirpath, fn)
             relpath = os.path.relpath(path, FV_ROOT)
             with open(path, "r", encoding="utf-8") as f:
