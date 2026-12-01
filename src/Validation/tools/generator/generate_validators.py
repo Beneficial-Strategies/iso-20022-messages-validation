@@ -260,6 +260,29 @@ class Gen:
             return f"{e}?.Value", t.split("|")[2]
         return e, t
 
+    def rows_of(self, x, itype, path):
+        """the rows of the occurrences of a collection at the start of the path, as C# for (property name, value) pairs where the name says which row
+        (TaxRelatedRate[2].RateType.Code), or None when the path is not one collection and then single elements (the rule then names no row)"""
+        ss = segs(path)
+        name, idx = ss[0]
+        if idx != "*" or name.startswith("@"):
+            return None
+        t, _, coll = self.member(x, itype, name)
+        if not coll:
+            return None
+        v = self.var()
+        ctype = t
+        for n, _i in ss[1:]:
+            if n.startswith("@"):
+                return None
+            ctype, _, c = self.member(v, ctype, n)
+            if c:
+                return None
+        rest = [n for n, _i in ss[1:]]
+        value = f"{self.values_of(v, t, '/' + '/'.join(rest))}.FirstOrDefault()" if rest else v
+        label = name + '[" + n + "]' + "".join("." + n for n in rest)
+        return f'({self.access(x, itype, name, t)} ?? []).Select(({v}, n) => ("{label}", (object?){value}))'
+
     def walk(self, root_var, root_type, path, leaf):
         """Writes `leaf(expr, type, collection)` over the path with [*] as all(...)."""
         ss = segs(path)
@@ -370,6 +393,10 @@ class Gen:
         if typ == "CountEquals":
             # (ours) the number of occurrences at the path is the number on the right
             return f"{self.values_of(x, itype, left)}.Count(v => (object?)v is not null) == {int(right)}"
+        if typ == "AllDifferent":
+            # (ours) the values at the path, and at the second one if there is one, are all different from each other (an absent value is not one)
+            both = self.values_of(x, itype, left) + (f".Concat({self.values_of(x, itype, right)})" if right else "")
+            return f"RuleOps.AllDifferent({both})"
         if typ == "SameInAll":
             # (not one of the specification's rule types) the values at the path, and at the second one if there is one, are one value
             both = self.values_of(x, itype, left) + (f".Concat({self.values_of(x, itype, right)})" if right else "")
@@ -450,7 +477,7 @@ class Gen:
     def english(self, sec):
         conn, brs = sec
         w = {"Presence": "{} is present", "Absence": "{} is absent", "EqualToNode": "{} equals {r}", "DifferentFromNode": "{} differs from {r}",
-             "IsBranchOf": "{} is a branch of {r}", "SameInAll": "{} is one value in all items (with {r})", "CountEquals": "{} occurs {r} time(s)", "EqualToValue": "{} equals {r}", "DifferentFromValue": "{} differs from {r}", "WithInList": "{} is in {r}", "NotWithInList": "{} is not in {r}"}
+             "IsBranchOf": "{} is a branch of {r}", "SameInAll": "{} is one value in all items (with {r})", "AllDifferent": "{} are all different", "CountEquals": "{} occurs {r} time(s)", "EqualToValue": "{} equals {r}", "DifferentFromValue": "{} differs from {r}", "WithInList": "{} is in {r}", "NotWithInList": "{} is not in {r}"}
         s = [w[t].format(l.strip("/").replace("/", "."), r=(r or "")) for t, l, r in brs]
         return (" " + conn.lower() + " ").join(s)
 
@@ -795,6 +822,26 @@ def emit_type(g, e, report):
             rule_lines.append("")
             continue
         report["generated_rules" if source.startswith("the spec") else "translated_rules"].append(f"{name}.{cname}")
+        rows = None
+        if len(rules) == 1 and rules[0][2] is None and not (len(rules[0]) > 3 and rules[0][3]) and len(rules[0][1][1]) == 1 and rules[0][1][1][0][0] == "AllDifferent":
+            # "all different" over the occurrences of one collection: each repeat is a failure that names its row and the row it repeats
+            _t, left, right = rules[0][1][1][0]
+            try:
+                parts = [g.rows_of("x", itype, p) for p in (left, right) if p]
+                rows = ".Concat(".join(parts[:1] + [q + ")" for q in parts[1:]]) if parts and None not in parts else None
+            except Unsupported:
+                rows = None
+        if rows:
+            rule_lines.append(f"// ── {cname} ── {reading(rules)}")
+            rule_lines.append(f"// {prose}")
+            rule_lines.append(f"// (the rule is {source}; each repeat names its row and the row it repeats)")
+            rule_lines.append("RuleFor(x => x).Custom((x, ctx) =>")
+            rule_lines.append("{")
+            rule_lines.append(f"    foreach (var repeat in RuleOps.Repeated({rows}))")
+            rule_lines.append(f'        ctx.AddFailure(new ValidationFailure(repeat.Property, "{name}: {cs_str(prose)} ({cname}). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") {{ ErrorCode = "{cname}" }});')
+            rule_lines.append("});")
+            rule_lines.append("")
+            continue
         rule_lines.append(f"// ── {cname} ── {reading(rules)}")
         rule_lines.append(f"// {prose}")
         if not source.startswith("the spec"):
@@ -970,6 +1017,37 @@ internal static class RuleOps
     /// <summary>The values that are there are all one value (an absent value is not a different one).</summary>
     internal static bool AllSame(IEnumerable<object?> values) =>
         values.Where(v => v is not null).Select(v => v!.ToString()).Distinct().Count() <= 1;
+
+    /// <summary>The values that are there are all different from each other (an absent value is not one, and is not a repeat of another absent one).</summary>
+    internal static bool AllDifferent(IEnumerable<object?> values)
+    {
+        var seen = new HashSet<string?>(StringComparer.Ordinal);
+        foreach (var v in values)
+        {
+            if (v is not null && !seen.Add(Key(v))) return false;
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// The rows whose value repeats that of an earlier row: where it is, the row it repeats, and the value when it is a code (a code is not private; any other value is not
+    /// named). An absent value is not a repeat.
+    /// </summary>
+    internal static IEnumerable<(string Property, string Of, string? Code)> Repeated(IEnumerable<(string Property, object? Value)> rows)
+    {
+        var first = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (property, value) in rows)
+        {
+            if (value is null) continue;
+            var held = value.GetType().GetProperty("Value")?.GetValue(value) ?? value;
+            var key = held.ToString() ?? string.Empty;
+            if (first.TryGetValue(key, out var of)) yield return (property, of, held is Enum ? key : null);
+            else first[key] = property;
+        }
+    }
+
+    // A variant of a choice (the Code of a rate type) is compared by the value it holds, not by the object.
+    private static string? Key(object v) => (v.GetType().GetProperty("Value")?.GetValue(v) ?? v).ToString();
 
     /// <summary>
     /// Whether a financial institution is a branch of another: it is not, only when the two carry the same kind of identifier and the

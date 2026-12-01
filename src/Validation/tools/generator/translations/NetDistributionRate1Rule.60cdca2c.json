@@ -1,7 +1,18 @@
 {
  "rule": "NetDistributionRate1Rule",
  "text": "If NetDistributionRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 564 NVR C8).",
- "reading": "",
- "known_issue": "Checkable (the RateType codes of the occurrences of NetDistributionRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
- "rules": []
+ "reading": "the RateTypeAndAmountAndRateStatus/RateType/Code values of the occurrences of NetDistributionRate are all different",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "AllDifferent",
+      "/NetDistributionRate[*]/RateTypeAndAmountAndRateStatus/RateType/Code"
+     ]
+    ]
+   }
+  }
+ ]
 }

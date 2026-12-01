@@ -2,7 +2,7 @@
 
 # Rules of the specification that no validator checks
 
-5,487 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+5,182 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
@@ -199,27 +199,11 @@ Not checked because a definition of the meaning of two elements (PreviousFactor 
 
 Types: `FinancialInstrumentAttributes107`, `FinancialInstrumentAttributes108`, `FinancialInstrumentAttributes109`, `FinancialInstrumentAttributes114`, `FinancialInstrumentAttributes115`, `FinancialInstrumentAttributes120`, `FinancialInstrumentAttributes126`, `FinancialInstrumentAttributes128`, `FinancialInstrumentAttributes129`, `FinancialInstrumentAttributes130`, `FinancialInstrumentAttributes131`, `FinancialInstrumentAttributes132`, `FinancialInstrumentAttributes133`, `FinancialInstrumentAttributes134`, `FinancialInstrumentAttributes135`, `FinancialInstrumentAttributes136`, `FinancialInstrumentAttributes137`, `FinancialInstrumentAttributes16`, `FinancialInstrumentAttributes18`, `FinancialInstrumentAttributes19`, `FinancialInstrumentAttributes32`, `FinancialInstrumentAttributes33`, `FinancialInstrumentAttributes34`, `FinancialInstrumentAttributes43`, `FinancialInstrumentAttributes48`, `FinancialInstrumentAttributes49`, `FinancialInstrumentAttributes5`, `FinancialInstrumentAttributes50`, `FinancialInstrumentAttributes6`, `FinancialInstrumentAttributes65`, `FinancialInstrumentAttributes66`, `FinancialInstrumentAttributes67`, `FinancialInstrumentAttributes69`, `FinancialInstrumentAttributes7`, `FinancialInstrumentAttributes70`, `FinancialInstrumentAttributes71`, `FinancialInstrumentAttributes79`, `FinancialInstrumentAttributes80`, `FinancialInstrumentAttributes81`, `FinancialInstrumentAttributes83`, `FinancialInstrumentAttributes84`, `FinancialInstrumentAttributes85`
 
-## SecondLevelTax1Rule (41)
-
-> If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 564 NVR C8).
-
-Not checked because checkable (the RateType codes of the occurrences of SecondLevelTax all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
-
-Types: `CorporateActionRate100`, `CorporateActionRate101`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate119`, `CorporateActionRate120`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate131`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate140`, `CorporateActionRate141`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate98`, `CorporateActionRate99`, `Rate36`, `Rate38`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`, `RateDetails31`, `RateDetails34`
-
 ## SecondLevelTax2Rule (41)
 
 > Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).
 
 Not checked because the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
-
-Types: `CorporateActionRate100`, `CorporateActionRate101`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate119`, `CorporateActionRate120`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate131`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate140`, `CorporateActionRate141`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate98`, `CorporateActionRate99`, `Rate36`, `Rate38`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`, `RateDetails31`, `RateDetails34`
-
-## WithholdingTaxRate1Rule (41)
-
-> If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 564 NVR C8).
-
-Not checked because checkable (the RateType/Code values of WithholdingTaxRate/RateTypeAndRate are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
 
 Types: `CorporateActionRate100`, `CorporateActionRate101`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate119`, `CorporateActionRate120`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate131`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate140`, `CorporateActionRate141`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate98`, `CorporateActionRate99`, `Rate36`, `Rate38`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`, `RateDetails31`, `RateDetails34`
 
@@ -334,22 +318,6 @@ Types: `CorporateActionRate100`, `CorporateActionRate101`, `CorporateActionRate1
 Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
 
 Types: `AdditionalBalanceBreakdown1`, `AdditionalBalanceInformation11`, `AdditionalBalanceInformation14`, `AdditionalBalanceInformation15`, `AdditionalBalanceInformation16`, `AdditionalBalanceInformation17`, `AdditionalBalanceInformation18`, `AdditionalBalanceInformation19`, `AdditionalBalanceInformation20`, `AdditionalBalanceInformation22`, `AdditionalBalanceInformation23`, `AdditionalBalanceInformation24`, `AdditionalBalanceInformation5`, `AdditionalBalanceInformation6`, `AdditionalBalanceInformation9`, `SubBalanceInformation11`, `SubBalanceInformation14`, `SubBalanceInformation15`, `SubBalanceInformation16`, `SubBalanceInformation17`, `SubBalanceInformation18`, `SubBalanceInformation19`, `SubBalanceInformation20`, `SubBalanceInformation22`, `SubBalanceInformation23`, `SubBalanceInformation24`, `SubBalanceInformation5`, `SubBalanceInformation6`, `SubBalanceInformation9`
-
-## GrossDividendRate2Rule (28)
-
-> If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8).
-
-Not checked because checkable (the RateType codes of the occurrences of GrossDividendRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
-
-Types: `CorporateActionRate100`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate67`, `CorporateActionRate68`, `CorporateActionRate76`, `CorporateActionRate79`, `CorporateActionRate80`, `CorporateActionRate81`, `CorporateActionRate83`, `CorporateActionRate84`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate99`, `Rate36`, `Rate38`, `RateDetails22`, `RateDetails25`, `RateDetails26`, `RateDetails28`, `RateDetails31`, `RateDetails34`
-
-## GrossDividendRate2Rule (26)
-
-> If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C4 ).
-
-Not checked because checkable (the RateType/Code values of GrossDividendRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `CorporateActionRate101`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate20`, `CorporateActionRate26`, `CorporateActionRate38`, `CorporateActionRate46`, `CorporateActionRate70`, `CorporateActionRate74`, `CorporateActionRate82`, `CorporateActionRate85`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate98`, `Rate35`, `Rate37`, `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails23`, `RateDetails24`, `RateDetails27`, `RateDetails30`, `RateDetails32`, `RateDetails33`, `RateDetails7`
 
 ## AdditionalDetailsRule (25)
 
@@ -831,14 +799,6 @@ Not checked because checkable (a Linkage is present when SettlementTransactionCo
 
 Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlementTransactionInstruction002V07`, `SecuritiesSettlementTransactionInstruction002V08`, `SecuritiesSettlementTransactionInstruction002V09`, `SecuritiesSettlementTransactionInstruction002V10`, `SecuritiesSettlementTransactionInstruction002V11`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionInstructionV06`
 
-## DeemedRate1Rule (12)
-
-> If DeemedRate is repeated, then DeemedRate/RateTypeAndAmountAndRateStatus/RateType/Code values and DeemedRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of DeemedRate. (MT 564 NVR C8).
-
-Not checked because checkable (the RateType codes of the occurrences of DeemedRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
-
-Types: `Rate36`, `Rate38`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`, `RateDetails31`, `RateDetails34`
-
 ## DeemedRate2Rule (12)
 
 > Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).
@@ -852,14 +812,6 @@ Types: `Rate36`, `Rate38`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Ra
 > Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).
 
 Not checked because checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.
-
-Types: `CorporateActionRate100`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate99`
-
-## NetDividendRate1Rule (12)
-
-> If NetDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 564 NVR C8).
-
-Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of NetDividendRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
 
 Types: `CorporateActionRate100`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate99`
 
@@ -950,14 +902,6 @@ Types: `TransactionDetails103`, `TransactionDetails112`, `TransactionDetails187`
 Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
 
 Types: `TransactionDetails103`, `TransactionDetails112`, `TransactionDetails187`, `TransactionDetails24`, `TransactionDetails37`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails63`, `TransactionDetails78`, `TransactionDetails91`, `TransactionDetails95`, `TransactionDetails98`
-
-## GrossDistributionRate2Rule (11)
-
-> If GrossDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDistributionRate. (MT 564 NVR C8).
-
-Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of GrossDistributionRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
-
-Types: `CorporateActionRate119`, `CorporateActionRate126`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate139`, `CorporateActionRate140`, `Rate43`, `Rate44`, `Rate47`, `Rate48`, `Rate49`
 
 ## IssuerOfferorTaxabilityIndicatorUsageRule (11)
 
@@ -1135,14 +1079,6 @@ Not checked because gives the meaning of an absent 'Shortlong' (a default of lon
 
 Types: `ClosingBalance1`, `ClosingBalance3`, `ClosingBalance4`, `ClosingBalance5`, `ClosingBalance6`, `OpeningBalance1`, `OpeningBalance3`, `OpeningBalance4`, `OpeningBalance5`, `OpeningBalance6`
 
-## TaxRelatedRateRule (10)
-
-> If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 564 NVR C9).
-
-Not checked because checkable (the codes at RateType/Code are all different in the occurrences of TaxRelatedRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
-
-Types: `CorporateActionRate15`, `CorporateActionRate25`, `CorporateActionRate36`, `CorporateActionRate37`, `CorporateActionRate44`, `CorporateActionRate45`, `CorporateActionRate5`, `RateDetails10`, `RateDetails14`, `RateDetails3`
-
 ## TwoLegTransactionOpeningClosing1Rule (10)
 
 > For settlement of two parts transactions (Securities Financing), the opening/initiation and closing/return of the transaction is alleged by sending the below combination of SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) TriParty Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Lending Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB).
@@ -1190,14 +1126,6 @@ Types: `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactio
 Not checked because the paths of the text (ProductTransfer\Portfolio\..., TransferorAccount\Designation, the investors) do not exist in this type: the rule is of the message that contains it, a defect of the specification's text for this type, no meaning is guessed
 
 Types: `ISATransfer1`, `ISATransfer10`, `ISATransfer2`, `ISATransfer4`, `ISATransfer5`, `ISATransfer6`, `ISATransfer7`, `ISATransfer9`, `PEPISATransfer11`
-
-## GrossDividendRate2Rule (9)
-
-> If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C9).
-
-Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of GrossDividendRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
-
-Types: `CorporateActionRate15`, `CorporateActionRate25`, `CorporateActionRate36`, `CorporateActionRate37`, `CorporateActionRate44`, `CorporateActionRate45`, `RateDetails10`, `RateDetails14`, `RateDetails3`
 
 ## GrossDividendRate3Rule (9)
 
@@ -1343,46 +1271,6 @@ Not checked because usage guidance: InterestPeriod is to be used only if it diff
 
 Types: `CorporateActionPeriod10`, `CorporateActionPeriod14`, `CorporateActionPeriod15`, `CorporateActionPeriod16`, `CorporateActionPeriod17`, `CorporateActionPeriod3`, `CorporateActionPeriod6`, `CorporateActionPeriod8`
 
-## NetDistributionRate1Rule (8)
-
-> If NetDistributionRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 564 NVR C8).
-
-Not checked because checkable (the RateType codes of the occurrences of NetDistributionRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
-
-Types: `CorporateActionRate119`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate140`
-
-## NetDistributionRate1Rule (8)
-
-> If NetDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 564 NVR C8).
-
-Not checked because checkable (the RateType/Code values of the occurrences of NetDistributionRate are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`
-
-## NetDividendRate1Rule (8)
-
-> If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 564 NVR C8).
-
-Not checked because checkable (the RateType/Code values of NetDividendRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `Rate36`, `Rate38`, `RateDetails22`, `RateDetails25`, `RateDetails26`, `RateDetails28`, `RateDetails31`, `RateDetails34`
-
-## NetDividendRate1Rule (8)
-
-> NetDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 564 NVR C8).
-
-Not checked because checkable (the RateType/Code values of NetDividendRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `CorporateActionRate67`, `CorporateActionRate68`, `CorporateActionRate76`, `CorporateActionRate79`, `CorporateActionRate80`, `CorporateActionRate81`, `CorporateActionRate83`, `CorporateActionRate84`
-
-## NetDividendRate1Rule (8)
-
-> If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 566 NVR C4 ).
-
-Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of NetDividendRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
-
-Types: `Rate35`, `Rate37`, `RateDetails23`, `RateDetails24`, `RateDetails27`, `RateDetails30`, `RateDetails32`, `RateDetails33`
-
 ## NetDividendRate2Rule (8)
 
 > Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3).
@@ -1447,14 +1335,6 @@ Not checked because a guideline that gives permission (a reference may be repeat
 
 Types: `Transfer13`, `Transfer18`, `Transfer23`, `Transfer26`, `Transfer28`, `Transfer29`, `Transfer31`, `Transfer33`
 
-## TaxCreditRate1Rule (8)
-
-> If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C4 ).
-
-Not checked because checkable (the RateType/Code values of TaxCreditRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails23`, `RateDetails24`, `RateDetails27`, `RateDetails30`, `RateDetails7`
-
 ## TaxCreditRate2Rule (8)
 
 > Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount may be present, both elements may not be present together. (MT 566 NVR C3).
@@ -1462,14 +1342,6 @@ Types: `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails23`, `RateD
 Not checked because checkable (at most one occurrence of TaxCreditRate is Rate or Amount; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
 
 Types: `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails23`, `RateDetails24`, `RateDetails27`, `RateDetails30`, `RateDetails7`
-
-## TaxRelatedRateRule (8)
-
-> If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 566 NVR C4 ).
-
-Not checked because checkable (the RateType/Code values of the occurrences of TaxRelatedRate are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `CorporateActionRate20`, `CorporateActionRate26`, `CorporateActionRate38`, `CorporateActionRate46`, `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails7`
 
 ## TotalAmountAndAmount2Rule (8)
 
@@ -1551,14 +1423,6 @@ Not checked because the linkage must carry the reference of the sell instruction
 
 Types: `SecuritiesSettlementTransactionInstructionV07`, `SecuritiesSettlementTransactionInstructionV08`, `SecuritiesSettlementTransactionInstructionV09`, `SecuritiesSettlementTransactionInstructionV10`, `SecuritiesSettlementTransactionInstructionV11`, `SecuritiesSettlementTransactionInstructionV12`, `SecuritiesSettlementTransactionInstructionV13`
 
-## DeemedRate1Rule (7)
-
-> If DeemedRate is repeated, then DeemedRate/RateTypeAndAmountAndRateStatus/RateType/Code values and DeemedRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of DeemedRate. (MT 566 NVR C4).
-
-Not checked because checkable (the RateType/Code values of DeemedRate/RateTypeAndAmountAndRateStatus and DeemedRate/RateTypeAndRate are all different across the occurrences of DeemedRate), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `Rate35`, `Rate37`, `Rate41`, `Rate45`, `Rate51`, `RateDetails32`, `RateDetails33`
-
 ## DeemedRate2Rule (7)
 
 > Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate may be present, only one of those elements may be present. (MT 566 NVR C3).
@@ -1607,14 +1471,6 @@ Not checked because checkable (MessageName starts with one of sese.001, sese.002
 
 Types: `TransferInstructionStatusReportV04`, `TransferInstructionStatusReportV05`, `TransferInstructionStatusReportV06`, `TransferInstructionStatusReportV07`, `TransferInstructionStatusReportV08`, `TransferInstructionStatusReportV09`, `TransferInstructionStatusReportV10`
 
-## SecondLevelTax1Rule (7)
-
-> If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 566 NVR C4).
-
-Not checked because checkable (the RateType/Code values of SecondLevelTax/RateTypeAndRate are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `Rate35`, `Rate37`, `Rate41`, `Rate45`, `Rate51`, `RateDetails32`, `RateDetails33`
-
 ## SecondLevelTax2Rule (7)
 
 > Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3).
@@ -1638,14 +1494,6 @@ Types: `SecuritiesSettlementTransactionStatusAdviceV08`, `SecuritiesSettlementTr
 Not checked because checkable (TotalUnitsNumber equals the sum of the UnitsNumber of the UnitsDetails items, when there are any), but the reading vocabulary has no sum over the value of a variant of a choice (Units of each UnitsDetails and TotalUnitsNumber are choices of Unit1Choice): a follow-up of the area work.
 
 Types: `Transfer28`, `Transfer29`, `Transfer31`, `Transfer33`, `Transfer35`, `Transfer37`, `Transfer38`
-
-## WithholdingTaxRate1Rule (7)
-
-> If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 566 NVR C4).
-
-Not checked because checkable (the codes at RateTypeAndRate/RateType/Code are all different in the occurrences of WithholdingTaxRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
-
-Types: `Rate35`, `Rate37`, `Rate41`, `Rate45`, `Rate51`, `RateDetails32`, `RateDetails33`
 
 ## WithholdingTaxRate2Rule (7)
 
@@ -1719,14 +1567,6 @@ Not checked because usage guidance on which events the element is for (events wi
 
 Types: `CorporateActionDate1`, `CorporateActionDate14`, `CorporateActionDate22`, `CorporateActionDate27`, `CorporateActionDate44`, `CorporateActionDate58`
 
-## GrossDistributionRate2Rule (6)
-
-> If GrossDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDistributionRate. (MT 566 NVR C4 ).
-
-Not checked because checkable (the RateType/Code values of the occurrences of GrossDistributionRate are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `CorporateActionRate120`, `CorporateActionRate131`, `CorporateActionRate141`, `Rate41`, `Rate45`, `Rate51`
-
 ## GrossDistributionRate3Rule (6)
 
 > Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3).
@@ -1758,14 +1598,6 @@ Types: `OtherParties33`, `OtherParties34`, `OtherParties35`, `OtherParties37`, `
 Not checked because the text names one element only ('either NetDistributionRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed
 
 Types: `CorporateActionRate120`, `CorporateActionRate131`, `CorporateActionRate141`, `Rate41`, `Rate45`, `Rate51`
-
-## NettDividendRate1Rule (6)
-
-> If NetDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 566 NVR C4 ).
-
-Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of NetDividendRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
-
-Types: `CorporateActionRate101`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate98`
 
 ## OptionTypeRule (6)
 
@@ -2135,14 +1967,6 @@ Not checked because checkable (at most one occurrence of NetDividendRate is Amou
 
 Types: `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails7`
 
-## NettDividendRate1Rule (4)
-
-> NetDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 566 NVR C4 ).
-
-Not checked because checkable (the RateType/Code values of NetDividendRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `CorporateActionRate70`, `CorporateActionRate74`, `CorporateActionRate82`, `CorporateActionRate85`
-
 ## OptionNumber1Rule (4)
 
 > For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
@@ -2222,22 +2046,6 @@ Types: `CorporateActionMovementReversalAdvice002V07`, `CorporateActionMovementRe
 Not checked because the text names PlaceOfSettlementDetails/AccountIdentification, which the type does not have (PlaceOfSettlementDetails is a party identification without AccountIdentification): a defect of the specification; no reading is guessed.
 
 Types: `DeliveringPartiesAndAccount1`, `DeliveringPartiesAndAccount4`, `ReceivingPartiesAndAccount1`, `ReceivingPartiesAndAccount4`
-
-## TaxCreditRate1Rule (4)
-
-> If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8).
-
-Not checked because checkable (the RateType codes of the occurrences of TaxCreditRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
-
-Types: `RateDetails22`, `RateDetails25`, `RateDetails26`, `RateDetails28`
-
-## TaxCreditRate1Rule (4)
-
-> If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C4 ).
-
-Not checked because checkable (the RateType/Code values of the occurrences of TaxCreditRate are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `CorporateActionRate29`, `CorporateActionRate49`, `CorporateActionRate72`, `CorporateActionRate75`
 
 ## TaxCreditRate2Rule (4)
 
@@ -2367,22 +2175,6 @@ Not checked because checkable (a count of at least two occurrences), but the rea
 
 Types: `SwitchOrderConfirmation1`, `SwitchOrderConfirmationAmendmentV01`, `SwitchOrderConfirmationV03`
 
-## NetDistributionRate1Rule (3)
-
-> If NetDistributionRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 566 NVR C4 ).
-
-Not checked because checkable (the RateType/Code values of NetDistributionRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `CorporateActionRate120`, `CorporateActionRate131`, `CorporateActionRate141`
-
-## NetDistributionRate1Rule (3)
-
-> If NetDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 566 NVR C4 ).
-
-Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of NetDistributionRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
-
-Types: `Rate41`, `Rate45`, `Rate51`
-
 ## NetDividendRate1Rule (3)
 
 > If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C9).
@@ -2494,14 +2286,6 @@ Types: `PriceValuation3`, `PriceValuation4`, `PriceValuation5`
 Not checked because whether all the trades of the report were generated from a single settlement session is about how the trades came to be and is not an element; the text does not say which element of a trade identifies its session, nor that it must equal the one in StatusDetails (no meaning is guessed)
 
 Types: `ForeignExchangeTradeBulkStatusNotificationV04`, `ForeignExchangeTradeBulkStatusNotificationV05`, `ForeignExchangeTradeBulkStatusNotificationV06`
-
-## TaxCreditRate1Rule (3)
-
-> If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C9).
-
-Not checked because checkable (the RateType/Code values of TaxCreditRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `RateDetails10`, `RateDetails14`, `RateDetails3`
 
 ## TaxCreditRate2Rule (3)
 
@@ -3062,22 +2846,6 @@ Types: `SwitchOrderCancellationInstructionV02`, `SwitchOrderCancellationRequestV
 Not checked because a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message
 
 Types: `SwitchOrderCancellationRequestV04`, `SwitchOrderCancellationRequestV05`
-
-## TaxCreditRate1Rule (2)
-
-> If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C9).
-
-Not checked because checkable (the RateType codes of the occurrences of TaxCreditRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
-
-Types: `CorporateActionRate28`, `CorporateActionRate48`
-
-## TaxCreditRate1Rule (2)
-
-> If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8).
-
-Not checked because checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of TaxCreditRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
-
-Types: `CorporateActionRate69`, `CorporateActionRate77`
 
 ## TaxCreditRate2Rule (2)
 
@@ -4084,14 +3852,6 @@ Types: `CorporateActionRate5`
 > If TaxCreditRate is repeated, then: - TaxCreditRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C3 and C4).
 
 Not checked because checkable (the RateType codes of the occurrences of TaxCreditRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
-
-Types: `CorporateActionRate4`
-
-## TaxRelatedRateRule (1)
-
-> If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 566 NVR C3 and C4).
-
-Not checked because checkable (the RateType codes of the occurrences of TaxRelatedRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
 
 Types: `CorporateActionRate4`
 

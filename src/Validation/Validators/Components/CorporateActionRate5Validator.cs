@@ -66,8 +66,14 @@ public partial class CorporateActionRate5Validator : AbstractValidator<ICorporat
         // NetDividendRateRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names NettDividendRate, which is not an element of the type (it has NetDividendRate): a defect of the specification's text; which element is meant is not said, so no meaning is guessed
         //   If NettDividendRate is repeated, then: - NettDividendRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C8 and C9).
 
-        // TaxRelatedRateRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the codes at RateType/Code are all different in the occurrences of TaxRelatedRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
-        //   If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 564 NVR C9).
+        // ── TaxRelatedRateRule ── TaxRelatedRate[*].RateType.Code are all different
+        // If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 564 NVR C9).
+        // (the rule is read from the prose (translations/TaxRelatedRateRule.10a317e2.json); each repeat names its row and the row it repeats)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var repeat in RuleOps.Repeated((x?.TaxRelatedRate ?? []).Select((i3, n) => ("TaxRelatedRate[" + n + "].RateType.Code", (object?)new object?[] { (i3?.RateType as BeneficialStrategies.Iso20022.Choices.RateType11Choice.ICode) }.FirstOrDefault()))))
+                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate5: If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 564 NVR C9). (TaxRelatedRateRule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "TaxRelatedRateRule" });
+        });
 
         AddHandWrittenRules();
     }

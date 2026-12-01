@@ -426,6 +426,20 @@ class TranslationTests(unittest.TestCase):
         e = g.section("x", "IA", ("AND", [("SameInAll", "/Coll[*]/X", None)]))
         self.assertEqual(e, "RuleOps.AllSame((x?.Coll ?? []).Select(i1 => i1?.X))")
 
+    def test_all_different_over_the_items_of_a_collection(self):
+        g = gv.Gen(FakeModel())
+        e = g.section("x", "IA", ("AND", [("AllDifferent", "/Coll[*]/X", None)]))
+        self.assertEqual(e, "RuleOps.AllDifferent((x?.Coll ?? []).Select(i1 => i1?.X))")
+
+    def test_all_different_names_the_row_of_each_occurrence(self):
+        g = gv.Gen(FakeModel())
+        e = g.rows_of("x", "IA", "/Coll[*]/X")
+        self.assertIn('"Coll[" + n + "].X"', e)
+        self.assertIn("(x?.Coll ?? []).Select((i1, n) =>", e)
+
+    def test_all_different_names_no_row_for_a_path_that_is_not_one_collection(self):
+        self.assertIsNone(gv.Gen(FakeModel()).rows_of("x", "IA", "/Name"))
+
 
 class TranslationFilesTests(unittest.TestCase):
     """The files in translations/ are data that a generator run trusts, so they are checked as such."""
@@ -452,7 +466,7 @@ class TranslationFilesTests(unittest.TestCase):
 
     def test_each_reading_uses_only_the_rule_types_the_generator_knows(self):
         known = {"Presence", "Absence", "EqualToValue", "DifferentFromValue", "EqualToNode", "DifferentFromNode", "WithInList",
-                 "NotWithInList", "SameInAll", "CountEquals", "IsBranchOf"}
+                 "NotWithInList", "SameInAll", "AllDifferent", "CountEquals", "IsBranchOf"}
         for f in self.files():
             with open(os.path.join(ri.TRANSLATIONS_DIR, f), encoding="utf-8") as fh:
                 raw = json.load(fh)

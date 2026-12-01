@@ -50,7 +50,7 @@ the consequence). The generator turns it into C# like any other expression, and 
 read from the prose and where.
 
 The vocabulary of a reading is the specification's own (`Presence`, `Absence`, `EqualToValue`, `DifferentFromValue`, `EqualToNode`,
-`DifferentFromNode`, `WithInList`) and three of ours: `SameInAll` (the same value, for example a currency, in all items), `CountEquals`
+`DifferentFromNode`, `WithInList`) and four of ours: `SameInAll` (the same value, for example a currency, in all items), `AllDifferent` (the values at a path, over all the items of a collection, are pairwise different; an absent value is not one), `CountEquals`
 (a number of occurrences) and `IsBranchOf` (an institution is a branch of another, an error only when both carry the same kind of
 identifier and they differ). A rule has `must` (the consequence) and optionally `when` (the condition); `each` names a collection,
 and then `eachWhen` and `must` are read on the same item (so "in each transaction, if A then B" is not read across transactions).

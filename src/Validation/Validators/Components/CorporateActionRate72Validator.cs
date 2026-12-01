@@ -25,8 +25,14 @@ public partial class CorporateActionRate72Validator : AbstractValidator<ICorpora
         RuleFor(x => x.ChargesFees).SetValidator(rateAndAmountFormat39ChoiceValidator!);
         RuleForEach(x => x.TaxCreditRate).SetValidator(taxCreditRateFormat7ChoiceValidator!);
 
-        // TaxCreditRate1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the RateType/Code values of the occurrences of TaxCreditRate are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-        //   If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C4 ).
+        // ── TaxCreditRate1Rule ── TaxCreditRate[*].RateTypeAndAmountAndRateStatus.RateType.Code are all different
+        // If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C4 ).
+        // (the rule is read from the prose (translations/TaxCreditRate1Rule.b83be906.json); each repeat names its row and the row it repeats)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var repeat in RuleOps.Repeated((x?.TaxCreditRate ?? []).Select((i4, n) => ("TaxCreditRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat7Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType37Choice.ICode) }.FirstOrDefault()))))
+                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate72: If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C4 ). (TaxCreditRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "TaxCreditRate1Rule" });
+        });
 
         // TaxCreditRate2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (at most one occurrence of TaxCreditRate has an Amount), but the reading vocabulary has no count of at most one: a follow-up of the area work.
         //   Only a single occurrence of TaxCreditRate/Amount may be present. (MT 566 NVR C3).

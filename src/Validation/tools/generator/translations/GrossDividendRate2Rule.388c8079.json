@@ -1,7 +1,18 @@
 {
  "rule": "GrossDividendRate2Rule",
  "text": "If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C4 ).",
- "reading": "",
- "known_issue": "Checkable (the RateType/Code values of GrossDividendRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
- "rules": []
+ "reading": "the RateTypeAndAmountAndRateStatus/RateType/Code values of the occurrences of GrossDividendRate are all different",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "AllDifferent",
+      "/GrossDividendRate[*]/RateTypeAndAmountAndRateStatus/RateType/Code"
+     ]
+    ]
+   }
+  }
+ ]
 }

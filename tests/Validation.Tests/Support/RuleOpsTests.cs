@@ -63,6 +63,15 @@ public class RuleOpsTests
     }
 
     [Fact]
+    public void ValuesThatArePresentAreAllDifferent_AndAbsentOnesDoNotCount()
+    {
+        Assert.True(RuleOps.AllDifferent(new object?[] { "A", null, "B", null }));
+        Assert.False(RuleOps.AllDifferent(new object?[] { "A", "B", "A" }));
+        Assert.True(RuleOps.AllDifferent(new object?[] { }));
+        Assert.True(RuleOps.AllDifferent(new object?[] { "A" }));
+    }
+
+    [Fact]
     public void Substring_IsOneBased_AndStopsAtTheEnd()
     {
         Assert.Equal("pacs.003", RuleOps.Substring("pacs.003.001.10", 1, 8));
