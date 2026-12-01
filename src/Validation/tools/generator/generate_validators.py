@@ -726,6 +726,24 @@ def emit_type(g, e, report):
                 continue
             report["prose_only"].append(f"{name}.{cname}")
             why = "the specification gives the rule in prose only"
+        if rules is None and tr is not None and tr.get("check"):
+            # a reading that names a check written in C# (CoexistenceChecks), for a rule that is the same on many types and walks the object: the
+            # translation says which check, what it leaves out ("except") and which state of the validation turns it on ("state"), as a rule written by hand reads it
+            state = tr.get("state")
+            args = "".join(f', "{p}"' for p in tr.get("except", []))
+            report["translated_rules"].append(f"{name}.{cname}")
+            rule_lines.append(f"// ── {cname} ── {tr.get('reading') or tr['check']}")
+            rule_lines.append(f"// {prose}")
+            rule_lines.append(f"// (the rule is read from the prose (translations/{tr['file']}), and checked by CoexistenceChecks.{tr['check']}, which names each field it refuses)")
+            rule_lines.append("RuleFor(x => x).Custom((x, ctx) =>")
+            rule_lines.append("{")
+            if state:
+                rule_lines.append(f"    if (!ctx.Iso().{state}()) return;")
+            rule_lines.append(f"    foreach (var finding in CoexistenceChecks.{tr['check']}(x{args}))")
+            rule_lines.append(f'        ctx.AddFailure(new ValidationFailure(finding.Property, "{name}: {cs_str(prose)} ({cname}). " + finding.Property + ": " + finding.Detail + ".") {{ ErrorCode = "{cname}" }});')
+            rule_lines.append("});")
+            rule_lines.append("")
+            continue
         if rules is None and tr is not None and tr.get("rules"):
             # written once from the prose, reviewed, and kept in translations/ (see the README)
             first_error = None

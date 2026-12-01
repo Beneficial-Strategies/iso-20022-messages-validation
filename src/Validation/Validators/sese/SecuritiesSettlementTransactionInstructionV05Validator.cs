@@ -142,8 +142,15 @@ public partial class SecuritiesSettlementTransactionInstructionV05Validator : Ab
         // CoexistenceAmountRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
 
-        // CoexistenceCharacterSetXRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
+        // ── CoexistenceCharacterSetXRule ── during the coexistence with ISO 15022, every text field of the message uses only characters of the ISO 15022 character set X (the set the text means: it lists no digits and no space; ruling on issue 94)
+        // During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
+        // (the rule is read from the prose (translations/CoexistenceCharacterSetXRule.792b2c94.json), and checked by CoexistenceChecks.AllTextFieldsInCharacterSetX, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x))
+                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesSettlementTransactionInstructionV05: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceCharacterSetXRule" });
+        });
 
         // BuyToCoverRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (a Linkage is present when SettlementTransactionCondition has the code BUTC), but the reading vocabulary has no condition that a code is among the items of a collection (the condition is on one item of SettlementParameters/SettlementTransactionCondition among several, and [*] in a condition reads as every item): a follow-up of the area work. That a Linkage carries the reference of the sell instruction is a matter of meaning and is not in the message data.
         //   If SettlementParameters/SettlementTransactionCondition BuyToCover (BUTC) is used, then at least one Linkage must be present with the reference of the sell instruction (may be more than one) to be covered by the concerned buy.

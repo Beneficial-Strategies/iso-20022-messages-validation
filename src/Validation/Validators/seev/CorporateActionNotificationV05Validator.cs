@@ -162,8 +162,15 @@ public partial class CorporateActionNotificationV05Validator : AbstractValidator
         // IssuerAgentGuideline: a guideline of the specification, not a rule to check:
         //   IssuerAgent must be used only in the communication between a CSD and local custodians.
 
-        // CoexistenceCharacterSetXRule: a known issue (docs/KnownRuleChallenges.md), not checked: applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message): not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, characters used in all text fields (except for CorporateActionDetails/CorporateActionAdditionalInformation/URLAddress) must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
+        // ── CoexistenceCharacterSetXRule ── as the plain rule, except CorporateActionDetails/CorporateActionAdditionalInformation/URLAddress (the path exists in some versions of the message only)
+        // During ISO 15022 – 20022 coexistence, characters used in all text fields (except for CorporateActionDetails/CorporateActionAdditionalInformation/URLAddress) must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
+        // (the rule is read from the prose (translations/CoexistenceCharacterSetXRule.4f1def87.json), and checked by CoexistenceChecks.AllTextFieldsInCharacterSetX, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x, "CorporateActionDetails/CorporateActionAdditionalInformation/URLAddress"))
+                ctx.AddFailure(new ValidationFailure(finding.Property, "CorporateActionNotificationV05: During ISO 15022 – 20022 coexistence, characters used in all text fields (except for CorporateActionDetails/CorporateActionAdditionalInformation/URLAddress) must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceCharacterSetXRule" });
+        });
 
         // CoexistenceIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.

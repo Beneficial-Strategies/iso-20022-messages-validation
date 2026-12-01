@@ -66,6 +66,9 @@ does not have, so the rule never applies). A file with `known_issue` is a rule t
   type does not have, which is a mistake in the specification's text for that type), the rule stays pending for that type, with
   the reason, and is settled there by hand.
 * A rule that cannot be a reading but can be checked is written in C# (next section; a file with `"hand": "why"` says so).
+* A rule that is the same on many types and walks the whole object is a **named check**: the file has `"check": "<method of CoexistenceChecks>"`, optionally
+  `"state": "<delegate of IsoValidationContext that must say so>"` and `"except": [paths the check leaves out]`, and the generator emits a rule that runs the
+  check when the state says so and names each field it refuses (`CoexistenceCharacterSetXRule` is the example). It is counted as read from the prose.
 * **A new rule in prose** (a snapshot added a type, or changed a text) is pending. `generate_validators.py ... --scaffold DIR` writes
   one stub per such rule into `DIR`, already named as the generator looks for it: the exact text, the first type that has it (and
   `also_in`), that type's members with their cardinalities, and an empty `rules`. To settle it: write `reading` and `rules` (or
