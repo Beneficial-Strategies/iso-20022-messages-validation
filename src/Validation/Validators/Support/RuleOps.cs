@@ -34,6 +34,37 @@ internal static class RuleOps
     internal static bool AllSame(IEnumerable<object?> values) =>
         values.Where(v => v is not null).Select(v => v!.ToString()).Distinct().Count() <= 1;
 
+    /// <summary>The values that are there are all different from each other (an absent value is not one, and is not a repeat of another absent one).</summary>
+    internal static bool AllDifferent(IEnumerable<object?> values)
+    {
+        var seen = new HashSet<string?>(StringComparer.Ordinal);
+        foreach (var v in values)
+        {
+            if (v is not null && !seen.Add(Key(v))) return false;
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// The rows whose value repeats that of an earlier row: where it is, the row it repeats, and the value when it is a code (a code is not private; any other value is not
+    /// named). An absent value is not a repeat.
+    /// </summary>
+    internal static IEnumerable<(string Property, string Of, string? Code)> Repeated(IEnumerable<(string Property, object? Value)> rows)
+    {
+        var first = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (property, value) in rows)
+        {
+            if (value is null) continue;
+            var held = value.GetType().GetProperty("Value")?.GetValue(value) ?? value;
+            var key = held.ToString() ?? string.Empty;
+            if (first.TryGetValue(key, out var of)) yield return (property, of, held is Enum ? key : null);
+            else first[key] = property;
+        }
+    }
+
+    // A variant of a choice (the Code of a rate type) is compared by the value it holds, not by the object.
+    private static string? Key(object v) => (v.GetType().GetProperty("Value")?.GetValue(v) ?? v).ToString();
+
     /// <summary>
     /// Whether a financial institution is a branch of another: it is not, only when the two carry the same kind of identifier and the
     /// identifiers differ (a BIC is compared by its first eight characters, its institution; a branch is the rest). With no kind in

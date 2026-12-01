@@ -44,14 +44,32 @@ public partial class RateDetails26Validator : AbstractValidator<IRateDetails26>
         RuleFor(x => x.TaxReclaimRate).SetValidator(rateFormat3ChoiceValidator!);
         RuleFor(x => x.EqualisationRate).SetValidator(rateAndAmountFormat42ChoiceValidator!);
 
-        // NetDividendRate1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the RateType/Code values of NetDividendRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-        //   If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 564 NVR C8).
+        // ── NetDividendRate1Rule ── NetDividendRate[*].RateTypeAndAmountAndRateStatus.RateType.Code are all different
+        // If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 564 NVR C8).
+        // (the rule is read from the prose (translations/NetDividendRate1Rule.05106724.json); each repeat names its row and the row it repeats)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var repeat in RuleOps.Repeated((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat22Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType39Choice.ICode) }.FirstOrDefault()))))
+                ctx.AddFailure(new ValidationFailure(repeat.Property, "RateDetails26: If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 564 NVR C8). (NetDividendRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "NetDividendRate1Rule" });
+        });
 
-        // TaxCreditRate1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the RateType codes of the occurrences of TaxCreditRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
-        //   If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8).
+        // ── TaxCreditRate1Rule ── TaxCreditRate[*].RateTypeAndAmountAndRateStatus.RateType.Code are all different
+        // If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8).
+        // (the rule is read from the prose (translations/TaxCreditRate1Rule.0199aca1.json); each repeat names its row and the row it repeats)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var repeat in RuleOps.Repeated((x?.TaxCreditRate ?? []).Select((i4, n) => ("TaxCreditRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat8Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType37Choice.ICode) }.FirstOrDefault()))))
+                ctx.AddFailure(new ValidationFailure(repeat.Property, "RateDetails26: If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8). (TaxCreditRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "TaxCreditRate1Rule" });
+        });
 
-        // GrossDividendRate2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the RateType codes of the occurrences of GrossDividendRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
-        //   If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8).
+        // ── GrossDividendRate2Rule ── GrossDividendRate[*].RateTypeAndAmountAndRateStatus.RateType.Code are all different
+        // If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8).
+        // (the rule is read from the prose (translations/GrossDividendRate2Rule.5ac2b318.json); each repeat names its row and the row it repeats)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var repeat in RuleOps.Repeated((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat20Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType38Choice.ICode) }.FirstOrDefault()))))
+                ctx.AddFailure(new ValidationFailure(repeat.Property, "RateDetails26: If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8). (GrossDividendRate2Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "GrossDividendRate2Rule" });
+        });
 
         // GrossDividendRate3Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
         //   Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7).

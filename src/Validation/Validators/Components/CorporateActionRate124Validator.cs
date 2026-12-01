@@ -43,8 +43,14 @@ public partial class CorporateActionRate124Validator : AbstractValidator<ICorpor
         // GrossDistributionRate3Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (at most one occurrence of GrossDistributionRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
         //   Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus or GrossDistributionRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).
 
-        // NetDistributionRate1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the RateType codes of the occurrences of NetDistributionRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
-        //   If NetDistributionRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 564 NVR C8).
+        // ── NetDistributionRate1Rule ── NetDistributionRate[*].RateTypeAndAmountAndRateStatus.RateType.Code are all different
+        // If NetDistributionRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 564 NVR C8).
+        // (the rule is read from the prose (translations/NetDistributionRate1Rule.60cdca2c.json); each repeat names its row and the row it repeats)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var repeat in RuleOps.Repeated((x?.NetDistributionRate ?? []).Select((i4, n) => ("NetDistributionRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat38Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType77Choice.ICode) }.FirstOrDefault()))))
+                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate124: If NetDistributionRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 564 NVR C8). (NetDistributionRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "NetDistributionRate1Rule" });
+        });
 
         // NetDistributionRate2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (at most one occurrence of NetDistributionRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
         //   Only a single occurrence of either NetDistributionRate/Amount or NetDistributionRate/AmountAndRateStatus or NetDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7).
@@ -56,14 +62,26 @@ public partial class CorporateActionRate124Validator : AbstractValidator<ICorpor
             .WithName("SecondLevelTax3Rule")
             .WithMessage("CorporateActionRate124: If at least one occurrence of SecondLevelTax is present, then at least one occurrence of WithholdingTaxRate must be present. (MT 564 NVR C19). (SecondLevelTax3Rule).");
 
-        // WithholdingTaxRate1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the RateType/Code values of WithholdingTaxRate/RateTypeAndRate are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-        //   If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 564 NVR C8).
+        // ── WithholdingTaxRate1Rule ── WithholdingTaxRate[*].RateTypeAndRate.RateType.Code are all different
+        // If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 564 NVR C8).
+        // (the rule is read from the prose (translations/WithholdingTaxRate1Rule.308aa06d.json); each repeat names its row and the row it repeats)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var repeat in RuleOps.Repeated((x?.WithholdingTaxRate ?? []).Select((i4, n) => ("WithholdingTaxRate[" + n + "].RateTypeAndRate.RateType.Code", (object?)new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat56Choice.IRateTypeAndRate)?.Value?.RateType as BeneficialStrategies.Iso20022.Choices.RateType42Choice.ICode) }.FirstOrDefault()))))
+                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate124: If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 564 NVR C8). (WithholdingTaxRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "WithholdingTaxRate1Rule" });
+        });
 
         // WithholdingTaxRate2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
         //   Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7).
 
-        // SecondLevelTax1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the RateType codes of the occurrences of SecondLevelTax all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
-        //   If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 564 NVR C8).
+        // ── SecondLevelTax1Rule ── SecondLevelTax[*].RateTypeAndRate.RateType.Code are all different
+        // If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 564 NVR C8).
+        // (the rule is read from the prose (translations/SecondLevelTax1Rule.4d68dbd3.json); each repeat names its row and the row it repeats)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var repeat in RuleOps.Repeated((x?.SecondLevelTax ?? []).Select((i4, n) => ("SecondLevelTax[" + n + "].RateTypeAndRate.RateType.Code", (object?)new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat56Choice.IRateTypeAndRate)?.Value?.RateType as BeneficialStrategies.Iso20022.Choices.RateType42Choice.ICode) }.FirstOrDefault()))))
+                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate124: If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 564 NVR C8). (SecondLevelTax1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "SecondLevelTax1Rule" });
+        });
 
         // SecondLevelTax2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
         //   Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).

@@ -35,7 +35,7 @@ AGG = re.compile(r"^(sum of|number (?:of )?occurrences (?:of )?) ?(/?[\w/\[\]\*@
 SUB = re.compile(r"^substring\(")
 SUBSTRING = re.compile(r"^substring\((.+),\s*(\d+),\s*(\d+)\)$")
 NUMS = ["0", "1", "2", "3", "4", "5"]
-SUPPORTED = {"Presence", "Absence", "EqualToValue", "DifferentFromValue", "EqualToNode", "DifferentFromNode", "SameInAll", "CountEquals"}
+SUPPORTED = {"Presence", "Absence", "EqualToValue", "DifferentFromValue", "EqualToNode", "DifferentFromNode", "SameInAll", "AllDifferent", "CountEquals"}
 
 
 class Skip(Exception):
@@ -232,6 +232,10 @@ def evaluate(rule, tree, graph, root):
         if op == "SameInAll":
             vals = values_of(node, tname, left) + (values_of(node, tname, right) if right else [])
             return len({text(v) for v in vals if text(v) is not None}) <= 1
+        if op == "AllDifferent":
+            vals = [text(v) for v in values_of(node, tname, left) + (values_of(node, tname, right) if right else [])]
+            vals = [v for v in vals if v is not None]
+            return len(set(vals)) == len(vals)
         raise Skip(f"operator {op}")
 
     def section(node, tname, sec):
@@ -327,7 +331,7 @@ def atoms(rule, graph, root):
                 elif op in ("EqualToValue", "DifferentFromValue"):
                     add(full(left), lit=right)
                 else:
-                    cmp = op in ("EqualToNode", "DifferentFromNode", "SameInAll")
+                    cmp = op in ("EqualToNode", "DifferentFromNode", "SameInAll", "AllDifferent")
                     add(full(left), compared=cmp)
                     if right and cmp:
                         add(full(right), compared=True)

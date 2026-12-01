@@ -29,8 +29,14 @@ public partial class CorporateActionRate69Validator : AbstractValidator<ICorpora
         RuleForEach(x => x.TaxCreditRate).SetValidator(taxCreditRateFormat8ChoiceValidator!);
         RuleFor(x => x.FinancialTransactionTaxRate).SetValidator(rateFormat3ChoiceValidator!);
 
-        // TaxCreditRate1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the codes at RateTypeAndAmountAndRateStatus/RateType/Code are all different in the occurrences of TaxCreditRate), but the reading vocabulary has no uniqueness over the occurrences of a collection: a follow-up of the area work.
-        //   If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8).
+        // ── TaxCreditRate1Rule ── TaxCreditRate[*].RateTypeAndAmountAndRateStatus.RateType.Code are all different
+        // If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8).
+        // (the rule is read from the prose (translations/TaxCreditRate1Rule.a34b1be2.json); each repeat names its row and the row it repeats)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var repeat in RuleOps.Repeated((x?.TaxCreditRate ?? []).Select((i4, n) => ("TaxCreditRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat8Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType37Choice.ICode) }.FirstOrDefault()))))
+                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate69: If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8). (TaxCreditRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "TaxCreditRate1Rule" });
+        });
 
         // TaxCreditRate2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (at most one occurrence of TaxCreditRate is Amount or NotSpecifiedRate; the occurrences of the other alternatives are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
         //   Only a single occurrence of either TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C7).

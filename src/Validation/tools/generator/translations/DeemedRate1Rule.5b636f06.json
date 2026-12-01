@@ -1,7 +1,19 @@
 {
  "rule": "DeemedRate1Rule",
  "text": "If DeemedRate is repeated, then DeemedRate/RateTypeAndAmountAndRateStatus/RateType/Code values and DeemedRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of DeemedRate. (MT 564 NVR C8).",
- "reading": "",
- "known_issue": "Checkable (the RateType codes of the occurrences of DeemedRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
- "rules": []
+ "reading": "the RateType codes of all the occurrences of DeemedRate (of either alternative) are all different",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "AllDifferent",
+      "/DeemedRate[*]/RateTypeAndAmountAndRateStatus/RateType/Code",
+      "/DeemedRate[*]/RateTypeAndRate/RateType/Code"
+     ]
+    ]
+   }
+  }
+ ]
 }

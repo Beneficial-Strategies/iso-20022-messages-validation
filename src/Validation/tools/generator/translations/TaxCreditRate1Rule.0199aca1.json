@@ -1,7 +1,18 @@
 {
  "rule": "TaxCreditRate1Rule",
  "text": "If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8).",
- "reading": "",
- "known_issue": "Checkable (the RateType codes of the occurrences of TaxCreditRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
- "rules": []
+ "reading": "the RateTypeAndAmountAndRateStatus/RateType/Code values of the occurrences of TaxCreditRate are all different",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "AllDifferent",
+      "/TaxCreditRate[*]/RateTypeAndAmountAndRateStatus/RateType/Code"
+     ]
+    ]
+   }
+  }
+ ]
 }

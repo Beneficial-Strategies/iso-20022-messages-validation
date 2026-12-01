@@ -52,8 +52,14 @@ public partial class CorporateActionRate4Validator : AbstractValidator<ICorporat
         // NetDividendRateRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (NetDividendRate/RateTypeAndAmountAndRateStatus is present and the RateType/Code values of the occurrences are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
         //   If NettDividendRate is repeated, then: - NettDividendRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 566 NVR C3 and C4).
 
-        // TaxRelatedRateRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the RateType codes of the occurrences of TaxRelatedRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
-        //   If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 566 NVR C3 and C4).
+        // ── TaxRelatedRateRule ── TaxRelatedRate[*].RateType.Code are all different
+        // If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 566 NVR C3 and C4).
+        // (the rule is read from the prose (translations/TaxRelatedRateRule.c547c2e8.json); each repeat names its row and the row it repeats)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var repeat in RuleOps.Repeated((x?.TaxRelatedRate ?? []).Select((i3, n) => ("TaxRelatedRate[" + n + "].RateType.Code", (object?)new object?[] { (i3?.RateType as BeneficialStrategies.Iso20022.Choices.RateType11Choice.ICode) }.FirstOrDefault()))))
+                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate4: If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 566 NVR C3 and C4). (TaxRelatedRateRule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "TaxRelatedRateRule" });
+        });
 
         AddHandWrittenRules();
     }
