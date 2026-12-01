@@ -28,10 +28,10 @@ and every component and choice they reach: **21,734 types**. The rest of the sta
 |---|---:|
 | **Rules of the specification** (guidelines excluded) | **15,341** |
 | Implemented, from the specification's expression | 7,380 |
-| Implemented, read from the specification's prose (`translations/`) | 2,086 |
+| Implemented, read from the specification's prose (`translations/`) | 2,089 |
 | Implemented, written by hand (`<Type>Validator.Rules.cs`) | 2 |
-| **Implemented** | **9,468 (61.7%)** |
-| Not checkable on the message: the known issues of this file | 5,873 (38.3%) |
+| **Implemented** | **9,471 (61.7%)** |
+| Not checkable on the message: the known issues of this file | 5,870 (38.3%) |
 | Still to do | 0 |
 | | |
 | Guidelines, credited to the UI layer | 1,768 |
@@ -43,12 +43,12 @@ script says 50.6% are implemented so far.
 
 ## The sentence for the release
 
-> Of the **15,341** rules specified in the standard for payments, cash management, ATM, card, collateral, trade services, securities clearing, reference data, foreign exchange, account management, authorities and administration (acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv), **5,873** cannot easily be implemented because of
+> Of the **15,341** rules specified in the standard for payments, cash management, ATM, card, collateral, trade services, securities clearing, reference data, foreign exchange, account management, authorities and administration (acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv), **5,870** cannot easily be implemented because of
 > interpretive or derivative challenges. This represents **38.3%** of the rules. The type system enforces a further 48,449 members
 > (the formats, lengths and code sets of the standard), and 1,768 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
 
-The 5,873 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
+The 5,870 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
 
 ## The rule for a known issue
 
@@ -60,7 +60,7 @@ this file, and as a comment in the validator.
 A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 118 of the 120 distinct readings, 3,139 cases, run against the generated validators, none differs), and
 when it is doubtful moved here and relaxed, not kept as an error.
 
-## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (5,873)
+## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (5,870)
 
 | Rule | Where | Why it cannot be checked |
 |---|---:|---|
@@ -112,7 +112,7 @@ Rules whose satisfaction cannot (or cannot completely) be measured on the messag
   (`IsoValidationContext.Iso15022CoexistenceEnabled`, off by default; see `docs/Validators.md`) and are checked when the application turns it on.
   Written so far: `CoexistenceCharacterSetXRule` on the 196 messages that carry it (every text field of the message uses only the characters of the ISO 15022
   character set X; the text lists no digits and no space and has braces that the set does not, so we apply the set it means, on the maintainer's ruling,
-  issue #94, and the code says so), and `Coexistence35to30TextFieldRule` of `AlternatePartyIdentification2` and `SafekeepingPlaceTypeAndText2`. The others (766)
+  issue #94, and the code says so), and `Coexistence35to30TextFieldRule` of five types (`AlternatePartyIdentification2`, `SafekeepingPlaceTypeAndText2` and `3`, `GenericIdentification21`, `SecuritiesCertificate1`; the five `MarketIdentification` types name a path, `MarketIdentification/Description`, that the model does not have). The others (763)
   stay known issues until they are written the same way: `CoexistenceIdentificationRule` (#93, needs a ruling on which fields), the amounts and quantities, the
   other text fields.
 * **Interdependence across occurrences** ("one and only one BalanceType may be ELIG in all occurrences of HoldingBalance",

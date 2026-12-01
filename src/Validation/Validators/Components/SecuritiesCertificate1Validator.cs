@@ -22,8 +22,15 @@ public partial class SecuritiesCertificate1Validator : AbstractValidator<ISecuri
         // CoexistenceIssuerSchemeNameRule: a known issue (docs/KnownRuleChallenges.md), not checked: applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names
         //   During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName.
 
-        // Coexistence35to30TextFieldRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, number must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’.
+        // ── Coexistence35to30TextFieldRule ── during the coexistence with ISO 15022, the number (the member Number; the text writes it in lower case) is at most 30 characters and does not start or end with a slash or contain two consecutive slashes
+        // During ISO 15022 – 20022 coexistence, number must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’.
+        // (the rule is read from the prose (translations/Coexistence35to30TextFieldRule.fdf598f0.json), and checked by CoexistenceChecks.TextFieldsAreValid, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.TextFieldsAreValid(x, 30, "Number"))
+                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesCertificate1: During ISO 15022 – 20022 coexistence, number must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’. (Coexistence35to30TextFieldRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "Coexistence35to30TextFieldRule" });
+        });
 
         AddHandWrittenRules();
     }

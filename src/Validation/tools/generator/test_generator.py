@@ -366,6 +366,12 @@ class TranslationTests(unittest.TestCase):
         self.assertIn('ErrorCode = "ProseRule"', code)
         self.assertIn("finding.Property", code)  # the failure is on the property that holds the offending value
 
+    def test_the_arguments_of_a_named_check_are_written_as_numbers_and_names(self):
+        translation = {"rule": "ProseRule", "text": self.PROSE, "reading": "r", "check": "TextFieldsAreValid", "args": [30, "Name"], "rules": []}
+        report, code = self.emit(translation)
+        self.assertEqual(report["pending"], [])
+        self.assertIn('CoexistenceChecks.TextFieldsAreValid(x, 30, "Name")', code)
+
     def test_a_translation_that_does_not_fit_the_type_leaves_the_rule_pending(self):
         report, code = self.emit(self.translation("/Nope/X"))
         self.assertEqual(report["pending"], ["E.ProseRule"])

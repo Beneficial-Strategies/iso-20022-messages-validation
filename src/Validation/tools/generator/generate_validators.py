@@ -730,7 +730,8 @@ def emit_type(g, e, report):
             # a reading that names a check written in C# (CoexistenceChecks), for a rule that is the same on many types and walks the object: the
             # translation says which check, what it leaves out ("except") and which state of the validation turns it on ("state"), as a rule written by hand reads it
             state = tr.get("state")
-            args = "".join(f', "{p}"' for p in tr.get("except", []))
+            # the arguments of the check after the object: numbers and names, written as they are (a number) or quoted (a name); "except" is a list of names
+            args = "".join(f", {a}" if isinstance(a, int) else f', "{a}"' for a in tr.get("args", []) + tr.get("except", []))
             report["translated_rules"].append(f"{name}.{cname}")
             rule_lines.append(f"// ── {cname} ── {tr.get('reading') or tr['check']}")
             rule_lines.append(f"// {prose}")
