@@ -83,7 +83,7 @@ def accounting(m, g, entities):
     """what the generator does with each rule of these types (the same run as a real generation, nothing written)"""
     gv.RULES_DIRS = [gv.VAL]
     report = {k: [] for k in ("no_interface", "mismatch", "prose_only", "guidelines", "unsupported", "pending", "known_issues",
-                              "generated_rules", "translated_rules", "generated_types", "reused_hand_validators")}
+                              "generated_rules", "translated_rules", "generated_types", "reused_hand_validators", "hand_rules")}
     for e in entities:
         gv.emit_type(g, e, report) if not m.is_choice("I" + e["name"]) else None
     return report
@@ -124,13 +124,14 @@ def main():
     rules = sum(v for k, v in inst.items() if k != "guideline")
     done = inst["expression"] + inst["translated"]
     if acct is not None:
-        rules = len(acct["generated_rules"]) + len(acct["translated_rules"]) + len(acct["known_issues"]) + len(acct["pending"])
-        done = len(acct["generated_rules"]) + len(acct["translated_rules"])
+        rules = len(acct["generated_rules"]) + len(acct["translated_rules"]) + len(acct["hand_rules"]) + len(acct["known_issues"]) + len(acct["pending"])
+        done = len(acct["generated_rules"]) + len(acct["translated_rules"]) + len(acct["hand_rules"])
         out_scope = {
             "rules": rules,
             "implemented": done,
             "implemented_from_the_specifications_expression": len(acct["generated_rules"]),
             "implemented_read_from_prose": len(acct["translated_rules"]),
+            "implemented_written_by_hand": len(acct["hand_rules"]),
             "known_issues_not_checkable": len(acct["known_issues"]),
             "pending_still_to_do": len(acct["pending"]),
             "guidelines": inst["guideline"],
@@ -143,6 +144,7 @@ def main():
             print(f"  implemented:                              {done:6,}  ({out_scope['percent_implemented']}%)")
             print(f"    from the specification's expression:    {len(acct['generated_rules']):6,}")
             print(f"    read from the specification's prose:    {len(acct['translated_rules']):6,}")
+            print(f"    written by hand (<Type>Validator.Rules.cs): {len(acct['hand_rules']):2,}")
             print(f"  known issues (cannot be checked on the message, kept in docs/KnownRuleChallenges.md): {len(acct['known_issues']):,}")
             print(f"  still to do:                              {len(acct['pending']):6,}")
             print(f"the members of the {structure['types']:,} types: {structure['members']:,}")

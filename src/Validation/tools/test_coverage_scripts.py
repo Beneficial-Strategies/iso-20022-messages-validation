@@ -95,6 +95,11 @@ class FixtureTests(unittest.TestCase):
         write(os.path.join(self.v, "Components", "Foo1Validator.cs"), "public partial class Foo1Validator : AbstractValidator<IFoo1> { }\n")
         self.assertEqual(self.build("--strict").returncode, 0)
 
+    def test_the_rules_written_by_hand_are_not_a_validator_of_their_own(self):
+        write(os.path.join(self.v, "Components", "Foo1Validator.cs"), "public partial class Foo1Validator : AbstractValidator<IFoo1> { }\n")
+        write(os.path.join(self.v, "Components", "Foo1Validator.Rules.cs"), "public partial class Foo1Validator { partial void AddHandWrittenRules() { } }\n")
+        self.assertEqual(self.build("--strict").returncode, 0)
+
     def test_a_validator_whose_base_class_is_written_with_its_namespace_is_found(self):
         write(os.path.join(self.v, "Codesets", "QuxCodeValidator.cs"),
               "public class QuxCodeValidator : Some.Name.Space.ExternalCodesetAbstractValidator<Some.Name.Space.QuxCode> { }\n")

@@ -2,6 +2,6 @@
  "rule": "Coexistence35to30TextFieldRule",
  "text": "During ISO 15022 – 20022 coexistence, Identification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.",
  "reading": "",
- "known_issue": "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)",
- "rules": []
+ "rules": [],
+ "hand": "Identification of SafekeepingPlaceTypeAndText2: checked when the coexistence is in force (IsoValidationContext.Iso15022CoexistenceEnabled)"
 }

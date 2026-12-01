@@ -647,6 +647,7 @@ def emit_type(g, e, report):
         nonlocal needs_hand
         needs_hand = True
         if f'WithName("{cname}")' in hand_text:
+            report.setdefault("hand_rules", []).append(f"{name}.{cname}")
             rule_lines.append(f"// {cname}: implemented by hand in {name}Validator.Rules.cs ({why}).")
         else:
             report["pending"].append(f"{name}.{cname}")
@@ -1103,7 +1104,7 @@ def main():
     else:
         roots = [find_type(model.idx, t) for t in args.type]
     g = Gen(model)
-    report = {k: [] for k in ("no_interface", "mismatch", "prose_only", "guidelines", "unsupported", "pending", "known_issues", "generated_rules", "translated_rules", "generated_types", "reused_hand_validators")}
+    report = {k: [] for k in ("no_interface", "mismatch", "prose_only", "guidelines", "unsupported", "pending", "known_issues", "generated_rules", "translated_rules", "generated_types", "reused_hand_validators", "hand_rules")}
     seen, st = set(roots), list(roots)
     order = []
     while st:
@@ -1171,6 +1172,9 @@ def main():
         # the rules that cannot be checked on the message, in one place that can be read without opening a validator (a later batch adds to it)
         kf = os.path.join(outdir, "known-issues.json")
         issues = json.load(open(kf, encoding="utf-8")) if os.path.exists(kf) else {}
+        # a type generated in this run replaces what was listed for it: a rule that is no longer a known issue (it was written by hand, or read) leaves the list
+        regenerated = set(report.get("generated_types", []))
+        issues = {k: v for k, v in issues.items() if k.split(".", 1)[0] not in regenerated}
         issues.update(report.get("known_issue_details", {}))
         issues = dict(sorted(issues.items()))
         jtext = json.dumps(issues, indent=1) + "\n"
