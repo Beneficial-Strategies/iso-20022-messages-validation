@@ -23,8 +23,15 @@ public partial class CorporateActionGeneralInformation9Validator : AbstractValid
         // EventTypeRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: the codes OTHR and CHAN must be used only when no other code is appropriate, and REDM only when the issuer decides the redemption; whether another code is appropriate, and who decides, is not in the message data
         //   EventType/Code OTHR must only be used in case no other corporate action event code is appropriate. EventType/Code CHAN must only be used in case no other corporate action event code is appropriate and only for an event which relates to a change. EventType/Code REDM must only be used when the redemption is decided by the issuer and not by the securities holders.
 
-        // CoexistenceIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+        // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
+        // During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+        // (the rule is read from the prose (translations/CoexistenceIdentificationRule.3ea2c265.json), and checked by CoexistenceChecks.ReferenceFieldsAreValid, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
+                ctx.AddFailure(new ValidationFailure(finding.Property, "CorporateActionGeneralInformation9: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+        });
 
         AddHandWrittenRules();
     }
