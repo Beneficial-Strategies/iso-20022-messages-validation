@@ -45,7 +45,7 @@ public partial class CorporateActionRate46Validator : AbstractValidator<ICorpora
         // (the rule is read from the prose (translations/GrossDividendRate2Rule.388c8079.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat10Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType22Choice.ICode) }.FirstOrDefault()))))
+            foreach (var repeat in RuleOps.Repeated((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat10Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType22Choice.ICode) }.FirstOrDefault())))))
                 ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate46: If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C4 ). (GrossDividendRate2Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "GrossDividendRate2Rule" });
         });
 
@@ -54,12 +54,18 @@ public partial class CorporateActionRate46Validator : AbstractValidator<ICorpora
         // (the rule is read from the prose (translations/TaxRelatedRateRule.71d09ad7.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.TaxRelatedRate ?? []).Select((i3, n) => ("TaxRelatedRate[" + n + "].RateType.Code", (object?)new object?[] { (i3?.RateType as BeneficialStrategies.Iso20022.Choices.RateType11Choice.ICode) }.FirstOrDefault()))))
+            foreach (var repeat in RuleOps.Repeated((x?.TaxRelatedRate ?? []).Select((i3, n) => ("TaxRelatedRate[" + n + "].RateType.Code", (object?)(new object?[] { (i3?.RateType as BeneficialStrategies.Iso20022.Choices.RateType11Choice.ICode) }.FirstOrDefault())))))
                 ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate46: If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 566 NVR C4 ). (TaxRelatedRateRule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "TaxRelatedRateRule" });
         });
 
-        // GrossDividendRate3Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (at most one occurrence of GrossDividendRate is Amount; the occurrences of the other alternative are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
-        //   Only a single occurrence of GrossDividendRate/Amount may be present. (MT 566 NVR C3).
+        // ── GrossDividendRate3Rule ── at most one of GrossDividendRate[*].Amount  is there
+        // Only a single occurrence of GrossDividendRate/Amount may be present. (MT 566 NVR C3).
+        // (the rule is read from the prose (translations/GrossDividendRate3Rule.ceb1f49f.json); each occurrence after the first names its row and the first one)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var extra in RuleOps.Surplus((x?.GrossDividendRate ?? []).Select((i2, n) => ("GrossDividendRate[" + n + "].Amount", (object?)(new object?[] { (i2 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat10Choice.IAmount) }.FirstOrDefault()), n))))
+                ctx.AddFailure(new ValidationFailure(extra.Property, "CorporateActionRate46: Only a single occurrence of GrossDividendRate/Amount may be present. (MT 566 NVR C3). (GrossDividendRate3Rule). " + extra.Property + ": more than one occurrence; the first is " + extra.First + ".") { ErrorCode = "GrossDividendRate3Rule" });
+        });
 
         // NettDividendRate1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the RateType codes of the occurrences of NettDividendRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work. The text also names NettDividendRate, which the type spells NetDividendRate.
         //   NettDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 566 NVR C4 ).

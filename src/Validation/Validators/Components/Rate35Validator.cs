@@ -43,7 +43,7 @@ public partial class Rate35Validator : AbstractValidator<IRate35>
         // (the rule is read from the prose (translations/GrossDividendRate2Rule.388c8079.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat37Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType78Choice.ICode) }.FirstOrDefault()))))
+            foreach (var repeat in RuleOps.Repeated((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat37Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType78Choice.ICode) }.FirstOrDefault())))))
                 ctx.AddFailure(new ValidationFailure(repeat.Property, "Rate35: If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C4 ). (GrossDividendRate2Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "GrossDividendRate2Rule" });
         });
 
@@ -52,7 +52,7 @@ public partial class Rate35Validator : AbstractValidator<IRate35>
         // (the rule is read from the prose (translations/NetDividendRate1Rule.8089d318.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat40Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType79Choice.ICode) }.FirstOrDefault()))))
+            foreach (var repeat in RuleOps.Repeated((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat40Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType79Choice.ICode) }.FirstOrDefault())))))
                 ctx.AddFailure(new ValidationFailure(repeat.Property, "Rate35: If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 566 NVR C4 ). (NetDividendRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "NetDividendRate1Rule" });
         });
 
@@ -74,7 +74,7 @@ public partial class Rate35Validator : AbstractValidator<IRate35>
         // (the rule is read from the prose (translations/SecondLevelTax1Rule.63575b55.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.SecondLevelTax ?? []).Select((i4, n) => ("SecondLevelTax[" + n + "].RateTypeAndRate.RateType.Code", (object?)new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat40Choice.IRateTypeAndRate)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType42Choice.ICode) }.FirstOrDefault()))))
+            foreach (var repeat in RuleOps.Repeated((x?.SecondLevelTax ?? []).Select((i4, n) => ("SecondLevelTax[" + n + "].RateTypeAndRate.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat40Choice.IRateTypeAndRate)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType42Choice.ICode) }.FirstOrDefault())))))
                 ctx.AddFailure(new ValidationFailure(repeat.Property, "Rate35: If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 566 NVR C4). (SecondLevelTax1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "SecondLevelTax1Rule" });
         });
 
@@ -86,19 +86,24 @@ public partial class Rate35Validator : AbstractValidator<IRate35>
         // (the rule is read from the prose (translations/WithholdingTaxRate1Rule.96f0b87f.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.WithholdingTaxRate ?? []).Select((i4, n) => ("WithholdingTaxRate[" + n + "].RateTypeAndRate.RateType.Code", (object?)new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat40Choice.IRateTypeAndRate)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType42Choice.ICode) }.FirstOrDefault()))))
+            foreach (var repeat in RuleOps.Repeated((x?.WithholdingTaxRate ?? []).Select((i4, n) => ("WithholdingTaxRate[" + n + "].RateTypeAndRate.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat40Choice.IRateTypeAndRate)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType42Choice.ICode) }.FirstOrDefault())))))
                 ctx.AddFailure(new ValidationFailure(repeat.Property, "Rate35: If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 566 NVR C4). (WithholdingTaxRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "WithholdingTaxRate1Rule" });
         });
 
-        // WithholdingTaxRate2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (at most one occurrence of WithholdingTaxRate is Amount, Rate or NotSpecifiedRate; the occurrences of the other alternatives are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
-        //   Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3).
+        // ── WithholdingTaxRate2Rule ── at most one of WithholdingTaxRate[*].Amount /WithholdingTaxRate[*]/Rate,/WithholdingTaxRate[*]/NotSpecifiedRate is there
+        // Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3).
+        // (the rule is read from the prose (translations/WithholdingTaxRate2Rule.3eac38b4.json))
+        RuleFor(x => x)
+            .Must(x => RuleOps.AtMostOne((x?.WithholdingTaxRate ?? []).Select((i1, n) => ("WithholdingTaxRate[" + n + "].Amount", (object?)(new object?[] { (i1 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat40Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.WithholdingTaxRate ?? []).Select((i2, n) => ("WithholdingTaxRate[" + n + "].Rate", (object?)(new object?[] { (i2 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat40Choice.IRate) }.FirstOrDefault()), n)))))
+            .WithName("WithholdingTaxRate2Rule")
+            .WithMessage("Rate35: Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3). (WithholdingTaxRate2Rule).");
 
         // ── DeemedRate1Rule ── DeemedRate[*].RateTypeAndAmountAndRateStatus.RateType.Code are all different
         // If DeemedRate is repeated, then DeemedRate/RateTypeAndAmountAndRateStatus/RateType/Code values and DeemedRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of DeemedRate. (MT 566 NVR C4).
         // (the rule is read from the prose (translations/DeemedRate1Rule.5c8b6786.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.DeemedRate ?? []).Select((i7, n) => ("DeemedRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)new object?[] { ((i7 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat52Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.DeemedRateType1Choice.ICode) }.FirstOrDefault())).Concat((x?.DeemedRate ?? []).Select((i8, n) => ("DeemedRate[" + n + "].RateTypeAndRate.RateType.Code", (object?)new object?[] { ((i8 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat52Choice.IRateTypeAndRate)?.RateType as BeneficialStrategies.Iso20022.Choices.DeemedRateType1Choice.ICode) }.FirstOrDefault())))))
+            foreach (var repeat in RuleOps.Repeated((x?.DeemedRate ?? []).Select((i7, n) => ("DeemedRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i7 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat52Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.DeemedRateType1Choice.ICode) }.FirstOrDefault()))).Concat((x?.DeemedRate ?? []).Select((i8, n) => ("DeemedRate[" + n + "].RateTypeAndRate.RateType.Code", (object?)(new object?[] { ((i8 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat52Choice.IRateTypeAndRate)?.RateType as BeneficialStrategies.Iso20022.Choices.DeemedRateType1Choice.ICode) }.FirstOrDefault()))))))
                 ctx.AddFailure(new ValidationFailure(repeat.Property, "Rate35: If DeemedRate is repeated, then DeemedRate/RateTypeAndAmountAndRateStatus/RateType/Code values and DeemedRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of DeemedRate. (MT 566 NVR C4). (DeemedRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "DeemedRate1Rule" });
         });
 

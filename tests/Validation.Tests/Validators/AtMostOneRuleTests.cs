@@ -1,0 +1,70 @@
+// Copyright 2026 Jeff Ward, Beneficial Strategies. Usage subject to license of enclosing library.
+
+using BeneficialStrategies.Iso20022.Messages.Samples;
+using BeneficialStrategies.Iso20022.Messages.Validation.Components;
+
+namespace BeneficialStrategies.Iso20022.Messages.Validation;
+
+/// <summary>
+/// A rule that says "only a single occurrence of A or B or C may be present" in a collection is read as <c>AtMostOne</c>: the occurrences that are one of the named
+/// alternatives are counted, the others are not limited, and each occurrence after the first is a failure that names its own row and the first one.
+/// </summary>
+public class AtMostOneRuleTests(Xunit.Abstractions.ITestOutputHelper output)
+{
+    private static Choices.IRateAndAmountFormat41Choice Variant<T>() where T : class, Choices.IRateAndAmountFormat41Choice => IsoSample.Minimal<T>();
+
+    private static List<FluentValidation.Results.ValidationFailure> Withholding(params Choices.IRateAndAmountFormat41Choice[] items)
+    {
+        var message = IsoDataFactory.With(IsoSample.Minimal<ICorporateActionRate100>(), b => b.Set(x => x.WithholdingTaxRate).To(items.ToList()));
+        return new CorporateActionRate100Validator().Validate(message).Errors.Where(e => e.ErrorCode == "WithholdingTaxRate2Rule").ToList();
+    }
+
+    [Fact]
+    public void EachOccurrenceOfTheNamedAlternativesAfterTheFirst_NamesItsRowAndTheFirst()
+    {
+        var refusals = Withholding(
+            Variant<Choices.RateAndAmountFormat41Choice.IAmount>(),
+            Variant<Choices.RateAndAmountFormat41Choice.IRateTypeAndRate>(),
+            Variant<Choices.RateAndAmountFormat41Choice.IRate>(),
+            Variant<Choices.RateAndAmountFormat41Choice.IAmount>());
+        foreach (var r in refusals) output.WriteLine(r.ErrorMessage);
+
+        Assert.Equal(new[] { "WithholdingTaxRate[2].Rate", "WithholdingTaxRate[3].Amount" }, refusals.Select(r => r.PropertyName));
+        Assert.All(refusals, r => Assert.Contains("the first is WithholdingTaxRate[0].Amount", r.ErrorMessage));
+    }
+
+    [Fact]
+    public void TheOtherAlternative_IsNotLimited()
+    {
+        Assert.Empty(Withholding(
+            Variant<Choices.RateAndAmountFormat41Choice.IRateTypeAndRate>(),
+            Variant<Choices.RateAndAmountFormat41Choice.IRateTypeAndRate>(),
+            Variant<Choices.RateAndAmountFormat41Choice.IAmount>()));
+    }
+
+    private static IHoldingBalance9 Balance(SecuritiesEntryType2Code type) =>
+        IsoDataFactory.With(IsoSample.Minimal<IHoldingBalance9>(), b => b.Set(x => x.BalanceType).To(type));
+
+    private static List<FluentValidation.Results.ValidationFailure> Eligible(params SecuritiesEntryType2Code[] types)
+    {
+        var message = IsoDataFactory.With(IsoSample.Minimal<IEligiblePosition10>(), b => b.Set(x => x.HoldingBalance).To(types.Select(Balance).ToList()));
+        return new EligiblePosition10Validator().Validate(message).Errors.Where(e => e.ErrorCode == "HoldingBalanceTypeRule").ToList();
+    }
+
+    [Fact]
+    public void ABalanceTypeThatIsACodeOfTheRule_IsCountedAmongTheOccurrencesThatHaveIt()
+    {
+        var refusals = Eligible(SecuritiesEntryType2Code.Eligible, SecuritiesEntryType2Code.Blocked, SecuritiesEntryType2Code.Eligible);
+        foreach (var r in refusals) output.WriteLine(r.ErrorMessage);
+
+        var refusal = Assert.Single(refusals);
+        Assert.Equal("HoldingBalance[2].BalanceType", refusal.PropertyName);
+        Assert.Contains("the first is HoldingBalance[0].BalanceType", refusal.ErrorMessage);
+    }
+
+    [Fact]
+    public void OneEligibleBalance_IsAccepted()
+    {
+        Assert.Empty(Eligible(SecuritiesEntryType2Code.Eligible, SecuritiesEntryType2Code.Blocked));
+    }
+}

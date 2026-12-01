@@ -195,6 +195,7 @@ class Gen:
         self.check_names = {}  # the lists of names that a check reads, kept once in a file of their own (see the "check" readings)
         self.ext_used = set()
         self.vacuous_ok = False  # a rule whose condition names an element the type does not have never applies (see build())
+        self.lenient_variants = False  # see rows_of(): a translation may name alternatives of a choice that an older version of the type lacks
         self.lenient_codes = False  # see boolean(): a translation may name codes that an older version of the type lacks
 
     def var(self):
@@ -260,7 +261,7 @@ class Gen:
             return f"{e}?.Value", t.split("|")[2]
         return e, t
 
-    def rows_of(self, x, itype, path):
+    def rows_of(self, x, itype, path, with_row=False, lit=None):
         """the rows of the occurrences of a collection at the start of the path, as C# for (property name, value) pairs where the name says which row
         (TaxRelatedRate[2].RateType.Code), or None when the path is not one collection and then single elements (the rule then names no row)"""
         ss = segs(path)
@@ -275,13 +276,21 @@ class Gen:
         for n, _i in ss[1:]:
             if n.startswith("@"):
                 return None
-            ctype, _, c = self.member(v, ctype, n)
+            try:
+                ctype, _, c = self.member(v, ctype, n)
+            except Unsupported as u:
+                if self.lenient_variants and "has no member" in str(u):
+                    return []  # the choice of this version of the type does not have the alternative: it is never there, and has no rows
+                raise
             if c:
                 return None
         rest = [n for n, _i in ss[1:]]
         value = f"{self.values_of(v, t, '/' + '/'.join(rest))}.FirstOrDefault()" if rest else v
+        if lit is not None:
+            # the row counts when its value is the literal (a code of the rule): the value of the row is then only that it counts
+            value = f'({self.boolean(v, t, "EqualToValue", "/" + "/".join(rest), lit)}) ? "yes" : null'
         label = name + '[" + n + "]' + "".join("." + n for n in rest)
-        return f'({self.access(x, itype, name, t)} ?? []).Select(({v}, n) => ("{label}", (object?){value}))'
+        return f'({self.access(x, itype, name, t)} ?? []).Select(({v}, n) => ("{label}", (object?)({value}){", n" if with_row else ""}))'
 
     def walk(self, root_var, root_type, path, leaf):
         """Writes `leaf(expr, type, collection)` over the path with [*] as all(...)."""
@@ -393,6 +402,15 @@ class Gen:
         if typ == "CountEquals":
             # (ours) the number of occurrences at the path is the number on the right
             return f"{self.values_of(x, itype, left)}.Count(v => (object?)v is not null) == {int(right)}"
+        if typ == "AtMostOne":
+            # (ours) at most one occurrence is there among the paths (left, and right: more paths, separated by commas; "path=CODE" counts the items whose value is CODE)
+            parts = [self.rows_of(x, itype, q.partition("=")[0], True, q.partition("=")[2] or None) for q in [left] + (right.split(",") if right else [])]
+            if None in parts:
+                raise Unsupported(f"at most one over {left}: not a collection followed by single elements")
+            parts = [q for q in parts if q != []]
+            if not parts:
+                raise Unsupported(f"none of the alternatives {left} is in the type")
+            return "RuleOps.AtMostOne(" + ".Concat(".join(parts[:1] + [q + ")" for q in parts[1:]]) + ")"
         if typ == "AllDifferent":
             # (ours) the values at the path, and at the second one if there is one, are all different from each other (an absent value is not one)
             both = self.values_of(x, itype, left) + (f".Concat({self.values_of(x, itype, right)})" if right else "")
@@ -477,7 +495,7 @@ class Gen:
     def english(self, sec):
         conn, brs = sec
         w = {"Presence": "{} is present", "Absence": "{} is absent", "EqualToNode": "{} equals {r}", "DifferentFromNode": "{} differs from {r}",
-             "IsBranchOf": "{} is a branch of {r}", "SameInAll": "{} is one value in all items (with {r})", "AllDifferent": "{} are all different", "CountEquals": "{} occurs {r} time(s)", "EqualToValue": "{} equals {r}", "DifferentFromValue": "{} differs from {r}", "WithInList": "{} is in {r}", "NotWithInList": "{} is not in {r}"}
+             "IsBranchOf": "{} is a branch of {r}", "SameInAll": "{} is one value in all items (with {r})", "AllDifferent": "{} are all different", "AtMostOne": "at most one of {} {r} is there", "CountEquals": "{} occurs {r} time(s)", "EqualToValue": "{} equals {r}", "DifferentFromValue": "{} differs from {r}", "WithInList": "{} is in {r}", "NotWithInList": "{} is not in {r}"}
         s = [w[t].format(l.strip("/").replace("/", "."), r=(r or "")) for t, l, r in brs]
         return (" " + conn.lower() + " ").join(s)
 
@@ -547,6 +565,7 @@ def translation_of(t):
         return None
     t = dict(t)
     t["lenient_codes"] = bool(t.get("lenient_codes"))
+    t["lenient_variants"] = bool(t.get("lenient_variants"))
     t["vacuous"] = bool(t.get("vacuous_without_condition_element"))
     t["rules"] = [rule_tuple(r) for r in t.get("rules", [])]
     # the same rule where the element is somewhere else in another version of the type: tried in order when the first does not fit
@@ -785,6 +804,7 @@ def emit_type(g, e, report):
             # written once from the prose, reviewed, and kept in translations/ (see the README)
             first_error = None
             g.lenient_codes = tr["lenient_codes"]
+            g.lenient_variants = tr["lenient_variants"]
             g.vacuous_ok = tr["vacuous"]
             for candidate in [tr["rules"]] + tr["alternatives"]:
                 try:
@@ -794,7 +814,7 @@ def emit_type(g, e, report):
                 except Unsupported as u:
                     first_error = first_error or u
             if rules is None:
-                g.lenient_codes = g.vacuous_ok = False
+                g.lenient_codes = g.lenient_variants = g.vacuous_ok = False
                 report["unsupported"].append(f"{name}.{cname}: translation {tr['file']}: {first_error}")
                 why = f"translation {tr['file']} does not fit this type: {first_error}"
         if rules is None and tr is not None and tr.get("known_issue"):
@@ -812,7 +832,7 @@ def emit_type(g, e, report):
             by_hand(cname, why, prose)
             continue
         expr = build(rules)
-        g.lenient_codes = g.vacuous_ok = False
+        g.lenient_codes = g.lenient_variants = g.vacuous_ok = False
         if expr is None:
             report["known_issues"].append(f"{name}.{cname}")
             report.setdefault("known_issue_details", {})[f"{name}.{cname}"] = {
@@ -822,7 +842,29 @@ def emit_type(g, e, report):
             rule_lines.append("")
             continue
         report["generated_rules" if source.startswith("the spec") else "translated_rules"].append(f"{name}.{cname}")
-        rows = None
+        rows = many = None
+        if len(rules) == 1 and rules[0][2] is None and not (len(rules[0]) > 3 and rules[0][3]) and len(rules[0][1][1]) == 1 and rules[0][1][1][0][0] == "AtMostOne":
+            # "at most one occurrence": each occurrence after the first is a failure that names its row and the first one
+            _t, left, right = rules[0][1][1][0]
+            try:
+                parts = [g.rows_of("x", itype, q.partition("=")[0], True, q.partition("=")[2] or None) for q in [left] + (right.split(",") if right else [])]
+                parts = [q for q in parts if q != []]
+                if not parts:
+                    raise Unsupported("none of the alternatives is in the type")
+            except Unsupported:
+                parts = [None]
+            many = ".Concat(".join(parts[:1] + [q + ")" for q in parts[1:]]) if None not in parts else None
+        if many:
+            rule_lines.append(f"// ── {cname} ── {reading(rules)}")
+            rule_lines.append(f"// {prose}")
+            rule_lines.append(f"// (the rule is {source}; each occurrence after the first names its row and the first one)")
+            rule_lines.append("RuleFor(x => x).Custom((x, ctx) =>")
+            rule_lines.append("{")
+            rule_lines.append(f"    foreach (var extra in RuleOps.Surplus({many}))")
+            rule_lines.append(f'        ctx.AddFailure(new ValidationFailure(extra.Property, "{name}: {cs_str(prose)} ({cname}). " + extra.Property + ": more than one occurrence; the first is " + extra.First + ".") {{ ErrorCode = "{cname}" }});')
+            rule_lines.append("});")
+            rule_lines.append("")
+            continue
         if len(rules) == 1 and rules[0][2] is None and not (len(rules[0]) > 3 and rules[0][3]) and len(rules[0][1][1]) == 1 and rules[0][1][1][0][0] == "AllDifferent":
             # "all different" over the occurrences of one collection: each repeat is a failure that names its row and the row it repeats
             _t, left, right = rules[0][1][1][0]
@@ -1043,6 +1085,20 @@ internal static class RuleOps
             var key = held.ToString() ?? string.Empty;
             if (first.TryGetValue(key, out var of)) yield return (property, of, held is Enum ? key : null);
             else first[key] = property;
+        }
+    }
+
+    /// <summary>At most one of the rows has a value (an absent value is not an occurrence).</summary>
+    internal static bool AtMostOne(IEnumerable<(string Property, object? Value, int Row)> rows) => rows.Count(r => r.Value is not null) <= 1;
+
+    /// <summary>The occurrences after the first (in the order of the items): where each is, and where the first is.</summary>
+    internal static IEnumerable<(string Property, string First)> Surplus(IEnumerable<(string Property, object? Value, int Row)> rows)
+    {
+        string? first = null;
+        foreach (var (property, value, _) in rows.Where(r => r.Value is not null).OrderBy(r => r.Row))
+        {
+            if (first is null) first = property;
+            else yield return (property, first);
         }
     }
 

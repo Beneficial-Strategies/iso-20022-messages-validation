@@ -71,8 +71,14 @@ public partial class MeetingNotificationV06Validator : AbstractValidator<IMeetin
             .WithName("PreviousNotificationIdentificationRule")
             .WithMessage("MeetingNotificationV06: If NotificationGeneralInformation/NotificationType is REPL (Replacement), then NotificationUpdate/PreviousNotificationIdentification must be present. (PreviousNotificationIdentificationRule).");
 
-        // AgentRole1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (at most one IssuerAgent has the role PRIN), but the reading vocabulary has no count of the occurrences that carry a value: a follow-up of the area work.
-        //   IssuerAgent/Role PRIN (Principal Agent) can only be present in a single occurrence of Issuer Agent.
+        // ── AgentRole1Rule ── at most one of IssuerAgent[*].Role=PRIN  is there
+        // IssuerAgent/Role PRIN (Principal Agent) can only be present in a single occurrence of Issuer Agent.
+        // (the rule is read from the prose (translations/AgentRole1Rule.22ce5962.json); each occurrence after the first names its row and the first one)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var extra in RuleOps.Surplus((x?.IssuerAgent ?? []).Select((i2, n) => ("IssuerAgent[" + n + "].Role", (object?)((i2?.Role == AgentRole1Code.PrincipalAgent) ? "yes" : null), n))))
+                ctx.AddFailure(new ValidationFailure(extra.Property, "MeetingNotificationV06: IssuerAgent/Role PRIN (Principal Agent) can only be present in a single occurrence of Issuer Agent. (AgentRole1Rule). " + extra.Property + ": more than one occurrence; the first is " + extra.First + ".") { ErrorCode = "AgentRole1Rule" });
+        });
 
         AddHandWrittenRules();
     }

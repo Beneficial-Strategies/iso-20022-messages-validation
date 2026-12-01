@@ -50,13 +50,13 @@ the consequence). The generator turns it into C# like any other expression, and 
 read from the prose and where.
 
 The vocabulary of a reading is the specification's own (`Presence`, `Absence`, `EqualToValue`, `DifferentFromValue`, `EqualToNode`,
-`DifferentFromNode`, `WithInList`) and four of ours: `SameInAll` (the same value, for example a currency, in all items), `AllDifferent` (the values at a path, over all the items of a collection, are pairwise different; an absent value is not one), `CountEquals`
+`DifferentFromNode`, `WithInList`) and five of ours: `AtMostOne` (at most one occurrence of a collection is any of the alternatives of a choice named by the paths, or has the value in `path=CODE`; the generated rule names each occurrence after the first and the first one), `SameInAll` (the same value, for example a currency, in all items), `AllDifferent` (the values at a path, over all the items of a collection, are pairwise different; an absent value is not one), `CountEquals`
 (a number of occurrences) and `IsBranchOf` (an institution is a branch of another, an error only when both carry the same kind of
 identifier and they differ). A rule has `must` (the consequence) and optionally `when` (the condition); `each` names a collection,
 and then `eachWhen` and `must` are read on the same item (so "in each transaction, if A then B" is not read across transactions).
-Three flags settle what the specification's text does not: `alternatives` (the same rule where the element is elsewhere in another
+Four flags settle what the specification's text does not: `alternatives` (the same rule where the element is elsewhere in another
 version of the type), `lenient_codes` (the rule lists codes of the newest code set, and an older version of the type lacks some: a
-code the type cannot hold is never the value), and `vacuous_without_condition_element` (the condition names an element the type
+code the type cannot hold is never the value), `lenient_variants` (the same for the alternatives of a choice: one the choice of this version of the type does not have is never there), and `vacuous_without_condition_element` (the condition names an element the type
 does not have, so the rule never applies). A file with `known_issue` is a rule that cannot be checked on the message (it is listed in
 `docs/KnownRuleChallenges.md`, and is neither an error nor pending).
 

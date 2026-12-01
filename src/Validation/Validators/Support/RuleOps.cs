@@ -62,6 +62,20 @@ internal static class RuleOps
         }
     }
 
+    /// <summary>At most one of the rows has a value (an absent value is not an occurrence).</summary>
+    internal static bool AtMostOne(IEnumerable<(string Property, object? Value, int Row)> rows) => rows.Count(r => r.Value is not null) <= 1;
+
+    /// <summary>The occurrences after the first (in the order of the items): where each is, and where the first is.</summary>
+    internal static IEnumerable<(string Property, string First)> Surplus(IEnumerable<(string Property, object? Value, int Row)> rows)
+    {
+        string? first = null;
+        foreach (var (property, value, _) in rows.Where(r => r.Value is not null).OrderBy(r => r.Row))
+        {
+            if (first is null) first = property;
+            else yield return (property, first);
+        }
+    }
+
     // A variant of a choice (the Code of a rate type) is compared by the value it holds, not by the object.
     private static string? Key(object v) => (v.GetType().GetProperty("Value")?.GetValue(v) ?? v).ToString();
 

@@ -1,7 +1,19 @@
 {
  "rule": "GrossDividendRate3Rule",
  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7).",
- "reading": "",
- "known_issue": "Checkable (at most one occurrence of GrossDividendRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.",
- "rules": []
+ "reading": "at most one occurrence of GrossDividendRate is Amount or AmountAndRateStatus or NotSpecifiedRate",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "AtMostOne",
+      "/GrossDividendRate[*]/Amount",
+      "/GrossDividendRate[*]/AmountAndRateStatus,/GrossDividendRate[*]/NotSpecifiedRate"
+     ]
+    ]
+   }
+  }
+ ]
 }
