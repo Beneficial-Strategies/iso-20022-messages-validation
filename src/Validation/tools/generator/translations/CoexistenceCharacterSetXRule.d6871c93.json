@@ -1,7 +1,11 @@
 {
  "rule": "CoexistenceCharacterSetXRule",
  "text": "During ISO 15022 – 20022 coexistence, characters used in all text fields (except AdditionalInformation/AdditionalInformation) must correspond to ISO 15022 character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.",
- "reading": "",
- "known_issue": "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)",
- "rules": []
+ "reading": "as the plain rule, except the text AdditionalInformation/AdditionalInformation",
+ "rules": [],
+ "check": "AllTextFieldsInCharacterSetX",
+ "state": "Iso15022CoexistenceEnabled",
+ "except": [
+  "AdditionalInformation/AdditionalInformation"
+ ]
 }

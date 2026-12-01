@@ -355,6 +355,17 @@ class TranslationTests(unittest.TestCase):
         self.assertIn(".Must(x => !(x?.Name is not null) || ((x?.Coll ?? []).All(i1 => !(i1?.X is not null))))", code)
         self.assertNotIn("partial", code)
 
+    def test_a_translation_that_names_a_check_becomes_a_rule_that_names_each_field_it_refuses(self):
+        translation = {"rule": "ProseRule", "text": self.PROSE, "reading": "r", "check": "AllTextFieldsInCharacterSetX",
+                       "state": "Iso15022CoexistenceEnabled", "except": ["A/B"], "rules": []}
+        report, code = self.emit(translation)
+        self.assertEqual(report["pending"], [])
+        self.assertEqual(report["translated_rules"], ["E.ProseRule"])
+        self.assertIn("if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;", code)  # only when the state of the validation says so
+        self.assertIn('CoexistenceChecks.AllTextFieldsInCharacterSetX(x, "A/B")', code)
+        self.assertIn('ErrorCode = "ProseRule"', code)
+        self.assertIn("finding.Property", code)  # the failure is on the property that holds the offending value
+
     def test_a_translation_that_does_not_fit_the_type_leaves_the_rule_pending(self):
         report, code = self.emit(self.translation("/Nope/X"))
         self.assertEqual(report["pending"], ["E.ProseRule"])
@@ -426,9 +437,12 @@ class TranslationFilesTests(unittest.TestCase):
         for f in self.files():
             with open(os.path.join(ri.TRANSLATIONS_DIR, f), encoding="utf-8") as fh:
                 t = json.load(fh)
-            self.assertTrue(t.get("rules") or t.get("known_issue") or t.get("hand"), f)
-            if t.get("rules"):
+            self.assertTrue(t.get("rules") or t.get("check") or t.get("known_issue") or t.get("hand"), f)
+            if t.get("rules") or t.get("check"):
                 self.assertTrue(t.get("reading"), f)
+            if t.get("check"):
+                checks = open(os.path.join(gv.REPO_ROOT, "src", "Validation", "Context", "CoexistenceChecks.cs"), encoding="utf-8").read()
+                self.assertIn(f" {t['check']}(", checks, f)  # the check a reading names exists
 
     def test_each_reading_uses_only_the_rule_types_the_generator_knows(self):
         known = {"Presence", "Absence", "EqualToValue", "DifferentFromValue", "EqualToNode", "DifferentFromNode", "WithInList",

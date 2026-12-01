@@ -72,8 +72,15 @@ public partial class CorporateActionMovementReversalAdviceV04Validator : Abstrac
         // ScripOrDividendReinvestment3Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names GeneralInformation/EventType/Code, but the type has no GeneralInformation (it has CorporateActionGeneralInformation), and writes CorporateActionConfirmationdetails for CorporateActionConfirmationDetails: a defect of the specification's text; no meaning is guessed
         //   If CorporateActionConfirmationdetails/CashMovementDetails/TaxVoucherDetails/BargainDate or CorporateActionConfirmationdetails/CashMovementDetails/TaxVoucherDetails/BargainSettlementDate is present, then GeneralInformation/EventType/Code value must be DRIP (DividendReinvestment).
 
-        // CoexistenceCharacterSetXRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
+        // ── CoexistenceCharacterSetXRule ── during the coexistence with ISO 15022, every text field of the message uses only characters of the ISO 15022 character set X (the set the text means: it lists no digits and no space; ruling on issue 94)
+        // During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
+        // (the rule is read from the prose (translations/CoexistenceCharacterSetXRule.792b2c94.json), and checked by CoexistenceChecks.AllTextFieldsInCharacterSetX, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x))
+                ctx.AddFailure(new ValidationFailure(finding.Property, "CorporateActionMovementReversalAdviceV04: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceCharacterSetXRule" });
+        });
 
         // CoexistenceIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
