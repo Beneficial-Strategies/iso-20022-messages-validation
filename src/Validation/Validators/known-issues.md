@@ -2,7 +2,7 @@
 
 # Rules of the specification that no validator checks
 
-5,873 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+5,870 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
@@ -2671,14 +2671,6 @@ Not checked because the text names Movement(*)/AccountOwner where CashAccountSer
 
 Types: `IntraBalanceMovements3`, `IntraBalanceMovements4`
 
-## Coexistence35to30TextFieldRule (2)
-
-> During ISO 15022 – 20022 coexistence, Identification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’.
-
-Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-
-Types: `GenericIdentification21`, `SafekeepingPlaceTypeAndText3`
-
 ## CoexistenceQuantityRule (2)
 
 > During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. In this message subset, a restricted data type was implemented to comply with this coexistence rule.
@@ -3406,14 +3398,6 @@ Types: `CollateralAmount15`
 Not checked because the text names 'PerdioDetails/RevocabilityPeriod', a misspelling of PeriodDetails that the type does not have: a defect of the specification's text, no meaning is guessed
 
 Types: `CorporateActionOption1`
-
-## Coexistence35to30TextFieldRule (1)
-
-> During ISO 15022 – 20022 coexistence, number must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’.
-
-Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-
-Types: `SecuritiesCertificate1`
 
 ## CoexistenceAmountRule (1)
 

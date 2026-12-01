@@ -9075,10 +9075,6 @@
   "why": "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names",
   "text": "During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName."
  },
- "GenericIdentification21.Coexistence35to30TextFieldRule": {
-  "why": "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)",
-  "text": "During ISO 15022 \u2013 20022 coexistence, Identification must be 30 characters or less. The field must not start or end with a slash \u2018/\u2019 or contain two cons ecutive slashes \u2018//\u2019."
- },
  "GenericIdentification22.CoexistenceIssuerSchemeNameRule": {
   "why": "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names",
   "text": "During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName."
@@ -14015,10 +14011,6 @@
   "why": "the text names SubAccountDetails/SubAccountIdentification, but SubAccountDetails (SubAccount2) has no SubAccountIdentification (its member is Identification): a defect of the specification's text for this type, and the element it means is not guessed (to be ruled on)",
   "text": "If SubAccountDetails/SubAccountIdentification is present, then InstructedBalance/Balance/Code \"QALL\" is not allowed in any occurrence of InstructedBalance."
  },
- "SafekeepingPlaceTypeAndText3.Coexistence35to30TextFieldRule": {
-  "why": "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)",
-  "text": "During ISO 15022 \u2013 20022 coexistence, Identification must be 30 characters or less. The field must not start or end with a slash \u2018/\u2019 or contain two cons ecutive slashes \u2018//\u2019."
- },
  "SecuredMarketTransaction3.TripartyAgentIdentificationRule": {
   "why": "whether the transaction is performed via a tri-party agent is not an element of the type, so the condition cannot be checked on the message",
   "text": "TripartyAgentIdentification must be present, when the transaction is performed via tri-party agent."
@@ -14074,10 +14066,6 @@
  "SecuritiesBalanceCustodyReportV08.CoexistenceIdentificationRule": {
   "why": "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)",
   "text": "During ISO 15022 \u2013 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash \u2018/\u2019 or contain two consecutive slashes \u2018//\u2019."
- },
- "SecuritiesCertificate1.Coexistence35to30TextFieldRule": {
-  "why": "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)",
-  "text": "During ISO 15022 \u2013 20022 coexistence, number must be 30 characters or less. The field must not start or end with a slash \u2018/\u2019 or contain two cons ecutive slashes \u2018//\u2019."
  },
  "SecuritiesCertificate1.CoexistenceIssuerSchemeNameRule": {
   "why": "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names",

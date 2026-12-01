@@ -11,12 +11,33 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation;
 internal static class CoexistenceChecks
 {
     /// <summary>A text field of ISO 15022: at most <paramref name="maxLength"/> characters, and it does not start or end with a slash or contain two consecutive slashes.</summary>
-    internal static bool IsValidTextField(string? value, int maxLength)
+    internal static bool IsValidTextField(string? value, int maxLength) => TextFieldProblem(value, maxLength) is null;
+
+    /// <summary>What is wrong with a text field of ISO 15022 (see <see cref="IsValidTextField"/>), or <see langword="null"/> when nothing is.</summary>
+    internal static string? TextFieldProblem(string? value, int maxLength)
     {
-        if (value is null) return true;
-        return CodePointCount(value) <= maxLength
-            && !(value.Length > 0 && (value[0] == '/' || value[value.Length - 1] == '/'))
-            && value.IndexOf("//", StringComparison.Ordinal) < 0;
+        if (value is null) return null;
+        if (CodePointCount(value) > maxLength) return "longer than " + maxLength + " characters";
+        if (value.Length > 0 && (value[0] == '/' || value[value.Length - 1] == '/')) return "starts or ends with a slash";
+        if (value.IndexOf("//", StringComparison.Ordinal) >= 0) return "contains two consecutive slashes";
+        return null;
+    }
+
+    /// <summary>
+    /// The members of <paramref name="message"/> named in <paramref name="fields"/> (members of the object itself) that are not a text field of ISO 15022 of at most
+    /// <paramref name="maxLength"/> characters. A finding names the member and what is wrong with it, not its text.
+    /// </summary>
+    internal static IEnumerable<TextFieldFinding> TextFieldsAreValid(object? message, int maxLength, params string[] fields)
+    {
+        if (message is null) yield break;
+        foreach (var (member, _) in MembersOf(message.GetType()))
+        {
+            if (Array.IndexOf(fields, member.Name) < 0) continue;
+            var value = member.GetValue(message);
+            var text = value is string s ? s : (value as IIsoSimpleValue<string>)?.Value;
+            var problem = TextFieldProblem(text, maxLength);
+            if (problem is not null) yield return new TextFieldFinding(member.Name, problem);
+        }
     }
 
     // The length of a text as XML Schema measures it: a character outside the Basic Multilingual Plane is one character, two UTF-16 units.

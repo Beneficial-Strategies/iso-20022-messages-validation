@@ -19,8 +19,15 @@ public partial class GenericIdentification21Validator : AbstractValidator<IGener
         RuleFor(x => x.Type).NotNull().WithMessage("GenericIdentification21.Type is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(genericIdentification20Validator!);
 
-        // Coexistence35to30TextFieldRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, Identification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’.
+        // ── Coexistence35to30TextFieldRule ── during the coexistence with ISO 15022, Identification is at most 30 characters and does not start or end with a slash or contain two consecutive slashes
+        // During ISO 15022 – 20022 coexistence, Identification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’.
+        // (the rule is read from the prose (translations/Coexistence35to30TextFieldRule.98872906.json), and checked by CoexistenceChecks.TextFieldsAreValid, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.TextFieldsAreValid(x, 30, "Identification"))
+                ctx.AddFailure(new ValidationFailure(finding.Property, "GenericIdentification21: During ISO 15022 – 20022 coexistence, Identification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’. (Coexistence35to30TextFieldRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "Coexistence35to30TextFieldRule" });
+        });
 
         AddHandWrittenRules();
     }
