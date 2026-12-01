@@ -2462,7 +2462,10 @@ public class GeneratedSamplesAreValidTests
         var all = Validators().ToList();
         // a name that two business areas share (a message of pacs and of pain) is told apart by its area: "pain.IPaymentStatusReportV02"
         var shared = all.GroupBy(p => p.Interface.Name).Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet(StringComparer.Ordinal);
+        // Each interface is checked on its own (its own sample, its own validators), so they run in parallel: the set of refusals is the same, and the run takes
+        // a fraction of the time.
         var refused = all
+            .AsParallel()
             .Select(p => (Name: shared.Contains(p.Interface.Name) ? p.Interface.Namespace!.Split('.')[^1] + "." + p.Interface.Name : p.Interface.Name,
                 Why: Refusal(p.Interface, p.Validator)))
             .Where(r => r.Why is not null)
