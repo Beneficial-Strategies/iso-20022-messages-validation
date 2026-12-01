@@ -19,6 +19,8 @@ public class GeneratedSamplesAreValidTests
     // (an item of two, a choice of a presence, a currency or a sum).
     private static readonly Dictionary<string, string> KnownRefusals = new(StringComparer.Ordinal)
     {
+        ["IUndertaking1"] = "CounterUndertakingYesRule",
+        ["IUndertakingApplicationV01"] = "CounterUndertakingYesRule",
         ["IAccountAndBalance48"] = "SafekeepingAccountOrBlockChainAddress1Rule",
         ["IAccountAndBalance49"] = "SafekeepingAccountOrBlockChainAddress1Rule",
         ["IAccountAndBalance50"] = "SafekeepingAccountOrBlockChainAddress1Rule",

@@ -1,0 +1,26 @@
+{
+ "rule": "Cancellation1Rule",
+ "text": "If the status message refers to the business status of cancellation request, then only Status Identification and Original Request Information must be present.",
+ "reading": "",
+ "first_seen_in": "InvoiceFinancingRequestStatusV01",
+ "also_in": [],
+ "members": [
+  {
+   "name": "StatusIdentification",
+   "min": "1",
+   "max": "1"
+  },
+  {
+   "name": "OriginalRequestInformationAndStatus",
+   "min": "1",
+   "max": "1"
+  },
+  {
+   "name": "FinancingInformationAndStatus",
+   "min": "0",
+   "max": "1"
+  }
+ ],
+ "rules": [],
+ "known_issue": "Depends on meaning: which request the status refers to (a business status of a cancellation request) is not an element of the type, so the condition cannot be checked on the message."
+}

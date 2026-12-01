@@ -2,7 +2,7 @@
 
 # Rules of the specification that no validator checks
 
-6,063 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+6,071 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
@@ -2327,6 +2327,14 @@ Not checked because rule of the period of coexistence of ISO 15022 and ISO 20022
 
 Types: `CorporateActionNarrativeV01`, `CorporateActionNarrativeV02`, `CorporateActionNarrativeV03`
 
+## EarliestExerciseDateRule (3)
+
+> If ExerciseStyle is AMER, then EarliestExerciseDate must be present.
+
+Not checked because the text requires EarliestExerciseDate, an element that the type (Option16, Option10) does not have: a defect of the specification
+
+Types: `Option10`, `Option16`, `Option3`
+
 ## FixingCurrencyAndFixingDateRule (3)
 
 > If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward), then FixingCurrency and FixingDate must be present.
@@ -2734,14 +2742,6 @@ Types: `Trade7`, `Trade8`
 Not checked because on ISATransfer19, ISATransfer24 the text names an element or path that the type does not have (IISATransfer19 has no member ProductTransfer; IISATransfer24 has no member ProductTransfer): a defect of the specification for these types, whose meaning is not guessed
 
 Types: `ISATransfer19`, `ISATransfer24`
-
-## EarliestExerciseDateRule (2)
-
-> If ExerciseStyle is AMER, then EarliestExerciseDate must be present.
-
-Not checked because the text requires EarliestExerciseDate, an element that the type (Option16, Option10) does not have: a defect of the specification
-
-Types: `Option10`, `Option16`
 
 ## EligibleCollateralValueRule (2)
 
@@ -3399,6 +3399,14 @@ Not checked because on AccountParties6 the text names CustodianForMinor, an elem
 
 Types: `AccountParties6`
 
+## Cancellation1Rule (1)
+
+> If the status message refers to the business status of cancellation request, then only Status Identification and Original Request Information must be present.
+
+Not checked because depends on meaning: which request the status refers to (a business status of a cancellation request) is not an element of the type, so the condition cannot be checked on the message.
+
+Types: `InvoiceFinancingRequestStatusV01`
+
 ## CarrierNameBPORule (1)
 
 > At least one of AirCarrierName / SeaCarrierName / RoadCarrierName / RailCarrierName must be present if PaymentObligation (BPO) is used in this transaction.
@@ -3639,6 +3647,14 @@ Not checked because checkable (each occurrence of GrossDividendRate has RateType
 
 Types: `CorporateActionRate5`
 
+## Homogeneity1Rule (1)
+
+> The bulk invoice financing request must be homogeneous for account IBAN identifier.
+
+Not checked because the text names no element ('homogeneous for account IBAN identifier' does not say which IBAN of the request, or how items are compared): no reading is guessed, so the rule is not checked.
+
+Types: `InvoiceFinancingRequestV01`
+
 ## IDRule (1)
 
 > When a signature is created for a message component that contains IDREFs or IDs, these elements MUST not be excluded from the signature.
@@ -3687,6 +3703,22 @@ Not checked because checkable only across the repetitions of the type, which the
 
 Types: `LiquidityRequiredAndAvailable1`
 
+## Mandatory1Rule (1)
+
+> If financing requester is not the same physical person of the supplier, then InvoiceRequestInformation/Supplier must be present.
+
+Not checked because depends on meaning: whether the financing requester is 'the same physical person' as the supplier is a judgment about identity, not a comparison of elements. The type names the requester FinancingRequestor, which the text spells differently: no reading is guessed.
+
+Types: `InvoiceFinancingRequestV01`
+
+## Mandatory2Rule (1)
+
+> If RequestGroupInformation/FinancingRequester/IBAN is not present, then InvoiceRequestInformation/Supplier/IBAN must be present. .
+
+Not checked because the text names RequestGroupInformation/FinancingRequester/IBAN, but the type has FinancingRequestor (a misspelling in the specification): a defect whose meaning is not guessed, so the rule is not checked.
+
+Types: `InvoiceFinancingRequestV01`
+
 ## ManifestRule (1)
 
 > When a signature is created for a message component that contains IDREFs or IDs, a manifest must be used to include the referenced data.
@@ -3710,6 +3742,14 @@ Types: `MarketIdentification20`
 Not checked because explains how two elements differ from elements of the same name in the underlying security (a definition of meaning), not a constraint on the data; the text also names CorporateActionGeneralIndformation, which is misspelled
 
 Types: `CorporateActionQuantity5`
+
+## Multiplicity1Rule (1)
+
+> The status message must contain one occurrence of the InvoiceFinancingDetails block for every single invoice request present into the original bulk invoice financing request message.
+
+Not checked because a rule about another message: it counts the invoice requests of the original bulk request, which is not in the status message.
+
+Types: `InvoiceFinancingRequestStatusV01`
 
 ## MultiplierRule (1)
 
@@ -3991,6 +4031,14 @@ Not checked because the same on all pages and different from the reports sent be
 
 Types: `IntraPositionReport4`
 
+## Request1Rule (1)
+
+> If the status message refers to the technical validation result related to a financing request, then only Status Identification and Original Request Information blocks must be present. If the status message refers to the business status related to a financing request, then the FinancingInformationAndStatus block is mandatory.
+
+Not checked because depends on meaning: what the status refers to (the technical validation result or the business status of a financing request) is not an element of the type, so the condition cannot be checked on the message.
+
+Types: `InvoiceFinancingRequestStatusV01`
+
 ## RevocabilityPeriodRule (1)
 
 > If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.
@@ -4062,6 +4110,14 @@ Types: `StatusAndReason52`
 Not checked because checkable (Identification/Description is at most 35 characters when Type/Code is not SCAS), but the reading vocabulary has no length operator: a follow-up of the area work.
 
 Types: `MarketIdentification98`
+
+## SupplementaryDataAndDocumentRule (1)
+
+> The SupplementaryData can only be used to extend its parent elements and not other elements. Usage: /SupplementaryData may only extends the envelope and /Reference/SupplementaryData may only extend the reference, but cannot extend the Header nor the Document payload.
+
+Not checked because governance and usage guidance about what a SupplementaryData block may extend; it is not a constraint on the data of the message.
+
+Types: `BusinessMessageEnvelopeV01`
 
 ## SupplementaryDataRule (1)
 

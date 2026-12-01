@@ -1327,6 +1327,10 @@
   "why": "checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry",
   "text": "If a specific (non-generic) Family code is not present, then a specific (non-generic) SubFamily code is not allowed."
  },
+ "BusinessMessageEnvelopeV01.SupplementaryDataAndDocumentRule": {
+  "why": "Governance and usage guidance about what a SupplementaryData block may extend; it is not a constraint on the data of the message.",
+  "text": "The SupplementaryData can only be used to extend its parent elements and not other elements. Usage: /SupplementaryData may only extends the envelope and /Reference/SupplementaryData may only extend the reference, but cannot extend the Header nor the Document payload."
+ },
  "CancelledStatusReason11.AdditionalReasonInforrmationRule": {
   "why": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data",
   "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
@@ -9971,6 +9975,30 @@
   "why": "whether a party of OwnerIdentification is the originator of the order is not in the message data: nothing to check the presence of OrderOriginatorEligibility against",
   "text": "OrderOriginatorEligibility may only be present if one or more of the parties identified in OwnerIdentification is/are the originator of the order."
  },
+ "InvoiceFinancingRequestStatusV01.Cancellation1Rule": {
+  "why": "Depends on meaning: which request the status refers to (a business status of a cancellation request) is not an element of the type, so the condition cannot be checked on the message.",
+  "text": "If the status message refers to the business status of cancellation request, then only Status Identification and Original Request Information must be present."
+ },
+ "InvoiceFinancingRequestStatusV01.Multiplicity1Rule": {
+  "why": "A rule about another message: it counts the invoice requests of the original bulk request, which is not in the status message.",
+  "text": "The status message must contain one occurrence of the InvoiceFinancingDetails block for every single invoice request present into the original bulk invoice financing request message."
+ },
+ "InvoiceFinancingRequestStatusV01.Request1Rule": {
+  "why": "Depends on meaning: what the status refers to (the technical validation result or the business status of a financing request) is not an element of the type, so the condition cannot be checked on the message.",
+  "text": "If the status message refers to the technical validation result related to a financing request, then only Status Identification and Original Request Information blocks must be present. If the status message refers to the business status related to a financing request, then the FinancingInformationAndStatus block is mandatory."
+ },
+ "InvoiceFinancingRequestV01.Homogeneity1Rule": {
+  "why": "The text names no element ('homogeneous for account IBAN identifier' does not say which IBAN of the request, or how items are compared): no reading is guessed, so the rule is not checked.",
+  "text": "The bulk invoice financing request must be homogeneous for account IBAN identifier."
+ },
+ "InvoiceFinancingRequestV01.Mandatory1Rule": {
+  "why": "Depends on meaning: whether the financing requester is 'the same physical person' as the supplier is a judgment about identity, not a comparison of elements. The type names the requester FinancingRequestor, which the text spells differently: no reading is guessed.",
+  "text": "If financing requester is not the same physical person of the supplier, then InvoiceRequestInformation/Supplier must be present."
+ },
+ "InvoiceFinancingRequestV01.Mandatory2Rule": {
+  "why": "The text names RequestGroupInformation/FinancingRequester/IBAN, but the type has FinancingRequestor (a misspelling in the specification): a defect whose meaning is not guessed, so the rule is not checked.",
+  "text": "If RequestGroupInformation/FinancingRequester/IBAN is not present, then InvoiceRequestInformation/Supplier/IBAN must be present. ."
+ },
  "IssuerAgent1.AgentRole1Rule": {
   "why": "Role has at most one occurrence in the types that carry the rule (IssuerAgent1 and IssuerAgent2: Role is 0..1 and a single code), so 'PRIN in a single occurrence of Role' cannot be broken: nothing to check",
   "text": "PRIN can only be present in a single occurrence of Role."
@@ -10504,6 +10532,10 @@
   "text": "If ExerciseStyle is AMER, then EarliestExerciseDate must be present."
  },
  "Option16.EarliestExerciseDateRule": {
+  "why": "the text requires EarliestExerciseDate, an element that the type (Option16, Option10) does not have: a defect of the specification",
+  "text": "If ExerciseStyle is AMER, then EarliestExerciseDate must be present."
+ },
+ "Option3.EarliestExerciseDateRule": {
   "why": "the text requires EarliestExerciseDate, an element that the type (Option16, Option10) does not have: a defect of the specification",
   "text": "If ExerciseStyle is AMER, then EarliestExerciseDate must be present."
  },
