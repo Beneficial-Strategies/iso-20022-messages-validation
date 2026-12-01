@@ -34,9 +34,16 @@ internal static class CoexistenceChecks
         {
             if (Array.IndexOf(fields, member.Name) < 0) continue;
             var value = member.GetValue(message);
-            var text = value is string s ? s : (value as IIsoSimpleValue<string>)?.Value;
-            var problem = TextFieldProblem(text, maxLength);
-            if (problem is not null) yield return new TextFieldFinding(member.Name, problem);
+            if (value is null) continue;
+            var isList = value is IEnumerable && value is not string && value is not IIsoSimpleType;
+            var index = 0;
+            foreach (var item in isList ? ((IEnumerable)value).Cast<object?>() : [value])
+            {
+                var property = isList ? member.Name + "[" + index++ + "]" : member.Name;
+                var text = item is string s ? s : (item as IIsoSimpleValue<string>)?.Value;
+                var problem = TextFieldProblem(text, maxLength);
+                if (problem is not null) yield return new TextFieldFinding(property, problem);
+            }
         }
     }
 
@@ -81,7 +88,7 @@ internal static class CoexistenceChecks
     internal static IEnumerable<TextFieldFinding> AllTextFieldsInCharacterSetX(object? message, params string[] except)
     {
         if (message is null) yield break;
-        foreach (var (property, text) in TextFields(message, string.Empty, string.Empty, except, depth: 0))
+        foreach (var (property, text, _, _) in TextFields(message, string.Empty, string.Empty, except, depth: 0))
         {
             var outside = text.Where(c => !InCharacterSetX(c)).Distinct().Select(Describe).ToList();
             if (outside.Count > 0) yield return new TextFieldFinding(property, "characters not allowed in ISO 15022 character set X: " + string.Join(", ", outside));
@@ -108,7 +115,7 @@ internal static class CoexistenceChecks
 
     // Every text value below an object with the name of its property, <c>IssuerAgent[0].Identification</c>; "path" is the same without the indexes, with slashes,
     // as the exceptions of a rule write it.
-    private static IEnumerable<(string Property, string Text)> TextFields(object value, string path, string property, string[] except, int depth)
+    private static IEnumerable<(string Property, string Text, string Declaring, string Member)> TextFields(object value, string path, string property, string[] except, int depth)
     {
         if (depth > 64) yield break; // a message is a tree; this stops a cycle in an object of the caller's own
         foreach (var (member, isText) in MembersOf(value.GetType()))
@@ -127,13 +134,35 @@ internal static class CoexistenceChecks
                 if (isText)
                 {
                     var text = item is string s ? s : (item as IIsoSimpleValue<string>)?.Value;
-                    if (text is not null) yield return (itemProperty, text);
+                    if (text is not null) yield return (itemProperty, text, member.DeclaringType?.Name ?? string.Empty, member.Name);
                 }
                 else if (item is not IIsoSimpleType && MembersOf(item.GetType()).Length > 0) // a component, or the variant of a choice
                 {
                     foreach (var found in TextFields(item, memberPath, itemProperty, except, depth + 1)) yield return found;
                 }
             }
+        }
+    }
+
+    /// <summary>
+    /// The references of ISO 15022 (transaction and document identifications): at most <paramref name="maxLength"/> characters, no slash at the start or the end,
+    /// no two slashes in a row. <paramref name="fields"/> names them in two forms. A plain name (<c>"PoolIdentification"</c>) is a member of the object itself.
+    /// A <c>Type.Member</c> name (<c>"DocumentIdentification11.Identification"</c>) is a member of a component below a <b>message</b>, found wherever the message holds that
+    /// component; it is for the references in components that do not carry the rule themselves, whose bare <c>Identification</c> must not be taken by name alone (in other
+    /// components it is an account, a security or a party). A finding names the property and what is wrong with it, not the text.
+    /// </summary>
+    internal static IEnumerable<TextFieldFinding> ReferenceFieldsAreValid(object? message, int maxLength, params string[] fields)
+    {
+        if (message is null) yield break;
+        foreach (var finding in TextFieldsAreValid(message, maxLength, fields.Where(f => f.IndexOf('.') < 0).ToArray())) yield return finding;
+        if (message is not IOuterRecord) yield break;
+        var nested = new HashSet<string>(fields.Where(f => f.IndexOf('.') >= 0), StringComparer.Ordinal);
+        if (nested.Count == 0) yield break;
+        foreach (var (property, text, declaring, member) in TextFields(message, string.Empty, string.Empty, Array.Empty<string>(), depth: 0))
+        {
+            if (!nested.Contains((declaring.StartsWith("I", StringComparison.Ordinal) ? declaring.Substring(1) : declaring) + "." + member)) continue;
+            var problem = TextFieldProblem(text, maxLength);
+            if (problem is not null) yield return new TextFieldFinding(property, problem);
         }
     }
 }

@@ -158,8 +158,15 @@ public partial class SecuritiesSettlementTransactionInstructionV05Validator : Ab
         // RegistrationDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether additional registration details are specified in the RegistrationDetails of the party under whom the registration takes place, unless the account servicer already has them by standing instruction or SLA, depends on information outside the message (a standing instruction or SLA)
         //   If SettlementParameters/Registration is used with code YREG (Registration to take place), then additional registration details must be specified in the AdditonalInformation/RegistrationDetails field of the Party (Receiving or DeliveringSettlementParties) under whom the registration must take place, unless this information is already available at the account servicer via standing instruction/SLA.
 
-        // CoexistenceIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+        // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
+        // During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+        // (the rule is read from the prose (translations/CoexistenceIdentificationRule.3ea2c265.json), and checked by CoexistenceChecks.ReferenceFieldsAreValid, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
+                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesSettlementTransactionInstructionV05: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+        });
 
         // LinkageGuideline: a guideline of the specification, not a rule to check:
         //   Global market practice rules on the use of the linkages exists for various business scenarios such as cancellations, settlement confirmation but also more complex processes like pair-off, back-to-back, block trades, sell-buy back, buy-sell back, securities lending and borrowing, etc. For more details, see the relevant market practice documents on www.smpg.info.

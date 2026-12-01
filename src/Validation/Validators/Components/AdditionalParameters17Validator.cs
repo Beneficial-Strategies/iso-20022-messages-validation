@@ -14,8 +14,15 @@ public partial class AdditionalParameters17Validator : AbstractValidator<IAdditi
     /// <summary>Validates the type.</summary>
     public AdditionalParameters17Validator()
     {
-        // CoexistenceIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+        // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
+        // During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+        // (the rule is read from the prose (translations/CoexistenceIdentificationRule.3ea2c265.json), and checked by CoexistenceChecks.ReferenceFieldsAreValid, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
+                ctx.AddFailure(new ValidationFailure(finding.Property, "AdditionalParameters17: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+        });
 
         // PartialSettlementGuideline: a guideline of the specification, not a rule to check:
         //   Partial settlement information only applies to markets where partial settlement is allowed. The PartialSettlement field should be used as follows: - with code PAIN in the first message(s) (there may be more than one) confirming the partial settlement of an instruction. - with code PARC in the very last message sent to confirm the settlement of the remaining part. For more details, see the relevant market practice document on www.smpg.info.
