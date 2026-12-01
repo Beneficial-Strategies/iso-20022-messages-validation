@@ -28,8 +28,14 @@ public partial class EligiblePosition9Validator : AbstractValidator<IEligiblePos
         // RightsHolderMultiplicity1Guideline: a guideline of the specification, not a rule to check:
         //   It is recommended that RightsHolder is only present more than once if there is joint ownership.
 
-        // HoldingBalanceTypeRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (at most one occurrence of HoldingBalance has the BalanceType ELIG; the text says 'one and only one ... may be'), but the reading vocabulary has no count of the items that meet a condition: a follow-up of the area work.
-        //   In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible).
+        // ── HoldingBalanceTypeRule ── at most one of HoldingBalance[*].BalanceType=ELIG  is there
+        // In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible).
+        // (the rule is read from the prose (translations/HoldingBalanceTypeRule.61677670.json); each occurrence after the first names its row and the first one)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var extra in RuleOps.Surplus((x?.HoldingBalance ?? []).Select((i2, n) => ("HoldingBalance[" + n + "].BalanceType", (object?)((i2?.BalanceType == SecuritiesEntryType2Code.Eligible) ? "yes" : null), n))))
+                ctx.AddFailure(new ValidationFailure(extra.Property, "EligiblePosition9: In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible). (HoldingBalanceTypeRule). " + extra.Property + ": more than one occurrence; the first is " + extra.First + ".") { ErrorCode = "HoldingBalanceTypeRule" });
+        });
 
         AddHandWrittenRules();
     }

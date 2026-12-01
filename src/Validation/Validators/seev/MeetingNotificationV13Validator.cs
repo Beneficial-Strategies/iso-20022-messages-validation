@@ -73,8 +73,14 @@ public partial class MeetingNotificationV13Validator : AbstractValidator<IMeetin
             .WithName("PreviousNotificationIdentificationRule")
             .WithMessage("MeetingNotificationV13: If NotificationGeneralInformation/NotificationType is REPL (Replacement) and Pagination/PageNumber is equal to value 1, then NotificationUpdate/PreviousNotificationIdentification must be present. (PreviousNotificationIdentificationRule).");
 
-        // AgentRole1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (at most one occurrence of IssuerAgent has the Role PRIN), but the reading vocabulary has no count of the items that meet a condition: a follow-up of the area work.
-        //   IssuerAgent/Role PRIN (PrincipalAgent) can only be present in a single occurrence of IssuerAgent.
+        // ── AgentRole1Rule ── at most one of IssuerAgent[*].Role=PRIN  is there
+        // IssuerAgent/Role PRIN (PrincipalAgent) can only be present in a single occurrence of IssuerAgent.
+        // (the rule is read from the prose (translations/AgentRole1Rule.b246e909.json); each occurrence after the first names its row and the first one)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var extra in RuleOps.Surplus((x?.IssuerAgent ?? []).Select((i2, n) => ("IssuerAgent[" + n + "].Role", (object?)((i2?.Role == AgentRole1Code.PrincipalAgent) ? "yes" : null), n))))
+                ctx.AddFailure(new ValidationFailure(extra.Property, "MeetingNotificationV13: IssuerAgent/Role PRIN (PrincipalAgent) can only be present in a single occurrence of IssuerAgent. (AgentRole1Rule). " + extra.Property + ": more than one occurrence; the first is " + extra.First + ".") { ErrorCode = "AgentRole1Rule" });
+        });
 
         // ── VoteAsPerIntermediary1Rule ── if Vote.VoteMethods.VoteThroughNetwork.VoteChannel equals VoteAsPerIntermediaryInformation: AdditionalInformation.ProcessingTextForNextIntermediary[*] is present
         // If Vote/VoteMethod/VoteThroughNetwork/VoteChannel code value is VOPI (VoteAsPerIntermediaryInformation), then at least one occurrence of AdditionalInformation/ProcessingTextForNextIntermediary must be present.

@@ -72,6 +72,17 @@ public class RuleOpsTests
     }
 
     [Fact]
+    public void AtMostOne_CountsTheRowsThatHaveAValue_AndSurplusNamesEachAfterTheFirstInTheOrderOfTheItems()
+    {
+        var rows = new (string Property, object? Value, int Row)[] { ("B[2].Amount", "x", 2), ("B[0].Rate", "x", 0), ("B[1].Amount", null, 1), ("B[3].Amount", "x", 3) };
+
+        Assert.False(RuleOps.AtMostOne(rows));
+        Assert.True(RuleOps.AtMostOne(rows.Take(1)));
+        Assert.True(RuleOps.AtMostOne(new (string, object?, int)[] { }));
+        Assert.Equal(new[] { ("B[2].Amount", "B[0].Rate"), ("B[3].Amount", "B[0].Rate") }, RuleOps.Surplus(rows));
+    }
+
+    [Fact]
     public void Substring_IsOneBased_AndStopsAtTheEnd()
     {
         Assert.Equal("pacs.003", RuleOps.Substring("pacs.003.001.10", 1, 8));

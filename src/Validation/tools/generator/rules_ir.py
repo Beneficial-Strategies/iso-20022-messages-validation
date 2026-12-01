@@ -16,7 +16,7 @@ A record is plain data (dicts, lists, strings: it is what `--ir DIR` writes as J
 A rule R is {"kind": "SimpleRule" | "ComplexRule", "must": S, "when": S | null, "each": "/Collection" | null, "eachWhen": S | null}
 with S = {"connector": "AND" | "OR", "rules": [[operator, left, right?], ...]}. The operators are those of the specification
 (Presence, Absence, EqualToValue, DifferentFromValue, EqualToNode, DifferentFromNode, WithInList, NotWithInList) and ours
-(SameInAll, AllDifferent, CountEquals, IsBranchOf); their meaning is in the README. A translation T is the file of translations/ as it is:
+(SameInAll, AllDifferent, AtMostOne, CountEquals, IsBranchOf); their meaning is in the README. A translation T is the file of translations/ as it is:
 {"file", "rule", "text", "reading", "rules": [R], "alternatives": [{"rules": [R]}], "lenient_codes", "vacuous_without_condition_element",
 "known_issue", "hand"}. Which of several readings fits a type (an alternative where the element is elsewhere) is for the back end to
 decide, as it depends on how the type is laid out in the language.

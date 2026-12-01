@@ -2,7 +2,7 @@
 
 # Rules of the specification that no validator checks
 
-5,182 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+5,054 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
@@ -303,14 +303,6 @@ Not checked because describes what the status means (that the transaction is mat
 
 Types: `SecuritiesFinancingStatusAdvice002V06`, `SecuritiesFinancingStatusAdvice002V07`, `SecuritiesFinancingStatusAdvice002V08`, `SecuritiesFinancingStatusAdvice002V09`, `SecuritiesFinancingStatusAdviceV01`, `SecuritiesFinancingStatusAdviceV02`, `SecuritiesFinancingStatusAdviceV03`, `SecuritiesFinancingStatusAdviceV04`, `SecuritiesFinancingStatusAdviceV05`, `SecuritiesFinancingStatusAdviceV06`, `SecuritiesSettlementTransactionStatusAdvice002V07`, `SecuritiesSettlementTransactionStatusAdvice002V08`, `SecuritiesSettlementTransactionStatusAdvice002V09`, `SecuritiesSettlementTransactionStatusAdvice002V10`, `SecuritiesSettlementTransactionStatusAdvice002V11`, `SecuritiesSettlementTransactionStatusAdvice002V12`, `SecuritiesSettlementTransactionStatusAdviceV01`, `SecuritiesSettlementTransactionStatusAdviceV02`, `SecuritiesSettlementTransactionStatusAdviceV03`, `SecuritiesSettlementTransactionStatusAdviceV04`, `SecuritiesSettlementTransactionStatusAdviceV05`, `SecuritiesSettlementTransactionStatusAdviceV06`, `SecuritiesSettlementTransactionStatusAdviceV07`, `StatusAndReason12`, `StatusAndReason19`, `StatusAndReason28`, `StatusAndReason29`, `StatusAndReason3`, `StatusAndReason48`, `StatusAndReason50`
 
-## WithholdingTaxRate2Rule (30)
-
-> Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).
-
-Not checked because checkable (at most one occurrence of WithholdingTaxRate is Amount, Rate or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndRate, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
-
-Types: `CorporateActionRate100`, `CorporateActionRate101`, `CorporateActionRate102`, `CorporateActionRate106`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate109`, `CorporateActionRate119`, `CorporateActionRate120`, `CorporateActionRate131`, `CorporateActionRate133`, `CorporateActionRate140`, `CorporateActionRate141`, `CorporateActionRate86`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate94`, `CorporateActionRate98`, `Rate36`, `Rate38`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`, `RateDetails31`, `RateDetails34`
-
 ## SubBalanceAdditionalDetailsRule (29)
 
 > Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field.
@@ -575,14 +567,6 @@ Not checked because the ISIN checksum is checked by the type of the element itse
 
 Types: `CreditDefaultSwapDerivative4`, `CreditDefaultSwapDerivative6`, `SecurityInstrumentDescription17`, `SecurityInstrumentDescription9`, `TransparencyDataReport10`, `TransparencyDataReport11`, `TransparencyDataReport12`, `TransparencyDataReport13`, `TransparencyDataReport14`, `TransparencyDataReport15`, `TransparencyDataReport16`, `TransparencyDataReport17`, `TransparencyDataReport18`, `TransparencyDataReport20`, `TransparencyDataReport21`, `TransparencyDataReport22`, `VolumeCapReport2`
 
-## NetDistributionRate2Rule (16)
-
-> Only a single occurrence of either NetDistributionRate/Amount or NetDistributionRate/AmountAndRateStatus or NetDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7).
-
-Not checked because checkable (at most one occurrence of NetDistributionRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
-
-Types: `CorporateActionRate119`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate140`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`
-
 ## NetDividendRate2Rule (16)
 
 > Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7).
@@ -622,14 +606,6 @@ Types: `SettlementDetails113`, `SettlementDetails122`, `SettlementDetails138`, `
 Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
 
 Types: `SecuritiesSettlementTransactionAllegementNotification002V08`, `SecuritiesSettlementTransactionAllegementNotification002V09`, `SecuritiesSettlementTransactionAllegementNotification002V10`, `SecuritiesSettlementTransactionAllegementNotificationV08`, `SecuritiesSettlementTransactionAllegementNotificationV09`, `SecuritiesSettlementTransactionAllegementNotificationV10`, `SecuritiesSettlementTransactionAllegementNotificationV11`, `SecuritiesSettlementTransactionAllegementNotificationV12`, `SecuritiesSettlementTransactionInstruction002V09`, `SecuritiesSettlementTransactionInstruction002V10`, `SecuritiesSettlementTransactionInstruction002V11`, `SecuritiesSettlementTransactionInstructionV09`, `SecuritiesSettlementTransactionInstructionV10`, `SecuritiesSettlementTransactionInstructionV11`, `SecuritiesSettlementTransactionInstructionV12`, `SecuritiesSettlementTransactionInstructionV13`
-
-## HoldingBalanceTypeRule (15)
-
-> In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible).
-
-Not checked because checkable (at most one occurrence of HoldingBalance has the BalanceType ELIG; the text says 'one and only one ... may be'), but the reading vocabulary has no count of the items that meet a condition: a follow-up of the area work.
-
-Types: `EligiblePosition10`, `EligiblePosition11`, `EligiblePosition12`, `EligiblePosition13`, `EligiblePosition14`, `EligiblePosition15`, `EligiblePosition16`, `EligiblePosition17`, `EligiblePosition18`, `EligiblePosition19`, `EligiblePosition20`, `EligiblePosition21`, `EligiblePosition7`, `EligiblePosition8`, `EligiblePosition9`
 
 ## IssuerOfferorTaxabilityIndicatorUsageRule (15)
 
@@ -1231,30 +1207,6 @@ Not checked because usage guidance: says who is to use the cash settlement syste
 
 Types: `SettlementDetails113`, `SettlementDetails122`, `SettlementDetails138`, `SettlementDetails146`, `SettlementDetails158`, `SettlementDetails50`, `SettlementDetails68`, `SettlementDetails94`
 
-## GrossDistributionRate3Rule (8)
-
-> Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus or GrossDistributionRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).
-
-Not checked because checkable (at most one occurrence of GrossDistributionRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
-
-Types: `CorporateActionRate119`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate140`
-
-## GrossDividendRate3Rule (8)
-
-> Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7).
-
-Not checked because checkable (at most one occurrence of GrossDividendRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
-
-Types: `CorporateActionRate67`, `CorporateActionRate68`, `CorporateActionRate76`, `CorporateActionRate79`, `CorporateActionRate80`, `CorporateActionRate81`, `CorporateActionRate83`, `CorporateActionRate84`
-
-## GrossDividendRate3Rule (8)
-
-> Only a single occurrence of GrossDividendRate/Amount may be present. (MT 566 NVR C3).
-
-Not checked because checkable (at most one occurrence of GrossDividendRate is Amount; the occurrences of the other alternative are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
-
-Types: `CorporateActionRate20`, `CorporateActionRate26`, `CorporateActionRate38`, `CorporateActionRate46`, `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails7`
-
 ## InterestPaymentRule (8)
 
 > CorporateActionDetails/RateAndAmountDetails/Interest and CorporateActionOptionsDetails/RateAndAmountDetails/InterestRateUsedforPayment must not be mixed. Interest is used to provide the annual rate of the financial instrument. InterestRateUsedforPayment is used to provide the applicable rate for the current payment, after all calculations have been performed, that is, application of period and method of interest computation.
@@ -1334,14 +1286,6 @@ Types: `SecuritiesSettlementTransactionModificationRequest002V07`, `SecuritiesSe
 Not checked because a guideline that gives permission (a reference may be repeated across TransferDetails): it forbids nothing, so there is nothing to check
 
 Types: `Transfer13`, `Transfer18`, `Transfer23`, `Transfer26`, `Transfer28`, `Transfer29`, `Transfer31`, `Transfer33`
-
-## TaxCreditRate2Rule (8)
-
-> Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount may be present, both elements may not be present together. (MT 566 NVR C3).
-
-Not checked because checkable (at most one occurrence of TaxCreditRate is Rate or Amount; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
-
-Types: `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails23`, `RateDetails24`, `RateDetails27`, `RateDetails30`, `RateDetails7`
 
 ## TotalAmountAndAmount2Rule (8)
 
@@ -1495,14 +1439,6 @@ Not checked because checkable (TotalUnitsNumber equals the sum of the UnitsNumbe
 
 Types: `Transfer28`, `Transfer29`, `Transfer31`, `Transfer33`, `Transfer35`, `Transfer37`, `Transfer38`
 
-## WithholdingTaxRate2Rule (7)
-
-> Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3).
-
-Not checked because checkable (at most one occurrence of WithholdingTaxRate is Amount, Rate or NotSpecifiedRate; the occurrences of the other alternatives are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
-
-Types: `Rate35`, `Rate37`, `Rate41`, `Rate45`, `Rate51`, `RateDetails32`, `RateDetails33`
-
 ## AdditionalDetailsRule (6)
 
 > Unless bilaterally agreed between the sender and receiver, if SettlementInstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
@@ -1518,14 +1454,6 @@ Types: `SecuritiesFinancingTransactionDetails44`, `SecuritiesFinancingTransactio
 Not checked because whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
 
 Types: `UpdatedAdditionalInformation10`, `UpdatedAdditionalInformation13`, `UpdatedAdditionalInformation16`, `UpdatedAdditionalInformation20`, `UpdatedAdditionalInformation26`, `UpdatedAdditionalInformation8`
-
-## AgentRole1Rule (6)
-
-> IssuerAgent/Role PRIN (PrincipalAgent) can only be present in a single occurrence of IssuerAgent.
-
-Not checked because checkable (at most one occurrence of IssuerAgent has the Role PRIN), but the reading vocabulary has no count of the items that meet a condition: a follow-up of the area work.
-
-Types: `MeetingNotificationV08`, `MeetingNotificationV09`, `MeetingNotificationV10`, `MeetingNotificationV11`, `MeetingNotificationV12`, `MeetingNotificationV13`
 
 ## CoexistenceIssuerSchemeNameRule (6)
 
@@ -1897,14 +1825,6 @@ Types: `CorporateActionDate61`, `CorporateActionDate74`, `CorporateActionDate83`
 
 ## GrossDividendRate3Rule (4)
 
-> Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7).
-
-Not checked because checkable (at most one occurrence of GrossDividendRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
-
-Types: `Rate36`, `Rate38`, `RateDetails31`, `RateDetails34`
-
-## GrossDividendRate3Rule (4)
-
 > Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7).
 
 Not checked because the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
@@ -1956,14 +1876,6 @@ Types: `CorporateActionInstructionStatementReportV01`, `CorporateActionInstructi
 > If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 566 NVR C4 ).
 
 Not checked because checkable (the RateType codes of the occurrences of NettDividendRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work. The text also names NettDividendRate, which the type spells NetDividendRate.
-
-Types: `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails7`
-
-## NetDividendRate2Rule (4)
-
-> Only a single occurrence of NetDividendRate/Amount may be present. (MT 566 NVR C3).
-
-Not checked because checkable (at most one occurrence of NetDividendRate is Amount; the occurrences of the other alternative are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
 
 Types: `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails7`
 
@@ -2049,14 +1961,6 @@ Types: `DeliveringPartiesAndAccount1`, `DeliveringPartiesAndAccount4`, `Receivin
 
 ## TaxCreditRate2Rule (4)
 
-> Only a single occurrence of TaxCreditRate/Amount may be present. (MT 566 NVR C3).
-
-Not checked because checkable (at most one occurrence of TaxCreditRate has an Amount), but the reading vocabulary has no count of at most one: a follow-up of the area work.
-
-Types: `CorporateActionRate29`, `CorporateActionRate49`, `CorporateActionRate72`, `CorporateActionRate75`
-
-## TaxCreditRate2Rule (4)
-
 > Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present and only one of those elements may be present. (MT 564 NVR C7).
 
 Not checked because checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.
@@ -2129,14 +2033,6 @@ Types: `Rate42`, `Rate46`, `Rate50`
 
 ## GrossDistributionRate3Rule (3)
 
-> Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus or GrossDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7).
-
-Not checked because checkable (at most one occurrence of GrossDistributionRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
-
-Types: `Rate43`, `Rate47`, `Rate48`
-
-## GrossDistributionRate3Rule (3)
-
 > Only a single occurrence of either GrossDistributionRate/Amount or GrossGrossDistributionRate/AmountAndRateStatus or GrossGrossDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7).
 
 Not checked because the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDistributionRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on; the text also names GrossGrossDistributionRate, which the type does not have (a doubled word)
@@ -2180,14 +2076,6 @@ Types: `SwitchOrderConfirmation1`, `SwitchOrderConfirmationAmendmentV01`, `Switc
 > If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C9).
 
 Not checked because checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
-
-Types: `RateDetails10`, `RateDetails14`, `RateDetails3`
-
-## NetDividendRate2Rule (3)
-
-> Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8).
-
-Not checked because checkable (at most one occurrence of NetDividendRate is Amount or NotSpecifiedRate; the occurrences of the other alternative are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
 
 Types: `RateDetails10`, `RateDetails14`, `RateDetails3`
 
@@ -2390,14 +2278,6 @@ Types: `AccountParties4`, `AccountParties7`
 Not checked because the paths contain '.' (as in Party/./ModifiedPostalAddress), which does not name an element, so which elements the rule means is not said
 
 Types: `AccountParties16`, `AccountParties18`
-
-## AgentRole1Rule (2)
-
-> IssuerAgent/Role PRIN (Principal Agent) can only be present in a single occurrence of Issuer Agent.
-
-Not checked because checkable (at most one IssuerAgent has the role PRIN), but the reading vocabulary has no count of the occurrences that carry a value: a follow-up of the area work.
-
-Types: `MeetingNotificationV06`, `MeetingNotificationV07`
 
 ## AgentRole1Rule (2)
 
@@ -2846,14 +2726,6 @@ Types: `SwitchOrderCancellationInstructionV02`, `SwitchOrderCancellationRequestV
 Not checked because a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message
 
 Types: `SwitchOrderCancellationRequestV04`, `SwitchOrderCancellationRequestV05`
-
-## TaxCreditRate2Rule (2)
-
-> Only a single occurrence of either TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C7).
-
-Not checked because checkable (at most one occurrence of TaxCreditRate is Amount or NotSpecifiedRate; the occurrences of the other alternatives are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.
-
-Types: `CorporateActionRate69`, `CorporateActionRate77`
 
 ## TaxCreditRate2Rule (2)
 

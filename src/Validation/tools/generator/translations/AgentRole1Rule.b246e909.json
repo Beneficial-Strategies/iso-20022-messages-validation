@@ -1,7 +1,18 @@
 {
  "rule": "AgentRole1Rule",
  "text": "IssuerAgent/Role PRIN (PrincipalAgent) can only be present in a single occurrence of IssuerAgent.",
- "reading": "",
- "known_issue": "Checkable (at most one occurrence of IssuerAgent has the Role PRIN), but the reading vocabulary has no count of the items that meet a condition: a follow-up of the area work.",
- "rules": []
+ "reading": "at most one IssuerAgent has the Role PRIN",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "AtMostOne",
+      "/IssuerAgent[*]/Role=PRIN"
+     ]
+    ]
+   }
+  }
+ ]
 }
