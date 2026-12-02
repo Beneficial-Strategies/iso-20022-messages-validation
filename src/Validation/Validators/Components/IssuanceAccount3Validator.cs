@@ -30,7 +30,7 @@ public partial class IssuanceAccount3Validator : AbstractValidator<IIssuanceAcco
             if (x?.IssuanceAccount is not null)
             {
                 if (!(!(x?.IssuanceBlockChainAddressOrWallet is not null)))
-                    Fail("IssuanceBlockChainAddressOrWallet", "must not be present");
+                    Fail("IssuanceBlockChainAddressOrWallet", "must not be present when IssuanceAccount is present");
             }
         });
 
@@ -43,7 +43,7 @@ public partial class IssuanceAccount3Validator : AbstractValidator<IIssuanceAcco
             if (x?.IssuanceBlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.IssuanceAccount is not null)))
-                    Fail("IssuanceAccount", "must not be present");
+                    Fail("IssuanceAccount", "must not be present when IssuanceBlockChainAddressOrWallet is present");
             }
         });
 

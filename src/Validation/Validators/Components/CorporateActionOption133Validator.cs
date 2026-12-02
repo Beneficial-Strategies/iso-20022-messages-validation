@@ -65,11 +65,11 @@ public partial class CorporateActionOption133Validator : AbstractValidator<ICorp
             if (((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption23Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption23Choice.ICode)?.Value == CorporateActionOption7Code.Other))
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when OptionType.Code is present and OptionType.Code equals Other");
                 if (!(x?.AdditionalInformation?.AdditionalText is not null))
-                    Fail("AdditionalInformation.AdditionalText", "must be present");
+                    Fail("AdditionalInformation.AdditionalText", "must be present when OptionType.Code is present and OptionType.Code equals Other");
                 if (!(x?.AdditionalInformation?.AdditionalText?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation", "must be present when OptionType.Code is present and OptionType.Code equals Other");
             }
         });
 
@@ -86,7 +86,7 @@ public partial class CorporateActionOption133Validator : AbstractValidator<ICorp
             if ((RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true")) || (RuleOps.IsText(x?.ChangeAllowedIndicator, "true")))
             {
                 if (!(x?.PeriodDetails?.RevocabilityPeriod is not null))
-                    Fail("PeriodDetails.RevocabilityPeriod", "must be present");
+                    Fail("PeriodDetails.RevocabilityPeriod", "must be present when (WithdrawalAllowedIndicator equals true or ChangeAllowedIndicator equals true)");
             }
         });
 
@@ -103,7 +103,7 @@ public partial class CorporateActionOption133Validator : AbstractValidator<ICorp
             if (RuleOps.IsText((x?.DefaultProcessingOrStandingInstruction as BeneficialStrategies.Iso20022.Choices.DefaultProcessingOrStandingInstruction1Choice.IDefaultOptionIndicator)?.Value, "true"))
             {
                 if (!(!RuleOps.IsText(x?.AppliedOptionIndicator, "true")))
-                    Fail("AppliedOptionIndicator", "must not equal true");
+                    Fail("AppliedOptionIndicator", "must not equal true when DefaultProcessingOrStandingInstruction.DefaultOptionIndicator equals true");
             }
         });
 

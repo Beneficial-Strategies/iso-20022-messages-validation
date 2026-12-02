@@ -43,9 +43,9 @@ public partial class CashAccount37Validator : AbstractValidator<ICashAccount37>
             if (!(x?.MultilateralBalance?.Skip(0).FirstOrDefault() is not null))
             {
                 if (!(x?.CurrentBilateralLimit?.Skip(0).FirstOrDefault() is not null))
-                    Fail("CurrentBilateralLimit[0]", "must be present");
+                    Fail("CurrentBilateralLimit[0]", "must be present when MultilateralBalance[0] is absent");
                 if (!(x?.CurrentBilateralLimit?.Skip(0).FirstOrDefault()?.BilateralBalance?.Skip(0).FirstOrDefault() is not null))
-                    Fail("CurrentBilateralLimit[0].BilateralBalance[0]", "must be present");
+                    Fail("CurrentBilateralLimit[0].BilateralBalance[0]", "must be present when MultilateralBalance[0] is absent");
             }
         });
 

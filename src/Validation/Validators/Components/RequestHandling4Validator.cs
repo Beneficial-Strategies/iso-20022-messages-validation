@@ -30,7 +30,7 @@ public partial class RequestHandling4Validator : AbstractValidator<IRequestHandl
             if ((x?.Status as BeneficialStrategies.Iso20022.Choices.RequestStatus1Choice.ICode) is not null)
             {
                 if (!(!(x?.Description is not null)))
-                    Fail("Description", "must not be present");
+                    Fail("Description", "must not be present when Status.Code is present");
             }
         });
 

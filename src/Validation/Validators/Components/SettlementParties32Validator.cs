@@ -34,7 +34,7 @@ public partial class SettlementParties32Validator : AbstractValidator<ISettlemen
             if (x?.Party2 is not null)
             {
                 if (!(x?.Party1 is not null))
-                    Fail("Party1", "must be present");
+                    Fail("Party1", "must be present when Party2 is present");
             }
         });
 
@@ -47,7 +47,7 @@ public partial class SettlementParties32Validator : AbstractValidator<ISettlemen
             if (x?.Party3 is not null)
             {
                 if (!(x?.Party2 is not null))
-                    Fail("Party2", "must be present");
+                    Fail("Party2", "must be present when Party3 is present");
             }
         });
 
@@ -60,7 +60,7 @@ public partial class SettlementParties32Validator : AbstractValidator<ISettlemen
             if (x?.Party4 is not null)
             {
                 if (!(x?.Party3 is not null))
-                    Fail("Party3", "must be present");
+                    Fail("Party3", "must be present when Party4 is present");
             }
         });
 
@@ -73,7 +73,7 @@ public partial class SettlementParties32Validator : AbstractValidator<ISettlemen
             if (x?.Party5 is not null)
             {
                 if (!(x?.Party4 is not null))
-                    Fail("Party4", "must be present");
+                    Fail("Party4", "must be present when Party5 is present");
             }
         });
 

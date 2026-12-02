@@ -60,14 +60,14 @@ public partial class AccountingStatementOfHoldingsValidator : AbstractValidator<
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!(((x?.BalanceForAccount?.Any() ?? false)) || ((x?.SubAccountDetails?.Any() ?? false))))
-                    Fail("BalanceForAccount", "one of these must hold: BalanceForAccount is present or SubAccountDetails is present");
+                    Fail("BalanceForAccount", "one of these must hold: BalanceForAccount is present or SubAccountDetails is present when StatementGeneralDetails.ActivityIndicator equals true");
             }
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.BalanceForAccount ?? []).All(i1 => !(i1 is not null))))
-                    Fail("BalanceForAccount", "must not be present");
+                    Fail("BalanceForAccount", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
                 if (!((x?.SubAccountDetails ?? []).All(i2 => !(i2 is not null))))
-                    Fail("SubAccountDetails", "must not be present");
+                    Fail("SubAccountDetails", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
             }
         });
 

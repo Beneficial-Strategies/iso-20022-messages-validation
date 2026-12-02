@@ -53,7 +53,7 @@ public partial class SwitchExecution4Validator : AbstractValidator<ISwitchExecut
                 {
                     found1++;
                     if (!(i1?.InvestmentAccountDetails is not null))
-                        Fail("SubscriptionLegDetails[" + r2 + "].InvestmentAccountDetails", "must be present");
+                        Fail("SubscriptionLegDetails[" + r2 + "].InvestmentAccountDetails", "must be present when InvestmentAccountDetails is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -64,7 +64,7 @@ public partial class SwitchExecution4Validator : AbstractValidator<ISwitchExecut
                 {
                     found3++;
                     if (!(i2?.InvestmentAccountDetails is not null))
-                        Fail("RedemptionLegDetails[" + r4 + "].InvestmentAccountDetails", "must be present");
+                        Fail("RedemptionLegDetails[" + r4 + "].InvestmentAccountDetails", "must be present when InvestmentAccountDetails is absent");
                     r4++;
                 }
                 if (found3 == 0)
@@ -76,14 +76,14 @@ public partial class SwitchExecution4Validator : AbstractValidator<ISwitchExecut
                 foreach (var i3 in x?.SubscriptionLegDetails ?? [])
                 {
                     if (!(!(i3?.InvestmentAccountDetails is not null)))
-                        Fail("SubscriptionLegDetails[" + r6 + "].InvestmentAccountDetails", "must not be present");
+                        Fail("SubscriptionLegDetails[" + r6 + "].InvestmentAccountDetails", "must not be present when InvestmentAccountDetails is present");
                     r6++;
                 }
                 var r8 = 0;
                 foreach (var i4 in x?.RedemptionLegDetails ?? [])
                 {
                     if (!(!(i4?.InvestmentAccountDetails is not null)))
-                        Fail("RedemptionLegDetails[" + r8 + "].InvestmentAccountDetails", "must not be present");
+                        Fail("RedemptionLegDetails[" + r8 + "].InvestmentAccountDetails", "must not be present when InvestmentAccountDetails is present");
                     r8++;
                 }
             }

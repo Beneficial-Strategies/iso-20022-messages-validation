@@ -38,7 +38,7 @@ public partial class EnrolmentStatus3Validator : AbstractValidator<IEnrolmentSta
             if ((x?.Status as BeneficialStrategies.Iso20022.Choices.ServiceStatus1Choice.ICode)?.Value == ServiceRequestStatus1Code.Accepted)
             {
                 if (!(x?.OriginalEnrolmentReference is not null))
-                    Fail("OriginalEnrolmentReference", "must be present");
+                    Fail("OriginalEnrolmentReference", "must be present when Status.Code equals Accepted");
             }
         });
 

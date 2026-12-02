@@ -26,7 +26,7 @@ public partial class PriceValue2Validator : AbstractValidator<IPriceValue2>
             if (!(x?.Amount is not null))
             {
                 if (!(x?.Rate is not null))
-                    Fail("Rate", "must be present");
+                    Fail("Rate", "must be present when Amount is absent");
             }
         });
 

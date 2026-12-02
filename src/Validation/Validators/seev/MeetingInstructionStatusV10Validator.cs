@@ -58,7 +58,7 @@ public partial class MeetingInstructionStatusV10Validator : AbstractValidator<IM
             if ((x?.InstructionType as BeneficialStrategies.Iso20022.Choices.InstructionType2Choice.IInstructionIdentification) is not null)
             {
                 if (!(((x?.InstructionTypeStatus as BeneficialStrategies.Iso20022.Choices.InstructionTypeStatus6Choice.IInstructionStatus) is not null) && ((x?.InstructionTypeStatus as BeneficialStrategies.Iso20022.Choices.InstructionTypeStatus6Choice.IInstructionStatus) is not null)))
-                    Fail("InstructionTypeStatus.InstructionStatus[*]", "must be present");
+                    Fail("InstructionTypeStatus.InstructionStatus[*]", "must be present when InstructionType.InstructionIdentification is present");
             }
         });
 
@@ -71,7 +71,7 @@ public partial class MeetingInstructionStatusV10Validator : AbstractValidator<IM
             if ((x?.InstructionType as BeneficialStrategies.Iso20022.Choices.InstructionType2Choice.IInstructionCancellationIdentification) is not null)
             {
                 if (!((x?.InstructionTypeStatus as BeneficialStrategies.Iso20022.Choices.InstructionTypeStatus6Choice.ICancellationStatus) is not null))
-                    Fail("InstructionTypeStatus.CancellationStatus", "must be present");
+                    Fail("InstructionTypeStatus.CancellationStatus", "must be present when InstructionType.InstructionCancellationIdentification is present");
             }
         });
 

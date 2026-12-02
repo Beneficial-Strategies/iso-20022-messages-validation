@@ -70,9 +70,9 @@ public partial class CorporateActionMovementReversalAdvice002V16Validator : Abst
             if ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType123Choice.ICode)?.Value == CorporateActionEventType37Code.IntermediateSecuritiesDistribution)
             {
                 if (!(x?.CorporateActionDetails is not null))
-                    Fail("CorporateActionDetails", "must be present");
+                    Fail("CorporateActionDetails", "must be present when CorporateActionGeneralInformation.EventType.Code equals IntermediateSecuritiesDistribution");
                 if (!(x?.CorporateActionDetails?.IntermediateSecuritiesDistributionType is not null))
-                    Fail("CorporateActionDetails.IntermediateSecuritiesDistributionType", "must be present");
+                    Fail("CorporateActionDetails.IntermediateSecuritiesDistributionType", "must be present when CorporateActionGeneralInformation.EventType.Code equals IntermediateSecuritiesDistribution");
             }
         });
 

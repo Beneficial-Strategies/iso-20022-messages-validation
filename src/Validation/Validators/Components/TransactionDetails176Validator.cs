@@ -36,7 +36,7 @@ public partial class TransactionDetails176Validator : AbstractValidator<ITransac
             if (RuleOps.IsText(x?.AccountOwnerTransactionIdentification?.TransactionIdentification, "NONREF"))
             {
                 if (!((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null) || (x?.OtherTransactionIdentification is not null)))
-                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present or OtherTransactionIdentification is present");
+                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present or OtherTransactionIdentification is present when AccountOwnerTransactionIdentification.TransactionIdentification equals NONREF");
             }
         });
 
@@ -52,7 +52,7 @@ public partial class TransactionDetails176Validator : AbstractValidator<ITransac
             if (x?.SafekeepingAccount is not null)
             {
                 if (!(!(x?.BlockChainAddressOrWallet is not null)))
-                    Fail("BlockChainAddressOrWallet", "must not be present");
+                    Fail("BlockChainAddressOrWallet", "must not be present when SafekeepingAccount is present");
             }
         });
 
@@ -65,7 +65,7 @@ public partial class TransactionDetails176Validator : AbstractValidator<ITransac
             if (x?.BlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.SafekeepingAccount is not null)))
-                    Fail("SafekeepingAccount", "must not be present");
+                    Fail("SafekeepingAccount", "must not be present when BlockChainAddressOrWallet is present");
             }
         });
 

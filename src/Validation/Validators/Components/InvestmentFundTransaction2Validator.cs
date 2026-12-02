@@ -45,12 +45,12 @@ public partial class InvestmentFundTransaction2Validator : AbstractValidator<IIn
             if ((RuleOps.IsText(x?.TransactionType, "SWII")) || (RuleOps.IsText(x?.TransactionType, "SWIO")))
             {
                 if (!(x?.LegIdentification is not null))
-                    Fail("LegIdentification", "must be present");
+                    Fail("LegIdentification", "must be present when (TransactionType equals SWII or TransactionType equals SWIO)");
             }
             if ((!RuleOps.IsText(x?.TransactionType, "SWII")) && (!RuleOps.IsText(x?.TransactionType, "SWIO")))
             {
                 if (!(!(x?.LegIdentification is not null)))
-                    Fail("LegIdentification", "must not be present");
+                    Fail("LegIdentification", "must not be present when TransactionType differs from SWII and TransactionType differs from SWIO");
             }
         });
 
@@ -64,7 +64,7 @@ public partial class InvestmentFundTransaction2Validator : AbstractValidator<IIn
             if ((!RuleOps.IsText(x?.TransactionType, "SWII")) && (!RuleOps.IsText(x?.TransactionType, "SWIO")))
             {
                 if (!(!(x?.LegExecutionIdentification is not null)))
-                    Fail("LegExecutionIdentification", "must not be present");
+                    Fail("LegExecutionIdentification", "must not be present when TransactionType differs from SWII and TransactionType differs from SWIO");
             }
         });
 

@@ -61,7 +61,7 @@ public partial class SecuritiesTransactionCancellationRequest002V07Validator : A
             if ((RuleOps.IsText((x?.AccountOwnerTransactionIdentification as BeneficialStrategies.Iso20022.Choices.References60Choice.ISecuritiesSettlementTransactionIdentification)?.TransactionIdentification, "NONREF")) || (RuleOps.IsText((x?.AccountOwnerTransactionIdentification as BeneficialStrategies.Iso20022.Choices.References60Choice.ISecuritiesFinancingTransactionIdentification)?.TransactionIdentification, "NONREF")) || (RuleOps.IsText((x?.AccountOwnerTransactionIdentification as BeneficialStrategies.Iso20022.Choices.References60Choice.IIntraPositionMovementIdentification)?.Value, "NONREF")) || (RuleOps.IsText((x?.AccountOwnerTransactionIdentification as BeneficialStrategies.Iso20022.Choices.References60Choice.IOtherTransactionIdentification)?.Identification, "NONREF")))
             {
                 if (!((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null)))
-                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present");
+                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present when (AccountOwnerTransactionIdentification.SecuritiesSettlementTransactionIdentification.TransactionIdentification equals NONREF or AccountOwnerTransactionIdentification.SecuritiesFinancingTransactionIdentification.TransactionIdentification equals NONREF or AccountOwnerTransactionIdentification.IntraPositionMovementIdentification equals NONREF or AccountOwnerTransactionIdentification.OtherTransactionIdentification.Identification equals NONREF)");
             }
         });
 
@@ -77,7 +77,7 @@ public partial class SecuritiesTransactionCancellationRequest002V07Validator : A
             if (x?.SafekeepingAccount is not null)
             {
                 if (!(!(x?.BlockChainAddressOrWallet is not null)))
-                    Fail("BlockChainAddressOrWallet", "must not be present");
+                    Fail("BlockChainAddressOrWallet", "must not be present when SafekeepingAccount is present");
             }
         });
 
@@ -90,7 +90,7 @@ public partial class SecuritiesTransactionCancellationRequest002V07Validator : A
             if (x?.BlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.SafekeepingAccount is not null)))
-                    Fail("SafekeepingAccount", "must not be present");
+                    Fail("SafekeepingAccount", "must not be present when BlockChainAddressOrWallet is present");
             }
         });
 

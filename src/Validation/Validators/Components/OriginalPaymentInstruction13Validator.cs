@@ -34,7 +34,7 @@ public partial class OriginalPaymentInstruction13Validator : AbstractValidator<I
             if ((x?.PaymentInformationCancellation is not null) && (RuleOps.IsText(x?.PaymentInformationCancellation, "true")))
             {
                 if (!((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
-                    Fail("TransactionInformation[*]", "must not be present");
+                    Fail("TransactionInformation[*]", "must not be present when PaymentInformationCancellation is present and PaymentInformationCancellation equals true");
             }
         });
 
@@ -47,7 +47,7 @@ public partial class OriginalPaymentInstruction13Validator : AbstractValidator<I
             if ((x?.PaymentInformationCancellation is not null) && (RuleOps.IsText(x?.PaymentInformationCancellation, "false")))
             {
                 if (!(x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null))
-                    Fail("TransactionInformation[0]", "must be present");
+                    Fail("TransactionInformation[0]", "must be present when PaymentInformationCancellation is present and PaymentInformationCancellation equals false");
             }
         });
 
@@ -65,7 +65,7 @@ public partial class OriginalPaymentInstruction13Validator : AbstractValidator<I
                 {
                     found1++;
                     if (!(i2?.Case is not null))
-                        Fail("TransactionInformation[" + r2 + "].Case", "must be present");
+                        Fail("TransactionInformation[" + r2 + "].Case", "must be present when Case is present and TransactionInformation[0] is present");
                     r2++;
                 }
                 if (found1 == 0)

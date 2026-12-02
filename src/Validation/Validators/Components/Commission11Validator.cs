@@ -26,12 +26,12 @@ public partial class Commission11Validator : AbstractValidator<ICommission11>
             if ((x?.Type is not null) || (x?.ExtendedType is not null))
             {
                 if (!((x?.Amount is not null) || (x?.Rate is not null)))
-                    Fail("Amount", "one of these must hold: Amount is present or Rate is present");
+                    Fail("Amount", "one of these must hold: Amount is present or Rate is present when (Type is present or ExtendedType is present)");
             }
             if ((x?.Amount is not null) || (x?.Rate is not null))
             {
                 if (!((x?.Type is not null) || (x?.ExtendedType is not null)))
-                    Fail("Type", "one of these must hold: Type is present or ExtendedType is present");
+                    Fail("Type", "one of these must hold: Type is present or ExtendedType is present when (Amount is present or Rate is present)");
             }
         });
 
@@ -45,7 +45,7 @@ public partial class Commission11Validator : AbstractValidator<ICommission11>
             if (x?.CommercialAgreementReference is not null)
             {
                 if (!(x?.NewCommercialAgreementReferenceIndicator is not null))
-                    Fail("NewCommercialAgreementReferenceIndicator", "must be present");
+                    Fail("NewCommercialAgreementReferenceIndicator", "must be present when CommercialAgreementReference is present");
             }
         });
 

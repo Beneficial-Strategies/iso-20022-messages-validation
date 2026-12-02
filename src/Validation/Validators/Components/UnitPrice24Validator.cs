@@ -47,7 +47,7 @@ public partial class UnitPrice24Validator : AbstractValidator<IUnitPrice24>
             if ((x?.PriceType as BeneficialStrategies.Iso20022.Choices.PriceType6Choice.ICode)?.Value != TypeOfPrice9Code.NonAdjustedUnpublished)
             {
                 if (!(!(x?.CalculationBasis is not null)))
-                    Fail("CalculationBasis", "must not be present");
+                    Fail("CalculationBasis", "must not be present when PriceType.Code differs from NAUP");
             }
         });
 

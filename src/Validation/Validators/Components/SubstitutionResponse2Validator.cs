@@ -29,9 +29,9 @@ public partial class SubstitutionResponse2Validator : AbstractValidator<ISubstit
             if (x?.ResponseType == Status4Code.Accepted)
             {
                 if (!(x?.CollateralSubstitutionAcceptanceDetails is not null))
-                    Fail("CollateralSubstitutionAcceptanceDetails", "must be present");
+                    Fail("CollateralSubstitutionAcceptanceDetails", "must be present when ResponseType equals Accepted");
                 if (!(!(x?.CollateralSubstitutionRejectionDetails is not null)))
-                    Fail("CollateralSubstitutionRejectionDetails", "must not be present");
+                    Fail("CollateralSubstitutionRejectionDetails", "must not be present when ResponseType equals Accepted");
             }
         });
 
@@ -44,9 +44,9 @@ public partial class SubstitutionResponse2Validator : AbstractValidator<ISubstit
             if (x?.ResponseType == Status4Code.Rejected)
             {
                 if (!(x?.CollateralSubstitutionRejectionDetails is not null))
-                    Fail("CollateralSubstitutionRejectionDetails", "must be present");
+                    Fail("CollateralSubstitutionRejectionDetails", "must be present when ResponseType equals Rejected");
                 if (!(!(x?.CollateralSubstitutionAcceptanceDetails is not null)))
-                    Fail("CollateralSubstitutionAcceptanceDetails", "must not be present");
+                    Fail("CollateralSubstitutionAcceptanceDetails", "must not be present when ResponseType equals Rejected");
             }
         });
 

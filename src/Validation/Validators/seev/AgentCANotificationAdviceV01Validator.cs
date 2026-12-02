@@ -56,9 +56,9 @@ public partial class AgentCANotificationAdviceV01Validator : AbstractValidator<I
             if ((x?.CorporateActionGeneralInformation?.MandatoryVoluntaryEventType as BeneficialStrategies.Iso20022.Choices.CorporateActionMandatoryVoluntary1FormatChoice.ICode)?.Value == CorporateActionMandatoryVoluntary1Code.Mandatory)
             {
                 if (!(x?.CorporateActionDetails?.DefaultOptionNumber is not null))
-                    Fail("CorporateActionDetails.DefaultOptionNumber", "must be present");
+                    Fail("CorporateActionDetails.DefaultOptionNumber", "must be present when CorporateActionGeneralInformation.MandatoryVoluntaryEventType.Code equals MAND");
                 if (!(x?.CorporateActionDetails?.DefaultOptionType is not null))
-                    Fail("CorporateActionDetails.DefaultOptionType", "must be present");
+                    Fail("CorporateActionDetails.DefaultOptionType", "must be present when CorporateActionGeneralInformation.MandatoryVoluntaryEventType.Code equals MAND");
             }
         });
 

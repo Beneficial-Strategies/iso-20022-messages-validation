@@ -84,12 +84,12 @@ public partial class SubscriptionExecution6Validator : AbstractValidator<ISubscr
             if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false"))
             {
                 if (!(!(x?.PhysicalDeliveryDetails is not null)))
-                    Fail("PhysicalDeliveryDetails", "must not be present");
+                    Fail("PhysicalDeliveryDetails", "must not be present when PhysicalDeliveryIndicator equals false");
             }
             if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true"))
             {
                 if (!(x?.PhysicalDeliveryDetails is not null))
-                    Fail("PhysicalDeliveryDetails", "must be present");
+                    Fail("PhysicalDeliveryDetails", "must be present when PhysicalDeliveryIndicator equals true");
             }
         });
 
@@ -119,7 +119,7 @@ public partial class SubscriptionExecution6Validator : AbstractValidator<ISubscr
             if (x?.RequestedSettlementCurrency is not null)
             {
                 if (!(RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat(new object?[] { x?.SettlementAmount?.Currency }))))
-                    Fail("RequestedSettlementCurrency", "RequestedSettlementCurrency is one value in all items (with /SettlementAmount/@Currency)");
+                    Fail("RequestedSettlementCurrency", "RequestedSettlementCurrency is one value in all items (with /SettlementAmount/@Currency) when RequestedSettlementCurrency is present");
             }
         });
 

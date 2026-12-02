@@ -35,7 +35,7 @@ public partial class CollateralParties11Validator : AbstractValidator<ICollatera
             if (x?.CollateralAccount is not null)
             {
                 if (!(!(x?.BlockChainAddressOrWallet is not null)))
-                    Fail("BlockChainAddressOrWallet", "must not be present");
+                    Fail("BlockChainAddressOrWallet", "must not be present when CollateralAccount is present");
             }
         });
 
@@ -48,7 +48,7 @@ public partial class CollateralParties11Validator : AbstractValidator<ICollatera
             if (x?.BlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.CollateralAccount is not null)))
-                    Fail("CollateralAccount", "must not be present");
+                    Fail("CollateralAccount", "must not be present when BlockChainAddressOrWallet is present");
             }
         });
 

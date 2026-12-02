@@ -49,7 +49,7 @@ public partial class PaymentSearch8Validator : AbstractValidator<IPaymentSearch8
             if (((x?.InterbankSettlementAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.ICurrencyAndAmountRange) is not null)) && ((x?.InterbankSettlementAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.ICurrencyAndAmountRange) is not null)))
             {
                 if (!((x?.InterbankSettlementAmountCurrency ?? []).All(i3 => !(RuleOps.Has(i3)))))
-                    Fail("InterbankSettlementAmountCurrency[*]", "must not be present");
+                    Fail("InterbankSettlementAmountCurrency[*]", "must not be present when InterbankSettlementAmount[*].CurrencyAndAmountRange is present");
             }
         });
 
@@ -62,7 +62,7 @@ public partial class PaymentSearch8Validator : AbstractValidator<IPaymentSearch8
             if (((x?.InstructedAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.Currency is not null)) && ((x?.InstructedAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.Currency is not null)))
             {
                 if (!((x?.InstructedAmountCurrency ?? []).All(i3 => !(RuleOps.Has(i3)))))
-                    Fail("InstructedAmountCurrency[*]", "must not be present");
+                    Fail("InstructedAmountCurrency[*]", "must not be present when InstructedAmount[*].CurrencyAndAmountRange.Currency is present");
             }
         });
 
@@ -75,7 +75,7 @@ public partial class PaymentSearch8Validator : AbstractValidator<IPaymentSearch8
             if (((x?.InstructedAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.InstructedAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)))
             {
                 if (!(!(x?.CreditDebitIndicator is not null)))
-                    Fail("CreditDebitIndicator", "must not be present");
+                    Fail("CreditDebitIndicator", "must not be present when InstructedAmount[*].CurrencyAndAmountRange.CreditDebitIndicator is present");
             }
         });
 
@@ -88,7 +88,7 @@ public partial class PaymentSearch8Validator : AbstractValidator<IPaymentSearch8
             if (((x?.InstructedAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.InstructedAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)))
             {
                 if (!(!(x?.CreditDebitIndicator is not null)))
-                    Fail("CreditDebitIndicator", "must not be present");
+                    Fail("CreditDebitIndicator", "must not be present when InstructedAmount[*].ImpliedCurrencyAndAmountRange.CreditDebitIndicator is present");
             }
         });
 
@@ -101,7 +101,7 @@ public partial class PaymentSearch8Validator : AbstractValidator<IPaymentSearch8
             if (((x?.InterbankSettlementAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.InterbankSettlementAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)))
             {
                 if (!(!(x?.CreditDebitIndicator is not null)))
-                    Fail("CreditDebitIndicator", "must not be present");
+                    Fail("CreditDebitIndicator", "must not be present when InterbankSettlementAmount[*].CurrencyAndAmountRange.CreditDebitIndicator is present");
             }
         });
 
@@ -114,7 +114,7 @@ public partial class PaymentSearch8Validator : AbstractValidator<IPaymentSearch8
             if (((x?.InterbankSettlementAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.InterbankSettlementAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)))
             {
                 if (!(!(x?.CreditDebitIndicator is not null)))
-                    Fail("CreditDebitIndicator", "must not be present");
+                    Fail("CreditDebitIndicator", "must not be present when InterbankSettlementAmount[*].ImpliedCurrencyAndAmountRange.CreditDebitIndicator is present");
             }
         });
 

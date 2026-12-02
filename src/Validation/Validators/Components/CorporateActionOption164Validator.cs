@@ -67,11 +67,11 @@ public partial class CorporateActionOption164Validator : AbstractValidator<ICorp
             if ((x?.OptionType is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption30Choice.ICode)?.Value == CorporateActionOption11Code.Other))
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when OptionType is present and OptionType.Code equals Other");
                 if (!(x?.AdditionalInformation?.AdditionalText is not null))
-                    Fail("AdditionalInformation.AdditionalText", "must be present");
+                    Fail("AdditionalInformation.AdditionalText", "must be present when OptionType is present and OptionType.Code equals Other");
                 if (!(x?.AdditionalInformation?.AdditionalText?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation", "must be present when OptionType is present and OptionType.Code equals Other");
             }
         });
 
@@ -88,7 +88,7 @@ public partial class CorporateActionOption164Validator : AbstractValidator<ICorp
             if ((RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true")) || (RuleOps.IsText(x?.ChangeAllowedIndicator, "true")))
             {
                 if (!(x?.PeriodDetails?.RevocabilityPeriod is not null))
-                    Fail("PeriodDetails.RevocabilityPeriod", "must be present");
+                    Fail("PeriodDetails.RevocabilityPeriod", "must be present when (WithdrawalAllowedIndicator equals true or ChangeAllowedIndicator equals true)");
             }
         });
 
@@ -102,7 +102,7 @@ public partial class CorporateActionOption164Validator : AbstractValidator<ICorp
             if (RuleOps.IsText((x?.DefaultProcessingOrStandingInstruction as BeneficialStrategies.Iso20022.Choices.DefaultProcessingOrStandingInstruction1Choice.IDefaultOptionIndicator)?.Value, "true"))
             {
                 if (!(!RuleOps.IsText(x?.AppliedOptionIndicator, "true")))
-                    Fail("AppliedOptionIndicator", "must not equal true");
+                    Fail("AppliedOptionIndicator", "must not equal true when DefaultProcessingOrStandingInstruction.DefaultOptionIndicator equals true");
             }
         });
 
@@ -115,11 +115,11 @@ public partial class CorporateActionOption164Validator : AbstractValidator<ICorp
             if ((x?.OptionFeatures ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OptionFeaturesFormat24Choice.ICode)?.Value != OptionFeatures11Code.InstructCashAmount))
             {
                 if (!(!(x?.PriceDetails?.MaximumCashToInstruct is not null)))
-                    Fail("PriceDetails.MaximumCashToInstruct", "must not be present");
+                    Fail("PriceDetails.MaximumCashToInstruct", "must not be present when OptionFeatures[*].Code differs from InstructCashAmount");
                 if (!(!(x?.PriceDetails?.MinimumCashToInstruct is not null)))
-                    Fail("PriceDetails.MinimumCashToInstruct", "must not be present");
+                    Fail("PriceDetails.MinimumCashToInstruct", "must not be present when OptionFeatures[*].Code differs from InstructCashAmount");
                 if (!(!(x?.PriceDetails?.MinimumMultipleCashToInstruct is not null)))
-                    Fail("PriceDetails.MinimumMultipleCashToInstruct", "must not be present");
+                    Fail("PriceDetails.MinimumMultipleCashToInstruct", "must not be present when OptionFeatures[*].Code differs from InstructCashAmount");
             }
         });
 

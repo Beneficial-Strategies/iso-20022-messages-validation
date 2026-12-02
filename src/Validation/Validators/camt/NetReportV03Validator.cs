@@ -37,7 +37,7 @@ public partial class NetReportV03Validator : AbstractValidator<INetReportV03>
                 ctx.Report("CounterpartyIdentificationRule", "NetReportV03: NetServiceCounterpartyIdentification must only be used at this level if all of the underlying obligations are with a single counterparty. (CounterpartyIdentificationRule).", property, expected);
             if (x?.NetServiceCounterpartyIdentification is not null)
             {
-                foreach (var different in RuleOps.Differing((x?.NetObligation ?? []).Select((i1, n) => ("NetObligation[" + n + "].CounterpartyNettingIdentification", (object?)(new object?[] { i1?.CounterpartyNettingIdentification }.FirstOrDefault()), n))))
+                foreach (var different in RuleOps.Differing((x?.NetObligation ?? []).Select((i1, n) => ("NetObligation[" + n + "].CounterpartyNettingIdentification", (object?)(new object?[] { i1?.CounterpartyNettingIdentification }.FirstOrDefault()), n)), ctx.Iso(), "CounterpartyIdentificationRule", "NetObligation"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });

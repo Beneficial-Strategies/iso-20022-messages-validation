@@ -39,12 +39,12 @@ public partial class CustomerPaymentReversalV01Validator : AbstractValidator<ICu
             if (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true"))
             {
                 if (!((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
-                    Fail("TransactionInformation", "must not be present");
+                    Fail("TransactionInformation", "must not be present when GroupHeader.GroupReversal equals true");
             }
             if (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false"))
             {
                 if (!((x?.TransactionInformation?.Any() ?? false)))
-                    Fail("TransactionInformation", "must be present");
+                    Fail("TransactionInformation", "must be present when GroupHeader.GroupReversal equals false");
             }
         });
 
@@ -58,7 +58,7 @@ public partial class CustomerPaymentReversalV01Validator : AbstractValidator<ICu
             if (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true"))
             {
                 if (!((x?.OriginalGroupInformation?.ReversalReasonInformation ?? []).Any(i1 => i1?.ReversalReason is not null)))
-                    Fail("OriginalGroupInformation.ReversalReasonInformation.ReversalReason", "must be present");
+                    Fail("OriginalGroupInformation.ReversalReasonInformation.ReversalReason", "must be present when GroupHeader.GroupReversal equals true");
             }
         });
 
@@ -72,7 +72,7 @@ public partial class CustomerPaymentReversalV01Validator : AbstractValidator<ICu
             if (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false"))
             {
                 if (!(RuleOps.Number(x?.GroupHeader?.NumberOfTransactions) == ((x?.TransactionInformation) ?? []).Count()))
-                    Fail("GroupHeader.NumberOfTransactions", "must equal the number of occurrences of TransactionInformation");
+                    Fail("GroupHeader.NumberOfTransactions", "must equal the number of occurrences of TransactionInformation when GroupHeader.GroupReversal equals false");
             }
         });
 

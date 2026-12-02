@@ -40,7 +40,7 @@ public partial class Drawdown04Validator : AbstractValidator<IDrawdown04>
             if ((RuleOps.IsText(x?.RecipientOfDrawdownIndicator, "false")) || (RuleOps.IsText(x?.RecipientOfDrawdownIndicator, "0")))
             {
                 if (!(!(x?.BeneficiaryDetails is not null)))
-                    Fail("BeneficiaryDetails", "must not be present");
+                    Fail("BeneficiaryDetails", "must not be present when (RecipientOfDrawdownIndicator equals false or RecipientOfDrawdownIndicator equals 0)");
             }
         });
 

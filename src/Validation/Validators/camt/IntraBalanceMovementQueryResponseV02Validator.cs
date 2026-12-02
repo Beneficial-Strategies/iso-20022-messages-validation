@@ -40,7 +40,7 @@ public partial class IntraBalanceMovementQueryResponseV02Validator : AbstractVal
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!(x?.ReportOrError is not null))
-                    Fail("ReportOrError", "must be present");
+                    Fail("ReportOrError", "must be present when ReportGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -54,7 +54,7 @@ public partial class IntraBalanceMovementQueryResponseV02Validator : AbstractVal
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!(!(x?.ReportOrError is not null)))
-                    Fail("ReportOrError", "must not be present");
+                    Fail("ReportOrError", "must not be present when ReportGeneralDetails.ActivityIndicator equals false");
             }
         });
 
@@ -73,7 +73,7 @@ public partial class IntraBalanceMovementQueryResponseV02Validator : AbstractVal
                 {
                     found1++;
                     if (!(i1?.MovementDetails is not null))
-                        Fail("ReportOrError.Movements.Movement[" + r2 + "].MovementDetails", "must be present");
+                        Fail("ReportOrError.Movements.Movement[" + r2 + "].MovementDetails", "must be present when ReportGeneralDetails.QueryType equals FULL and ReportOrError.Movements is present");
                     r2++;
                 }
                 if (found1 == 0)
@@ -94,7 +94,7 @@ public partial class IntraBalanceMovementQueryResponseV02Validator : AbstractVal
                 foreach (var i1 in (x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError11Choice.IMovements)?.Value?.Movement ?? [])
                 {
                     if (!(!(i1?.MovementDetails is not null)))
-                        Fail("ReportOrError.Movements.Movement[" + r2 + "].MovementDetails", "must not be present");
+                        Fail("ReportOrError.Movements.Movement[" + r2 + "].MovementDetails", "must not be present when ReportGeneralDetails.QueryType equals STTS and ReportOrError.Movements is present");
                     r2++;
                 }
             }

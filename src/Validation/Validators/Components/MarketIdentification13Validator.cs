@@ -33,7 +33,7 @@ public partial class MarketIdentification13Validator : AbstractValidator<IMarket
             if ((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType12Choice.ICode)?.Value != MarketType2Code.Various)
             {
                 if (!(x?.Identification is not null))
-                    Fail("Identification", "must be present");
+                    Fail("Identification", "must be present when Type.Code differs from VARI");
             }
         });
 

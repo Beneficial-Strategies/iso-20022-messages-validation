@@ -50,7 +50,7 @@ public partial class MeetingInstructionV11Validator : AbstractValidator<IMeeting
             if (x?.Pagination is not null)
             {
                 if (!(x?.MeetingInstructionIdentification is not null))
-                    Fail("MeetingInstructionIdentification", "must be present");
+                    Fail("MeetingInstructionIdentification", "must be present when Pagination is present");
             }
         });
 

@@ -65,7 +65,7 @@ public partial class SettlementDetails62Validator : AbstractValidator<ISettlemen
             if ((x?.HoldIndicator is not null) && (RuleOps.IsText(x?.HoldIndicator, "true")))
             {
                 if (!(!(x?.FXStandingInstruction is not null)))
-                    Fail("FXStandingInstruction", "must not be present");
+                    Fail("FXStandingInstruction", "must not be present when HoldIndicator is present and HoldIndicator equals true");
             }
         });
 

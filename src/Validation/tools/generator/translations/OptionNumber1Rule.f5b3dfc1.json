@@ -2,6 +2,6 @@
  "rule": "OptionNumber1Rule",
  "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.",
  "reading": "",
- "known_issue": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+ "known_issue": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
  "rules": []
 }

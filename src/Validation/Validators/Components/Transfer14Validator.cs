@@ -43,7 +43,7 @@ public partial class Transfer14Validator : AbstractValidator<ITransfer14>
             if (x?.Rounding is not null)
             {
                 if (!(x?.PortfolioTransferOutRate is not null))
-                    Fail("PortfolioTransferOutRate", "must be present");
+                    Fail("PortfolioTransferOutRate", "must be present when Rounding is present");
             }
         });
 

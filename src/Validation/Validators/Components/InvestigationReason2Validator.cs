@@ -38,7 +38,7 @@ public partial class InvestigationReason2Validator : AbstractValidator<IInvestig
             if (RuleOps.InList((x?.Reason as BeneficialStrategies.Iso20022.Choices.InvestigationReason1Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code))
             {
                 if (!((x?.AdditionalRequestData is not null) && (x?.AdditionalRequestData is not null)))
-                    Fail("AdditionalRequestData[*]", "must be present");
+                    Fail("AdditionalRequestData[*]", "must be present when Reason.Code is in ValidationRuleNarrative1Code");
             }
         });
 

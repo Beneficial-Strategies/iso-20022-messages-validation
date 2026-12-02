@@ -29,14 +29,14 @@ public partial class UnderlyingTransaction30Validator : AbstractValidator<IUnder
             if ((x?.OriginalGroupInformationAndCancellation?.GroupCancellation is not null) && (RuleOps.IsText(x?.OriginalGroupInformationAndCancellation?.GroupCancellation, "true")))
             {
                 if (!(((x?.OriginalGroupInformationAndCancellation?.CancellationReasonInformation ?? []).All(i1 => i1 is not null)) && ((x?.OriginalGroupInformationAndCancellation?.CancellationReasonInformation?.Any() ?? false))))
-                    Fail("OriginalGroupInformationAndCancellation.CancellationReasonInformation[*]", "must be present");
+                    Fail("OriginalGroupInformationAndCancellation.CancellationReasonInformation[*]", "must be present when OriginalGroupInformationAndCancellation.GroupCancellation is present and OriginalGroupInformationAndCancellation.GroupCancellation equals true");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i2 in x?.OriginalGroupInformationAndCancellation?.CancellationReasonInformation ?? [])
                 {
                     found1++;
                     if (!(i2?.Reason is not null))
-                        Fail("OriginalGroupInformationAndCancellation.CancellationReasonInformation[" + r2 + "].Reason", "must be present");
+                        Fail("OriginalGroupInformationAndCancellation.CancellationReasonInformation[" + r2 + "].Reason", "must be present when OriginalGroupInformationAndCancellation.GroupCancellation is present and OriginalGroupInformationAndCancellation.GroupCancellation equals true");
                     r2++;
                 }
                 if (found1 == 0)
@@ -54,7 +54,7 @@ public partial class UnderlyingTransaction30Validator : AbstractValidator<IUnder
             if (RuleOps.IsText(x?.OriginalGroupInformationAndCancellation?.GroupCancellation, "false"))
             {
                 if (!(RuleOps.Number(x?.OriginalGroupInformationAndCancellation?.NumberOfTransactions) == (x?.OriginalPaymentInformationAndCancellation ?? []).SelectMany(i1 => i1?.TransactionInformation ?? []).Count(v => (object?)v is not null)))
-                    Fail("OriginalGroupInformationAndCancellation.NumberOfTransactions", "must equal the number of occurrences of OriginalPaymentInformationAndCancellation[*].TransactionInformation[*]");
+                    Fail("OriginalGroupInformationAndCancellation.NumberOfTransactions", "must equal the number of occurrences of OriginalPaymentInformationAndCancellation[*].TransactionInformation[*] when OriginalGroupInformationAndCancellation.GroupCancellation equals false");
             }
         });
 
@@ -67,7 +67,7 @@ public partial class UnderlyingTransaction30Validator : AbstractValidator<IUnder
             if ((x?.OriginalGroupInformationAndCancellation?.GroupCancellation is not null) && (RuleOps.IsText(x?.OriginalGroupInformationAndCancellation?.GroupCancellation, "true")))
             {
                 if (!((x?.OriginalPaymentInformationAndCancellation ?? []).All(i1 => !(i1 is not null))))
-                    Fail("OriginalPaymentInformationAndCancellation[*]", "must not be present");
+                    Fail("OriginalPaymentInformationAndCancellation[*]", "must not be present when OriginalGroupInformationAndCancellation.GroupCancellation is present and OriginalGroupInformationAndCancellation.GroupCancellation equals true");
             }
         });
 
@@ -80,7 +80,7 @@ public partial class UnderlyingTransaction30Validator : AbstractValidator<IUnder
             if ((x?.OriginalGroupInformationAndCancellation?.GroupCancellation is not null) && (RuleOps.IsText(x?.OriginalGroupInformationAndCancellation?.GroupCancellation, "false")))
             {
                 if (!(x?.OriginalPaymentInformationAndCancellation?.Skip(0).FirstOrDefault() is not null))
-                    Fail("OriginalPaymentInformationAndCancellation[0]", "must be present");
+                    Fail("OriginalPaymentInformationAndCancellation[0]", "must be present when OriginalGroupInformationAndCancellation.GroupCancellation is present and OriginalGroupInformationAndCancellation.GroupCancellation equals false");
             }
         });
 
@@ -96,7 +96,7 @@ public partial class UnderlyingTransaction30Validator : AbstractValidator<IUnder
                 foreach (var i2 in x?.OriginalPaymentInformationAndCancellation ?? [])
                 {
                     if (!(!(i2?.Case is not null)))
-                        Fail("OriginalPaymentInformationAndCancellation[" + r2 + "].Case", "must not be present");
+                        Fail("OriginalPaymentInformationAndCancellation[" + r2 + "].Case", "must not be present when OriginalGroupInformationAndCancellation is present and OriginalGroupInformationAndCancellation.Case is present and OriginalPaymentInformationAndCancellation[0] is present");
                     r2++;
                 }
             }
@@ -117,7 +117,7 @@ public partial class UnderlyingTransaction30Validator : AbstractValidator<IUnder
                     foreach (var i7 in i6?.TransactionInformation ?? [])
                     {
                         if (!(!(i7?.Case is not null)))
-                            Fail("OriginalPaymentInformationAndCancellation[" + r2 + "].TransactionInformation[" + r3 + "].Case", "must not be present");
+                            Fail("OriginalPaymentInformationAndCancellation[" + r2 + "].TransactionInformation[" + r3 + "].Case", "must not be present when OriginalGroupInformationAndCancellation is present and OriginalGroupInformationAndCancellation.Case is present and OriginalPaymentInformationAndCancellation[0] is present and OriginalPaymentInformationAndCancellation[*].TransactionInformation[0] is present");
                         r3++;
                     }
                     r2++;

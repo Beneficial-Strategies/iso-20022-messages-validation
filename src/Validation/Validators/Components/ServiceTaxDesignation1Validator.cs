@@ -27,7 +27,7 @@ public partial class ServiceTaxDesignation1Validator : AbstractValidator<IServic
             if (x?.Region is not null)
             {
                 if (!((x?.Code == ServiceTaxDesignation1Code.ZeroRate) || (x?.Code == ServiceTaxDesignation1Code.Taxable)))
-                    Fail("Code", "one of these must hold: Code equals ZeroRate or Code equals Taxable");
+                    Fail("Code", "one of these must hold: Code equals ZeroRate or Code equals Taxable when Region is present");
             }
         });
 

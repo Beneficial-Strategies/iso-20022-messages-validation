@@ -38,7 +38,7 @@ public partial class CustodyStatementOfHoldings2Validator : AbstractValidator<IC
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!(((x?.BalanceForAccount?.Any() ?? false)) || ((x?.SubAccountDetails?.Any() ?? false))))
-                    Fail("BalanceForAccount", "one of these must hold: BalanceForAccount is present or SubAccountDetails is present");
+                    Fail("BalanceForAccount", "one of these must hold: BalanceForAccount is present or SubAccountDetails is present when StatementGeneralDetails.ActivityIndicator equals true");
             }
         });
 

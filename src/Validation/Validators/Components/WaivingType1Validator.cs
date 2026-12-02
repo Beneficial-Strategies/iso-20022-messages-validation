@@ -24,7 +24,7 @@ public partial class WaivingType1Validator : AbstractValidator<IWaivingType1>
             if (x?.Structured == WaivingInstruction2Code.Other)
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

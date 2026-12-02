@@ -77,7 +77,7 @@ public partial class AccountModificationInstructionV06Validator : AbstractValida
                 foreach (var i2 in x?.ModifiedSavingsInvestmentPlan ?? [])
                 {
                     if (!(!((i2?.InvestmentPlan?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IUnit) is not null)))
-                        Fail("ModifiedSavingsInvestmentPlan[" + r2 + "].InvestmentPlan.Quantity.Unit", "must not be present");
+                        Fail("ModifiedSavingsInvestmentPlan[" + r2 + "].InvestmentPlan.Quantity.Unit", "must not be present when ModifiedSavingsInvestmentPlan[*] is present");
                     r2++;
                 }
             }

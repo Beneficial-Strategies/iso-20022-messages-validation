@@ -63,7 +63,7 @@ public partial class FIToFIPaymentCancellationRequestV09Validator : AbstractVali
                 foreach (var i3 in x?.Underlying ?? [])
                 {
                     if (!(!(i3?.OriginalGroupInformationAndCancellation?.Case is not null)))
-                        Fail("Underlying[" + r2 + "].OriginalGroupInformationAndCancellation.Case", "must not be present");
+                        Fail("Underlying[" + r2 + "].OriginalGroupInformationAndCancellation.Case", "must not be present when Case is present and Underlying[0] is present and Underlying[0].OriginalGroupInformationAndCancellation is present");
                     r2++;
                 }
             }
@@ -84,7 +84,7 @@ public partial class FIToFIPaymentCancellationRequestV09Validator : AbstractVali
                     foreach (var i5 in i4?.TransactionInformation ?? [])
                     {
                         if (!(!(i5?.Case is not null)))
-                            Fail("Underlying[" + r2 + "].TransactionInformation[" + r3 + "].Case", "must not be present");
+                            Fail("Underlying[" + r2 + "].TransactionInformation[" + r3 + "].Case", "must not be present when Case is present and Underlying[0] is present and Underlying[0].TransactionInformation[0] is present");
                         r3++;
                     }
                     r2++;

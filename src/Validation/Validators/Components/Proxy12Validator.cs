@@ -27,7 +27,7 @@ public partial class Proxy12Validator : AbstractValidator<IProxy12>
             if ((x?.ProxyType == ProxyType3Code.Discretionary) || (x?.ProxyType == ProxyType3Code.SecurityHolder))
             {
                 if (!(x?.PersonDetails is not null))
-                    Fail("PersonDetails", "must be present");
+                    Fail("PersonDetails", "must be present when (ProxyType equals Discretionary or ProxyType equals SecurityHolder)");
             }
         });
 

@@ -32,7 +32,7 @@ public partial class Cheque7Validator : AbstractValidator<ICheque7>
             if ((x?.ChequeType is not null) && (RuleOps.InList(x?.ChequeType, CodeLists.ChequeType3Code)))
             {
                 if (!(!(x?.ChequeMaturityDate is not null)))
-                    Fail("ChequeMaturityDate", "must not be present");
+                    Fail("ChequeMaturityDate", "must not be present when ChequeType is present and ChequeType is in ChequeType3Code");
             }
         });
 

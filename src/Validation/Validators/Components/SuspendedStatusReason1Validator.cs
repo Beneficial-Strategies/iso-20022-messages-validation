@@ -27,7 +27,7 @@ public partial class SuspendedStatusReason1Validator : AbstractValidator<ISuspen
             if ((x?.Structured ?? []).Any(i1 => i1 == SuspendedStatusReason2Code.Other))
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

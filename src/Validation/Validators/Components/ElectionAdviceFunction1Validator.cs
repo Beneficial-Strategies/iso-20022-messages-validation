@@ -30,9 +30,9 @@ public partial class ElectionAdviceFunction1Validator : AbstractValidator<IElect
             if (x?.ElectionType == ElectionType1Code.OptionChange)
             {
                 if (!(x?.PreviousAgentCAElectionAdviceIdentification is not null))
-                    Fail("PreviousAgentCAElectionAdviceIdentification", "must be present");
+                    Fail("PreviousAgentCAElectionAdviceIdentification", "must be present when ElectionType equals CHAN");
                 if (!(x?.AgentCAElectionStatusAdviceIdentification is not null))
-                    Fail("AgentCAElectionStatusAdviceIdentification", "must be present");
+                    Fail("AgentCAElectionStatusAdviceIdentification", "must be present when ElectionType equals CHAN");
             }
         });
 

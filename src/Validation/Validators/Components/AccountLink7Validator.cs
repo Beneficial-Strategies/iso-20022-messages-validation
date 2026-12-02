@@ -39,7 +39,7 @@ public partial class AccountLink7Validator : AbstractValidator<IAccountLink7>
             if (x?.SecuritiesAccount is not null)
             {
                 if (!(!(x?.BlockChainAddressOrWallet is not null)))
-                    Fail("BlockChainAddressOrWallet", "must not be present");
+                    Fail("BlockChainAddressOrWallet", "must not be present when SecuritiesAccount is present");
             }
         });
 
@@ -52,7 +52,7 @@ public partial class AccountLink7Validator : AbstractValidator<IAccountLink7>
             if (x?.BlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.SecuritiesAccount is not null)))
-                    Fail("SecuritiesAccount", "must not be present");
+                    Fail("SecuritiesAccount", "must not be present when BlockChainAddressOrWallet is present");
             }
         });
 

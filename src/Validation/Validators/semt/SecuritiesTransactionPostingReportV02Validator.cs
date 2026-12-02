@@ -54,7 +54,7 @@ public partial class SecuritiesTransactionPostingReportV02Validator : AbstractVa
             if ((RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "false")) && (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")))
             {
                 if (!(((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))) || (((x?.FinancialInstrumentDetails ?? []).All(i2 => i2 is not null)) && ((x?.FinancialInstrumentDetails?.Any() ?? false)))))
-                    Fail("SubAccountDetails[*]", "one of these must hold: SubAccountDetails[*] is absent or FinancialInstrumentDetails[*] is present");
+                    Fail("SubAccountDetails[*]", "one of these must hold: SubAccountDetails[*] is absent or FinancialInstrumentDetails[*] is present when StatementGeneralDetails.SubAccountIndicator equals false and StatementGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -67,7 +67,7 @@ public partial class SecuritiesTransactionPostingReportV02Validator : AbstractVa
             if ((RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "true")) && (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")))
             {
                 if (!((((x?.SubAccountDetails ?? []).All(i1 => i1 is not null)) && ((x?.SubAccountDetails?.Any() ?? false))) || ((x?.FinancialInstrumentDetails ?? []).All(i2 => !(i2 is not null)))))
-                    Fail("SubAccountDetails[*]", "one of these must hold: SubAccountDetails[*] is present or FinancialInstrumentDetails[*] is absent");
+                    Fail("SubAccountDetails[*]", "one of these must hold: SubAccountDetails[*] is present or FinancialInstrumentDetails[*] is absent when StatementGeneralDetails.SubAccountIndicator equals true and StatementGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -80,9 +80,9 @@ public partial class SecuritiesTransactionPostingReportV02Validator : AbstractVa
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))))
-                    Fail("SubAccountDetails[*]", "must not be present");
+                    Fail("SubAccountDetails[*]", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
                 if (!((x?.FinancialInstrumentDetails ?? []).All(i2 => !(i2 is not null))))
-                    Fail("FinancialInstrumentDetails[*]", "must not be present");
+                    Fail("FinancialInstrumentDetails[*]", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
             }
         });
 

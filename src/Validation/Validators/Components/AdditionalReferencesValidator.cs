@@ -29,7 +29,7 @@ public partial class AdditionalReferencesValidator : AbstractValidator<IAddition
             if (!(x?.MessageName is not null))
             {
                 if (!(x?.ReferenceIssuer is not null))
-                    Fail("ReferenceIssuer", "must be present");
+                    Fail("ReferenceIssuer", "must be present when MessageName is absent");
             }
         });
 

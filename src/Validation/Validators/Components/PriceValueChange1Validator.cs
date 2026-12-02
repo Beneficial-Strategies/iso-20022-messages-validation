@@ -26,7 +26,7 @@ public partial class PriceValueChange1Validator : AbstractValidator<IPriceValueC
             if (!(x?.Amount is not null))
             {
                 if (!(x?.Rate is not null))
-                    Fail("Rate", "must be present");
+                    Fail("Rate", "must be present when Amount is absent");
             }
         });
 
@@ -40,7 +40,7 @@ public partial class PriceValueChange1Validator : AbstractValidator<IPriceValueC
             if (!(x?.Amount is not null))
             {
                 if (!(!(x?.AmountSign is not null)))
-                    Fail("AmountSign", "must not be present");
+                    Fail("AmountSign", "must not be present when Amount is absent");
             }
         });
 

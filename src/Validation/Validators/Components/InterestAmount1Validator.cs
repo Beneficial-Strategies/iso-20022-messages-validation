@@ -42,7 +42,7 @@ public partial class InterestAmount1Validator : AbstractValidator<IInterestAmoun
             if (x?.InterestRequestSequence == InterestRequestSequence1Code.Updated)
             {
                 if (!(x?.ReferenceDetails is not null))
-                    Fail("ReferenceDetails", "must be present");
+                    Fail("ReferenceDetails", "must be present when InterestRequestSequence equals Updated");
             }
         });
 

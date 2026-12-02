@@ -45,7 +45,7 @@ public partial class CollateralParameters10Validator : AbstractValidator<ICollat
             if (x?.MainTradingAccountCollateralisation is not null)
             {
                 if (!(x?.CollateralSide == CollateralRole1Code.CollateralGiver))
-                    Fail("CollateralSide", "must equal CollateralGiver");
+                    Fail("CollateralSide", "must equal CollateralGiver when MainTradingAccountCollateralisation is present");
             }
         });
 
@@ -58,7 +58,7 @@ public partial class CollateralParameters10Validator : AbstractValidator<ICollat
             if (x?.MainTradingAccountCollateralisation is not null)
             {
                 if (!(((x?.CollateralInstructionType as BeneficialStrategies.Iso20022.Choices.CollateralTransactionType1Choice.ICode)?.Value == CollateralTransactionType1Code.Initiation) || ((x?.CollateralInstructionType as BeneficialStrategies.Iso20022.Choices.CollateralTransactionType1Choice.ICode)?.Value == CollateralTransactionType1Code.CollateralAdjustment) || ((x?.CollateralInstructionType as BeneficialStrategies.Iso20022.Choices.CollateralTransactionType1Choice.ICode)?.Value == CollateralTransactionType1Code.PrincipalExposureAdjustment) || ((x?.CollateralInstructionType as BeneficialStrategies.Iso20022.Choices.CollateralTransactionType1Choice.ICode)?.Value == CollateralTransactionType1Code.MarginAdjustment)))
-                    Fail("CollateralInstructionType.Code", "one of these must hold: CollateralInstructionType.Code equals Initiation or CollateralInstructionType.Code equals CollateralAdjustment or CollateralInstructionType.Code equals PrincipalExposureAdjustment or CollateralInstructionType.Code equals MarginAdjustment");
+                    Fail("CollateralInstructionType.Code", "one of these must hold: CollateralInstructionType.Code equals Initiation or CollateralInstructionType.Code equals CollateralAdjustment or CollateralInstructionType.Code equals PrincipalExposureAdjustment or CollateralInstructionType.Code equals MarginAdjustment when MainTradingAccountCollateralisation is present");
             }
         });
 

@@ -23,7 +23,7 @@ public partial class InstructionProcessingStatus5Validator : AbstractValidator<I
             if (x?.AttendanceCardNumber is not null)
             {
                 if (!(x?.Status == Status9Code.AttendanceConfirmed))
-                    Fail("Status", "must equal AttendanceConfirmed");
+                    Fail("Status", "must equal AttendanceConfirmed when AttendanceCardNumber is present");
             }
         });
 

@@ -28,7 +28,7 @@ public partial class ReferredAgent1Validator : AbstractValidator<IReferredAgent1
             if (x?.Referred != Referred1Code.Referred)
             {
                 if (!(!(x?.ReferredPlacementAgent is not null)))
-                    Fail("ReferredPlacementAgent", "must not be present");
+                    Fail("ReferredPlacementAgent", "must not be present when Referred differs from REFR");
             }
         });
 

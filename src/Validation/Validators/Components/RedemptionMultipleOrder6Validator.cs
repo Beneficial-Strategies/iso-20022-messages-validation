@@ -43,7 +43,7 @@ public partial class RedemptionMultipleOrder6Validator : AbstractValidator<IRede
             if ((x?.IndividualOrderDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
             {
                 if (!(!(x?.BulkCashSettlementDetails is not null)))
-                    Fail("BulkCashSettlementDetails", "must not be present");
+                    Fail("BulkCashSettlementDetails", "must not be present when IndividualOrderDetails.CashSettlementDetails is present");
             }
         });
 
@@ -56,7 +56,7 @@ public partial class RedemptionMultipleOrder6Validator : AbstractValidator<IRede
                 ctx.Report("SettlementCurrencyRule", "RedemptionMultipleOrder6: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrencyRule).", property, expected);
             if (x?.BulkCashSettlementDetails is not null)
             {
-                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n))))
+                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n)), ctx.Iso(), "SettlementCurrencyRule", "IndividualOrderDetails"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });
@@ -77,7 +77,7 @@ public partial class RedemptionMultipleOrder6Validator : AbstractValidator<IRede
                     foreach (var i2 in i1?.RelatedPartyDetails ?? [])
                     {
                         if (!(!(i2?.OrderOriginatorEligibility is not null)))
-                            Fail("IndividualOrderDetails[" + r2 + "].RelatedPartyDetails[" + r3 + "].OrderOriginatorEligibility", "must not be present");
+                            Fail("IndividualOrderDetails[" + r2 + "].RelatedPartyDetails[" + r3 + "].OrderOriginatorEligibility", "must not be present when InvestmentAccountDetails.OrderOriginatorEligibility is present");
                         r3++;
                     }
                     r2++;
@@ -94,7 +94,7 @@ public partial class RedemptionMultipleOrder6Validator : AbstractValidator<IRede
                 ctx.Report("TotalSettlementCurrencyRule", "RedemptionMultipleOrder6: If TotalSettlementAmount is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (TotalSettlementCurrencyRule).", property, expected);
             if (x?.TotalSettlementAmount is not null)
             {
-                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n))))
+                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n)), ctx.Iso(), "TotalSettlementCurrencyRule", "IndividualOrderDetails"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });

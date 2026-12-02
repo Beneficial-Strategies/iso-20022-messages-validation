@@ -24,7 +24,7 @@ public partial class TaxationBasis1Validator : AbstractValidator<ITaxationBasis1
             if (x?.Structured == TaxationBasis3Code.Other)
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

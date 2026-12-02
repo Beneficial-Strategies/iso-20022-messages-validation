@@ -56,7 +56,7 @@ public partial class CustomerCreditTransferInitiationV02Validator : AbstractVali
             if (x?.GroupHeader?.Grouping == Grouping1Code.Grouped)
             {
                 if (!((x?.PaymentInformation ?? []).Count(v => (object?)v is not null) == 1))
-                    Fail("PaymentInformation", "PaymentInformation occurs 1 time(s)");
+                    Fail("PaymentInformation", "PaymentInformation occurs 1 time(s) when GroupHeader.Grouping equals GRPD");
             }
         });
 
@@ -74,7 +74,7 @@ public partial class CustomerCreditTransferInitiationV02Validator : AbstractVali
                 {
                     var row0Name = "PaymentInformation[" + row0++ + "].";
                     if (!((i1?.CreditTransferTransactionInformation ?? []).Count(v => (object?)v is not null) == 1))
-                        Fail(row0Name + "CreditTransferTransactionInformation", "CreditTransferTransactionInformation occurs 1 time(s)");
+                        Fail(row0Name + "CreditTransferTransactionInformation", "CreditTransferTransactionInformation occurs 1 time(s) when GroupHeader.Grouping equals SNGL");
                 }
             }
         });

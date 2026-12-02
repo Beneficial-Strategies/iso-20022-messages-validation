@@ -42,7 +42,7 @@ public partial class Statement78Validator : AbstractValidator<IStatement78>
             if ((x?.StatementBasis as BeneficialStrategies.Iso20022.Choices.StatementBasis14Choice.ICode)?.Value == StatementBasis3Code.FutureMarkToMarket)
             {
                 if (!(x?.StatusType == StatementStatusType1Code.Confirmed))
-                    Fail("StatusType", "must equal Confirmed");
+                    Fail("StatusType", "must equal Confirmed when StatementBasis.Code equals FutureMarkToMarket");
             }
         });
 
@@ -55,7 +55,7 @@ public partial class Statement78Validator : AbstractValidator<IStatement78>
             if ((x?.UpdateType as BeneficialStrategies.Iso20022.Choices.UpdateType15Choice.ICode)?.Value == StatementUpdateType1Code.Delta)
             {
                 if (!(x?.StatusType == StatementStatusType1Code.Pending))
-                    Fail("StatusType", "must equal Pending");
+                    Fail("StatusType", "must equal Pending when UpdateType.Code equals Delta");
             }
         });
 

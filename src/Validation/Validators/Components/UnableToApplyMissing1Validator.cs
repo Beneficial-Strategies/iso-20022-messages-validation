@@ -23,7 +23,7 @@ public partial class UnableToApplyMissing1Validator : AbstractValidator<IUnableT
             if (x?.Code == UnableToApplyMissingInformation3Code.Narrative)
             {
                 if (!(x?.AdditionalMissingInformation is not null))
-                    Fail("AdditionalMissingInformation", "must be present");
+                    Fail("AdditionalMissingInformation", "must be present when Code equals Narrative");
             }
         });
 

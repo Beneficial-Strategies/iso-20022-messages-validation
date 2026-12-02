@@ -46,7 +46,7 @@ public partial class AgentCANotificationStatusAdviceV01Validator : AbstractValid
             if (x?.AgentCANotificationAdviceIdentification is not null)
             {
                 if (!(x?.NotificationAdviceStatus is not null))
-                    Fail("NotificationAdviceStatus", "must be present");
+                    Fail("NotificationAdviceStatus", "must be present when AgentCANotificationAdviceIdentification is present");
             }
         });
 
@@ -60,7 +60,7 @@ public partial class AgentCANotificationStatusAdviceV01Validator : AbstractValid
             if (x?.AgentCANotificationCancellationRequestIdentification is not null)
             {
                 if (!(x?.NotificationCancellationRequestStatus is not null))
-                    Fail("NotificationCancellationRequestStatus", "must be present");
+                    Fail("NotificationCancellationRequestStatus", "must be present when AgentCANotificationCancellationRequestIdentification is present");
             }
         });
 

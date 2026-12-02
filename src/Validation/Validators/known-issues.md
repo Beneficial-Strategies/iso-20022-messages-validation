@@ -387,7 +387,7 @@ Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlement
 
 > For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option.
 
-Not checked because checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.
+Not checked because the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)
 
 Types: `CorporateActionOption141`, `CorporateActionOption144`, `CorporateActionOption151`, `CorporateActionOption156`, `CorporateActionOption167`, `CorporateActionOption169`, `CorporateActionOption182`, `CorporateActionOption184`, `CorporateActionOption186`, `CorporateActionOption187`, `CorporateActionOption196`, `CorporateActionOption197`, `CorporateActionOption201`, `CorporateActionOption203`, `CorporateActionOption238`, `CorporateActionOption239`, `CorporateActionOption241`, `CorporateActionOption242`
 
@@ -635,7 +635,7 @@ Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlement
 
 > For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option.
 
-Not checked because checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+Not checked because the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)
 
 Types: `CorporateActionOption142`, `CorporateActionOption146`, `CorporateActionOption155`, `CorporateActionOption158`, `CorporateActionOption165`, `CorporateActionOption172`, `CorporateActionOption180`, `CorporateActionOption188`, `CorporateActionOption198`, `CorporateActionOption204`, `CorporateActionOption237`, `CorporateActionOption243`
 
@@ -1043,7 +1043,7 @@ Types: `AcceptorConfigurationContent14`, `AcceptorConfigurationContent15`, `Card
 
 > For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
 
-Not checked because checkable (the OptionNumber is different for each option), but the reading vocabulary has no uniqueness over the occurrences of a collection, and the type here is one option, the options being in its parent: a follow-up of the area work.
+Not checked because the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)
 
 Types: `CorporateActionOption103`, `CorporateActionOption21`, `CorporateActionOption25`, `CorporateActionOption38`, `CorporateActionOption42`, `CorporateActionOption5`, `CorporateActionOption57`, `CorporateActionOption6`
 
@@ -1051,7 +1051,7 @@ Types: `CorporateActionOption103`, `CorporateActionOption21`, `CorporateActionOp
 
 > For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType for example in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
 
-Not checked because checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.
+Not checked because the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)
 
 Types: `CorporateActionOption120`, `CorporateActionOption128`, `CorporateActionOption166`, `CorporateActionOption170`, `CorporateActionOption181`, `CorporateActionOption192`, `CorporateActionOption200`, `CorporateActionOption202`
 
@@ -1603,7 +1603,7 @@ Types: `RateDetails11`, `RateDetails15`, `RateDetails2`, `RateDetails7`
 
 > For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
 
-Not checked because checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+Not checked because the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)
 
 Types: `CorporateActionOption118`, `CorporateActionOption123`, `CorporateActionOption131`, `CorporateActionOption134`
 
@@ -1611,7 +1611,7 @@ Types: `CorporateActionOption118`, `CorporateActionOption123`, `CorporateActionO
 
 > For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
 
-Not checked because checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+Not checked because the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)
 
 Types: `CorporateActionOption22`, `CorporateActionOption26`, `CorporateActionOption41`, `CorporateActionOption9`
 
@@ -2187,7 +2187,7 @@ Types: `Trade1`, `Trade2`
 
 > For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
 
-Not checked because checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+Not checked because the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)
 
 Types: `CorporateActionOption116`, `CorporateActionOption121`
 

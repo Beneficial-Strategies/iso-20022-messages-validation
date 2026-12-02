@@ -49,7 +49,7 @@ public partial class SecuritiesBalance3Validator : AbstractValidator<ISecurities
             if (RuleOps.IsText(x?.CollateralIndicator, "true"))
             {
                 if (!(x?.ValuationDetails?.SettlementDate is not null))
-                    Fail("ValuationDetails.SettlementDate", "must be present");
+                    Fail("ValuationDetails.SettlementDate", "must be present when CollateralIndicator equals true");
             }
         });
 
@@ -62,7 +62,7 @@ public partial class SecuritiesBalance3Validator : AbstractValidator<ISecurities
             if (RuleOps.IsText(x?.CollateralIndicator, "false"))
             {
                 if (!(!(x?.ValuationDetails?.SettlementDate is not null)))
-                    Fail("ValuationDetails.SettlementDate", "must not be present");
+                    Fail("ValuationDetails.SettlementDate", "must not be present when CollateralIndicator equals false");
             }
         });
 
@@ -75,7 +75,7 @@ public partial class SecuritiesBalance3Validator : AbstractValidator<ISecurities
             if (x?.SafekeepingAccount is not null)
             {
                 if (!(!(x?.BlockChainAddressOrWallet is not null)))
-                    Fail("BlockChainAddressOrWallet", "must not be present");
+                    Fail("BlockChainAddressOrWallet", "must not be present when SafekeepingAccount is present");
             }
         });
 
@@ -88,7 +88,7 @@ public partial class SecuritiesBalance3Validator : AbstractValidator<ISecurities
             if (x?.BlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.SafekeepingAccount is not null)))
-                    Fail("SafekeepingAccount", "must not be present");
+                    Fail("SafekeepingAccount", "must not be present when BlockChainAddressOrWallet is present");
             }
         });
 

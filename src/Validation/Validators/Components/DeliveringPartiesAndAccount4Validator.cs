@@ -37,7 +37,7 @@ public partial class DeliveringPartiesAndAccount4Validator : AbstractValidator<I
             if (x?.DeliverersIntermediaryDetails is not null)
             {
                 if (!(x?.DeliverersCustodianDetails is not null))
-                    Fail("DeliverersCustodianDetails", "must be present");
+                    Fail("DeliverersCustodianDetails", "must be present when DeliverersIntermediaryDetails is present");
             }
         });
 

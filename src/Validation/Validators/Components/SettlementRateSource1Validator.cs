@@ -29,23 +29,23 @@ public partial class SettlementRateSource1Validator : AbstractValidator<ISettlem
             if (x?.Time is not null)
             {
                 if (!(x?.CountryCode is not null))
-                    Fail("CountryCode", "must be present");
+                    Fail("CountryCode", "must be present when Time is present");
                 if (!(x?.LocationCode is not null))
-                    Fail("LocationCode", "must be present");
+                    Fail("LocationCode", "must be present when Time is present");
             }
             if (x?.CountryCode is not null)
             {
                 if (!(x?.Time is not null))
-                    Fail("Time", "must be present");
+                    Fail("Time", "must be present when CountryCode is present");
                 if (!(x?.LocationCode is not null))
-                    Fail("LocationCode", "must be present");
+                    Fail("LocationCode", "must be present when CountryCode is present");
             }
             if (x?.LocationCode is not null)
             {
                 if (!(x?.Time is not null))
-                    Fail("Time", "must be present");
+                    Fail("Time", "must be present when LocationCode is present");
                 if (!(x?.CountryCode is not null))
-                    Fail("CountryCode", "must be present");
+                    Fail("CountryCode", "must be present when LocationCode is present");
             }
         });
 

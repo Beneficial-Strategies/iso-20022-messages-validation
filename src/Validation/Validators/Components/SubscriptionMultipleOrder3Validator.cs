@@ -41,7 +41,7 @@ public partial class SubscriptionMultipleOrder3Validator : AbstractValidator<ISu
             if ((x?.IndividualOrderDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
             {
                 if (!(!(x?.BulkCashSettlementDetails is not null)))
-                    Fail("BulkCashSettlementDetails", "must not be present");
+                    Fail("BulkCashSettlementDetails", "must not be present when IndividualOrderDetails.CashSettlementDetails is present");
             }
         });
 
@@ -54,7 +54,7 @@ public partial class SubscriptionMultipleOrder3Validator : AbstractValidator<ISu
                 ctx.Report("SettlementCurrency5Rule", "SubscriptionMultipleOrder3: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrency5Rule).", property, expected);
             if (x?.BulkCashSettlementDetails is not null)
             {
-                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n))))
+                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n)), ctx.Iso(), "SettlementCurrency5Rule", "IndividualOrderDetails"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });
@@ -69,14 +69,14 @@ public partial class SubscriptionMultipleOrder3Validator : AbstractValidator<ISu
             if (!(x?.CashSettlementDate is not null))
             {
                 if (!((x?.IndividualOrderDetails?.Any() ?? false)))
-                    Fail("IndividualOrderDetails", "must be present");
+                    Fail("IndividualOrderDetails", "must be present when CashSettlementDate is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.IndividualOrderDetails ?? [])
                 {
                     found1++;
                     if (!(i1?.CashSettlementDate is not null))
-                        Fail("IndividualOrderDetails[" + r2 + "].CashSettlementDate", "must be present");
+                        Fail("IndividualOrderDetails[" + r2 + "].CashSettlementDate", "must be present when CashSettlementDate is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -88,7 +88,7 @@ public partial class SubscriptionMultipleOrder3Validator : AbstractValidator<ISu
                 foreach (var i2 in x?.IndividualOrderDetails ?? [])
                 {
                     if (!(!(i2?.CashSettlementDate is not null)))
-                        Fail("IndividualOrderDetails[" + r4 + "].CashSettlementDate", "must not be present");
+                        Fail("IndividualOrderDetails[" + r4 + "].CashSettlementDate", "must not be present when CashSettlementDate is present");
                     r4++;
                 }
             }
@@ -110,7 +110,7 @@ public partial class SubscriptionMultipleOrder3Validator : AbstractValidator<ISu
                     foreach (var i2 in i1?.RelatedPartyDetails ?? [])
                     {
                         if (!(!(i2?.OrderOriginatorEligibility is not null)))
-                            Fail("IndividualOrderDetails[" + r2 + "].RelatedPartyDetails[" + r3 + "].OrderOriginatorEligibility", "must not be present");
+                            Fail("IndividualOrderDetails[" + r2 + "].RelatedPartyDetails[" + r3 + "].OrderOriginatorEligibility", "must not be present when InvestmentAccountDetails.OrderOriginatorEligibility is present");
                         r3++;
                     }
                     r2++;

@@ -31,14 +31,14 @@ public partial class IntraBalancePending5Validator : AbstractValidator<IIntraBal
             if (!(x?.StatusAndReason is not null))
             {
                 if (!((x?.Movement?.Any() ?? false)))
-                    Fail("Movement", "must be present");
+                    Fail("Movement", "must be present when StatusAndReason is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.Movement ?? [])
                 {
                     found1++;
                     if (!(i1?.StatusAndReason is not null))
-                        Fail("Movement[" + r2 + "].StatusAndReason", "must be present");
+                        Fail("Movement[" + r2 + "].StatusAndReason", "must be present when StatusAndReason is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -50,7 +50,7 @@ public partial class IntraBalancePending5Validator : AbstractValidator<IIntraBal
                 foreach (var i2 in x?.Movement ?? [])
                 {
                     if (!(!(i2?.StatusAndReason is not null)))
-                        Fail("Movement[" + r4 + "].StatusAndReason", "must not be present");
+                        Fail("Movement[" + r4 + "].StatusAndReason", "must not be present when StatusAndReason is present");
                     r4++;
                 }
             }

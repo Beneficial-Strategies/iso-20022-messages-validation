@@ -41,7 +41,7 @@ public partial class SubscriptionMultipleExecution7Validator : AbstractValidator
             if ((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
             {
                 if (!(!(x?.BulkCashSettlementDetails is not null)))
-                    Fail("BulkCashSettlementDetails", "must not be present");
+                    Fail("BulkCashSettlementDetails", "must not be present when IndividualExecutionDetails.CashSettlementDetails is present");
             }
         });
 
@@ -54,7 +54,7 @@ public partial class SubscriptionMultipleExecution7Validator : AbstractValidator
                 ctx.Report("SettlementCurrencyRule", "SubscriptionMultipleExecution7: If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualExecutionDetails. (SettlementCurrencyRule).", property, expected);
             if (x?.BulkCashSettlementDetails is not null)
             {
-                foreach (var different in RuleOps.Differing((x?.IndividualExecutionDetails ?? []).Select((i1, n) => ("IndividualExecutionDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n))))
+                foreach (var different in RuleOps.Differing((x?.IndividualExecutionDetails ?? []).Select((i1, n) => ("IndividualExecutionDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n)), ctx.Iso(), "SettlementCurrencyRule", "IndividualExecutionDetails"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });
@@ -75,7 +75,7 @@ public partial class SubscriptionMultipleExecution7Validator : AbstractValidator
                     foreach (var i2 in i1?.RelatedPartyDetails ?? [])
                     {
                         if (!(!(i2?.OrderOriginatorEligibility is not null)))
-                            Fail("IndividualExecutionDetails[" + r2 + "].RelatedPartyDetails[" + r3 + "].OrderOriginatorEligibility", "must not be present");
+                            Fail("IndividualExecutionDetails[" + r2 + "].RelatedPartyDetails[" + r3 + "].OrderOriginatorEligibility", "must not be present when InvestmentAccountDetails.OrderOriginatorEligibility is present");
                         r3++;
                     }
                     r2++;

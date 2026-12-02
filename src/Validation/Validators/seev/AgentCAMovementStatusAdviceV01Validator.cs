@@ -59,7 +59,7 @@ public partial class AgentCAMovementStatusAdviceV01Validator : AbstractValidator
             if ((x?.AgentCAElectionStatusAdviceIdentification is not null) || (x?.AgentCAGlobalDistributionStatusAdviceIdentification is not null) || (x?.AgentCAMovementInstructionIdentification is not null))
             {
                 if (!(x?.MovementStatusDetails is not null))
-                    Fail("MovementStatusDetails", "must be present");
+                    Fail("MovementStatusDetails", "must be present when (AgentCAElectionStatusAdviceIdentification is present or AgentCAGlobalDistributionStatusAdviceIdentification is present or AgentCAMovementInstructionIdentification is present)");
             }
         });
 
@@ -73,7 +73,7 @@ public partial class AgentCAMovementStatusAdviceV01Validator : AbstractValidator
             if (x?.AgentCAMovementCancellationRequestIdentification is not null)
             {
                 if (!(x?.MovementCancellationStatusDetails is not null))
-                    Fail("MovementCancellationStatusDetails", "must be present");
+                    Fail("MovementCancellationStatusDetails", "must be present when AgentCAMovementCancellationRequestIdentification is present");
             }
         });
 

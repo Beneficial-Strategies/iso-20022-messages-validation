@@ -47,9 +47,9 @@ public partial class NetObligation4Validator : AbstractValidator<INetObligation4
             if (RuleOps.IsText(x?.SplitIndicator, "true"))
             {
                 if (!(x?.TotalNumberOfSplits is not null))
-                    Fail("TotalNumberOfSplits", "must be present");
+                    Fail("TotalNumberOfSplits", "must be present when SplitIndicator equals true");
                 if (!(((x?.SplitObligationData ?? []).All(i1 => i1 is not null)) && ((x?.SplitObligationData?.Any() ?? false))))
-                    Fail("SplitObligationData[*]", "must be present");
+                    Fail("SplitObligationData[*]", "must be present when SplitIndicator equals true");
             }
         });
 

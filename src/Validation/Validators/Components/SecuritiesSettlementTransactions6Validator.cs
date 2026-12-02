@@ -35,14 +35,14 @@ public partial class SecuritiesSettlementTransactions6Validator : AbstractValida
             if (!(x?.SafekeepingAccount is not null))
             {
                 if (!((x?.Transaction?.Any() ?? false)))
-                    Fail("Transaction", "must be present");
+                    Fail("Transaction", "must be present when SafekeepingAccount is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.Transaction ?? [])
                 {
                     found1++;
                     if (!(i1?.SafekeepingAccount is not null))
-                        Fail("Transaction[" + r2 + "].SafekeepingAccount", "must be present");
+                        Fail("Transaction[" + r2 + "].SafekeepingAccount", "must be present when SafekeepingAccount is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -54,7 +54,7 @@ public partial class SecuritiesSettlementTransactions6Validator : AbstractValida
                 foreach (var i2 in x?.Transaction ?? [])
                 {
                     if (!(!(i2?.SafekeepingAccount is not null)))
-                        Fail("Transaction[" + r4 + "].SafekeepingAccount", "must not be present");
+                        Fail("Transaction[" + r4 + "].SafekeepingAccount", "must not be present when SafekeepingAccount is present");
                     r4++;
                 }
             }
@@ -70,14 +70,14 @@ public partial class SecuritiesSettlementTransactions6Validator : AbstractValida
             if (!(x?.AccountOwner is not null))
             {
                 if (!((x?.Transaction?.Any() ?? false)))
-                    Fail("Transaction", "must be present");
+                    Fail("Transaction", "must be present when AccountOwner is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.Transaction ?? [])
                 {
                     found1++;
                     if (!(i1?.AccountOwner is not null))
-                        Fail("Transaction[" + r2 + "].AccountOwner", "must be present");
+                        Fail("Transaction[" + r2 + "].AccountOwner", "must be present when AccountOwner is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -89,7 +89,7 @@ public partial class SecuritiesSettlementTransactions6Validator : AbstractValida
                 foreach (var i2 in x?.Transaction ?? [])
                 {
                     if (!(!(i2?.AccountOwner is not null)))
-                        Fail("Transaction[" + r4 + "].AccountOwner", "must not be present");
+                        Fail("Transaction[" + r4 + "].AccountOwner", "must not be present when AccountOwner is present");
                     r4++;
                 }
             }

@@ -37,7 +37,7 @@ public partial class CashAccountEntrySearch7Validator : AbstractValidator<ICashA
             if (((x?.EntryAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.EntryAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)))
             {
                 if (!(!(x?.CreditDebitIndicator is not null)))
-                    Fail("CreditDebitIndicator", "must not be present");
+                    Fail("CreditDebitIndicator", "must not be present when EntryAmount[*].CurrencyAndAmountRange.CreditDebitIndicator is present");
             }
         });
 
@@ -50,7 +50,7 @@ public partial class CashAccountEntrySearch7Validator : AbstractValidator<ICashA
             if (((x?.EntryAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.EntryAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)))
             {
                 if (!(!(x?.CreditDebitIndicator is not null)))
-                    Fail("CreditDebitIndicator", "must not be present");
+                    Fail("CreditDebitIndicator", "must not be present when EntryAmount[*].ImpliedCurrencyAndAmountRange.CreditDebitIndicator is present");
             }
         });
 

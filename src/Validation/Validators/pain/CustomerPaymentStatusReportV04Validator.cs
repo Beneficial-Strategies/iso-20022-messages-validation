@@ -44,7 +44,7 @@ public partial class CustomerPaymentStatusReportV04Validator : AbstractValidator
                 foreach (var i3 in x?.OriginalPaymentInformationAndStatus ?? [])
                 {
                     if (!(i3?.PaymentInformationStatus != TransactionGroupStatus3Code.Rejected))
-                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must not equal Rejected");
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must not equal Rejected when OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus is in PartialGroupStatus1Code and OriginalPaymentInformationAndStatus[*].PaymentInformationStatus is present");
                     r2++;
                 }
             }
@@ -62,7 +62,7 @@ public partial class CustomerPaymentStatusReportV04Validator : AbstractValidator
                 foreach (var i3 in x?.OriginalPaymentInformationAndStatus ?? [])
                 {
                     if (!(i3?.PaymentInformationStatus != TransactionGroupStatus3Code.Rejected))
-                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must not equal Rejected");
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must not equal Rejected when OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus equals Pending and OriginalPaymentInformationAndStatus[*].PaymentInformationStatus is present");
                     r2++;
                 }
             }
@@ -80,7 +80,7 @@ public partial class CustomerPaymentStatusReportV04Validator : AbstractValidator
                 foreach (var i3 in x?.OriginalPaymentInformationAndStatus ?? [])
                 {
                     if (!(!(RuleOps.InList(i3?.PaymentInformationStatus, CodeLists.PartialGroupStatus2Code))))
-                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must not be one of PartialGroupStatus2Code");
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must not be one of PartialGroupStatus2Code when OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus equals Rejected and OriginalPaymentInformationAndStatus[*].PaymentInformationStatus is present");
                     r2++;
                 }
             }
@@ -98,7 +98,7 @@ public partial class CustomerPaymentStatusReportV04Validator : AbstractValidator
                 foreach (var i2 in x?.OriginalPaymentInformationAndStatus ?? [])
                 {
                     if (!(!(i2?.PaymentInformationStatus is not null)))
-                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must not be present");
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must not be present when OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus equals Received and OriginalPaymentInformationAndStatus[0] is present");
                     r2++;
                 }
             }

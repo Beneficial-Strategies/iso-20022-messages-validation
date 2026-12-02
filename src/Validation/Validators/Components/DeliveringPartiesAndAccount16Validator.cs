@@ -31,7 +31,7 @@ public partial class DeliveringPartiesAndAccount16Validator : AbstractValidator<
             if (x?.DeliverersIntermediary1Details is not null)
             {
                 if (!(x?.DeliverersCustodianDetails is not null))
-                    Fail("DeliverersCustodianDetails", "must be present");
+                    Fail("DeliverersCustodianDetails", "must be present when DeliverersIntermediary1Details is present");
             }
         });
 
@@ -44,7 +44,7 @@ public partial class DeliveringPartiesAndAccount16Validator : AbstractValidator<
             if (x?.DeliverersIntermediary2Details is not null)
             {
                 if (!(x?.DeliverersIntermediary1Details is not null))
-                    Fail("DeliverersIntermediary1Details", "must be present");
+                    Fail("DeliverersIntermediary1Details", "must be present when DeliverersIntermediary2Details is present");
             }
         });
 

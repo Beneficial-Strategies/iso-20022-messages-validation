@@ -57,7 +57,7 @@ public partial class AccountParties5Validator : AbstractValidator<IAccountPartie
             if (x?.CustodianForMinor is not null)
             {
                 if (!((x?.Beneficiary?.Any() ?? false)))
-                    Fail("Beneficiary", "must be present");
+                    Fail("Beneficiary", "must be present when CustodianForMinor is present");
             }
         });
 

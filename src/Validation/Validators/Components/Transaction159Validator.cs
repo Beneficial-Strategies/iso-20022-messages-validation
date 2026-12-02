@@ -37,7 +37,7 @@ public partial class Transaction159Validator : AbstractValidator<ITransaction159
             if (x?.CreditDebitIndicator is not null)
             {
                 if (!((x?.AccountEntry?.Entry?.Amount is not null) || (x?.Payment?.InstructedAmount is not null) || (x?.Payment?.InterbankSettlementAmount is not null)))
-                    Fail("AccountEntry.Entry.Amount", "one of these must hold: AccountEntry.Entry.Amount is present or Payment.InstructedAmount is present or Payment.InterbankSettlementAmount is present");
+                    Fail("AccountEntry.Entry.Amount", "one of these must hold: AccountEntry.Entry.Amount is present or Payment.InstructedAmount is present or Payment.InterbankSettlementAmount is present when CreditDebitIndicator is present");
             }
         });
 

@@ -40,7 +40,7 @@ public partial class SafekeepingAccount18Validator : AbstractValidator<ISafekeep
                 foreach (var i1 in x?.InstructedBalance ?? [])
                 {
                     if (!(!((i1?.Balance?.Quantity as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity46Choice.ICode) is not null)))
-                        Fail("InstructedBalance[" + r2 + "].Balance.Quantity.Code", "must not be present");
+                        Fail("InstructedBalance[" + r2 + "].Balance.Quantity.Code", "must not be present when SubAccountIdentification is present");
                     r2++;
                 }
             }
@@ -65,7 +65,7 @@ public partial class SafekeepingAccount18Validator : AbstractValidator<ISafekeep
             if (x?.BlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.AccountIdentification is not null)))
-                    Fail("AccountIdentification", "must not be present");
+                    Fail("AccountIdentification", "must not be present when BlockChainAddressOrWallet is present");
             }
         });
 
@@ -78,7 +78,7 @@ public partial class SafekeepingAccount18Validator : AbstractValidator<ISafekeep
             if (x?.AccountIdentification is not null)
             {
                 if (!(!(x?.BlockChainAddressOrWallet is not null)))
-                    Fail("BlockChainAddressOrWallet", "must not be present");
+                    Fail("BlockChainAddressOrWallet", "must not be present when AccountIdentification is present");
             }
         });
 

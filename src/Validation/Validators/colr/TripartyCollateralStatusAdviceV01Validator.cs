@@ -59,7 +59,7 @@ public partial class TripartyCollateralStatusAdviceV01Validator : AbstractValida
             if (!(x?.SettlementStatus is not null))
             {
                 if (!((x?.AllocationStatus is not null) || (x?.CollateralStatus is not null)))
-                    Fail("AllocationStatus", "one of these must hold: AllocationStatus is present or CollateralStatus is present");
+                    Fail("AllocationStatus", "one of these must hold: AllocationStatus is present or CollateralStatus is present when SettlementStatus is absent");
             }
         });
 
@@ -72,7 +72,7 @@ public partial class TripartyCollateralStatusAdviceV01Validator : AbstractValida
             if (!(x?.CollateralStatus is not null))
             {
                 if (!((x?.AllocationStatus is not null) || (x?.SettlementStatus is not null)))
-                    Fail("AllocationStatus", "one of these must hold: AllocationStatus is present or SettlementStatus is present");
+                    Fail("AllocationStatus", "one of these must hold: AllocationStatus is present or SettlementStatus is present when CollateralStatus is absent");
             }
         });
 
@@ -85,7 +85,7 @@ public partial class TripartyCollateralStatusAdviceV01Validator : AbstractValida
             if (!(x?.AllocationStatus is not null))
             {
                 if (!((x?.SettlementStatus is not null) || (x?.CollateralStatus is not null)))
-                    Fail("SettlementStatus", "one of these must hold: SettlementStatus is present or CollateralStatus is present");
+                    Fail("SettlementStatus", "one of these must hold: SettlementStatus is present or CollateralStatus is present when AllocationStatus is absent");
             }
         });
 

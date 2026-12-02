@@ -27,7 +27,7 @@ public partial class SecurityIdentification19Validator : AbstractValidator<ISecu
             if (!(x?.Description is not null))
             {
                 if (!((x?.ISIN is not null) || (((x?.OtherIdentification ?? []).All(i1 => i1 is not null)) && ((x?.OtherIdentification?.Any() ?? false)))))
-                    Fail("ISIN", "one of these must hold: ISIN is present or OtherIdentification[*] is present");
+                    Fail("ISIN", "one of these must hold: ISIN is present or OtherIdentification[*] is present when Description is absent");
             }
         });
 
@@ -40,7 +40,7 @@ public partial class SecurityIdentification19Validator : AbstractValidator<ISecu
             if ((x?.OtherIdentification ?? []).All(i1 => !(i1 is not null)))
             {
                 if (!((x?.ISIN is not null) || (x?.Description is not null)))
-                    Fail("ISIN", "one of these must hold: ISIN is present or Description is present");
+                    Fail("ISIN", "one of these must hold: ISIN is present or Description is present when OtherIdentification[*] is absent");
             }
         });
 
@@ -53,7 +53,7 @@ public partial class SecurityIdentification19Validator : AbstractValidator<ISecu
             if (!(x?.ISIN is not null))
             {
                 if (!((((x?.OtherIdentification ?? []).All(i1 => i1 is not null)) && ((x?.OtherIdentification?.Any() ?? false))) || (x?.Description is not null)))
-                    Fail("OtherIdentification[*]", "one of these must hold: OtherIdentification[*] is present or Description is present");
+                    Fail("OtherIdentification[*]", "one of these must hold: OtherIdentification[*] is present or Description is present when ISIN is absent");
             }
         });
 
@@ -67,9 +67,9 @@ public partial class SecurityIdentification19Validator : AbstractValidator<ISecu
             if (x?.Description is not null)
             {
                 if (!(!(x?.ISIN is not null)))
-                    Fail("ISIN", "must not be present");
+                    Fail("ISIN", "must not be present when Description is present");
                 if (!((x?.OtherIdentification ?? []).All(i1 => !(i1 is not null))))
-                    Fail("OtherIdentification", "must not be present");
+                    Fail("OtherIdentification", "must not be present when Description is present");
             }
         });
 

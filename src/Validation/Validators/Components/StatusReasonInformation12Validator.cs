@@ -29,7 +29,7 @@ public partial class StatusReasonInformation12Validator : AbstractValidator<ISta
             if ((RuleOps.InList((x?.Reason as BeneficialStrategies.Iso20022.Choices.StatusReason6Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code)) && (x?.Reason is not null) && ((x?.Reason as BeneficialStrategies.Iso20022.Choices.StatusReason6Choice.ICode) is not null))
             {
                 if (!((x?.AdditionalInformation?.Skip(0).Any() ?? false)))
-                    Fail("AdditionalInformation[0]", "must be present");
+                    Fail("AdditionalInformation[0]", "must be present when Reason.Code is in ValidationRuleNarrative1Code and Reason is present and Reason.Code is present");
             }
         });
 

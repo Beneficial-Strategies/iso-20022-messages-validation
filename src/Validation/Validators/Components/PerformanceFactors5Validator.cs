@@ -28,7 +28,7 @@ public partial class PerformanceFactors5Validator : AbstractValidator<IPerforman
             if (x?.CumulativeCorporateActionFactor is not null)
             {
                 if (!(x?.AccumulationPeriod is not null))
-                    Fail("AccumulationPeriod", "must be present");
+                    Fail("AccumulationPeriod", "must be present when CumulativeCorporateActionFactor is present");
             }
         });
 

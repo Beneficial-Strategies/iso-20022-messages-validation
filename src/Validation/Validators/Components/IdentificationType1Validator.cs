@@ -24,7 +24,7 @@ public partial class IdentificationType1Validator : AbstractValidator<IIdentific
             if (x?.Structured == PersonIdentificationType1Code.Other)
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

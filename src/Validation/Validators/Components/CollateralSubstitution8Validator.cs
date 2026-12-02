@@ -35,7 +35,7 @@ public partial class CollateralSubstitution8Validator : AbstractValidator<IColla
             if (x?.CollateralSubstitutionSequence == CollateralSubstitutionSequence1Code.Updated)
             {
                 if (!(x?.LinkedReferences is not null))
-                    Fail("LinkedReferences", "must be present");
+                    Fail("LinkedReferences", "must be present when CollateralSubstitutionSequence equals Updated");
             }
         });
 

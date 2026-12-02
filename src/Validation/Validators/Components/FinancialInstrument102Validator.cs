@@ -66,7 +66,7 @@ public partial class FinancialInstrument102Validator : AbstractValidator<IFinanc
             if ((x?.TransferType as BeneficialStrategies.Iso20022.Choices.TransferType2Choice.ICode)?.Value == TransferType4Code.Conversion)
             {
                 if (!(x?.Conversion is not null))
-                    Fail("Conversion", "must be present");
+                    Fail("Conversion", "must be present when TransferType.Code equals Conversion");
             }
         });
 
@@ -79,7 +79,7 @@ public partial class FinancialInstrument102Validator : AbstractValidator<IFinanc
             if ((x?.TransferType as BeneficialStrategies.Iso20022.Choices.TransferType2Choice.ICode)?.Value != TransferType4Code.Conversion)
             {
                 if (!(!(x?.Conversion is not null)))
-                    Fail("Conversion", "must not be present");
+                    Fail("Conversion", "must not be present when TransferType.Code differs from Conversion");
             }
         });
 
@@ -95,7 +95,7 @@ public partial class FinancialInstrument102Validator : AbstractValidator<IFinanc
             if ((RuleOps.IsText(x?.PartialInstructedQuantity, "true")) || (RuleOps.IsText(x?.PartialInstructedQuantity, "1")))
             {
                 if (!(x?.Quantity is not null))
-                    Fail("Quantity", "must be present");
+                    Fail("Quantity", "must be present when (PartialInstructedQuantity equals true or PartialInstructedQuantity equals 1)");
             }
         });
 

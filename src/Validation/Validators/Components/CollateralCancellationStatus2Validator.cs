@@ -27,7 +27,7 @@ public partial class CollateralCancellationStatus2Validator : AbstractValidator<
             if (x?.CollateralStatusCode == Status4Code.Rejected)
             {
                 if (!(x?.RejectionDetails is not null))
-                    Fail("RejectionDetails", "must be present");
+                    Fail("RejectionDetails", "must be present when CollateralStatusCode equals Rejected");
             }
         });
 

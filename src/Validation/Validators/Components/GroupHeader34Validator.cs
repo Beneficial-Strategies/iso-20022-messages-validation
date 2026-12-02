@@ -40,7 +40,7 @@ public partial class GroupHeader34Validator : AbstractValidator<IGroupHeader34>
             if (x?.TotalInterbankSettlementAmount is not null)
             {
                 if (!(x?.InterbankSettlementDate is not null))
-                    Fail("InterbankSettlementDate", "must be present");
+                    Fail("InterbankSettlementDate", "must be present when TotalInterbankSettlementAmount is present");
             }
         });
 

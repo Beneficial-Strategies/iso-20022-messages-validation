@@ -70,7 +70,7 @@ public partial class CreditTransferTransaction41Validator : AbstractValidator<IC
             if (x?.IntermediaryAgent2 is not null)
             {
                 if (!(x?.IntermediaryAgent1 is not null))
-                    Fail("IntermediaryAgent1", "must be present");
+                    Fail("IntermediaryAgent1", "must be present when IntermediaryAgent2 is present");
             }
         });
 
@@ -83,7 +83,7 @@ public partial class CreditTransferTransaction41Validator : AbstractValidator<IC
             if (x?.IntermediaryAgent3 is not null)
             {
                 if (!(x?.IntermediaryAgent2 is not null))
-                    Fail("IntermediaryAgent2", "must be present");
+                    Fail("IntermediaryAgent2", "must be present when IntermediaryAgent3 is present");
             }
         });
 
@@ -99,7 +99,7 @@ public partial class CreditTransferTransaction41Validator : AbstractValidator<IC
                 foreach (var i2 in x?.InstructionForCreditorAgent ?? [])
                 {
                     if (!(RuleOps.InList(i2?.Code, CodeLists.PartialInstruction3Code)))
-                        Fail("InstructionForCreditorAgent[" + r2 + "].Code", "must be one of PartialInstruction3Code");
+                        Fail("InstructionForCreditorAgent[" + r2 + "].Code", "must be one of PartialInstruction3Code when CreditorAccount is present and InstructionForCreditorAgent[0] is present");
                     r2++;
                 }
             }

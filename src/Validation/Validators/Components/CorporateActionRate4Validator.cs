@@ -45,7 +45,7 @@ public partial class CorporateActionRate4Validator : AbstractValidator<ICorporat
             if ((x?.TaxRelatedRate?.Skip(0).FirstOrDefault() is not null) && (x?.TaxRelatedRate?.Skip(0).FirstOrDefault()?.Amount is not null))
             {
                 if (!(x?.GrossDividendRate?.Skip(0).FirstOrDefault() is not null))
-                    Fail("GrossDividendRate[0]", "must be present");
+                    Fail("GrossDividendRate[0]", "must be present when TaxRelatedRate[0] is present and TaxRelatedRate[0].Amount is present");
             }
         });
 

@@ -47,7 +47,7 @@ public partial class IntraBalanceMovementPendingReportV02Validator : AbstractVal
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!((x?.Movements?.Any() ?? false)))
-                    Fail("Movements", "must be present");
+                    Fail("Movements", "must be present when ReportGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -61,7 +61,7 @@ public partial class IntraBalanceMovementPendingReportV02Validator : AbstractVal
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.Movements ?? []).All(i1 => !(i1 is not null))))
-                    Fail("Movements", "must not be present");
+                    Fail("Movements", "must not be present when ReportGeneralDetails.ActivityIndicator equals false");
             }
         });
 

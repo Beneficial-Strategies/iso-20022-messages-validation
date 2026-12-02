@@ -71,7 +71,7 @@ public partial class AccountOpeningInstructionV07Validator : AbstractValidator<I
             if ((x?.InstructionDetails?.OpeningType as BeneficialStrategies.Iso20022.Choices.AccountOpeningType1Choice.ICode)?.Value == AccountOpeningType1Code.SupplementaryAccountOpening)
             {
                 if (!(x?.InvestmentAccount?.Identification is not null))
-                    Fail("InvestmentAccount.Identification", "must be present");
+                    Fail("InvestmentAccount.Identification", "must be present when InstructionDetails.OpeningType.Code equals SUPA");
             }
         });
 
@@ -87,7 +87,7 @@ public partial class AccountOpeningInstructionV07Validator : AbstractValidator<I
                 foreach (var i2 in x?.SavingsInvestmentPlan ?? [])
                 {
                     if (!(!((i2?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IUnit) is not null)))
-                        Fail("SavingsInvestmentPlan[" + r2 + "].Quantity.Unit", "must not be present");
+                        Fail("SavingsInvestmentPlan[" + r2 + "].Quantity.Unit", "must not be present when SavingsInvestmentPlan[*] is present");
                     r2++;
                 }
             }

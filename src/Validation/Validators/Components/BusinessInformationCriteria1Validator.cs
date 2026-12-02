@@ -30,7 +30,7 @@ public partial class BusinessInformationCriteria1Validator : AbstractValidator<I
             if (!(x?.ReturnCriteria is not null))
             {
                 if (!((x?.SearchCriteria?.Any() ?? false)))
-                    Fail("SearchCriteria", "must be present");
+                    Fail("SearchCriteria", "must be present when ReturnCriteria is absent");
             }
         });
 

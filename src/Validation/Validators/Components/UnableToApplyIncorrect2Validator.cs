@@ -28,7 +28,7 @@ public partial class UnableToApplyIncorrect2Validator : AbstractValidator<IUnabl
             if (RuleOps.InList((x?.Type as BeneficialStrategies.Iso20022.Choices.IncorrectData1Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code))
             {
                 if (!(x?.AdditionalIncorrectInformation is not null))
-                    Fail("AdditionalIncorrectInformation", "must be present");
+                    Fail("AdditionalIncorrectInformation", "must be present when Type.Code is in ValidationRuleNarrative1Code");
             }
         });
 

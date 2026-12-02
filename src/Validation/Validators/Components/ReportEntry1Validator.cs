@@ -48,7 +48,7 @@ public partial class ReportEntry1Validator : AbstractValidator<IReportEntry1>
             if (x?.Status == EntryStatus2Code.Pending)
             {
                 if (!(!(x?.BookingDate is not null)))
-                    Fail("BookingDate", "must not be present");
+                    Fail("BookingDate", "must not be present when Status equals PDNG");
             }
         });
 

@@ -24,7 +24,7 @@ public partial class CalculationBasis1Validator : AbstractValidator<ICalculation
             if (x?.Structured == CalculationBasis1Code.Other)
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

@@ -47,7 +47,7 @@ public partial class MeetingResultDisseminationV07Validator : AbstractValidator<
             if (x?.MeetingResultsDisseminationType == NotificationType2Code.Replacement)
             {
                 if (!(x?.PreviousMeetingResultsDisseminationIdentification is not null))
-                    Fail("PreviousMeetingResultsDisseminationIdentification", "must be present");
+                    Fail("PreviousMeetingResultsDisseminationIdentification", "must be present when MeetingResultsDisseminationType equals Replacement");
             }
         });
 

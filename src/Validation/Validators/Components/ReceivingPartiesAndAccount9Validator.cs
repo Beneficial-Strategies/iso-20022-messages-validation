@@ -36,7 +36,7 @@ public partial class ReceivingPartiesAndAccount9Validator : AbstractValidator<IR
             if (x?.ReceiversIntermediaryDetails is not null)
             {
                 if (!(x?.ReceiversCustodianDetails is not null))
-                    Fail("ReceiversCustodianDetails", "must be present");
+                    Fail("ReceiversCustodianDetails", "must be present when ReceiversIntermediaryDetails is present");
             }
         });
 

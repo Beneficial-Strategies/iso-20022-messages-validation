@@ -52,7 +52,7 @@ public partial class MeetingInstructionStatusV03Validator : AbstractValidator<IM
             if ((x?.InstructionType as BeneficialStrategies.Iso20022.Choices.InstructionType1Choice.IInstructionIdentification) is not null)
             {
                 if (!((x?.InstructionTypeStatus as BeneficialStrategies.Iso20022.Choices.InstructionTypeStatus1Choice.IInstructionStatus) is not null))
-                    Fail("InstructionTypeStatus.InstructionStatus", "must be present");
+                    Fail("InstructionTypeStatus.InstructionStatus", "must be present when InstructionType.InstructionIdentification is present");
             }
         });
 
@@ -65,7 +65,7 @@ public partial class MeetingInstructionStatusV03Validator : AbstractValidator<IM
             if ((x?.InstructionType as BeneficialStrategies.Iso20022.Choices.InstructionType1Choice.IInstructionCancellationIdentification) is not null)
             {
                 if (!((x?.InstructionTypeStatus as BeneficialStrategies.Iso20022.Choices.InstructionTypeStatus1Choice.ICancellationStatus) is not null))
-                    Fail("InstructionTypeStatus.CancellationStatus", "must be present");
+                    Fail("InstructionTypeStatus.CancellationStatus", "must be present when InstructionType.InstructionCancellationIdentification is present");
             }
         });
 
@@ -78,7 +78,7 @@ public partial class MeetingInstructionStatusV03Validator : AbstractValidator<IM
             if (RuleOps.IsText((x?.InstructionType as BeneficialStrategies.Iso20022.Choices.InstructionType1Choice.IInstructionIdentification)?.Identification, "NONREF"))
             {
                 if (!((((x?.InstructionTypeStatus as BeneficialStrategies.Iso20022.Choices.InstructionTypeStatus1Choice.IInstructionStatus) as BeneficialStrategies.Iso20022.Choices.InstructionStatus3Choice.IGlobalInstructionStatus) as BeneficialStrategies.Iso20022.Choices.InstructionStatus4Choice.IProcessingStatus)?.Status == Status3Code.NotReceived))
-                    Fail("InstructionTypeStatus.InstructionStatus.GlobalInstructionStatus.ProcessingStatus.Status", "must equal NotReceived");
+                    Fail("InstructionTypeStatus.InstructionStatus.GlobalInstructionStatus.ProcessingStatus.Status", "must equal NotReceived when InstructionType.InstructionIdentification.Identification equals NONREF");
             }
         });
 

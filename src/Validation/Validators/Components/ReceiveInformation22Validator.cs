@@ -45,7 +45,7 @@ public partial class ReceiveInformation22Validator : AbstractValidator<IReceiveI
             if (x?.PhysicalTransfer == PhysicalTransferType1Code.Physical)
             {
                 if (!(x?.PhysicalTransferDetails is not null))
-                    Fail("PhysicalTransferDetails", "must be present");
+                    Fail("PhysicalTransferDetails", "must be present when PhysicalTransfer equals Physical");
             }
         });
 
@@ -58,7 +58,7 @@ public partial class ReceiveInformation22Validator : AbstractValidator<IReceiveI
             if (x?.PhysicalTransfer == PhysicalTransferType1Code.Dematerialised)
             {
                 if (!(!(x?.PhysicalTransferDetails is not null)))
-                    Fail("PhysicalTransferDetails", "must not be present");
+                    Fail("PhysicalTransferDetails", "must not be present when PhysicalTransfer equals Dematerialised");
             }
         });
 

@@ -30,7 +30,7 @@ public partial class PartyStatus2Validator : AbstractValidator<IPartyStatus2>
             if (x?.Status == Status6Code.Rejected)
             {
                 if (!((x?.StatusReason?.Any() ?? false)))
-                    Fail("StatusReason", "must be present");
+                    Fail("StatusReason", "must be present when Status equals REJT");
             }
         });
 

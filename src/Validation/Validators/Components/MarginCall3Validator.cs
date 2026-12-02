@@ -41,7 +41,7 @@ public partial class MarginCall3Validator : AbstractValidator<IMarginCall3>
             if (x?.CollateralAccountIdentification is not null)
             {
                 if (!(!(x?.BlockChainAddressOrWallet is not null)))
-                    Fail("BlockChainAddressOrWallet", "must not be present");
+                    Fail("BlockChainAddressOrWallet", "must not be present when CollateralAccountIdentification is present");
             }
         });
 
@@ -54,7 +54,7 @@ public partial class MarginCall3Validator : AbstractValidator<IMarginCall3>
             if (x?.BlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.CollateralAccountIdentification is not null)))
-                    Fail("CollateralAccountIdentification", "must not be present");
+                    Fail("CollateralAccountIdentification", "must not be present when BlockChainAddressOrWallet is present");
             }
         });
 

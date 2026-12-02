@@ -65,11 +65,11 @@ public partial class CorporateActionOption36Validator : AbstractValidator<ICorpo
             if (((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption10Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption10Choice.ICode)?.Value == CorporateActionOption7Code.Other))
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when OptionType.Code is present and OptionType.Code equals Other");
                 if (!(x?.AdditionalInformation?.AdditionalText is not null))
-                    Fail("AdditionalInformation.AdditionalText", "must be present");
+                    Fail("AdditionalInformation.AdditionalText", "must be present when OptionType.Code is present and OptionType.Code equals Other");
                 if (!(x?.AdditionalInformation?.AdditionalText?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation", "must be present when OptionType.Code is present and OptionType.Code equals Other");
             }
         });
 

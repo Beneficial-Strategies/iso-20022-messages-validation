@@ -35,7 +35,7 @@ public partial class TransactionDetails41Validator : AbstractValidator<ITransact
             if (RuleOps.IsText(x?.AccountOwnerTransactionIdentification?.TransactionIdentification, "NONREF"))
             {
                 if (!((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null)))
-                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present");
+                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present when AccountOwnerTransactionIdentification.TransactionIdentification equals NONREF");
             }
         });
 

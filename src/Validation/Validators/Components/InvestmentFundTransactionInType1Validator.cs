@@ -24,7 +24,7 @@ public partial class InvestmentFundTransactionInType1Validator : AbstractValidat
             if (x?.Structured == InvestmentFundTransactionInType3Code.Other)
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

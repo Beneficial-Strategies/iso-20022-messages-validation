@@ -63,11 +63,11 @@ public partial class CorporateActionOption252Validator : AbstractValidator<ICorp
             if ((x?.OptionType is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.Other))
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when OptionType is present and OptionType.Code equals Other");
                 if (!(x?.AdditionalInformation?.AdditionalText is not null))
-                    Fail("AdditionalInformation.AdditionalText", "must be present");
+                    Fail("AdditionalInformation.AdditionalText", "must be present when OptionType is present and OptionType.Code equals Other");
                 if (!(x?.AdditionalInformation?.AdditionalText?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation", "must be present when OptionType is present and OptionType.Code equals Other");
             }
         });
 
@@ -87,7 +87,7 @@ public partial class CorporateActionOption252Validator : AbstractValidator<ICorp
             if (RuleOps.IsText((x?.DefaultProcessingOrStandingInstruction as BeneficialStrategies.Iso20022.Choices.DefaultProcessingOrStandingInstruction2Choice.IDefaultOptionIndicator)?.Value, "true"))
             {
                 if (!(!RuleOps.IsText(x?.AppliedOptionIndicator, "true")))
-                    Fail("AppliedOptionIndicator", "must not equal true");
+                    Fail("AppliedOptionIndicator", "must not equal true when DefaultProcessingOrStandingInstruction.DefaultOptionIndicator equals true");
             }
         });
 
@@ -100,11 +100,11 @@ public partial class CorporateActionOption252Validator : AbstractValidator<ICorp
             if ((x?.OptionFeatures ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OptionFeaturesFormat32Choice.ICode)?.Value != OptionFeatures15Code.InstructCashAmount))
             {
                 if (!(!(x?.PriceDetails?.MaximumCashToInstruct is not null)))
-                    Fail("PriceDetails.MaximumCashToInstruct", "must not be present");
+                    Fail("PriceDetails.MaximumCashToInstruct", "must not be present when OptionFeatures[*].Code differs from InstructCashAmount");
                 if (!(!(x?.PriceDetails?.MinimumCashToInstruct is not null)))
-                    Fail("PriceDetails.MinimumCashToInstruct", "must not be present");
+                    Fail("PriceDetails.MinimumCashToInstruct", "must not be present when OptionFeatures[*].Code differs from InstructCashAmount");
                 if (!(!(x?.PriceDetails?.MinimumMultipleCashToInstruct is not null)))
-                    Fail("PriceDetails.MinimumMultipleCashToInstruct", "must not be present");
+                    Fail("PriceDetails.MinimumMultipleCashToInstruct", "must not be present when OptionFeatures[*].Code differs from InstructCashAmount");
             }
         });
 
@@ -120,7 +120,7 @@ public partial class CorporateActionOption252Validator : AbstractValidator<ICorp
                 foreach (var i2 in x?.OfferType ?? [])
                 {
                     if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat17Choice.ICode)?.Value != OfferType6Code.DissenterRightsNotApplicable))
-                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRightsNotApplicable");
+                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRightsNotApplicable when OfferType[*].Code equals DissenterRights");
                     r2++;
                 }
             }
@@ -138,7 +138,7 @@ public partial class CorporateActionOption252Validator : AbstractValidator<ICorp
                 foreach (var i2 in x?.OfferType ?? [])
                 {
                     if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat17Choice.ICode)?.Value != OfferType6Code.DissenterRights))
-                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRights");
+                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRights when OfferType[*].Code equals DissenterRightsNotApplicable");
                     r2++;
                 }
             }
@@ -157,7 +157,7 @@ public partial class CorporateActionOption252Validator : AbstractValidator<ICorp
                 foreach (var i2 in x?.OfferType ?? [])
                 {
                     if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat17Choice.ICode)?.Value != OfferType6Code.DissenterRightsNotApplicable))
-                        Fail("OfferType[" + r2 + "].Code", "must not equal NDIS");
+                        Fail("OfferType[" + r2 + "].Code", "must not equal NDIS when OfferType.Code equals DISS");
                     r2++;
                 }
             }
@@ -176,7 +176,7 @@ public partial class CorporateActionOption252Validator : AbstractValidator<ICorp
                 foreach (var i2 in x?.OfferType ?? [])
                 {
                     if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat17Choice.ICode)?.Value != OfferType6Code.DissenterRights))
-                        Fail("OfferType[" + r2 + "].Code", "must not equal DISS");
+                        Fail("OfferType[" + r2 + "].Code", "must not equal DISS when OfferType.Code equals NDIS");
                     r2++;
                 }
             }

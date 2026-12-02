@@ -46,7 +46,7 @@ public partial class InvestmentPlan14Validator : AbstractValidator<IInvestmentPl
             if (!((x?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IAmount) is not null))
             {
                 if (!(!(x?.GrossAmountIndicator is not null)))
-                    Fail("GrossAmountIndicator", "must not be present");
+                    Fail("GrossAmountIndicator", "must not be present when Quantity.Amount is absent");
             }
         });
 

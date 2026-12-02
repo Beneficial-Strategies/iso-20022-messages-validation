@@ -44,7 +44,7 @@ public partial class PaymentReturnV03Validator : AbstractValidator<IPaymentRetur
                 foreach (var i1 in x?.TransactionInformation ?? [])
                 {
                     if (!(!(i1?.InstructedAgent is not null)))
-                        Fail("TransactionInformation[" + r2 + "].InstructedAgent", "must not be present");
+                        Fail("TransactionInformation[" + r2 + "].InstructedAgent", "must not be present when GroupHeader.InstructedAgent is present");
                     r2++;
                 }
             }
@@ -62,7 +62,7 @@ public partial class PaymentReturnV03Validator : AbstractValidator<IPaymentRetur
                 foreach (var i1 in x?.TransactionInformation ?? [])
                 {
                     if (!(!(i1?.InstructingAgent is not null)))
-                        Fail("TransactionInformation[" + r2 + "].InstructingAgent", "must not be present");
+                        Fail("TransactionInformation[" + r2 + "].InstructingAgent", "must not be present when GroupHeader.InstructingAgent is present");
                     r2++;
                 }
             }
@@ -77,7 +77,7 @@ public partial class PaymentReturnV03Validator : AbstractValidator<IPaymentRetur
             if ((x?.GroupHeader?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReturn, "false")))
             {
                 if (!(RuleOps.Number(x?.GroupHeader?.NumberOfTransactions) == ((x?.TransactionInformation) ?? []).Count()))
-                    Fail("GroupHeader.NumberOfTransactions", "must equal the number of occurrences of TransactionInformation");
+                    Fail("GroupHeader.NumberOfTransactions", "must equal the number of occurrences of TransactionInformation when GroupHeader.GroupReturn is present and GroupHeader.GroupReturn equals false");
             }
         });
 
@@ -95,7 +95,7 @@ public partial class PaymentReturnV03Validator : AbstractValidator<IPaymentRetur
                 {
                     found1++;
                     if (!(i5?.Reason is not null))
-                        Fail("OriginalGroupInformation.ReturnReasonInformation[" + r2 + "].Reason", "must be present");
+                        Fail("OriginalGroupInformation.ReturnReasonInformation[" + r2 + "].Reason", "must be present when GroupHeader.GroupReturn is present and GroupHeader.GroupReturn equals true and OriginalGroupInformation.ReturnReasonInformation[*].AdditionalInformation[0] is present");
                     r2++;
                 }
                 if (found1 == 0)
@@ -115,7 +115,7 @@ public partial class PaymentReturnV03Validator : AbstractValidator<IPaymentRetur
                 foreach (var i4 in x?.TransactionInformation ?? [])
                 {
                     if (!(i4?.ReturnedInterbankSettlementAmount?.Currency == x?.GroupHeader?.TotalReturnedInterbankSettlementAmount?.Currency))
-                        Fail("TransactionInformation[" + r2 + "].ReturnedInterbankSettlementAmount.Currency", "must equal GroupHeader.TotalReturnedInterbankSettlementAmount.Currency");
+                        Fail("TransactionInformation[" + r2 + "].ReturnedInterbankSettlementAmount.Currency", "must equal GroupHeader.TotalReturnedInterbankSettlementAmount.Currency when GroupHeader.TotalReturnedInterbankSettlementAmount is present and TransactionInformation[0] is present and TransactionInformation[*].ReturnedInterbankSettlementAmount is present");
                     r2++;
                 }
             }
@@ -130,7 +130,7 @@ public partial class PaymentReturnV03Validator : AbstractValidator<IPaymentRetur
             if (x?.GroupHeader?.TotalReturnedInterbankSettlementAmount is not null)
             {
                 if (!(RuleOps.Number(x?.GroupHeader?.TotalReturnedInterbankSettlementAmount) == (x?.TransactionInformation ?? []).Sum(t => (decimal?)t?.ReturnedInterbankSettlementAmount?.Amount)))
-                    Fail("GroupHeader.TotalReturnedInterbankSettlementAmount", "must equal the sum of TransactionInformation.ReturnedInterbankSettlementAmount");
+                    Fail("GroupHeader.TotalReturnedInterbankSettlementAmount", "must equal the sum of TransactionInformation.ReturnedInterbankSettlementAmount when GroupHeader.TotalReturnedInterbankSettlementAmount is present");
             }
         });
 
@@ -146,7 +146,7 @@ public partial class PaymentReturnV03Validator : AbstractValidator<IPaymentRetur
                 foreach (var i1 in x?.TransactionInformation ?? [])
                 {
                     if (!(!(i1?.OriginalGroupInformation is not null)))
-                        Fail("TransactionInformation[" + r2 + "].OriginalGroupInformation", "must not be present");
+                        Fail("TransactionInformation[" + r2 + "].OriginalGroupInformation", "must not be present when OriginalGroupInformation is present");
                     r2++;
                 }
             }
@@ -161,7 +161,7 @@ public partial class PaymentReturnV03Validator : AbstractValidator<IPaymentRetur
             if ((x?.GroupHeader?.SettlementInformation is not null) && (x?.GroupHeader?.SettlementInformation?.SettlementMethod == SettlementMethod1Code.CoverMethod))
             {
                 if (!(!RuleOps.IsText(RuleOps.Substring(x?.OriginalGroupInformation?.OriginalMessageNameIdentification, 1, 8), "pacs.003")))
-                    Fail("OriginalGroupInformation.OriginalMessageNameIdentification", "must not equal pacs.003");
+                    Fail("OriginalGroupInformation.OriginalMessageNameIdentification", "must not equal pacs.003 when GroupHeader.SettlementInformation is present and GroupHeader.SettlementInformation.SettlementMethod equals CoverMethod");
             }
         });
 
@@ -177,7 +177,7 @@ public partial class PaymentReturnV03Validator : AbstractValidator<IPaymentRetur
                 foreach (var i1 in x?.TransactionInformation ?? [])
                 {
                     if (!(!(i1?.InterbankSettlementDate is not null)))
-                        Fail("TransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present");
+                        Fail("TransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present when GroupHeader.InterbankSettlementDate is present");
                     r2++;
                 }
             }
@@ -197,7 +197,7 @@ public partial class PaymentReturnV03Validator : AbstractValidator<IPaymentRetur
                 {
                     found1++;
                     if (!(i1?.InterbankSettlementDate is not null))
-                        Fail("TransactionInformation[" + r2 + "].InterbankSettlementDate", "must be present");
+                        Fail("TransactionInformation[" + r2 + "].InterbankSettlementDate", "must be present when GroupHeader.InterbankSettlementDate is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -214,7 +214,7 @@ public partial class PaymentReturnV03Validator : AbstractValidator<IPaymentRetur
             if ((x?.GroupHeader?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReturn, "true")))
             {
                 if (!((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
-                    Fail("TransactionInformation[*]", "must not be present");
+                    Fail("TransactionInformation[*]", "must not be present when GroupHeader.GroupReturn is present and GroupHeader.GroupReturn equals true");
             }
         });
 
@@ -227,7 +227,7 @@ public partial class PaymentReturnV03Validator : AbstractValidator<IPaymentRetur
             if ((x?.GroupHeader?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReturn, "false")))
             {
                 if (!(x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null))
-                    Fail("TransactionInformation[0]", "must be present");
+                    Fail("TransactionInformation[0]", "must be present when GroupHeader.GroupReturn is present and GroupHeader.GroupReturn equals false");
             }
         });
 

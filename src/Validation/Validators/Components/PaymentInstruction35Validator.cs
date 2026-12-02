@@ -51,7 +51,7 @@ public partial class PaymentInstruction35Validator : AbstractValidator<IPaymentI
                 foreach (var i1 in x?.CreditTransferTransaction ?? [])
                 {
                     if (!(!(i1?.PaymentTypeInformation is not null)))
-                        Fail("CreditTransferTransaction[" + r2 + "].PaymentTypeInformation", "must not be present");
+                        Fail("CreditTransferTransaction[" + r2 + "].PaymentTypeInformation", "must not be present when PaymentTypeInformation is present");
                     r2++;
                 }
             }
@@ -70,7 +70,7 @@ public partial class PaymentInstruction35Validator : AbstractValidator<IPaymentI
                 foreach (var i1 in x?.CreditTransferTransaction ?? [])
                 {
                     if (!(!(i1?.ChequeInstruction is not null)))
-                        Fail("CreditTransferTransaction[" + r2 + "].ChequeInstruction", "must not be present");
+                        Fail("CreditTransferTransaction[" + r2 + "].ChequeInstruction", "must not be present when PaymentMethod differs from CHK");
                     r2++;
                 }
             }
@@ -89,7 +89,7 @@ public partial class PaymentInstruction35Validator : AbstractValidator<IPaymentI
                 foreach (var i1 in x?.CreditTransferTransaction ?? [])
                 {
                     if (!(!(i1?.CreditorAccount is not null)))
-                        Fail("CreditTransferTransaction[" + r2 + "].CreditorAccount", "must not be present");
+                        Fail("CreditTransferTransaction[" + r2 + "].CreditorAccount", "must not be present when PaymentMethod equals CHK");
                     r2++;
                 }
             }
@@ -102,7 +102,7 @@ public partial class PaymentInstruction35Validator : AbstractValidator<IPaymentI
                     if (!(i2?.Creditor is not null))
                     {
                         if (!(i2?.CreditorAccount is not null))
-                            Fail(row1Name + "CreditorAccount", "must be present");
+                            Fail(row1Name + "CreditorAccount", "must be present when PaymentMethod differs from CHK and Creditor is absent");
                     }
                 }
             }
@@ -124,7 +124,7 @@ public partial class PaymentInstruction35Validator : AbstractValidator<IPaymentI
                     if (((i1?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value == ChequeDelivery1Code.CourierToFinalAgent) || ((i1?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value == ChequeDelivery1Code.MailToFinalAgent) || ((i1?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value == ChequeDelivery1Code.PickUpByFinalAgent) || ((i1?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value == ChequeDelivery1Code.RegisteredMailToFinalAgent))
                     {
                         if (!(i1?.CreditorAgent is not null))
-                            Fail(row0Name + "CreditorAgent", "must be present");
+                            Fail(row0Name + "CreditorAgent", "must be present when PaymentMethod equals CHK and (ChequeInstruction.DeliveryMethod.Code equals CRFA or ChequeInstruction.DeliveryMethod.Code equals MLFA or ChequeInstruction.DeliveryMethod.Code equals PUFA or ChequeInstruction.DeliveryMethod.Code equals RGFA)");
                     }
                 }
             }
@@ -137,7 +137,7 @@ public partial class PaymentInstruction35Validator : AbstractValidator<IPaymentI
                     if (((i2?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value != ChequeDelivery1Code.CourierToFinalAgent) && ((i2?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value != ChequeDelivery1Code.MailToFinalAgent) && ((i2?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value != ChequeDelivery1Code.PickUpByFinalAgent) && ((i2?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value != ChequeDelivery1Code.RegisteredMailToFinalAgent))
                     {
                         if (!(!(i2?.CreditorAgent is not null)))
-                            Fail(row1Name + "CreditorAgent", "must not be present");
+                            Fail(row1Name + "CreditorAgent", "must not be present when PaymentMethod equals CHK and ChequeInstruction.DeliveryMethod.Code differs from CRFA and ChequeInstruction.DeliveryMethod.Code differs from MLFA and ChequeInstruction.DeliveryMethod.Code differs from PUFA and ChequeInstruction.DeliveryMethod.Code differs from RGFA");
                     }
                 }
             }
@@ -171,14 +171,14 @@ public partial class PaymentInstruction35Validator : AbstractValidator<IPaymentI
                 foreach (var i1 in x?.CreditTransferTransaction ?? [])
                 {
                     if (!(!(i1?.ChargeBearer is not null)))
-                        Fail("CreditTransferTransaction[" + r2 + "].ChargeBearer", "must not be present");
+                        Fail("CreditTransferTransaction[" + r2 + "].ChargeBearer", "must not be present when ChargeBearer is present");
                     r2++;
                 }
             }
             if ((x?.CreditTransferTransaction ?? []).Any(i2 => i2?.ChargeBearer is not null))
             {
                 if (!(!(x?.ChargeBearer is not null)))
-                    Fail("ChargeBearer", "must not be present");
+                    Fail("ChargeBearer", "must not be present when CreditTransferTransaction.ChargeBearer is present");
             }
         });
 

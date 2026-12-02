@@ -41,7 +41,7 @@ public partial class AccountStatus2Validator : AbstractValidator<IAccountStatus2
             if (x?.Closed is not null)
             {
                 if (!(!(x?.Enabled is not null)))
-                    Fail("Enabled", "must not be present");
+                    Fail("Enabled", "must not be present when Closed is present");
             }
         });
 
@@ -54,7 +54,7 @@ public partial class AccountStatus2Validator : AbstractValidator<IAccountStatus2
             if (x?.Enabled is not null)
             {
                 if (!(!(x?.Disabled is not null)))
-                    Fail("Disabled", "must not be present");
+                    Fail("Disabled", "must not be present when Enabled is present");
             }
         });
 
@@ -67,7 +67,7 @@ public partial class AccountStatus2Validator : AbstractValidator<IAccountStatus2
             if (x?.Disabled is not null)
             {
                 if (!(!(x?.Enabled is not null)))
-                    Fail("Enabled", "must not be present");
+                    Fail("Enabled", "must not be present when Disabled is present");
             }
         });
 
@@ -80,7 +80,7 @@ public partial class AccountStatus2Validator : AbstractValidator<IAccountStatus2
             if (x?.Closed is not null)
             {
                 if (!(!(x?.Pending is not null)))
-                    Fail("Pending", "must not be present");
+                    Fail("Pending", "must not be present when Closed is present");
             }
         });
 
@@ -93,7 +93,7 @@ public partial class AccountStatus2Validator : AbstractValidator<IAccountStatus2
             if (x?.Closed is not null)
             {
                 if (!(!(x?.Disabled is not null)))
-                    Fail("Disabled", "must not be present");
+                    Fail("Disabled", "must not be present when Closed is present");
             }
         });
 
@@ -106,7 +106,7 @@ public partial class AccountStatus2Validator : AbstractValidator<IAccountStatus2
             if (x?.Closed is not null)
             {
                 if (!(!(x?.PendingOpening is not null)))
-                    Fail("PendingOpening", "must not be present");
+                    Fail("PendingOpening", "must not be present when Closed is present");
             }
         });
 
@@ -119,7 +119,7 @@ public partial class AccountStatus2Validator : AbstractValidator<IAccountStatus2
             if (x?.Closed is not null)
             {
                 if (!(!(x?.Proforma is not null)))
-                    Fail("Proforma", "must not be present");
+                    Fail("Proforma", "must not be present when Closed is present");
             }
         });
 
@@ -132,7 +132,7 @@ public partial class AccountStatus2Validator : AbstractValidator<IAccountStatus2
             if (!(x?.Closed is not null))
             {
                 if (!(!(x?.ClosurePending is not null)))
-                    Fail("ClosurePending", "must not be present");
+                    Fail("ClosurePending", "must not be present when Closed is absent");
             }
         });
 

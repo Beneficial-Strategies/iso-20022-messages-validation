@@ -32,12 +32,12 @@ public partial class DeliverInformation1Validator : AbstractValidator<IDeliverIn
             if (RuleOps.IsText(x?.PhysicalTransferIndicator, "true"))
             {
                 if (!(x?.PhysicalTransferDetails is not null))
-                    Fail("PhysicalTransferDetails", "must be present");
+                    Fail("PhysicalTransferDetails", "must be present when PhysicalTransferIndicator equals true");
             }
             if (RuleOps.IsText(x?.PhysicalTransferIndicator, "false"))
             {
                 if (!(!(x?.PhysicalTransferDetails is not null)))
-                    Fail("PhysicalTransferDetails", "must not be present");
+                    Fail("PhysicalTransferDetails", "must not be present when PhysicalTransferIndicator equals false");
             }
         });
 
@@ -51,7 +51,7 @@ public partial class DeliverInformation1Validator : AbstractValidator<IDeliverIn
             if (x?.PhysicalTransferDetails is not null)
             {
                 if (!(!(x?.SettlementPartiesDetails?.DeliverersCustodianDetails is not null)))
-                    Fail("SettlementPartiesDetails.DeliverersCustodianDetails", "must not be present");
+                    Fail("SettlementPartiesDetails.DeliverersCustodianDetails", "must not be present when PhysicalTransferDetails is present");
             }
         });
 
@@ -65,7 +65,7 @@ public partial class DeliverInformation1Validator : AbstractValidator<IDeliverIn
             if (x?.PhysicalTransferDetails is not null)
             {
                 if (!(!(x?.SettlementPartiesDetails?.DeliverersIntermediaryDetails is not null)))
-                    Fail("SettlementPartiesDetails.DeliverersIntermediaryDetails", "must not be present");
+                    Fail("SettlementPartiesDetails.DeliverersIntermediaryDetails", "must not be present when PhysicalTransferDetails is present");
             }
         });
 

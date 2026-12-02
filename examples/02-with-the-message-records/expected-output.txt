@@ -1,3 +1,3 @@
 IsValid=True
 IsValid=False
-  Underlying[0].TransactionInformation[0].Case: FIToFIPaymentCancellationRequestV10: Case may be present at either Case, OriginalGroupInformationAndCancellation or TransactionInformation level. (MessageOrTransactionCaseRule). Underlying[0].TransactionInformation[0].Case: must not be present.
+  Underlying[0].TransactionInformation[0].Case: FIToFIPaymentCancellationRequestV10: Case may be present at either Case, OriginalGroupInformationAndCancellation or TransactionInformation level. (MessageOrTransactionCaseRule). Underlying[0].TransactionInformation[0].Case: must not be present when Case is present and Underlying[0] is present and Underlying[0].TransactionInformation[0] is present.

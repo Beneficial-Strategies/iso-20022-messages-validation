@@ -47,9 +47,9 @@ public partial class FundCashForecast1Validator : AbstractValidator<IFundCashFor
             if (RuleOps.IsText(x?.ExceptionalNetCashFlowIndicator, "true"))
             {
                 if (!((x?.CashInForecastDetails ?? []).Any(i1 => i1?.ExceptionalCashFlowIndicator is not null)))
-                    Fail("CashInForecastDetails.ExceptionalCashFlowIndicator", "must be present");
+                    Fail("CashInForecastDetails.ExceptionalCashFlowIndicator", "must be present when ExceptionalNetCashFlowIndicator equals true");
                 if (!((x?.CashOutForecastDetails ?? []).Any(i2 => i2?.ExceptionalCashFlowIndicator is not null)))
-                    Fail("CashOutForecastDetails.ExceptionalCashFlowIndicator", "must be present");
+                    Fail("CashOutForecastDetails.ExceptionalCashFlowIndicator", "must be present when ExceptionalNetCashFlowIndicator equals true");
             }
         });
 

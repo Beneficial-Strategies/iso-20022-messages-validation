@@ -49,7 +49,7 @@ public partial class AggregateBalanceInformation3Validator : AbstractValidator<I
             if (x?.SafekeepingPlace is not null)
             {
                 if (!((x?.BalanceAtSafekeepingPlace ?? []).All(i1 => !(i1 is not null))))
-                    Fail("BalanceAtSafekeepingPlace", "must not be present");
+                    Fail("BalanceAtSafekeepingPlace", "must not be present when SafekeepingPlace is present");
             }
         });
 
@@ -63,12 +63,12 @@ public partial class AggregateBalanceInformation3Validator : AbstractValidator<I
             if (x?.AccruedInterestAmount is not null)
             {
                 if (!(x?.AccruedInterestAmountSign is not null))
-                    Fail("AccruedInterestAmountSign", "must be present");
+                    Fail("AccruedInterestAmountSign", "must be present when AccruedInterestAmount is present");
             }
             if (!(x?.AccruedInterestAmount is not null))
             {
                 if (!(!(x?.AccruedInterestAmountSign is not null)))
-                    Fail("AccruedInterestAmountSign", "must not be present");
+                    Fail("AccruedInterestAmountSign", "must not be present when AccruedInterestAmount is absent");
             }
         });
 

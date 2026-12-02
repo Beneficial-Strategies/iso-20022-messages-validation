@@ -86,7 +86,7 @@ public partial class InvestmentAccount61Validator : AbstractValidator<IInvestmen
             if (x?.IncomePreference == IncomePreference2Code.Cash)
             {
                 if (!((x?.ReinvestmentDetails ?? []).All(i1 => !(i1 is not null))))
-                    Fail("ReinvestmentDetails[*]", "must not be present");
+                    Fail("ReinvestmentDetails[*]", "must not be present when IncomePreference equals Cash");
             }
         });
 

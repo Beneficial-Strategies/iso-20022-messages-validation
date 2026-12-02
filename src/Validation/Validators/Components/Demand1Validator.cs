@@ -39,7 +39,7 @@ public partial class Demand1Validator : AbstractValidator<IDemand1>
             if (x?.Type == DemandType1Code.PayOrExtend)
             {
                 if (!(x?.RequestedExpiryDate is not null))
-                    Fail("RequestedExpiryDate", "must be present");
+                    Fail("RequestedExpiryDate", "must be present when Type equals PayOrExtend");
             }
         });
 
@@ -52,7 +52,7 @@ public partial class Demand1Validator : AbstractValidator<IDemand1>
             if (x?.RequestedExpiryDate is not null)
             {
                 if (!(x?.Type == DemandType1Code.PayOrExtend))
-                    Fail("Type", "must equal PayOrExtend");
+                    Fail("Type", "must equal PayOrExtend when RequestedExpiryDate is present");
             }
         });
 

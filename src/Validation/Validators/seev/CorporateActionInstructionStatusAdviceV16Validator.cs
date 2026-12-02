@@ -59,7 +59,7 @@ public partial class CorporateActionInstructionStatusAdviceV16Validator : Abstra
             if ((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption41Choice.ICode)?.Value == CorporateActionOption17Code.BeneficialOwnerBreakdownRequest)
             {
                 if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType112Choice.ICode)?.Value == CorporateActionEventType40Code.WithholdingTaxReliefCertification))
-                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal WithholdingTaxReliefCertification");
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal WithholdingTaxReliefCertification when CorporateActionInstruction.OptionType.Code equals BeneficialOwnerBreakdownRequest");
             }
         });
 
@@ -75,32 +75,32 @@ public partial class CorporateActionInstructionStatusAdviceV16Validator : Abstra
                 foreach (var i1 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.ICancelled)?.Value?.CancelledQuantity is not null)))
-                        Fail("InstructionProcessingStatus[" + r2 + "].Cancelled.CancelledQuantity", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r2 + "].Cancelled.CancelledQuantity", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
                     r2++;
                 }
                 var r4 = 0;
                 foreach (var i2 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null)))
-                        Fail("InstructionProcessingStatus[" + r4 + "].AcceptedForFurtherProcessing.AcceptedQuantity", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r4 + "].AcceptedForFurtherProcessing.AcceptedQuantity", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
                     r4++;
                 }
                 var r6 = 0;
                 foreach (var i3 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IRejected) is not null)))
-                        Fail("InstructionProcessingStatus[" + r6 + "].Rejected", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r6 + "].Rejected", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
                     r6++;
                 }
                 var r8 = 0;
                 foreach (var i4 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i4 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IPending) is not null)))
-                        Fail("InstructionProcessingStatus[" + r8 + "].Pending", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r8 + "].Pending", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
                     r8++;
                 }
                 if (!(!(x?.CorporateActionInstruction?.StatusQuantity is not null)))
-                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present");
+                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
             }
         });
 
@@ -116,32 +116,32 @@ public partial class CorporateActionInstructionStatusAdviceV16Validator : Abstra
                 foreach (var i1 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.ICancelled)?.Value?.CancelledQuantity is not null)))
-                        Fail("InstructionProcessingStatus[" + r2 + "].Cancelled.CancelledQuantity", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r2 + "].Cancelled.CancelledQuantity", "must not be present when CorporateActionInstruction.StatusQuantity is present");
                     r2++;
                 }
                 var r4 = 0;
                 foreach (var i2 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null)))
-                        Fail("InstructionProcessingStatus[" + r4 + "].AcceptedForFurtherProcessing.AcceptedQuantity", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r4 + "].AcceptedForFurtherProcessing.AcceptedQuantity", "must not be present when CorporateActionInstruction.StatusQuantity is present");
                     r4++;
                 }
                 var r6 = 0;
                 foreach (var i3 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IRejected) is not null)))
-                        Fail("InstructionProcessingStatus[" + r6 + "].Rejected", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r6 + "].Rejected", "must not be present when CorporateActionInstruction.StatusQuantity is present");
                     r6++;
                 }
                 var r8 = 0;
                 foreach (var i4 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i4 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IPending) is not null)))
-                        Fail("InstructionProcessingStatus[" + r8 + "].Pending", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r8 + "].Pending", "must not be present when CorporateActionInstruction.StatusQuantity is present");
                     r8++;
                 }
                 if (!(!(x?.CorporateActionInstruction?.StatusCashAmount is not null)))
-                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present");
+                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present when CorporateActionInstruction.StatusQuantity is present");
             }
         });
 
@@ -154,9 +154,9 @@ public partial class CorporateActionInstructionStatusAdviceV16Validator : Abstra
             if ((((x?.InstructionProcessingStatus ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.ICancelled)?.Value?.CancelledQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.ICancelled)?.Value?.CancelledQuantity is not null))) || (((x?.InstructionProcessingStatus ?? []).All(i3 => (i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null))) || (((x?.InstructionProcessingStatus ?? []).All(i5 => (i5 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IRejected)?.Value?.RejectedQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i6 => (i6 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IRejected)?.Value?.RejectedQuantity is not null))) || (((x?.InstructionProcessingStatus ?? []).All(i7 => (i7 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IPending)?.Value?.PendingQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i8 => (i8 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IPending)?.Value?.PendingQuantity is not null))))
             {
                 if (!(!(x?.CorporateActionInstruction?.StatusQuantity is not null)))
-                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present");
+                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present when (InstructionProcessingStatus[*].Cancelled.CancelledQuantity is present or InstructionProcessingStatus[*].AcceptedForFurtherProcessing.AcceptedQuantity is present or InstructionProcessingStatus[*].Rejected.RejectedQuantity is present or InstructionProcessingStatus[*].Pending.PendingQuantity is present)");
                 if (!(!(x?.CorporateActionInstruction?.StatusCashAmount is not null)))
-                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present");
+                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present when (InstructionProcessingStatus[*].Cancelled.CancelledQuantity is present or InstructionProcessingStatus[*].AcceptedForFurtherProcessing.AcceptedQuantity is present or InstructionProcessingStatus[*].Rejected.RejectedQuantity is present or InstructionProcessingStatus[*].Pending.PendingQuantity is present)");
             }
         });
 
@@ -172,25 +172,25 @@ public partial class CorporateActionInstructionStatusAdviceV16Validator : Abstra
                 foreach (var i1 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IForwarded)?.Value?.ForwardedQuantity is not null)))
-                        Fail("InstructionProcessingStatus[" + r2 + "].Forwarded.ForwardedQuantity", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r2 + "].Forwarded.ForwardedQuantity", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
                     r2++;
                 }
                 var r4 = 0;
                 foreach (var i2 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IReturned)?.Value?.ReturnedQuantity is not null)))
-                        Fail("InstructionProcessingStatus[" + r4 + "].Returned.ReturnedQuantity", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r4 + "].Returned.ReturnedQuantity", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
                     r4++;
                 }
                 var r6 = 0;
                 foreach (var i3 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IReceivedByIssuerOrOfferor)?.Value?.AcceptedByIssuerQuantity is not null)))
-                        Fail("InstructionProcessingStatus[" + r6 + "].ReceivedByIssuerOrOfferor.AcceptedByIssuerQuantity", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r6 + "].ReceivedByIssuerOrOfferor.AcceptedByIssuerQuantity", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
                     r6++;
                 }
                 if (!(!(x?.CorporateActionInstruction?.StatusQuantity is not null)))
-                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present");
+                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
             }
         });
 
@@ -206,25 +206,25 @@ public partial class CorporateActionInstructionStatusAdviceV16Validator : Abstra
                 foreach (var i1 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IForwarded)?.Value?.ForwardedQuantity is not null)))
-                        Fail("InstructionProcessingStatus[" + r2 + "].Forwarded.ForwardedQuantity", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r2 + "].Forwarded.ForwardedQuantity", "must not be present when CorporateActionInstruction.StatusQuantity is present");
                     r2++;
                 }
                 var r4 = 0;
                 foreach (var i2 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IReturned)?.Value?.ReturnedQuantity is not null)))
-                        Fail("InstructionProcessingStatus[" + r4 + "].Returned.ReturnedQuantity", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r4 + "].Returned.ReturnedQuantity", "must not be present when CorporateActionInstruction.StatusQuantity is present");
                     r4++;
                 }
                 var r6 = 0;
                 foreach (var i3 in x?.InstructionProcessingStatus ?? [])
                 {
                     if (!(!((i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IReceivedByIssuerOrOfferor)?.Value?.AcceptedByIssuerQuantity is not null)))
-                        Fail("InstructionProcessingStatus[" + r6 + "].ReceivedByIssuerOrOfferor.AcceptedByIssuerQuantity", "must not be present");
+                        Fail("InstructionProcessingStatus[" + r6 + "].ReceivedByIssuerOrOfferor.AcceptedByIssuerQuantity", "must not be present when CorporateActionInstruction.StatusQuantity is present");
                     r6++;
                 }
                 if (!(!(x?.CorporateActionInstruction?.StatusCashAmount is not null)))
-                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present");
+                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present when CorporateActionInstruction.StatusQuantity is present");
             }
         });
 
@@ -237,9 +237,9 @@ public partial class CorporateActionInstructionStatusAdviceV16Validator : Abstra
             if ((((x?.InstructionProcessingStatus ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IForwarded)?.Value?.ForwardedQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IForwarded)?.Value?.ForwardedQuantity is not null))) || (((x?.InstructionProcessingStatus ?? []).All(i3 => (i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IReturned)?.Value?.ReturnedQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IReturned)?.Value?.ReturnedQuantity is not null))) || (((x?.InstructionProcessingStatus ?? []).All(i5 => (i5 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IReceivedByIssuerOrOfferor)?.Value?.AcceptedByIssuerQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i6 => (i6 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IReceivedByIssuerOrOfferor)?.Value?.AcceptedByIssuerQuantity is not null))))
             {
                 if (!(!(x?.CorporateActionInstruction?.StatusCashAmount is not null)))
-                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present");
+                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present when (InstructionProcessingStatus[*].Forwarded.ForwardedQuantity is present or InstructionProcessingStatus[*].Returned.ReturnedQuantity is present or InstructionProcessingStatus[*].ReceivedByIssuerOrOfferor.AcceptedByIssuerQuantity is present)");
                 if (!(!(x?.CorporateActionInstruction?.StatusQuantity is not null)))
-                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present");
+                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present when (InstructionProcessingStatus[*].Forwarded.ForwardedQuantity is present or InstructionProcessingStatus[*].Returned.ReturnedQuantity is present or InstructionProcessingStatus[*].ReceivedByIssuerOrOfferor.AcceptedByIssuerQuantity is present)");
             }
         });
 
@@ -253,15 +253,15 @@ public partial class CorporateActionInstructionStatusAdviceV16Validator : Abstra
             if (x?.CorporateActionInstruction?.StatusCashAmount is not null)
             {
                 if (!((x?.InstructionProcessingStatus ?? []).All(i1 => !((i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.ICancelled)?.Value?.CancelledQuantity is not null))))
-                    Fail("InstructionProcessingStatus.Cancelled.CancelledQuantity", "must not be present");
+                    Fail("InstructionProcessingStatus.Cancelled.CancelledQuantity", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
                 if (!((x?.InstructionProcessingStatus ?? []).All(i2 => !((i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null))))
-                    Fail("InstructionProcessingStatus.AcceptedForFurtherProcessing.AcceptedQuantity", "must not be present");
+                    Fail("InstructionProcessingStatus.AcceptedForFurtherProcessing.AcceptedQuantity", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
                 if (!((x?.InstructionProcessingStatus ?? []).All(i3 => !((i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IRejected) is not null))))
-                    Fail("InstructionProcessingStatus.Rejected", "must not be present");
+                    Fail("InstructionProcessingStatus.Rejected", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
                 if (!((x?.InstructionProcessingStatus ?? []).All(i4 => !((i4 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IPending) is not null))))
-                    Fail("InstructionProcessingStatus.Pending", "must not be present");
+                    Fail("InstructionProcessingStatus.Pending", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
                 if (!(!(x?.CorporateActionInstruction?.StatusQuantity is not null)))
-                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present");
+                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present when CorporateActionInstruction.StatusCashAmount is present");
             }
         });
 
@@ -275,15 +275,15 @@ public partial class CorporateActionInstructionStatusAdviceV16Validator : Abstra
             if (x?.CorporateActionInstruction?.StatusQuantity is not null)
             {
                 if (!((x?.InstructionProcessingStatus ?? []).All(i1 => !((i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.ICancelled)?.Value?.CancelledQuantity is not null))))
-                    Fail("InstructionProcessingStatus.Cancelled.CancelledQuantity", "must not be present");
+                    Fail("InstructionProcessingStatus.Cancelled.CancelledQuantity", "must not be present when CorporateActionInstruction.StatusQuantity is present");
                 if (!((x?.InstructionProcessingStatus ?? []).All(i2 => !((i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null))))
-                    Fail("InstructionProcessingStatus.AcceptedForFurtherProcessing.AcceptedQuantity", "must not be present");
+                    Fail("InstructionProcessingStatus.AcceptedForFurtherProcessing.AcceptedQuantity", "must not be present when CorporateActionInstruction.StatusQuantity is present");
                 if (!((x?.InstructionProcessingStatus ?? []).All(i3 => !((i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IRejected) is not null))))
-                    Fail("InstructionProcessingStatus.Rejected", "must not be present");
+                    Fail("InstructionProcessingStatus.Rejected", "must not be present when CorporateActionInstruction.StatusQuantity is present");
                 if (!((x?.InstructionProcessingStatus ?? []).All(i4 => !((i4 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IPending) is not null))))
-                    Fail("InstructionProcessingStatus.Pending", "must not be present");
+                    Fail("InstructionProcessingStatus.Pending", "must not be present when CorporateActionInstruction.StatusQuantity is present");
                 if (!(!(x?.CorporateActionInstruction?.StatusCashAmount is not null)))
-                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present");
+                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present when CorporateActionInstruction.StatusQuantity is present");
             }
         });
 
@@ -297,9 +297,9 @@ public partial class CorporateActionInstructionStatusAdviceV16Validator : Abstra
             if (((x?.InstructionProcessingStatus ?? []).Any(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.ICancelled)?.Value?.CancelledQuantity is not null)) || ((x?.InstructionProcessingStatus ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null)) || ((x?.InstructionProcessingStatus ?? []).Any(i3 => (i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IRejected) is not null)) || ((x?.InstructionProcessingStatus ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus60Choice.IPending) is not null)))
             {
                 if (!(!(x?.CorporateActionInstruction?.StatusCashAmount is not null)))
-                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present");
+                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present when (InstructionProcessingStatus.Cancelled.CancelledQuantity is present or InstructionProcessingStatus.AcceptedForFurtherProcessing.AcceptedQuantity is present or InstructionProcessingStatus.Rejected is present or InstructionProcessingStatus.Pending is present)");
                 if (!(!(x?.CorporateActionInstruction?.StatusQuantity is not null)))
-                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present");
+                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present when (InstructionProcessingStatus.Cancelled.CancelledQuantity is present or InstructionProcessingStatus.AcceptedForFurtherProcessing.AcceptedQuantity is present or InstructionProcessingStatus.Rejected is present or InstructionProcessingStatus.Pending is present)");
             }
         });
 

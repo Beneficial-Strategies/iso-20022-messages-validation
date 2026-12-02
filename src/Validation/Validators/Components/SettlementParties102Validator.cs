@@ -31,7 +31,7 @@ public partial class SettlementParties102Validator : AbstractValidator<ISettleme
             if (x?.Party2 is not null)
             {
                 if (!(x?.Party1 is not null))
-                    Fail("Party1", "must be present");
+                    Fail("Party1", "must be present when Party2 is present");
             }
         });
 
@@ -44,7 +44,7 @@ public partial class SettlementParties102Validator : AbstractValidator<ISettleme
             if (x?.Party3 is not null)
             {
                 if (!(x?.Party2 is not null))
-                    Fail("Party2", "must be present");
+                    Fail("Party2", "must be present when Party3 is present");
             }
         });
 

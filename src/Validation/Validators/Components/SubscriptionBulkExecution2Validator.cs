@@ -44,7 +44,7 @@ public partial class SubscriptionBulkExecution2Validator : AbstractValidator<ISu
             if ((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
             {
                 if (!(!(x?.BulkCashSettlementDetails is not null)))
-                    Fail("BulkCashSettlementDetails", "must not be present");
+                    Fail("BulkCashSettlementDetails", "must not be present when IndividualExecutionDetails.CashSettlementDetails is present");
             }
         });
 

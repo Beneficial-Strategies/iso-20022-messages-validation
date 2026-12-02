@@ -31,7 +31,7 @@ public partial class ReceivingPartiesAndAccount16Validator : AbstractValidator<I
             if (x?.ReceiversIntermediary1Details is not null)
             {
                 if (!(x?.ReceiversCustodianDetails is not null))
-                    Fail("ReceiversCustodianDetails", "must be present");
+                    Fail("ReceiversCustodianDetails", "must be present when ReceiversIntermediary1Details is present");
             }
         });
 
@@ -44,7 +44,7 @@ public partial class ReceivingPartiesAndAccount16Validator : AbstractValidator<I
             if (x?.ReceiversIntermediary2Details is not null)
             {
                 if (!(x?.ReceiversIntermediary1Details is not null))
-                    Fail("ReceiversIntermediary1Details", "must be present");
+                    Fail("ReceiversIntermediary1Details", "must be present when ReceiversIntermediary2Details is present");
             }
         });
 

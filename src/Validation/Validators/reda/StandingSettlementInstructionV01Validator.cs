@@ -55,7 +55,7 @@ public partial class StandingSettlementInstructionV01Validator : AbstractValidat
             if ((x?.SettlementDetails as BeneficialStrategies.Iso20022.Choices.SecuritiesOrCash1Choice.ICashPartiesDetails) is not null)
             {
                 if (!(x?.SettlementCurrency is not null))
-                    Fail("SettlementCurrency", "must be present");
+                    Fail("SettlementCurrency", "must be present when SettlementDetails.CashPartiesDetails is present");
             }
         });
 

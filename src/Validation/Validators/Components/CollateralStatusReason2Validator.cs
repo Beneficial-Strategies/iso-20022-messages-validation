@@ -30,7 +30,7 @@ public partial class CollateralStatusReason2Validator : AbstractValidator<IColla
             if (x?.Status == Status10Code.Rejected)
             {
                 if (!((x?.Reason?.Any() ?? false)))
-                    Fail("Reason", "must be present");
+                    Fail("Reason", "must be present when Status equals REJT");
             }
         });
 

@@ -31,7 +31,7 @@ public partial class SettlementInstruction6Validator : AbstractValidator<ISettle
             if (!(x?.InstructingReimbursementAgent is not null))
             {
                 if (!(!(x?.InstructingReimbursementAgentAccount is not null)))
-                    Fail("InstructingReimbursementAgentAccount", "must not be present");
+                    Fail("InstructingReimbursementAgentAccount", "must not be present when InstructingReimbursementAgent is absent");
             }
         });
 
@@ -44,7 +44,7 @@ public partial class SettlementInstruction6Validator : AbstractValidator<ISettle
             if (!(x?.InstructedReimbursementAgent is not null))
             {
                 if (!(!(x?.InstructedReimbursementAgentAccount is not null)))
-                    Fail("InstructedReimbursementAgentAccount", "must not be present");
+                    Fail("InstructedReimbursementAgentAccount", "must not be present when InstructedReimbursementAgent is absent");
             }
         });
 

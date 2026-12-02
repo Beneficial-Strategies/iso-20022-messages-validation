@@ -49,12 +49,12 @@ public partial class CorporateActionInstructionStatementReportV02Validator : Abs
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!((x?.AccountAndStatementDetails ?? []).Any(i1 => (i1?.CorporateActionEventAndBalance?.Any() ?? false))))
-                    Fail("AccountAndStatementDetails.CorporateActionEventAndBalance", "must be present");
+                    Fail("AccountAndStatementDetails.CorporateActionEventAndBalance", "must be present when StatementGeneralDetails.ActivityIndicator equals true");
             }
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.AccountAndStatementDetails ?? []).All(i2 => (i2?.CorporateActionEventAndBalance ?? []).All(i3 => !(i3 is not null)))))
-                    Fail("AccountAndStatementDetails.CorporateActionEventAndBalance", "must not be present");
+                    Fail("AccountAndStatementDetails.CorporateActionEventAndBalance", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
             }
         });
 

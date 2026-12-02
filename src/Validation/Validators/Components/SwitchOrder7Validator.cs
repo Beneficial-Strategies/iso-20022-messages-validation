@@ -64,7 +64,7 @@ public partial class SwitchOrder7Validator : AbstractValidator<ISwitchOrder7>
                 {
                     found1++;
                     if (!(i2?.FinancialInstrumentQuantityChoice_ is not null))
-                        Fail("RedemptionLegDetails[" + r2 + "].FinancialInstrumentQuantityChoice", "must be present");
+                        Fail("RedemptionLegDetails[" + r2 + "].FinancialInstrumentQuantityChoice", "must be present when SubscriptionLegDetails.FinancialInstrumentQuantityChoice is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -78,7 +78,7 @@ public partial class SwitchOrder7Validator : AbstractValidator<ISwitchOrder7>
                 {
                     found3++;
                     if (!(i4?.FinancialInstrumentQuantityChoice_ is not null))
-                        Fail("SubscriptionLegDetails[" + r4 + "].FinancialInstrumentQuantityChoice", "must be present");
+                        Fail("SubscriptionLegDetails[" + r4 + "].FinancialInstrumentQuantityChoice", "must be present when SubscriptionLegDetails.FinancialInstrumentQuantityChoice is present");
                     r4++;
                 }
                 if (found3 == 0)
@@ -101,7 +101,7 @@ public partial class SwitchOrder7Validator : AbstractValidator<ISwitchOrder7>
                 {
                     found1++;
                     if (!(i1?.InvestmentAccountDetails is not null))
-                        Fail("SubscriptionLegDetails[" + r2 + "].InvestmentAccountDetails", "must be present");
+                        Fail("SubscriptionLegDetails[" + r2 + "].InvestmentAccountDetails", "must be present when InvestmentAccountDetails is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -112,7 +112,7 @@ public partial class SwitchOrder7Validator : AbstractValidator<ISwitchOrder7>
                 {
                     found3++;
                     if (!(i2?.InvestmentAccountDetails is not null))
-                        Fail("RedemptionLegDetails[" + r4 + "].InvestmentAccountDetails", "must be present");
+                        Fail("RedemptionLegDetails[" + r4 + "].InvestmentAccountDetails", "must be present when InvestmentAccountDetails is absent");
                     r4++;
                 }
                 if (found3 == 0)
@@ -124,14 +124,14 @@ public partial class SwitchOrder7Validator : AbstractValidator<ISwitchOrder7>
                 foreach (var i3 in x?.SubscriptionLegDetails ?? [])
                 {
                     if (!(!(i3?.InvestmentAccountDetails is not null)))
-                        Fail("SubscriptionLegDetails[" + r6 + "].InvestmentAccountDetails", "must not be present");
+                        Fail("SubscriptionLegDetails[" + r6 + "].InvestmentAccountDetails", "must not be present when InvestmentAccountDetails is present");
                     r6++;
                 }
                 var r8 = 0;
                 foreach (var i4 in x?.RedemptionLegDetails ?? [])
                 {
                     if (!(!(i4?.InvestmentAccountDetails is not null)))
-                        Fail("RedemptionLegDetails[" + r8 + "].InvestmentAccountDetails", "must not be present");
+                        Fail("RedemptionLegDetails[" + r8 + "].InvestmentAccountDetails", "must not be present when InvestmentAccountDetails is present");
                     r8++;
                 }
             }

@@ -46,7 +46,7 @@ public partial class AgentCAStandingInstructionStatusAdviceV01Validator : Abstra
             if (x?.AgentCAStandingInstructionCancellationRequestIdentification is not null)
             {
                 if (!(x?.StandingInstructionCancellationRequestStatus is not null))
-                    Fail("StandingInstructionCancellationRequestStatus", "must be present");
+                    Fail("StandingInstructionCancellationRequestStatus", "must be present when AgentCAStandingInstructionCancellationRequestIdentification is present");
             }
         });
 
@@ -60,7 +60,7 @@ public partial class AgentCAStandingInstructionStatusAdviceV01Validator : Abstra
             if (x?.AgentCAStandingInstructionRequestIdentification is not null)
             {
                 if (!(x?.StandingInstructionRequestStatus is not null))
-                    Fail("StandingInstructionRequestStatus", "must be present");
+                    Fail("StandingInstructionRequestStatus", "must be present when AgentCAStandingInstructionRequestIdentification is present");
             }
         });
 

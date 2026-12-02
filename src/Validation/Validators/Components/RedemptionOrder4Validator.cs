@@ -57,12 +57,12 @@ public partial class RedemptionOrder4Validator : AbstractValidator<IRedemptionOr
             if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false"))
             {
                 if (!(!(x?.PhysicalDeliveryDetails is not null)))
-                    Fail("PhysicalDeliveryDetails", "must not be present");
+                    Fail("PhysicalDeliveryDetails", "must not be present when PhysicalDeliveryIndicator equals false");
             }
             if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true"))
             {
                 if (!(x?.PhysicalDeliveryDetails is not null))
-                    Fail("PhysicalDeliveryDetails", "must be present");
+                    Fail("PhysicalDeliveryDetails", "must be present when PhysicalDeliveryIndicator equals true");
             }
         });
 
@@ -76,7 +76,7 @@ public partial class RedemptionOrder4Validator : AbstractValidator<IRedemptionOr
             if ((x?.NetAmount is not null) || (x?.GrossAmount is not null))
             {
                 if (!(!(x?.Rounding is not null)))
-                    Fail("Rounding", "must not be present");
+                    Fail("Rounding", "must not be present when (NetAmount is present or GrossAmount is present)");
             }
         });
 

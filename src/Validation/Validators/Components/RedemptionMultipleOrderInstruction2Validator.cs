@@ -34,7 +34,7 @@ public partial class RedemptionMultipleOrderInstruction2Validator : AbstractVali
             if ((x?.RelatedPartyDetails?.Any() ?? false))
             {
                 if (!((x?.MultipleOrderDetails?.IndividualOrderDetails ?? []).All(i1 => (i1?.RelatedPartyDetails ?? []).All(i2 => !(i2 is not null)))))
-                    Fail("MultipleOrderDetails.IndividualOrderDetails[*].RelatedPartyDetails[*]", "must not be present");
+                    Fail("MultipleOrderDetails.IndividualOrderDetails[*].RelatedPartyDetails[*]", "must not be present when RelatedPartyDetails is present");
             }
         });
 

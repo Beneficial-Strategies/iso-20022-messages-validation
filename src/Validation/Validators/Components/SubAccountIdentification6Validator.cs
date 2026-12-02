@@ -32,12 +32,12 @@ public partial class SubAccountIdentification6Validator : AbstractValidator<ISub
             if (RuleOps.IsText(x?.ActivityIndicator, "true"))
             {
                 if (!((x?.TransactionOnSubAccount?.Any() ?? false)))
-                    Fail("TransactionOnSubAccount", "must be present");
+                    Fail("TransactionOnSubAccount", "must be present when ActivityIndicator equals true");
             }
             if (RuleOps.IsText(x?.ActivityIndicator, "false"))
             {
                 if (!((x?.TransactionOnSubAccount ?? []).All(i1 => !(i1 is not null))))
-                    Fail("TransactionOnSubAccount", "must not be present");
+                    Fail("TransactionOnSubAccount", "must not be present when ActivityIndicator equals false");
             }
         });
 

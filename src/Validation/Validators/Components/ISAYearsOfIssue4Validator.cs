@@ -33,7 +33,7 @@ public partial class ISAYearsOfIssue4Validator : AbstractValidator<IISAYearsOfIs
             if (!(x?.CurrentYear is not null))
             {
                 if (!(x?.PreviousYears is not null))
-                    Fail("PreviousYears", "must be present");
+                    Fail("PreviousYears", "must be present when CurrentYear is absent");
             }
         });
 

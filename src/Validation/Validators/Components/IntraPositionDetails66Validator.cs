@@ -36,7 +36,7 @@ public partial class IntraPositionDetails66Validator : AbstractValidator<IIntraP
                 foreach (var i3 in x?.IntraPositionMovement ?? [])
                 {
                     if (!((i3?.BalanceTo as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6Choice.ICode)?.Value != (x?.BalanceFrom as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6Choice.ICode)?.Value))
-                        Fail("IntraPositionMovement[" + r2 + "].BalanceTo.Code", "must differ from BalanceFrom.Code");
+                        Fail("IntraPositionMovement[" + r2 + "].BalanceTo.Code", "must differ from BalanceFrom.Code when IntraPositionMovement[*].BalanceTo.Code is present and BalanceFrom.Code is present");
                     r2++;
                 }
             }

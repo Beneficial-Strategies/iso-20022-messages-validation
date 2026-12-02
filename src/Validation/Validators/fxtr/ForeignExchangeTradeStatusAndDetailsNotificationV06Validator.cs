@@ -60,7 +60,7 @@ public partial class ForeignExchangeTradeStatusAndDetailsNotificationV06Validato
             if (RuleOps.IsText(x?.TradeInformation?.SplitTradeIndicator, "false"))
             {
                 if (!((x?.SplitTradeInformation ?? []).All(i1 => !(i1 is not null))))
-                    Fail("SplitTradeInformation[*]", "must not be present");
+                    Fail("SplitTradeInformation[*]", "must not be present when TradeInformation.SplitTradeIndicator equals false");
             }
         });
 
@@ -73,7 +73,7 @@ public partial class ForeignExchangeTradeStatusAndDetailsNotificationV06Validato
             if (RuleOps.IsText(x?.TradeInformation?.SplitTradeIndicator, "true"))
             {
                 if (!(((x?.SplitTradeInformation ?? []).All(i1 => i1 is not null)) && ((x?.SplitTradeInformation?.Any() ?? false))))
-                    Fail("SplitTradeInformation[*]", "must be present");
+                    Fail("SplitTradeInformation[*]", "must be present when TradeInformation.SplitTradeIndicator equals true");
             }
         });
 

@@ -859,18 +859,18 @@ def emit_type(g, e, report):
         body = []
         counter = [0]
 
-        def tests(v, vt, sec, prefix, indent):
+        def tests(v, vt, sec, prefix, indent, because=""):
             conn, brs = sec
             pad = " " * indent
             if conn == "OR" and len(brs) > 1:
                 test = g.section(v, vt, sec)
                 body.append(f"{pad}if (!({test}))")
-                body.append(f'{pad}    Fail({prefix}"{property_of(brs[0][1])}", "one of these must hold: {cs_str(g.english(sec))}");')
+                body.append(f'{pad}    Fail({prefix}"{property_of(brs[0][1])}", "one of these must hold: {cs_str(g.english(sec))}{cs_str(because)}");')
                 return
             for br in brs:
                 t, l, r_ = br
                 path = re.sub(r"^substring\((.+?),\s*\d+,\s*\d+\)$", r"\1", l)
-                what = expected_of(t, l, r_)
+                what = expected_of(t, l, r_) + because  # what the field must satisfy, and when (the condition of the rule), so the caller knows what to fix
                 if t in ROWWISE and "[*]" in path and path == l and "[*]" not in (r_ or "") and row_loops(body, counter, v, vt, t, l, r_, what, prefix, pad):
                     continue
                 if t == "SameInAll":
@@ -891,7 +891,8 @@ def emit_type(g, e, report):
                     except Unsupported:
                         rows = None
                     if rows:
-                        body.append(f"{pad}foreach (var different in RuleOps.Differing({'.Concat('.join(rows[:1] + [q + ')' for q in rows[1:]])}))")
+                        collection = l.strip("/").split("[")[0].split("/")[0]
+                        body.append(f'{pad}foreach (var different in RuleOps.Differing({".Concat(".join(rows[:1] + [q + ")" for q in rows[1:]])}, ctx.Iso(), "{cname}", "{collection}"))')
                         body.append(f'{pad}    Fail({prefix}different.Property, "must be the same as " + ctx.Path({prefix}different.First));')
                         continue
                 prop = property_of(path)
@@ -911,6 +912,13 @@ def emit_type(g, e, report):
                     if "has no member" in str(u):
                         continue
                     raise
+            conditions = []
+            if cond is not None and kind != "SimpleRule":
+                conditions.append(g.english(cond))
+            if each_cond is not None:
+                conditions.append(g.english(each_cond))
+            because = (" when " + " and ".join(f"({c})" if " or " in c else c for c in conditions)) if conditions else ""
+            because = re.sub(r"\[(\d+)\]", lambda m_: f"[{int(m_.group(1)) - 1}]", because)  # the specification counts from 1; a property is named from 0, as the field it names is
             depth = 2
             if cond is not None and kind != "SimpleRule":
                 cond_cs = g.section('x', itype, cond)
@@ -936,13 +944,13 @@ def emit_type(g, e, report):
                 if each_cond is not None:
                     body.append(f"{pad}    if ({g.section(v, ct, each_cond)})")
                     body.append(f"{pad}    {{")
-                    tests(v, ct, must, f"{row}Name + ", depth * 4 + 8)
+                    tests(v, ct, must, f"{row}Name + ", depth * 4 + 8, because)
                     body.append(f"{pad}    }}")
                 else:
-                    tests(v, ct, must, f"{row}Name + ", depth * 4 + 4)
+                    tests(v, ct, must, f"{row}Name + ", depth * 4 + 4, because)
                 body.append(f"{pad}}}")
             else:
-                tests("x", itype, must, "", depth * 4)
+                tests("x", itype, must, "", depth * 4, because)
             if cond is not None and kind != "SimpleRule":
                 body.append("    }")
         if not body:
@@ -1363,20 +1371,20 @@ internal static class RuleOps
         if (total > limit) yield return (total, numbers.Count);
     }
 
-    /// <summary>The rows whose value is not the one of the first row that has one (the lowest <c>Row</c>): where each is, and where that first row is.</summary>
-    internal static IEnumerable<(string Property, string First)> Differing(IEnumerable<(string Property, object? Value, int Row)> rows)
+    /// <summary>The rows whose value is not the one of the first row that has one (the lowest <c>Row</c>; what is the same value is the key of the state): where each is, and where that first row is.</summary>
+    internal static IEnumerable<(string Property, string First)> Differing(IEnumerable<(string Property, object? Value, int Row)> rows, IsoValidationContext iso, string rule, string collection)
     {
         string? first = null;
-        string? key = null;
+        object? firstKey = null;
         foreach (var (property, value, _) in rows.Where(r => r.Value is not null).OrderBy(r => r.Row))
         {
-            var k = Key(value!);
+            var key = iso.OccurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Value, value!)) ?? string.Empty;
             if (first is null)
             {
                 first = property;
-                key = k;
+                firstKey = key;
             }
-            else if (!string.Equals(k, key, StringComparison.Ordinal)) yield return (property, first);
+            else if (!Equals(key, firstKey)) yield return (property, first);
         }
     }
 

@@ -27,7 +27,7 @@ public partial class AttendanceCard3Validator : AbstractValidator<IAttendanceCar
             if (x?.DeliveryMethod == DeliveryPlace3Code.OtherAddress)
             {
                 if (!(x?.OtherAddress is not null))
-                    Fail("OtherAddress", "must be present");
+                    Fail("OtherAddress", "must be present when DeliveryMethod equals OtherAddress");
             }
         });
 

@@ -33,7 +33,7 @@ public partial class OriginalGroupHeader9Validator : AbstractValidator<IOriginal
             if ((x?.CancellationStatusReasonInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.CancellationStatusReasonInformation ?? []).All(i2 => (i2?.AdditionalInformation ?? []).All(i3 => RuleOps.Has(i3)))) && ((x?.CancellationStatusReasonInformation ?? []).Any(i4 => (i4?.AdditionalInformation?.Any() ?? false)))) && (x?.GroupCancellationStatus is not null))
             {
                 if (!((x?.GroupCancellationStatus == GroupCancellationStatus1Code.PendingCancellationRequest) || (x?.GroupCancellationStatus == GroupCancellationStatus1Code.RejectedCancellationRequest)))
-                    Fail("GroupCancellationStatus", "one of these must hold: GroupCancellationStatus equals PendingCancellationRequest or GroupCancellationStatus equals RejectedCancellationRequest");
+                    Fail("GroupCancellationStatus", "one of these must hold: GroupCancellationStatus equals PendingCancellationRequest or GroupCancellationStatus equals RejectedCancellationRequest when CancellationStatusReasonInformation[0] is present and CancellationStatusReasonInformation[*].AdditionalInformation[*] is present and GroupCancellationStatus is present");
             }
         });
 

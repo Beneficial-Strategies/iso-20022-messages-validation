@@ -23,7 +23,7 @@ public partial class UnableToApplyIncorrect1Validator : AbstractValidator<IUnabl
             if (x?.Code == UnableToApplyIncorrectInformation4Code.Narrative)
             {
                 if (!(x?.AdditionalIncorrectInformation is not null))
-                    Fail("AdditionalIncorrectInformation", "must be present");
+                    Fail("AdditionalIncorrectInformation", "must be present when Code equals Narrative");
             }
         });
 

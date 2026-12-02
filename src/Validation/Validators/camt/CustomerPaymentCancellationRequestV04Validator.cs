@@ -59,7 +59,7 @@ public partial class CustomerPaymentCancellationRequestV04Validator : AbstractVa
                 foreach (var i2 in x?.Underlying ?? [])
                 {
                     if (!(!(i2?.OriginalGroupInformationAndCancellation?.Case is not null)))
-                        Fail("Underlying[" + r2 + "].OriginalGroupInformationAndCancellation.Case", "must not be present");
+                        Fail("Underlying[" + r2 + "].OriginalGroupInformationAndCancellation.Case", "must not be present when Case is present and Underlying[0].OriginalGroupInformationAndCancellation is present");
                     r2++;
                 }
             }
@@ -80,7 +80,7 @@ public partial class CustomerPaymentCancellationRequestV04Validator : AbstractVa
                     foreach (var i4 in i3?.OriginalPaymentInformationAndCancellation ?? [])
                     {
                         if (!(!(i4?.Case is not null)))
-                            Fail("Underlying[" + r2 + "].OriginalPaymentInformationAndCancellation[" + r3 + "].Case", "must not be present");
+                            Fail("Underlying[" + r2 + "].OriginalPaymentInformationAndCancellation[" + r3 + "].Case", "must not be present when Case is present and Underlying[0].OriginalPaymentInformationAndCancellation[0] is present");
                         r3++;
                     }
                     r2++;
@@ -106,7 +106,7 @@ public partial class CustomerPaymentCancellationRequestV04Validator : AbstractVa
                         foreach (var i6 in i5?.TransactionInformation ?? [])
                         {
                             if (!(!(i6?.Case is not null)))
-                                Fail("Underlying[" + r2 + "].OriginalPaymentInformationAndCancellation[" + r3 + "].TransactionInformation[" + r4 + "].Case", "must not be present");
+                                Fail("Underlying[" + r2 + "].OriginalPaymentInformationAndCancellation[" + r3 + "].TransactionInformation[" + r4 + "].Case", "must not be present when Case is present and Underlying[0].OriginalPaymentInformationAndCancellation[0].TransactionInformation[0].Case is present");
                             r4++;
                         }
                         r3++;

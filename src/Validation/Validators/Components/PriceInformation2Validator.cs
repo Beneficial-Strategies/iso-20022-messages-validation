@@ -34,7 +34,7 @@ public partial class PriceInformation2Validator : AbstractValidator<IPriceInform
             if (x?.Type != TypeOfPrice11Code.Market)
             {
                 if (!(!((x?.Value as BeneficialStrategies.Iso20022.Choices.PriceRateOrAmountOrUnknownChoice.IUnknownIndicator) is not null)))
-                    Fail("Value.UnknownIndicator", "must not be present");
+                    Fail("Value.UnknownIndicator", "must not be present when Type differs from MRKT");
             }
         });
 

@@ -61,7 +61,7 @@ public partial class PaymentInstruction50Validator : AbstractValidator<IPaymentI
             if (x?.ChargesAccountAgent is not null)
             {
                 if (!(x?.ChargesAccount is not null))
-                    Fail("ChargesAccount", "must be present");
+                    Fail("ChargesAccount", "must be present when ChargesAccountAgent is present");
             }
         });
 
@@ -77,7 +77,7 @@ public partial class PaymentInstruction50Validator : AbstractValidator<IPaymentI
                 foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
                 {
                     if (!(!(i1?.PaymentTypeInformation is not null)))
-                        Fail("DirectDebitTransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present");
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present when PaymentTypeInformation is present");
                     r2++;
                 }
             }
@@ -113,7 +113,7 @@ public partial class PaymentInstruction50Validator : AbstractValidator<IPaymentI
             if (x?.ChargesAccountAgent is not null)
             {
                 if (!(RuleOps.IsBranchOf(x?.ChargesAccountAgent, x?.CreditorAgent)))
-                    Fail("ChargesAccountAgent", "ChargesAccountAgent is a branch of /CreditorAgent");
+                    Fail("ChargesAccountAgent", "ChargesAccountAgent is a branch of /CreditorAgent when ChargesAccountAgent is present");
             }
         });
 

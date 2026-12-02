@@ -34,22 +34,22 @@ public partial class CorporateActionQuantity8Validator : AbstractValidator<ICorp
             if (x?.MaximumQuantity is not null)
             {
                 if (!(x?.MinimumQuantitySought is not null))
-                    Fail("MinimumQuantitySought", "must be present");
+                    Fail("MinimumQuantitySought", "must be present when MaximumQuantity is present");
             }
             if (x?.MinimumQuantitySought is not null)
             {
                 if (!(x?.MaximumQuantity is not null))
-                    Fail("MaximumQuantity", "must be present");
+                    Fail("MaximumQuantity", "must be present when MinimumQuantitySought is present");
             }
             if ((x?.MinimumQuantitySought as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity21Choice.ICode)?.Value == Quantity4Code.AnyAndAll)
             {
                 if (!((x?.MaximumQuantity as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity21Choice.ICode)?.Value != Quantity4Code.AnyAndAll))
-                    Fail("MaximumQuantity.Code", "must not equal ANYA");
+                    Fail("MaximumQuantity.Code", "must not equal ANYA when MinimumQuantitySought.Code equals ANYA");
             }
             if ((x?.MaximumQuantity as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity21Choice.ICode)?.Value == Quantity4Code.AnyAndAll)
             {
                 if (!((x?.MinimumQuantitySought as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity21Choice.ICode)?.Value != Quantity4Code.AnyAndAll))
-                    Fail("MinimumQuantitySought.Code", "must not equal ANYA");
+                    Fail("MinimumQuantitySought.Code", "must not equal ANYA when MaximumQuantity.Code equals ANYA");
             }
         });
 

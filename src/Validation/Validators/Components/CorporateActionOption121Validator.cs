@@ -37,7 +37,7 @@ public partial class CorporateActionOption121Validator : AbstractValidator<ICorp
         RuleFor(x => x.StatusQuantity).NotNull().WithMessage("CorporateActionOption121.StatusQuantity is required (1..1)."); 
         RuleFor(x => x.StatusQuantity).SetValidator(quantity10ChoiceValidator!);
 
-        // OptionNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+        // OptionNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)
         //   For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
 
         // SafekeepingPlaceRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: who may use the element (global custodians that let clients choose where securities are held); the role of the sender is not in the message data

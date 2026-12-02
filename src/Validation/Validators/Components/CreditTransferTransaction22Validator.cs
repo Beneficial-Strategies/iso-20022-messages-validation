@@ -70,7 +70,7 @@ public partial class CreditTransferTransaction22Validator : AbstractValidator<IC
             if (x?.IntermediaryAgent2 is not null)
             {
                 if (!(x?.IntermediaryAgent1 is not null))
-                    Fail("IntermediaryAgent1", "must be present");
+                    Fail("IntermediaryAgent1", "must be present when IntermediaryAgent2 is present");
             }
         });
 
@@ -83,7 +83,7 @@ public partial class CreditTransferTransaction22Validator : AbstractValidator<IC
             if (x?.IntermediaryAgent3 is not null)
             {
                 if (!(x?.IntermediaryAgent2 is not null))
-                    Fail("IntermediaryAgent2", "must be present");
+                    Fail("IntermediaryAgent2", "must be present when IntermediaryAgent3 is present");
             }
         });
 
@@ -96,7 +96,7 @@ public partial class CreditTransferTransaction22Validator : AbstractValidator<IC
             if ((x?.InstructionForCreditorAgent ?? []).All(i1 => i1?.Code == Instruction3Code.PayCreditorByCheque))
             {
                 if (!(!(x?.CreditorAccount is not null)))
-                    Fail("CreditorAccount", "must not be present");
+                    Fail("CreditorAccount", "must not be present when InstructionForCreditorAgent[*].Code equals PayCreditorByCheque");
             }
         });
 

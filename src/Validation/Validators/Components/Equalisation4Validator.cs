@@ -30,9 +30,9 @@ public partial class Equalisation4Validator : AbstractValidator<IEqualisation4>
             if (x?.EqualisationMethodologyType == EqualisationMethodologyType1Code.ContingentLiquidation)
             {
                 if (!(!(x?.DepreciationDepositPerUnit is not null)))
-                    Fail("DepreciationDepositPerUnit", "must not be present");
+                    Fail("DepreciationDepositPerUnit", "must not be present when EqualisationMethodologyType equals ContingentLiquidation");
                 if (!(!(x?.EqualisationCreditPerUnit is not null)))
-                    Fail("EqualisationCreditPerUnit", "must not be present");
+                    Fail("EqualisationCreditPerUnit", "must not be present when EqualisationMethodologyType equals ContingentLiquidation");
             }
         });
 
@@ -45,9 +45,9 @@ public partial class Equalisation4Validator : AbstractValidator<IEqualisation4>
             if (x?.EqualisationMethodologyType == EqualisationMethodologyType1Code.DepreciationDeposit)
             {
                 if (!(!(x?.ContingentLiquidationPerUnit is not null)))
-                    Fail("ContingentLiquidationPerUnit", "must not be present");
+                    Fail("ContingentLiquidationPerUnit", "must not be present when EqualisationMethodologyType equals DepreciationDeposit");
                 if (!(!(x?.EqualisationCreditPerUnit is not null)))
-                    Fail("EqualisationCreditPerUnit", "must not be present");
+                    Fail("EqualisationCreditPerUnit", "must not be present when EqualisationMethodologyType equals DepreciationDeposit");
             }
         });
 
@@ -60,9 +60,9 @@ public partial class Equalisation4Validator : AbstractValidator<IEqualisation4>
             if (x?.EqualisationMethodologyType == EqualisationMethodologyType1Code.EqualisationCredit)
             {
                 if (!(!(x?.ContingentLiquidationPerUnit is not null)))
-                    Fail("ContingentLiquidationPerUnit", "must not be present");
+                    Fail("ContingentLiquidationPerUnit", "must not be present when EqualisationMethodologyType equals EqualisationCredit");
                 if (!(!(x?.DepreciationDepositPerUnit is not null)))
-                    Fail("DepreciationDepositPerUnit", "must not be present");
+                    Fail("DepreciationDepositPerUnit", "must not be present when EqualisationMethodologyType equals EqualisationCredit");
             }
         });
 

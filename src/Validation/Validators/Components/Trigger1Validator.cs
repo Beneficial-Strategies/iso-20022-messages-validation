@@ -29,7 +29,7 @@ public partial class Trigger1Validator : AbstractValidator<ITrigger1>
             if (!(x?.DateChoice_ is not null))
             {
                 if (!(((x?.DocumentaryEvent ?? []).All(i1 => i1 is not null)) && ((x?.DocumentaryEvent?.Any() ?? false))))
-                    Fail("DocumentaryEvent[*]", "must be present");
+                    Fail("DocumentaryEvent[*]", "must be present when DateChoice is absent");
             }
         });
 
@@ -42,7 +42,7 @@ public partial class Trigger1Validator : AbstractValidator<ITrigger1>
             if ((x?.DocumentaryEvent ?? []).All(i1 => !(i1 is not null)))
             {
                 if (!(x?.DateChoice_ is not null))
-                    Fail("DateChoice", "must be present");
+                    Fail("DateChoice", "must be present when DocumentaryEvent[*] is absent");
             }
         });
 

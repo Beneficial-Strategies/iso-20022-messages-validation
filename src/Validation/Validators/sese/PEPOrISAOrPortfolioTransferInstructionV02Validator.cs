@@ -64,15 +64,15 @@ public partial class PEPOrISAOrPortfolioTransferInstructionV02Validator : Abstra
             if (((x?.ProductTransfer ?? []).Any(i1 => i1?.ISA is not null)) || ((x?.ProductTransfer ?? []).Any(i2 => i2?.PEP is not null)))
             {
                 if (!(!(x?.SecondaryIndividualInvestor is not null)))
-                    Fail("SecondaryIndividualInvestor", "must not be present");
+                    Fail("SecondaryIndividualInvestor", "must not be present when (ProductTransfer.ISA is present or ProductTransfer.PEP is present)");
                 if (!((x?.OtherIndividualInvestor ?? []).All(i3 => !(i3 is not null))))
-                    Fail("OtherIndividualInvestor", "must not be present");
+                    Fail("OtherIndividualInvestor", "must not be present when (ProductTransfer.ISA is present or ProductTransfer.PEP is present)");
                 if (!(!(x?.PrimaryCorporateInvestor is not null)))
-                    Fail("PrimaryCorporateInvestor", "must not be present");
+                    Fail("PrimaryCorporateInvestor", "must not be present when (ProductTransfer.ISA is present or ProductTransfer.PEP is present)");
                 if (!(!(x?.SecondaryCorporateInvestor is not null)))
-                    Fail("SecondaryCorporateInvestor", "must not be present");
+                    Fail("SecondaryCorporateInvestor", "must not be present when (ProductTransfer.ISA is present or ProductTransfer.PEP is present)");
                 if (!((x?.OtherCorporateInvestor ?? []).All(i4 => !(i4 is not null))))
-                    Fail("OtherCorporateInvestor", "must not be present");
+                    Fail("OtherCorporateInvestor", "must not be present when (ProductTransfer.ISA is present or ProductTransfer.PEP is present)");
             }
         });
 
@@ -89,9 +89,9 @@ public partial class PEPOrISAOrPortfolioTransferInstructionV02Validator : Abstra
             if (!(x?.PrimaryIndividualInvestor is not null))
             {
                 if (!(!(x?.SecondaryIndividualInvestor is not null)))
-                    Fail("SecondaryIndividualInvestor", "must not be present");
+                    Fail("SecondaryIndividualInvestor", "must not be present when PrimaryIndividualInvestor is absent");
                 if (!((x?.OtherIndividualInvestor ?? []).All(i1 => !(i1 is not null))))
-                    Fail("OtherIndividualInvestor", "must not be present");
+                    Fail("OtherIndividualInvestor", "must not be present when PrimaryIndividualInvestor is absent");
             }
         });
 
@@ -105,9 +105,9 @@ public partial class PEPOrISAOrPortfolioTransferInstructionV02Validator : Abstra
             if (!(x?.PrimaryCorporateInvestor is not null))
             {
                 if (!(!(x?.SecondaryCorporateInvestor is not null)))
-                    Fail("SecondaryCorporateInvestor", "must not be present");
+                    Fail("SecondaryCorporateInvestor", "must not be present when PrimaryCorporateInvestor is absent");
                 if (!((x?.OtherCorporateInvestor ?? []).All(i1 => !(i1 is not null))))
-                    Fail("OtherCorporateInvestor", "must not be present");
+                    Fail("OtherCorporateInvestor", "must not be present when PrimaryCorporateInvestor is absent");
             }
         });
 
@@ -121,7 +121,7 @@ public partial class PEPOrISAOrPortfolioTransferInstructionV02Validator : Abstra
             if (((x?.ProductTransfer ?? []).Any(i1 => i1?.ISA is not null)) || ((x?.ProductTransfer ?? []).Any(i2 => i2?.PEP is not null)))
             {
                 if (!(!(x?.ClientAccount?.Designation is not null)))
-                    Fail("ClientAccount.Designation", "must not be present");
+                    Fail("ClientAccount.Designation", "must not be present when (ProductTransfer.ISA is present or ProductTransfer.PEP is present)");
             }
         });
 

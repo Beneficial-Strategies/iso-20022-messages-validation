@@ -30,7 +30,7 @@ public partial class SettlementInformation2Validator : AbstractValidator<ISettle
             if ((x?.SettlementMethod == SettlementMethod2Code.InstructedAgent) || (x?.SettlementMethod == SettlementMethod2Code.InstructingAgent))
             {
                 if (!(!(x?.ClearingSystem is not null)))
-                    Fail("ClearingSystem", "must not be present");
+                    Fail("ClearingSystem", "must not be present when (SettlementMethod equals INDA or SettlementMethod equals INGA)");
             }
         });
 
@@ -44,9 +44,9 @@ public partial class SettlementInformation2Validator : AbstractValidator<ISettle
             if (x?.SettlementMethod == SettlementMethod2Code.ClearingSystem)
             {
                 if (!(!(x?.SettlementAccount is not null)))
-                    Fail("SettlementAccount", "must not be present");
+                    Fail("SettlementAccount", "must not be present when SettlementMethod equals CLRG");
                 if (!(x?.ClearingSystem is not null))
-                    Fail("ClearingSystem", "must be present");
+                    Fail("ClearingSystem", "must be present when SettlementMethod equals CLRG");
             }
         });
 

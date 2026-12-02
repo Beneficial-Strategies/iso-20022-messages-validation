@@ -371,7 +371,7 @@ class TranslationTests(unittest.TestCase):
         self.assertIn("(the rule is read from the prose (translations/ProseRule.", code)
         self.assertIn("if (x?.Name is not null)", code)
         self.assertIn("foreach (var i1 in x?.Coll ?? [])", code)
-        self.assertRegex(code, r'Fail\("Coll\[" \+ r\d+ \+ "\]\.X", "must not be present"\);')  # the failure names the row
+        self.assertRegex(code, r'Fail\("Coll\[" \+ r\d+ \+ "\]\.X", "must not be present when Name is present"\);')  # the failure names the row, and says when it must not be there
         self.assertIn('ctx.Report("ProseRule"', code)  # the rule is the error code, and the path is made whole
         self.assertNotIn("partial", code)
 

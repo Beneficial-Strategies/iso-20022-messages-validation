@@ -72,7 +72,7 @@ public partial class SecuritiesTradeDetails95Validator : AbstractValidator<ISecu
             if (x?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
             {
                 if (!(x?.SettlementAmount is not null))
-                    Fail("SettlementAmount", "must be present");
+                    Fail("SettlementAmount", "must be present when Payment equals AgainstPaymentSettlement");
             }
         });
 
@@ -85,9 +85,9 @@ public partial class SecuritiesTradeDetails95Validator : AbstractValidator<ISecu
             if (x?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery)
             {
                 if (!(x?.ReceivingSettlementParties is not null))
-                    Fail("ReceivingSettlementParties", "must be present");
+                    Fail("ReceivingSettlementParties", "must be present when SecuritiesMovementType equals Delivery");
                 if (!(x?.ReceivingSettlementParties?.Party1 is not null))
-                    Fail("ReceivingSettlementParties.Party1", "must be present");
+                    Fail("ReceivingSettlementParties.Party1", "must be present when SecuritiesMovementType equals Delivery");
             }
         });
 
@@ -100,9 +100,9 @@ public partial class SecuritiesTradeDetails95Validator : AbstractValidator<ISecu
             if (x?.SecuritiesMovementType == ReceiveDelivery1Code.Receive)
             {
                 if (!(x?.DeliveringSettlementParties is not null))
-                    Fail("DeliveringSettlementParties", "must be present");
+                    Fail("DeliveringSettlementParties", "must be present when SecuritiesMovementType equals Receive");
                 if (!(x?.DeliveringSettlementParties?.Party1 is not null))
-                    Fail("DeliveringSettlementParties.Party1", "must be present");
+                    Fail("DeliveringSettlementParties.Party1", "must be present when SecuritiesMovementType equals Receive");
             }
         });
 

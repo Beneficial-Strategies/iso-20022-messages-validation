@@ -36,7 +36,7 @@ public partial class CorporateActionOption41Validator : AbstractValidator<ICorpo
         RuleFor(x => x.UninstructedBalance).SetValidator(signedQuantityFormat1Validator!);
         RuleFor(x => x.StatusQuantityOrQuantityToReceive).SetValidator(statusOrQuantityToReceive1ChoiceValidator!);
 
-        // OptionNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+        // OptionNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)
         //   For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
 
         // SafekeepingPlaceRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: who may use the element (global custodians that let their clients specify where securities are held) is not in the message data

@@ -54,7 +54,7 @@ public partial class TransferInConfirmationV09Validator : AbstractValidator<ITra
             if ((x?.TransferDetails ?? []).Any(i1 => i1?.RequestedSettlementDate is not null))
             {
                 if (!(!(x?.SettlementDetails?.RequestedSettlementDate is not null)))
-                    Fail("SettlementDetails.RequestedSettlementDate", "must not be present");
+                    Fail("SettlementDetails.RequestedSettlementDate", "must not be present when TransferDetails.RequestedSettlementDate is present");
             }
         });
 
@@ -68,7 +68,7 @@ public partial class TransferInConfirmationV09Validator : AbstractValidator<ITra
             if (((x?.TransferDetails ?? []).All(i1 => i1?.EffectiveSettlementDate is not null)) && ((x?.TransferDetails ?? []).Any(i2 => i2?.EffectiveSettlementDate is not null)))
             {
                 if (!(!(x?.SettlementDetails?.EffectiveSettlementDate is not null)))
-                    Fail("SettlementDetails.EffectiveSettlementDate", "must not be present");
+                    Fail("SettlementDetails.EffectiveSettlementDate", "must not be present when TransferDetails[*].EffectiveSettlementDate is present");
             }
         });
 

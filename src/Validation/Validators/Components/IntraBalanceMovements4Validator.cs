@@ -37,14 +37,14 @@ public partial class IntraBalanceMovements4Validator : AbstractValidator<IIntraB
             if (!(x?.CashAccount is not null))
             {
                 if (!((x?.Movement?.Any() ?? false)))
-                    Fail("Movement", "must be present");
+                    Fail("Movement", "must be present when CashAccount is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.Movement ?? [])
                 {
                     found1++;
                     if (!(i1?.CashAccount is not null))
-                        Fail("Movement[" + r2 + "].CashAccount", "must be present");
+                        Fail("Movement[" + r2 + "].CashAccount", "must be present when CashAccount is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -56,7 +56,7 @@ public partial class IntraBalanceMovements4Validator : AbstractValidator<IIntraB
                 foreach (var i2 in x?.Movement ?? [])
                 {
                     if (!(!(i2?.CashAccount is not null)))
-                        Fail("Movement[" + r4 + "].CashAccount", "must not be present");
+                        Fail("Movement[" + r4 + "].CashAccount", "must not be present when CashAccount is present");
                     r4++;
                 }
             }
@@ -75,14 +75,14 @@ public partial class IntraBalanceMovements4Validator : AbstractValidator<IIntraB
             if (!(x?.StatusAndReason is not null))
             {
                 if (!((x?.Movement?.Any() ?? false)))
-                    Fail("Movement", "must be present");
+                    Fail("Movement", "must be present when StatusAndReason is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.Movement ?? [])
                 {
                     found1++;
                     if (!(i1?.StatusAndReason is not null))
-                        Fail("Movement[" + r2 + "].StatusAndReason", "must be present");
+                        Fail("Movement[" + r2 + "].StatusAndReason", "must be present when StatusAndReason is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -94,7 +94,7 @@ public partial class IntraBalanceMovements4Validator : AbstractValidator<IIntraB
                 foreach (var i2 in x?.Movement ?? [])
                 {
                     if (!(!(i2?.StatusAndReason is not null)))
-                        Fail("Movement[" + r4 + "].StatusAndReason", "must not be present");
+                        Fail("Movement[" + r4 + "].StatusAndReason", "must not be present when StatusAndReason is present");
                     r4++;
                 }
             }

@@ -45,7 +45,7 @@ public partial class BusinessApplicationHeaderV01Validator : AbstractValidator<I
             if (x?.CopyDuplicate is not null)
             {
                 if (!(x?.Related is not null))
-                    Fail("Related", "must be present");
+                    Fail("Related", "must be present when CopyDuplicate is present");
             }
         });
 

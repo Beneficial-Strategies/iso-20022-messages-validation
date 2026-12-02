@@ -46,7 +46,7 @@ public partial class PaymentCancellationRequestV01Validator : AbstractValidator<
                 foreach (var i1 in x?.TransactionInformation ?? [])
                 {
                     if (!(!(i1?.InstructedAgent is not null)))
-                        Fail("TransactionInformation[" + r2 + "].InstructedAgent", "must not be present");
+                        Fail("TransactionInformation[" + r2 + "].InstructedAgent", "must not be present when GroupHeader.InstructedAgent is present");
                     r2++;
                 }
             }
@@ -65,7 +65,7 @@ public partial class PaymentCancellationRequestV01Validator : AbstractValidator<
                 foreach (var i1 in x?.TransactionInformation ?? [])
                 {
                     if (!(!(i1?.InstructingAgent is not null)))
-                        Fail("TransactionInformation[" + r2 + "].InstructingAgent", "must not be present");
+                        Fail("TransactionInformation[" + r2 + "].InstructingAgent", "must not be present when GroupHeader.InstructingAgent is present");
                     r2++;
                 }
             }
@@ -125,7 +125,7 @@ public partial class PaymentCancellationRequestV01Validator : AbstractValidator<
             if (RuleOps.IsText(x?.GroupHeader?.GroupCancellation, "true"))
             {
                 if (!((x?.OriginalGroupInformation?.CancellationReasonInformation ?? []).Any(i1 => i1?.CancellationReason is not null)))
-                    Fail("OriginalGroupInformation.CancellationReasonInformation.CancellationReason", "must be present");
+                    Fail("OriginalGroupInformation.CancellationReasonInformation.CancellationReason", "must be present when GroupHeader.GroupCancellation equals true");
             }
         });
 
@@ -139,7 +139,7 @@ public partial class PaymentCancellationRequestV01Validator : AbstractValidator<
             if (RuleOps.IsText(x?.GroupHeader?.GroupCancellation, "false"))
             {
                 if (!(RuleOps.Number(x?.GroupHeader?.NumberOfTransactions) == ((x?.TransactionInformation) ?? []).Count()))
-                    Fail("GroupHeader.NumberOfTransactions", "must equal the number of occurrences of TransactionInformation");
+                    Fail("GroupHeader.NumberOfTransactions", "must equal the number of occurrences of TransactionInformation when GroupHeader.GroupCancellation equals false");
             }
         });
 
@@ -153,12 +153,12 @@ public partial class PaymentCancellationRequestV01Validator : AbstractValidator<
             if (RuleOps.IsText(x?.GroupHeader?.GroupCancellation, "true"))
             {
                 if (!((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
-                    Fail("TransactionInformation", "must not be present");
+                    Fail("TransactionInformation", "must not be present when GroupHeader.GroupCancellation equals true");
             }
             if (RuleOps.IsText(x?.GroupHeader?.GroupCancellation, "false"))
             {
                 if (!((x?.TransactionInformation?.Any() ?? false)))
-                    Fail("TransactionInformation", "must be present");
+                    Fail("TransactionInformation", "must be present when GroupHeader.GroupCancellation equals false");
             }
         });
 

@@ -36,7 +36,7 @@ public partial class Statement39Validator : AbstractValidator<IStatement39>
             if ((x?.ReportNumber as BeneficialStrategies.Iso20022.Choices.Number3Choice.ILong) is not null)
             {
                 if (!((x?.UpdateType as BeneficialStrategies.Iso20022.Choices.UpdateType15Choice.ICode)?.Value == StatementUpdateType1Code.Delta))
-                    Fail("UpdateType.Code", "must equal DELT");
+                    Fail("UpdateType.Code", "must equal DELT when ReportNumber.Long is present");
             }
         });
 

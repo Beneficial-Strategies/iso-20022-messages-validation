@@ -29,7 +29,7 @@ public partial class PaymentReturnReason1Validator : AbstractValidator<IPaymentR
             if (((x?.Reason as BeneficialStrategies.Iso20022.Choices.ReturnReason5Choice.ICode) is not null) && (RuleOps.InList((x?.Reason as BeneficialStrategies.Iso20022.Choices.ReturnReason5Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code)) && (x?.Reason is not null))
             {
                 if (!((x?.AdditionalInformation?.Skip(0).Any() ?? false)))
-                    Fail("AdditionalInformation[0]", "must be present");
+                    Fail("AdditionalInformation[0]", "must be present when Reason.Code is present and Reason.Code is in ValidationRuleNarrative1Code and Reason is present");
             }
         });
 

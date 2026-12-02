@@ -32,12 +32,12 @@ public partial class ReceiveInformation1Validator : AbstractValidator<IReceiveIn
             if (RuleOps.IsText(x?.PhysicalTransferIndicator, "true"))
             {
                 if (!(x?.PhysicalTransferDetails is not null))
-                    Fail("PhysicalTransferDetails", "must be present");
+                    Fail("PhysicalTransferDetails", "must be present when PhysicalTransferIndicator equals true");
             }
             if (RuleOps.IsText(x?.PhysicalTransferIndicator, "false"))
             {
                 if (!(!(x?.PhysicalTransferDetails is not null)))
-                    Fail("PhysicalTransferDetails", "must not be present");
+                    Fail("PhysicalTransferDetails", "must not be present when PhysicalTransferIndicator equals false");
             }
         });
 
@@ -51,7 +51,7 @@ public partial class ReceiveInformation1Validator : AbstractValidator<IReceiveIn
             if (x?.PhysicalTransferDetails is not null)
             {
                 if (!(!(x?.SettlementPartiesDetails?.ReceiversCustodianDetails is not null)))
-                    Fail("SettlementPartiesDetails.ReceiversCustodianDetails", "must not be present");
+                    Fail("SettlementPartiesDetails.ReceiversCustodianDetails", "must not be present when PhysicalTransferDetails is present");
             }
         });
 
@@ -65,7 +65,7 @@ public partial class ReceiveInformation1Validator : AbstractValidator<IReceiveIn
             if (x?.PhysicalTransferDetails is not null)
             {
                 if (!(!(x?.SettlementPartiesDetails?.ReceiversIntermediaryDetails is not null)))
-                    Fail("SettlementPartiesDetails.ReceiversIntermediaryDetails", "must not be present");
+                    Fail("SettlementPartiesDetails.ReceiversIntermediaryDetails", "must not be present when PhysicalTransferDetails is present");
             }
         });
 

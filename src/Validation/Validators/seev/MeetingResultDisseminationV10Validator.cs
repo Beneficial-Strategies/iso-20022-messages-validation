@@ -49,7 +49,7 @@ public partial class MeetingResultDisseminationV10Validator : AbstractValidator<
             if (x?.MeetingResultsDisseminationType == NotificationType2Code.Replacement)
             {
                 if (!(x?.PreviousMeetingResultsDisseminationIdentification is not null))
-                    Fail("PreviousMeetingResultsDisseminationIdentification", "must be present");
+                    Fail("PreviousMeetingResultsDisseminationIdentification", "must be present when MeetingResultsDisseminationType equals Replacement");
             }
         });
 
@@ -62,7 +62,7 @@ public partial class MeetingResultDisseminationV10Validator : AbstractValidator<
             if (x?.Pagination is not null)
             {
                 if (!(x?.MeetingResultDisseminationIdentification is not null))
-                    Fail("MeetingResultDisseminationIdentification", "must be present");
+                    Fail("MeetingResultDisseminationIdentification", "must be present when Pagination is present");
             }
         });
 

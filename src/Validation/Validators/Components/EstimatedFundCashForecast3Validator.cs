@@ -49,7 +49,7 @@ public partial class EstimatedFundCashForecast3Validator : AbstractValidator<IEs
             if (RuleOps.IsText(x?.ExceptionalNetCashFlowIndicator, "true"))
             {
                 if (!(((x?.EstimatedCashInForecastDetails ?? []).Any(i1 => i1?.ExceptionalCashFlowIndicator is not null)) || ((x?.EstimatedCashOutForecastDetails ?? []).Any(i2 => i2?.ExceptionalCashFlowIndicator is not null))))
-                    Fail("EstimatedCashInForecastDetails.ExceptionalCashFlowIndicator", "one of these must hold: EstimatedCashInForecastDetails.ExceptionalCashFlowIndicator is present or EstimatedCashOutForecastDetails.ExceptionalCashFlowIndicator is present");
+                    Fail("EstimatedCashInForecastDetails.ExceptionalCashFlowIndicator", "one of these must hold: EstimatedCashInForecastDetails.ExceptionalCashFlowIndicator is present or EstimatedCashOutForecastDetails.ExceptionalCashFlowIndicator is present when ExceptionalNetCashFlowIndicator equals true");
             }
         });
 

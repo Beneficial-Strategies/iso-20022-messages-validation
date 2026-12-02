@@ -63,16 +63,16 @@ public partial class CorporateActionOption250Validator : AbstractValidator<ICorp
             if (((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.Other))
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when OptionType.Code is present and OptionType.Code equals Other");
                 if (!(((x?.AdditionalInformation?.AdditionalText ?? []).All(i1 => i1 is not null)) && ((x?.AdditionalInformation?.AdditionalText?.Any() ?? false))))
-                    Fail("AdditionalInformation.AdditionalText[*]", "must be present");
+                    Fail("AdditionalInformation.AdditionalText[*]", "must be present when OptionType.Code is present and OptionType.Code equals Other");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i2 in x?.AdditionalInformation?.AdditionalText ?? [])
                 {
                     found1++;
                     if (!(i2?.AdditionalInformation is not null))
-                        Fail("AdditionalInformation.AdditionalText[" + r2 + "].AdditionalInformation", "must be present");
+                        Fail("AdditionalInformation.AdditionalText[" + r2 + "].AdditionalInformation", "must be present when OptionType.Code is present and OptionType.Code equals Other");
                     r2++;
                 }
                 if (found1 == 0)
@@ -93,7 +93,7 @@ public partial class CorporateActionOption250Validator : AbstractValidator<ICorp
             if (RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true"))
             {
                 if (!(x?.PeriodDetails?.RevocabilityPeriod is not null))
-                    Fail("PeriodDetails.RevocabilityPeriod", "must be present");
+                    Fail("PeriodDetails.RevocabilityPeriod", "must be present when WithdrawalAllowedIndicator equals true");
             }
         });
 
@@ -109,11 +109,11 @@ public partial class CorporateActionOption250Validator : AbstractValidator<ICorp
             if ((x?.OptionFeatures ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OptionFeaturesFormat32Choice.ICode)?.Value != OptionFeatures15Code.InstructCashAmount))
             {
                 if (!(!(x?.PriceDetails?.MaximumCashToInstruct is not null)))
-                    Fail("PriceDetails.MaximumCashToInstruct", "must not be present");
+                    Fail("PriceDetails.MaximumCashToInstruct", "must not be present when OptionFeatures[*].Code differs from InstructCashAmount");
                 if (!(!(x?.PriceDetails?.MinimumCashToInstruct is not null)))
-                    Fail("PriceDetails.MinimumCashToInstruct", "must not be present");
+                    Fail("PriceDetails.MinimumCashToInstruct", "must not be present when OptionFeatures[*].Code differs from InstructCashAmount");
                 if (!(!(x?.PriceDetails?.MinimumMultipleCashToInstruct is not null)))
-                    Fail("PriceDetails.MinimumMultipleCashToInstruct", "must not be present");
+                    Fail("PriceDetails.MinimumMultipleCashToInstruct", "must not be present when OptionFeatures[*].Code differs from InstructCashAmount");
             }
         });
 

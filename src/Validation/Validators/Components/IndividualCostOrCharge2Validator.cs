@@ -40,7 +40,7 @@ public partial class IndividualCostOrCharge2Validator : AbstractValidator<IIndiv
             if (x?.Sign is not null)
             {
                 if (!(RuleOps.IsText(x?.Sign, "false")))
-                    Fail("Sign", "must equal false");
+                    Fail("Sign", "must equal false when Sign is present");
             }
         });
 
@@ -53,7 +53,7 @@ public partial class IndividualCostOrCharge2Validator : AbstractValidator<IIndiv
             if (!(x?.Amount is not null))
             {
                 if (!(!(x?.Sign is not null)))
-                    Fail("Sign", "must not be present");
+                    Fail("Sign", "must not be present when Amount is absent");
             }
         });
 

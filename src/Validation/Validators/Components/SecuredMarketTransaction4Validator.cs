@@ -46,7 +46,7 @@ public partial class SecuredMarketTransaction4Validator : AbstractValidator<ISec
             if (x?.RateType == InterestRateType1Code.Fixed)
             {
                 if (!(x?.DealRate is not null))
-                    Fail("DealRate", "must be present");
+                    Fail("DealRate", "must be present when RateType equals Fixed");
             }
         });
 

@@ -40,7 +40,7 @@ public partial class SecuritiesTransactionCancellationRequestReportV01Validator 
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!((x?.Cancellations?.Any() ?? false)))
-                    Fail("Cancellations", "must be present");
+                    Fail("Cancellations", "must be present when ReportGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -54,7 +54,7 @@ public partial class SecuritiesTransactionCancellationRequestReportV01Validator 
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.Cancellations ?? []).All(i1 => !(i1 is not null))))
-                    Fail("Cancellations", "must not be present");
+                    Fail("Cancellations", "must not be present when ReportGeneralDetails.ActivityIndicator equals false");
             }
         });
 

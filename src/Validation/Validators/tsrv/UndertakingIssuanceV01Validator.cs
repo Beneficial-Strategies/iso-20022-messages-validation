@@ -33,7 +33,7 @@ public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndert
             if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedDirect)
             {
                 if (!(((x?.UndertakingIssuanceDetails?.Applicant ?? []).All(i1 => i1 is not null)) && ((x?.UndertakingIssuanceDetails?.Applicant?.Any() ?? false))))
-                    Fail("UndertakingIssuanceDetails.Applicant[*]", "must be present");
+                    Fail("UndertakingIssuanceDetails.Applicant[*]", "must be present when UndertakingIssuanceDetails.IssuanceType equals ISSU");
             }
         });
 
@@ -46,7 +46,7 @@ public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndert
             if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingViaAdvisingParty)
             {
                 if (!(((x?.UndertakingIssuanceDetails?.Applicant ?? []).All(i1 => i1 is not null)) && ((x?.UndertakingIssuanceDetails?.Applicant?.Any() ?? false))))
-                    Fail("UndertakingIssuanceDetails.Applicant[*]", "must be present");
+                    Fail("UndertakingIssuanceDetails.Applicant[*]", "must be present when UndertakingIssuanceDetails.IssuanceType equals ISAD");
             }
         });
 
@@ -59,7 +59,7 @@ public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndert
             if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedViaConfirmingParty)
             {
                 if (!(((x?.UndertakingIssuanceDetails?.Applicant ?? []).All(i1 => i1 is not null)) && ((x?.UndertakingIssuanceDetails?.Applicant?.Any() ?? false))))
-                    Fail("UndertakingIssuanceDetails.Applicant[*]", "must be present");
+                    Fail("UndertakingIssuanceDetails.Applicant[*]", "must be present when UndertakingIssuanceDetails.IssuanceType equals ISCO");
             }
         });
 
@@ -72,7 +72,7 @@ public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndert
             if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.CounterUndertakingRequestForLocalUndertaking)
             {
                 if (!((x?.UndertakingIssuanceDetails?.Applicant ?? []).All(i1 => !(i1 is not null))))
-                    Fail("UndertakingIssuanceDetails.Applicant[*]", "must not be present");
+                    Fail("UndertakingIssuanceDetails.Applicant[*]", "must not be present when UndertakingIssuanceDetails.IssuanceType equals CRQL");
             }
         });
 
@@ -91,7 +91,7 @@ public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndert
             if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.CounterUndertakingRequestForLocalUndertaking)
             {
                 if (!(x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null))
-                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must be present");
+                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must be present when UndertakingIssuanceDetails.IssuanceType equals CRQL");
             }
         });
 
@@ -104,7 +104,7 @@ public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndert
             if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.CounterUndertakingRequestForCounterUndertaking)
             {
                 if (!(x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null))
-                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must be present");
+                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must be present when UndertakingIssuanceDetails.IssuanceType equals CRQC");
             }
         });
 
@@ -120,7 +120,7 @@ public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndert
             if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedDirect)
             {
                 if (!(!(x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null)))
-                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must not be present");
+                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must not be present when UndertakingIssuanceDetails.IssuanceType equals ISSU");
             }
         });
 
@@ -133,7 +133,7 @@ public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndert
             if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingViaAdvisingParty)
             {
                 if (!(!(x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null)))
-                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must not be present");
+                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must not be present when UndertakingIssuanceDetails.IssuanceType equals ISAD");
             }
         });
 
@@ -146,7 +146,7 @@ public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndert
             if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedViaConfirmingParty)
             {
                 if (!(!(x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null)))
-                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must not be present");
+                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must not be present when UndertakingIssuanceDetails.IssuanceType equals ISCO");
             }
         });
 

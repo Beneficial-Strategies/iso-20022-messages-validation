@@ -42,7 +42,7 @@ public partial class SubBalanceInformation23Validator : AbstractValidator<ISubBa
             if ((x?.SubBalanceType as BeneficialStrategies.Iso20022.Choices.SubBalanceType13Choice.ICode)?.Value == SecuritiesBalanceType12Code.AvailableWithNoAdditionalStatus)
             {
                 if (!(!((x?.Quantity as BeneficialStrategies.Iso20022.Choices.SubBalanceQuantity9Choice.IQuantityAndAvailability) is not null)))
-                    Fail("Quantity.QuantityAndAvailability", "must not be present");
+                    Fail("Quantity.QuantityAndAvailability", "must not be present when SubBalanceType.Code equals AvailableWithNoAdditionalStatus");
             }
         });
 

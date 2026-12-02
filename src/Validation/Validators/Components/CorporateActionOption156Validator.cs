@@ -39,7 +39,7 @@ public partial class CorporateActionOption156Validator : AbstractValidator<ICorp
         RuleFor(x => x.StatusQuantity).SetValidator(quantity10ChoiceValidator!);
         When(x => x.StatusCashAmount is not null, () => RuleFor(x => (string)x.StatusCashAmount!.Currency).NotEmpty().WithMessage("CorporateActionOption156.StatusCashAmount.Currency is required.")); 
 
-        // OptionNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.
+        // OptionNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)
         //   For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option.
 
         // SafekeepingPlaceRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: SafekeepingPlace is only for global custodians that let clients choose where the securities are held; the role of the sender is not in the message data
@@ -54,7 +54,7 @@ public partial class CorporateActionOption156Validator : AbstractValidator<ICorp
             if (x?.StatusQuantity is not null)
             {
                 if (!(!(x?.StatusCashAmount is not null)))
-                    Fail("StatusCashAmount", "must not be present");
+                    Fail("StatusCashAmount", "must not be present when StatusQuantity is present");
             }
         });
 
@@ -67,7 +67,7 @@ public partial class CorporateActionOption156Validator : AbstractValidator<ICorp
             if (x?.StatusCashAmount is not null)
             {
                 if (!(!(x?.StatusQuantity is not null)))
-                    Fail("StatusQuantity", "must not be present");
+                    Fail("StatusQuantity", "must not be present when StatusCashAmount is present");
             }
         });
 

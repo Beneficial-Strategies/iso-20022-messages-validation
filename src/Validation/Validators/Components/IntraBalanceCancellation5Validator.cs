@@ -37,14 +37,14 @@ public partial class IntraBalanceCancellation5Validator : AbstractValidator<IInt
             if (!(x?.CashAccount is not null))
             {
                 if (!((x?.Cancellation?.Any() ?? false)))
-                    Fail("Cancellation", "must be present");
+                    Fail("Cancellation", "must be present when CashAccount is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.Cancellation ?? [])
                 {
                     found1++;
                     if (!(i1?.CashAccount is not null))
-                        Fail("Cancellation[" + r2 + "].CashAccount", "must be present");
+                        Fail("Cancellation[" + r2 + "].CashAccount", "must be present when CashAccount is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -56,7 +56,7 @@ public partial class IntraBalanceCancellation5Validator : AbstractValidator<IInt
                 foreach (var i2 in x?.Cancellation ?? [])
                 {
                     if (!(!(i2?.CashAccount is not null)))
-                        Fail("Cancellation[" + r4 + "].CashAccount", "must not be present");
+                        Fail("Cancellation[" + r4 + "].CashAccount", "must not be present when CashAccount is present");
                     r4++;
                 }
             }
@@ -75,14 +75,14 @@ public partial class IntraBalanceCancellation5Validator : AbstractValidator<IInt
             if (!(x?.ProcessingStatus is not null))
             {
                 if (!((x?.Cancellation?.Any() ?? false)))
-                    Fail("Cancellation", "must be present");
+                    Fail("Cancellation", "must be present when ProcessingStatus is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.Cancellation ?? [])
                 {
                     found1++;
                     if (!(i1?.ProcessingStatus is not null))
-                        Fail("Cancellation[" + r2 + "].ProcessingStatus", "must be present");
+                        Fail("Cancellation[" + r2 + "].ProcessingStatus", "must be present when ProcessingStatus is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -94,7 +94,7 @@ public partial class IntraBalanceCancellation5Validator : AbstractValidator<IInt
                 foreach (var i2 in x?.Cancellation ?? [])
                 {
                     if (!(!(i2?.ProcessingStatus is not null)))
-                        Fail("Cancellation[" + r4 + "].ProcessingStatus", "must not be present");
+                        Fail("Cancellation[" + r4 + "].ProcessingStatus", "must not be present when ProcessingStatus is present");
                     r4++;
                 }
             }

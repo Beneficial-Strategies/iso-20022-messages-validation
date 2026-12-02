@@ -94,7 +94,7 @@ public partial class RateDetails30Validator : AbstractValidator<IRateDetails30>
             if (((x?.SecondLevelTax ?? []).All(i1 => i1 is not null)) && ((x?.SecondLevelTax?.Any() ?? false)))
             {
                 if (!(((x?.WithholdingTaxRate ?? []).All(i2 => i2 is not null)) && ((x?.WithholdingTaxRate?.Any() ?? false))))
-                    Fail("WithholdingTaxRate[*]", "must be present");
+                    Fail("WithholdingTaxRate[*]", "must be present when SecondLevelTax[*] is present");
             }
         });
 

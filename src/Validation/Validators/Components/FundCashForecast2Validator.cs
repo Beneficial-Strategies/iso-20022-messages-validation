@@ -46,7 +46,7 @@ public partial class FundCashForecast2Validator : AbstractValidator<IFundCashFor
             if (RuleOps.IsText(x?.ExceptionalNetCashFlowIndicator, "true"))
             {
                 if (!(((x?.SortingCriteriaDetails ?? []).Any(i1 => (i1?.ForecastBreakdownDetails ?? []).Any(i2 => (i2?.CashInForecastDetails ?? []).Any(i3 => i3?.ExceptionalCashFlowIndicator is not null)))) || ((x?.SortingCriteriaDetails ?? []).Any(i4 => (i4?.ForecastBreakdownDetails ?? []).Any(i5 => (i5?.CashOutForecastDetails ?? []).Any(i6 => i6?.ExceptionalCashFlowIndicator is not null))))))
-                    Fail("SortingCriteriaDetails.ForecastBreakdownDetails.CashInForecastDetails.ExceptionalCashFlowIndicator", "one of these must hold: SortingCriteriaDetails.ForecastBreakdownDetails.CashInForecastDetails.ExceptionalCashFlowIndicator is present or SortingCriteriaDetails.ForecastBreakdownDetails.CashOutForecastDetails.ExceptionalCashFlowIndicator is present");
+                    Fail("SortingCriteriaDetails.ForecastBreakdownDetails.CashInForecastDetails.ExceptionalCashFlowIndicator", "one of these must hold: SortingCriteriaDetails.ForecastBreakdownDetails.CashInForecastDetails.ExceptionalCashFlowIndicator is present or SortingCriteriaDetails.ForecastBreakdownDetails.CashOutForecastDetails.ExceptionalCashFlowIndicator is present when ExceptionalNetCashFlowIndicator equals true");
             }
         });
 

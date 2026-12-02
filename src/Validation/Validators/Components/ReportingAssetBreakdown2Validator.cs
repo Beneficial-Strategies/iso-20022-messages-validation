@@ -27,7 +27,7 @@ public partial class ReportingAssetBreakdown2Validator : AbstractValidator<IRepo
             if (x?.ReportingAssetType == ProductType6Code.Bond)
             {
                 if (!(x?.DebtIssuerType is not null))
-                    Fail("DebtIssuerType", "must be present");
+                    Fail("DebtIssuerType", "must be present when ReportingAssetType equals BOND");
             }
         });
 

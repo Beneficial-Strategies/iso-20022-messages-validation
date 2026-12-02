@@ -35,7 +35,7 @@ public partial class FinancialInstrument15Validator : AbstractValidator<IFinanci
             if (((x?.Identification as BeneficialStrategies.Iso20022.Choices.SecurityIdentification6Choice.IInstrumentDescription) is not null) || ((x?.UnderlyingInstrumentIdentification as BeneficialStrategies.Iso20022.Choices.SecurityIdentification6Choice.IInstrumentDescription) is not null))
             {
                 if (!(!(x?.InstrumentDescription is not null)))
-                    Fail("InstrumentDescription", "must not be present");
+                    Fail("InstrumentDescription", "must not be present when (Identification.InstrumentDescription is present or UnderlyingInstrumentIdentification.InstrumentDescription is present)");
             }
         });
 
@@ -49,7 +49,7 @@ public partial class FinancialInstrument15Validator : AbstractValidator<IFinanci
             if (x?.InstrumentDescription is not null)
             {
                 if (!(x?.InstrumentDescription?.Description is not null))
-                    Fail("InstrumentDescription.Description", "must be present");
+                    Fail("InstrumentDescription.Description", "must be present when InstrumentDescription is present");
             }
         });
 

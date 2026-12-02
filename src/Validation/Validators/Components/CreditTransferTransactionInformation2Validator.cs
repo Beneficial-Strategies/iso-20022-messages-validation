@@ -91,7 +91,7 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
             if (x?.IntermediaryAgent2 is not null)
             {
                 if (!(x?.IntermediaryAgent1 is not null))
-                    Fail("IntermediaryAgent1", "must be present");
+                    Fail("IntermediaryAgent1", "must be present when IntermediaryAgent2 is present");
             }
         });
 
@@ -105,7 +105,7 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
             if (x?.IntermediaryAgent3 is not null)
             {
                 if (!(x?.IntermediaryAgent2 is not null))
-                    Fail("IntermediaryAgent2", "must be present");
+                    Fail("IntermediaryAgent2", "must be present when IntermediaryAgent3 is present");
             }
         });
 
@@ -119,7 +119,7 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
             if ((x?.InstructedAmount is not null) && (x?.InstructedAmount?.Currency != x?.InterbankSettlementAmount?.Currency))
             {
                 if (!(x?.ExchangeRate is not null))
-                    Fail("ExchangeRate", "must be present");
+                    Fail("ExchangeRate", "must be present when InstructedAmount is present and InstructedAmount.@Currency differs from /InterbankSettlementAmount/@Currency");
             }
         });
 
@@ -133,7 +133,7 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
             if ((x?.InstructedAmount is not null) && (x?.InstructedAmount?.Currency == x?.InterbankSettlementAmount?.Currency))
             {
                 if (!(!(x?.ExchangeRate is not null)))
-                    Fail("ExchangeRate", "must not be present");
+                    Fail("ExchangeRate", "must not be present when InstructedAmount is present and InstructedAmount.@Currency equals /InterbankSettlementAmount/@Currency");
             }
         });
 
@@ -147,7 +147,7 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
             if ((x?.ChargesInformation ?? []).Any(i1 => i1?.ChargesAmount is not null))
             {
                 if (!(x?.InstructedAmount is not null))
-                    Fail("InstructedAmount", "must be present");
+                    Fail("InstructedAmount", "must be present when ChargesInformation.ChargesAmount is present");
             }
         });
 
@@ -160,7 +160,7 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
                 ctx.Report("ChargesAmountRule", "CreditTransferTransactionInformation2: If ChargesInformation/ChargesAmount is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount. (ChargesAmountRule).", property, expected);
             if ((x?.ChargesInformation ?? []).Any(i1 => i1?.ChargesAmount is not null))
             {
-                foreach (var different in RuleOps.Differing(new (string, object?, int)[] { ("InterbankSettlementAmount.Currency", new object?[] { x?.InterbankSettlementAmount?.Currency }.FirstOrDefault(), -1) }.Concat((x?.ChargesInformation ?? []).Select((i2, n) => ("ChargesInformation[" + n + "].ChargesAmount.Currency", (object?)(new object?[] { i2?.ChargesAmount?.Currency }.FirstOrDefault()), n)))))
+                foreach (var different in RuleOps.Differing(new (string, object?, int)[] { ("InterbankSettlementAmount.Currency", new object?[] { x?.InterbankSettlementAmount?.Currency }.FirstOrDefault(), -1) }.Concat((x?.ChargesInformation ?? []).Select((i2, n) => ("ChargesInformation[" + n + "].ChargesAmount.Currency", (object?)(new object?[] { i2?.ChargesAmount?.Currency }.FirstOrDefault()), n))), ctx.Iso(), "ChargesAmountRule", "ChargesInformation"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });
@@ -175,7 +175,7 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
             if (x?.ChargeBearer == ChargeBearerType1Code.BorneByCreditor)
             {
                 if (!((x?.ChargesInformation?.Any() ?? false)))
-                    Fail("ChargesInformation", "must be present");
+                    Fail("ChargesInformation", "must be present when ChargeBearer equals CRED");
             }
         });
 
@@ -189,7 +189,7 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
             if ((x?.InstructionForCreditorAgent ?? []).Any(i1 => i1?.Code == Instruction3Code.PayCreditorByCheque))
             {
                 if (!(!(x?.CreditorAccount is not null)))
-                    Fail("CreditorAccount", "must not be present");
+                    Fail("CreditorAccount", "must not be present when InstructionForCreditorAgent.Code equals CHQB");
             }
         });
 
@@ -203,7 +203,7 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
             if (!(x?.IntermediaryAgent1 is not null))
             {
                 if (!(!(x?.IntermediaryAgent1Account is not null)))
-                    Fail("IntermediaryAgent1Account", "must not be present");
+                    Fail("IntermediaryAgent1Account", "must not be present when IntermediaryAgent1 is absent");
             }
         });
 
@@ -217,7 +217,7 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
             if (!(x?.IntermediaryAgent2 is not null))
             {
                 if (!(!(x?.IntermediaryAgent2Account is not null)))
-                    Fail("IntermediaryAgent2Account", "must not be present");
+                    Fail("IntermediaryAgent2Account", "must not be present when IntermediaryAgent2 is absent");
             }
         });
 
@@ -231,7 +231,7 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
             if (!(x?.IntermediaryAgent3 is not null))
             {
                 if (!(!(x?.IntermediaryAgent3Account is not null)))
-                    Fail("IntermediaryAgent3Account", "must not be present");
+                    Fail("IntermediaryAgent3Account", "must not be present when IntermediaryAgent3 is absent");
             }
         });
 
@@ -245,7 +245,7 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
             if (!(x?.PreviousInstructingAgent is not null))
             {
                 if (!(!(x?.PreviousInstructingAgentAccount is not null)))
-                    Fail("PreviousInstructingAgentAccount", "must not be present");
+                    Fail("PreviousInstructingAgentAccount", "must not be present when PreviousInstructingAgent is absent");
             }
         });
 

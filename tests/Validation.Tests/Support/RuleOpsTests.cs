@@ -90,4 +90,14 @@ public class RuleOpsTests
         Assert.Null(RuleOps.Substring("abc", 5, 2));
         Assert.Null(RuleOps.Substring(null, 1, 2));
     }
+
+    [Fact]
+    public void Differing_NamesTheRowsWhoseValueIsNotTheFirstOnes_AndTheKeyOfTheStateSaysWhatIsTheSame()
+    {
+        var rows = new (string Property, object? Value, int Row)[] { ("A[0].Currency", "EUR", 0), ("A[1].Currency", "USD", 1), ("A[2].Currency", null, 2), ("A[3].Currency", "eur", 3) };
+
+        Assert.Equal(new[] { ("A[1].Currency", "A[0].Currency"), ("A[3].Currency", "A[0].Currency") }, RuleOps.Differing(rows, IsoValidationContext.Default, "R", "A"));   // by default the text decides
+        var ignoringCase = IsoValidationContext.Default.WithOccurrenceKey(c => c.Kind == OccurrenceKind.Value ? c.Item.ToString()!.ToUpperInvariant() : new object());
+        Assert.Equal(new[] { ("A[1].Currency", "A[0].Currency") }, RuleOps.Differing(rows, ignoringCase, "R", "A"));                                                     // the caller's key decides
+    }
 }

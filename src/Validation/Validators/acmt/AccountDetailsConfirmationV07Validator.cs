@@ -72,7 +72,7 @@ public partial class AccountDetailsConfirmationV07Validator : AbstractValidator<
             if ((x?.ConfirmationDetails?.ConfirmationType as BeneficialStrategies.Iso20022.Choices.ConfirmationType1Choice.ICode)?.Value == AccountManagementType2Code.AccountOpening)
             {
                 if (!(x?.InvestmentAccount is not null))
-                    Fail("InvestmentAccount", "must be present");
+                    Fail("InvestmentAccount", "must be present when ConfirmationDetails.ConfirmationType.Code equals ACCO");
             }
         });
 
@@ -88,7 +88,7 @@ public partial class AccountDetailsConfirmationV07Validator : AbstractValidator<
                 foreach (var i2 in x?.SavingsInvestmentPlan ?? [])
                 {
                     if (!(!((i2?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IUnit) is not null)))
-                        Fail("SavingsInvestmentPlan[" + r2 + "].Quantity.Unit", "must not be present");
+                        Fail("SavingsInvestmentPlan[" + r2 + "].Quantity.Unit", "must not be present when SavingsInvestmentPlan[*] is present");
                     r2++;
                 }
             }

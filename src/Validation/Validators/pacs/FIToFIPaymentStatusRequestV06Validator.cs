@@ -45,7 +45,7 @@ public partial class FIToFIPaymentStatusRequestV06Validator : AbstractValidator<
                 {
                     found1++;
                     if (!(i2?.OriginalGroupInformation is not null))
-                        Fail("TransactionInformation[" + r2 + "].OriginalGroupInformation", "must be present");
+                        Fail("TransactionInformation[" + r2 + "].OriginalGroupInformation", "must be present when OriginalGroupInformation[0] is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -67,7 +67,7 @@ public partial class FIToFIPaymentStatusRequestV06Validator : AbstractValidator<
                 {
                     found1++;
                     if (!(i2?.OriginalGroupInformation is not null))
-                        Fail("TransactionInformation[" + r2 + "].OriginalGroupInformation", "must be present");
+                        Fail("TransactionInformation[" + r2 + "].OriginalGroupInformation", "must be present when OriginalGroupInformation[1] is present");
                     r2++;
                 }
                 if (found1 == 0)
@@ -87,7 +87,7 @@ public partial class FIToFIPaymentStatusRequestV06Validator : AbstractValidator<
                 foreach (var i3 in x?.TransactionInformation ?? [])
                 {
                     if (!(!(i3?.OriginalGroupInformation is not null)))
-                        Fail("TransactionInformation[" + r2 + "].OriginalGroupInformation", "must not be present");
+                        Fail("TransactionInformation[" + r2 + "].OriginalGroupInformation", "must not be present when OriginalGroupInformation[0] is present and OriginalGroupInformation[1] is absent");
                     r2++;
                 }
             }

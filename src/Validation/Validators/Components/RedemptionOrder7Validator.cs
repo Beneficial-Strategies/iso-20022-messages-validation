@@ -67,12 +67,12 @@ public partial class RedemptionOrder7Validator : AbstractValidator<IRedemptionOr
             if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false"))
             {
                 if (!(!(x?.PhysicalDeliveryDetails is not null)))
-                    Fail("PhysicalDeliveryDetails", "must not be present");
+                    Fail("PhysicalDeliveryDetails", "must not be present when PhysicalDeliveryIndicator equals false");
             }
             if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true"))
             {
                 if (!(x?.PhysicalDeliveryDetails is not null))
-                    Fail("PhysicalDeliveryDetails", "must be present");
+                    Fail("PhysicalDeliveryDetails", "must be present when PhysicalDeliveryIndicator equals true");
             }
         });
 
@@ -89,7 +89,7 @@ public partial class RedemptionOrder7Validator : AbstractValidator<IRedemptionOr
                 foreach (var i1 in x?.RelatedPartyDetails ?? [])
                 {
                     if (!(!(i1?.OrderOriginatorEligibility is not null)))
-                        Fail("RelatedPartyDetails[" + r2 + "].OrderOriginatorEligibility", "must not be present");
+                        Fail("RelatedPartyDetails[" + r2 + "].OrderOriginatorEligibility", "must not be present when InvestmentAccountDetails.OrderOriginatorEligibility is present");
                     r2++;
                 }
             }

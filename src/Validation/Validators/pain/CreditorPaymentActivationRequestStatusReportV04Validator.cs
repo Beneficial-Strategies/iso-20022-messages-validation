@@ -42,7 +42,7 @@ public partial class CreditorPaymentActivationRequestStatusReportV04Validator : 
                     foreach (var i2 in i1?.TransactionInformationAndStatus ?? [])
                     {
                         if (!(i2?.TransactionStatus != TransactionIndividualStatus3Code.Rejected))
-                            Fail("OriginalPaymentInformationAndStatus[" + r2 + "].TransactionInformationAndStatus[" + r3 + "].TransactionStatus", "must not equal RJCT");
+                            Fail("OriginalPaymentInformationAndStatus[" + r2 + "].TransactionInformationAndStatus[" + r3 + "].TransactionStatus", "must not equal RJCT when (OriginalGroupInformationAndStatus.GroupStatus equals ACTC or OriginalGroupInformationAndStatus.GroupStatus equals ACCP or OriginalGroupInformationAndStatus.GroupStatus equals ACSP or OriginalGroupInformationAndStatus.GroupStatus equals ACSC or OriginalGroupInformationAndStatus.GroupStatus equals ACCR or OriginalGroupInformationAndStatus.GroupStatus equals ACWC)");
                         r3++;
                     }
                     r2++;
@@ -66,7 +66,7 @@ public partial class CreditorPaymentActivationRequestStatusReportV04Validator : 
                     foreach (var i2 in i1?.TransactionInformationAndStatus ?? [])
                     {
                         if (!(i2?.TransactionStatus != TransactionIndividualStatus3Code.Rejected))
-                            Fail("OriginalPaymentInformationAndStatus[" + r2 + "].TransactionInformationAndStatus[" + r3 + "].TransactionStatus", "must not equal RJCT");
+                            Fail("OriginalPaymentInformationAndStatus[" + r2 + "].TransactionInformationAndStatus[" + r3 + "].TransactionStatus", "must not equal RJCT when OriginalGroupInformationAndStatus.GroupStatus equals PDNG");
                         r3++;
                     }
                     r2++;
@@ -90,7 +90,7 @@ public partial class CreditorPaymentActivationRequestStatusReportV04Validator : 
                     foreach (var i2 in i1?.TransactionInformationAndStatus ?? [])
                     {
                         if (!(i2?.TransactionStatus != TransactionIndividualStatus3Code.AcceptedTechnicalValidation))
-                            Fail("OriginalPaymentInformationAndStatus[" + r2 + "].TransactionInformationAndStatus[" + r3 + "].TransactionStatus", "must not equal ACTC");
+                            Fail("OriginalPaymentInformationAndStatus[" + r2 + "].TransactionInformationAndStatus[" + r3 + "].TransactionStatus", "must not equal ACTC when OriginalGroupInformationAndStatus.GroupStatus equals RJCT");
                         r3++;
                     }
                     r2++;
@@ -102,7 +102,7 @@ public partial class CreditorPaymentActivationRequestStatusReportV04Validator : 
                     foreach (var i4 in i3?.TransactionInformationAndStatus ?? [])
                     {
                         if (!(i4?.TransactionStatus != TransactionIndividualStatus3Code.AcceptedCustomerProfile))
-                            Fail("OriginalPaymentInformationAndStatus[" + r5 + "].TransactionInformationAndStatus[" + r6 + "].TransactionStatus", "must not equal ACCP");
+                            Fail("OriginalPaymentInformationAndStatus[" + r5 + "].TransactionInformationAndStatus[" + r6 + "].TransactionStatus", "must not equal ACCP when OriginalGroupInformationAndStatus.GroupStatus equals RJCT");
                         r6++;
                     }
                     r5++;
@@ -114,7 +114,7 @@ public partial class CreditorPaymentActivationRequestStatusReportV04Validator : 
                     foreach (var i6 in i5?.TransactionInformationAndStatus ?? [])
                     {
                         if (!(i6?.TransactionStatus != TransactionIndividualStatus3Code.AcceptedSettlementInProcess))
-                            Fail("OriginalPaymentInformationAndStatus[" + r8 + "].TransactionInformationAndStatus[" + r9 + "].TransactionStatus", "must not equal ACSP");
+                            Fail("OriginalPaymentInformationAndStatus[" + r8 + "].TransactionInformationAndStatus[" + r9 + "].TransactionStatus", "must not equal ACSP when OriginalGroupInformationAndStatus.GroupStatus equals RJCT");
                         r9++;
                     }
                     r8++;
@@ -126,7 +126,7 @@ public partial class CreditorPaymentActivationRequestStatusReportV04Validator : 
                     foreach (var i8 in i7?.TransactionInformationAndStatus ?? [])
                     {
                         if (!(i8?.TransactionStatus != TransactionIndividualStatus3Code.AcceptedSettlementCompleted))
-                            Fail("OriginalPaymentInformationAndStatus[" + r11 + "].TransactionInformationAndStatus[" + r12 + "].TransactionStatus", "must not equal ACSC");
+                            Fail("OriginalPaymentInformationAndStatus[" + r11 + "].TransactionInformationAndStatus[" + r12 + "].TransactionStatus", "must not equal ACSC when OriginalGroupInformationAndStatus.GroupStatus equals RJCT");
                         r12++;
                     }
                     r11++;
@@ -138,7 +138,7 @@ public partial class CreditorPaymentActivationRequestStatusReportV04Validator : 
                     foreach (var i12 in i11?.TransactionInformationAndStatus ?? [])
                     {
                         if (!(i12?.TransactionStatus != TransactionIndividualStatus3Code.AcceptedWithChange))
-                            Fail("OriginalPaymentInformationAndStatus[" + r17 + "].TransactionInformationAndStatus[" + r18 + "].TransactionStatus", "must not equal ACWC");
+                            Fail("OriginalPaymentInformationAndStatus[" + r17 + "].TransactionInformationAndStatus[" + r18 + "].TransactionStatus", "must not equal ACWC when OriginalGroupInformationAndStatus.GroupStatus equals RJCT");
                         r18++;
                     }
                     r17++;
@@ -150,7 +150,7 @@ public partial class CreditorPaymentActivationRequestStatusReportV04Validator : 
                     foreach (var i14 in i13?.TransactionInformationAndStatus ?? [])
                     {
                         if (!(i14?.TransactionStatus != TransactionIndividualStatus3Code.Pending))
-                            Fail("OriginalPaymentInformationAndStatus[" + r20 + "].TransactionInformationAndStatus[" + r21 + "].TransactionStatus", "must not equal PDNG");
+                            Fail("OriginalPaymentInformationAndStatus[" + r20 + "].TransactionInformationAndStatus[" + r21 + "].TransactionStatus", "must not equal PDNG when OriginalGroupInformationAndStatus.GroupStatus equals RJCT");
                         r21++;
                     }
                     r20++;
@@ -168,7 +168,7 @@ public partial class CreditorPaymentActivationRequestStatusReportV04Validator : 
             if (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.Received)
             {
                 if (!((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => (i1?.TransactionInformationAndStatus ?? []).All(i2 => !(i2 is not null)))))
-                    Fail("OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus", "must not be present");
+                    Fail("OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus", "must not be present when OriginalGroupInformationAndStatus.GroupStatus equals RCVD");
             }
         });
 

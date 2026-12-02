@@ -68,7 +68,7 @@ public partial class Baseline5Validator : AbstractValidator<IBaseline5>
             if (x?.TransportDataSetRequired is not null)
             {
                 if (!(x?.Goods?.TransShipment is not null))
-                    Fail("Goods.TransShipment", "must be present");
+                    Fail("Goods.TransShipment", "must be present when TransportDataSetRequired is present");
             }
         });
 

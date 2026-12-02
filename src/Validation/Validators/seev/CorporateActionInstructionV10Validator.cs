@@ -57,7 +57,7 @@ public partial class CorporateActionInstructionV10Validator : AbstractValidator<
             if (RuleOps.IsText(x?.ChangeInstructionIndicator, "true"))
             {
                 if (!(x?.InstructionCancellationRequestIdentification is not null))
-                    Fail("InstructionCancellationRequestIdentification", "must be present");
+                    Fail("InstructionCancellationRequestIdentification", "must be present when ChangeInstructionIndicator equals true");
             }
         });
 
@@ -80,7 +80,7 @@ public partial class CorporateActionInstructionV10Validator : AbstractValidator<
             if ((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption31Choice.ICode)?.Value == CorporateActionOption13Code.TaxInstruction)
             {
                 if (!((x?.BeneficialOwnerDetails?.Any() ?? false)))
-                    Fail("BeneficialOwnerDetails", "must be present");
+                    Fail("BeneficialOwnerDetails", "must be present when CorporateActionInstruction.OptionType.Code equals TAXI");
             }
         });
 

@@ -54,7 +54,7 @@ public partial class TripartyCollateralAndExposureReportV01Validator : AbstractV
             if (RuleOps.IsText(x?.StatementGeneralDetails?.SummaryIndicator, "true"))
             {
                 if (!((x?.Transactions ?? []).All(i1 => (i1?.CashBalance ?? []).All(i2 => !(i2 is not null)))))
-                    Fail("Transactions[*].CashBalance[*]", "must not be present");
+                    Fail("Transactions[*].CashBalance[*]", "must not be present when StatementGeneralDetails.SummaryIndicator equals true");
             }
         });
 
@@ -73,7 +73,7 @@ public partial class TripartyCollateralAndExposureReportV01Validator : AbstractV
                     foreach (var i7 in i6?.SecuritiesBalance ?? [])
                     {
                         if (!(RuleOps.IsText(i7?.CollateralIndicator, "false")))
-                            Fail("Transactions[" + r2 + "].SecuritiesBalance[" + r3 + "].CollateralIndicator", "must equal false");
+                            Fail("Transactions[" + r2 + "].SecuritiesBalance[" + r3 + "].CollateralIndicator", "must equal false when StatementGeneralDetails.SummaryIndicator equals true and Transactions[*].SecuritiesBalance[*].CollateralIndicator is present and Transactions[*].ExposureType.Code equals SecuritiesLendingAndBorrowing");
                         r3++;
                     }
                     r2++;

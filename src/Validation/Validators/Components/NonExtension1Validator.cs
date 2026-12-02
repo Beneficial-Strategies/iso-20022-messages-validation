@@ -31,7 +31,7 @@ public partial class NonExtension1Validator : AbstractValidator<INonExtension1>
             if (RuleOps.InList((x?.NotificationRecipientType as BeneficialStrategies.Iso20022.Choices.PartyType1Choice.ICode)?.Value, CodeLists.ValidationRuleSpecifiedAddress1Code))
             {
                 if (!(x?.NotificationRecipientAddress is not null))
-                    Fail("NotificationRecipientAddress", "must be present");
+                    Fail("NotificationRecipientAddress", "must be present when NotificationRecipientType.Code is in ValidationRuleSpecifiedAddress1Code");
             }
         });
 

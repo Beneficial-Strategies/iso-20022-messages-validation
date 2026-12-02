@@ -48,7 +48,7 @@ public partial class AggregateBalanceInformation1Validator : AbstractValidator<I
             if (x?.SafekeepingPlace is not null)
             {
                 if (!((x?.BalanceAtSafekeepingPlace ?? []).All(i1 => !(i1 is not null))))
-                    Fail("BalanceAtSafekeepingPlace", "must not be present");
+                    Fail("BalanceAtSafekeepingPlace", "must not be present when SafekeepingPlace is present");
             }
         });
 

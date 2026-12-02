@@ -23,7 +23,7 @@ public partial class ValueForMoney1Validator : AbstractValidator<IValueForMoney1
             if (x?.EMTDataReportingVFMUK == EMTDataReportingVFMUKType1Code.Yes)
             {
                 if (!(x?.AssessmentOfValueRequiredUnderCOLLUK is not null))
-                    Fail("AssessmentOfValueRequiredUnderCOLLUK", "must be present");
+                    Fail("AssessmentOfValueRequiredUnderCOLLUK", "must be present when EMTDataReportingVFMUK equals Yes");
             }
         });
 
@@ -36,7 +36,7 @@ public partial class ValueForMoney1Validator : AbstractValidator<IValueForMoney1
             if ((x?.AssessmentOfValueRequiredUnderCOLLUK != AssessmentOfValueRequiredUnderCOLLUKType1Code.No) && (!(x?.OtherReviewRelatedToValueAndOrChargesUK is not null)))
             {
                 if (!(x?.OutcomeOfPRINValueAssessmentOrReviewUK is not null))
-                    Fail("OutcomeOfPRINValueAssessmentOrReviewUK", "must be present");
+                    Fail("OutcomeOfPRINValueAssessmentOrReviewUK", "must be present when AssessmentOfValueRequiredUnderCOLLUK differs from No and OtherReviewRelatedToValueAndOrChargesUK is absent");
             }
         });
 
@@ -49,7 +49,7 @@ public partial class ValueForMoney1Validator : AbstractValidator<IValueForMoney1
             if (x?.AssessmentOfValueRequiredUnderCOLLUK == AssessmentOfValueRequiredUnderCOLLUKType1Code.Yes)
             {
                 if (!(x?.OutcomeOfCOLLAssessmentOfValueUK is not null))
-                    Fail("OutcomeOfCOLLAssessmentOfValueUK", "must be present");
+                    Fail("OutcomeOfCOLLAssessmentOfValueUK", "must be present when AssessmentOfValueRequiredUnderCOLLUK equals Yes");
             }
         });
 
@@ -62,7 +62,7 @@ public partial class ValueForMoney1Validator : AbstractValidator<IValueForMoney1
             if ((x?.AssessmentOfValueRequiredUnderCOLLUK == AssessmentOfValueRequiredUnderCOLLUKType1Code.No) && (!(x?.OutcomeOfPRINValueAssessmentOrReviewUK is not null)))
             {
                 if (!(x?.OtherReviewRelatedToValueAndOrChargesUK is not null))
-                    Fail("OtherReviewRelatedToValueAndOrChargesUK", "must be present");
+                    Fail("OtherReviewRelatedToValueAndOrChargesUK", "must be present when AssessmentOfValueRequiredUnderCOLLUK equals No and OutcomeOfPRINValueAssessmentOrReviewUK is absent");
             }
         });
 

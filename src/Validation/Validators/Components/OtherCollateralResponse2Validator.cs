@@ -23,7 +23,7 @@ public partial class OtherCollateralResponse2Validator : AbstractValidator<IOthe
             if (x?.ResponseType == Status4Code.Rejected)
             {
                 if (!(x?.RejectionReason is not null))
-                    Fail("RejectionReason", "must be present");
+                    Fail("RejectionReason", "must be present when ResponseType equals Rejected");
             }
         });
 

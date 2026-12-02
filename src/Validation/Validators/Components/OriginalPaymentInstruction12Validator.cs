@@ -35,7 +35,7 @@ public partial class OriginalPaymentInstruction12Validator : AbstractValidator<I
                 foreach (var i3 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(i3?.TransactionStatus != TransactionIndividualStatus3Code.Rejected))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not equal Rejected");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not equal Rejected when PaymentInformationStatus is present and PaymentInformationStatus is in ValidationGroupStatus1Code and TransactionInformationAndStatus[*].TransactionStatus is present");
                     r2++;
                 }
             }
@@ -53,7 +53,7 @@ public partial class OriginalPaymentInstruction12Validator : AbstractValidator<I
                 foreach (var i3 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(i3?.TransactionStatus != TransactionIndividualStatus3Code.Rejected))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not equal Rejected");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not equal Rejected when PaymentInformationStatus is present and PaymentInformationStatus equals Pending and TransactionInformationAndStatus[*].TransactionStatus is present");
                     r2++;
                 }
             }
@@ -71,7 +71,7 @@ public partial class OriginalPaymentInstruction12Validator : AbstractValidator<I
                 foreach (var i3 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(!(RuleOps.InList(i3?.TransactionStatus, CodeLists.ValidationGroupStatus2Code))))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be one of ValidationGroupStatus2Code");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be one of ValidationGroupStatus2Code when PaymentInformationStatus is present and PaymentInformationStatus equals Rejected and TransactionInformationAndStatus[*].TransactionStatus is present");
                     r2++;
                 }
             }
@@ -89,7 +89,7 @@ public partial class OriginalPaymentInstruction12Validator : AbstractValidator<I
                 foreach (var i2 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(!(i2?.TransactionStatus is not null)))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be present");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be present when PaymentInformationStatus is present and PaymentInformationStatus equals Received and TransactionInformationAndStatus[0] is present");
                     r2++;
                 }
             }

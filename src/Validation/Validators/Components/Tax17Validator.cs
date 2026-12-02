@@ -33,7 +33,7 @@ public partial class Tax17Validator : AbstractValidator<ITax17>
             if ((x?.Amount ?? []).All(i1 => !(i1 is not null)))
             {
                 if (!(x?.Rate is not null))
-                    Fail("Rate", "must be present");
+                    Fail("Rate", "must be present when Amount is absent");
             }
         });
 

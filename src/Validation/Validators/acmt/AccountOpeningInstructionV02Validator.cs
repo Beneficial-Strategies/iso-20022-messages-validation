@@ -66,7 +66,7 @@ public partial class AccountOpeningInstructionV02Validator : AbstractValidator<I
             if (x?.InstructionDetails?.OpeningType == AccountOpeningType1Code.SupplementaryAccountOpening)
             {
                 if (!(x?.InvestmentAccount?.Identification is not null))
-                    Fail("InvestmentAccount.Identification", "must be present");
+                    Fail("InvestmentAccount.Identification", "must be present when InstructionDetails.OpeningType equals SUPA");
             }
         });
 

@@ -33,9 +33,9 @@ public partial class ChargesPaymentRequestV03Validator : AbstractValidator<IChar
             if ((x?.GroupHeader?.ChargesAccountAgent is not null) || (x?.GroupHeader?.ChargesAccountAgentAccount is not null))
             {
                 if (!(!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.ISingle)?.Value?.ChargesAccountAgent is not null)))
-                    Fail("Charges.Single.ChargesAccountAgent", "must not be present");
+                    Fail("Charges.Single.ChargesAccountAgent", "must not be present when (GroupHeader.ChargesAccountAgent is present or GroupHeader.ChargesAccountAgentAccount is present)");
                 if (!(!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.ISingle)?.Value?.ChargesAccountAgentAccount is not null)))
-                    Fail("Charges.Single.ChargesAccountAgentAccount", "must not be present");
+                    Fail("Charges.Single.ChargesAccountAgentAccount", "must not be present when (GroupHeader.ChargesAccountAgent is present or GroupHeader.ChargesAccountAgentAccount is present)");
             }
         });
 
@@ -48,9 +48,9 @@ public partial class ChargesPaymentRequestV03Validator : AbstractValidator<IChar
             if (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.ISingle)?.Value?.ChargesAccountAgent is not null) || ((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.ISingle)?.Value?.ChargesAccountAgentAccount is not null))
             {
                 if (!(!(x?.GroupHeader?.ChargesAccountAgent is not null)))
-                    Fail("GroupHeader.ChargesAccountAgent", "must not be present");
+                    Fail("GroupHeader.ChargesAccountAgent", "must not be present when (Charges.Single.ChargesAccountAgent is present or Charges.Single.ChargesAccountAgentAccount is present)");
                 if (!(!(x?.GroupHeader?.ChargesAccountAgentAccount is not null)))
-                    Fail("GroupHeader.ChargesAccountAgentAccount", "must not be present");
+                    Fail("GroupHeader.ChargesAccountAgentAccount", "must not be present when (Charges.Single.ChargesAccountAgent is present or Charges.Single.ChargesAccountAgentAccount is present)");
             }
         });
 
@@ -63,21 +63,21 @@ public partial class ChargesPaymentRequestV03Validator : AbstractValidator<IChar
             if ((x?.GroupHeader?.ChargesAccountAgent is not null) || (x?.GroupHeader?.ChargesAccountAgentAccount is not null))
             {
                 if (!(!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerTransaction)?.Value?.ChargesAccountAgent is not null)))
-                    Fail("Charges.PerTransaction.ChargesAccountAgent", "must not be present");
+                    Fail("Charges.PerTransaction.ChargesAccountAgent", "must not be present when (GroupHeader.ChargesAccountAgent is present or GroupHeader.ChargesAccountAgentAccount is present)");
                 if (!(!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerTransaction)?.Value?.ChargesAccountAgentAccount is not null)))
-                    Fail("Charges.PerTransaction.ChargesAccountAgentAccount", "must not be present");
+                    Fail("Charges.PerTransaction.ChargesAccountAgentAccount", "must not be present when (GroupHeader.ChargesAccountAgent is present or GroupHeader.ChargesAccountAgentAccount is present)");
                 var r2 = 0;
                 foreach (var i1 in (x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerTransaction)?.Value?.Record ?? [])
                 {
                     if (!(!(i1?.ChargesAccountAgent is not null)))
-                        Fail("Charges.PerTransaction.Record[" + r2 + "].ChargesAccountAgent", "must not be present");
+                        Fail("Charges.PerTransaction.Record[" + r2 + "].ChargesAccountAgent", "must not be present when (GroupHeader.ChargesAccountAgent is present or GroupHeader.ChargesAccountAgentAccount is present)");
                     r2++;
                 }
                 var r4 = 0;
                 foreach (var i2 in (x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerTransaction)?.Value?.Record ?? [])
                 {
                     if (!(!(i2?.ChargesAccountAgentAccount is not null)))
-                        Fail("Charges.PerTransaction.Record[" + r4 + "].ChargesAccountAgentAccount", "must not be present");
+                        Fail("Charges.PerTransaction.Record[" + r4 + "].ChargesAccountAgentAccount", "must not be present when (GroupHeader.ChargesAccountAgent is present or GroupHeader.ChargesAccountAgentAccount is present)");
                     r4++;
                 }
             }
@@ -92,9 +92,9 @@ public partial class ChargesPaymentRequestV03Validator : AbstractValidator<IChar
             if (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerTransaction)?.Value?.ChargesAccountAgent is not null) || ((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerTransaction)?.Value?.ChargesAccountAgentAccount is not null) || ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerTransaction)?.Value?.Record ?? []).All(i1 => i1?.ChargesAccountAgent is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerTransaction)?.Value?.Record ?? []).Any(i2 => i2?.ChargesAccountAgent is not null))) || ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerTransaction)?.Value?.Record ?? []).All(i3 => i3?.ChargesAccountAgentAccount is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerTransaction)?.Value?.Record ?? []).Any(i4 => i4?.ChargesAccountAgentAccount is not null))))
             {
                 if (!(!(x?.GroupHeader?.ChargesAccountAgent is not null)))
-                    Fail("GroupHeader.ChargesAccountAgent", "must not be present");
+                    Fail("GroupHeader.ChargesAccountAgent", "must not be present when (Charges.PerTransaction.ChargesAccountAgent is present or Charges.PerTransaction.ChargesAccountAgentAccount is present or Charges.PerTransaction.Record[*].ChargesAccountAgent is present or Charges.PerTransaction.Record[*].ChargesAccountAgentAccount is present)");
                 if (!(!(x?.GroupHeader?.ChargesAccountAgentAccount is not null)))
-                    Fail("GroupHeader.ChargesAccountAgentAccount", "must not be present");
+                    Fail("GroupHeader.ChargesAccountAgentAccount", "must not be present when (Charges.PerTransaction.ChargesAccountAgent is present or Charges.PerTransaction.ChargesAccountAgentAccount is present or Charges.PerTransaction.Record[*].ChargesAccountAgent is present or Charges.PerTransaction.Record[*].ChargesAccountAgentAccount is present)");
             }
         });
 
@@ -107,13 +107,13 @@ public partial class ChargesPaymentRequestV03Validator : AbstractValidator<IChar
             if ((x?.GroupHeader?.ChargesAccountAgent is not null) || (x?.GroupHeader?.ChargesAccountAgentAccount is not null))
             {
                 if (!(!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerType)?.Value?.ChargesAccountAgent is not null)))
-                    Fail("Charges.PerType[*].ChargesAccountAgent", "must not be present");
+                    Fail("Charges.PerType[*].ChargesAccountAgent", "must not be present when (GroupHeader.ChargesAccountAgent is present or GroupHeader.ChargesAccountAgentAccount is present)");
                 if (!(!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerType)?.Value?.ChargesAccountAgentAccount is not null)))
-                    Fail("Charges.PerType[*].ChargesAccountAgentAccount", "must not be present");
+                    Fail("Charges.PerType[*].ChargesAccountAgentAccount", "must not be present when (GroupHeader.ChargesAccountAgent is present or GroupHeader.ChargesAccountAgentAccount is present)");
                 if (!(((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerType)?.Value?.Record ?? []).All(i1 => !(i1?.ChargesAccountAgent is not null))))
-                    Fail("Charges.PerType[*].Record[*].ChargesAccountAgent", "must not be present");
+                    Fail("Charges.PerType[*].Record[*].ChargesAccountAgent", "must not be present when (GroupHeader.ChargesAccountAgent is present or GroupHeader.ChargesAccountAgentAccount is present)");
                 if (!(((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerType)?.Value?.Record ?? []).All(i2 => !(i2?.ChargesAccountAgentAccount is not null))))
-                    Fail("Charges.PerType[*].Record[*].ChargesAccountAgentAccount", "must not be present");
+                    Fail("Charges.PerType[*].Record[*].ChargesAccountAgentAccount", "must not be present when (GroupHeader.ChargesAccountAgent is present or GroupHeader.ChargesAccountAgentAccount is present)");
             }
         });
 
@@ -126,9 +126,9 @@ public partial class ChargesPaymentRequestV03Validator : AbstractValidator<IChar
             if ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerType)?.Value?.ChargesAccountAgent is not null) && ((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerType)?.Value?.ChargesAccountAgent is not null)) || (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerType)?.Value?.ChargesAccountAgentAccount is not null) && ((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerType)?.Value?.ChargesAccountAgentAccount is not null)) || ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerType)?.Value?.Record ?? []).All(i1 => i1?.ChargesAccountAgent is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerType)?.Value?.Record ?? []).Any(i2 => i2?.ChargesAccountAgent is not null))) || ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerType)?.Value?.Record ?? []).All(i3 => i3?.ChargesAccountAgentAccount is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerType)?.Value?.Record ?? []).Any(i4 => i4?.ChargesAccountAgentAccount is not null))))
             {
                 if (!(!(x?.GroupHeader?.ChargesAccountAgent is not null)))
-                    Fail("GroupHeader.ChargesAccountAgent", "must not be present");
+                    Fail("GroupHeader.ChargesAccountAgent", "must not be present when (Charges.PerType[*].ChargesAccountAgent is present or Charges.PerType[*].ChargesAccountAgentAccount is present or Charges.PerType[*].Record[*].ChargesAccountAgent is present or Charges.PerType[*].Record[*].ChargesAccountAgentAccount is present)");
                 if (!(!(x?.GroupHeader?.ChargesAccountAgentAccount is not null)))
-                    Fail("GroupHeader.ChargesAccountAgentAccount", "must not be present");
+                    Fail("GroupHeader.ChargesAccountAgentAccount", "must not be present when (Charges.PerType[*].ChargesAccountAgent is present or Charges.PerType[*].ChargesAccountAgentAccount is present or Charges.PerType[*].Record[*].ChargesAccountAgent is present or Charges.PerType[*].Record[*].ChargesAccountAgentAccount is present)");
             }
         });
 
@@ -141,16 +141,16 @@ public partial class ChargesPaymentRequestV03Validator : AbstractValidator<IChar
             if (x?.GroupHeader?.ChargesRequestor is not null)
             {
                 if (!(!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.ISingle)?.Value?.ChargesRequestor is not null)))
-                    Fail("Charges.Single.ChargesRequestor", "must not be present");
+                    Fail("Charges.Single.ChargesRequestor", "must not be present when GroupHeader.ChargesRequestor is present");
                 var r2 = 0;
                 foreach (var i1 in (x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerTransaction)?.Value?.Record ?? [])
                 {
                     if (!(!(i1?.ChargesRequestor is not null)))
-                        Fail("Charges.PerTransaction.Record[" + r2 + "].ChargesRequestor", "must not be present");
+                        Fail("Charges.PerTransaction.Record[" + r2 + "].ChargesRequestor", "must not be present when GroupHeader.ChargesRequestor is present");
                     r2++;
                 }
                 if (!(((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges6Choice.IPerType)?.Value?.Record ?? []).All(i2 => !(i2?.ChargesRequestor is not null))))
-                    Fail("Charges.PerType[*].Record[*].ChargesRequestor", "must not be present");
+                    Fail("Charges.PerType[*].Record[*].ChargesRequestor", "must not be present when GroupHeader.ChargesRequestor is present");
             }
         });
 

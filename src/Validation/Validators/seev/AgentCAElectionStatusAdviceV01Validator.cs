@@ -56,7 +56,7 @@ public partial class AgentCAElectionStatusAdviceV01Validator : AbstractValidator
             if (x?.AgentCAElectionAdviceIdentification is not null)
             {
                 if (!(x?.ElectionAdviceStatus is not null))
-                    Fail("ElectionAdviceStatus", "must be present");
+                    Fail("ElectionAdviceStatus", "must be present when AgentCAElectionAdviceIdentification is present");
             }
         });
 
@@ -70,7 +70,7 @@ public partial class AgentCAElectionStatusAdviceV01Validator : AbstractValidator
             if (x?.AgentCAElectionAmendmentRequestIdentification is not null)
             {
                 if (!(x?.ElectionAmendmentRequestStatus is not null))
-                    Fail("ElectionAmendmentRequestStatus", "must be present");
+                    Fail("ElectionAmendmentRequestStatus", "must be present when AgentCAElectionAmendmentRequestIdentification is present");
             }
         });
 
@@ -84,7 +84,7 @@ public partial class AgentCAElectionStatusAdviceV01Validator : AbstractValidator
             if (x?.AgentCAElectionCancellationRequestIdentification is not null)
             {
                 if (!(x?.ElectionCancellationRequestStatus is not null))
-                    Fail("ElectionCancellationRequestStatus", "must be present");
+                    Fail("ElectionCancellationRequestStatus", "must be present when AgentCAElectionCancellationRequestIdentification is present");
             }
         });
 

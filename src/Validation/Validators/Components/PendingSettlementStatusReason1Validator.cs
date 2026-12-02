@@ -24,7 +24,7 @@ public partial class PendingSettlementStatusReason1Validator : AbstractValidator
             if (x?.Structured == PendingSettlementStatusReason1Code.Other)
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

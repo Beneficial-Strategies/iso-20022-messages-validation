@@ -28,12 +28,12 @@ public partial class MandateRelatedInformation1Validator : AbstractValidator<IMa
             if (RuleOps.IsText(x?.AmendmentIndicator, "true"))
             {
                 if (!(x?.AmendmentInformationDetails is not null))
-                    Fail("AmendmentInformationDetails", "must be present");
+                    Fail("AmendmentInformationDetails", "must be present when AmendmentIndicator equals true");
             }
             if (RuleOps.IsText(x?.AmendmentIndicator, "false"))
             {
                 if (!(!(x?.AmendmentInformationDetails is not null)))
-                    Fail("AmendmentInformationDetails", "must not be present");
+                    Fail("AmendmentInformationDetails", "must not be present when AmendmentIndicator equals false");
             }
         });
 

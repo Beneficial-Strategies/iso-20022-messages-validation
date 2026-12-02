@@ -30,7 +30,7 @@ public partial class CollateralParties9Validator : AbstractValidator<ICollateral
             if (!(x?.PartyA is not null))
             {
                 if (!((x?.ClientPartyA is not null) || (x?.TripartyAgent is not null)))
-                    Fail("ClientPartyA", "one of these must hold: ClientPartyA is present or TripartyAgent is present");
+                    Fail("ClientPartyA", "one of these must hold: ClientPartyA is present or TripartyAgent is present when PartyA is absent");
             }
         });
 
@@ -43,7 +43,7 @@ public partial class CollateralParties9Validator : AbstractValidator<ICollateral
             if (!(x?.ClientPartyA is not null))
             {
                 if (!((x?.PartyA is not null) || (x?.TripartyAgent is not null)))
-                    Fail("PartyA", "one of these must hold: PartyA is present or TripartyAgent is present");
+                    Fail("PartyA", "one of these must hold: PartyA is present or TripartyAgent is present when ClientPartyA is absent");
             }
         });
 
@@ -56,7 +56,7 @@ public partial class CollateralParties9Validator : AbstractValidator<ICollateral
             if (!(x?.TripartyAgent is not null))
             {
                 if (!((x?.PartyA is not null) || (x?.ClientPartyA is not null)))
-                    Fail("PartyA", "one of these must hold: PartyA is present or ClientPartyA is present");
+                    Fail("PartyA", "one of these must hold: PartyA is present or ClientPartyA is present when TripartyAgent is absent");
             }
         });
 

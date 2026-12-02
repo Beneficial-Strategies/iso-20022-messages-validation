@@ -25,7 +25,7 @@ public partial class CorporateActionOption170Validator : AbstractValidator<ICorp
         RuleFor(x => x.InstructedQuantity).NotNull().WithMessage("CorporateActionOption170.InstructedQuantity is required (1..1)."); 
         RuleFor(x => x.InstructedQuantity).SetValidator(quantity40ChoiceValidator!);
 
-        // OptionNumber1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.
+        // OptionNumber1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)
         //   For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType for example in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.
 
         // OptionNumber2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the instruction is unsolicited (not preceded by a notification) is a relation to another message and not in the message data; the text also names OptionNumber/code, and OptionNumber is not a code

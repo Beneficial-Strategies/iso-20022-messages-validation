@@ -23,7 +23,7 @@ public partial class References1Validator : AbstractValidator<IReferences1>
             if ((!(x?.PoolIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.TradeIdentification is not null)))
             {
                 if (!(x?.AccountServicerTransactionIdentification is not null))
-                    Fail("AccountServicerTransactionIdentification", "must be present");
+                    Fail("AccountServicerTransactionIdentification", "must be present when PoolIdentification is absent and CommonIdentification is absent and AccountOwnerTransactionIdentification is absent and MarketInfrastructureTransactionIdentification is absent and TradeIdentification is absent");
             }
         });
 
@@ -36,7 +36,7 @@ public partial class References1Validator : AbstractValidator<IReferences1>
             if ((!(x?.PoolIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.TradeIdentification is not null)))
             {
                 if (!(x?.AccountOwnerTransactionIdentification is not null))
-                    Fail("AccountOwnerTransactionIdentification", "must be present");
+                    Fail("AccountOwnerTransactionIdentification", "must be present when PoolIdentification is absent and CommonIdentification is absent and AccountServicerTransactionIdentification is absent and MarketInfrastructureTransactionIdentification is absent and TradeIdentification is absent");
             }
         });
 
@@ -49,7 +49,7 @@ public partial class References1Validator : AbstractValidator<IReferences1>
             if ((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.TradeIdentification is not null)))
             {
                 if (!(x?.PoolIdentification is not null))
-                    Fail("PoolIdentification", "must be present");
+                    Fail("PoolIdentification", "must be present when AccountOwnerTransactionIdentification is absent and CommonIdentification is absent and AccountServicerTransactionIdentification is absent and MarketInfrastructureTransactionIdentification is absent and TradeIdentification is absent");
             }
         });
 
@@ -62,7 +62,7 @@ public partial class References1Validator : AbstractValidator<IReferences1>
             if ((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.PoolIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.TradeIdentification is not null)))
             {
                 if (!(x?.CommonIdentification is not null))
-                    Fail("CommonIdentification", "must be present");
+                    Fail("CommonIdentification", "must be present when AccountOwnerTransactionIdentification is absent and PoolIdentification is absent and AccountServicerTransactionIdentification is absent and MarketInfrastructureTransactionIdentification is absent and TradeIdentification is absent");
             }
         });
 
@@ -75,7 +75,7 @@ public partial class References1Validator : AbstractValidator<IReferences1>
             if ((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.PoolIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.TradeIdentification is not null)))
             {
                 if (!(x?.MarketInfrastructureTransactionIdentification is not null))
-                    Fail("MarketInfrastructureTransactionIdentification", "must be present");
+                    Fail("MarketInfrastructureTransactionIdentification", "must be present when AccountOwnerTransactionIdentification is absent and PoolIdentification is absent and AccountServicerTransactionIdentification is absent and CommonIdentification is absent and TradeIdentification is absent");
             }
         });
 
@@ -88,7 +88,7 @@ public partial class References1Validator : AbstractValidator<IReferences1>
             if ((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.PoolIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)))
             {
                 if (!(x?.TradeIdentification is not null))
-                    Fail("TradeIdentification", "must be present");
+                    Fail("TradeIdentification", "must be present when AccountOwnerTransactionIdentification is absent and PoolIdentification is absent and AccountServicerTransactionIdentification is absent and CommonIdentification is absent and MarketInfrastructureTransactionIdentification is absent");
             }
         });
 

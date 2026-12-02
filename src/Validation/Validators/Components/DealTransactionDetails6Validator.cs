@@ -44,7 +44,7 @@ public partial class DealTransactionDetails6Validator : AbstractValidator<IDealT
             if (x?.OptionType is not null)
             {
                 if (!(!(x?.TerminationOption is not null)))
-                    Fail("TerminationOption", "must not be present");
+                    Fail("TerminationOption", "must not be present when OptionType is present");
             }
         });
 
@@ -57,7 +57,7 @@ public partial class DealTransactionDetails6Validator : AbstractValidator<IDealT
             if (x?.TerminationOption is not null)
             {
                 if (!(!(x?.OptionType is not null)))
-                    Fail("OptionType", "must not be present");
+                    Fail("OptionType", "must not be present when TerminationOption is present");
             }
         });
 

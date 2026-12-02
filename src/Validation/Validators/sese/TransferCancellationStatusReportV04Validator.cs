@@ -54,7 +54,7 @@ public partial class TransferCancellationStatusReportV04Validator : AbstractVali
             if ((x?.Reference as BeneficialStrategies.Iso20022.Choices.References40Choice.IRelatedReference)?.MessageName is not null)
             {
                 if (!(RuleOps.StartsWithAny((x?.Reference as BeneficialStrategies.Iso20022.Choices.References40Choice.IRelatedReference)?.MessageName, "sese.002", "sese.006", "sese.009", "sese.014")))
-                    Fail("Reference.RelatedReference.MessageName", "Reference.RelatedReference.MessageName starts with one of sese.002,sese.006,sese.009,sese.014");
+                    Fail("Reference.RelatedReference.MessageName", "Reference.RelatedReference.MessageName starts with one of sese.002,sese.006,sese.009,sese.014 when Reference.RelatedReference.MessageName is present");
             }
         });
 

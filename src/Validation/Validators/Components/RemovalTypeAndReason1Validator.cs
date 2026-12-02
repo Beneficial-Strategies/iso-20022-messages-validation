@@ -32,7 +32,7 @@ public partial class RemovalTypeAndReason1Validator : AbstractValidator<IRemoval
             if (((x?.RemovalType as BeneficialStrategies.Iso20022.Choices.Removal1Choice.ICode)?.Value == FinancialInstrumentRemoval1Code.Removal) || ((x?.RemovalType as BeneficialStrategies.Iso20022.Choices.Removal1Choice.ICode)?.Value == FinancialInstrumentRemoval1Code.Extension))
             {
                 if (!(x?.ExclusionPeriod is not null))
-                    Fail("ExclusionPeriod", "must be present");
+                    Fail("ExclusionPeriod", "must be present when (RemovalType.Code equals Removal or RemovalType.Code equals Extension)");
             }
         });
 

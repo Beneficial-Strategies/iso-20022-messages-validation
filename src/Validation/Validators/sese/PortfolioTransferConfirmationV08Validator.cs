@@ -66,9 +66,9 @@ public partial class PortfolioTransferConfirmationV08Validator : AbstractValidat
             if (!(x?.PrimaryIndividualInvestor is not null))
             {
                 if (!(!(x?.SecondaryIndividualInvestor is not null)))
-                    Fail("SecondaryIndividualInvestor", "must not be present");
+                    Fail("SecondaryIndividualInvestor", "must not be present when PrimaryIndividualInvestor is absent");
                 if (!((x?.OtherIndividualInvestor ?? []).All(i1 => !(i1 is not null))))
-                    Fail("OtherIndividualInvestor", "must not be present");
+                    Fail("OtherIndividualInvestor", "must not be present when PrimaryIndividualInvestor is absent");
             }
         });
 
@@ -82,9 +82,9 @@ public partial class PortfolioTransferConfirmationV08Validator : AbstractValidat
             if (!(x?.PrimaryCorporateInvestor is not null))
             {
                 if (!(!(x?.SecondaryCorporateInvestor is not null)))
-                    Fail("SecondaryCorporateInvestor", "must not be present");
+                    Fail("SecondaryCorporateInvestor", "must not be present when PrimaryCorporateInvestor is absent");
                 if (!((x?.OtherCorporateInvestor ?? []).All(i1 => !(i1 is not null))))
-                    Fail("OtherCorporateInvestor", "must not be present");
+                    Fail("OtherCorporateInvestor", "must not be present when PrimaryCorporateInvestor is absent");
             }
         });
 
@@ -98,7 +98,7 @@ public partial class PortfolioTransferConfirmationV08Validator : AbstractValidat
             if (x?.NomineeAccount?.Servicer is not null)
             {
                 if (!(x?.NomineeAccount?.Servicer != x?.TransferorAccount?.Servicer))
-                    Fail("NomineeAccount.Servicer", "must differ from TransferorAccount.Servicer");
+                    Fail("NomineeAccount.Servicer", "must differ from TransferorAccount.Servicer when NomineeAccount.Servicer is present");
             }
         });
 
@@ -112,15 +112,15 @@ public partial class PortfolioTransferConfirmationV08Validator : AbstractValidat
             if ((x?.ProductTransfer ?? []).Any(i1 => (i1?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio2Choice.IISA) is not null))
             {
                 if (!(!(x?.SecondaryIndividualInvestor is not null)))
-                    Fail("SecondaryIndividualInvestor", "must not be present");
+                    Fail("SecondaryIndividualInvestor", "must not be present when ProductTransfer.Portfolio.ISA is present");
                 if (!((x?.OtherIndividualInvestor ?? []).All(i2 => !(i2 is not null))))
-                    Fail("OtherIndividualInvestor", "must not be present");
+                    Fail("OtherIndividualInvestor", "must not be present when ProductTransfer.Portfolio.ISA is present");
                 if (!(!(x?.PrimaryCorporateInvestor is not null)))
-                    Fail("PrimaryCorporateInvestor", "must not be present");
+                    Fail("PrimaryCorporateInvestor", "must not be present when ProductTransfer.Portfolio.ISA is present");
                 if (!(!(x?.SecondaryCorporateInvestor is not null)))
-                    Fail("SecondaryCorporateInvestor", "must not be present");
+                    Fail("SecondaryCorporateInvestor", "must not be present when ProductTransfer.Portfolio.ISA is present");
                 if (!((x?.OtherCorporateInvestor ?? []).All(i3 => !(i3 is not null))))
-                    Fail("OtherCorporateInvestor", "must not be present");
+                    Fail("OtherCorporateInvestor", "must not be present when ProductTransfer.Portfolio.ISA is present");
             }
         });
 
@@ -134,7 +134,7 @@ public partial class PortfolioTransferConfirmationV08Validator : AbstractValidat
             if (((x?.ProductTransfer ?? []).All(i1 => (i1?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio2Choice.IISA) is not null)) && ((x?.ProductTransfer ?? []).Any(i2 => (i2?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio2Choice.IISA) is not null)))
             {
                 if (!(!(x?.TransferorAccount?.Designation is not null)))
-                    Fail("TransferorAccount.Designation", "must not be present");
+                    Fail("TransferorAccount.Designation", "must not be present when ProductTransfer[*].Portfolio.ISA is present");
             }
         });
 
