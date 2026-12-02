@@ -37,7 +37,7 @@ public partial class CashBalance3Validator : AbstractValidator<ICashBalance3>
             if ((x?.Type is not null) && (x?.Type?.CodeOrProprietary is not null) && ((x?.Type?.CodeOrProprietary as BeneficialStrategies.Iso20022.Choices.BalanceType5Choice.ICode)?.Value == BalanceType12Code.ForwardAvailable))
             {
                 if (!((x?.Availability ?? []).All(i1 => !(i1 is not null))))
-                    Fail("Availability[*]", "must not be present");
+                    Fail("Availability[*]", "must not be present when Type is present and Type.CodeOrProprietary is present and Type.CodeOrProprietary.Code equals ForwardAvailable");
             }
         });
 

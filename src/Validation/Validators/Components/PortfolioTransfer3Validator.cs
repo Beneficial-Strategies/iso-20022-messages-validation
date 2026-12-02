@@ -38,7 +38,7 @@ public partial class PortfolioTransfer3Validator : AbstractValidator<IPortfolioT
                 foreach (var i1 in x?.FinancialInstrumentAssetForTransfer ?? [])
                 {
                     if (!(!(i1?.PaymentDetails is not null)))
-                        Fail("FinancialInstrumentAssetForTransfer[" + r2 + "].PaymentDetails", "must not be present");
+                        Fail("FinancialInstrumentAssetForTransfer[" + r2 + "].PaymentDetails", "must not be present when PaymentDetails is present");
                     r2++;
                 }
             }

@@ -58,7 +58,7 @@ public partial class TripartyCollateralTransactionInstructionV01Validator : Abst
             if ((x?.DealTransactionDetails is not null) && ((x?.GeneralParameters?.ExposureType as BeneficialStrategies.Iso20022.Choices.ExposureType23Choice.ICode)?.Value != ExposureType14Code.SecuritiesLendingAndBorrowing) && (!((x?.GeneralParameters?.ExposureType as BeneficialStrategies.Iso20022.Choices.ExposureType23Choice.IProprietary) is not null)))
             {
                 if (!((x?.DealTransactionDetails?.DealDetailsAmount?.Transaction is not null) && (x?.DealTransactionDetails?.DealDetailsAmount?.Transaction is not null)))
-                    Fail("DealTransactionDetails.DealDetailsAmount[*].Transaction", "must be present");
+                    Fail("DealTransactionDetails.DealDetailsAmount[*].Transaction", "must be present when DealTransactionDetails is present and GeneralParameters.ExposureType.Code differs from SecuritiesLendingAndBorrowing and GeneralParameters.ExposureType.Proprietary is absent");
             }
         });
 

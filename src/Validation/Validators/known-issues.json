@@ -4216,7 +4216,7 @@
   "text": "When used, the corporate action option code Unknown Proceeds should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption103.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber is different for each option), but the reading vocabulary has no uniqueness over the occurrences of a collection, and the type here is one option, the options being in its parent: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption103.OptionNumber2Rule": {
@@ -4228,7 +4228,7 @@
   "text": "When used, the corporate action option code Unknown Proceeds should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption116.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption116.SafekeepingPlaceRule": {
@@ -4236,7 +4236,7 @@
   "text": "The SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption118.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption118.OptionNumber2Rule": {
@@ -4248,7 +4248,7 @@
   "text": "If for an exercise of warrants or an exercise of rights, the proceeds are known, the more precise OptionType/Code values like CASH, SECU, CASE or NOAC must be used. If the proceeds are at issuer choice, ie, the proceeds are not known upfront, then OptionType/Code EXER must be used."
  },
  "CorporateActionOption120.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType for example in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption120.OptionNumber2Rule": {
@@ -4256,7 +4256,7 @@
   "text": "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by an Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited)."
  },
  "CorporateActionOption121.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption121.SafekeepingPlaceRule": {
@@ -4264,7 +4264,7 @@
   "text": "The SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption123.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption123.OptionNumber2Rule": {
@@ -4276,7 +4276,7 @@
   "text": "When used, the corporate action option code Unknown Proceeds should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption128.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType for example in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption128.OptionNumber2Rule": {
@@ -4288,7 +4288,7 @@
   "text": "When used, the corporate action option code Unknown Proceeds should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption131.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption131.OptionNumber2Rule": {
@@ -4300,7 +4300,7 @@
   "text": "When used, the corporate action option code Unknown Proceeds should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption134.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption134.OptionNumber2Rule": {
@@ -4312,7 +4312,7 @@
   "text": "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption141.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption141.SafekeepingPlaceRule": {
@@ -4320,7 +4320,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption142.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption142.OptionNumber2Rule": {
@@ -4328,7 +4328,7 @@
   "text": "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by a Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited)."
  },
  "CorporateActionOption144.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption144.SafekeepingPlaceRule": {
@@ -4336,7 +4336,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption146.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption146.OptionNumber2Rule": {
@@ -4348,7 +4348,7 @@
   "text": "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption151.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption151.SafekeepingPlaceRule": {
@@ -4360,7 +4360,7 @@
   "text": "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption155.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption155.OptionNumber2Rule": {
@@ -4368,7 +4368,7 @@
   "text": "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by a Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited)."
  },
  "CorporateActionOption156.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption156.SafekeepingPlaceRule": {
@@ -4376,7 +4376,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption158.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption158.OptionNumber2Rule": {
@@ -4392,7 +4392,7 @@
   "text": "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption165.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption165.OptionNumber2Rule": {
@@ -4400,7 +4400,7 @@
   "text": "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by a Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited)."
  },
  "CorporateActionOption166.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType for example in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption166.OptionNumber2Rule": {
@@ -4408,7 +4408,7 @@
   "text": "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by an Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited)."
  },
  "CorporateActionOption167.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption167.SafekeepingPlaceRule": {
@@ -4416,7 +4416,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption169.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption169.SafekeepingPlaceRule": {
@@ -4424,7 +4424,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption170.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType for example in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption170.OptionNumber2Rule": {
@@ -4432,7 +4432,7 @@
   "text": "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by an Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited)."
  },
  "CorporateActionOption172.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption172.OptionNumber2Rule": {
@@ -4448,7 +4448,7 @@
   "text": "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption180.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption180.OptionNumber2Rule": {
@@ -4456,7 +4456,7 @@
   "text": "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by a Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited)."
  },
  "CorporateActionOption181.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType for example in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption181.OptionNumber2Rule": {
@@ -4464,7 +4464,7 @@
   "text": "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by an Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited)."
  },
  "CorporateActionOption182.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption182.SafekeepingPlaceRule": {
@@ -4472,7 +4472,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption184.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption184.SafekeepingPlaceRule": {
@@ -4480,7 +4480,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption186.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption186.SafekeepingPlaceRule": {
@@ -4488,7 +4488,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption187.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption187.SafekeepingPlaceRule": {
@@ -4496,7 +4496,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption188.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption188.OptionNumber2Rule": {
@@ -4512,7 +4512,7 @@
   "text": "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption192.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType for example in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption192.OptionNumber2Rule": {
@@ -4524,7 +4524,7 @@
   "text": "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption196.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption196.SafekeepingPlaceRule": {
@@ -4532,7 +4532,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption197.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption197.SafekeepingPlaceRule": {
@@ -4540,7 +4540,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption198.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption198.OptionNumber2Rule": {
@@ -4552,7 +4552,7 @@
   "text": "If WithdrawalIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed."
  },
  "CorporateActionOption200.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType for example in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption200.OptionNumber2Rule": {
@@ -4560,7 +4560,7 @@
   "text": "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by an Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited)."
  },
  "CorporateActionOption201.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption201.SafekeepingPlaceRule": {
@@ -4568,7 +4568,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption202.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType for example in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption202.OptionNumber2Rule": {
@@ -4576,7 +4576,7 @@
   "text": "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by an Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited)."
  },
  "CorporateActionOption203.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption203.SafekeepingPlaceRule": {
@@ -4584,7 +4584,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption204.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption204.OptionNumber2Rule": {
@@ -4596,7 +4596,7 @@
   "text": "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption21.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber is different for each option), but the reading vocabulary has no uniqueness over the occurrences of a collection, and the type here is one option, the options being in its parent: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption21.OptionNumber2Rule": {
@@ -4612,7 +4612,7 @@
   "text": "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption22.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption22.SafekeepingPlaceRule": {
@@ -4636,7 +4636,7 @@
   "text": "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption237.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption237.OptionNumber2Rule": {
@@ -4644,7 +4644,7 @@
   "text": "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by a Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited)."
  },
  "CorporateActionOption238.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption238.SafekeepingPlaceRule": {
@@ -4652,7 +4652,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption239.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption239.SafekeepingPlaceRule": {
@@ -4660,7 +4660,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption241.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption241.SafekeepingPlaceRule": {
@@ -4668,7 +4668,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption242.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator, and the rule compares the occurrences of this type (the options), which the validator of one option does not see: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption242.SafekeepingPlaceRule": {
@@ -4676,7 +4676,7 @@
   "text": "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption243.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption243.OptionNumber2Rule": {
@@ -4688,7 +4688,7 @@
   "text": "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event."
  },
  "CorporateActionOption25.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber is different for each option), but the reading vocabulary has no uniqueness over the occurrences of a collection, and the type here is one option, the options being in its parent: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption25.OptionNumber2Rule": {
@@ -4708,7 +4708,7 @@
   "text": "If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed."
  },
  "CorporateActionOption26.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption26.SafekeepingPlaceRule": {
@@ -4736,7 +4736,7 @@
   "text": "If WithdrawalIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed."
  },
  "CorporateActionOption38.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber is different for each option), but the reading vocabulary has no uniqueness over the occurrences of a collection, and the type here is one option, the options being in its parent: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption38.OptionNumber2Rule": {
@@ -4748,7 +4748,7 @@
   "text": "If for an exercise of warrants or an exercise of rights, the proceeds are known, the more precise OptionType/Code values like CASH, SECU, CASE or NOAC must be used. If the proceeds are at issuer choice, ie, the proceeds are not known upfront, then OptionType/Code EXER must be used."
  },
  "CorporateActionOption41.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption41.SafekeepingPlaceRule": {
@@ -4756,7 +4756,7 @@
   "text": "The SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, eg, in an ICSD account versus an account at the local CSD."
  },
  "CorporateActionOption42.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber is different for each option), but the reading vocabulary has no uniqueness over the occurrences of a collection, and the type here is one option, the options being in its parent: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption42.OptionNumber2Rule": {
@@ -4764,7 +4764,7 @@
   "text": "When the CorporateActionInstruction is unsolicited, ie, the instruction has not been preceded by an Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited)."
  },
  "CorporateActionOption5.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber is different for each option), but the reading vocabulary has no uniqueness over the occurrences of a collection, and the type here is one option, the options being in its parent: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption5.OptionNumber2Rule": {
@@ -4788,7 +4788,7 @@
   "text": "If WithdrawalIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed."
  },
  "CorporateActionOption57.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber is different for each option), but the reading vocabulary has no uniqueness over the occurrences of a collection, and the type here is one option, the options being in its parent: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption57.OptionNumber2Rule": {
@@ -4796,7 +4796,7 @@
   "text": "When the CorporateActionInstruction is unsolicited, ie, the instruction has not been preceded by an Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited)."
  },
  "CorporateActionOption6.OptionNumber1Rule": {
-  "why": "Checkable (the OptionNumber is different for each option), but the reading vocabulary has no uniqueness over the occurrences of a collection, and the type here is one option, the options being in its parent: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption6.OptionNumber2Rule": {
@@ -4808,7 +4808,7 @@
   "text": "If for an exercise of warrants or an exercise of rights, the proceeds are known, the more precise OptionType/Code values like CASH, SECU, CASE or NOAC must be used. If the proceeds are at issuer choice, ie, the proceeds are not known upfront, then OptionType/Code EXER must be used."
  },
  "CorporateActionOption9.OptionNumberRule": {
-  "why": "Checkable (the OptionNumber values of the options are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
+  "why": "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)",
   "text": "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option."
  },
  "CorporateActionOption9.OptionTypeRule": {

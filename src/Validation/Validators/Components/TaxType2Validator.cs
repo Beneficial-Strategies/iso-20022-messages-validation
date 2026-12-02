@@ -24,7 +24,7 @@ public partial class TaxType2Validator : AbstractValidator<ITaxType2>
             if (x?.Structured == TaxType5Code.Other)
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

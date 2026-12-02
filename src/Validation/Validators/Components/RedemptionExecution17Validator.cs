@@ -104,7 +104,7 @@ public partial class RedemptionExecution17Validator : AbstractValidator<IRedempt
             if ((RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false")) || (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "0")))
             {
                 if (!(!(x?.PhysicalDeliveryDetails is not null)))
-                    Fail("PhysicalDeliveryDetails", "must not be present");
+                    Fail("PhysicalDeliveryDetails", "must not be present when (PhysicalDeliveryIndicator equals false or PhysicalDeliveryIndicator equals 0)");
             }
         });
 
@@ -117,7 +117,7 @@ public partial class RedemptionExecution17Validator : AbstractValidator<IRedempt
             if ((RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true")) || (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "1")))
             {
                 if (!(x?.PhysicalDeliveryDetails is not null))
-                    Fail("PhysicalDeliveryDetails", "must be present");
+                    Fail("PhysicalDeliveryDetails", "must be present when (PhysicalDeliveryIndicator equals true or PhysicalDeliveryIndicator equals 1)");
             }
         });
 
@@ -130,7 +130,7 @@ public partial class RedemptionExecution17Validator : AbstractValidator<IRedempt
             if ((x?.RequestedSettlementCurrency is not null) && (x?.SettlementAmount is not null))
             {
                 if (!(x?.RequestedSettlementCurrency == x?.SettlementAmount?.Currency))
-                    Fail("RequestedSettlementCurrency", "must equal SettlementAmount.Currency");
+                    Fail("RequestedSettlementCurrency", "must equal SettlementAmount.Currency when RequestedSettlementCurrency is present and SettlementAmount is present");
             }
         });
 

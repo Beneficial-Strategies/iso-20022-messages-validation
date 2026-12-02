@@ -48,12 +48,12 @@ public partial class ReceiveInformation18Validator : AbstractValidator<IReceiveI
             if (x?.PhysicalTransfer == PhysicalTransferType1Code.Physical)
             {
                 if (!(x?.PhysicalTransferDetails is not null))
-                    Fail("PhysicalTransferDetails", "must be present");
+                    Fail("PhysicalTransferDetails", "must be present when PhysicalTransfer equals PHYS");
             }
             if (x?.PhysicalTransfer == PhysicalTransferType1Code.Dematerialised)
             {
                 if (!(!(x?.PhysicalTransferDetails is not null)))
-                    Fail("PhysicalTransferDetails", "must not be present");
+                    Fail("PhysicalTransferDetails", "must not be present when PhysicalTransfer equals DEMT");
             }
         });
 
@@ -67,7 +67,7 @@ public partial class ReceiveInformation18Validator : AbstractValidator<IReceiveI
             if (x?.PhysicalTransferDetails is not null)
             {
                 if (!(!(x?.SettlementPartiesDetails?.ReceiversCustodianDetails is not null)))
-                    Fail("SettlementPartiesDetails.ReceiversCustodianDetails", "must not be present");
+                    Fail("SettlementPartiesDetails.ReceiversCustodianDetails", "must not be present when PhysicalTransferDetails is present");
             }
         });
 

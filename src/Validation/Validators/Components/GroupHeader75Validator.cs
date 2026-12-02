@@ -37,7 +37,7 @@ public partial class GroupHeader75Validator : AbstractValidator<IGroupHeader75>
             if ((x?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupReversal, "true")))
             {
                 if (!(!(x?.ControlSum is not null)))
-                    Fail("ControlSum", "must not be present");
+                    Fail("ControlSum", "must not be present when GroupReversal is present and GroupReversal equals true");
             }
         });
 

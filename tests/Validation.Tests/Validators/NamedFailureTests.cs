@@ -34,7 +34,7 @@ public class NamedFailureTests(Xunit.Abstractions.ITestOutputHelper output)
         Assert.Equal(
             new[] { "CreditTransferTransactionInformation[0].InstructedAgent", "CreditTransferTransactionInformation[2].InstructedAgent", "CreditTransferTransactionInformation[4].InstructedAgent" },
             refusals.Select(r => r.PropertyName));
-        Assert.All(refusals, r => Assert.EndsWith("must not be present.", r.ErrorMessage));
+        Assert.All(refusals, r => Assert.EndsWith("must not be present when GroupHeader.InstructedAgent is present.", r.ErrorMessage));   // what to fix, and when
     }
 
     [Fact]
@@ -98,7 +98,7 @@ public class NamedFailureTests(Xunit.Abstractions.ITestOutputHelper output)
         Assert.Equal(
             new[] { "CreditTransferTransactionInformation[1].InterbankSettlementAmount.Currency", "CreditTransferTransactionInformation[3].InterbankSettlementAmount.Currency" },
             refusals.Select(r => r.PropertyName));
-        Assert.All(refusals, r => Assert.EndsWith("must equal GroupHeader.TotalInterbankSettlementAmount.Currency.", r.ErrorMessage));
+        Assert.All(refusals, r => Assert.EndsWith("must equal GroupHeader.TotalInterbankSettlementAmount.Currency when GroupHeader.TotalInterbankSettlementAmount is present.", r.ErrorMessage));
         Assert.Empty(new FIToFICustomerCreditTransferV08Validator().Validate(Make("EUR", "EUR")).Errors.Where(e => e.ErrorCode == "TotalInterbankSettlementAmountRule"));
     }
 }

@@ -39,7 +39,7 @@ public partial class ForeignExchangeTradeCaptureReportRequestV01Validator : Abst
             if (x?.QueryPeriod is not null)
             {
                 if (!(!(x?.QueryTradeIdentification is not null)))
-                    Fail("QueryTradeIdentification", "must not be present");
+                    Fail("QueryTradeIdentification", "must not be present when QueryPeriod is present");
             }
         });
 
@@ -53,12 +53,12 @@ public partial class ForeignExchangeTradeCaptureReportRequestV01Validator : Abst
             if (RuleOps.IsText(x?.QueryByPeriod, "false"))
             {
                 if (!(x?.QueryTradeIdentification is not null))
-                    Fail("QueryTradeIdentification", "must be present");
+                    Fail("QueryTradeIdentification", "must be present when QueryByPeriod equals false");
             }
             if (RuleOps.IsText(x?.QueryByPeriod, "true"))
             {
                 if (!(x?.QueryPeriod is not null))
-                    Fail("QueryPeriod", "must be present");
+                    Fail("QueryPeriod", "must be present when QueryByPeriod equals true");
             }
         });
 

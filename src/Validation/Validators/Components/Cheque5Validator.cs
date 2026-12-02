@@ -31,7 +31,7 @@ public partial class Cheque5Validator : AbstractValidator<ICheque5>
             if ((x?.ChequeType != ChequeType2Code.Draft) && (x?.ChequeType != ChequeType2Code.ElectronicDraft))
             {
                 if (!(!(x?.ChequeMaturityDate is not null)))
-                    Fail("ChequeMaturityDate", "must not be present");
+                    Fail("ChequeMaturityDate", "must not be present when ChequeType differs from DRFT and ChequeType differs from ELDR");
             }
         });
 

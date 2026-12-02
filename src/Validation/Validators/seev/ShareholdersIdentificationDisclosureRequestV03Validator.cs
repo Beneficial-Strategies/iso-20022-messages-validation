@@ -44,7 +44,7 @@ public partial class ShareholdersIdentificationDisclosureRequestV03Validator : A
             if (x?.DisclosureRequestType == DisclosureRequestType1Code.Replacement)
             {
                 if (!(x?.PreviousDisclosureRequestIdentification is not null))
-                    Fail("PreviousDisclosureRequestIdentification", "must be present");
+                    Fail("PreviousDisclosureRequestIdentification", "must be present when DisclosureRequestType equals Replacement");
             }
         });
 

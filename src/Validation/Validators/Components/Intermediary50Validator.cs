@@ -33,7 +33,7 @@ public partial class Intermediary50Validator : AbstractValidator<IIntermediary50
             if ((!RuleOps.IsText(x?.Role, "UCL1")) && (!RuleOps.IsText(x?.Role, "UCL2")))
             {
                 if (!(!(x?.OrderOriginatorEligibility is not null)))
-                    Fail("OrderOriginatorEligibility", "must not be present");
+                    Fail("OrderOriginatorEligibility", "must not be present when Role differs from UCL1 and Role differs from UCL2");
             }
         });
 

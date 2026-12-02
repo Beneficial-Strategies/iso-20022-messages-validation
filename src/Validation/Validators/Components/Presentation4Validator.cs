@@ -30,7 +30,7 @@ public partial class Presentation4Validator : AbstractValidator<IPresentation4>
             if ((x?.Medium as BeneficialStrategies.Iso20022.Choices.PresentationMedium1Choice.ICode)?.Value == PresentationMedium1Code.Paper)
             {
                 if (!((x?.Document ?? []).All(i1 => (i1?.ElectronicDetails ?? []).All(i2 => !(i2 is not null)))))
-                    Fail("Document[*].ElectronicDetails[*]", "must not be present");
+                    Fail("Document[*].ElectronicDetails[*]", "must not be present when Medium.Code equals Paper");
             }
         });
 

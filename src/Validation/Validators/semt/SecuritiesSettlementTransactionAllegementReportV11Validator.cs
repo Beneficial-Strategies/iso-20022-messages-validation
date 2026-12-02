@@ -49,7 +49,7 @@ public partial class SecuritiesSettlementTransactionAllegementReportV11Validator
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.AllegementDetails ?? []).All(i1 => !(i1 is not null))))
-                    Fail("AllegementDetails[*]", "must not be present");
+                    Fail("AllegementDetails[*]", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
             }
         });
 
@@ -62,7 +62,7 @@ public partial class SecuritiesSettlementTransactionAllegementReportV11Validator
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!(x?.AllegementDetails?.Skip(0).FirstOrDefault() is not null))
-                    Fail("AllegementDetails[0]", "must be present");
+                    Fail("AllegementDetails[0]", "must be present when StatementGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -78,7 +78,7 @@ public partial class SecuritiesSettlementTransactionAllegementReportV11Validator
             if (x?.SafekeepingAccount is not null)
             {
                 if (!(!(x?.BlockChainAddressOrWallet is not null)))
-                    Fail("BlockChainAddressOrWallet", "must not be present");
+                    Fail("BlockChainAddressOrWallet", "must not be present when SafekeepingAccount is present");
             }
         });
 
@@ -91,7 +91,7 @@ public partial class SecuritiesSettlementTransactionAllegementReportV11Validator
             if (x?.BlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.SafekeepingAccount is not null)))
-                    Fail("SafekeepingAccount", "must not be present");
+                    Fail("SafekeepingAccount", "must not be present when BlockChainAddressOrWallet is present");
             }
         });
 

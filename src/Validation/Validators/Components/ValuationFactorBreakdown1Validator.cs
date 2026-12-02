@@ -23,7 +23,7 @@ public partial class ValuationFactorBreakdown1Validator : AbstractValidator<IVal
             if ((!(x?.InflationFactor is not null)) && (!(x?.Haircut is not null)) && (!(x?.PoolFactor is not null)))
             {
                 if (!(x?.ValuationFactor is not null))
-                    Fail("ValuationFactor", "must be present");
+                    Fail("ValuationFactor", "must be present when InflationFactor is absent and Haircut is absent and PoolFactor is absent");
             }
         });
 
@@ -36,7 +36,7 @@ public partial class ValuationFactorBreakdown1Validator : AbstractValidator<IVal
             if ((!(x?.ValuationFactor is not null)) && (!(x?.Haircut is not null)) && (!(x?.PoolFactor is not null)))
             {
                 if (!(x?.InflationFactor is not null))
-                    Fail("InflationFactor", "must be present");
+                    Fail("InflationFactor", "must be present when ValuationFactor is absent and Haircut is absent and PoolFactor is absent");
             }
         });
 
@@ -49,7 +49,7 @@ public partial class ValuationFactorBreakdown1Validator : AbstractValidator<IVal
             if ((!(x?.ValuationFactor is not null)) && (!(x?.InflationFactor is not null)) && (!(x?.PoolFactor is not null)))
             {
                 if (!(x?.Haircut is not null))
-                    Fail("Haircut", "must be present");
+                    Fail("Haircut", "must be present when ValuationFactor is absent and InflationFactor is absent and PoolFactor is absent");
             }
         });
 
@@ -62,7 +62,7 @@ public partial class ValuationFactorBreakdown1Validator : AbstractValidator<IVal
             if ((!(x?.ValuationFactor is not null)) && (!(x?.InflationFactor is not null)) && (!(x?.Haircut is not null)))
             {
                 if (!(x?.PoolFactor is not null))
-                    Fail("PoolFactor", "must be present");
+                    Fail("PoolFactor", "must be present when ValuationFactor is absent and InflationFactor is absent and Haircut is absent");
             }
         });
 

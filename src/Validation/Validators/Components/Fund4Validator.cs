@@ -34,7 +34,7 @@ public partial class Fund4Validator : AbstractValidator<IFund4>
             if (!(x?.Identification is not null))
             {
                 if (!((x?.Name is not null) || (x?.LegalEntityIdentifier is not null)))
-                    Fail("Name", "one of these must hold: Name is present or LegalEntityIdentifier is present");
+                    Fail("Name", "one of these must hold: Name is present or LegalEntityIdentifier is present when Identification is absent");
             }
         });
 
@@ -47,7 +47,7 @@ public partial class Fund4Validator : AbstractValidator<IFund4>
             if (!(x?.Name is not null))
             {
                 if (!((x?.Identification is not null) || (!(x?.LegalEntityIdentifier is not null))))
-                    Fail("Identification", "one of these must hold: Identification is present or LegalEntityIdentifier is absent");
+                    Fail("Identification", "one of these must hold: Identification is present or LegalEntityIdentifier is absent when Name is absent");
             }
         });
 
@@ -60,7 +60,7 @@ public partial class Fund4Validator : AbstractValidator<IFund4>
             if (!(x?.LegalEntityIdentifier is not null))
             {
                 if (!((x?.Identification is not null) || (x?.Name is not null)))
-                    Fail("Identification", "one of these must hold: Identification is present or Name is present");
+                    Fail("Identification", "one of these must hold: Identification is present or Name is present when LegalEntityIdentifier is absent");
             }
         });
 

@@ -35,7 +35,7 @@ public partial class CollateralDataStatusAdviceV01Validator : AbstractValidator<
             if (x?.StatusReason is not null)
             {
                 if (!(!(x?.StatusReasonAndFinancialInstrument is not null)))
-                    Fail("StatusReasonAndFinancialInstrument", "must not be present");
+                    Fail("StatusReasonAndFinancialInstrument", "must not be present when StatusReason is present");
             }
         });
 
@@ -48,7 +48,7 @@ public partial class CollateralDataStatusAdviceV01Validator : AbstractValidator<
             if (x?.StatusReasonAndFinancialInstrument is not null)
             {
                 if (!(!(x?.StatusReason is not null)))
-                    Fail("StatusReason", "must not be present");
+                    Fail("StatusReason", "must not be present when StatusReasonAndFinancialInstrument is present");
             }
         });
 

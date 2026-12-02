@@ -33,7 +33,7 @@ public partial class TaxVoucher6Validator : AbstractValidator<ITaxVoucher6>
             if (x?.TaxReclaimDocumentationReference is not null)
             {
                 if (!(!(x?.BeneficialOwnerReference is not null)))
-                    Fail("BeneficialOwnerReference", "must not be present");
+                    Fail("BeneficialOwnerReference", "must not be present when TaxReclaimDocumentationReference is present");
             }
         });
 
@@ -46,7 +46,7 @@ public partial class TaxVoucher6Validator : AbstractValidator<ITaxVoucher6>
             if (x?.BeneficialOwnerReference is not null)
             {
                 if (!(!(x?.TaxReclaimDocumentationReference is not null)))
-                    Fail("TaxReclaimDocumentationReference", "must not be present");
+                    Fail("TaxReclaimDocumentationReference", "must not be present when BeneficialOwnerReference is present");
             }
         });
 

@@ -48,7 +48,7 @@ public partial class NotificationEntry1Validator : AbstractValidator<INotificati
             if (x?.Status == EntryStatus4Code.Pending)
             {
                 if (!(!(x?.BookingDate is not null)))
-                    Fail("BookingDate", "must not be present");
+                    Fail("BookingDate", "must not be present when Status equals PDNG");
             }
         });
 

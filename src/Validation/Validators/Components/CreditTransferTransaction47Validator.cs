@@ -57,7 +57,7 @@ public partial class CreditTransferTransaction47Validator : AbstractValidator<IC
             if (x?.IntermediaryAgent2 is not null)
             {
                 if (!(x?.IntermediaryAgent1 is not null))
-                    Fail("IntermediaryAgent1", "must be present");
+                    Fail("IntermediaryAgent1", "must be present when IntermediaryAgent2 is present");
             }
         });
 
@@ -70,7 +70,7 @@ public partial class CreditTransferTransaction47Validator : AbstractValidator<IC
             if (x?.IntermediaryAgent3 is not null)
             {
                 if (!(x?.IntermediaryAgent2 is not null))
-                    Fail("IntermediaryAgent2", "must be present");
+                    Fail("IntermediaryAgent2", "must be present when IntermediaryAgent3 is present");
             }
         });
 
@@ -83,7 +83,7 @@ public partial class CreditTransferTransaction47Validator : AbstractValidator<IC
             if (x?.IntermediaryAgent1 is not null)
             {
                 if (!(x?.CreditorAgent is not null))
-                    Fail("CreditorAgent", "must be present");
+                    Fail("CreditorAgent", "must be present when IntermediaryAgent1 is present");
             }
         });
 
@@ -96,7 +96,7 @@ public partial class CreditTransferTransaction47Validator : AbstractValidator<IC
             if (!(x?.IntermediaryAgent1 is not null))
             {
                 if (!(!(x?.IntermediaryAgent1Account is not null)))
-                    Fail("IntermediaryAgent1Account", "must not be present");
+                    Fail("IntermediaryAgent1Account", "must not be present when IntermediaryAgent1 is absent");
             }
         });
 
@@ -109,7 +109,7 @@ public partial class CreditTransferTransaction47Validator : AbstractValidator<IC
             if (!(x?.IntermediaryAgent2 is not null))
             {
                 if (!(!(x?.IntermediaryAgent2Account is not null)))
-                    Fail("IntermediaryAgent2Account", "must not be present");
+                    Fail("IntermediaryAgent2Account", "must not be present when IntermediaryAgent2 is absent");
             }
         });
 
@@ -122,7 +122,7 @@ public partial class CreditTransferTransaction47Validator : AbstractValidator<IC
             if (!(x?.IntermediaryAgent3 is not null))
             {
                 if (!(!(x?.IntermediaryAgent3Account is not null)))
-                    Fail("IntermediaryAgent3Account", "must not be present");
+                    Fail("IntermediaryAgent3Account", "must not be present when IntermediaryAgent3 is absent");
             }
         });
 
@@ -135,7 +135,7 @@ public partial class CreditTransferTransaction47Validator : AbstractValidator<IC
             if (!(x?.CreditorAgent is not null))
             {
                 if (!(!(x?.CreditorAgentAccount is not null)))
-                    Fail("CreditorAgentAccount", "must not be present");
+                    Fail("CreditorAgentAccount", "must not be present when CreditorAgent is absent");
             }
         });
 
@@ -151,7 +151,7 @@ public partial class CreditTransferTransaction47Validator : AbstractValidator<IC
                 foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
                 {
                     if (!(i1?.InterbankSettlementAmount?.Currency == x?.TotalInterbankSettlementAmount?.Currency))
-                        Fail("DirectDebitTransactionInformation[" + r2 + "].InterbankSettlementAmount.Currency", "must equal TotalInterbankSettlementAmount.Currency");
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].InterbankSettlementAmount.Currency", "must equal TotalInterbankSettlementAmount.Currency when TotalInterbankSettlementAmount is present");
                     r2++;
                 }
             }
@@ -166,7 +166,7 @@ public partial class CreditTransferTransaction47Validator : AbstractValidator<IC
             if (x?.TotalInterbankSettlementAmount is not null)
             {
                 if (!(RuleOps.Number(x?.TotalInterbankSettlementAmount) == (x?.DirectDebitTransactionInformation ?? []).Sum(t => (decimal?)t?.InterbankSettlementAmount?.Amount)))
-                    Fail("TotalInterbankSettlementAmount", "must equal the sum of DirectDebitTransactionInformation[*].InterbankSettlementAmount");
+                    Fail("TotalInterbankSettlementAmount", "must equal the sum of DirectDebitTransactionInformation[*].InterbankSettlementAmount when TotalInterbankSettlementAmount is present");
             }
         });
 
@@ -182,7 +182,7 @@ public partial class CreditTransferTransaction47Validator : AbstractValidator<IC
                 foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
                 {
                     if (!(!(i1?.InterbankSettlementDate is not null)))
-                        Fail("DirectDebitTransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present");
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present when InterbankSettlementDate is present");
                     r2++;
                 }
             }
@@ -200,7 +200,7 @@ public partial class CreditTransferTransaction47Validator : AbstractValidator<IC
                 foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
                 {
                     if (!(!(i1?.PaymentTypeInformation is not null)))
-                        Fail("DirectDebitTransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present");
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present when PaymentTypeInformation is present");
                     r2++;
                 }
             }

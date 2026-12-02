@@ -40,12 +40,12 @@ public partial class FIToFIPaymentReversalV01Validator : AbstractValidator<IFITo
             if (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true"))
             {
                 if (!((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
-                    Fail("TransactionInformation", "must not be present");
+                    Fail("TransactionInformation", "must not be present when GroupHeader.GroupReversal equals true");
             }
             if (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false"))
             {
                 if (!((x?.TransactionInformation?.Any() ?? false)))
-                    Fail("TransactionInformation", "must be present");
+                    Fail("TransactionInformation", "must be present when GroupHeader.GroupReversal equals false");
             }
         });
 
@@ -59,7 +59,7 @@ public partial class FIToFIPaymentReversalV01Validator : AbstractValidator<IFITo
             if (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true"))
             {
                 if (!((x?.OriginalGroupInformation?.ReversalReasonInformation ?? []).Any(i1 => i1?.ReversalReason is not null)))
-                    Fail("OriginalGroupInformation.ReversalReasonInformation.ReversalReason", "must be present");
+                    Fail("OriginalGroupInformation.ReversalReasonInformation.ReversalReason", "must be present when GroupHeader.GroupReversal equals true");
             }
         });
 
@@ -76,7 +76,7 @@ public partial class FIToFIPaymentReversalV01Validator : AbstractValidator<IFITo
                 foreach (var i1 in x?.TransactionInformation ?? [])
                 {
                     if (!(!(i1?.InstructedAgent is not null)))
-                        Fail("TransactionInformation[" + r2 + "].InstructedAgent", "must not be present");
+                        Fail("TransactionInformation[" + r2 + "].InstructedAgent", "must not be present when GroupHeader.InstructedAgent is present");
                     r2++;
                 }
             }
@@ -95,7 +95,7 @@ public partial class FIToFIPaymentReversalV01Validator : AbstractValidator<IFITo
                 foreach (var i1 in x?.TransactionInformation ?? [])
                 {
                     if (!(!(i1?.InstructingAgent is not null)))
-                        Fail("TransactionInformation[" + r2 + "].InstructingAgent", "must not be present");
+                        Fail("TransactionInformation[" + r2 + "].InstructingAgent", "must not be present when GroupHeader.InstructingAgent is present");
                     r2++;
                 }
             }
@@ -114,7 +114,7 @@ public partial class FIToFIPaymentReversalV01Validator : AbstractValidator<IFITo
                 foreach (var i1 in x?.TransactionInformation ?? [])
                 {
                     if (!(!(i1?.InterbankSettlementDate is not null)))
-                        Fail("TransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present");
+                        Fail("TransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present when GroupHeader.InterbankSettlementDate is present");
                     r2++;
                 }
             }
@@ -126,7 +126,7 @@ public partial class FIToFIPaymentReversalV01Validator : AbstractValidator<IFITo
                 {
                     found3++;
                     if (!(i2?.InterbankSettlementDate is not null))
-                        Fail("TransactionInformation[" + r4 + "].InterbankSettlementDate", "must be present");
+                        Fail("TransactionInformation[" + r4 + "].InterbankSettlementDate", "must be present when GroupHeader.InterbankSettlementDate is absent");
                     r4++;
                 }
                 if (found3 == 0)
@@ -144,7 +144,7 @@ public partial class FIToFIPaymentReversalV01Validator : AbstractValidator<IFITo
             if (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false"))
             {
                 if (!(RuleOps.Number(x?.GroupHeader?.NumberOfTransactions) == ((x?.TransactionInformation) ?? []).Count()))
-                    Fail("GroupHeader.NumberOfTransactions", "must equal the number of occurrences of TransactionInformation");
+                    Fail("GroupHeader.NumberOfTransactions", "must equal the number of occurrences of TransactionInformation when GroupHeader.GroupReversal equals false");
             }
         });
 
@@ -158,7 +158,7 @@ public partial class FIToFIPaymentReversalV01Validator : AbstractValidator<IFITo
             if (x?.GroupHeader?.TotalReversedInterbankSettlementAmount is not null)
             {
                 if (!(RuleOps.AllSame(new object?[] { x?.GroupHeader?.TotalReversedInterbankSettlementAmount?.Currency }.Concat((x?.TransactionInformation ?? []).Select(i2 => i2?.ReversedInterbankSettlementAmount).Select(v => (object?)v?.Currency)))))
-                    Fail("GroupHeader.TotalReversedInterbankSettlementAmount.Currency", "GroupHeader.TotalReversedInterbankSettlementAmount.@Currency is one value in all items (with /TransactionInformation[*]/ReversedInterbankSettlementAmount/@Currency)");
+                    Fail("GroupHeader.TotalReversedInterbankSettlementAmount.Currency", "GroupHeader.TotalReversedInterbankSettlementAmount.@Currency is one value in all items (with /TransactionInformation[*]/ReversedInterbankSettlementAmount/@Currency) when GroupHeader.TotalReversedInterbankSettlementAmount is present");
             }
         });
 
@@ -172,7 +172,7 @@ public partial class FIToFIPaymentReversalV01Validator : AbstractValidator<IFITo
             if (x?.GroupHeader?.TotalReversedInterbankSettlementAmount is not null)
             {
                 if (!(RuleOps.Number(x?.GroupHeader?.TotalReversedInterbankSettlementAmount) == (x?.TransactionInformation ?? []).Sum(t => (decimal?)t?.ReversedInterbankSettlementAmount?.Amount)))
-                    Fail("GroupHeader.TotalReversedInterbankSettlementAmount", "must equal the sum of TransactionInformation.ReversedInterbankSettlementAmount");
+                    Fail("GroupHeader.TotalReversedInterbankSettlementAmount", "must equal the sum of TransactionInformation.ReversedInterbankSettlementAmount when GroupHeader.TotalReversedInterbankSettlementAmount is present");
             }
         });
 
@@ -186,7 +186,7 @@ public partial class FIToFIPaymentReversalV01Validator : AbstractValidator<IFITo
             if (x?.GroupHeader?.SettlementInformation?.SettlementMethod == SettlementMethod1Code.CoverMethod)
             {
                 if (!(!RuleOps.IsText(RuleOps.Substring(x?.OriginalGroupInformation?.OriginalMessageNameIdentification, 1, 8), "pacs.003")))
-                    Fail("OriginalGroupInformation.OriginalMessageNameIdentification", "must not equal pacs.003");
+                    Fail("OriginalGroupInformation.OriginalMessageNameIdentification", "must not equal pacs.003 when GroupHeader.SettlementInformation.SettlementMethod equals COVE");
             }
         });
 

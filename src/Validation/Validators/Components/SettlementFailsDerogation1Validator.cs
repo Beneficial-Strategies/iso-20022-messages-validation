@@ -28,7 +28,7 @@ public partial class SettlementFailsDerogation1Validator : AbstractValidator<ISe
             if (RuleOps.IsText(x?.EligibilityIndicator, "true"))
             {
                 if (!(x?.Justification is not null))
-                    Fail("Justification", "must be present");
+                    Fail("Justification", "must be present when EligibilityIndicator equals true");
             }
         });
 

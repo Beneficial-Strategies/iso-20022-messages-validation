@@ -37,7 +37,7 @@ public partial class Fee11Validator : AbstractValidator<IFee11>
             if ((RuleOps.IsText(x?.InformativeIndicator, "false")) || (RuleOps.IsText(x?.InformativeIndicator, "0")))
             {
                 if (!(x?.AppliedAmount is not null))
-                    Fail("AppliedAmount", "must be present");
+                    Fail("AppliedAmount", "must be present when (InformativeIndicator equals false or InformativeIndicator equals 0)");
             }
         });
 

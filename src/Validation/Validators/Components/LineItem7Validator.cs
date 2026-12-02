@@ -55,7 +55,7 @@ public partial class LineItem7Validator : AbstractValidator<ILineItem7>
                 foreach (var i1 in x?.LineItemDetails ?? [])
                 {
                     if (!(!(i1?.RoutingSummary is not null)))
-                        Fail("LineItemDetails[" + r2 + "].RoutingSummary", "must not be present");
+                        Fail("LineItemDetails[" + r2 + "].RoutingSummary", "must not be present when RoutingSummary is present");
                     r2++;
                 }
             }
@@ -71,7 +71,7 @@ public partial class LineItem7Validator : AbstractValidator<ILineItem7>
             if ((x?.Incoterms?.Any() ?? false))
             {
                 if (!((x?.LineItemDetails ?? []).All(i1 => (i1?.Incoterms ?? []).All(i2 => !(i2 is not null)))))
-                    Fail("LineItemDetails[*].Incoterms", "must not be present");
+                    Fail("LineItemDetails[*].Incoterms", "must not be present when Incoterms is present");
             }
         });
 

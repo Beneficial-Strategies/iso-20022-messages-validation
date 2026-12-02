@@ -58,7 +58,7 @@ public partial class MeetingInstructionStatusV02Validator : AbstractValidator<IM
             if (x?.InstructionIdentification is not null)
             {
                 if (!(x?.InstructionStatus is not null))
-                    Fail("InstructionStatus", "must be present");
+                    Fail("InstructionStatus", "must be present when InstructionIdentification is present");
             }
         });
 
@@ -72,7 +72,7 @@ public partial class MeetingInstructionStatusV02Validator : AbstractValidator<IM
             if (x?.InstructionCancellationIdentification is not null)
             {
                 if (!(x?.CancellationStatus is not null))
-                    Fail("CancellationStatus", "must be present");
+                    Fail("CancellationStatus", "must be present when InstructionCancellationIdentification is present");
             }
         });
 
@@ -86,7 +86,7 @@ public partial class MeetingInstructionStatusV02Validator : AbstractValidator<IM
             if (RuleOps.IsText(x?.InstructionIdentification?.Identification, "NONREF"))
             {
                 if (!(((x?.InstructionStatus as BeneficialStrategies.Iso20022.Choices.InstructionStatus1Choice.IGlobalInstructionStatus) as BeneficialStrategies.Iso20022.Choices.InstructionStatus2Choice.IProcessingStatus)?.Status == Status3Code.NotReceived))
-                    Fail("InstructionStatus.GlobalInstructionStatus.ProcessingStatus.Status", "must equal NOIN");
+                    Fail("InstructionStatus.GlobalInstructionStatus.ProcessingStatus.Status", "must equal NOIN when InstructionIdentification.Identification equals NONREF");
             }
         });
 

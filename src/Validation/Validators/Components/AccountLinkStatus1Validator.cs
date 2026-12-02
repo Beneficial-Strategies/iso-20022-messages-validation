@@ -28,7 +28,7 @@ public partial class AccountLinkStatus1Validator : AbstractValidator<IAccountLin
             if (x?.Status == Status6Code.Rejected)
             {
                 if (!((x?.StatusReason?.Any() ?? false)))
-                    Fail("StatusReason", "must be present");
+                    Fail("StatusReason", "must be present when Status equals REJT");
             }
         });
 

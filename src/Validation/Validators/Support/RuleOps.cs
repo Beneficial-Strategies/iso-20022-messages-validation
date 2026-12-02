@@ -87,20 +87,20 @@ internal static class RuleOps
         if (total > limit) yield return (total, numbers.Count);
     }
 
-    /// <summary>The rows whose value is not the one of the first row that has one (the lowest <c>Row</c>): where each is, and where that first row is.</summary>
-    internal static IEnumerable<(string Property, string First)> Differing(IEnumerable<(string Property, object? Value, int Row)> rows)
+    /// <summary>The rows whose value is not the one of the first row that has one (the lowest <c>Row</c>; what is the same value is the key of the state): where each is, and where that first row is.</summary>
+    internal static IEnumerable<(string Property, string First)> Differing(IEnumerable<(string Property, object? Value, int Row)> rows, IsoValidationContext iso, string rule, string collection)
     {
         string? first = null;
-        string? key = null;
+        object? firstKey = null;
         foreach (var (property, value, _) in rows.Where(r => r.Value is not null).OrderBy(r => r.Row))
         {
-            var k = Key(value!);
+            var key = iso.OccurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Value, value!)) ?? string.Empty;
             if (first is null)
             {
                 first = property;
-                key = k;
+                firstKey = key;
             }
-            else if (!string.Equals(k, key, StringComparison.Ordinal)) yield return (property, first);
+            else if (!Equals(key, firstKey)) yield return (property, first);
         }
     }
 

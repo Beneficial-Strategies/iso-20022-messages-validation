@@ -33,7 +33,7 @@ public partial class SubAccountIdentification2Validator : AbstractValidator<ISub
             if (RuleOps.IsText(x?.ActivityIndicator, "true"))
             {
                 if (!((x?.BalanceForSubAccount?.Any() ?? false)))
-                    Fail("BalanceForSubAccount", "must be present");
+                    Fail("BalanceForSubAccount", "must be present when ActivityIndicator equals true");
             }
         });
 

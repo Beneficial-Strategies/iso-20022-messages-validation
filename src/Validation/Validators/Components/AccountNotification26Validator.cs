@@ -43,7 +43,7 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
                 foreach (var i1 in x?.Item ?? [])
                 {
                     if (!(!(i1?.Debtor is not null)))
-                        Fail("Item[" + r2 + "].Debtor", "must not be present");
+                        Fail("Item[" + r2 + "].Debtor", "must not be present when Debtor is present");
                     r2++;
                 }
             }
@@ -61,7 +61,7 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
                 foreach (var i1 in x?.Item ?? [])
                 {
                     if (!(!(i1?.DebtorAgent is not null)))
-                        Fail("Item[" + r2 + "].DebtorAgent", "must not be present");
+                        Fail("Item[" + r2 + "].DebtorAgent", "must not be present when DebtorAgent is present");
                     r2++;
                 }
             }
@@ -79,7 +79,7 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
                 foreach (var i1 in x?.Item ?? [])
                 {
                     if (!(!(i1?.IntermediaryAgent is not null)))
-                        Fail("Item[" + r2 + "].IntermediaryAgent", "must not be present");
+                        Fail("Item[" + r2 + "].IntermediaryAgent", "must not be present when IntermediaryAgent is present");
                     r2++;
                 }
             }
@@ -104,7 +104,7 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
             if (x?.IntermediaryAgent is not null)
             {
                 if (!(x?.DebtorAgent is not null))
-                    Fail("DebtorAgent", "must be present");
+                    Fail("DebtorAgent", "must be present when IntermediaryAgent is present");
             }
         });
 
@@ -120,7 +120,7 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
                 foreach (var i1 in x?.Item ?? [])
                 {
                     if (!(i1?.Amount?.Currency == x?.TotalAmount?.Currency))
-                        Fail("Item[" + r2 + "].Amount.Currency", "must equal TotalAmount.Currency");
+                        Fail("Item[" + r2 + "].Amount.Currency", "must equal TotalAmount.Currency when TotalAmount is present");
                     r2++;
                 }
             }
@@ -138,7 +138,7 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
                 foreach (var i1 in x?.Item ?? [])
                 {
                     if (!(i1?.Amount?.Currency == x?.Item?.Skip(0).FirstOrDefault()?.Amount?.Currency))
-                        Fail("Item[" + r2 + "].Amount.Currency", "must equal Item[0].Amount.Currency");
+                        Fail("Item[" + r2 + "].Amount.Currency", "must equal Item[0].Amount.Currency when Account is present");
                     r2++;
                 }
             }
@@ -154,7 +154,7 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
             if (x?.TotalAmount is not null)
             {
                 if (!(RuleOps.Number(x?.TotalAmount) == (x?.Item ?? []).Sum(t => (decimal?)t?.Amount?.Amount)))
-                    Fail("TotalAmount", "must equal the sum of Item.Amount");
+                    Fail("TotalAmount", "must equal the sum of Item.Amount when TotalAmount is present");
             }
         });
 
@@ -170,7 +170,7 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
                 foreach (var i1 in x?.Item ?? [])
                 {
                     if (!(!(i1?.Account is not null)))
-                        Fail("Item[" + r2 + "].Account", "must not be present");
+                        Fail("Item[" + r2 + "].Account", "must not be present when Account is present");
                     r2++;
                 }
             }
@@ -188,7 +188,7 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
                 foreach (var i1 in x?.Item ?? [])
                 {
                     if (!(!(i1?.AccountOwner is not null)))
-                        Fail("Item[" + r2 + "].AccountOwner", "must not be present");
+                        Fail("Item[" + r2 + "].AccountOwner", "must not be present when AccountOwner is present");
                     r2++;
                 }
             }
@@ -206,7 +206,7 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
                 foreach (var i1 in x?.Item ?? [])
                 {
                     if (!(!(i1?.AccountServicer is not null)))
-                        Fail("Item[" + r2 + "].AccountServicer", "must not be present");
+                        Fail("Item[" + r2 + "].AccountServicer", "must not be present when AccountServicer is present");
                     r2++;
                 }
             }
@@ -224,7 +224,7 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
                 foreach (var i1 in x?.Item ?? [])
                 {
                     if (!(!(i1?.ExpectedValueDate is not null)))
-                        Fail("Item[" + r2 + "].ExpectedValueDate", "must not be present");
+                        Fail("Item[" + r2 + "].ExpectedValueDate", "must not be present when ExpectedValueDate is present");
                     r2++;
                 }
             }
@@ -242,7 +242,7 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
                 foreach (var i1 in x?.Item ?? [])
                 {
                     if (!(!(i1?.RelatedAccount is not null)))
-                        Fail("Item[" + r2 + "].RelatedAccount", "must not be present");
+                        Fail("Item[" + r2 + "].RelatedAccount", "must not be present when RelatedAccount is present");
                     r2++;
                 }
             }

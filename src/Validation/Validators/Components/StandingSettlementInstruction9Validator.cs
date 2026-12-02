@@ -33,7 +33,7 @@ public partial class StandingSettlementInstruction9Validator : AbstractValidator
             if ((x?.SettlementStandingInstructionDatabase as BeneficialStrategies.Iso20022.Choices.SettlementStandingInstructionDatabase3Choice.ICode)?.Value == SettlementStandingInstructionDatabase1Code.VendorDatabase)
             {
                 if (!(x?.Vendor is not null))
-                    Fail("Vendor", "must be present");
+                    Fail("Vendor", "must be present when SettlementStandingInstructionDatabase.Code equals VendorDatabase");
             }
         });
 

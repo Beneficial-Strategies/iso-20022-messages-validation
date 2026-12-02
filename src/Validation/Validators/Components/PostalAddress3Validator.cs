@@ -31,7 +31,7 @@ public partial class PostalAddress3Validator : AbstractValidator<IPostalAddress3
             if (RuleOps.IsText(x?.RegistrationAddressIndicator, "true"))
             {
                 if (!(RuleOps.IsText(x?.MailingIndicator, "true")))
-                    Fail("MailingIndicator", "must equal true");
+                    Fail("MailingIndicator", "must equal true when RegistrationAddressIndicator equals true");
             }
         });
 

@@ -26,7 +26,7 @@ public partial class Rate2Validator : AbstractValidator<IRate2>
             if (x?.Sign is not null)
             {
                 if (!(!RuleOps.IsText(x?.Rate, "0")))
-                    Fail("Rate", "must not equal 0");
+                    Fail("Rate", "must not equal 0 when Sign is present");
             }
         });
 

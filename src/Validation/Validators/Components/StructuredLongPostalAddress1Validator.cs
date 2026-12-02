@@ -31,7 +31,7 @@ public partial class StructuredLongPostalAddress1Validator : AbstractValidator<I
             if (!(x?.StreetName is not null))
             {
                 if (!(x?.PostOfficeBox is not null))
-                    Fail("PostOfficeBox", "must be present");
+                    Fail("PostOfficeBox", "must be present when StreetName is absent");
             }
         });
 

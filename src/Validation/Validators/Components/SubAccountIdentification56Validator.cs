@@ -36,7 +36,7 @@ public partial class SubAccountIdentification56Validator : AbstractValidator<ISu
             if (RuleOps.IsText(x?.ActivityIndicator, "true"))
             {
                 if (!(x?.BalanceForSubAccount?.Skip(0).FirstOrDefault() is not null))
-                    Fail("BalanceForSubAccount[0]", "must be present");
+                    Fail("BalanceForSubAccount[0]", "must be present when ActivityIndicator equals true");
             }
         });
 
@@ -49,7 +49,7 @@ public partial class SubAccountIdentification56Validator : AbstractValidator<ISu
             if (RuleOps.IsText(x?.ActivityIndicator, "false"))
             {
                 if (!((x?.BalanceForSubAccount ?? []).All(i1 => !(i1 is not null))))
-                    Fail("BalanceForSubAccount[*]", "must not be present");
+                    Fail("BalanceForSubAccount[*]", "must not be present when ActivityIndicator equals false");
             }
         });
 

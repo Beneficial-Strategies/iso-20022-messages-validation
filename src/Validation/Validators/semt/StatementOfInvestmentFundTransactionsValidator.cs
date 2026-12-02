@@ -56,14 +56,14 @@ public partial class StatementOfInvestmentFundTransactionsValidator : AbstractVa
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!(((x?.TransactionOnAccount?.Any() ?? false)) || ((x?.SubAccountDetails?.Any() ?? false))))
-                    Fail("TransactionOnAccount", "one of these must hold: TransactionOnAccount is present or SubAccountDetails is present");
+                    Fail("TransactionOnAccount", "one of these must hold: TransactionOnAccount is present or SubAccountDetails is present when StatementGeneralDetails.ActivityIndicator equals true");
             }
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.TransactionOnAccount ?? []).All(i1 => !(i1 is not null))))
-                    Fail("TransactionOnAccount", "must not be present");
+                    Fail("TransactionOnAccount", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
                 if (!((x?.SubAccountDetails ?? []).All(i2 => !(i2 is not null))))
-                    Fail("SubAccountDetails", "must not be present");
+                    Fail("SubAccountDetails", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
             }
         });
 

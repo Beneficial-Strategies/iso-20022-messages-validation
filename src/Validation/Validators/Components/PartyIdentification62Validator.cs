@@ -29,7 +29,7 @@ public partial class PartyIdentification62Validator : AbstractValidator<IPartyId
             if ((!(x?.BICFI is not null)) || (!(x?.NameAndAddress is not null)))
             {
                 if (!(x?.ProprietaryIdentification is not null))
-                    Fail("ProprietaryIdentification", "must be present");
+                    Fail("ProprietaryIdentification", "must be present when (BICFI is absent or NameAndAddress is absent)");
             }
         });
 

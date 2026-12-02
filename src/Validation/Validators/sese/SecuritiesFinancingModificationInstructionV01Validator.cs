@@ -104,7 +104,7 @@ public partial class SecuritiesFinancingModificationInstructionV01Validator : Ab
             if (x?.TransactionTypeAndModificationAdditionalParameters?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
             {
                 if (!(x?.OpeningSettlementAmount is not null))
-                    Fail("OpeningSettlementAmount", "must be present");
+                    Fail("OpeningSettlementAmount", "must be present when TransactionTypeAndModificationAdditionalParameters.Payment equals AgainstPaymentSettlement");
             }
         });
 

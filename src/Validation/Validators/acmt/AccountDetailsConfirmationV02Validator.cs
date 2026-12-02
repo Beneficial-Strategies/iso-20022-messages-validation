@@ -64,7 +64,7 @@ public partial class AccountDetailsConfirmationV02Validator : AbstractValidator<
             if (x?.ConfirmationDetails?.ConfirmationType == AccountManagementType2Code.AccountOpening)
             {
                 if (!(x?.InvestmentAccount is not null))
-                    Fail("InvestmentAccount", "must be present");
+                    Fail("InvestmentAccount", "must be present when ConfirmationDetails.ConfirmationType equals ACCO");
             }
         });
 

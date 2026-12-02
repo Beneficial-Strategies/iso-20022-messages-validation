@@ -32,7 +32,7 @@ public partial class ISAYearsOfIssue3Validator : AbstractValidator<IISAYearsOfIs
             if ((!(x?.CurrentYearType is not null)) && (!(x?.ExtendedCurrentYearType is not null)))
             {
                 if (!(x?.PreviousYears is not null))
-                    Fail("PreviousYears", "must be present");
+                    Fail("PreviousYears", "must be present when CurrentYearType is absent and ExtendedCurrentYearType is absent");
             }
         });
 

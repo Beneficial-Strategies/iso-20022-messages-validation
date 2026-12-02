@@ -49,7 +49,7 @@ public partial class SecuritiesSettlementTransactionAllegementReport002V05Valida
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.AllegementDetails ?? []).All(i1 => !(i1 is not null))))
-                    Fail("AllegementDetails[*]", "must not be present");
+                    Fail("AllegementDetails[*]", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
             }
         });
 
@@ -62,7 +62,7 @@ public partial class SecuritiesSettlementTransactionAllegementReport002V05Valida
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!(x?.AllegementDetails?.Skip(0).FirstOrDefault() is not null))
-                    Fail("AllegementDetails[0]", "must be present");
+                    Fail("AllegementDetails[0]", "must be present when StatementGeneralDetails.ActivityIndicator equals true");
             }
         });
 

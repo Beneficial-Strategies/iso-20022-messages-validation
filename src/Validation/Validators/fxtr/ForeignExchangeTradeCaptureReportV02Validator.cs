@@ -47,14 +47,14 @@ public partial class ForeignExchangeTradeCaptureReportV02Validator : AbstractVal
             if (RuleOps.IsText(x?.RequestRejected, "true"))
             {
                 if (!(x?.QueryRejectReason is not null))
-                    Fail("QueryRejectReason", "must be present");
+                    Fail("QueryRejectReason", "must be present when RequestRejected equals true");
             }
             if (RuleOps.IsText(x?.RequestRejected, "false"))
             {
                 if (!(x?.TotalNumberTrades is not null))
-                    Fail("TotalNumberTrades", "must be present");
+                    Fail("TotalNumberTrades", "must be present when RequestRejected equals false");
                 if (!(x?.LastReportRequested is not null))
-                    Fail("LastReportRequested", "must be present");
+                    Fail("LastReportRequested", "must be present when RequestRejected equals false");
             }
         });
 
@@ -68,18 +68,18 @@ public partial class ForeignExchangeTradeCaptureReportV02Validator : AbstractVal
             if (RuleOps.IsText(x?.RequestResponder, "true"))
             {
                 if (!(x?.Reference is not null))
-                    Fail("Reference", "must be present");
+                    Fail("Reference", "must be present when RequestResponder equals true");
                 if (!(x?.RequestRejected is not null))
-                    Fail("RequestRejected", "must be present");
+                    Fail("RequestRejected", "must be present when RequestResponder equals true");
             }
             if (RuleOps.IsText(x?.RequestResponder, "false"))
             {
                 if (!(x?.TradeDetail is not null))
-                    Fail("TradeDetail", "must be present");
+                    Fail("TradeDetail", "must be present when RequestResponder equals false");
                 if (!(x?.TradingSideIdentification is not null))
-                    Fail("TradingSideIdentification", "must be present");
+                    Fail("TradingSideIdentification", "must be present when RequestResponder equals false");
                 if (!(x?.CounterpartySideIdentification is not null))
-                    Fail("CounterpartySideIdentification", "must be present");
+                    Fail("CounterpartySideIdentification", "must be present when RequestResponder equals false");
             }
         });
 

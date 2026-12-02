@@ -42,7 +42,7 @@ public partial class IntraBalanceMovementCancellationReportV02Validator : Abstra
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!(x?.ReportOrError is not null))
-                    Fail("ReportOrError", "must be present");
+                    Fail("ReportOrError", "must be present when ReportGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -56,7 +56,7 @@ public partial class IntraBalanceMovementCancellationReportV02Validator : Abstra
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!(!(x?.ReportOrError is not null)))
-                    Fail("ReportOrError", "must not be present");
+                    Fail("ReportOrError", "must not be present when ReportGeneralDetails.ActivityIndicator equals false");
             }
         });
 
@@ -75,7 +75,7 @@ public partial class IntraBalanceMovementCancellationReportV02Validator : Abstra
                 {
                     found1++;
                     if (!(i1?.TransactionIdentification is not null))
-                        Fail("ReportOrError.Cancellations.Cancellation[" + r2 + "].TransactionIdentification", "must be present");
+                        Fail("ReportOrError.Cancellations.Cancellation[" + r2 + "].TransactionIdentification", "must be present when ReportGeneralDetails.QueryType equals FULL and ReportOrError.Cancellations is present");
                     r2++;
                 }
                 if (found1 == 0)
@@ -86,7 +86,7 @@ public partial class IntraBalanceMovementCancellationReportV02Validator : Abstra
                 {
                     found3++;
                     if (!(i2?.UnderlyingIntraBalance is not null))
-                        Fail("ReportOrError.Cancellations.Cancellation[" + r4 + "].UnderlyingIntraBalance", "must be present");
+                        Fail("ReportOrError.Cancellations.Cancellation[" + r4 + "].UnderlyingIntraBalance", "must be present when ReportGeneralDetails.QueryType equals FULL and ReportOrError.Cancellations is present");
                     r4++;
                 }
                 if (found3 == 0)
@@ -107,14 +107,14 @@ public partial class IntraBalanceMovementCancellationReportV02Validator : Abstra
                 foreach (var i1 in (x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations)?.Value?.Cancellation ?? [])
                 {
                     if (!(!(i1?.TransactionIdentification is not null)))
-                        Fail("ReportOrError.Cancellations.Cancellation[" + r2 + "].TransactionIdentification", "must not be present");
+                        Fail("ReportOrError.Cancellations.Cancellation[" + r2 + "].TransactionIdentification", "must not be present when ReportGeneralDetails.QueryType equals STTS and ReportOrError.Cancellations is present");
                     r2++;
                 }
                 var r4 = 0;
                 foreach (var i2 in (x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations)?.Value?.Cancellation ?? [])
                 {
                     if (!(!(i2?.UnderlyingIntraBalance is not null)))
-                        Fail("ReportOrError.Cancellations.Cancellation[" + r4 + "].UnderlyingIntraBalance", "must not be present");
+                        Fail("ReportOrError.Cancellations.Cancellation[" + r4 + "].UnderlyingIntraBalance", "must not be present when ReportGeneralDetails.QueryType equals STTS and ReportOrError.Cancellations is present");
                     r4++;
                 }
             }

@@ -76,7 +76,7 @@ public partial class CorporateAction67Validator : AbstractValidator<ICorporateAc
                 foreach (var i2 in x?.OfferType ?? [])
                 {
                     if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat13Choice.ICode)?.Value != OfferType4Code.DissenterRightsNotApplicable))
-                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRightsNotApplicable");
+                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRightsNotApplicable when OfferType[*].Code equals DissenterRights");
                     r2++;
                 }
             }
@@ -94,7 +94,7 @@ public partial class CorporateAction67Validator : AbstractValidator<ICorporateAc
                 foreach (var i2 in x?.OfferType ?? [])
                 {
                     if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat13Choice.ICode)?.Value != OfferType4Code.DissenterRights))
-                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRights");
+                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRights when OfferType[*].Code equals DissenterRightsNotApplicable");
                     r2++;
                 }
             }

@@ -84,7 +84,7 @@ public partial class CorporateActionRate139Validator : AbstractValidator<ICorpor
             if (((x?.SecondLevelTax ?? []).All(i1 => i1 is not null)) && ((x?.SecondLevelTax?.Any() ?? false)))
             {
                 if (!(((x?.WithholdingTaxRate ?? []).All(i2 => i2 is not null)) && ((x?.WithholdingTaxRate?.Any() ?? false))))
-                    Fail("WithholdingTaxRate[*]", "must be present");
+                    Fail("WithholdingTaxRate[*]", "must be present when SecondLevelTax[*] is present");
             }
         });
 

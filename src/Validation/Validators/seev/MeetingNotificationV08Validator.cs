@@ -73,7 +73,7 @@ public partial class MeetingNotificationV08Validator : AbstractValidator<IMeetin
             if (x?.NotificationGeneralInformation?.NotificationType == NotificationType3Code.Replacement)
             {
                 if (!(x?.NotificationUpdate?.PreviousNotificationIdentification is not null))
-                    Fail("NotificationUpdate.PreviousNotificationIdentification", "must be present");
+                    Fail("NotificationUpdate.PreviousNotificationIdentification", "must be present when NotificationGeneralInformation.NotificationType equals Replacement");
             }
         });
 

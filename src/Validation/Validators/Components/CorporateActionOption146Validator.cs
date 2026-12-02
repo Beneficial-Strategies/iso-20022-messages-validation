@@ -52,13 +52,13 @@ public partial class CorporateActionOption146Validator : AbstractValidator<ICorp
             if (((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption29Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption29Choice.ICode)?.Value == CorporateActionOption9Code.SplitInstruction))
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when OptionType.Code is present and OptionType.Code equals SplitInstruction");
                 if (!((x?.AdditionalInformation?.InstructionAdditionalInformation?.Skip(0).Any() ?? false)))
-                    Fail("AdditionalInformation.InstructionAdditionalInformation[0]", "must be present");
+                    Fail("AdditionalInformation.InstructionAdditionalInformation[0]", "must be present when OptionType.Code is present and OptionType.Code equals SplitInstruction");
             }
         });
 
-        // OptionNumber1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the OptionNumber values of the options of the message all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.
+        // OptionNumber1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)
         //   For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option.
 
         // OptionNumber2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the instruction is unsolicited, that is, has not been preceded by a Corporate Action Notification, depends on another message and is not in the message data

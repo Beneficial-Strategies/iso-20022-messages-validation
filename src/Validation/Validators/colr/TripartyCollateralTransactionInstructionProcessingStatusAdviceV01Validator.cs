@@ -59,7 +59,7 @@ public partial class TripartyCollateralTransactionInstructionProcessingStatusAdv
             if (!(x?.MatchingStatus is not null))
             {
                 if (!((x?.InstructionProcessingStatus is not null) || (x?.CancellationProcessingStatus is not null)))
-                    Fail("InstructionProcessingStatus", "one of these must hold: InstructionProcessingStatus is present or CancellationProcessingStatus is present");
+                    Fail("InstructionProcessingStatus", "one of these must hold: InstructionProcessingStatus is present or CancellationProcessingStatus is present when MatchingStatus is absent");
             }
         });
 
@@ -72,7 +72,7 @@ public partial class TripartyCollateralTransactionInstructionProcessingStatusAdv
             if (!(x?.InstructionProcessingStatus is not null))
             {
                 if (!((x?.MatchingStatus is not null) || (x?.CancellationProcessingStatus is not null)))
-                    Fail("MatchingStatus", "one of these must hold: MatchingStatus is present or CancellationProcessingStatus is present");
+                    Fail("MatchingStatus", "one of these must hold: MatchingStatus is present or CancellationProcessingStatus is present when InstructionProcessingStatus is absent");
             }
         });
 
@@ -85,7 +85,7 @@ public partial class TripartyCollateralTransactionInstructionProcessingStatusAdv
             if (!(x?.CancellationProcessingStatus is not null))
             {
                 if (!((x?.InstructionProcessingStatus is not null) || (x?.MatchingStatus is not null)))
-                    Fail("InstructionProcessingStatus", "one of these must hold: InstructionProcessingStatus is present or MatchingStatus is present");
+                    Fail("InstructionProcessingStatus", "one of these must hold: InstructionProcessingStatus is present or MatchingStatus is present when CancellationProcessingStatus is absent");
             }
         });
 

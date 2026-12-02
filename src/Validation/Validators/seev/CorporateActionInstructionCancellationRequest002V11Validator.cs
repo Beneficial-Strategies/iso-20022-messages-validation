@@ -53,7 +53,7 @@ public partial class CorporateActionInstructionCancellationRequest002V11Validato
             if ((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption43Choice.ICode)?.Value == CorporateActionOption16Code.BeneficialOwnerBreakdownRequest)
             {
                 if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType103Choice.ICode)?.Value == CorporateActionEventType34Code.WithholdingTaxReliefCertification))
-                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal WithholdingTaxReliefCertification");
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal WithholdingTaxReliefCertification when CorporateActionInstruction.OptionType.Code equals BeneficialOwnerBreakdownRequest");
             }
         });
 

@@ -58,7 +58,7 @@ public partial class TransactionDetails184Validator : AbstractValidator<ITransac
             if (x?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
             {
                 if (!(x?.PostingAmount is not null))
-                    Fail("PostingAmount", "must be present");
+                    Fail("PostingAmount", "must be present when Payment equals AgainstPaymentSettlement");
             }
         });
 

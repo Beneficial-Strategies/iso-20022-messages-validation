@@ -27,7 +27,7 @@ public partial class MandateRelatedInformation9Validator : AbstractValidator<IMa
             if (RuleOps.IsText(x?.AmendmentIndicator, "true"))
             {
                 if (!(x?.AmendmentInformationDetails is not null))
-                    Fail("AmendmentInformationDetails", "must be present");
+                    Fail("AmendmentInformationDetails", "must be present when AmendmentIndicator equals true");
             }
         });
 
@@ -40,7 +40,7 @@ public partial class MandateRelatedInformation9Validator : AbstractValidator<IMa
             if (RuleOps.IsText(x?.AmendmentIndicator, "false"))
             {
                 if (!(!(x?.AmendmentInformationDetails is not null)))
-                    Fail("AmendmentInformationDetails", "must not be present");
+                    Fail("AmendmentInformationDetails", "must not be present when AmendmentIndicator equals false");
             }
         });
 

@@ -42,12 +42,12 @@ public partial class DeliverInformation12Validator : AbstractValidator<IDeliverI
             if (x?.PhysicalTransfer == PhysicalTransferType1Code.Physical)
             {
                 if (!(x?.PhysicalTransferDetails is not null))
-                    Fail("PhysicalTransferDetails", "must be present");
+                    Fail("PhysicalTransferDetails", "must be present when PhysicalTransfer equals PHYS");
             }
             if (x?.PhysicalTransfer == PhysicalTransferType1Code.Dematerialised)
             {
                 if (!(!(x?.PhysicalTransferDetails is not null)))
-                    Fail("PhysicalTransferDetails", "must not be present");
+                    Fail("PhysicalTransferDetails", "must not be present when PhysicalTransfer equals DEMT");
             }
         });
 
@@ -61,7 +61,7 @@ public partial class DeliverInformation12Validator : AbstractValidator<IDeliverI
             if (x?.PhysicalTransferDetails is not null)
             {
                 if (!(!(x?.SettlementPartiesDetails?.DeliverersCustodianDetails is not null)))
-                    Fail("SettlementPartiesDetails.DeliverersCustodianDetails", "must not be present");
+                    Fail("SettlementPartiesDetails.DeliverersCustodianDetails", "must not be present when PhysicalTransferDetails is present");
             }
         });
 
@@ -75,7 +75,7 @@ public partial class DeliverInformation12Validator : AbstractValidator<IDeliverI
             if (x?.PhysicalTransferDetails is not null)
             {
                 if (!(!(x?.SettlementPartiesDetails?.DeliverersIntermediaryDetails is not null)))
-                    Fail("SettlementPartiesDetails.DeliverersIntermediaryDetails", "must not be present");
+                    Fail("SettlementPartiesDetails.DeliverersIntermediaryDetails", "must not be present when PhysicalTransferDetails is present");
             }
         });
 

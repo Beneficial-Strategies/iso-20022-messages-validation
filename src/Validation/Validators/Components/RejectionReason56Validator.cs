@@ -29,7 +29,7 @@ public partial class RejectionReason56Validator : AbstractValidator<IRejectionRe
             if ((x?.Reason as BeneficialStrategies.Iso20022.Choices.RejectedReason45Choice.ICode)?.Value == RejectedStatusReason13Code.Other)
             {
                 if (!(x?.AdditionalReasonInformation is not null))
-                    Fail("AdditionalReasonInformation", "must be present");
+                    Fail("AdditionalReasonInformation", "must be present when Reason.Code equals OTHR");
             }
         });
 

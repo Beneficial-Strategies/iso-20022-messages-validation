@@ -50,7 +50,7 @@ public partial class Pension5Validator : AbstractValidator<IPension5>
             if ((RuleOps.IsText(x?.BlockTransfer, "false")) || (RuleOps.IsText(x?.BlockTransfer, "0")))
             {
                 if (!(!(x?.RetirementAgeProtection is not null)))
-                    Fail("RetirementAgeProtection", "must not be present");
+                    Fail("RetirementAgeProtection", "must not be present when (BlockTransfer equals false or BlockTransfer equals 0)");
             }
         });
 
@@ -63,7 +63,7 @@ public partial class Pension5Validator : AbstractValidator<IPension5>
             if ((RuleOps.IsText(x?.RetirementAgeProtection, "false")) || (RuleOps.IsText(x?.RetirementAgeProtection, "0")))
             {
                 if (!(!(x?.RetirementAge is not null)))
-                    Fail("RetirementAge", "must not be present");
+                    Fail("RetirementAge", "must not be present when (RetirementAgeProtection equals false or RetirementAgeProtection equals 0)");
             }
         });
 
@@ -76,7 +76,7 @@ public partial class Pension5Validator : AbstractValidator<IPension5>
             if ((RuleOps.IsText(x?.BlockTransfer, "false")) || (RuleOps.IsText(x?.BlockTransfer, "0")))
             {
                 if (!(!(x?.TaxFreeCashProtection is not null)))
-                    Fail("TaxFreeCashProtection", "must not be present");
+                    Fail("TaxFreeCashProtection", "must not be present when (BlockTransfer equals false or BlockTransfer equals 0)");
             }
         });
 
@@ -89,7 +89,7 @@ public partial class Pension5Validator : AbstractValidator<IPension5>
             if ((RuleOps.IsText(x?.TaxFreeCashProtection, "false")) || (RuleOps.IsText(x?.TaxFreeCashProtection, "0")))
             {
                 if (!(!(x?.TaxFreeCashAmount is not null)))
-                    Fail("TaxFreeCashAmount", "must not be present");
+                    Fail("TaxFreeCashAmount", "must not be present when (TaxFreeCashProtection equals false or TaxFreeCashProtection equals 0)");
             }
         });
 
@@ -102,7 +102,7 @@ public partial class Pension5Validator : AbstractValidator<IPension5>
             if ((x?.DrawdownStatus as BeneficialStrategies.Iso20022.Choices.DrawdownStatus1Choice.ICode)?.Value == DrawdownStatus1Code.None)
             {
                 if (!(!(x?.RingFencedDrawdownAssets is not null)))
-                    Fail("RingFencedDrawdownAssets", "must not be present");
+                    Fail("RingFencedDrawdownAssets", "must not be present when DrawdownStatus.Code equals None");
             }
         });
 
@@ -118,9 +118,9 @@ public partial class Pension5Validator : AbstractValidator<IPension5>
             if ((RuleOps.IsText(x?.TaxFreeCashProtection, "true")) || (RuleOps.IsText(x?.TaxFreeCashProtection, "1")))
             {
                 if (!(x?.TaxFreeCashAmount is not null))
-                    Fail("TaxFreeCashAmount", "must be present");
+                    Fail("TaxFreeCashAmount", "must be present when (TaxFreeCashProtection equals true or TaxFreeCashProtection equals 1)");
                 if (!(x?.ValueOfPensionPolicyOrPlanOrScheme is not null))
-                    Fail("ValueOfPensionPolicyOrPlanOrScheme", "must be present");
+                    Fail("ValueOfPensionPolicyOrPlanOrScheme", "must be present when (TaxFreeCashProtection equals true or TaxFreeCashProtection equals 1)");
             }
         });
 
@@ -133,7 +133,7 @@ public partial class Pension5Validator : AbstractValidator<IPension5>
             if ((x?.TransferScope as BeneficialStrategies.Iso20022.Choices.PensionTransferScope1Choice.ICode)?.Value != PensionTransferScope1Code.DrawdownTranche)
             {
                 if (!(!(x?.DrawdownTrancheIdentification is not null)))
-                    Fail("DrawdownTrancheIdentification", "must not be present");
+                    Fail("DrawdownTrancheIdentification", "must not be present when TransferScope.Code differs from DrawdownTranche");
             }
         });
 
@@ -146,7 +146,7 @@ public partial class Pension5Validator : AbstractValidator<IPension5>
             if (((x?.DrawdownStatus as BeneficialStrategies.Iso20022.Choices.DrawdownStatus1Choice.ICode)?.Value == DrawdownStatus1Code.Partial) || ((x?.DrawdownStatus as BeneficialStrategies.Iso20022.Choices.DrawdownStatus1Choice.ICode)?.Value == DrawdownStatus1Code.Full))
             {
                 if (!(x?.RingFencedDrawdownAssets is not null))
-                    Fail("RingFencedDrawdownAssets", "must be present");
+                    Fail("RingFencedDrawdownAssets", "must be present when (DrawdownStatus.Code equals Partial or DrawdownStatus.Code equals Full)");
             }
         });
 

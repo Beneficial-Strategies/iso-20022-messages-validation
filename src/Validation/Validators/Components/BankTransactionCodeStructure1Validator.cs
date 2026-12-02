@@ -30,7 +30,7 @@ public partial class BankTransactionCodeStructure1Validator : AbstractValidator<
             if (!(x?.Domain is not null))
             {
                 if (!(x?.Proprietary is not null))
-                    Fail("Proprietary", "must be present");
+                    Fail("Proprietary", "must be present when Domain is absent");
             }
         });
 
@@ -44,7 +44,7 @@ public partial class BankTransactionCodeStructure1Validator : AbstractValidator<
             if (!(x?.Proprietary is not null))
             {
                 if (!(x?.Domain is not null))
-                    Fail("Domain", "must be present");
+                    Fail("Domain", "must be present when Proprietary is absent");
             }
         });
 

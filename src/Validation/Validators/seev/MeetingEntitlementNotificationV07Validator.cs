@@ -49,7 +49,7 @@ public partial class MeetingEntitlementNotificationV07Validator : AbstractValida
             if (x?.NotificationType == NotificationType2Code.Replacement)
             {
                 if (!(x?.PreviousEntitlementNotificationIdentification is not null))
-                    Fail("PreviousEntitlementNotificationIdentification", "must be present");
+                    Fail("PreviousEntitlementNotificationIdentification", "must be present when NotificationType equals Replacement");
             }
         });
 

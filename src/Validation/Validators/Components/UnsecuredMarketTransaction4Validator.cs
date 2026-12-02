@@ -45,7 +45,7 @@ public partial class UnsecuredMarketTransaction4Validator : AbstractValidator<IU
             if (x?.InstrumentType == FinancialInstrumentProductType1Code.FloatingRateNote)
             {
                 if (!(x?.FloatingRateNote is not null))
-                    Fail("FloatingRateNote", "must be present");
+                    Fail("FloatingRateNote", "must be present when InstrumentType equals FloatingRateNote");
             }
         });
 
@@ -58,7 +58,7 @@ public partial class UnsecuredMarketTransaction4Validator : AbstractValidator<IU
             if (x?.RateType == InterestRateType1Code.Fixed)
             {
                 if (!(x?.DealRate is not null))
-                    Fail("DealRate", "must be present");
+                    Fail("DealRate", "must be present when RateType equals Fixed");
             }
         });
 

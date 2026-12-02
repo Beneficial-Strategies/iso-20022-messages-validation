@@ -28,7 +28,7 @@ public partial class UnableToApplyMissing2Validator : AbstractValidator<IUnableT
             if (RuleOps.InList((x?.Type as BeneficialStrategies.Iso20022.Choices.MissingData1Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code))
             {
                 if (!(x?.AdditionalMissingInformation is not null))
-                    Fail("AdditionalMissingInformation", "must be present");
+                    Fail("AdditionalMissingInformation", "must be present when Type.Code is in ValidationRuleNarrative1Code");
             }
         });
 

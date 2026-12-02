@@ -43,7 +43,7 @@ public partial class PriceValuation2Validator : AbstractValidator<IPriceValuatio
             if (RuleOps.IsText(x?.SuspendedIndicator, "false"))
             {
                 if (!((x?.PriceDetails?.Any() ?? false)))
-                    Fail("PriceDetails", "must be present");
+                    Fail("PriceDetails", "must be present when SuspendedIndicator equals false");
             }
         });
 

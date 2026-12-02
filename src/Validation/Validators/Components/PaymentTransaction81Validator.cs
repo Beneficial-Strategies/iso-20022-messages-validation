@@ -43,7 +43,7 @@ public partial class PaymentTransaction81Validator : AbstractValidator<IPaymentT
             if ((x?.ReversedInstructedAmount is not null) && (x?.ReversedInstructedAmount?.Currency != x?.ReversedInterbankSettlementAmount?.Currency))
             {
                 if (!(x?.ExchangeRate is not null))
-                    Fail("ExchangeRate", "must be present");
+                    Fail("ExchangeRate", "must be present when ReversedInstructedAmount is present and ReversedInstructedAmount.@Currency differs from /ReversedInterbankSettlementAmount/@Currency");
             }
         });
 
@@ -56,7 +56,7 @@ public partial class PaymentTransaction81Validator : AbstractValidator<IPaymentT
             if ((x?.ReversedInstructedAmount is not null) && (x?.ReversedInstructedAmount?.Currency == x?.ReversedInterbankSettlementAmount?.Currency))
             {
                 if (!(!(x?.ExchangeRate is not null)))
-                    Fail("ExchangeRate", "must not be present");
+                    Fail("ExchangeRate", "must not be present when ReversedInstructedAmount is present and ReversedInstructedAmount.@Currency equals /ReversedInterbankSettlementAmount/@Currency");
             }
         });
 
@@ -69,7 +69,7 @@ public partial class PaymentTransaction81Validator : AbstractValidator<IPaymentT
             if ((x?.ChargesInformation?.Skip(0).FirstOrDefault() is not null) && (x?.ChargesInformation?.Skip(0).FirstOrDefault()?.Amount is not null))
             {
                 if (!(x?.ReversedInstructedAmount is not null))
-                    Fail("ReversedInstructedAmount", "must be present");
+                    Fail("ReversedInstructedAmount", "must be present when ChargesInformation[0] is present and ChargesInformation[0].Amount is present");
             }
         });
 

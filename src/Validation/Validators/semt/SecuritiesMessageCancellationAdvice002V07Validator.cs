@@ -55,7 +55,7 @@ public partial class SecuritiesMessageCancellationAdvice002V07Validator : Abstra
             if (x?.SafekeepingAccount is not null)
             {
                 if (!(!(x?.BlockChainAddressOrWallet is not null)))
-                    Fail("BlockChainAddressOrWallet", "must not be present");
+                    Fail("BlockChainAddressOrWallet", "must not be present when SafekeepingAccount is present");
             }
         });
 
@@ -68,7 +68,7 @@ public partial class SecuritiesMessageCancellationAdvice002V07Validator : Abstra
             if (x?.BlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.SafekeepingAccount is not null)))
-                    Fail("SafekeepingAccount", "must not be present");
+                    Fail("SafekeepingAccount", "must not be present when BlockChainAddressOrWallet is present");
             }
         });
 

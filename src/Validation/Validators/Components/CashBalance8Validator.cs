@@ -38,7 +38,7 @@ public partial class CashBalance8Validator : AbstractValidator<ICashBalance8>
             if ((x?.Type?.CodeOrProprietary as BeneficialStrategies.Iso20022.Choices.BalanceType10Choice.ICode)?.Value == ExternalBalanceType1Code.ForwardAvailable)
             {
                 if (!((x?.Availability ?? []).All(i1 => !(i1 is not null))))
-                    Fail("Availability", "must not be present");
+                    Fail("Availability", "must not be present when Type.CodeOrProprietary.Code equals FWAV");
             }
         });
 

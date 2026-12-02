@@ -45,7 +45,7 @@ public partial class AgentCADeactivationStatusAdviceV01Validator : AbstractValid
             if (x?.AgentCADeactivationInstructionIdentification is not null)
             {
                 if (!((x?.DeactivationInstructionStatus?.Any() ?? false)))
-                    Fail("DeactivationInstructionStatus", "must be present");
+                    Fail("DeactivationInstructionStatus", "must be present when AgentCADeactivationInstructionIdentification is present");
             }
         });
 
@@ -59,7 +59,7 @@ public partial class AgentCADeactivationStatusAdviceV01Validator : AbstractValid
             if (x?.AgentCADeactivationCancellationRequestIdentification is not null)
             {
                 if (!(x?.DeactivationCancellationRequestStatus is not null))
-                    Fail("DeactivationCancellationRequestStatus", "must be present");
+                    Fail("DeactivationCancellationRequestStatus", "must be present when AgentCADeactivationCancellationRequestIdentification is present");
             }
         });
 

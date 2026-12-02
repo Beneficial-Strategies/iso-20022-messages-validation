@@ -60,7 +60,7 @@ public partial class AggregateBalanceInformation12Validator : AbstractValidator<
             if (x?.SafekeepingPlace is not null)
             {
                 if (!((x?.BalanceAtSafekeepingPlace ?? []).All(i1 => !(i1 is not null))))
-                    Fail("BalanceAtSafekeepingPlace", "must not be present");
+                    Fail("BalanceAtSafekeepingPlace", "must not be present when SafekeepingPlace is present");
             }
         });
 
@@ -90,7 +90,7 @@ public partial class AggregateBalanceInformation12Validator : AbstractValidator<
             if (x?.InvestmentFundsFinancialInstrumentAttributes is not null)
             {
                 if (!(!(x?.FinancialInstrumentAttributes is not null)))
-                    Fail("FinancialInstrumentAttributes", "must not be present");
+                    Fail("FinancialInstrumentAttributes", "must not be present when InvestmentFundsFinancialInstrumentAttributes is present");
             }
         });
 

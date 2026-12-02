@@ -34,7 +34,7 @@ public partial class SubscriptionBulkOrderInstruction2Validator : AbstractValida
             if ((x?.RelatedPartyDetails?.Any() ?? false))
             {
                 if (!((x?.BulkOrderDetails?.IndividualOrderDetails ?? []).All(i1 => (i1?.RelatedPartyDetails ?? []).All(i2 => !(i2 is not null)))))
-                    Fail("BulkOrderDetails.IndividualOrderDetails[*].RelatedPartyDetails[*]", "must not be present");
+                    Fail("BulkOrderDetails.IndividualOrderDetails[*].RelatedPartyDetails[*]", "must not be present when RelatedPartyDetails is present");
             }
         });
 

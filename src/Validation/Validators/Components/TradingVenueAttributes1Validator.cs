@@ -26,7 +26,7 @@ public partial class TradingVenueAttributes1Validator : AbstractValidator<ITradi
             if (RuleOps.IsText(x?.IssuerRequest, "true"))
             {
                 if (!(x?.AdmissionApprovalDateByIssuer is not null))
-                    Fail("AdmissionApprovalDateByIssuer", "must be present");
+                    Fail("AdmissionApprovalDateByIssuer", "must be present when IssuerRequest equals true");
             }
         });
 

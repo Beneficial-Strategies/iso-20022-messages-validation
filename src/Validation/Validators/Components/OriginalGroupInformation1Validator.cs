@@ -33,7 +33,7 @@ public partial class OriginalGroupInformation1Validator : AbstractValidator<IOri
             if ((x?.GroupStatus != TransactionGroupStatus1Code.Rejected) && (x?.GroupStatus != TransactionGroupStatus1Code.Pending))
             {
                 if (!((x?.StatusReasonInformation ?? []).All(i1 => (i1?.AdditionalStatusReasonInformation ?? []).All(i2 => !(RuleOps.Has(i2))))))
-                    Fail("StatusReasonInformation[*].AdditionalStatusReasonInformation", "must not be present");
+                    Fail("StatusReasonInformation[*].AdditionalStatusReasonInformation", "must not be present when GroupStatus differs from RJCT and GroupStatus differs from PDNG");
             }
         });
 

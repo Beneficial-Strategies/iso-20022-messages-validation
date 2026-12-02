@@ -32,9 +32,9 @@ public partial class Cheque16Validator : AbstractValidator<ICheque16>
             if (x?.ChequeMaturityDate is not null)
             {
                 if (!(x?.ChequeType is not null))
-                    Fail("ChequeType", "must be present");
+                    Fail("ChequeType", "must be present when ChequeMaturityDate is present");
                 if (!(RuleOps.InList(x?.ChequeType, CodeLists.ChequeType3Code)))
-                    Fail("ChequeType", "must be one of ChequeType3Code");
+                    Fail("ChequeType", "must be one of ChequeType3Code when ChequeMaturityDate is present");
             }
         });
 

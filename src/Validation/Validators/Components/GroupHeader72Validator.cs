@@ -41,7 +41,7 @@ public partial class GroupHeader72Validator : AbstractValidator<IGroupHeader72>
             if (x?.TotalReturnedInterbankSettlementAmount is not null)
             {
                 if (!(x?.InterbankSettlementDate is not null))
-                    Fail("InterbankSettlementDate", "must be present");
+                    Fail("InterbankSettlementDate", "must be present when TotalReturnedInterbankSettlementAmount is present");
             }
         });
 
@@ -54,7 +54,7 @@ public partial class GroupHeader72Validator : AbstractValidator<IGroupHeader72>
             if ((x?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupReturn, "true")))
             {
                 if (!(!(x?.ControlSum is not null)))
-                    Fail("ControlSum", "must not be present");
+                    Fail("ControlSum", "must not be present when GroupReturn is present and GroupReturn equals true");
             }
         });
 

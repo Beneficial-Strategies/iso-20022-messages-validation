@@ -30,7 +30,7 @@ public partial class SecuritiesAccountStatus2Validator : AbstractValidator<ISecu
             if (x?.Status == Status6Code.Rejected)
             {
                 if (!((x?.StatusReason?.Any() ?? false)))
-                    Fail("StatusReason", "must be present");
+                    Fail("StatusReason", "must be present when Status equals REJT");
             }
         });
 
@@ -44,7 +44,7 @@ public partial class SecuritiesAccountStatus2Validator : AbstractValidator<ISecu
             if (x?.Status == Status6Code.Completed)
             {
                 if (!(x?.RelatedSecuritiesAccount is not null))
-                    Fail("RelatedSecuritiesAccount", "must be present");
+                    Fail("RelatedSecuritiesAccount", "must be present when Status equals COMP");
             }
         });
 

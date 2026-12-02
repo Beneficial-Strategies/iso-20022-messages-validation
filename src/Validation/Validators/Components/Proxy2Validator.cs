@@ -30,7 +30,7 @@ public partial class Proxy2Validator : AbstractValidator<IProxy2>
             if ((x?.ProxyType == ProxyType2Code.Discretionary) || (x?.ProxyType == ProxyType2Code.SecurityHolder))
             {
                 if (!(x?.PersonDetails is not null))
-                    Fail("PersonDetails", "must be present");
+                    Fail("PersonDetails", "must be present when (ProxyType equals DISC or ProxyType equals HLDR)");
             }
         });
 

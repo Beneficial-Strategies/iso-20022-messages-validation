@@ -23,7 +23,7 @@ public partial class BlockedHoldingDetails2Validator : AbstractValidator<IBlocke
             if (x?.BlockedHolding == Holding1Code.NonPartialHolding)
             {
                 if (!(!(x?.PartialHoldingUnits is not null)))
-                    Fail("PartialHoldingUnits", "must not be present");
+                    Fail("PartialHoldingUnits", "must not be present when BlockedHolding equals NonPartialHolding");
             }
         });
 
@@ -36,7 +36,7 @@ public partial class BlockedHoldingDetails2Validator : AbstractValidator<IBlocke
             if (x?.BlockedHolding == Holding1Code.PartialHolding)
             {
                 if (!(x?.PartialHoldingUnits is not null))
-                    Fail("PartialHoldingUnits", "must be present");
+                    Fail("PartialHoldingUnits", "must be present when BlockedHolding equals PartialHolding");
             }
         });
 
@@ -49,7 +49,7 @@ public partial class BlockedHoldingDetails2Validator : AbstractValidator<IBlocke
             if (x?.BlockedHolding == Holding1Code.Certificate)
             {
                 if (!(!(x?.PartialHoldingUnits is not null)))
-                    Fail("PartialHoldingUnits", "must not be present");
+                    Fail("PartialHoldingUnits", "must not be present when BlockedHolding equals Certificate");
             }
         });
 
@@ -62,7 +62,7 @@ public partial class BlockedHoldingDetails2Validator : AbstractValidator<IBlocke
             if (x?.BlockedHolding == Holding1Code.Certificate)
             {
                 if (!(x?.HoldingCertificateNumber is not null))
-                    Fail("HoldingCertificateNumber", "must be present");
+                    Fail("HoldingCertificateNumber", "must be present when BlockedHolding equals Certificate");
             }
         });
 

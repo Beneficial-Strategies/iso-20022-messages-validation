@@ -34,7 +34,7 @@ public partial class MandateAcceptance6Validator : AbstractValidator<IMandateAcc
             if (!RuleOps.IsText(x?.AcceptanceResult?.Accepted, "true"))
             {
                 if (!(((x?.OriginalMandate as BeneficialStrategies.Iso20022.Choices.OriginalMandate7Choice.IOriginalMandateIdentification) is not null) || ((x?.OriginalMandate as BeneficialStrategies.Iso20022.Choices.OriginalMandate7Choice.IOriginalMandate)?.MandateIdentification is not null)))
-                    Fail("OriginalMandate.OriginalMandateIdentification", "one of these must hold: OriginalMandate.OriginalMandateIdentification is present or OriginalMandate.OriginalMandate.MandateIdentification is present");
+                    Fail("OriginalMandate.OriginalMandateIdentification", "one of these must hold: OriginalMandate.OriginalMandateIdentification is present or OriginalMandate.OriginalMandate.MandateIdentification is present when AcceptanceResult.Accepted differs from true");
             }
         });
 

@@ -27,7 +27,7 @@ public partial class CollateralDate2Validator : AbstractValidator<ICollateralDat
             if (!(x?.RequestedExecutionDate is not null))
             {
                 if (!((x?.TradeDate is not null) || (x?.SettlementDate is not null)))
-                    Fail("TradeDate", "one of these must hold: TradeDate is present or SettlementDate is present");
+                    Fail("TradeDate", "one of these must hold: TradeDate is present or SettlementDate is present when RequestedExecutionDate is absent");
             }
         });
 
@@ -40,7 +40,7 @@ public partial class CollateralDate2Validator : AbstractValidator<ICollateralDat
             if (!(x?.TradeDate is not null))
             {
                 if (!((x?.RequestedExecutionDate is not null) || (x?.SettlementDate is not null)))
-                    Fail("RequestedExecutionDate", "one of these must hold: RequestedExecutionDate is present or SettlementDate is present");
+                    Fail("RequestedExecutionDate", "one of these must hold: RequestedExecutionDate is present or SettlementDate is present when TradeDate is absent");
             }
         });
 
@@ -53,7 +53,7 @@ public partial class CollateralDate2Validator : AbstractValidator<ICollateralDat
             if (!(x?.SettlementDate is not null))
             {
                 if (!((x?.TradeDate is not null) || (x?.RequestedExecutionDate is not null)))
-                    Fail("TradeDate", "one of these must hold: TradeDate is present or RequestedExecutionDate is present");
+                    Fail("TradeDate", "one of these must hold: TradeDate is present or RequestedExecutionDate is present when SettlementDate is absent");
             }
         });
 

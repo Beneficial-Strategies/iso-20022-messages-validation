@@ -31,9 +31,9 @@ public partial class OriginalGroupHeader21Validator : AbstractValidator<IOrigina
             if ((x?.GroupCancellation is not null) && (RuleOps.IsText(x?.GroupCancellation, "true")))
             {
                 if (!(x?.CancellationReasonInformation?.Skip(0).FirstOrDefault() is not null))
-                    Fail("CancellationReasonInformation[0]", "must be present");
+                    Fail("CancellationReasonInformation[0]", "must be present when GroupCancellation is present and GroupCancellation equals true");
                 if (!(x?.CancellationReasonInformation?.Skip(0).FirstOrDefault()?.Reason is not null))
-                    Fail("CancellationReasonInformation[0].Reason", "must be present");
+                    Fail("CancellationReasonInformation[0].Reason", "must be present when GroupCancellation is present and GroupCancellation equals true");
             }
         });
 

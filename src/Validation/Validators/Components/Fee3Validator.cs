@@ -30,7 +30,7 @@ public partial class Fee3Validator : AbstractValidator<IFee3>
             if (x?.CommercialAgreementReference is not null)
             {
                 if (!(x?.NewCommercialAgreementReferenceIndicator is not null))
-                    Fail("NewCommercialAgreementReferenceIndicator", "must be present");
+                    Fail("NewCommercialAgreementReferenceIndicator", "must be present when CommercialAgreementReference is present");
             }
         });
 

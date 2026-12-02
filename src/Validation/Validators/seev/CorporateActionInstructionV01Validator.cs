@@ -72,7 +72,7 @@ public partial class CorporateActionInstructionV01Validator : AbstractValidator<
             if ((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption4Choice.ICode)?.Value == CorporateActionOption4Code.TaxInstruction)
             {
                 if (!((x?.BeneficialOwnerDetails?.Any() ?? false)))
-                    Fail("BeneficialOwnerDetails", "must be present");
+                    Fail("BeneficialOwnerDetails", "must be present when CorporateActionInstruction.OptionType.Code equals TAXI");
             }
         });
 

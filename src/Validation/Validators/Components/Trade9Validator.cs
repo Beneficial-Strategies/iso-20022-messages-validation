@@ -37,7 +37,7 @@ public partial class Trade9Validator : AbstractValidator<ITrade9>
             if ((x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeForward) || (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeNonDeliverableForward) || (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSpot))
             {
                 if (!(x?.ForeignExchangeDetails is not null))
-                    Fail("ForeignExchangeDetails", "must be present");
+                    Fail("ForeignExchangeDetails", "must be present when (ForeignExchangeTradeProduct equals FORW or ForeignExchangeTradeProduct equals NDFO or ForeignExchangeTradeProduct equals SPOT)");
             }
         });
 
@@ -51,7 +51,7 @@ public partial class Trade9Validator : AbstractValidator<ITrade9>
             if (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSWAP)
             {
                 if (!((x?.SwapLeg?.Any() ?? false)))
-                    Fail("SwapLeg", "must be present");
+                    Fail("SwapLeg", "must be present when ForeignExchangeTradeProduct equals SWAP");
             }
         });
 
@@ -65,7 +65,7 @@ public partial class Trade9Validator : AbstractValidator<ITrade9>
             if (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSWAP)
             {
                 if (!((x?.SwapLeg?.Any() ?? false)))
-                    Fail("SwapLeg", "must be present");
+                    Fail("SwapLeg", "must be present when ForeignExchangeTradeProduct equals SWAP");
             }
         });
 

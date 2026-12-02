@@ -30,7 +30,7 @@ public partial class CommunicationChannel1Validator : AbstractValidator<ICommuni
             if (RuleOps.InList((x?.DeliverToPartyType as BeneficialStrategies.Iso20022.Choices.PartyType1Choice.ICode)?.Value, CodeLists.ValidationRuleSpecifiedAddress1Code))
             {
                 if (!(x?.DeliverToAddress is not null))
-                    Fail("DeliverToAddress", "must be present");
+                    Fail("DeliverToAddress", "must be present when DeliverToPartyType.Code is in ValidationRuleSpecifiedAddress1Code");
             }
         });
 

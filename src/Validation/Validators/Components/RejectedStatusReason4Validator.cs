@@ -24,7 +24,7 @@ public partial class RejectedStatusReason4Validator : AbstractValidator<IRejecte
             if (x?.Structured == RejectedStatusReason4Code.Other)
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

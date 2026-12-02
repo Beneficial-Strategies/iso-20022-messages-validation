@@ -49,7 +49,7 @@ public partial class PriceReportV05Validator : AbstractValidator<IPriceReportV05
             if (x?.Function == PriceReportFunction1Code.NewPriceReport)
             {
                 if (!(!(x?.CancellationIdentification is not null)))
-                    Fail("CancellationIdentification", "must not be present");
+                    Fail("CancellationIdentification", "must not be present when Function equals NewPriceReport");
             }
         });
 

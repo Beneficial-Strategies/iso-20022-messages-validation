@@ -36,9 +36,9 @@ public partial class SettlementInstruction7Validator : AbstractValidator<ISettle
             if (x?.ThirdReimbursementAgent is not null)
             {
                 if (!(x?.InstructingReimbursementAgent is not null))
-                    Fail("InstructingReimbursementAgent", "must be present");
+                    Fail("InstructingReimbursementAgent", "must be present when ThirdReimbursementAgent is present");
                 if (!(x?.InstructedReimbursementAgent is not null))
-                    Fail("InstructedReimbursementAgent", "must be present");
+                    Fail("InstructedReimbursementAgent", "must be present when ThirdReimbursementAgent is present");
             }
         });
 
@@ -51,13 +51,13 @@ public partial class SettlementInstruction7Validator : AbstractValidator<ISettle
             if ((x?.SettlementMethod == SettlementMethod1Code.InstructingAgent) || (x?.SettlementMethod == SettlementMethod1Code.InstructedAgent))
             {
                 if (!(!(x?.ClearingSystem is not null)))
-                    Fail("ClearingSystem", "must not be present");
+                    Fail("ClearingSystem", "must not be present when (SettlementMethod equals InstructingAgent or SettlementMethod equals InstructedAgent)");
                 if (!(!(x?.InstructingReimbursementAgent is not null)))
-                    Fail("InstructingReimbursementAgent", "must not be present");
+                    Fail("InstructingReimbursementAgent", "must not be present when (SettlementMethod equals InstructingAgent or SettlementMethod equals InstructedAgent)");
                 if (!(!(x?.InstructedReimbursementAgent is not null)))
-                    Fail("InstructedReimbursementAgent", "must not be present");
+                    Fail("InstructedReimbursementAgent", "must not be present when (SettlementMethod equals InstructingAgent or SettlementMethod equals InstructedAgent)");
                 if (!(!(x?.ThirdReimbursementAgent is not null)))
-                    Fail("ThirdReimbursementAgent", "must not be present");
+                    Fail("ThirdReimbursementAgent", "must not be present when (SettlementMethod equals InstructingAgent or SettlementMethod equals InstructedAgent)");
             }
         });
 
@@ -70,9 +70,9 @@ public partial class SettlementInstruction7Validator : AbstractValidator<ISettle
             if (x?.SettlementMethod == SettlementMethod1Code.CoverMethod)
             {
                 if (!(!(x?.SettlementAccount is not null)))
-                    Fail("SettlementAccount", "must not be present");
+                    Fail("SettlementAccount", "must not be present when SettlementMethod equals CoverMethod");
                 if (!(!(x?.ClearingSystem is not null)))
-                    Fail("ClearingSystem", "must not be present");
+                    Fail("ClearingSystem", "must not be present when SettlementMethod equals CoverMethod");
             }
         });
 
@@ -85,7 +85,7 @@ public partial class SettlementInstruction7Validator : AbstractValidator<ISettle
             if (x?.SettlementMethod == SettlementMethod1Code.CoverMethod)
             {
                 if (!((x?.InstructingReimbursementAgent is not null) || (x?.InstructedReimbursementAgent is not null)))
-                    Fail("InstructingReimbursementAgent", "one of these must hold: InstructingReimbursementAgent is present or InstructedReimbursementAgent is present");
+                    Fail("InstructingReimbursementAgent", "one of these must hold: InstructingReimbursementAgent is present or InstructedReimbursementAgent is present when SettlementMethod equals CoverMethod");
             }
         });
 
@@ -98,13 +98,13 @@ public partial class SettlementInstruction7Validator : AbstractValidator<ISettle
             if (x?.SettlementMethod == SettlementMethod1Code.ClearingSystem)
             {
                 if (!(!(x?.SettlementAccount is not null)))
-                    Fail("SettlementAccount", "must not be present");
+                    Fail("SettlementAccount", "must not be present when SettlementMethod equals ClearingSystem");
                 if (!(!(x?.InstructingReimbursementAgent is not null)))
-                    Fail("InstructingReimbursementAgent", "must not be present");
+                    Fail("InstructingReimbursementAgent", "must not be present when SettlementMethod equals ClearingSystem");
                 if (!(!(x?.InstructedReimbursementAgent is not null)))
-                    Fail("InstructedReimbursementAgent", "must not be present");
+                    Fail("InstructedReimbursementAgent", "must not be present when SettlementMethod equals ClearingSystem");
                 if (!(!(x?.ThirdReimbursementAgent is not null)))
-                    Fail("ThirdReimbursementAgent", "must not be present");
+                    Fail("ThirdReimbursementAgent", "must not be present when SettlementMethod equals ClearingSystem");
             }
         });
 
@@ -117,7 +117,7 @@ public partial class SettlementInstruction7Validator : AbstractValidator<ISettle
             if (!(x?.InstructingReimbursementAgent is not null))
             {
                 if (!(!(x?.InstructingReimbursementAgentAccount is not null)))
-                    Fail("InstructingReimbursementAgentAccount", "must not be present");
+                    Fail("InstructingReimbursementAgentAccount", "must not be present when InstructingReimbursementAgent is absent");
             }
         });
 
@@ -130,7 +130,7 @@ public partial class SettlementInstruction7Validator : AbstractValidator<ISettle
             if (!(x?.InstructedReimbursementAgent is not null))
             {
                 if (!(!(x?.InstructedReimbursementAgentAccount is not null)))
-                    Fail("InstructedReimbursementAgentAccount", "must not be present");
+                    Fail("InstructedReimbursementAgentAccount", "must not be present when InstructedReimbursementAgent is absent");
             }
         });
 
@@ -143,7 +143,7 @@ public partial class SettlementInstruction7Validator : AbstractValidator<ISettle
             if (!(x?.ThirdReimbursementAgent is not null))
             {
                 if (!(!(x?.ThirdReimbursementAgentAccount is not null)))
-                    Fail("ThirdReimbursementAgentAccount", "must not be present");
+                    Fail("ThirdReimbursementAgentAccount", "must not be present when ThirdReimbursementAgent is absent");
             }
         });
 

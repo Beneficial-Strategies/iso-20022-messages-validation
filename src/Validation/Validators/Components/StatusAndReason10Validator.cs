@@ -39,7 +39,7 @@ public partial class StatusAndReason10Validator : AbstractValidator<IStatusAndRe
             if ((x?.AffirmationStatus as BeneficialStrategies.Iso20022.Choices.AffirmationStatus7Choice.ICode)?.Value == AffirmationStatus1Code.Unaffirmed)
             {
                 if (!(x?.UnaffirmedReason is not null))
-                    Fail("UnaffirmedReason", "must be present");
+                    Fail("UnaffirmedReason", "must be present when AffirmationStatus.Code equals Unaffirmed");
             }
         });
 

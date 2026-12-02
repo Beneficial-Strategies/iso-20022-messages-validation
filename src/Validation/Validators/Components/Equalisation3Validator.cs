@@ -37,7 +37,7 @@ public partial class Equalisation3Validator : AbstractValidator<IEqualisation3>
                     foreach (var i3 in i2?.RelatedSubscription ?? [])
                     {
                         if (!(!(i3?.DepreciationDepositPerUnit is not null)))
-                            Fail("EqualisationMethodologyType[" + r2 + "].RelatedSubscription[" + r3 + "].DepreciationDepositPerUnit", "must not be present");
+                            Fail("EqualisationMethodologyType[" + r2 + "].RelatedSubscription[" + r3 + "].DepreciationDepositPerUnit", "must not be present when EqualisationMethodologyType[*].EqualisationMethodologyTypeCode equals ContingentLiquidation");
                         r3++;
                     }
                     r2++;
@@ -60,7 +60,7 @@ public partial class Equalisation3Validator : AbstractValidator<IEqualisation3>
                     foreach (var i3 in i2?.RelatedSubscription ?? [])
                     {
                         if (!(!(i3?.ContingentLiquidationPerUnit is not null)))
-                            Fail("EqualisationMethodologyType[" + r2 + "].RelatedSubscription[" + r3 + "].ContingentLiquidationPerUnit", "must not be present");
+                            Fail("EqualisationMethodologyType[" + r2 + "].RelatedSubscription[" + r3 + "].ContingentLiquidationPerUnit", "must not be present when EqualisationMethodologyType[*].EqualisationMethodologyTypeCode equals DepreciationDeposit");
                         r3++;
                     }
                     r2++;

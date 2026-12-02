@@ -53,7 +53,7 @@ public partial class Debt5Validator : AbstractValidator<IDebt5>
             if (x?.PutableIndicator is not null)
             {
                 if (!(x?.PutableDate is not null))
-                    Fail("PutableDate", "must be present");
+                    Fail("PutableDate", "must be present when PutableIndicator is present");
             }
         });
 
@@ -67,7 +67,7 @@ public partial class Debt5Validator : AbstractValidator<IDebt5>
             if (x?.CallableIndicator is not null)
             {
                 if (!(x?.NextCallableDate is not null))
-                    Fail("NextCallableDate", "must be present");
+                    Fail("NextCallableDate", "must be present when CallableIndicator is present");
             }
         });
 

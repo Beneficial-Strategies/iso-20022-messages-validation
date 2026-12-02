@@ -75,7 +75,7 @@ public partial class MeetingNotificationV10Validator : AbstractValidator<IMeetin
             if (x?.NotificationGeneralInformation?.NotificationType == NotificationType3Code.Replacement)
             {
                 if (!(x?.NotificationUpdate?.PreviousNotificationIdentification is not null))
-                    Fail("NotificationUpdate.PreviousNotificationIdentification", "must be present");
+                    Fail("NotificationUpdate.PreviousNotificationIdentification", "must be present when NotificationGeneralInformation.NotificationType equals Replacement");
             }
         });
 
@@ -97,7 +97,7 @@ public partial class MeetingNotificationV10Validator : AbstractValidator<IMeetin
             if ((x?.Vote?.VoteMethods?.VoteThroughNetwork as BeneficialStrategies.Iso20022.Choices.VoteThroughNetwork1Choice.IVoteChannel)?.Value == VoteChannel1Code.VoteAsPerIntermediaryInformation)
             {
                 if (!(((x?.AdditionalInformation?.ProcessingTextForNextIntermediary ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.AdditionalInformation?.ProcessingTextForNextIntermediary?.Any() ?? false))))
-                    Fail("AdditionalInformation.ProcessingTextForNextIntermediary[*]", "must be present");
+                    Fail("AdditionalInformation.ProcessingTextForNextIntermediary[*]", "must be present when Vote.VoteMethods.VoteThroughNetwork.VoteChannel equals VoteAsPerIntermediaryInformation");
             }
         });
 

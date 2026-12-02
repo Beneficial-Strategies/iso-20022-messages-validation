@@ -48,16 +48,16 @@ public partial class LineItem12Validator : AbstractValidator<ILineItem12>
             if (((x?.Adjustment?.Any() ?? false)) || (x?.FreightCharges is not null) || ((x?.Tax?.Any() ?? false)))
             {
                 if (!((x?.CommercialLineItems ?? []).All(i1 => (i1?.Adjustment ?? []).All(i2 => !(i2 is not null)))))
-                    Fail("CommercialLineItems[*].Adjustment", "must not be present");
+                    Fail("CommercialLineItems[*].Adjustment", "must not be present when (Adjustment is present or FreightCharges is present or Tax is present)");
                 var r2 = 0;
                 foreach (var i3 in x?.CommercialLineItems ?? [])
                 {
                     if (!(!(i3?.FreightCharges is not null)))
-                        Fail("CommercialLineItems[" + r2 + "].FreightCharges", "must not be present");
+                        Fail("CommercialLineItems[" + r2 + "].FreightCharges", "must not be present when (Adjustment is present or FreightCharges is present or Tax is present)");
                     r2++;
                 }
                 if (!((x?.CommercialLineItems ?? []).All(i4 => (i4?.Tax ?? []).All(i5 => !(i5 is not null)))))
-                    Fail("CommercialLineItems[*].Tax", "must not be present");
+                    Fail("CommercialLineItems[*].Tax", "must not be present when (Adjustment is present or FreightCharges is present or Tax is present)");
             }
         });
 

@@ -24,7 +24,7 @@ public partial class FundOrderType1Validator : AbstractValidator<IFundOrderType1
             if (x?.Structured == FundOrderType2Code.Other)
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

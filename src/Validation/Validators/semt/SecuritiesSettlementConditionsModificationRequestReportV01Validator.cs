@@ -40,7 +40,7 @@ public partial class SecuritiesSettlementConditionsModificationRequestReportV01V
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!((x?.Modifications?.Any() ?? false)))
-                    Fail("Modifications", "must be present");
+                    Fail("Modifications", "must be present when ReportGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -54,7 +54,7 @@ public partial class SecuritiesSettlementConditionsModificationRequestReportV01V
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.Modifications ?? []).All(i1 => !(i1 is not null))))
-                    Fail("Modifications", "must not be present");
+                    Fail("Modifications", "must not be present when ReportGeneralDetails.ActivityIndicator equals false");
             }
         });
 

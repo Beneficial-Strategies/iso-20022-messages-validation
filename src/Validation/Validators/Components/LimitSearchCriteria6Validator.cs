@@ -44,7 +44,7 @@ public partial class LimitSearchCriteria6Validator : AbstractValidator<ILimitSea
             if ((x?.CurrentLimitType?.Skip(0).FirstOrDefault() is not null) && ((x?.CurrentLimitType ?? []).All(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.Multilateral)))
             {
                 if (!(!(x?.BilateralLimitCounterpartyIdentification?.Skip(0).FirstOrDefault() is not null)))
-                    Fail("BilateralLimitCounterpartyIdentification[0]", "must not be present");
+                    Fail("BilateralLimitCounterpartyIdentification[0]", "must not be present when CurrentLimitType[0] is present and CurrentLimitType[*].Code equals Multilateral");
             }
         });
 
@@ -57,7 +57,7 @@ public partial class LimitSearchCriteria6Validator : AbstractValidator<ILimitSea
             if ((x?.DefaultLimitType?.Skip(0).FirstOrDefault() is not null) && ((x?.DefaultLimitType ?? []).All(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.Multilateral)))
             {
                 if (!(!(x?.BilateralLimitCounterpartyIdentification?.Skip(0).FirstOrDefault() is not null)))
-                    Fail("BilateralLimitCounterpartyIdentification[0]", "must not be present");
+                    Fail("BilateralLimitCounterpartyIdentification[0]", "must not be present when DefaultLimitType[0] is present and DefaultLimitType[*].Code equals Multilateral");
             }
         });
 

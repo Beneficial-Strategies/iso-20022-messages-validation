@@ -44,7 +44,7 @@ public partial class FIToFICustomerCreditTransferV01Validator : AbstractValidato
                 foreach (var i1 in x?.CreditTransferTransactionInformation ?? [])
                 {
                     if (!(!(i1?.InstructedAgent is not null)))
-                        Fail("CreditTransferTransactionInformation[" + r2 + "].InstructedAgent", "must not be present");
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].InstructedAgent", "must not be present when GroupHeader.InstructedAgent is present");
                     r2++;
                 }
             }
@@ -63,7 +63,7 @@ public partial class FIToFICustomerCreditTransferV01Validator : AbstractValidato
                 foreach (var i1 in x?.CreditTransferTransactionInformation ?? [])
                 {
                     if (!(!(i1?.InstructingAgent is not null)))
-                        Fail("CreditTransferTransactionInformation[" + r2 + "].InstructingAgent", "must not be present");
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].InstructingAgent", "must not be present when GroupHeader.InstructingAgent is present");
                     r2++;
                 }
             }
@@ -79,7 +79,7 @@ public partial class FIToFICustomerCreditTransferV01Validator : AbstractValidato
             if (x?.GroupHeader?.TotalInterbankSettlementAmount is not null)
             {
                 if (!(RuleOps.AllSame(new object?[] { x?.GroupHeader?.TotalInterbankSettlementAmount?.Currency }.Concat((x?.CreditTransferTransactionInformation ?? []).Select(i2 => i2?.InterbankSettlementAmount).Select(v => (object?)v?.Currency)))))
-                    Fail("GroupHeader.TotalInterbankSettlementAmount.Currency", "GroupHeader.TotalInterbankSettlementAmount.@Currency is one value in all items (with /CreditTransferTransactionInformation[*]/InterbankSettlementAmount/@Currency)");
+                    Fail("GroupHeader.TotalInterbankSettlementAmount.Currency", "GroupHeader.TotalInterbankSettlementAmount.@Currency is one value in all items (with /CreditTransferTransactionInformation[*]/InterbankSettlementAmount/@Currency) when GroupHeader.TotalInterbankSettlementAmount is present");
             }
         });
 
@@ -93,7 +93,7 @@ public partial class FIToFICustomerCreditTransferV01Validator : AbstractValidato
             if (x?.GroupHeader?.TotalInterbankSettlementAmount is not null)
             {
                 if (!(RuleOps.Number(x?.GroupHeader?.TotalInterbankSettlementAmount) == (x?.CreditTransferTransactionInformation ?? []).Sum(t => (decimal?)t?.InterbankSettlementAmount?.Amount)))
-                    Fail("GroupHeader.TotalInterbankSettlementAmount", "must equal the sum of CreditTransferTransactionInformation.InterbankSettlementAmount");
+                    Fail("GroupHeader.TotalInterbankSettlementAmount", "must equal the sum of CreditTransferTransactionInformation.InterbankSettlementAmount when GroupHeader.TotalInterbankSettlementAmount is present");
             }
         });
 
@@ -110,7 +110,7 @@ public partial class FIToFICustomerCreditTransferV01Validator : AbstractValidato
                 foreach (var i1 in x?.CreditTransferTransactionInformation ?? [])
                 {
                     if (!(!(i1?.InterbankSettlementDate is not null)))
-                        Fail("CreditTransferTransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present");
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present when GroupHeader.InterbankSettlementDate is present");
                     r2++;
                 }
             }
@@ -122,7 +122,7 @@ public partial class FIToFICustomerCreditTransferV01Validator : AbstractValidato
                 {
                     found3++;
                     if (!(i2?.InterbankSettlementDate is not null))
-                        Fail("CreditTransferTransactionInformation[" + r4 + "].InterbankSettlementDate", "must be present");
+                        Fail("CreditTransferTransactionInformation[" + r4 + "].InterbankSettlementDate", "must be present when GroupHeader.InterbankSettlementDate is absent");
                     r4++;
                 }
                 if (found3 == 0)
@@ -143,7 +143,7 @@ public partial class FIToFICustomerCreditTransferV01Validator : AbstractValidato
                 foreach (var i1 in x?.CreditTransferTransactionInformation ?? [])
                 {
                     if (!(!(i1?.PaymentTypeInformation is not null)))
-                        Fail("CreditTransferTransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present");
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present when GroupHeader.PaymentTypeInformation is present");
                     r2++;
                 }
             }

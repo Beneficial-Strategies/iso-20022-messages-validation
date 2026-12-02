@@ -23,7 +23,7 @@ public partial class References30Validator : AbstractValidator<IReferences30>
             if ((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.ProcessorTransactionIdentification is not null)) && (!(x?.PoolIdentification is not null)))
             {
                 if (!((x?.CommonIdentification is not null) || (x?.TradeIdentification is not null)))
-                    Fail("CommonIdentification", "one of these must hold: CommonIdentification is present or TradeIdentification is present");
+                    Fail("CommonIdentification", "one of these must hold: CommonIdentification is present or TradeIdentification is present when AccountOwnerTransactionIdentification is absent and AccountServicerTransactionIdentification is absent and MarketInfrastructureTransactionIdentification is absent and ProcessorTransactionIdentification is absent and PoolIdentification is absent");
             }
         });
 

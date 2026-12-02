@@ -40,7 +40,7 @@ public partial class SubscriptionBulkOrder2Validator : AbstractValidator<ISubscr
                 ctx.Report("SettlementCurrency2Rule", "SubscriptionBulkOrder2: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrency2Rule).", property, expected);
             if (x?.BulkCashSettlementDetails is not null)
             {
-                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].GrossAmount.Currency", (object?)(new object?[] { i1?.GrossAmount?.Currency }.FirstOrDefault()), n)).Concat((x?.IndividualOrderDetails ?? []).Select((i2, n) => ("IndividualOrderDetails[" + n + "].NetAmount.Currency", (object?)(new object?[] { i2?.NetAmount?.Currency }.FirstOrDefault()), n)))))
+                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].GrossAmount.Currency", (object?)(new object?[] { i1?.GrossAmount?.Currency }.FirstOrDefault()), n)).Concat((x?.IndividualOrderDetails ?? []).Select((i2, n) => ("IndividualOrderDetails[" + n + "].NetAmount.Currency", (object?)(new object?[] { i2?.NetAmount?.Currency }.FirstOrDefault()), n))), ctx.Iso(), "SettlementCurrency2Rule", "IndividualOrderDetails"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });
@@ -55,7 +55,7 @@ public partial class SubscriptionBulkOrder2Validator : AbstractValidator<ISubscr
             if ((x?.IndividualOrderDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
             {
                 if (!(!(x?.BulkCashSettlementDetails is not null)))
-                    Fail("BulkCashSettlementDetails", "must not be present");
+                    Fail("BulkCashSettlementDetails", "must not be present when IndividualOrderDetails.CashSettlementDetails is present");
             }
         });
 

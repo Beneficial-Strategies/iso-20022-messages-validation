@@ -30,7 +30,7 @@ public partial class InvestmentAccount42Validator : AbstractValidator<IInvestmen
             if (!(x?.AccountIdentification is not null))
             {
                 if (!(x?.OwnerIdentification is not null))
-                    Fail("OwnerIdentification", "must be present");
+                    Fail("OwnerIdentification", "must be present when AccountIdentification is absent");
             }
         });
 
@@ -43,7 +43,7 @@ public partial class InvestmentAccount42Validator : AbstractValidator<IInvestmen
             if (!(x?.OwnerIdentification is not null))
             {
                 if (!(x?.AccountIdentification is not null))
-                    Fail("AccountIdentification", "must be present");
+                    Fail("AccountIdentification", "must be present when OwnerIdentification is absent");
             }
         });
 

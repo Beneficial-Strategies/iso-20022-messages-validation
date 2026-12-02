@@ -24,7 +24,7 @@ public partial class TradeQueryExecutionFrequency3Validator : AbstractValidator<
             if (x?.FrequencyType == Frequency14Code.Adhoc)
             {
                 if (!((x?.DeliveryDay?.Any() ?? false)))
-                    Fail("DeliveryDay", "must be present");
+                    Fail("DeliveryDay", "must be present when FrequencyType equals ADHO");
             }
         });
 
@@ -38,7 +38,7 @@ public partial class TradeQueryExecutionFrequency3Validator : AbstractValidator<
             if (x?.FrequencyType == Frequency14Code.Weekly)
             {
                 if (!((x?.DeliveryDay ?? []).Count(v => (object?)v is not null) == 1))
-                    Fail("DeliveryDay", "DeliveryDay occurs 1 time(s)");
+                    Fail("DeliveryDay", "DeliveryDay occurs 1 time(s) when FrequencyType equals WEEK");
             }
         });
 
@@ -52,7 +52,7 @@ public partial class TradeQueryExecutionFrequency3Validator : AbstractValidator<
             if (x?.FrequencyType == Frequency14Code.Monthly)
             {
                 if (!((x?.DayOfMonth ?? []).Count(v => (object?)v is not null) == 1))
-                    Fail("DayOfMonth", "DayOfMonth occurs 1 time(s)");
+                    Fail("DayOfMonth", "DayOfMonth occurs 1 time(s) when FrequencyType equals MNTH");
             }
         });
 

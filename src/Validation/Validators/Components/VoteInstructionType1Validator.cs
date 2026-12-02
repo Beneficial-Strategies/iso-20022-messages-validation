@@ -28,7 +28,7 @@ public partial class VoteInstructionType1Validator : AbstractValidator<IVoteInst
             if (x?.AdditionalInformation is not null)
             {
                 if (!((x?.VoteInstructionTypeCode as BeneficialStrategies.Iso20022.Choices.VoteInstructionType1Choice.IProprietary)?.Identification is not null))
-                    Fail("VoteInstructionTypeCode.Proprietary.Identification", "must be present");
+                    Fail("VoteInstructionTypeCode.Proprietary.Identification", "must be present when AdditionalInformation is present");
             }
         });
 

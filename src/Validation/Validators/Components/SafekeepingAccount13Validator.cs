@@ -41,7 +41,7 @@ public partial class SafekeepingAccount13Validator : AbstractValidator<ISafekeep
                 foreach (var i1 in x?.InstructedBalance ?? [])
                 {
                     if (!(!((i1?.Balance as BeneficialStrategies.Iso20022.Choices.UnitOrFaceAmountOrCode2Choice.ICode) is not null)))
-                        Fail("InstructedBalance[" + r2 + "].Balance.Code", "must not be present");
+                        Fail("InstructedBalance[" + r2 + "].Balance.Code", "must not be present when SubAccountIdentification is present");
                     r2++;
                 }
             }

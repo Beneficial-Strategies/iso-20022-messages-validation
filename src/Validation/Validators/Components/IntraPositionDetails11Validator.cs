@@ -59,7 +59,7 @@ public partial class IntraPositionDetails11Validator : AbstractValidator<IIntraP
             if (((x?.BalanceFrom as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType2Choice.ICode) is not null) && ((x?.BalanceTo as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType2Choice.ICode) is not null))
             {
                 if (!((x?.BalanceFrom as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType2Choice.ICode)?.Value != (x?.BalanceTo as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType2Choice.ICode)?.Value))
-                    Fail("BalanceFrom.Code", "must differ from BalanceTo.Code");
+                    Fail("BalanceFrom.Code", "must differ from BalanceTo.Code when BalanceFrom.Code is present and BalanceTo.Code is present");
             }
         });
 

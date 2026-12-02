@@ -35,7 +35,7 @@ public partial class Meeting4Validator : AbstractValidator<IMeeting4>
             if ((x?.DateAndTime as BeneficialStrategies.Iso20022.Choices.DateFormat29Choice.IDateCode)?.Value == DateType1Code.Unknown)
             {
                 if (!(!(x?.DateStatus is not null)))
-                    Fail("DateStatus", "must not be present");
+                    Fail("DateStatus", "must not be present when DateAndTime.DateCode equals Unknown");
             }
         });
 

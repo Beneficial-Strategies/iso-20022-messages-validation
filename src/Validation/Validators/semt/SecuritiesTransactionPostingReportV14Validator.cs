@@ -55,9 +55,9 @@ public partial class SecuritiesTransactionPostingReportV14Validator : AbstractVa
             if ((RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "false")) && (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")))
             {
                 if (!((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))))
-                    Fail("SubAccountDetails[*]", "must not be present");
+                    Fail("SubAccountDetails[*]", "must not be present when StatementGeneralDetails.SubAccountIndicator equals false and StatementGeneralDetails.ActivityIndicator equals true");
                 if (!(((x?.FinancialInstrumentDetails ?? []).All(i2 => i2 is not null)) && ((x?.FinancialInstrumentDetails?.Any() ?? false))))
-                    Fail("FinancialInstrumentDetails[*]", "must be present");
+                    Fail("FinancialInstrumentDetails[*]", "must be present when StatementGeneralDetails.SubAccountIndicator equals false and StatementGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -70,9 +70,9 @@ public partial class SecuritiesTransactionPostingReportV14Validator : AbstractVa
             if ((RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "true")) && (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")))
             {
                 if (!(((x?.SubAccountDetails ?? []).All(i1 => i1 is not null)) && ((x?.SubAccountDetails?.Any() ?? false))))
-                    Fail("SubAccountDetails[*]", "must be present");
+                    Fail("SubAccountDetails[*]", "must be present when StatementGeneralDetails.SubAccountIndicator equals true and StatementGeneralDetails.ActivityIndicator equals true");
                 if (!((x?.FinancialInstrumentDetails ?? []).All(i2 => !(i2 is not null))))
-                    Fail("FinancialInstrumentDetails[*]", "must not be present");
+                    Fail("FinancialInstrumentDetails[*]", "must not be present when StatementGeneralDetails.SubAccountIndicator equals true and StatementGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -85,9 +85,9 @@ public partial class SecuritiesTransactionPostingReportV14Validator : AbstractVa
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))))
-                    Fail("SubAccountDetails[*]", "must not be present");
+                    Fail("SubAccountDetails[*]", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
                 if (!((x?.FinancialInstrumentDetails ?? []).All(i2 => !(i2 is not null))))
-                    Fail("FinancialInstrumentDetails[*]", "must not be present");
+                    Fail("FinancialInstrumentDetails[*]", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
             }
         });
 
@@ -103,7 +103,7 @@ public partial class SecuritiesTransactionPostingReportV14Validator : AbstractVa
             if (x?.SafekeepingAccount is not null)
             {
                 if (!(!(x?.BlockChainAddressOrWallet is not null)))
-                    Fail("BlockChainAddressOrWallet", "must not be present");
+                    Fail("BlockChainAddressOrWallet", "must not be present when SafekeepingAccount is present");
             }
         });
 
@@ -116,7 +116,7 @@ public partial class SecuritiesTransactionPostingReportV14Validator : AbstractVa
             if (x?.BlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.SafekeepingAccount is not null)))
-                    Fail("SafekeepingAccount", "must not be present");
+                    Fail("SafekeepingAccount", "must not be present when BlockChainAddressOrWallet is present");
             }
         });
 

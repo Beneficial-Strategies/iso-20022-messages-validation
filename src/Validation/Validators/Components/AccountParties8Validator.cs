@@ -47,7 +47,7 @@ public partial class AccountParties8Validator : AbstractValidator<IAccountPartie
                     foreach (var i2 in (i1?.Party as BeneficialStrategies.Iso20022.Choices.Party15Choice.IOrganisation)?.ModifiedPostalAddress ?? [])
                     {
                         if (!(RuleOps.IsText(i2?.PostalAddress?.RegistrationAddressIndicator, "false")))
-                            Fail("SecondaryOwner[" + r2 + "].Party.Organisation.ModifiedPostalAddress[" + r3 + "].PostalAddress.RegistrationAddressIndicator", "must equal false");
+                            Fail("SecondaryOwner[" + r2 + "].Party.Organisation.ModifiedPostalAddress[" + r3 + "].PostalAddress.RegistrationAddressIndicator", "must equal false when SecondaryOwner is present");
                         r3++;
                     }
                     r2++;
@@ -59,7 +59,7 @@ public partial class AccountParties8Validator : AbstractValidator<IAccountPartie
                     foreach (var i4 in (i3?.Party as BeneficialStrategies.Iso20022.Choices.Party15Choice.IIndividualPerson)?.ModifiedPostalAddress ?? [])
                     {
                         if (!(RuleOps.IsText(i4?.PostalAddress?.RegistrationAddressIndicator, "false")))
-                            Fail("SecondaryOwner[" + r5 + "].Party.IndividualPerson.ModifiedPostalAddress[" + r6 + "].PostalAddress.RegistrationAddressIndicator", "must equal false");
+                            Fail("SecondaryOwner[" + r5 + "].Party.IndividualPerson.ModifiedPostalAddress[" + r6 + "].PostalAddress.RegistrationAddressIndicator", "must equal false when SecondaryOwner is present");
                         r6++;
                     }
                     r5++;

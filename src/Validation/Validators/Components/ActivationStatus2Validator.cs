@@ -38,7 +38,7 @@ public partial class ActivationStatus2Validator : AbstractValidator<IActivationS
             if ((x?.Status as BeneficialStrategies.Iso20022.Choices.ServiceStatus1Choice.ICode)?.Value == ServiceRequestStatus1Code.Accepted)
             {
                 if (!(x?.OriginalActivationReference is not null))
-                    Fail("OriginalActivationReference", "must be present");
+                    Fail("OriginalActivationReference", "must be present when Status.Code equals Accepted");
             }
         });
 

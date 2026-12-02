@@ -40,7 +40,7 @@ public partial class ProcessingCharacteristics11Validator : AbstractValidator<IP
             if (x?.DealingCutOffTimeFrame is not null)
             {
                 if (!((x?.DealingCutOffTimeFrame?.OtherTimeFrameDescription is not null) || (x?.DealingCutOffTimeFrame?.TradeMinus is not null) || (x?.DealingCutOffTimeFrame?.ReferToOrderDesk is not null)))
-                    Fail("DealingCutOffTimeFrame.OtherTimeFrameDescription", "one of these must hold: DealingCutOffTimeFrame.OtherTimeFrameDescription is present or DealingCutOffTimeFrame.TradeMinus is present or DealingCutOffTimeFrame.ReferToOrderDesk is present");
+                    Fail("DealingCutOffTimeFrame.OtherTimeFrameDescription", "one of these must hold: DealingCutOffTimeFrame.OtherTimeFrameDescription is present or DealingCutOffTimeFrame.TradeMinus is present or DealingCutOffTimeFrame.ReferToOrderDesk is present when DealingCutOffTimeFrame is present");
             }
         });
 

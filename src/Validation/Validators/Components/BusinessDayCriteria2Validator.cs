@@ -29,7 +29,7 @@ public partial class BusinessDayCriteria2Validator : AbstractValidator<IBusiness
             if (!(x?.ReturnCriteria is not null))
             {
                 if (!(x?.SearchCriteria?.Skip(0).FirstOrDefault() is not null))
-                    Fail("SearchCriteria[0]", "must be present");
+                    Fail("SearchCriteria[0]", "must be present when ReturnCriteria is absent");
             }
         });
 

@@ -38,7 +38,7 @@ public partial class OrderConfirmationDetails1Validator : AbstractValidator<IOrd
             if ((x?.RelatedPartyDetails?.Any() ?? false))
             {
                 if (!((x?.BulkExecutionDetails?.IndividualExecutionDetails ?? []).All(i1 => (i1?.RelatedPartyDetails ?? []).All(i2 => !(i2 is not null)))))
-                    Fail("BulkExecutionDetails.IndividualExecutionDetails[*].RelatedPartyDetails[*]", "must not be present");
+                    Fail("BulkExecutionDetails.IndividualExecutionDetails[*].RelatedPartyDetails[*]", "must not be present when RelatedPartyDetails is present");
             }
         });
 

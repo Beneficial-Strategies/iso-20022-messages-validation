@@ -41,7 +41,7 @@ public partial class UnitPrice15Validator : AbstractValidator<IUnitPrice15>
             if (x?.Type != TypeOfPrice9Code.NonAdjustedUnpublished)
             {
                 if (!(!(x?.CalculationBasis is not null)))
-                    Fail("CalculationBasis", "must not be present");
+                    Fail("CalculationBasis", "must not be present when Type differs from NAUP");
             }
         });
 

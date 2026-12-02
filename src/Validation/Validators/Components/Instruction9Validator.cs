@@ -41,7 +41,7 @@ public partial class Instruction9Validator : AbstractValidator<IInstruction9>
             if (((x?.MeetingAttendee ?? []).All(i1 => i1 is not null)) && ((x?.MeetingAttendee?.Any() ?? false)))
             {
                 if (!((x?.SpecificInstructionRequest?.ParticipationMethod as BeneficialStrategies.Iso20022.Choices.ParticipationMethod3Choice.ICode)?.Value == VotingParticipationMethod3Code.InPerson))
-                    Fail("SpecificInstructionRequest.ParticipationMethod.Code", "must equal InPerson");
+                    Fail("SpecificInstructionRequest.ParticipationMethod.Code", "must equal InPerson when MeetingAttendee[*] is present");
             }
         });
 

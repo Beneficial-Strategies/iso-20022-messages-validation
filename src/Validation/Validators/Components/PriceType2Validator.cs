@@ -24,7 +24,7 @@ public partial class PriceType2Validator : AbstractValidator<IPriceType2>
             if (x?.Structured == TypeOfPrice6Code.Other)
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

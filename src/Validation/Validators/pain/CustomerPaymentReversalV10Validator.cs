@@ -40,7 +40,7 @@ public partial class CustomerPaymentReversalV10Validator : AbstractValidator<ICu
             if ((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true")))
             {
                 if (!((x?.OriginalPaymentInformationAndReversal ?? []).All(i1 => !(i1 is not null))))
-                    Fail("OriginalPaymentInformationAndReversal[*]", "must not be present");
+                    Fail("OriginalPaymentInformationAndReversal[*]", "must not be present when GroupHeader.GroupReversal is present and GroupHeader.GroupReversal equals true");
             }
         });
 
@@ -58,7 +58,7 @@ public partial class CustomerPaymentReversalV10Validator : AbstractValidator<ICu
                 {
                     found1++;
                     if (!(i1?.Reason is not null))
-                        Fail("OriginalGroupInformation.ReversalReasonInformation[" + r2 + "].Reason", "must be present");
+                        Fail("OriginalGroupInformation.ReversalReasonInformation[" + r2 + "].Reason", "must be present when GroupHeader.GroupReversal is present and GroupHeader.GroupReversal equals true");
                     r2++;
                 }
                 if (found1 == 0)
@@ -78,7 +78,7 @@ public partial class CustomerPaymentReversalV10Validator : AbstractValidator<ICu
             if ((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false")))
             {
                 if (!(x?.OriginalPaymentInformationAndReversal?.Skip(0).FirstOrDefault() is not null))
-                    Fail("OriginalPaymentInformationAndReversal[0]", "must be present");
+                    Fail("OriginalPaymentInformationAndReversal[0]", "must be present when GroupHeader.GroupReversal is present and GroupHeader.GroupReversal equals false");
             }
         });
 

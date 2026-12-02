@@ -35,14 +35,14 @@ public partial class IntraPositionMovements6Validator : AbstractValidator<IIntra
             if (!(x?.SafekeepingAccount is not null))
             {
                 if (!((x?.Movement?.Any() ?? false)))
-                    Fail("Movement", "must be present");
+                    Fail("Movement", "must be present when SafekeepingAccount is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.Movement ?? [])
                 {
                     found1++;
                     if (!(i1?.SafekeepingAccount is not null))
-                        Fail("Movement[" + r2 + "].SafekeepingAccount", "must be present");
+                        Fail("Movement[" + r2 + "].SafekeepingAccount", "must be present when SafekeepingAccount is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -54,7 +54,7 @@ public partial class IntraPositionMovements6Validator : AbstractValidator<IIntra
                 foreach (var i2 in x?.Movement ?? [])
                 {
                     if (!(!(i2?.SafekeepingAccount is not null)))
-                        Fail("Movement[" + r4 + "].SafekeepingAccount", "must not be present");
+                        Fail("Movement[" + r4 + "].SafekeepingAccount", "must not be present when SafekeepingAccount is present");
                     r4++;
                 }
             }
@@ -70,14 +70,14 @@ public partial class IntraPositionMovements6Validator : AbstractValidator<IIntra
             if (!(x?.AccountOwner is not null))
             {
                 if (!((x?.Movement?.Any() ?? false)))
-                    Fail("Movement", "must be present");
+                    Fail("Movement", "must be present when AccountOwner is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.Movement ?? [])
                 {
                     found1++;
                     if (!(i1?.AccountOwner is not null))
-                        Fail("Movement[" + r2 + "].AccountOwner", "must be present");
+                        Fail("Movement[" + r2 + "].AccountOwner", "must be present when AccountOwner is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -89,7 +89,7 @@ public partial class IntraPositionMovements6Validator : AbstractValidator<IIntra
                 foreach (var i2 in x?.Movement ?? [])
                 {
                     if (!(!(i2?.AccountOwner is not null)))
-                        Fail("Movement[" + r4 + "].AccountOwner", "must not be present");
+                        Fail("Movement[" + r4 + "].AccountOwner", "must not be present when AccountOwner is present");
                     r4++;
                 }
             }
@@ -105,14 +105,14 @@ public partial class IntraPositionMovements6Validator : AbstractValidator<IIntra
             if (!(x?.StatusAndReason is not null))
             {
                 if (!((x?.Movement?.Any() ?? false)))
-                    Fail("Movement", "must be present");
+                    Fail("Movement", "must be present when StatusAndReason is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.Movement ?? [])
                 {
                     found1++;
                     if (!(i1?.StatusAndReason is not null))
-                        Fail("Movement[" + r2 + "].StatusAndReason", "must be present");
+                        Fail("Movement[" + r2 + "].StatusAndReason", "must be present when StatusAndReason is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -124,7 +124,7 @@ public partial class IntraPositionMovements6Validator : AbstractValidator<IIntra
                 foreach (var i2 in x?.Movement ?? [])
                 {
                     if (!(!(i2?.StatusAndReason is not null)))
-                        Fail("Movement[" + r4 + "].StatusAndReason", "must not be present");
+                        Fail("Movement[" + r4 + "].StatusAndReason", "must not be present when StatusAndReason is present");
                     r4++;
                 }
             }

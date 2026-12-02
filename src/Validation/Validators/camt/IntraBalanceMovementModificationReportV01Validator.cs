@@ -42,7 +42,7 @@ public partial class IntraBalanceMovementModificationReportV01Validator : Abstra
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!(x?.ReportOrError is not null))
-                    Fail("ReportOrError", "must be present");
+                    Fail("ReportOrError", "must be present when ReportGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -56,7 +56,7 @@ public partial class IntraBalanceMovementModificationReportV01Validator : Abstra
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!(!(x?.ReportOrError is not null)))
-                    Fail("ReportOrError", "must not be present");
+                    Fail("ReportOrError", "must not be present when ReportGeneralDetails.ActivityIndicator equals false");
             }
         });
 
@@ -73,7 +73,7 @@ public partial class IntraBalanceMovementModificationReportV01Validator : Abstra
                 foreach (var i1 in (x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError8Choice.IModifications)?.Modification ?? [])
                 {
                     if (!(!(i1?.UnderlyingIntraBalance is not null)))
-                        Fail("ReportOrError.Modifications.Modification[" + r2 + "].UnderlyingIntraBalance", "must not be present");
+                        Fail("ReportOrError.Modifications.Modification[" + r2 + "].UnderlyingIntraBalance", "must not be present when ReportGeneralDetails.QueryType equals STTS and ReportOrError.Modifications is present");
                     r2++;
                 }
             }
@@ -94,7 +94,7 @@ public partial class IntraBalanceMovementModificationReportV01Validator : Abstra
                 {
                     found1++;
                     if (!(i1?.UnderlyingIntraBalance is not null))
-                        Fail("ReportOrError.Modifications.Modification[" + r2 + "].UnderlyingIntraBalance", "must be present");
+                        Fail("ReportOrError.Modifications.Modification[" + r2 + "].UnderlyingIntraBalance", "must be present when ReportGeneralDetails.QueryType equals FULL and ReportOrError.Modifications is present");
                     r2++;
                 }
                 if (found1 == 0)

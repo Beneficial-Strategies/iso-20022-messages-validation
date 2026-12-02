@@ -37,7 +37,7 @@ public partial class SubAccountIdentification69Validator : AbstractValidator<ISu
             if (RuleOps.IsText(x?.ActivityIndicator, "true"))
             {
                 if (!(x?.BalanceForSubAccount?.Skip(0).FirstOrDefault() is not null))
-                    Fail("BalanceForSubAccount[0]", "must be present");
+                    Fail("BalanceForSubAccount[0]", "must be present when ActivityIndicator equals true");
             }
         });
 
@@ -50,7 +50,7 @@ public partial class SubAccountIdentification69Validator : AbstractValidator<ISu
             if (RuleOps.IsText(x?.ActivityIndicator, "false"))
             {
                 if (!((x?.BalanceForSubAccount ?? []).All(i1 => !(i1 is not null))))
-                    Fail("BalanceForSubAccount[*]", "must not be present");
+                    Fail("BalanceForSubAccount[*]", "must not be present when ActivityIndicator equals false");
             }
         });
 
@@ -63,7 +63,7 @@ public partial class SubAccountIdentification69Validator : AbstractValidator<ISu
             if (x?.SafekeepingAccount is not null)
             {
                 if (!(!(x?.BlockChainAddressOrWallet is not null)))
-                    Fail("BlockChainAddressOrWallet", "must not be present");
+                    Fail("BlockChainAddressOrWallet", "must not be present when SafekeepingAccount is present");
             }
         });
 
@@ -76,7 +76,7 @@ public partial class SubAccountIdentification69Validator : AbstractValidator<ISu
             if (x?.BlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.SafekeepingAccount is not null)))
-                    Fail("SafekeepingAccount", "must not be present");
+                    Fail("SafekeepingAccount", "must not be present when BlockChainAddressOrWallet is present");
             }
         });
 

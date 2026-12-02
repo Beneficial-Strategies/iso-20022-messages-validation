@@ -24,7 +24,7 @@ public partial class TransferCancellationStatusValidator : AbstractValidator<ITr
             if (x?.Status != CancellationStatus1Code.Pending)
             {
                 if (!(!(x?.AdditionalInformation is not null)))
-                    Fail("AdditionalInformation", "must not be present");
+                    Fail("AdditionalInformation", "must not be present when Status differs from CANP");
             }
         });
 

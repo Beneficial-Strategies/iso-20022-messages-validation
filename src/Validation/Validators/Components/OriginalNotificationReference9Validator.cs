@@ -42,7 +42,7 @@ public partial class OriginalNotificationReference9Validator : AbstractValidator
                 foreach (var i1 in x?.OriginalItemAndStatus ?? [])
                 {
                     if (!(!(i1?.OriginalItemReference?.Debtor is not null)))
-                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.Debtor", "must not be present");
+                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.Debtor", "must not be present when Debtor is present");
                     r2++;
                 }
             }
@@ -60,7 +60,7 @@ public partial class OriginalNotificationReference9Validator : AbstractValidator
                 foreach (var i1 in x?.OriginalItemAndStatus ?? [])
                 {
                     if (!(!(i1?.OriginalItemReference?.DebtorAgent is not null)))
-                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.DebtorAgent", "must not be present");
+                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.DebtorAgent", "must not be present when DebtorAgent is present");
                     r2++;
                 }
             }
@@ -78,7 +78,7 @@ public partial class OriginalNotificationReference9Validator : AbstractValidator
                 foreach (var i1 in x?.OriginalItemAndStatus ?? [])
                 {
                     if (!(!(i1?.OriginalItemReference?.IntermediaryAgent is not null)))
-                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.IntermediaryAgent", "must not be present");
+                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.IntermediaryAgent", "must not be present when IntermediaryAgent is present");
                     r2++;
                 }
             }
@@ -103,7 +103,7 @@ public partial class OriginalNotificationReference9Validator : AbstractValidator
             if (x?.IntermediaryAgent is not null)
             {
                 if (!(x?.DebtorAgent is not null))
-                    Fail("DebtorAgent", "must be present");
+                    Fail("DebtorAgent", "must be present when IntermediaryAgent is present");
             }
         });
 
@@ -119,7 +119,7 @@ public partial class OriginalNotificationReference9Validator : AbstractValidator
                 foreach (var i1 in x?.OriginalItemAndStatus ?? [])
                 {
                     if (!(i1?.Amount?.Currency == x?.TotalAmount?.Currency))
-                        Fail("OriginalItemAndStatus[" + r2 + "].Amount.Currency", "must equal TotalAmount.Currency");
+                        Fail("OriginalItemAndStatus[" + r2 + "].Amount.Currency", "must equal TotalAmount.Currency when TotalAmount is present");
                     r2++;
                 }
             }
@@ -137,7 +137,7 @@ public partial class OriginalNotificationReference9Validator : AbstractValidator
                 foreach (var i1 in x?.OriginalItemAndStatus ?? [])
                 {
                     if (!(i1?.Amount?.Currency == x?.OriginalItemAndStatus?.Skip(0).FirstOrDefault()?.Amount?.Currency))
-                        Fail("OriginalItemAndStatus[" + r2 + "].Amount.Currency", "must equal OriginalItemAndStatus[0].Amount.Currency");
+                        Fail("OriginalItemAndStatus[" + r2 + "].Amount.Currency", "must equal OriginalItemAndStatus[0].Amount.Currency when Account is present");
                     r2++;
                 }
             }
@@ -158,7 +158,7 @@ public partial class OriginalNotificationReference9Validator : AbstractValidator
                 foreach (var i1 in x?.OriginalItemAndStatus ?? [])
                 {
                     if (!(!(i1?.OriginalItemReference?.Account is not null)))
-                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.Account", "must not be present");
+                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.Account", "must not be present when Account is present");
                     r2++;
                 }
             }
@@ -176,7 +176,7 @@ public partial class OriginalNotificationReference9Validator : AbstractValidator
                 foreach (var i1 in x?.OriginalItemAndStatus ?? [])
                 {
                     if (!(!(i1?.OriginalItemReference?.AccountOwner is not null)))
-                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.AccountOwner", "must not be present");
+                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.AccountOwner", "must not be present when AccountOwner is present");
                     r2++;
                 }
             }
@@ -194,7 +194,7 @@ public partial class OriginalNotificationReference9Validator : AbstractValidator
                 foreach (var i1 in x?.OriginalItemAndStatus ?? [])
                 {
                     if (!(!(i1?.OriginalItemReference?.AccountServicer is not null)))
-                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.AccountServicer", "must not be present");
+                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.AccountServicer", "must not be present when AccountServicer is present");
                     r2++;
                 }
             }
@@ -212,7 +212,7 @@ public partial class OriginalNotificationReference9Validator : AbstractValidator
                 foreach (var i1 in x?.OriginalItemAndStatus ?? [])
                 {
                     if (!(!(i1?.ExpectedValueDate is not null)))
-                        Fail("OriginalItemAndStatus[" + r2 + "].ExpectedValueDate", "must not be present");
+                        Fail("OriginalItemAndStatus[" + r2 + "].ExpectedValueDate", "must not be present when ExpectedValueDate is present");
                     r2++;
                 }
             }
@@ -227,7 +227,7 @@ public partial class OriginalNotificationReference9Validator : AbstractValidator
             if (x?.RelatedAccount is not null)
             {
                 if (!((x?.OriginalItemAndStatus ?? []).All(i1 => !(i1?.OriginalItemReference?.RelatedAccount is not null))))
-                    Fail("OriginalItemAndStatus[*].OriginalItemReference.RelatedAccount[*]", "must not be present");
+                    Fail("OriginalItemAndStatus[*].OriginalItemReference.RelatedAccount[*]", "must not be present when RelatedAccount is present");
             }
         });
 

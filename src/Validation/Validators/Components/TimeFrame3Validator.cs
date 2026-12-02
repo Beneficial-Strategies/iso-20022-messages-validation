@@ -23,7 +23,7 @@ public partial class TimeFrame3Validator : AbstractValidator<ITimeFrame3>
             if (x?.TradeMinus is not null)
             {
                 if (!(x?.NonWorkingDayAdjustment is not null))
-                    Fail("NonWorkingDayAdjustment", "must be present");
+                    Fail("NonWorkingDayAdjustment", "must be present when TradeMinus is present");
             }
         });
 
@@ -36,7 +36,7 @@ public partial class TimeFrame3Validator : AbstractValidator<ITimeFrame3>
             if (x?.NonWorkingDayAdjustment is not null)
             {
                 if (!(x?.TradeMinus is not null))
-                    Fail("TradeMinus", "must be present");
+                    Fail("TradeMinus", "must be present when NonWorkingDayAdjustment is present");
             }
         });
 

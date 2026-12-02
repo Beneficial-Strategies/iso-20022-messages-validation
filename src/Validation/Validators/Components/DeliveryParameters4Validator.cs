@@ -31,12 +31,12 @@ public partial class DeliveryParameters4Validator : AbstractValidator<IDeliveryP
             if (RuleOps.IsText(x?.RegisteredAddressIndicator, "true"))
             {
                 if (!(!(x?.NameAndAddress is not null)))
-                    Fail("NameAndAddress", "must not be present");
+                    Fail("NameAndAddress", "must not be present when RegisteredAddressIndicator equals true");
             }
             if (RuleOps.IsText(x?.RegisteredAddressIndicator, "false"))
             {
                 if (!(x?.NameAndAddress is not null))
-                    Fail("NameAndAddress", "must be present");
+                    Fail("NameAndAddress", "must be present when RegisteredAddressIndicator equals false");
             }
         });
 

@@ -29,7 +29,7 @@ public partial class ExpiryTerms2Validator : AbstractValidator<IExpiryTerms2>
             if ((!(x?.DateTime is not null)) && (!(x?.OpenEndedIndicator is not null)))
             {
                 if (!(x?.Condition is not null))
-                    Fail("Condition", "must be present");
+                    Fail("Condition", "must be present when DateTime is absent and OpenEndedIndicator is absent");
             }
         });
 
@@ -42,7 +42,7 @@ public partial class ExpiryTerms2Validator : AbstractValidator<IExpiryTerms2>
             if ((!(x?.Condition is not null)) && (!(x?.OpenEndedIndicator is not null)))
             {
                 if (!(x?.DateTime is not null))
-                    Fail("DateTime", "must be present");
+                    Fail("DateTime", "must be present when Condition is absent and OpenEndedIndicator is absent");
             }
         });
 
@@ -55,11 +55,11 @@ public partial class ExpiryTerms2Validator : AbstractValidator<IExpiryTerms2>
             if (RuleOps.IsText(x?.OpenEndedIndicator, "true"))
             {
                 if (!(!(x?.DateTime is not null)))
-                    Fail("DateTime", "must not be present");
+                    Fail("DateTime", "must not be present when OpenEndedIndicator equals true");
                 if (!(!(x?.AutoExtension is not null)))
-                    Fail("AutoExtension", "must not be present");
+                    Fail("AutoExtension", "must not be present when OpenEndedIndicator equals true");
                 if (!(!(x?.Condition is not null)))
-                    Fail("Condition", "must not be present");
+                    Fail("Condition", "must not be present when OpenEndedIndicator equals true");
             }
         });
 
@@ -72,7 +72,7 @@ public partial class ExpiryTerms2Validator : AbstractValidator<IExpiryTerms2>
             if ((!(x?.DateTime is not null)) && (RuleOps.IsText(x?.OpenEndedIndicator, "false")))
             {
                 if (!(x?.Condition is not null))
-                    Fail("Condition", "must be present");
+                    Fail("Condition", "must be present when DateTime is absent and OpenEndedIndicator equals false");
             }
         });
 
@@ -85,7 +85,7 @@ public partial class ExpiryTerms2Validator : AbstractValidator<IExpiryTerms2>
             if ((!(x?.Condition is not null)) && (RuleOps.IsText(x?.OpenEndedIndicator, "false")))
             {
                 if (!(x?.DateTime is not null))
-                    Fail("DateTime", "must be present");
+                    Fail("DateTime", "must be present when Condition is absent and OpenEndedIndicator equals false");
             }
         });
 

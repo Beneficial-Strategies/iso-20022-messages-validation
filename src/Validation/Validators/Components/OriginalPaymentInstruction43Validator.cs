@@ -36,7 +36,7 @@ public partial class OriginalPaymentInstruction43Validator : AbstractValidator<I
             if ((x?.CancellationStatusReasonInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.CancellationStatusReasonInformation ?? []).All(i2 => (i2?.AdditionalInformation ?? []).All(i3 => RuleOps.Has(i3)))) && ((x?.CancellationStatusReasonInformation ?? []).Any(i4 => (i4?.AdditionalInformation?.Any() ?? false)))) && (x?.PaymentInformationCancellationStatus is not null))
             {
                 if (!((x?.PaymentInformationCancellationStatus == GroupCancellationStatus1Code.PendingCancellationRequest) || (x?.PaymentInformationCancellationStatus == GroupCancellationStatus1Code.RejectedCancellationRequest)))
-                    Fail("PaymentInformationCancellationStatus", "one of these must hold: PaymentInformationCancellationStatus equals PendingCancellationRequest or PaymentInformationCancellationStatus equals RejectedCancellationRequest");
+                    Fail("PaymentInformationCancellationStatus", "one of these must hold: PaymentInformationCancellationStatus equals PendingCancellationRequest or PaymentInformationCancellationStatus equals RejectedCancellationRequest when CancellationStatusReasonInformation[0] is present and CancellationStatusReasonInformation[*].AdditionalInformation[*] is present and PaymentInformationCancellationStatus is present");
             }
         });
 
@@ -55,7 +55,7 @@ public partial class OriginalPaymentInstruction43Validator : AbstractValidator<I
                 foreach (var i2 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(!(i2?.ResolvedCase is not null)))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].ResolvedCase", "must not be present");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].ResolvedCase", "must not be present when ResolvedCase is present and TransactionInformationAndStatus[0] is present");
                     r2++;
                 }
             }

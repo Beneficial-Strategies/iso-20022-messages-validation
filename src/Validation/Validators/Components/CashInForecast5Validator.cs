@@ -33,7 +33,7 @@ public partial class CashInForecast5Validator : AbstractValidator<ICashInForecas
             if (x?.AdditionalBalance is not null)
             {
                 if (!((x?.AdditionalBalance?.TotalUnitsFromUnitOrders is not null) || (x?.AdditionalBalance?.TotalUnitsFromCashOrders is not null) || (x?.AdditionalBalance?.TotalCashFromUnitOrders is not null) || (x?.AdditionalBalance?.TotalCashFromCashOrders is not null)))
-                    Fail("AdditionalBalance.TotalUnitsFromUnitOrders", "one of these must hold: AdditionalBalance.TotalUnitsFromUnitOrders is present or AdditionalBalance.TotalUnitsFromCashOrders is present or AdditionalBalance.TotalCashFromUnitOrders is present or AdditionalBalance.TotalCashFromCashOrders is present");
+                    Fail("AdditionalBalance.TotalUnitsFromUnitOrders", "one of these must hold: AdditionalBalance.TotalUnitsFromUnitOrders is present or AdditionalBalance.TotalUnitsFromCashOrders is present or AdditionalBalance.TotalCashFromUnitOrders is present or AdditionalBalance.TotalCashFromCashOrders is present when AdditionalBalance is present");
             }
         });
 

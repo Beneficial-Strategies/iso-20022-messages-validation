@@ -31,7 +31,7 @@ public partial class OriginalGroupInformation20Validator : AbstractValidator<IOr
             if ((x?.StatusReasonInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.StatusReasonInformation ?? []).All(i2 => (i2?.AdditionalInformation ?? []).All(i3 => RuleOps.Has(i3)))) && ((x?.StatusReasonInformation ?? []).Any(i4 => (i4?.AdditionalInformation?.Any() ?? false)))) && (x?.GroupStatus is not null))
             {
                 if (!((x?.GroupStatus == TransactionGroupStatus3Code.Pending) || (x?.GroupStatus == TransactionGroupStatus3Code.Rejected)))
-                    Fail("GroupStatus", "one of these must hold: GroupStatus equals Pending or GroupStatus equals Rejected");
+                    Fail("GroupStatus", "one of these must hold: GroupStatus equals Pending or GroupStatus equals Rejected when StatusReasonInformation[0] is present and StatusReasonInformation[*].AdditionalInformation[*] is present and GroupStatus is present");
             }
         });
 

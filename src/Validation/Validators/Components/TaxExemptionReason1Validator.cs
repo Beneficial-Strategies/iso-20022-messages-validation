@@ -24,7 +24,7 @@ public partial class TaxExemptionReason1Validator : AbstractValidator<ITaxExempt
             if (x?.Structured == TaxExemptReason2Code.Other)
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

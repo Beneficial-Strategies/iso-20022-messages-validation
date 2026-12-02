@@ -35,14 +35,14 @@ public partial class SecuritiesCancellation2Validator : AbstractValidator<ISecur
             if (!(x?.ProcessingStatus is not null))
             {
                 if (!((x?.Cancellation?.Any() ?? false)))
-                    Fail("Cancellation", "must be present");
+                    Fail("Cancellation", "must be present when ProcessingStatus is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.Cancellation ?? [])
                 {
                     found1++;
                     if (!(i1?.ProcessingStatus is not null))
-                        Fail("Cancellation[" + r2 + "].ProcessingStatus", "must be present");
+                        Fail("Cancellation[" + r2 + "].ProcessingStatus", "must be present when ProcessingStatus is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -54,7 +54,7 @@ public partial class SecuritiesCancellation2Validator : AbstractValidator<ISecur
                 foreach (var i2 in x?.Cancellation ?? [])
                 {
                     if (!(!(i2?.ProcessingStatus is not null)))
-                        Fail("Cancellation[" + r4 + "].ProcessingStatus", "must not be present");
+                        Fail("Cancellation[" + r4 + "].ProcessingStatus", "must not be present when ProcessingStatus is present");
                     r4++;
                 }
             }
@@ -70,14 +70,14 @@ public partial class SecuritiesCancellation2Validator : AbstractValidator<ISecur
             if (!(x?.SafekeepingAccount is not null))
             {
                 if (!((x?.Cancellation?.Any() ?? false)))
-                    Fail("Cancellation", "must be present");
+                    Fail("Cancellation", "must be present when SafekeepingAccount is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.Cancellation ?? [])
                 {
                     found1++;
                     if (!(i1?.SafekeepingAccount is not null))
-                        Fail("Cancellation[" + r2 + "].SafekeepingAccount", "must be present");
+                        Fail("Cancellation[" + r2 + "].SafekeepingAccount", "must be present when SafekeepingAccount is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -89,7 +89,7 @@ public partial class SecuritiesCancellation2Validator : AbstractValidator<ISecur
                 foreach (var i2 in x?.Cancellation ?? [])
                 {
                     if (!(!(i2?.SafekeepingAccount is not null)))
-                        Fail("Cancellation[" + r4 + "].SafekeepingAccount", "must not be present");
+                        Fail("Cancellation[" + r4 + "].SafekeepingAccount", "must not be present when SafekeepingAccount is present");
                     r4++;
                 }
             }
@@ -105,14 +105,14 @@ public partial class SecuritiesCancellation2Validator : AbstractValidator<ISecur
             if (!(x?.AccountOwner is not null))
             {
                 if (!((x?.Cancellation?.Any() ?? false)))
-                    Fail("Cancellation", "must be present");
+                    Fail("Cancellation", "must be present when AccountOwner is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.Cancellation ?? [])
                 {
                     found1++;
                     if (!(i1?.AccountOwner is not null))
-                        Fail("Cancellation[" + r2 + "].AccountOwner", "must be present");
+                        Fail("Cancellation[" + r2 + "].AccountOwner", "must be present when AccountOwner is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -124,7 +124,7 @@ public partial class SecuritiesCancellation2Validator : AbstractValidator<ISecur
                 foreach (var i2 in x?.Cancellation ?? [])
                 {
                     if (!(!(i2?.AccountOwner is not null)))
-                        Fail("Cancellation[" + r4 + "].AccountOwner", "must not be present");
+                        Fail("Cancellation[" + r4 + "].AccountOwner", "must not be present when AccountOwner is present");
                     r4++;
                 }
             }

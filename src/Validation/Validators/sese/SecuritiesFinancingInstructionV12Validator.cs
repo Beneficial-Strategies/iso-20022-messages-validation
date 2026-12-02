@@ -79,7 +79,7 @@ public partial class SecuritiesFinancingInstructionV12Validator : AbstractValida
             if (x?.TransactionTypeAndAdditionalParameters?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
             {
                 if (!(x?.OpeningSettlementAmount is not null))
-                    Fail("OpeningSettlementAmount", "must be present");
+                    Fail("OpeningSettlementAmount", "must be present when TransactionTypeAndAdditionalParameters.Payment equals AgainstPaymentSettlement");
             }
         });
 
@@ -92,7 +92,7 @@ public partial class SecuritiesFinancingInstructionV12Validator : AbstractValida
             if ((x?.TransactionTypeAndAdditionalParameters?.SecuritiesFinancingTransactionType == SecuritiesFinancingTransactionType2Code.SecuritiesBorrowing) && (x?.StandingSettlementInstructionDetails is not null))
             {
                 if (!((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty15Choice.ISeller) is not null))
-                    Fail("StandingSettlementInstructionDetails.Counterparty.Seller", "must be present");
+                    Fail("StandingSettlementInstructionDetails.Counterparty.Seller", "must be present when TransactionTypeAndAdditionalParameters.SecuritiesFinancingTransactionType equals SecuritiesBorrowing and StandingSettlementInstructionDetails is present");
             }
         });
 
@@ -105,7 +105,7 @@ public partial class SecuritiesFinancingInstructionV12Validator : AbstractValida
             if ((x?.TransactionTypeAndAdditionalParameters?.SecuritiesFinancingTransactionType == SecuritiesFinancingTransactionType2Code.SecuritiesLending) && (x?.StandingSettlementInstructionDetails is not null))
             {
                 if (!((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty15Choice.IBuyer) is not null))
-                    Fail("StandingSettlementInstructionDetails.Counterparty.Buyer", "must be present");
+                    Fail("StandingSettlementInstructionDetails.Counterparty.Buyer", "must be present when TransactionTypeAndAdditionalParameters.SecuritiesFinancingTransactionType equals SecuritiesLending and StandingSettlementInstructionDetails is present");
             }
         });
 
@@ -118,9 +118,9 @@ public partial class SecuritiesFinancingInstructionV12Validator : AbstractValida
             if ((x?.TransactionTypeAndAdditionalParameters?.SecuritiesFinancingTransactionType == SecuritiesFinancingTransactionType2Code.ReverseRepo) && (!(x?.StandingSettlementInstructionDetails is not null)))
             {
                 if (!(x?.DeliveringSettlementParties?.Depository is not null))
-                    Fail("DeliveringSettlementParties.Depository", "must be present");
+                    Fail("DeliveringSettlementParties.Depository", "must be present when TransactionTypeAndAdditionalParameters.SecuritiesFinancingTransactionType equals ReverseRepo and StandingSettlementInstructionDetails is absent");
                 if (!(x?.DeliveringSettlementParties?.Party1 is not null))
-                    Fail("DeliveringSettlementParties.Party1", "must be present");
+                    Fail("DeliveringSettlementParties.Party1", "must be present when TransactionTypeAndAdditionalParameters.SecuritiesFinancingTransactionType equals ReverseRepo and StandingSettlementInstructionDetails is absent");
             }
         });
 
@@ -133,9 +133,9 @@ public partial class SecuritiesFinancingInstructionV12Validator : AbstractValida
             if ((x?.TransactionTypeAndAdditionalParameters?.SecuritiesFinancingTransactionType == SecuritiesFinancingTransactionType2Code.Repo) && (!(x?.StandingSettlementInstructionDetails is not null)))
             {
                 if (!(x?.ReceivingSettlementParties?.Depository is not null))
-                    Fail("ReceivingSettlementParties.Depository", "must be present");
+                    Fail("ReceivingSettlementParties.Depository", "must be present when TransactionTypeAndAdditionalParameters.SecuritiesFinancingTransactionType equals Repo and StandingSettlementInstructionDetails is absent");
                 if (!(x?.ReceivingSettlementParties?.Party1 is not null))
-                    Fail("ReceivingSettlementParties.Party1", "must be present");
+                    Fail("ReceivingSettlementParties.Party1", "must be present when TransactionTypeAndAdditionalParameters.SecuritiesFinancingTransactionType equals Repo and StandingSettlementInstructionDetails is absent");
             }
         });
 
@@ -148,9 +148,9 @@ public partial class SecuritiesFinancingInstructionV12Validator : AbstractValida
             if ((x?.TransactionTypeAndAdditionalParameters?.SecuritiesFinancingTransactionType == SecuritiesFinancingTransactionType2Code.SecuritiesBorrowing) && (!(x?.StandingSettlementInstructionDetails is not null)))
             {
                 if (!(x?.DeliveringSettlementParties?.Depository is not null))
-                    Fail("DeliveringSettlementParties.Depository", "must be present");
+                    Fail("DeliveringSettlementParties.Depository", "must be present when TransactionTypeAndAdditionalParameters.SecuritiesFinancingTransactionType equals SecuritiesBorrowing and StandingSettlementInstructionDetails is absent");
                 if (!(x?.DeliveringSettlementParties?.Party1 is not null))
-                    Fail("DeliveringSettlementParties.Party1", "must be present");
+                    Fail("DeliveringSettlementParties.Party1", "must be present when TransactionTypeAndAdditionalParameters.SecuritiesFinancingTransactionType equals SecuritiesBorrowing and StandingSettlementInstructionDetails is absent");
             }
         });
 
@@ -163,9 +163,9 @@ public partial class SecuritiesFinancingInstructionV12Validator : AbstractValida
             if ((x?.TransactionTypeAndAdditionalParameters?.SecuritiesFinancingTransactionType == SecuritiesFinancingTransactionType2Code.SecuritiesLending) && (!(x?.StandingSettlementInstructionDetails is not null)))
             {
                 if (!(x?.ReceivingSettlementParties?.Depository is not null))
-                    Fail("ReceivingSettlementParties.Depository", "must be present");
+                    Fail("ReceivingSettlementParties.Depository", "must be present when TransactionTypeAndAdditionalParameters.SecuritiesFinancingTransactionType equals SecuritiesLending and StandingSettlementInstructionDetails is absent");
                 if (!(x?.ReceivingSettlementParties?.Party1 is not null))
-                    Fail("ReceivingSettlementParties.Party1", "must be present");
+                    Fail("ReceivingSettlementParties.Party1", "must be present when TransactionTypeAndAdditionalParameters.SecuritiesFinancingTransactionType equals SecuritiesLending and StandingSettlementInstructionDetails is absent");
             }
         });
 
@@ -181,7 +181,7 @@ public partial class SecuritiesFinancingInstructionV12Validator : AbstractValida
             if ((x?.TransactionTypeAndAdditionalParameters?.SecuritiesFinancingTransactionType == SecuritiesFinancingTransactionType2Code.ReverseRepo) && (x?.StandingSettlementInstructionDetails is not null))
             {
                 if (!((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty15Choice.ISeller) is not null))
-                    Fail("StandingSettlementInstructionDetails.Counterparty.Seller", "must be present");
+                    Fail("StandingSettlementInstructionDetails.Counterparty.Seller", "must be present when TransactionTypeAndAdditionalParameters.SecuritiesFinancingTransactionType equals ReverseRepo and StandingSettlementInstructionDetails is present");
             }
         });
 
@@ -194,7 +194,7 @@ public partial class SecuritiesFinancingInstructionV12Validator : AbstractValida
             if ((x?.TransactionTypeAndAdditionalParameters?.SecuritiesFinancingTransactionType == SecuritiesFinancingTransactionType2Code.Repo) && (x?.StandingSettlementInstructionDetails is not null))
             {
                 if (!((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty15Choice.IBuyer) is not null))
-                    Fail("StandingSettlementInstructionDetails.Counterparty.Buyer", "must be present");
+                    Fail("StandingSettlementInstructionDetails.Counterparty.Buyer", "must be present when TransactionTypeAndAdditionalParameters.SecuritiesFinancingTransactionType equals Repo and StandingSettlementInstructionDetails is present");
             }
         });
 

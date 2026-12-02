@@ -38,7 +38,7 @@ public partial class RequestDetails28Validator : AbstractValidator<IRequestDetai
             if ((x?.Removal?.RemovalType as BeneficialStrategies.Iso20022.Choices.Removal1Choice.ICode)?.Value == FinancialInstrumentRemoval1Code.Removal)
             {
                 if (!(((x?.FinancialInstrumentAndAttributes ?? []).All(i1 => i1 is not null)) && ((x?.FinancialInstrumentAndAttributes?.Any() ?? false))))
-                    Fail("FinancialInstrumentAndAttributes[*]", "must be present");
+                    Fail("FinancialInstrumentAndAttributes[*]", "must be present when Removal.RemovalType.Code equals Removal");
             }
         });
 
@@ -51,7 +51,7 @@ public partial class RequestDetails28Validator : AbstractValidator<IRequestDetai
             if (x?.SafekeepingAccount is not null)
             {
                 if (!(!(x?.BlockChainAddressOrWallet is not null)))
-                    Fail("BlockChainAddressOrWallet", "must not be present");
+                    Fail("BlockChainAddressOrWallet", "must not be present when SafekeepingAccount is present");
             }
         });
 
@@ -64,7 +64,7 @@ public partial class RequestDetails28Validator : AbstractValidator<IRequestDetai
             if (x?.BlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.SafekeepingAccount is not null)))
-                    Fail("SafekeepingAccount", "must not be present");
+                    Fail("SafekeepingAccount", "must not be present when BlockChainAddressOrWallet is present");
             }
         });
 

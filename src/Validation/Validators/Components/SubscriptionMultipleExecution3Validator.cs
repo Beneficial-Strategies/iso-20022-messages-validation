@@ -39,7 +39,7 @@ public partial class SubscriptionMultipleExecution3Validator : AbstractValidator
             if ((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
             {
                 if (!(!(x?.BulkCashSettlementDetails is not null)))
-                    Fail("BulkCashSettlementDetails", "must not be present");
+                    Fail("BulkCashSettlementDetails", "must not be present when IndividualExecutionDetails.CashSettlementDetails is present");
             }
         });
 
@@ -56,14 +56,14 @@ public partial class SubscriptionMultipleExecution3Validator : AbstractValidator
             if (!(x?.CashSettlementDate is not null))
             {
                 if (!((x?.IndividualExecutionDetails?.Any() ?? false)))
-                    Fail("IndividualExecutionDetails", "must be present");
+                    Fail("IndividualExecutionDetails", "must be present when CashSettlementDate is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.IndividualExecutionDetails ?? [])
                 {
                     found1++;
                     if (!(i1?.CashSettlementDate is not null))
-                        Fail("IndividualExecutionDetails[" + r2 + "].CashSettlementDate", "must be present");
+                        Fail("IndividualExecutionDetails[" + r2 + "].CashSettlementDate", "must be present when CashSettlementDate is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -75,7 +75,7 @@ public partial class SubscriptionMultipleExecution3Validator : AbstractValidator
                 foreach (var i2 in x?.IndividualExecutionDetails ?? [])
                 {
                     if (!(!(i2?.CashSettlementDate is not null)))
-                        Fail("IndividualExecutionDetails[" + r4 + "].CashSettlementDate", "must not be present");
+                        Fail("IndividualExecutionDetails[" + r4 + "].CashSettlementDate", "must not be present when CashSettlementDate is present");
                     r4++;
                 }
             }
@@ -97,7 +97,7 @@ public partial class SubscriptionMultipleExecution3Validator : AbstractValidator
                     foreach (var i2 in i1?.RelatedPartyDetails ?? [])
                     {
                         if (!(!(i2?.OrderOriginatorEligibility is not null)))
-                            Fail("IndividualExecutionDetails[" + r2 + "].RelatedPartyDetails[" + r3 + "].OrderOriginatorEligibility", "must not be present");
+                            Fail("IndividualExecutionDetails[" + r2 + "].RelatedPartyDetails[" + r3 + "].OrderOriginatorEligibility", "must not be present when InvestmentAccountDetails.OrderOriginatorEligibility is present");
                         r3++;
                     }
                     r2++;

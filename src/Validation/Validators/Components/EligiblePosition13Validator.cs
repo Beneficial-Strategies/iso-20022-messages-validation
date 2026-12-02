@@ -55,7 +55,7 @@ public partial class EligiblePosition13Validator : AbstractValidator<IEligiblePo
             if (x?.BlockChainAddressOrWallet is not null)
             {
                 if (!(!(x?.AccountIdentification is not null)))
-                    Fail("AccountIdentification", "must not be present");
+                    Fail("AccountIdentification", "must not be present when BlockChainAddressOrWallet is present");
             }
         });
 
@@ -68,7 +68,7 @@ public partial class EligiblePosition13Validator : AbstractValidator<IEligiblePo
             if (x?.AccountIdentification is not null)
             {
                 if (!(!(x?.BlockChainAddressOrWallet is not null)))
-                    Fail("BlockChainAddressOrWallet", "must not be present");
+                    Fail("BlockChainAddressOrWallet", "must not be present when AccountIdentification is present");
             }
         });
 

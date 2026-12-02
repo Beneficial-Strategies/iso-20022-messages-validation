@@ -43,7 +43,7 @@ public partial class MeetingVoteExecutionConfirmationV11Validator : AbstractVali
             if (x?.Pagination is not null)
             {
                 if (!(x?.VoteExecutionConfirmationIdentification is not null))
-                    Fail("VoteExecutionConfirmationIdentification", "must be present");
+                    Fail("VoteExecutionConfirmationIdentification", "must be present when Pagination is present");
             }
         });
 

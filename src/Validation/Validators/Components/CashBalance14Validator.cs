@@ -32,7 +32,7 @@ public partial class CashBalance14Validator : AbstractValidator<ICashBalance14>
             if ((x?.CounterpartyType is not null) && (x?.CounterpartyType == BalanceCounterparty1Code.Multilateral))
             {
                 if (!(!(x?.CounterpartyIdentification?.Skip(0).FirstOrDefault() is not null)))
-                    Fail("CounterpartyIdentification[0]", "must not be present");
+                    Fail("CounterpartyIdentification[0]", "must not be present when CounterpartyType is present and CounterpartyType equals Multilateral");
             }
         });
 
@@ -45,7 +45,7 @@ public partial class CashBalance14Validator : AbstractValidator<ICashBalance14>
             if ((x?.CounterpartyType is not null) && (x?.CounterpartyType == BalanceCounterparty1Code.Bilateral))
             {
                 if (!(x?.CounterpartyIdentification?.Skip(0).FirstOrDefault() is not null))
-                    Fail("CounterpartyIdentification[0]", "must be present");
+                    Fail("CounterpartyIdentification[0]", "must be present when CounterpartyType is present and CounterpartyType equals Bilateral");
             }
         });
 

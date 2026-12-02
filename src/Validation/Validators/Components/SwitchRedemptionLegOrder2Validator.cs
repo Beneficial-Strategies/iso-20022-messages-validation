@@ -45,12 +45,12 @@ public partial class SwitchRedemptionLegOrder2Validator : AbstractValidator<ISwi
             if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false"))
             {
                 if (!(!(x?.PhysicalDeliveryDetails is not null)))
-                    Fail("PhysicalDeliveryDetails", "must not be present");
+                    Fail("PhysicalDeliveryDetails", "must not be present when PhysicalDeliveryIndicator equals false");
             }
             if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true"))
             {
                 if (!(x?.PhysicalDeliveryDetails is not null))
-                    Fail("PhysicalDeliveryDetails", "must be present");
+                    Fail("PhysicalDeliveryDetails", "must be present when PhysicalDeliveryIndicator equals true");
             }
         });
 

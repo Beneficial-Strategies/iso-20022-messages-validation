@@ -43,7 +43,7 @@ public partial class AccountParties12Validator : AbstractValidator<IAccountParti
             if ((x?.PrincipalAccountParty as BeneficialStrategies.Iso20022.Choices.AccountParties7Choice.ICustodianForMinor) is not null)
             {
                 if (!((x?.Beneficiary?.Any() ?? false)))
-                    Fail("Beneficiary", "must be present");
+                    Fail("Beneficiary", "must be present when PrincipalAccountParty.CustodianForMinor is present");
             }
         });
 
@@ -63,7 +63,7 @@ public partial class AccountParties12Validator : AbstractValidator<IAccountParti
                     foreach (var i2 in (i1?.Party as BeneficialStrategies.Iso20022.Choices.Party23Choice.IOrganisation)?.PostalAddress ?? [])
                     {
                         if (!(RuleOps.IsText(i2?.RegistrationAddressIndicator, "false")))
-                            Fail("SecondaryOwner[" + r2 + "].Party.Organisation.PostalAddress[" + r3 + "].RegistrationAddressIndicator", "must equal false");
+                            Fail("SecondaryOwner[" + r2 + "].Party.Organisation.PostalAddress[" + r3 + "].RegistrationAddressIndicator", "must equal false when SecondaryOwner is present");
                         r3++;
                     }
                     r2++;
@@ -75,7 +75,7 @@ public partial class AccountParties12Validator : AbstractValidator<IAccountParti
                     foreach (var i4 in (i3?.Party as BeneficialStrategies.Iso20022.Choices.Party23Choice.IIndividualPerson)?.PostalAddress ?? [])
                     {
                         if (!(RuleOps.IsText(i4?.RegistrationAddressIndicator, "false")))
-                            Fail("SecondaryOwner[" + r5 + "].Party.IndividualPerson.PostalAddress[" + r6 + "].RegistrationAddressIndicator", "must equal false");
+                            Fail("SecondaryOwner[" + r5 + "].Party.IndividualPerson.PostalAddress[" + r6 + "].RegistrationAddressIndicator", "must equal false when SecondaryOwner is present");
                         r6++;
                     }
                     r5++;

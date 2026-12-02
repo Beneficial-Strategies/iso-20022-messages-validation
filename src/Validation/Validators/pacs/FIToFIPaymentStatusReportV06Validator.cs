@@ -43,7 +43,7 @@ public partial class FIToFIPaymentStatusReportV06Validator : AbstractValidator<I
                 foreach (var i6 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(i6?.TransactionStatus != TransactionIndividualStatus3Code.Rejected))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not equal Rejected");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not equal Rejected when OriginalGroupInformationAndStatus[*].GroupStatus is present and OriginalGroupInformationAndStatus[*].GroupStatus is in PartialGroupStatus1Code and TransactionInformationAndStatus[*].TransactionStatus is present");
                     r2++;
                 }
             }
@@ -61,7 +61,7 @@ public partial class FIToFIPaymentStatusReportV06Validator : AbstractValidator<I
                 foreach (var i6 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(i6?.TransactionStatus != TransactionIndividualStatus3Code.Rejected))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not equal Rejected");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not equal Rejected when OriginalGroupInformationAndStatus[*].GroupStatus is present and OriginalGroupInformationAndStatus[*].GroupStatus equals Pending and TransactionInformationAndStatus[*].TransactionStatus is present");
                     r2++;
                 }
             }
@@ -79,7 +79,7 @@ public partial class FIToFIPaymentStatusReportV06Validator : AbstractValidator<I
                 foreach (var i6 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(!(RuleOps.InList(i6?.TransactionStatus, CodeLists.PartialGroupStatus2Code))))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be one of PartialGroupStatus2Code");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be one of PartialGroupStatus2Code when OriginalGroupInformationAndStatus[*].GroupStatus is present and OriginalGroupInformationAndStatus[*].GroupStatus equals Rejected and TransactionInformationAndStatus[*].TransactionStatus is present");
                     r2++;
                 }
             }
@@ -97,7 +97,7 @@ public partial class FIToFIPaymentStatusReportV06Validator : AbstractValidator<I
                 foreach (var i5 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(!(i5?.TransactionStatus is not null)))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be present");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be present when OriginalGroupInformationAndStatus[*].GroupStatus is present and OriginalGroupInformationAndStatus[*].GroupStatus equals Received and TransactionInformationAndStatus[0] is present");
                     r2++;
                 }
             }
@@ -120,7 +120,7 @@ public partial class FIToFIPaymentStatusReportV06Validator : AbstractValidator<I
                 {
                     found1++;
                     if (!(i2?.OriginalGroupInformation is not null))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].OriginalGroupInformation", "must be present");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].OriginalGroupInformation", "must be present when OriginalGroupInformationAndStatus[*] is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -140,7 +140,7 @@ public partial class FIToFIPaymentStatusReportV06Validator : AbstractValidator<I
                 foreach (var i3 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(!(i3?.OriginalGroupInformation is not null)))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].OriginalGroupInformation", "must not be present");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].OriginalGroupInformation", "must not be present when OriginalGroupInformationAndStatus[0] is present and OriginalGroupInformationAndStatus[1] is absent");
                     r2++;
                 }
             }
@@ -160,7 +160,7 @@ public partial class FIToFIPaymentStatusReportV06Validator : AbstractValidator<I
                 {
                     found1++;
                     if (!(i2?.OriginalGroupInformation is not null))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].OriginalGroupInformation", "must be present");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].OriginalGroupInformation", "must be present when OriginalGroupInformationAndStatus[1] is present");
                     r2++;
                 }
                 if (found1 == 0)

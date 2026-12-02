@@ -41,7 +41,7 @@ public partial class FIToFICustomerDirectDebitV02Validator : AbstractValidator<I
                 foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
                 {
                     if (!(!(i1?.InstructedAgent is not null)))
-                        Fail("DirectDebitTransactionInformation[" + r2 + "].InstructedAgent", "must not be present");
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].InstructedAgent", "must not be present when GroupHeader.InstructedAgent is present");
                     r2++;
                 }
             }
@@ -59,7 +59,7 @@ public partial class FIToFICustomerDirectDebitV02Validator : AbstractValidator<I
                 foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
                 {
                     if (!(!(i1?.InstructingAgent is not null)))
-                        Fail("DirectDebitTransactionInformation[" + r2 + "].InstructingAgent", "must not be present");
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].InstructingAgent", "must not be present when GroupHeader.InstructingAgent is present");
                     r2++;
                 }
             }
@@ -77,7 +77,7 @@ public partial class FIToFICustomerDirectDebitV02Validator : AbstractValidator<I
                 foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
                 {
                     if (!(i1?.InterbankSettlementAmount?.Currency == x?.GroupHeader?.TotalInterbankSettlementAmount?.Currency))
-                        Fail("DirectDebitTransactionInformation[" + r2 + "].InterbankSettlementAmount.Currency", "must equal GroupHeader.TotalInterbankSettlementAmount.Currency");
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].InterbankSettlementAmount.Currency", "must equal GroupHeader.TotalInterbankSettlementAmount.Currency when GroupHeader.TotalInterbankSettlementAmount is present");
                     r2++;
                 }
             }
@@ -92,7 +92,7 @@ public partial class FIToFICustomerDirectDebitV02Validator : AbstractValidator<I
             if (x?.GroupHeader?.TotalInterbankSettlementAmount is not null)
             {
                 if (!(RuleOps.Number(x?.GroupHeader?.TotalInterbankSettlementAmount) == (x?.DirectDebitTransactionInformation ?? []).Sum(t => (decimal?)t?.InterbankSettlementAmount?.Amount)))
-                    Fail("GroupHeader.TotalInterbankSettlementAmount", "must equal the sum of DirectDebitTransactionInformation.InterbankSettlementAmount");
+                    Fail("GroupHeader.TotalInterbankSettlementAmount", "must equal the sum of DirectDebitTransactionInformation.InterbankSettlementAmount when GroupHeader.TotalInterbankSettlementAmount is present");
             }
         });
 
@@ -108,7 +108,7 @@ public partial class FIToFICustomerDirectDebitV02Validator : AbstractValidator<I
                 foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
                 {
                     if (!(!(i1?.InterbankSettlementDate is not null)))
-                        Fail("DirectDebitTransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present");
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present when GroupHeader.InterbankSettlementDate is present");
                     r2++;
                 }
             }
@@ -128,7 +128,7 @@ public partial class FIToFICustomerDirectDebitV02Validator : AbstractValidator<I
                 {
                     found1++;
                     if (!(i1?.InterbankSettlementDate is not null))
-                        Fail("DirectDebitTransactionInformation[" + r2 + "].InterbankSettlementDate", "must be present");
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].InterbankSettlementDate", "must be present when GroupHeader.InterbankSettlementDate is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -148,7 +148,7 @@ public partial class FIToFICustomerDirectDebitV02Validator : AbstractValidator<I
                 foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
                 {
                     if (!(!(i1?.PaymentTypeInformation is not null)))
-                        Fail("DirectDebitTransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present");
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present when GroupHeader.PaymentTypeInformation is present");
                     r2++;
                 }
             }

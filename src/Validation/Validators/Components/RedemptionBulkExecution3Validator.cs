@@ -44,7 +44,7 @@ public partial class RedemptionBulkExecution3Validator : AbstractValidator<IRede
             if ((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
             {
                 if (!(!(x?.BulkCashSettlementDetails is not null)))
-                    Fail("BulkCashSettlementDetails", "must not be present");
+                    Fail("BulkCashSettlementDetails", "must not be present when IndividualExecutionDetails.CashSettlementDetails is present");
             }
         });
 
@@ -58,14 +58,14 @@ public partial class RedemptionBulkExecution3Validator : AbstractValidator<IRede
             if (!(x?.CashSettlementDate is not null))
             {
                 if (!((x?.IndividualExecutionDetails?.Any() ?? false)))
-                    Fail("IndividualExecutionDetails", "must be present");
+                    Fail("IndividualExecutionDetails", "must be present when CashSettlementDate is absent");
                 var found1 = 0;
                 var r2 = 0;
                 foreach (var i1 in x?.IndividualExecutionDetails ?? [])
                 {
                     found1++;
                     if (!(i1?.CashSettlementDate is not null))
-                        Fail("IndividualExecutionDetails[" + r2 + "].CashSettlementDate", "must be present");
+                        Fail("IndividualExecutionDetails[" + r2 + "].CashSettlementDate", "must be present when CashSettlementDate is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -77,7 +77,7 @@ public partial class RedemptionBulkExecution3Validator : AbstractValidator<IRede
                 foreach (var i2 in x?.IndividualExecutionDetails ?? [])
                 {
                     if (!(!(i2?.CashSettlementDate is not null)))
-                        Fail("IndividualExecutionDetails[" + r4 + "].CashSettlementDate", "must not be present");
+                        Fail("IndividualExecutionDetails[" + r4 + "].CashSettlementDate", "must not be present when CashSettlementDate is present");
                     r4++;
                 }
             }
@@ -93,7 +93,7 @@ public partial class RedemptionBulkExecution3Validator : AbstractValidator<IRede
             if (x?.RequestedSettlementCurrency is not null)
             {
                 if (!(RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat((x?.IndividualExecutionDetails ?? []).Select(i2 => i2?.SettlementAmount).Select(v => (object?)v?.Currency)))))
-                    Fail("RequestedSettlementCurrency", "RequestedSettlementCurrency is one value in all items (with /IndividualExecutionDetails[*]/SettlementAmount/@Currency)");
+                    Fail("RequestedSettlementCurrency", "RequestedSettlementCurrency is one value in all items (with /IndividualExecutionDetails[*]/SettlementAmount/@Currency) when RequestedSettlementCurrency is present");
             }
         });
 

@@ -44,7 +44,7 @@ public partial class NotificationItem3Validator : AbstractValidator<INotificatio
             if (x?.IntermediaryAgent is not null)
             {
                 if (!(x?.DebtorAgent is not null))
-                    Fail("DebtorAgent", "must be present");
+                    Fail("DebtorAgent", "must be present when IntermediaryAgent is present");
             }
         });
 

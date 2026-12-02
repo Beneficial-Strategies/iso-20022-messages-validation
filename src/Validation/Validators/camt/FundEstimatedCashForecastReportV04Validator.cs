@@ -57,7 +57,7 @@ public partial class FundEstimatedCashForecastReportV04Validator : AbstractValid
                 foreach (var i2 in x?.FundOrSubFundDetails ?? [])
                 {
                     if (!(!(i2?.TradeDateTime is not null)))
-                        Fail("FundOrSubFundDetails[" + r2 + "].TradeDateTime", "must not be present");
+                        Fail("FundOrSubFundDetails[" + r2 + "].TradeDateTime", "must not be present when EstimatedFundCashForecastDetails[*] is present");
                     r2++;
                 }
             }
@@ -75,7 +75,7 @@ public partial class FundEstimatedCashForecastReportV04Validator : AbstractValid
                 foreach (var i2 in x?.FundOrSubFundDetails ?? [])
                 {
                     if (!(!(i2?.PreviousTradeDateTime is not null)))
-                        Fail("FundOrSubFundDetails[" + r2 + "].PreviousTradeDateTime", "must not be present");
+                        Fail("FundOrSubFundDetails[" + r2 + "].PreviousTradeDateTime", "must not be present when EstimatedFundCashForecastDetails[*] is present");
                     r2++;
                 }
             }
@@ -95,7 +95,7 @@ public partial class FundEstimatedCashForecastReportV04Validator : AbstractValid
                 {
                     found1++;
                     if (!(i2?.TradeDateTime is not null))
-                        Fail("FundOrSubFundDetails[" + r2 + "].TradeDateTime", "must be present");
+                        Fail("FundOrSubFundDetails[" + r2 + "].TradeDateTime", "must be present when EstimatedFundCashForecastDetails[*] is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -112,7 +112,7 @@ public partial class FundEstimatedCashForecastReportV04Validator : AbstractValid
             if (x?.ConsolidatedNetCashForecast is not null)
             {
                 if (!((((x?.FundOrSubFundDetails ?? []).All(i1 => i1 is not null)) && ((x?.FundOrSubFundDetails?.Any() ?? false))) || (((x?.EstimatedFundCashForecastDetails ?? []).All(i2 => i2 is not null)) && ((x?.EstimatedFundCashForecastDetails?.Any() ?? false)))))
-                    Fail("FundOrSubFundDetails[*]", "one of these must hold: FundOrSubFundDetails[*] is present or EstimatedFundCashForecastDetails[*] is present");
+                    Fail("FundOrSubFundDetails[*]", "one of these must hold: FundOrSubFundDetails[*] is present or EstimatedFundCashForecastDetails[*] is present when ConsolidatedNetCashForecast is present");
             }
         });
 

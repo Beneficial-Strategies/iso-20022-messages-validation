@@ -36,7 +36,7 @@ public partial class DetailedInstructionStatus2Validator : AbstractValidator<IDe
             if (x?.SubAccountIdentification is not null)
             {
                 if (!(x?.AccountIdentification is not null))
-                    Fail("AccountIdentification", "must be present");
+                    Fail("AccountIdentification", "must be present when SubAccountIdentification is present");
             }
         });
 

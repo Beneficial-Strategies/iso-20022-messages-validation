@@ -51,7 +51,7 @@ public partial class TransactionDetails3Validator : AbstractValidator<ITransacti
             if (x?.Capacity == TradingCapacity3Code.Agent)
             {
                 if (!(x?.Client is not null))
-                    Fail("Client", "must be present");
+                    Fail("Client", "must be present when Capacity equals AGEN");
             }
         });
 

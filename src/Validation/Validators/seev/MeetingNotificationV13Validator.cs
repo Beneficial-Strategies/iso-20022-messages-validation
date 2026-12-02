@@ -75,7 +75,7 @@ public partial class MeetingNotificationV13Validator : AbstractValidator<IMeetin
             if ((x?.NotificationGeneralInformation?.NotificationType == NotificationType3Code.Replacement) && (RuleOps.IsText(x?.Pagination?.PageNumber, "1")))
             {
                 if (!(x?.NotificationUpdate?.PreviousNotificationIdentification is not null))
-                    Fail("NotificationUpdate.PreviousNotificationIdentification", "must be present");
+                    Fail("NotificationUpdate.PreviousNotificationIdentification", "must be present when NotificationGeneralInformation.NotificationType equals Replacement and Pagination.PageNumber equals 1");
             }
         });
 
@@ -97,7 +97,7 @@ public partial class MeetingNotificationV13Validator : AbstractValidator<IMeetin
             if ((x?.Vote?.VoteMethods?.VoteThroughNetwork as BeneficialStrategies.Iso20022.Choices.VoteThroughNetwork1Choice.IVoteChannel)?.Value == VoteChannel1Code.VoteAsPerIntermediaryInformation)
             {
                 if (!(((x?.AdditionalInformation?.ProcessingTextForNextIntermediary ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.AdditionalInformation?.ProcessingTextForNextIntermediary?.Any() ?? false))))
-                    Fail("AdditionalInformation.ProcessingTextForNextIntermediary[*]", "must be present");
+                    Fail("AdditionalInformation.ProcessingTextForNextIntermediary[*]", "must be present when Vote.VoteMethods.VoteThroughNetwork.VoteChannel equals VoteAsPerIntermediaryInformation");
             }
         });
 
@@ -110,7 +110,7 @@ public partial class MeetingNotificationV13Validator : AbstractValidator<IMeetin
             if (x?.Pagination is not null)
             {
                 if (!(x?.NotificationGeneralInformation?.NotificationIdentification is not null))
-                    Fail("NotificationGeneralInformation.NotificationIdentification", "must be present");
+                    Fail("NotificationGeneralInformation.NotificationIdentification", "must be present when Pagination is present");
             }
         });
 

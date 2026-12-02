@@ -28,7 +28,7 @@ public partial class TransactionIdentifications37Validator : AbstractValidator<I
             if (RuleOps.IsText(x?.AccountOwnerTransactionIdentification, "NONREF"))
             {
                 if (!((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null) || (x?.OtherIdentification is not null)))
-                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present or OtherIdentification is present");
+                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present or OtherIdentification is present when AccountOwnerTransactionIdentification equals NONREF");
             }
         });
 

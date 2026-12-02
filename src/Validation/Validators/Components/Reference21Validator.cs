@@ -23,7 +23,7 @@ public partial class Reference21Validator : AbstractValidator<IReference21>
             if (!(x?.SenderCollateralTransactionIdentification is not null))
             {
                 if (!((x?.ReceiverCollateralTransactionIdentification is not null) || (x?.SenderCollateralContractIdentification is not null) || (x?.ReceiverCollateralContractIdentification is not null) || (x?.CommonTransactionIdentification is not null)))
-                    Fail("ReceiverCollateralTransactionIdentification", "one of these must hold: ReceiverCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or ReceiverCollateralContractIdentification is present or CommonTransactionIdentification is present");
+                    Fail("ReceiverCollateralTransactionIdentification", "one of these must hold: ReceiverCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or ReceiverCollateralContractIdentification is present or CommonTransactionIdentification is present when SenderCollateralTransactionIdentification is absent");
             }
         });
 
@@ -36,7 +36,7 @@ public partial class Reference21Validator : AbstractValidator<IReference21>
             if (!(x?.ReceiverCollateralTransactionIdentification is not null))
             {
                 if (!((x?.SenderCollateralTransactionIdentification is not null) || (x?.SenderCollateralContractIdentification is not null) || (x?.ReceiverCollateralContractIdentification is not null) || (x?.CommonTransactionIdentification is not null)))
-                    Fail("SenderCollateralTransactionIdentification", "one of these must hold: SenderCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or ReceiverCollateralContractIdentification is present or CommonTransactionIdentification is present");
+                    Fail("SenderCollateralTransactionIdentification", "one of these must hold: SenderCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or ReceiverCollateralContractIdentification is present or CommonTransactionIdentification is present when ReceiverCollateralTransactionIdentification is absent");
             }
         });
 
@@ -49,7 +49,7 @@ public partial class Reference21Validator : AbstractValidator<IReference21>
             if (!(x?.SenderCollateralContractIdentification is not null))
             {
                 if (!((x?.SenderCollateralTransactionIdentification is not null) || (x?.ReceiverCollateralTransactionIdentification is not null) || (x?.ReceiverCollateralContractIdentification is not null) || (x?.CommonTransactionIdentification is not null)))
-                    Fail("SenderCollateralTransactionIdentification", "one of these must hold: SenderCollateralTransactionIdentification is present or ReceiverCollateralTransactionIdentification is present or ReceiverCollateralContractIdentification is present or CommonTransactionIdentification is present");
+                    Fail("SenderCollateralTransactionIdentification", "one of these must hold: SenderCollateralTransactionIdentification is present or ReceiverCollateralTransactionIdentification is present or ReceiverCollateralContractIdentification is present or CommonTransactionIdentification is present when SenderCollateralContractIdentification is absent");
             }
         });
 
@@ -62,7 +62,7 @@ public partial class Reference21Validator : AbstractValidator<IReference21>
             if (!(x?.ReceiverCollateralContractIdentification is not null))
             {
                 if (!((x?.SenderCollateralTransactionIdentification is not null) || (x?.ReceiverCollateralTransactionIdentification is not null) || (x?.SenderCollateralContractIdentification is not null) || (x?.CommonTransactionIdentification is not null)))
-                    Fail("SenderCollateralTransactionIdentification", "one of these must hold: SenderCollateralTransactionIdentification is present or ReceiverCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or CommonTransactionIdentification is present");
+                    Fail("SenderCollateralTransactionIdentification", "one of these must hold: SenderCollateralTransactionIdentification is present or ReceiverCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or CommonTransactionIdentification is present when ReceiverCollateralContractIdentification is absent");
             }
         });
 
@@ -75,7 +75,7 @@ public partial class Reference21Validator : AbstractValidator<IReference21>
             if (!(x?.CommonTransactionIdentification is not null))
             {
                 if (!((x?.SenderCollateralTransactionIdentification is not null) || (x?.ReceiverCollateralTransactionIdentification is not null) || (x?.SenderCollateralContractIdentification is not null) || (x?.ReceiverCollateralContractIdentification is not null)))
-                    Fail("SenderCollateralTransactionIdentification", "one of these must hold: SenderCollateralTransactionIdentification is present or ReceiverCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or ReceiverCollateralContractIdentification is present");
+                    Fail("SenderCollateralTransactionIdentification", "one of these must hold: SenderCollateralTransactionIdentification is present or ReceiverCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or ReceiverCollateralContractIdentification is present when CommonTransactionIdentification is absent");
             }
         });
 

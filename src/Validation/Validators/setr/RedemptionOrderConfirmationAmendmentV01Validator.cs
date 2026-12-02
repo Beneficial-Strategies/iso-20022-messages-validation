@@ -54,7 +54,7 @@ public partial class RedemptionOrderConfirmationAmendmentV01Validator : Abstract
             if ((x?.RelatedPartyDetails?.Any() ?? false))
             {
                 if (!((x?.MultipleExecutionDetails?.IndividualExecutionDetails ?? []).All(i1 => (i1?.RelatedPartyDetails ?? []).All(i2 => !(i2 is not null)))))
-                    Fail("MultipleExecutionDetails.IndividualExecutionDetails[*].RelatedPartyDetails[*]", "must not be present");
+                    Fail("MultipleExecutionDetails.IndividualExecutionDetails[*].RelatedPartyDetails[*]", "must not be present when RelatedPartyDetails is present");
             }
         });
 

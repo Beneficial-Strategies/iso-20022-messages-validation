@@ -49,7 +49,7 @@ public partial class Pension2Validator : AbstractValidator<IPension2>
             if (RuleOps.IsText(x?.BlockTransfer, "false"))
             {
                 if (!(!(x?.RetirementAgeProtection is not null)))
-                    Fail("RetirementAgeProtection", "must not be present");
+                    Fail("RetirementAgeProtection", "must not be present when BlockTransfer equals false");
             }
         });
 
@@ -63,7 +63,7 @@ public partial class Pension2Validator : AbstractValidator<IPension2>
             if (RuleOps.IsText(x?.RetirementAgeProtection, "false"))
             {
                 if (!(!(x?.RetirementAge is not null)))
-                    Fail("RetirementAge", "must not be present");
+                    Fail("RetirementAge", "must not be present when RetirementAgeProtection equals false");
             }
         });
 
@@ -77,7 +77,7 @@ public partial class Pension2Validator : AbstractValidator<IPension2>
             if (RuleOps.IsText(x?.BlockTransfer, "false"))
             {
                 if (!(!(x?.TaxFreeCashProtection is not null)))
-                    Fail("TaxFreeCashProtection", "must not be present");
+                    Fail("TaxFreeCashProtection", "must not be present when BlockTransfer equals false");
             }
         });
 
@@ -91,7 +91,7 @@ public partial class Pension2Validator : AbstractValidator<IPension2>
             if (RuleOps.IsText(x?.TaxFreeCashProtection, "false"))
             {
                 if (!(!(x?.TaxFreeCashAmount is not null)))
-                    Fail("TaxFreeCashAmount", "must not be present");
+                    Fail("TaxFreeCashAmount", "must not be present when TaxFreeCashProtection equals false");
             }
         });
 
@@ -105,12 +105,12 @@ public partial class Pension2Validator : AbstractValidator<IPension2>
             if ((x?.DrawdownStatus as BeneficialStrategies.Iso20022.Choices.DrawdownStatus1Choice.ICode)?.Value == DrawdownStatus1Code.None)
             {
                 if (!(!(x?.RingFencedDrawdownAssets is not null)))
-                    Fail("RingFencedDrawdownAssets", "must not be present");
+                    Fail("RingFencedDrawdownAssets", "must not be present when DrawdownStatus.Code equals NONE");
             }
             if (((x?.DrawdownStatus as BeneficialStrategies.Iso20022.Choices.DrawdownStatus1Choice.ICode)?.Value == DrawdownStatus1Code.Partial) || ((x?.DrawdownStatus as BeneficialStrategies.Iso20022.Choices.DrawdownStatus1Choice.ICode)?.Value == DrawdownStatus1Code.Full))
             {
                 if (!(x?.RingFencedDrawdownAssets is not null))
-                    Fail("RingFencedDrawdownAssets", "must be present");
+                    Fail("RingFencedDrawdownAssets", "must be present when (DrawdownStatus.Code equals PART or DrawdownStatus.Code equals FULL)");
             }
         });
 
@@ -130,9 +130,9 @@ public partial class Pension2Validator : AbstractValidator<IPension2>
             if (RuleOps.IsText(x?.TaxFreeCashProtection, "true"))
             {
                 if (!(x?.TaxFreeCashAmount is not null))
-                    Fail("TaxFreeCashAmount", "must be present");
+                    Fail("TaxFreeCashAmount", "must be present when TaxFreeCashProtection equals true");
                 if (!(x?.ValueOfPensionPolicyOrPlanOrScheme is not null))
-                    Fail("ValueOfPensionPolicyOrPlanOrScheme", "must be present");
+                    Fail("ValueOfPensionPolicyOrPlanOrScheme", "must be present when TaxFreeCashProtection equals true");
             }
         });
 
@@ -146,7 +146,7 @@ public partial class Pension2Validator : AbstractValidator<IPension2>
             if ((x?.TransferScope as BeneficialStrategies.Iso20022.Choices.PensionTransferScope1Choice.ICode)?.Value != PensionTransferScope1Code.DrawdownTranche)
             {
                 if (!(!(x?.DrawdownTrancheIdentification is not null)))
-                    Fail("DrawdownTrancheIdentification", "must not be present");
+                    Fail("DrawdownTrancheIdentification", "must not be present when TransferScope.Code differs from SDDT");
             }
         });
 

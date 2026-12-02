@@ -35,7 +35,7 @@ public partial class TradeCollateralReport5Validator : AbstractValidator<ITradeC
             if ((!(x?.CounterpartyRatingTriggerIndicator is not null)) || (RuleOps.IsText(x?.CounterpartyRatingTriggerIndicator, "0")))
             {
                 if (!((!(x?.CounterpartyRatingThresholdIndicator is not null)) || (RuleOps.IsText(x?.CounterpartyRatingThresholdIndicator, "0"))))
-                    Fail("CounterpartyRatingThresholdIndicator", "one of these must hold: CounterpartyRatingThresholdIndicator is absent or CounterpartyRatingThresholdIndicator equals 0");
+                    Fail("CounterpartyRatingThresholdIndicator", "one of these must hold: CounterpartyRatingThresholdIndicator is absent or CounterpartyRatingThresholdIndicator equals 0 when (CounterpartyRatingTriggerIndicator is absent or CounterpartyRatingTriggerIndicator equals 0)");
             }
         });
 

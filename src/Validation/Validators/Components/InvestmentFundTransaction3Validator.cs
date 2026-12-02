@@ -41,7 +41,7 @@ public partial class InvestmentFundTransaction3Validator : AbstractValidator<IIn
             if ((x?.TransactionType != TransactionType2Code.SwitchIn) && (x?.TransactionType != TransactionType2Code.SwitchOut))
             {
                 if (!(!(x?.LegIdentification is not null)))
-                    Fail("LegIdentification", "must not be present");
+                    Fail("LegIdentification", "must not be present when TransactionType differs from SWII and TransactionType differs from SWIO");
             }
         });
 
@@ -55,7 +55,7 @@ public partial class InvestmentFundTransaction3Validator : AbstractValidator<IIn
             if ((x?.TransactionType != TransactionType2Code.SwitchIn) && (x?.TransactionType != TransactionType2Code.SwitchOut))
             {
                 if (!(!(x?.LegExecutionIdentification is not null)))
-                    Fail("LegExecutionIdentification", "must not be present");
+                    Fail("LegExecutionIdentification", "must not be present when TransactionType differs from SWII and TransactionType differs from SWIO");
             }
         });
 

@@ -47,13 +47,13 @@ public partial class CorporateActionInstructionStatementReportV10Validator : Abs
                 {
                     var row0Name = "AccountAndStatementDetails[" + row0++ + "].";
                     if (!(!(i1?.CorporateActionEventAndBalance?.Skip(1).FirstOrDefault() is not null)))
-                        Fail(row0Name + "CorporateActionEventAndBalance[1]", "must not be present");
+                        Fail(row0Name + "CorporateActionEventAndBalance[1]", "must not be present when StatementGeneralDetails.ReportingType equals MASE");
                 }
             }
             if (x?.StatementGeneralDetails?.ReportingType == CorporateActionStatementReportingType1Code.MultipleEvents)
             {
                 if (!(!(x?.AccountAndStatementDetails?.Skip(1).FirstOrDefault() is not null)))
-                    Fail("AccountAndStatementDetails[1]", "must not be present");
+                    Fail("AccountAndStatementDetails[1]", "must not be present when StatementGeneralDetails.ReportingType equals SAME");
             }
         });
 
@@ -67,12 +67,12 @@ public partial class CorporateActionInstructionStatementReportV10Validator : Abs
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!((x?.AccountAndStatementDetails ?? []).Any(i1 => (i1?.CorporateActionEventAndBalance?.Any() ?? false))))
-                    Fail("AccountAndStatementDetails.CorporateActionEventAndBalance", "must be present");
+                    Fail("AccountAndStatementDetails.CorporateActionEventAndBalance", "must be present when StatementGeneralDetails.ActivityIndicator equals true");
             }
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.AccountAndStatementDetails ?? []).All(i2 => (i2?.CorporateActionEventAndBalance ?? []).All(i3 => !(i3 is not null)))))
-                    Fail("AccountAndStatementDetails.CorporateActionEventAndBalance", "must not be present");
+                    Fail("AccountAndStatementDetails.CorporateActionEventAndBalance", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
             }
         });
 

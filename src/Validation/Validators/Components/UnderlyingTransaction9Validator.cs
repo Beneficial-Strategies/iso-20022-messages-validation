@@ -34,7 +34,7 @@ public partial class UnderlyingTransaction9Validator : AbstractValidator<IUnderl
                 foreach (var i2 in x?.OriginalPaymentInformationAndStatus ?? [])
                 {
                     if (!(!(i2?.ResolvedCase is not null)))
-                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].ResolvedCase", "must not be present");
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].ResolvedCase", "must not be present when OriginalGroupInformationAndStatus is present and OriginalGroupInformationAndStatus.ResolvedCase is present and OriginalPaymentInformationAndStatus[0] is present");
                     r2++;
                 }
             }
@@ -55,7 +55,7 @@ public partial class UnderlyingTransaction9Validator : AbstractValidator<IUnderl
                     foreach (var i5 in i4?.TransactionInformationAndStatus ?? [])
                     {
                         if (!(!(i5?.ResolvedCase is not null)))
-                            Fail("OriginalPaymentInformationAndStatus[" + r2 + "].TransactionInformationAndStatus[" + r3 + "].ResolvedCase", "must not be present");
+                            Fail("OriginalPaymentInformationAndStatus[" + r2 + "].TransactionInformationAndStatus[" + r3 + "].ResolvedCase", "must not be present when OriginalGroupInformationAndStatus is present and OriginalGroupInformationAndStatus.ResolvedCase is present and OriginalPaymentInformationAndStatus[0] is present and OriginalPaymentInformationAndStatus[0].TransactionInformationAndStatus[0] is present");
                         r3++;
                     }
                     r2++;
@@ -75,7 +75,7 @@ public partial class UnderlyingTransaction9Validator : AbstractValidator<IUnderl
                 foreach (var i2 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(!(i2?.ResolvedCase is not null)))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].ResolvedCase", "must not be present");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].ResolvedCase", "must not be present when OriginalGroupInformationAndStatus is present and OriginalGroupInformationAndStatus.ResolvedCase is present and TransactionInformationAndStatus[0] is present");
                     r2++;
                 }
             }

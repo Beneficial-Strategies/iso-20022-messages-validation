@@ -29,7 +29,7 @@ public partial class Clearing4Validator : AbstractValidator<IClearing4>
             if ((RuleOps.IsText(x?.GuaranteedTrade, "false")) && (x?.GuaranteedTrade is not null))
             {
                 if (!(x?.NonGuaranteedTrade is not null))
-                    Fail("NonGuaranteedTrade", "must be present");
+                    Fail("NonGuaranteedTrade", "must be present when GuaranteedTrade equals false and GuaranteedTrade is present");
             }
         });
 

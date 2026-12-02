@@ -82,7 +82,7 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
                     foreach (var i2 in i1?.SecuritiesMovementDetails ?? [])
                     {
                         if (!(!(i2?.SecurityDetails?.MinimumNominalQuantity is not null)))
-                            Fail("CorporateActionOptionDetails[" + r2 + "].SecuritiesMovementDetails[" + r3 + "].SecurityDetails.MinimumNominalQuantity", "must not be present");
+                            Fail("CorporateActionOptionDetails[" + r2 + "].SecuritiesMovementDetails[" + r3 + "].SecurityDetails.MinimumNominalQuantity", "must not be present when AccountDetails.ForAllAccounts is present and AccountDetails.ForAllAccounts.IdentificationCode equals General");
                         r3++;
                     }
                     r2++;
@@ -94,7 +94,7 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
                     foreach (var i4 in i3?.SecuritiesMovementDetails ?? [])
                     {
                         if (!(!(i4?.SecurityDetails?.MinimumQuantityToInstruct is not null)))
-                            Fail("CorporateActionOptionDetails[" + r5 + "].SecuritiesMovementDetails[" + r6 + "].SecurityDetails.MinimumQuantityToInstruct", "must not be present");
+                            Fail("CorporateActionOptionDetails[" + r5 + "].SecuritiesMovementDetails[" + r6 + "].SecurityDetails.MinimumQuantityToInstruct", "must not be present when AccountDetails.ForAllAccounts is present and AccountDetails.ForAllAccounts.IdentificationCode equals General");
                         r6++;
                     }
                     r5++;
@@ -106,7 +106,7 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
                     foreach (var i6 in i5?.SecuritiesMovementDetails ?? [])
                     {
                         if (!(!(i6?.SecurityDetails?.MinimumMultipleQuantityToInstruct is not null)))
-                            Fail("CorporateActionOptionDetails[" + r8 + "].SecuritiesMovementDetails[" + r9 + "].SecurityDetails.MinimumMultipleQuantityToInstruct", "must not be present");
+                            Fail("CorporateActionOptionDetails[" + r8 + "].SecuritiesMovementDetails[" + r9 + "].SecurityDetails.MinimumMultipleQuantityToInstruct", "must not be present when AccountDetails.ForAllAccounts is present and AccountDetails.ForAllAccounts.IdentificationCode equals General");
                         r9++;
                     }
                     r8++;
@@ -118,7 +118,7 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
                     foreach (var i8 in i7?.SecuritiesMovementDetails ?? [])
                     {
                         if (!(!(i8?.SecurityDetails?.ContractSize is not null)))
-                            Fail("CorporateActionOptionDetails[" + r11 + "].SecuritiesMovementDetails[" + r12 + "].SecurityDetails.ContractSize", "must not be present");
+                            Fail("CorporateActionOptionDetails[" + r11 + "].SecuritiesMovementDetails[" + r12 + "].SecurityDetails.ContractSize", "must not be present when AccountDetails.ForAllAccounts is present and AccountDetails.ForAllAccounts.IdentificationCode equals General");
                         r12++;
                     }
                     r11++;
@@ -141,7 +141,7 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
                     foreach (var i2 in i1?.CashMovementDetails ?? [])
                     {
                         if (!(!(i2?.AmountDetails is not null)))
-                            Fail("CorporateActionOptionDetails[" + r2 + "].CashMovementDetails[" + r3 + "].AmountDetails", "must not be present");
+                            Fail("CorporateActionOptionDetails[" + r2 + "].CashMovementDetails[" + r3 + "].AmountDetails", "must not be present when AccountDetails.ForAllAccounts is present and AccountDetails.ForAllAccounts.IdentificationCode equals General");
                         r3++;
                     }
                     r2++;
@@ -158,7 +158,7 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
             if ((x?.NotificationGeneralInformation?.EligibleBalanceIndicator is not null) && (RuleOps.IsText(x?.NotificationGeneralInformation?.EligibleBalanceIndicator, "true")) && (x?.IntermediateSecurity is not null))
             {
                 if (!(x?.IntermediateSecurity?.Quantity is not null))
-                    Fail("IntermediateSecurity.Quantity", "must be present");
+                    Fail("IntermediateSecurity.Quantity", "must be present when NotificationGeneralInformation.EligibleBalanceIndicator is present and NotificationGeneralInformation.EligibleBalanceIndicator equals true and IntermediateSecurity is present");
             }
         });
 
@@ -171,11 +171,11 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
             if (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode)?.Value == CorporateActionEventType17Code.OtherEvent))
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals OtherEvent");
                 if (!(x?.AdditionalInformation?.AdditionalText is not null))
-                    Fail("AdditionalInformation.AdditionalText", "must be present");
+                    Fail("AdditionalInformation.AdditionalText", "must be present when CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals OtherEvent");
                 if (!(x?.AdditionalInformation?.AdditionalText?.AdditionalInformation?.Skip(0).FirstOrDefault() is not null))
-                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation[0]", "must be present");
+                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation[0]", "must be present when CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals OtherEvent");
             }
         });
 
@@ -188,7 +188,7 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
             if (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode)?.Value == CorporateActionEventType17Code.IntermediateSecuritiesDistribution))
             {
                 if (!(!(x?.IntermediateSecurity is not null)))
-                    Fail("IntermediateSecurity", "must not be present");
+                    Fail("IntermediateSecurity", "must not be present when CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals IntermediateSecuritiesDistribution");
             }
         });
 
@@ -201,7 +201,7 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
             if (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode)?.Value == CorporateActionEventType17Code.RightsIssue))
             {
                 if (!(x?.IntermediateSecurity is not null))
-                    Fail("IntermediateSecurity", "must be present");
+                    Fail("IntermediateSecurity", "must be present when CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals RightsIssue");
             }
         });
 
@@ -214,7 +214,7 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
             if ((x?.NotificationGeneralInformation?.NotificationType == CorporateActionNotificationType1Code.Replacement) || (x?.NotificationGeneralInformation?.NotificationType == CorporateActionNotificationType1Code.Reminder))
             {
                 if (!(x?.PreviousNotificationIdentification is not null))
-                    Fail("PreviousNotificationIdentification", "must be present");
+                    Fail("PreviousNotificationIdentification", "must be present when (NotificationGeneralInformation.NotificationType equals Replacement or NotificationGeneralInformation.NotificationType equals Reminder)");
             }
         });
 
@@ -227,9 +227,9 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
             if (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode)?.Value == CorporateActionEventType17Code.IntermediateSecuritiesDistribution))
             {
                 if (!(x?.CorporateActionDetails is not null))
-                    Fail("CorporateActionDetails", "must be present");
+                    Fail("CorporateActionDetails", "must be present when CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals IntermediateSecuritiesDistribution");
                 if (!(x?.CorporateActionDetails?.IntermediateSecuritiesDistributionType is not null))
-                    Fail("CorporateActionDetails.IntermediateSecuritiesDistributionType", "must be present");
+                    Fail("CorporateActionDetails.IntermediateSecuritiesDistributionType", "must be present when CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals IntermediateSecuritiesDistribution");
             }
         });
 
@@ -242,7 +242,7 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
             if ((x?.CorporateActionOptionDetails?.Skip(0).FirstOrDefault()?.CashMovementDetails?.Skip(0).FirstOrDefault() is not null) || (x?.CorporateActionOptionDetails?.Skip(0).FirstOrDefault()?.SecuritiesMovementDetails?.Skip(0).FirstOrDefault() is not null))
             {
                 if (!(!(x?.CorporateActionDetails?.DateDetails?.PaymentDate is not null)))
-                    Fail("CorporateActionDetails.DateDetails.PaymentDate", "must not be present");
+                    Fail("CorporateActionDetails.DateDetails.PaymentDate", "must not be present when (CorporateActionOptionDetails[0].CashMovementDetails[0] is present or CorporateActionOptionDetails[0].SecuritiesMovementDetails[0] is present)");
             }
         });
 
@@ -259,12 +259,12 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
             if (((x?.CorporateActionOptionDetails ?? []).Any(i1 => (i1?.RateAndAmountDetails?.GrossDividendRate ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat19Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))) || ((x?.CorporateActionOptionDetails ?? []).Any(i3 => (i3?.RateAndAmountDetails?.InterestRateUsedForPayment ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat8Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))))
             {
                 if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode)?.Value == CorporateActionEventType17Code.CashDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode)?.Value == CorporateActionEventType17Code.InterestPayment)))
-                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals DVCA or CorporateActionGeneralInformation.EventType.Code equals INTR");
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals DVCA or CorporateActionGeneralInformation.EventType.Code equals INTR when (CorporateActionOptionDetails.RateAndAmountDetails.GrossDividendRate.NotSpecifiedRate equals NILP or CorporateActionOptionDetails.RateAndAmountDetails.InterestRateUsedForPayment.NotSpecifiedRate equals NILP)");
             }
             if (((x?.CorporateActionOptionDetails ?? []).Any(i5 => (i5?.CashMovementDetails ?? []).Any(i6 => (i6?.RateAndAmountDetails?.GrossDividendRate ?? []).Any(i7 => (i7 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat20Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment)))) || ((x?.CorporateActionOptionDetails ?? []).Any(i8 => (i8?.CashMovementDetails ?? []).Any(i9 => (i9?.RateAndAmountDetails?.InterestRateUsedForPayment ?? []).Any(i10 => (i10 as BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat8Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment)))))
             {
                 if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode)?.Value == CorporateActionEventType17Code.CashDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode)?.Value == CorporateActionEventType17Code.InterestPayment)))
-                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals DVCA or CorporateActionGeneralInformation.EventType.Code equals INTR");
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals DVCA or CorporateActionGeneralInformation.EventType.Code equals INTR when (CorporateActionOptionDetails.CashMovementDetails.RateAndAmountDetails.GrossDividendRate.NotSpecifiedRate equals NILP or CorporateActionOptionDetails.CashMovementDetails.RateAndAmountDetails.InterestRateUsedForPayment.NotSpecifiedRate equals NILP)");
             }
         });
 
@@ -284,7 +284,7 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
             if (x?.CorporateActionDetails?.DateDetails?.NewMaturityDate is not null)
             {
                 if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode)?.Value == CorporateActionEventType17Code.MaturityExtension))
-                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal EXTM");
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal EXTM when CorporateActionDetails.DateDetails.NewMaturityDate is present");
             }
         });
 
@@ -297,9 +297,9 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
             if (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType33Choice.ICode)?.Value == CorporateActionEventType17Code.Information))
             {
                 if (!(!(x?.IntermediateSecurity is not null)))
-                    Fail("IntermediateSecurity", "must not be present");
+                    Fail("IntermediateSecurity", "must not be present when CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals Information");
                 if (!((x?.CorporateActionOptionDetails ?? []).All(i1 => !(i1 is not null))))
-                    Fail("CorporateActionOptionDetails[*]", "must not be present");
+                    Fail("CorporateActionOptionDetails[*]", "must not be present when CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals Information");
             }
         });
 
@@ -312,7 +312,7 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
             if ((((x?.CorporateActionOptionDetails ?? []).All(i1 => i1 is not null)) && ((x?.CorporateActionOptionDetails?.Any() ?? false))) && (((x?.CorporateActionOptionDetails ?? []).All(i2 => i2?.RateAndAmountDetails is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i3 => i3?.RateAndAmountDetails is not null))) && (((x?.CorporateActionOptionDetails ?? []).All(i4 => i4?.RateAndAmountDetails?.IssuerDeclaredExchangeRate is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i5 => i5?.RateAndAmountDetails?.IssuerDeclaredExchangeRate is not null))))
             {
                 if (!(x?.CorporateActionDetails?.RateAndAmountDetails?.DeclaredRate is not null))
-                    Fail("CorporateActionDetails.RateAndAmountDetails.DeclaredRate", "must be present");
+                    Fail("CorporateActionDetails.RateAndAmountDetails.DeclaredRate", "must be present when CorporateActionOptionDetails[*] is present and CorporateActionOptionDetails[*].RateAndAmountDetails is present and CorporateActionOptionDetails[*].RateAndAmountDetails.IssuerDeclaredExchangeRate is present");
             }
         });
 
@@ -326,9 +326,9 @@ public partial class CorporateActionNotificationV06Validator : AbstractValidator
             if ((x?.CorporateActionOptionDetails ?? []).Any(i1 => RuleOps.IsText(i1?.AppliedOptionIndicator, "true")))
             {
                 if (!((x?.CorporateActionGeneralInformation?.MandatoryVoluntaryEventType as BeneficialStrategies.Iso20022.Choices.CorporateActionMandatoryVoluntary3Choice.ICode)?.Value == CorporateActionMandatoryVoluntary1Code.MandatoryWithOptions))
-                    Fail("CorporateActionGeneralInformation.MandatoryVoluntaryEventType.Code", "must equal CHOS");
+                    Fail("CorporateActionGeneralInformation.MandatoryVoluntaryEventType.Code", "must equal CHOS when CorporateActionOptionDetails.AppliedOptionIndicator equals true");
                 if (!((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat9Choice.ICode)?.Value == AdditionalBusinessProcess5Code.RequiredAction)))
-                    Fail("CorporateActionDetails.AdditionalBusinessProcessIndicator.Code", "must equal REAC");
+                    Fail("CorporateActionDetails.AdditionalBusinessProcessIndicator.Code", "must equal REAC when CorporateActionOptionDetails.AppliedOptionIndicator equals true");
             }
         });
 

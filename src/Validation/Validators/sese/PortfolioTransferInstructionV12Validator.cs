@@ -60,7 +60,7 @@ public partial class PortfolioTransferInstructionV12Validator : AbstractValidato
             if (x?.NomineeAccount?.Servicer is not null)
             {
                 if (!(x?.NomineeAccount?.Servicer != x?.TransferorAccount?.Servicer))
-                    Fail("NomineeAccount.Servicer", "must differ from TransferorAccount.Servicer");
+                    Fail("NomineeAccount.Servicer", "must differ from TransferorAccount.Servicer when NomineeAccount.Servicer is present");
             }
         });
 
@@ -73,7 +73,7 @@ public partial class PortfolioTransferInstructionV12Validator : AbstractValidato
             if (!(x?.PrimaryIndividualInvestor is not null))
             {
                 if (!(!(x?.SecondaryIndividualInvestor is not null)))
-                    Fail("SecondaryIndividualInvestor", "must not be present");
+                    Fail("SecondaryIndividualInvestor", "must not be present when PrimaryIndividualInvestor is absent");
             }
         });
 
@@ -86,7 +86,7 @@ public partial class PortfolioTransferInstructionV12Validator : AbstractValidato
             if (!(x?.PrimaryIndividualInvestor is not null))
             {
                 if (!((x?.OtherIndividualInvestor ?? []).All(i1 => !(i1 is not null))))
-                    Fail("OtherIndividualInvestor[*]", "must not be present");
+                    Fail("OtherIndividualInvestor[*]", "must not be present when PrimaryIndividualInvestor is absent");
             }
         });
 
@@ -99,7 +99,7 @@ public partial class PortfolioTransferInstructionV12Validator : AbstractValidato
             if (!(x?.PrimaryCorporateInvestor is not null))
             {
                 if (!((x?.OtherCorporateInvestor ?? []).All(i1 => !(i1 is not null))))
-                    Fail("OtherCorporateInvestor[*]", "must not be present");
+                    Fail("OtherCorporateInvestor[*]", "must not be present when PrimaryCorporateInvestor is absent");
             }
         });
 
@@ -112,7 +112,7 @@ public partial class PortfolioTransferInstructionV12Validator : AbstractValidato
             if (!(x?.PrimaryCorporateInvestor is not null))
             {
                 if (!(!(x?.SecondaryCorporateInvestor is not null)))
-                    Fail("SecondaryCorporateInvestor", "must not be present");
+                    Fail("SecondaryCorporateInvestor", "must not be present when PrimaryCorporateInvestor is absent");
             }
         });
 

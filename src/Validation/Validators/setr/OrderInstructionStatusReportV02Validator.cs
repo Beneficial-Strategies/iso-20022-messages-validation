@@ -57,7 +57,7 @@ public partial class OrderInstructionStatusReportV02Validator : AbstractValidato
             if (x?.MasterReference is not null)
             {
                 if (!(!(x?.MasterReference?.MessageName is not null)))
-                    Fail("MasterReference.MessageName", "must not be present");
+                    Fail("MasterReference.MessageName", "must not be present when MasterReference is present");
             }
         });
 

@@ -35,7 +35,7 @@ public partial class LimitIdentification5Validator : AbstractValidator<ILimitIde
             if ((x?.Type as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.Multilateral)
             {
                 if (!(!(x?.BilateralLimitCounterpartyIdentification is not null)))
-                    Fail("BilateralLimitCounterpartyIdentification", "must not be present");
+                    Fail("BilateralLimitCounterpartyIdentification", "must not be present when Type.Code equals Multilateral");
             }
         });
 
@@ -48,7 +48,7 @@ public partial class LimitIdentification5Validator : AbstractValidator<ILimitIde
             if (((x?.Type as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.Bilateral) || ((x?.Type as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.NetBilateral) || ((x?.Type as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.IndirectBilateral))
             {
                 if (!(x?.BilateralLimitCounterpartyIdentification is not null))
-                    Fail("BilateralLimitCounterpartyIdentification", "must be present");
+                    Fail("BilateralLimitCounterpartyIdentification", "must be present when (Type.Code equals Bilateral or Type.Code equals NetBilateral or Type.Code equals IndirectBilateral)");
             }
         });
 

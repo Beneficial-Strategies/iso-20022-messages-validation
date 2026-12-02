@@ -28,7 +28,7 @@ public partial class SecurityIdentificationAndAmount2Validator : AbstractValidat
             if (x?.FinancialInstrumentType == ProductType6Code.Bond)
             {
                 if (!(x?.DebtIssuerType is not null))
-                    Fail("DebtIssuerType", "must be present");
+                    Fail("DebtIssuerType", "must be present when FinancialInstrumentType equals BOND");
             }
         });
 

@@ -24,7 +24,7 @@ public partial class CashAccountType1Validator : AbstractValidator<ICashAccountT
             if (x?.Structured == FundCashAccount1Code.Other)
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

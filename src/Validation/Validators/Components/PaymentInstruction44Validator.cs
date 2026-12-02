@@ -52,7 +52,7 @@ public partial class PaymentInstruction44Validator : AbstractValidator<IPaymentI
                 foreach (var i1 in x?.CreditTransferTransactionInformation ?? [])
                 {
                     if (!(!(i1?.PaymentTypeInformation is not null)))
-                        Fail("CreditTransferTransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present");
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present when PaymentTypeInformation is present");
                     r2++;
                 }
             }
@@ -70,7 +70,7 @@ public partial class PaymentInstruction44Validator : AbstractValidator<IPaymentI
                 foreach (var i1 in x?.CreditTransferTransactionInformation ?? [])
                 {
                     if (!(!(i1?.ChequeInstruction is not null)))
-                        Fail("CreditTransferTransactionInformation[" + r2 + "].ChequeInstruction", "must not be present");
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].ChequeInstruction", "must not be present when PaymentMethod is present and PaymentMethod differs from Cheque");
                     r2++;
                 }
             }
@@ -85,7 +85,7 @@ public partial class PaymentInstruction44Validator : AbstractValidator<IPaymentI
             if (x?.ChargesAccountAgent is not null)
             {
                 if (!(x?.ChargesAccount is not null))
-                    Fail("ChargesAccount", "must be present");
+                    Fail("ChargesAccount", "must be present when ChargesAccountAgent is present");
             }
         });
 
@@ -99,7 +99,7 @@ public partial class PaymentInstruction44Validator : AbstractValidator<IPaymentI
             if (x?.ChargesAccountAgent is not null)
             {
                 if (!(RuleOps.IsBranchOf(x?.ChargesAccountAgent, x?.DebtorAgent)))
-                    Fail("ChargesAccountAgent", "ChargesAccountAgent is a branch of /DebtorAgent");
+                    Fail("ChargesAccountAgent", "ChargesAccountAgent is a branch of /DebtorAgent when ChargesAccountAgent is present");
             }
         });
 
@@ -150,7 +150,7 @@ public partial class PaymentInstruction44Validator : AbstractValidator<IPaymentI
                 foreach (var i1 in x?.CreditTransferTransactionInformation ?? [])
                 {
                     if (!(!(i1?.CreditorAccount is not null)))
-                        Fail("CreditTransferTransactionInformation[" + r2 + "].CreditorAccount", "must not be present");
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].CreditorAccount", "must not be present when PaymentMethod equals Cheque");
                     r2++;
                 }
             }
@@ -170,7 +170,7 @@ public partial class PaymentInstruction44Validator : AbstractValidator<IPaymentI
                 {
                     found1++;
                     if (!(i8?.CreditorAgent is not null))
-                        Fail("CreditTransferTransactionInformation[" + r2 + "].CreditorAgent", "must be present");
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].CreditorAgent", "must be present when PaymentMethod equals Cheque and CreditTransferTransactionInformation[*].ChequeInstruction is present and CreditTransferTransactionInformation[*].ChequeInstruction.DeliveryMethod is present and CreditTransferTransactionInformation[*].ChequeInstruction.DeliveryMethod.Code is present and CreditTransferTransactionInformation[*].ChequeInstruction.DeliveryMethod.Code is in ChequeDelivery2Code");
                     r2++;
                 }
                 if (found1 == 0)
@@ -190,7 +190,7 @@ public partial class PaymentInstruction44Validator : AbstractValidator<IPaymentI
                 foreach (var i8 in x?.CreditTransferTransactionInformation ?? [])
                 {
                     if (!(!(i8?.CreditorAgent is not null)))
-                        Fail("CreditTransferTransactionInformation[" + r2 + "].CreditorAgent", "must not be present");
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].CreditorAgent", "must not be present when PaymentMethod equals Cheque and CreditTransferTransactionInformation[*].ChequeInstruction is present and CreditTransferTransactionInformation[*].ChequeInstruction.DeliveryMethod is present and CreditTransferTransactionInformation[*].ChequeInstruction.DeliveryMethod.Code is present and CreditTransferTransactionInformation[*].ChequeInstruction.DeliveryMethod.Code is not in ChequeDelivery2Code");
                     r2++;
                 }
             }
@@ -210,7 +210,7 @@ public partial class PaymentInstruction44Validator : AbstractValidator<IPaymentI
                 {
                     found1++;
                     if (!(i2?.CreditorAccount is not null))
-                        Fail("CreditTransferTransactionInformation[" + r2 + "].CreditorAccount", "must be present");
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].CreditorAccount", "must be present when PaymentMethod differs from Cheque and CreditTransferTransactionInformation[*].Creditor is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -230,7 +230,7 @@ public partial class PaymentInstruction44Validator : AbstractValidator<IPaymentI
                 foreach (var i4 in x?.CreditTransferTransactionInformation ?? [])
                 {
                     if (!(!(i4?.CreditorAgent is not null)))
-                        Fail("CreditTransferTransactionInformation[" + r2 + "].CreditorAgent", "must not be present");
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].CreditorAgent", "must not be present when PaymentMethod equals Cheque and CreditTransferTransactionInformation[*].ChequeInstruction is present and CreditTransferTransactionInformation[*].ChequeInstruction.DeliveryMethod is absent");
                     r2++;
                 }
             }

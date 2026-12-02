@@ -52,7 +52,7 @@ public partial class CustomerDirectDebitInitiationV01Validator : AbstractValidat
             if (x?.GroupHeader?.Grouping == Grouping1Code.Grouped)
             {
                 if (!((x?.PaymentInformation ?? []).Count(v => (object?)v is not null) == 1))
-                    Fail("PaymentInformation", "PaymentInformation occurs 1 time(s)");
+                    Fail("PaymentInformation", "PaymentInformation occurs 1 time(s) when GroupHeader.Grouping equals GRPD");
             }
         });
 
@@ -70,7 +70,7 @@ public partial class CustomerDirectDebitInitiationV01Validator : AbstractValidat
                 {
                     var row0Name = "PaymentInformation[" + row0++ + "].";
                     if (!((i1?.DirectDebitTransactionInformation ?? []).Count(v => (object?)v is not null) == 1))
-                        Fail(row0Name + "DirectDebitTransactionInformation", "DirectDebitTransactionInformation occurs 1 time(s)");
+                        Fail(row0Name + "DirectDebitTransactionInformation", "DirectDebitTransactionInformation occurs 1 time(s) when GroupHeader.Grouping equals SNGL");
                 }
             }
         });

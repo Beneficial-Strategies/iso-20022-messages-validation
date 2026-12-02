@@ -24,7 +24,7 @@ public partial class EUCapitalGain1Validator : AbstractValidator<IEUCapitalGain1
             if (x?.Structured == EUCapitalGain1Code.Other)
             {
                 if (!(x?.AdditionalInformation is not null))
-                    Fail("AdditionalInformation", "must be present");
+                    Fail("AdditionalInformation", "must be present when Structured equals OTHR");
             }
         });
 

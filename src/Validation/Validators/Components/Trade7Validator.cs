@@ -44,7 +44,7 @@ public partial class Trade7Validator : AbstractValidator<ITrade7>
             if ((x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeForward) || (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeNonDeliverableForward) || (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSpot))
             {
                 if (!(x?.ForeignExchangeDetails is not null))
-                    Fail("ForeignExchangeDetails", "must be present");
+                    Fail("ForeignExchangeDetails", "must be present when (ForeignExchangeTradeProduct equals FORW or ForeignExchangeTradeProduct equals NDFO or ForeignExchangeTradeProduct equals SPOT)");
             }
         });
 
@@ -58,7 +58,7 @@ public partial class Trade7Validator : AbstractValidator<ITrade7>
             if (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSWAP)
             {
                 if (!((x?.SwapLeg?.Any() ?? false)))
-                    Fail("SwapLeg", "must be present");
+                    Fail("SwapLeg", "must be present when ForeignExchangeTradeProduct equals SWAP");
             }
         });
 
@@ -72,7 +72,7 @@ public partial class Trade7Validator : AbstractValidator<ITrade7>
             if (x?.ForeignExchangeTradeProduct is not null)
             {
                 if (!(!(x?.Option is not null)))
-                    Fail("Option", "must not be present");
+                    Fail("Option", "must not be present when ForeignExchangeTradeProduct is present");
             }
         });
 
@@ -86,7 +86,7 @@ public partial class Trade7Validator : AbstractValidator<ITrade7>
             if (!(x?.ForeignExchangeTradeProduct is not null))
             {
                 if (!(x?.Option is not null))
-                    Fail("Option", "must be present");
+                    Fail("Option", "must be present when ForeignExchangeTradeProduct is absent");
             }
         });
 
@@ -100,7 +100,7 @@ public partial class Trade7Validator : AbstractValidator<ITrade7>
             if (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSWAP)
             {
                 if (!((x?.SwapLeg?.Any() ?? false)))
-                    Fail("SwapLeg", "must be present");
+                    Fail("SwapLeg", "must be present when ForeignExchangeTradeProduct equals SWAP");
             }
         });
 
@@ -123,13 +123,13 @@ public partial class Trade7Validator : AbstractValidator<ITrade7>
             if (x?.ForeignExchangeTradeProduct is not null)
             {
                 if (!(x?.TradingCurrency is not null))
-                    Fail("TradingCurrency", "must be present");
+                    Fail("TradingCurrency", "must be present when ForeignExchangeTradeProduct is present");
                 if (!(x?.SettlementCurrency is not null))
-                    Fail("SettlementCurrency", "must be present");
+                    Fail("SettlementCurrency", "must be present when ForeignExchangeTradeProduct is present");
                 if (!(x?.TradingMode is not null))
-                    Fail("TradingMode", "must be present");
+                    Fail("TradingMode", "must be present when ForeignExchangeTradeProduct is present");
                 if (!(x?.PlaceOfConfirmation is not null))
-                    Fail("PlaceOfConfirmation", "must be present");
+                    Fail("PlaceOfConfirmation", "must be present when ForeignExchangeTradeProduct is present");
             }
         });
 
@@ -143,9 +143,9 @@ public partial class Trade7Validator : AbstractValidator<ITrade7>
             if (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSWAP)
             {
                 if (!(!(x?.BaseCurrencyOrAmount?.Amount is not null)))
-                    Fail("BaseCurrencyOrAmount.Amount", "must not be present");
+                    Fail("BaseCurrencyOrAmount.Amount", "must not be present when ForeignExchangeTradeProduct equals SWAP");
                 if (!(!(x?.TargetCurrencyOrAmount?.Amount is not null)))
-                    Fail("TargetCurrencyOrAmount.Amount", "must not be present");
+                    Fail("TargetCurrencyOrAmount.Amount", "must not be present when ForeignExchangeTradeProduct equals SWAP");
             }
         });
 

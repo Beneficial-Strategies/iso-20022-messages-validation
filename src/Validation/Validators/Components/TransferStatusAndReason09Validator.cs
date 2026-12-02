@@ -66,7 +66,7 @@ public partial class TransferStatusAndReason09Validator : AbstractValidator<ITra
             if ((x?.TransferEventType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.TransferStatusType3Choice.ICode)?.Value == TransferStatusType2Code.ConversionStatus))
             {
                 if (!(x?.Conversion is not null))
-                    Fail("Conversion", "must be present");
+                    Fail("Conversion", "must be present when TransferEventType[*].Code equals ConversionStatus");
             }
         });
 

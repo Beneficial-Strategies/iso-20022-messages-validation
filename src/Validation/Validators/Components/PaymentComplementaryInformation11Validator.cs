@@ -70,7 +70,7 @@ public partial class PaymentComplementaryInformation11Validator : AbstractValida
             if (x?.IntermediaryAgent2 is not null)
             {
                 if (!(x?.IntermediaryAgent1 is not null))
-                    Fail("IntermediaryAgent1", "must be present");
+                    Fail("IntermediaryAgent1", "must be present when IntermediaryAgent2 is present");
             }
         });
 
@@ -83,7 +83,7 @@ public partial class PaymentComplementaryInformation11Validator : AbstractValida
             if (x?.IntermediaryAgent3 is not null)
             {
                 if (!(x?.IntermediaryAgent2 is not null))
-                    Fail("IntermediaryAgent2", "must be present");
+                    Fail("IntermediaryAgent2", "must be present when IntermediaryAgent3 is present");
             }
         });
 
@@ -96,7 +96,7 @@ public partial class PaymentComplementaryInformation11Validator : AbstractValida
             if (x?.IntermediaryAgent1 is not null)
             {
                 if (!(x?.CreditorAgent is not null))
-                    Fail("CreditorAgent", "must be present");
+                    Fail("CreditorAgent", "must be present when IntermediaryAgent1 is present");
             }
         });
 
@@ -109,7 +109,7 @@ public partial class PaymentComplementaryInformation11Validator : AbstractValida
             if (!(x?.IntermediaryAgent1 is not null))
             {
                 if (!(!(x?.IntermediaryAgent1Account is not null)))
-                    Fail("IntermediaryAgent1Account", "must not be present");
+                    Fail("IntermediaryAgent1Account", "must not be present when IntermediaryAgent1 is absent");
             }
         });
 
@@ -122,7 +122,7 @@ public partial class PaymentComplementaryInformation11Validator : AbstractValida
             if (!(x?.IntermediaryAgent2 is not null))
             {
                 if (!(!(x?.IntermediaryAgent2Account is not null)))
-                    Fail("IntermediaryAgent2Account", "must not be present");
+                    Fail("IntermediaryAgent2Account", "must not be present when IntermediaryAgent2 is absent");
             }
         });
 
@@ -135,7 +135,7 @@ public partial class PaymentComplementaryInformation11Validator : AbstractValida
             if (!(x?.IntermediaryAgent3 is not null))
             {
                 if (!(!(x?.IntermediaryAgent3Account is not null)))
-                    Fail("IntermediaryAgent3Account", "must not be present");
+                    Fail("IntermediaryAgent3Account", "must not be present when IntermediaryAgent3 is absent");
             }
         });
 
@@ -148,7 +148,7 @@ public partial class PaymentComplementaryInformation11Validator : AbstractValida
             if (!(x?.DebtorAgent is not null))
             {
                 if (!(!(x?.DebtorAgentAccount is not null)))
-                    Fail("DebtorAgentAccount", "must not be present");
+                    Fail("DebtorAgentAccount", "must not be present when DebtorAgent is absent");
             }
         });
 
@@ -161,7 +161,7 @@ public partial class PaymentComplementaryInformation11Validator : AbstractValida
             if (!(x?.CreditorAgent is not null))
             {
                 if (!(!(x?.CreditorAgentAccount is not null)))
-                    Fail("CreditorAgentAccount", "must not be present");
+                    Fail("CreditorAgentAccount", "must not be present when CreditorAgent is absent");
             }
         });
 
@@ -174,7 +174,7 @@ public partial class PaymentComplementaryInformation11Validator : AbstractValida
             if (!(x?.PreviousInstructingAgent1 is not null))
             {
                 if (!(!(x?.PreviousInstructingAgent1Account is not null)))
-                    Fail("PreviousInstructingAgent1Account", "must not be present");
+                    Fail("PreviousInstructingAgent1Account", "must not be present when PreviousInstructingAgent1 is absent");
             }
         });
 
@@ -187,7 +187,7 @@ public partial class PaymentComplementaryInformation11Validator : AbstractValida
             if (!(x?.PreviousInstructingAgent2 is not null))
             {
                 if (!(!(x?.PreviousInstructingAgent2Account is not null)))
-                    Fail("PreviousInstructingAgent2Account", "must not be present");
+                    Fail("PreviousInstructingAgent2Account", "must not be present when PreviousInstructingAgent2 is absent");
             }
         });
 
@@ -200,7 +200,7 @@ public partial class PaymentComplementaryInformation11Validator : AbstractValida
             if (!(x?.PreviousInstructingAgent3 is not null))
             {
                 if (!(!(x?.PreviousInstructingAgent3Account is not null)))
-                    Fail("PreviousInstructingAgent3Account", "must not be present");
+                    Fail("PreviousInstructingAgent3Account", "must not be present when PreviousInstructingAgent3 is absent");
             }
         });
 
@@ -213,7 +213,7 @@ public partial class PaymentComplementaryInformation11Validator : AbstractValida
             if (x?.PreviousInstructingAgent2 is not null)
             {
                 if (!(x?.PreviousInstructingAgent1 is not null))
-                    Fail("PreviousInstructingAgent1", "must be present");
+                    Fail("PreviousInstructingAgent1", "must be present when PreviousInstructingAgent2 is present");
             }
         });
 
@@ -226,7 +226,7 @@ public partial class PaymentComplementaryInformation11Validator : AbstractValida
             if (x?.PreviousInstructingAgent3 is not null)
             {
                 if (!(x?.PreviousInstructingAgent2 is not null))
-                    Fail("PreviousInstructingAgent2", "must be present");
+                    Fail("PreviousInstructingAgent2", "must be present when PreviousInstructingAgent3 is present");
             }
         });
 

@@ -72,7 +72,7 @@ public partial class TransactionDetails185Validator : AbstractValidator<ITransac
             if (x?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
             {
                 if (!(x?.PostingAmount is not null))
-                    Fail("PostingAmount", "must be present");
+                    Fail("PostingAmount", "must be present when Payment equals AgainstPaymentSettlement");
             }
         });
 
@@ -88,7 +88,7 @@ public partial class TransactionDetails185Validator : AbstractValidator<ITransac
             if (x?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery)
             {
                 if (!(x?.ReceivingSettlementParties?.Party1 is not null))
-                    Fail("ReceivingSettlementParties.Party1", "must be present");
+                    Fail("ReceivingSettlementParties.Party1", "must be present when SecuritiesMovementType equals Delivery");
             }
         });
 
@@ -101,7 +101,7 @@ public partial class TransactionDetails185Validator : AbstractValidator<ITransac
             if (x?.SecuritiesMovementType == ReceiveDelivery1Code.Receive)
             {
                 if (!(x?.DeliveringSettlementParties?.Party1 is not null))
-                    Fail("DeliveringSettlementParties.Party1", "must be present");
+                    Fail("DeliveringSettlementParties.Party1", "must be present when SecuritiesMovementType equals Receive");
             }
         });
 

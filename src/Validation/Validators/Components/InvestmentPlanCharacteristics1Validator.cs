@@ -35,9 +35,9 @@ public partial class InvestmentPlanCharacteristics1Validator : AbstractValidator
             if ((x?.PlanType as BeneficialStrategies.Iso20022.Choices.InvestmentFundPlanType1Choice.ICode)?.Value != InvestmentFundPlanType1Code.SavingsInvestmentPlan)
             {
                 if (!(!(x?.AdditionalSubscription is not null)))
-                    Fail("AdditionalSubscription", "must not be present");
+                    Fail("AdditionalSubscription", "must not be present when PlanType.Code differs from INVP");
                 if (!(!(x?.AdditionalSubscriptionFunction is not null)))
-                    Fail("AdditionalSubscriptionFunction", "must not be present");
+                    Fail("AdditionalSubscriptionFunction", "must not be present when PlanType.Code differs from INVP");
             }
         });
 

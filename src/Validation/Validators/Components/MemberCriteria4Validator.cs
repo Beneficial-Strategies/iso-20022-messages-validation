@@ -30,7 +30,7 @@ public partial class MemberCriteria4Validator : AbstractValidator<IMemberCriteri
             if (!(x?.ReturnCriteria is not null))
             {
                 if (!((x?.SearchCriteria?.Any() ?? false)))
-                    Fail("SearchCriteria", "must be present");
+                    Fail("SearchCriteria", "must be present when ReturnCriteria is absent");
             }
         });
 

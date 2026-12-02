@@ -62,9 +62,9 @@ public partial class SecuritiesBalanceCustodyReport002V09Validator : AbstractVal
             if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))))
-                    Fail("SubAccountDetails[*]", "must not be present");
+                    Fail("SubAccountDetails[*]", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
                 if (!((x?.BalanceForAccount ?? []).All(i2 => !(i2 is not null))))
-                    Fail("BalanceForAccount[*]", "must not be present");
+                    Fail("BalanceForAccount[*]", "must not be present when StatementGeneralDetails.ActivityIndicator equals false");
             }
         });
 
@@ -77,9 +77,9 @@ public partial class SecuritiesBalanceCustodyReport002V09Validator : AbstractVal
             if ((RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "false")) && (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")))
             {
                 if (!((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))))
-                    Fail("SubAccountDetails[*]", "must not be present");
+                    Fail("SubAccountDetails[*]", "must not be present when StatementGeneralDetails.SubAccountIndicator equals false and StatementGeneralDetails.ActivityIndicator equals true");
                 if (!(((x?.BalanceForAccount ?? []).All(i2 => i2 is not null)) && ((x?.BalanceForAccount?.Any() ?? false))))
-                    Fail("BalanceForAccount[*]", "must be present");
+                    Fail("BalanceForAccount[*]", "must be present when StatementGeneralDetails.SubAccountIndicator equals false and StatementGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -95,9 +95,9 @@ public partial class SecuritiesBalanceCustodyReport002V09Validator : AbstractVal
             if ((RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")) && (RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "true")))
             {
                 if (!(((x?.SubAccountDetails ?? []).All(i1 => i1 is not null)) && ((x?.SubAccountDetails?.Any() ?? false))))
-                    Fail("SubAccountDetails[*]", "must be present");
+                    Fail("SubAccountDetails[*]", "must be present when StatementGeneralDetails.ActivityIndicator equals true and StatementGeneralDetails.SubAccountIndicator equals true");
                 if (!((x?.BalanceForAccount ?? []).All(i2 => !(i2 is not null))))
-                    Fail("BalanceForAccount[*]", "must not be present");
+                    Fail("BalanceForAccount[*]", "must not be present when StatementGeneralDetails.ActivityIndicator equals true and StatementGeneralDetails.SubAccountIndicator equals true");
             }
         });
 

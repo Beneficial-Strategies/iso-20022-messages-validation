@@ -31,7 +31,7 @@ public partial class Intermediary8Validator : AbstractValidator<IIntermediary8>
             if ((x?.Role != InvestmentFundRole2Code.UnderlyingClient1) && (x?.Role != InvestmentFundRole2Code.UnderlyingClient2))
             {
                 if (!(!(x?.OrderOriginatorEligibility is not null)))
-                    Fail("OrderOriginatorEligibility", "must not be present");
+                    Fail("OrderOriginatorEligibility", "must not be present when Role differs from UCL1 and Role differs from UCL2");
             }
         });
 

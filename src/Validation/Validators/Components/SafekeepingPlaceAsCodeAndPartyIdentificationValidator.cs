@@ -28,7 +28,7 @@ public partial class SafekeepingPlaceAsCodeAndPartyIdentificationValidator : Abs
             if (x?.PlaceSafekeeping != SafekeepingPlace1Code.SharesHeldElsewhere)
             {
                 if (!(x?.Party is not null))
-                    Fail("Party", "must be present");
+                    Fail("Party", "must be present when PlaceSafekeeping differs from SHHE");
             }
         });
 

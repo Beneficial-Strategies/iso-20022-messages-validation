@@ -30,7 +30,7 @@ public partial class InvestigationRequestAction1Validator : AbstractValidator<II
             if ((RuleOps.InList((x?.Action as BeneficialStrategies.Iso20022.Choices.InvestigationRequestAction1Choice.ICode)?.Value, CodeLists.ValidationRuleRequestObjection1Code)) && (x?.Action is not null) && ((x?.Action as BeneficialStrategies.Iso20022.Choices.InvestigationRequestAction1Choice.ICode) is not null))
             {
                 if (!(x?.ActionReason is not null))
-                    Fail("ActionReason", "must be present");
+                    Fail("ActionReason", "must be present when Action.Code is in ValidationRuleRequestObjection1Code and Action is present and Action.Code is present");
             }
         });
 

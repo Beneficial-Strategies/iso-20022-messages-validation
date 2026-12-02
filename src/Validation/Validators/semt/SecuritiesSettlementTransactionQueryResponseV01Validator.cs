@@ -34,7 +34,7 @@ public partial class SecuritiesSettlementTransactionQueryResponseV01Validator : 
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!((x?.Transactions?.Any() ?? false)))
-                    Fail("Transactions", "must be present");
+                    Fail("Transactions", "must be present when ReportGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -48,7 +48,7 @@ public partial class SecuritiesSettlementTransactionQueryResponseV01Validator : 
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.Transactions ?? []).All(i1 => !(i1 is not null))))
-                    Fail("Transactions", "must not be present");
+                    Fail("Transactions", "must not be present when ReportGeneralDetails.ActivityIndicator equals false");
             }
         });
 

@@ -57,12 +57,12 @@ public partial class SecuritiesAccountPositionResponseV01Validator : AbstractVal
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!((x?.Balances?.Any() ?? false)))
-                    Fail("Balances", "must be present");
+                    Fail("Balances", "must be present when ReportGeneralDetails.ActivityIndicator equals true");
             }
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.Balances ?? []).All(i1 => !(i1 is not null))))
-                    Fail("Balances", "must not be present");
+                    Fail("Balances", "must not be present when ReportGeneralDetails.ActivityIndicator equals false");
             }
         });
 
@@ -80,9 +80,9 @@ public partial class SecuritiesAccountPositionResponseV01Validator : AbstractVal
                 {
                     var row0Name = "Balances[" + row0++ + "].";
                     if (!((i1?.BalanceForAccount?.Any() ?? false)))
-                        Fail(row0Name + "BalanceForAccount", "must be present");
+                        Fail(row0Name + "BalanceForAccount", "must be present when ReportGeneralDetails.ActivityIndicator equals true and ReportGeneralDetails.SubAccountIndicator equals false");
                     if (!((i1?.SubAccountDetails ?? []).All(i2 => !(i2 is not null))))
-                        Fail(row0Name + "SubAccountDetails", "must not be present");
+                        Fail(row0Name + "SubAccountDetails", "must not be present when ReportGeneralDetails.ActivityIndicator equals true and ReportGeneralDetails.SubAccountIndicator equals false");
                 }
             }
         });
@@ -101,9 +101,9 @@ public partial class SecuritiesAccountPositionResponseV01Validator : AbstractVal
                 {
                     var row0Name = "Balances[" + row0++ + "].";
                     if (!((i1?.SubAccountDetails?.Any() ?? false)))
-                        Fail(row0Name + "SubAccountDetails", "must be present");
+                        Fail(row0Name + "SubAccountDetails", "must be present when ReportGeneralDetails.ActivityIndicator equals true and ReportGeneralDetails.SubAccountIndicator equals true");
                     if (!((i1?.BalanceForAccount ?? []).All(i2 => !(i2 is not null))))
-                        Fail(row0Name + "BalanceForAccount", "must not be present");
+                        Fail(row0Name + "BalanceForAccount", "must not be present when ReportGeneralDetails.ActivityIndicator equals true and ReportGeneralDetails.SubAccountIndicator equals true");
                 }
             }
         });

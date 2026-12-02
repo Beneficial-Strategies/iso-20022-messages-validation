@@ -30,7 +30,7 @@ public partial class OriginalPaymentInstruction28Validator : AbstractValidator<I
             if ((x?.PaymentInformationReversal is not null) && (RuleOps.IsText(x?.PaymentInformationReversal, "true")))
             {
                 if (!((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
-                    Fail("TransactionInformation[*]", "must not be present");
+                    Fail("TransactionInformation[*]", "must not be present when PaymentInformationReversal is present and PaymentInformationReversal equals true");
             }
         });
 
@@ -43,7 +43,7 @@ public partial class OriginalPaymentInstruction28Validator : AbstractValidator<I
             if ((x?.PaymentInformationReversal is not null) && (RuleOps.IsText(x?.PaymentInformationReversal, "false")))
             {
                 if (!(((x?.TransactionInformation ?? []).All(i1 => i1 is not null)) && ((x?.TransactionInformation?.Any() ?? false))))
-                    Fail("TransactionInformation[*]", "must be present");
+                    Fail("TransactionInformation[*]", "must be present when PaymentInformationReversal is present and PaymentInformationReversal equals false");
             }
         });
 
@@ -61,7 +61,7 @@ public partial class OriginalPaymentInstruction28Validator : AbstractValidator<I
                 {
                     found1++;
                     if (!(i1?.Reason is not null))
-                        Fail("ReversalReasonInformation[" + r2 + "].Reason", "must be present");
+                        Fail("ReversalReasonInformation[" + r2 + "].Reason", "must be present when PaymentInformationReversal is present and PaymentInformationReversal equals true");
                     r2++;
                 }
                 if (found1 == 0)

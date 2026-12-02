@@ -30,7 +30,7 @@ public partial class PoliticallyExposedPerson1Validator : AbstractValidator<IPol
             if ((x?.PoliticallyExposedPersonType as BeneficialStrategies.Iso20022.Choices.PoliticalExposureType2Choice.ICode)?.Value == PoliticalExposureType2Code.NoPoliticalExposure)
             {
                 if (!(!(x?.PoliticallyExposedPersonStatus is not null)))
-                    Fail("PoliticallyExposedPersonStatus", "must not be present");
+                    Fail("PoliticallyExposedPersonStatus", "must not be present when PoliticallyExposedPersonType.Code equals NoPoliticalExposure");
             }
         });
 

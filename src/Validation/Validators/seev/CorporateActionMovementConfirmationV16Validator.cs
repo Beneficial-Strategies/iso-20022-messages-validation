@@ -70,7 +70,7 @@ public partial class CorporateActionMovementConfirmationV16Validator : AbstractV
             if (((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i3 => i3?.AmountDetails?.CashAmountCarriedForward is not null)) || ((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i4 => i4?.AmountDetails?.CashAmountBroughtForward is not null)))
             {
                 if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.ScripDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.DividendReinvestment)))
-                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals DVSC or CorporateActionGeneralInformation.EventType.Code equals DRIP");
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals DVSC or CorporateActionGeneralInformation.EventType.Code equals DRIP when (CorporateActionConfirmationDetails.CashMovementDetails.AmountDetails.CashAmountCarriedForward is present or CorporateActionConfirmationDetails.CashMovementDetails.AmountDetails.CashAmountBroughtForward is present)");
             }
         });
 
@@ -87,7 +87,7 @@ public partial class CorporateActionMovementConfirmationV16Validator : AbstractV
             if (((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i3 => i3?.TaxVoucherDetails?.BargainDate is not null)) || ((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i4 => i4?.TaxVoucherDetails?.BargainSettlementDate is not null)))
             {
                 if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.DividendReinvestment))
-                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal DRIP");
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal DRIP when (CorporateActionConfirmationDetails.CashMovementDetails.TaxVoucherDetails.BargainDate is present or CorporateActionConfirmationDetails.CashMovementDetails.TaxVoucherDetails.BargainSettlementDate is present)");
             }
         });
 
@@ -106,7 +106,7 @@ public partial class CorporateActionMovementConfirmationV16Validator : AbstractV
             if ((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat23Choice.ICode)?.Value == AdditionalBusinessProcess12Code.IncentivePremiumPayment))
             {
                 if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.Consent))
-                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal Consent");
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal Consent when CorporateActionDetails.AdditionalBusinessProcessIndicator[*].Code equals IncentivePremiumPayment");
             }
         });
 
@@ -119,9 +119,9 @@ public partial class CorporateActionMovementConfirmationV16Validator : AbstractV
             if ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.IntermediateSecuritiesDistribution)
             {
                 if (!(x?.CorporateActionDetails is not null))
-                    Fail("CorporateActionDetails", "must be present");
+                    Fail("CorporateActionDetails", "must be present when CorporateActionGeneralInformation.EventType.Code equals IntermediateSecuritiesDistribution");
                 if (!(x?.CorporateActionDetails?.IntermediateSecuritiesDistributionType is not null))
-                    Fail("CorporateActionDetails.IntermediateSecuritiesDistributionType", "must be present");
+                    Fail("CorporateActionDetails.IntermediateSecuritiesDistributionType", "must be present when CorporateActionGeneralInformation.EventType.Code equals IntermediateSecuritiesDistribution");
             }
         });
 
@@ -135,7 +135,7 @@ public partial class CorporateActionMovementConfirmationV16Validator : AbstractV
             if ((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).Any(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat23Choice.ICode)?.Value == AdditionalBusinessProcess12Code.IncentivePremiumPayment))
             {
                 if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.Consent))
-                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal CONS");
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal CONS when CorporateActionDetails.AdditionalBusinessProcessIndicator.Code equals INCP");
             }
         });
 
@@ -148,7 +148,7 @@ public partial class CorporateActionMovementConfirmationV16Validator : AbstractV
             if (x?.Pagination is not null)
             {
                 if (!(x?.MovementConfirmationIdentification is not null))
-                    Fail("MovementConfirmationIdentification", "must be present");
+                    Fail("MovementConfirmationIdentification", "must be present when Pagination is present");
             }
         });
 

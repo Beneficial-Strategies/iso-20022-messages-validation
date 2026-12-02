@@ -30,7 +30,7 @@ public partial class StatusReasonInformation1Validator : AbstractValidator<IStat
             if ((x?.StatusReason as BeneficialStrategies.Iso20022.Choices.StatusReason1Choice.ICode)?.Value == TransactionRejectReason2Code.Narrative)
             {
                 if (!((x?.AdditionalStatusReasonInformation?.Any() ?? false)))
-                    Fail("AdditionalStatusReasonInformation", "must be present");
+                    Fail("AdditionalStatusReasonInformation", "must be present when StatusReason.Code equals NARR");
             }
         });
 

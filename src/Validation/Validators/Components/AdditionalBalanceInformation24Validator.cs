@@ -42,7 +42,7 @@ public partial class AdditionalBalanceInformation24Validator : AbstractValidator
             if ((x?.SubBalanceType as BeneficialStrategies.Iso20022.Choices.SubBalanceType14Choice.ICode)?.Value == SecuritiesBalanceType7Code.EligibleForCollateralPurposes)
             {
                 if (!(!((x?.Quantity?.Quantity as BeneficialStrategies.Iso20022.Choices.SubBalanceQuantity9Choice.IQuantityAndAvailability) is not null)))
-                    Fail("Quantity.Quantity.QuantityAndAvailability", "must not be present");
+                    Fail("Quantity.Quantity.QuantityAndAvailability", "must not be present when SubBalanceType.Code equals EligibleForCollateralPurposes");
             }
         });
 

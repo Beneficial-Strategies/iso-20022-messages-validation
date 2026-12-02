@@ -41,7 +41,7 @@ public partial class Instruction4Validator : AbstractValidator<IInstruction4>
             if (x?.Proxy is not null)
             {
                 if (!((x?.SpecificInstructionRequest?.ParticipationMethod as BeneficialStrategies.Iso20022.Choices.ParticipationMethod1Choice.ICode)?.Value == VotingParticipationMethod1Code.Proxy))
-                    Fail("SpecificInstructionRequest.ParticipationMethod.Code", "must equal Proxy");
+                    Fail("SpecificInstructionRequest.ParticipationMethod.Code", "must equal Proxy when Proxy is present");
             }
         });
 
@@ -54,7 +54,7 @@ public partial class Instruction4Validator : AbstractValidator<IInstruction4>
             if (((x?.MeetingAttendee ?? []).All(i1 => i1 is not null)) && ((x?.MeetingAttendee?.Any() ?? false)))
             {
                 if (!((x?.SpecificInstructionRequest?.ParticipationMethod as BeneficialStrategies.Iso20022.Choices.ParticipationMethod1Choice.ICode)?.Value == VotingParticipationMethod1Code.InPerson))
-                    Fail("SpecificInstructionRequest.ParticipationMethod.Code", "must equal InPerson");
+                    Fail("SpecificInstructionRequest.ParticipationMethod.Code", "must equal InPerson when MeetingAttendee[*] is present");
             }
         });
 

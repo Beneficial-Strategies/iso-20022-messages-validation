@@ -32,7 +32,7 @@ public partial class Transactions9Validator : AbstractValidator<ITransactions9>
             if (x?.PaymentCommonInformation?.CommonStatus?.Skip(0).FirstOrDefault() is not null)
             {
                 if (!((x?.TransactionReport ?? []).All(i2 => !((i2?.TransactionOrError as BeneficialStrategies.Iso20022.Choices.TransactionOrError5Choice.ITransaction)?.Payment?.Status?.Skip(0).FirstOrDefault() is not null))))
-                    Fail("TransactionReport[*].TransactionOrError.Transaction.Payment.Status[0]", "must not be present");
+                    Fail("TransactionReport[*].TransactionOrError.Transaction.Payment.Status[0]", "must not be present when PaymentCommonInformation.CommonStatus[0] is present");
             }
         });
 
@@ -48,7 +48,7 @@ public partial class Transactions9Validator : AbstractValidator<ITransactions9>
                 foreach (var i1 in x?.TransactionReport ?? [])
                 {
                     if (!(!((i1?.TransactionOrError as BeneficialStrategies.Iso20022.Choices.TransactionOrError5Choice.ITransaction)?.Payment?.RequestedExecutionDate is not null)))
-                        Fail("TransactionReport[" + r2 + "].TransactionOrError.Transaction.Payment.RequestedExecutionDate", "must not be present");
+                        Fail("TransactionReport[" + r2 + "].TransactionOrError.Transaction.Payment.RequestedExecutionDate", "must not be present when PaymentCommonInformation.RequestedExecutionDate is present");
                     r2++;
                 }
             }
@@ -66,7 +66,7 @@ public partial class Transactions9Validator : AbstractValidator<ITransactions9>
                 foreach (var i1 in x?.TransactionReport ?? [])
                 {
                     if (!(!((i1?.TransactionOrError as BeneficialStrategies.Iso20022.Choices.TransactionOrError5Choice.ITransaction)?.CreditDebitIndicator is not null)))
-                        Fail("TransactionReport[" + r2 + "].TransactionOrError.Transaction.CreditDebitIndicator", "must not be present");
+                        Fail("TransactionReport[" + r2 + "].TransactionOrError.Transaction.CreditDebitIndicator", "must not be present when PaymentCommonInformation.CreditDebitIndicator is present");
                     r2++;
                 }
             }

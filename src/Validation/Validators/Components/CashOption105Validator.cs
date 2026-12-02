@@ -60,7 +60,7 @@ public partial class CashOption105Validator : AbstractValidator<ICashOption105>
             if (((x?.OtherIncomeType ?? []).All(i1 => i1 is not null)) && ((x?.OtherIncomeType?.Any() ?? false)))
             {
                 if (!(x?.IncomeType is not null))
-                    Fail("IncomeType", "must be present");
+                    Fail("IncomeType", "must be present when OtherIncomeType[*] is present");
             }
         });
 

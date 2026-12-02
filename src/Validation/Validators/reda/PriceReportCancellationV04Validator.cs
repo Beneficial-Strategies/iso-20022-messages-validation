@@ -50,7 +50,7 @@ public partial class PriceReportCancellationV04Validator : AbstractValidator<IPr
             if (RuleOps.IsText(x?.CompletePriceCancellation, "False"))
             {
                 if (!(((x?.CancelledPriceValuationDetails ?? []).All(i1 => i1 is not null)) && ((x?.CancelledPriceValuationDetails?.Any() ?? false))))
-                    Fail("CancelledPriceValuationDetails[*]", "must be present");
+                    Fail("CancelledPriceValuationDetails[*]", "must be present when CompletePriceCancellation equals False");
             }
         });
 
@@ -63,7 +63,7 @@ public partial class PriceReportCancellationV04Validator : AbstractValidator<IPr
             if (RuleOps.IsText(x?.CompletePriceCancellation, "True"))
             {
                 if (!((x?.CancelledPriceValuationDetails ?? []).All(i1 => !(i1 is not null))))
-                    Fail("CancelledPriceValuationDetails[*]", "must not be present");
+                    Fail("CancelledPriceValuationDetails[*]", "must not be present when CompletePriceCancellation equals True");
             }
         });
 

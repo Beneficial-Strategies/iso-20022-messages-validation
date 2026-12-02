@@ -28,7 +28,7 @@ public partial class TaxDetailsValidator : AbstractValidator<ITaxDetails>
             if (!(x?.CertificateIdentification is not null))
             {
                 if (!(x?.TaxType is not null))
-                    Fail("TaxType", "must be present");
+                    Fail("TaxType", "must be present when CertificateIdentification is absent");
             }
         });
 

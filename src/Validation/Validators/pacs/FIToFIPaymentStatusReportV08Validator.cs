@@ -44,7 +44,7 @@ public partial class FIToFIPaymentStatusReportV08Validator : AbstractValidator<I
                 foreach (var i6 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(!(RuleOps.InList(i6?.TransactionStatus, CodeLists.ValidationRuleRejected1Code))))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be one of ValidationRuleRejected1Code");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be one of ValidationRuleRejected1Code when OriginalGroupInformationAndStatus[*].GroupStatus is present and OriginalGroupInformationAndStatus[*].GroupStatus is in ValidationRuleStatus1Code and TransactionInformationAndStatus[*].TransactionStatus is present");
                     r2++;
                 }
             }
@@ -62,7 +62,7 @@ public partial class FIToFIPaymentStatusReportV08Validator : AbstractValidator<I
                 foreach (var i6 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(!(RuleOps.InList(i6?.TransactionStatus, CodeLists.ValidationRuleRejected1Code))))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be one of ValidationRuleRejected1Code");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be one of ValidationRuleRejected1Code when OriginalGroupInformationAndStatus[*].GroupStatus is present and OriginalGroupInformationAndStatus[*].GroupStatus is in ValidationRulePending1Code and TransactionInformationAndStatus[*].TransactionStatus is present");
                     r2++;
                 }
             }
@@ -80,7 +80,7 @@ public partial class FIToFIPaymentStatusReportV08Validator : AbstractValidator<I
                 foreach (var i6 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(RuleOps.InList(i6?.TransactionStatus, CodeLists.ValidationRuleRejected1Code)))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must be one of ValidationRuleRejected1Code");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must be one of ValidationRuleRejected1Code when OriginalGroupInformationAndStatus[*].GroupStatus is present and OriginalGroupInformationAndStatus[*].GroupStatus is in ValidationRuleRejected1Code and TransactionInformationAndStatus[*].TransactionStatus is present");
                     r2++;
                 }
             }
@@ -98,7 +98,7 @@ public partial class FIToFIPaymentStatusReportV08Validator : AbstractValidator<I
                 foreach (var i5 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(!(i5?.TransactionStatus is not null)))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be present");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be present when OriginalGroupInformationAndStatus[*].GroupStatus is present and OriginalGroupInformationAndStatus[*].GroupStatus is in ValidationRuleReceived1Code and TransactionInformationAndStatus[0] is present");
                     r2++;
                 }
             }
@@ -121,7 +121,7 @@ public partial class FIToFIPaymentStatusReportV08Validator : AbstractValidator<I
                 {
                     found1++;
                     if (!(i2?.OriginalGroupInformation is not null))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].OriginalGroupInformation", "must be present");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].OriginalGroupInformation", "must be present when OriginalGroupInformationAndStatus[*] is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -141,7 +141,7 @@ public partial class FIToFIPaymentStatusReportV08Validator : AbstractValidator<I
                 foreach (var i3 in x?.TransactionInformationAndStatus ?? [])
                 {
                     if (!(!(i3?.OriginalGroupInformation is not null)))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].OriginalGroupInformation", "must not be present");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].OriginalGroupInformation", "must not be present when OriginalGroupInformationAndStatus[0] is present and OriginalGroupInformationAndStatus[1] is absent");
                     r2++;
                 }
             }
@@ -161,7 +161,7 @@ public partial class FIToFIPaymentStatusReportV08Validator : AbstractValidator<I
                 {
                     found1++;
                     if (!(i2?.OriginalGroupInformation is not null))
-                        Fail("TransactionInformationAndStatus[" + r2 + "].OriginalGroupInformation", "must be present");
+                        Fail("TransactionInformationAndStatus[" + r2 + "].OriginalGroupInformation", "must be present when OriginalGroupInformationAndStatus[1] is present");
                     r2++;
                 }
                 if (found1 == 0)

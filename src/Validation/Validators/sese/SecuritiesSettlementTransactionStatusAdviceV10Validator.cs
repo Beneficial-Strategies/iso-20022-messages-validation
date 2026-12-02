@@ -52,7 +52,7 @@ public partial class SecuritiesSettlementTransactionStatusAdviceV10Validator : A
             if ((!(x?.MatchingStatus is not null)) && (!(x?.SettlementStatus is not null)) && (!(x?.InferredMatchingStatus is not null)))
             {
                 if (!(x?.ProcessingStatus is not null))
-                    Fail("ProcessingStatus", "must be present");
+                    Fail("ProcessingStatus", "must be present when MatchingStatus is absent and SettlementStatus is absent and InferredMatchingStatus is absent");
             }
         });
 
@@ -65,7 +65,7 @@ public partial class SecuritiesSettlementTransactionStatusAdviceV10Validator : A
             if ((!(x?.ProcessingStatus is not null)) && (!(x?.SettlementStatus is not null)) && (!(x?.InferredMatchingStatus is not null)))
             {
                 if (!(x?.MatchingStatus is not null))
-                    Fail("MatchingStatus", "must be present");
+                    Fail("MatchingStatus", "must be present when ProcessingStatus is absent and SettlementStatus is absent and InferredMatchingStatus is absent");
             }
         });
 
@@ -78,7 +78,7 @@ public partial class SecuritiesSettlementTransactionStatusAdviceV10Validator : A
             if ((!(x?.ProcessingStatus is not null)) && (!(x?.MatchingStatus is not null)) && (!(x?.InferredMatchingStatus is not null)))
             {
                 if (!(x?.SettlementStatus is not null))
-                    Fail("SettlementStatus", "must be present");
+                    Fail("SettlementStatus", "must be present when ProcessingStatus is absent and MatchingStatus is absent and InferredMatchingStatus is absent");
             }
         });
 
@@ -91,7 +91,7 @@ public partial class SecuritiesSettlementTransactionStatusAdviceV10Validator : A
             if ((!(x?.ProcessingStatus is not null)) && (!(x?.MatchingStatus is not null)) && (!(x?.SettlementStatus is not null)))
             {
                 if (!(x?.InferredMatchingStatus is not null))
-                    Fail("InferredMatchingStatus", "must be present");
+                    Fail("InferredMatchingStatus", "must be present when ProcessingStatus is absent and MatchingStatus is absent and SettlementStatus is absent");
             }
         });
 

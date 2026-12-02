@@ -66,7 +66,7 @@ public partial class Undertaking3Validator : AbstractValidator<IUndertaking3>
             if (x?.SecondAdvisingParty is not null)
             {
                 if (!(x?.AdvisingParty is not null))
-                    Fail("AdvisingParty", "must be present");
+                    Fail("AdvisingParty", "must be present when SecondAdvisingParty is present");
             }
         });
 
@@ -79,7 +79,7 @@ public partial class Undertaking3Validator : AbstractValidator<IUndertaking3>
             if (RuleOps.IsText(x?.ConfirmationIndicator, "true"))
             {
                 if (!(RuleOps.InList(x?.ConfirmationPartyType, CodeLists.ValidationRuleConfirmation1Code)))
-                    Fail("ConfirmationPartyType", "must be one of ValidationRuleConfirmation1Code");
+                    Fail("ConfirmationPartyType", "must be one of ValidationRuleConfirmation1Code when ConfirmationIndicator equals true");
             }
         });
 
@@ -93,7 +93,7 @@ public partial class Undertaking3Validator : AbstractValidator<IUndertaking3>
             if (x?.ConfirmationPartyType == ExternalTypeOfParty1Code.ConfirmationParty)
             {
                 if (!((x?.AdditionalParty ?? []).Any(i1 => (i1?.Type as BeneficialStrategies.Iso20022.Choices.PartyType1Choice.ICode)?.Value == ExternalTypeOfParty1Code.ConfirmationParty)))
-                    Fail("AdditionalParty.Type.Code", "must equal CONF");
+                    Fail("AdditionalParty.Type.Code", "must equal CONF when ConfirmationPartyType equals CONF");
             }
         });
 
@@ -106,7 +106,7 @@ public partial class Undertaking3Validator : AbstractValidator<IUndertaking3>
             if (x?.IssuanceType == IssuanceType1Code.UndertakingViaAdvisingParty)
             {
                 if (!(x?.AdvisingParty is not null))
-                    Fail("AdvisingParty", "must be present");
+                    Fail("AdvisingParty", "must be present when IssuanceType equals UndertakingViaAdvisingParty");
             }
         });
 
@@ -122,7 +122,7 @@ public partial class Undertaking3Validator : AbstractValidator<IUndertaking3>
             if (RuleOps.InList(x?.IssuanceType, CodeLists.ValidationRuleIssuanceType1Code))
             {
                 if (!(x?.Type is not null))
-                    Fail("Type", "must be present");
+                    Fail("Type", "must be present when IssuanceType is in ValidationRuleIssuanceType1Code");
             }
         });
 
@@ -135,7 +135,7 @@ public partial class Undertaking3Validator : AbstractValidator<IUndertaking3>
             if (RuleOps.IsText(x?.MultipleDemandIndicator, "true"))
             {
                 if (!(!RuleOps.IsText(x?.PartialDemandIndicator, "false")))
-                    Fail("PartialDemandIndicator", "must not equal false");
+                    Fail("PartialDemandIndicator", "must not equal false when MultipleDemandIndicator equals true");
             }
         });
 

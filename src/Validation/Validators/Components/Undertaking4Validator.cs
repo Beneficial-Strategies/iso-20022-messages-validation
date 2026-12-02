@@ -55,7 +55,7 @@ public partial class Undertaking4Validator : AbstractValidator<IUndertaking4>
             if (RuleOps.IsText(x?.MultipleDemandIndicator, "true"))
             {
                 if (!(!RuleOps.IsText(x?.PartialDemandIndicator, "false")))
-                    Fail("PartialDemandIndicator", "must not equal false");
+                    Fail("PartialDemandIndicator", "must not equal false when MultipleDemandIndicator equals true");
             }
         });
 

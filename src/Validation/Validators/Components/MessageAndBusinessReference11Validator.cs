@@ -36,7 +36,7 @@ public partial class MessageAndBusinessReference11Validator : AbstractValidator<
             if ((x?.Reference as BeneficialStrategies.Iso20022.Choices.References63Choice.IPreviousReference)?.MessageName is not null)
             {
                 if (!(RuleOps.StartsWithAny((x?.Reference as BeneficialStrategies.Iso20022.Choices.References63Choice.IPreviousReference)?.MessageName, "sese.001", "sese.002", "sese.005", "sese.006", "sese.012", "sese.014")))
-                    Fail("Reference.PreviousReference.MessageName", "Reference.PreviousReference.MessageName starts with one of sese.001,sese.002,sese.005,sese.006,sese.012,sese.014");
+                    Fail("Reference.PreviousReference.MessageName", "Reference.PreviousReference.MessageName starts with one of sese.001,sese.002,sese.005,sese.006,sese.012,sese.014 when Reference.PreviousReference.MessageName is present");
             }
         });
 

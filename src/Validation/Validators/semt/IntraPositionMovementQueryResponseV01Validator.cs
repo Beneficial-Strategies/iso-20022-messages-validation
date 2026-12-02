@@ -38,7 +38,7 @@ public partial class IntraPositionMovementQueryResponseV01Validator : AbstractVa
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
             {
                 if (!((x?.Movements?.Any() ?? false)))
-                    Fail("Movements", "must be present");
+                    Fail("Movements", "must be present when ReportGeneralDetails.ActivityIndicator equals true");
             }
         });
 
@@ -52,7 +52,7 @@ public partial class IntraPositionMovementQueryResponseV01Validator : AbstractVa
             if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
             {
                 if (!((x?.Movements ?? []).All(i1 => !(i1 is not null))))
-                    Fail("Movements", "must not be present");
+                    Fail("Movements", "must not be present when ReportGeneralDetails.ActivityIndicator equals false");
             }
         });
 
@@ -74,7 +74,7 @@ public partial class IntraPositionMovementQueryResponseV01Validator : AbstractVa
                     {
                         found1++;
                         if (!(i2?.MovementDetails is not null))
-                            Fail("Movements[" + r2 + "].Movement[" + r3 + "].MovementDetails", "must be present");
+                            Fail("Movements[" + r2 + "].Movement[" + r3 + "].MovementDetails", "must be present when ReportGeneralDetails.QueryType equals FULL");
                         r3++;
                     }
                     r2++;
@@ -100,7 +100,7 @@ public partial class IntraPositionMovementQueryResponseV01Validator : AbstractVa
                     foreach (var i2 in i1?.Movement ?? [])
                     {
                         if (!(!(i2?.MovementDetails is not null)))
-                            Fail("Movements[" + r2 + "].Movement[" + r3 + "].MovementDetails", "must not be present");
+                            Fail("Movements[" + r2 + "].Movement[" + r3 + "].MovementDetails", "must not be present when ReportGeneralDetails.QueryType equals STTS");
                         r3++;
                     }
                     r2++;

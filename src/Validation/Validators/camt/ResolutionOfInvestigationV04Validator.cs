@@ -64,7 +64,7 @@ public partial class ResolutionOfInvestigationV04Validator : AbstractValidator<I
             if (((x?.Status as BeneficialStrategies.Iso20022.Choices.InvestigationStatus3Choice.IConfirmation) is not null) && (RuleOps.InList((x?.Status as BeneficialStrategies.Iso20022.Choices.InvestigationStatus3Choice.IConfirmation)?.Value, CodeLists.InvestigationExecutionConfirmation4Code)))
             {
                 if (!(((x?.CancellationDetails ?? []).All(i1 => i1 is not null)) && ((x?.CancellationDetails?.Any() ?? false))))
-                    Fail("CancellationDetails[*]", "must be present");
+                    Fail("CancellationDetails[*]", "must be present when Status.Confirmation is present and Status.Confirmation is in InvestigationExecutionConfirmation4Code");
             }
         });
 
@@ -77,7 +77,7 @@ public partial class ResolutionOfInvestigationV04Validator : AbstractValidator<I
             if ((x?.ResolvedCase is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault() is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalGroupInformationAndStatus is not null))
             {
                 if (!(!(x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalGroupInformationAndStatus?.ResolvedCase is not null)))
-                    Fail("CancellationDetails[0].OriginalGroupInformationAndStatus.ResolvedCase", "must not be present");
+                    Fail("CancellationDetails[0].OriginalGroupInformationAndStatus.ResolvedCase", "must not be present when ResolvedCase is present and CancellationDetails[0] is present and CancellationDetails[0].OriginalGroupInformationAndStatus[0] is present");
             }
         });
 
@@ -96,7 +96,7 @@ public partial class ResolutionOfInvestigationV04Validator : AbstractValidator<I
                     foreach (var i5 in i4?.OriginalPaymentInformationAndStatus ?? [])
                     {
                         if (!(!(i5?.ResolvedCase is not null)))
-                            Fail("CancellationDetails[" + r2 + "].OriginalPaymentInformationAndStatus[" + r3 + "].ResolvedCase", "must not be present");
+                            Fail("CancellationDetails[" + r2 + "].OriginalPaymentInformationAndStatus[" + r3 + "].ResolvedCase", "must not be present when ResolvedCase is present and CancellationDetails[0] is present and CancellationDetails[0].OriginalPaymentInformationAndStatus[0] is present");
                         r3++;
                     }
                     r2++;
@@ -122,7 +122,7 @@ public partial class ResolutionOfInvestigationV04Validator : AbstractValidator<I
                         foreach (var i12 in i11?.TransactionInformationAndStatus ?? [])
                         {
                             if (!(!(i12?.ResolvedCase is not null)))
-                                Fail("CancellationDetails[" + r2 + "].OriginalPaymentInformationAndStatus[" + r3 + "].TransactionInformationAndStatus[" + r4 + "].ResolvedCase", "must not be present");
+                                Fail("CancellationDetails[" + r2 + "].OriginalPaymentInformationAndStatus[" + r3 + "].TransactionInformationAndStatus[" + r4 + "].ResolvedCase", "must not be present when ResolvedCase is present and CancellationDetails[0] is present and CancellationDetails[0].OriginalPaymentInformationAndStatus[*] is present and CancellationDetails[0].OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus[*] is present");
                             r4++;
                         }
                         r3++;
@@ -147,7 +147,7 @@ public partial class ResolutionOfInvestigationV04Validator : AbstractValidator<I
                     foreach (var i6 in i5?.TransactionInformationAndStatus ?? [])
                     {
                         if (!(!(i6?.ResolvedCase is not null)))
-                            Fail("CancellationDetails[" + r2 + "].TransactionInformationAndStatus[" + r3 + "].ResolvedCase", "must not be present");
+                            Fail("CancellationDetails[" + r2 + "].TransactionInformationAndStatus[" + r3 + "].ResolvedCase", "must not be present when ResolvedCase is present and CancellationDetails[0] is present and CancellationDetails[0].TransactionInformationAndStatus[*] is present");
                         r3++;
                     }
                     r2++;

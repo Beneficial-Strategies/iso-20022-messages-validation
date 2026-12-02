@@ -81,7 +81,7 @@ public partial class CorporateAction88Validator : AbstractValidator<ICorporateAc
                 foreach (var i2 in x?.OfferType ?? [])
                 {
                     if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat18Choice.ICode)?.Value != OfferType7Code.DissenterRightsNotApplicable))
-                        Fail("OfferType[" + r2 + "].Code", "must not equal NDIS");
+                        Fail("OfferType[" + r2 + "].Code", "must not equal NDIS when OfferType.Code equals DISS");
                     r2++;
                 }
             }
@@ -100,7 +100,7 @@ public partial class CorporateAction88Validator : AbstractValidator<ICorporateAc
                 foreach (var i2 in x?.OfferType ?? [])
                 {
                     if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat18Choice.ICode)?.Value != OfferType7Code.DissenterRights))
-                        Fail("OfferType[" + r2 + "].Code", "must not equal DISS");
+                        Fail("OfferType[" + r2 + "].Code", "must not equal DISS when OfferType.Code equals NDIS");
                     r2++;
                 }
             }
@@ -118,7 +118,7 @@ public partial class CorporateAction88Validator : AbstractValidator<ICorporateAc
                 foreach (var i2 in x?.OfferType ?? [])
                 {
                     if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat18Choice.ICode)?.Value != OfferType7Code.DissenterRightsNotApplicable))
-                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRightsNotApplicable");
+                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRightsNotApplicable when OfferType[*].Code equals DissenterRights");
                     r2++;
                 }
             }
@@ -136,7 +136,7 @@ public partial class CorporateAction88Validator : AbstractValidator<ICorporateAc
                 foreach (var i2 in x?.OfferType ?? [])
                 {
                     if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat18Choice.ICode)?.Value != OfferType7Code.DissenterRights))
-                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRights");
+                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRights when OfferType[*].Code equals DissenterRightsNotApplicable");
                     r2++;
                 }
             }
@@ -152,7 +152,7 @@ public partial class CorporateAction88Validator : AbstractValidator<ICorporateAc
             if ((x?.OfferType ?? []).Any(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat18Choice.ICode)?.Value == OfferType7Code.AcceptancePriority))
             {
                 if (!(x?.AcceptancePriorityLevel is not null))
-                    Fail("AcceptancePriorityLevel", "must be present");
+                    Fail("AcceptancePriorityLevel", "must be present when OfferType.Code equals ACPR");
             }
         });
 

@@ -68,7 +68,7 @@ public partial class CorporateActionOption1Validator : AbstractValidator<ICorpor
             if (RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true"))
             {
                 if (!(x?.PeriodDetails?.RevocabilityPeriod is not null))
-                    Fail("PeriodDetails.RevocabilityPeriod", "must be present");
+                    Fail("PeriodDetails.RevocabilityPeriod", "must be present when WithdrawalAllowedIndicator equals true");
             }
         });
 

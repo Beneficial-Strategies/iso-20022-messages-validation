@@ -31,7 +31,7 @@ public partial class ReturnReasonInformation10Validator : AbstractValidator<IRet
             if ((RuleOps.InList((x?.Reason as BeneficialStrategies.Iso20022.Choices.ReturnReason5Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code)) && (x?.Reason is not null) && ((x?.Reason as BeneficialStrategies.Iso20022.Choices.ReturnReason5Choice.ICode) is not null))
             {
                 if (!(((x?.AdditionalInformation ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.AdditionalInformation?.Any() ?? false))))
-                    Fail("AdditionalInformation[*]", "must be present");
+                    Fail("AdditionalInformation[*]", "must be present when Reason.Code is in ValidationRuleNarrative1Code and Reason is present and Reason.Code is present");
             }
         });
 

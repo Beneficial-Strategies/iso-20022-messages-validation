@@ -88,7 +88,7 @@ public partial class RedemptionExecution16Validator : AbstractValidator<IRedempt
                 foreach (var i1 in x?.RelatedPartyDetails ?? [])
                 {
                     if (!(!(i1?.OrderOriginatorEligibility is not null)))
-                        Fail("RelatedPartyDetails[" + r2 + "].OrderOriginatorEligibility", "must not be present");
+                        Fail("RelatedPartyDetails[" + r2 + "].OrderOriginatorEligibility", "must not be present when InvestmentAccountDetails.OrderOriginatorEligibility is present");
                     r2++;
                 }
             }
@@ -119,7 +119,7 @@ public partial class RedemptionExecution16Validator : AbstractValidator<IRedempt
             if ((RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false")) || (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "0")))
             {
                 if (!(!(x?.PhysicalDeliveryDetails is not null)))
-                    Fail("PhysicalDeliveryDetails", "must not be present");
+                    Fail("PhysicalDeliveryDetails", "must not be present when (PhysicalDeliveryIndicator equals false or PhysicalDeliveryIndicator equals 0)");
             }
         });
 
@@ -132,7 +132,7 @@ public partial class RedemptionExecution16Validator : AbstractValidator<IRedempt
             if ((RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true")) || (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "1")))
             {
                 if (!(x?.PhysicalDeliveryDetails is not null))
-                    Fail("PhysicalDeliveryDetails", "must be present");
+                    Fail("PhysicalDeliveryDetails", "must be present when (PhysicalDeliveryIndicator equals true or PhysicalDeliveryIndicator equals 1)");
             }
         });
 

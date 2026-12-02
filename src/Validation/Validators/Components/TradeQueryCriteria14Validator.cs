@@ -34,7 +34,7 @@ public partial class TradeQueryCriteria14Validator : AbstractValidator<ITradeQue
             if (RuleOps.IsText(x?.TradeLifeCycleHistory, "false"))
             {
                 if (!(!(x?.TimeCriteria?.ReportingDateTime is not null)))
-                    Fail("TimeCriteria.ReportingDateTime", "must not be present");
+                    Fail("TimeCriteria.ReportingDateTime", "must not be present when TradeLifeCycleHistory equals false");
             }
         });
 

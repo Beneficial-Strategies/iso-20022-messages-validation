@@ -37,7 +37,7 @@ public partial class GroupHeader9Validator : AbstractValidator<IGroupHeader9>
             if (RuleOps.IsText(x?.GroupReversal, "true"))
             {
                 if (!(!(x?.ControlSum is not null)))
-                    Fail("ControlSum", "must not be present");
+                    Fail("ControlSum", "must not be present when GroupReversal equals true");
             }
         });
 
@@ -54,7 +54,7 @@ public partial class GroupHeader9Validator : AbstractValidator<IGroupHeader9>
             if (x?.TotalReversedInterbankSettlementAmount is not null)
             {
                 if (!(x?.InterbankSettlementDate is not null))
-                    Fail("InterbankSettlementDate", "must be present");
+                    Fail("InterbankSettlementDate", "must be present when TotalReversedInterbankSettlementAmount is present");
             }
         });
 

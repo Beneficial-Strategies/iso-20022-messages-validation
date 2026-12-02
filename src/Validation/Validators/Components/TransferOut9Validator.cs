@@ -38,7 +38,7 @@ public partial class TransferOut9Validator : AbstractValidator<ITransferOut9>
             if ((x?.TransferDetails ?? []).Any(i1 => i1?.RequestedSettlementDate is not null))
             {
                 if (!(!(x?.SettlementDetails?.RequestedSettlementDate is not null)))
-                    Fail("SettlementDetails.RequestedSettlementDate", "must not be present");
+                    Fail("SettlementDetails.RequestedSettlementDate", "must not be present when TransferDetails.RequestedSettlementDate is present");
             }
         });
 

@@ -44,7 +44,7 @@ public partial class UnitPrice6Validator : AbstractValidator<IUnitPrice6>
             if (x?.Type?.Structured != TypeOfPrice6Code.NonAdjustedUnpublished)
             {
                 if (!(!(x?.CalculationBasis is not null)))
-                    Fail("CalculationBasis", "must not be present");
+                    Fail("CalculationBasis", "must not be present when Type.Structured differs from NAUP");
             }
         });
 

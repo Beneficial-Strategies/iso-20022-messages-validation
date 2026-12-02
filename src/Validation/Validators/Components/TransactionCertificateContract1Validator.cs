@@ -28,7 +28,7 @@ public partial class TransactionCertificateContract1Validator : AbstractValidato
             if (!((x?.ContractReference as BeneficialStrategies.Iso20022.Choices.ContractRegistrationReference1Choice.IRegisteredContractIdentification) is not null))
             {
                 if (!(!(x?.TransactionAmountInContractCurrency is not null)))
-                    Fail("TransactionAmountInContractCurrency", "must not be present");
+                    Fail("TransactionAmountInContractCurrency", "must not be present when ContractReference.RegisteredContractIdentification is absent");
             }
         });
 

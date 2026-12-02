@@ -37,9 +37,9 @@ public partial class ChargesPerType5Validator : AbstractValidator<IChargesPerTyp
             if ((((x?.Record ?? []).All(i1 => i1?.ChargesAccount is not null)) && ((x?.Record ?? []).Any(i2 => i2?.ChargesAccount is not null))) || (((x?.Record ?? []).All(i3 => i3?.ChargesAccountOwner is not null)) && ((x?.Record ?? []).Any(i4 => i4?.ChargesAccountOwner is not null))))
             {
                 if (!(!(x?.ChargesAccount is not null)))
-                    Fail("ChargesAccount", "must not be present");
+                    Fail("ChargesAccount", "must not be present when (Record[*].ChargesAccount is present or Record[*].ChargesAccountOwner is present)");
                 if (!(!(x?.ChargesAccountOwner is not null)))
-                    Fail("ChargesAccountOwner", "must not be present");
+                    Fail("ChargesAccountOwner", "must not be present when (Record[*].ChargesAccount is present or Record[*].ChargesAccountOwner is present)");
             }
         });
 
@@ -55,14 +55,14 @@ public partial class ChargesPerType5Validator : AbstractValidator<IChargesPerTyp
                 foreach (var i1 in x?.Record ?? [])
                 {
                     if (!(!(i1?.ChargesAccount is not null)))
-                        Fail("Record[" + r2 + "].ChargesAccount", "must not be present");
+                        Fail("Record[" + r2 + "].ChargesAccount", "must not be present when (ChargesAccount is present or ChargesAccountOwner is present)");
                     r2++;
                 }
                 var r4 = 0;
                 foreach (var i2 in x?.Record ?? [])
                 {
                     if (!(!(i2?.ChargesAccountOwner is not null)))
-                        Fail("Record[" + r4 + "].ChargesAccountOwner", "must not be present");
+                        Fail("Record[" + r4 + "].ChargesAccountOwner", "must not be present when (ChargesAccount is present or ChargesAccountOwner is present)");
                     r4++;
                 }
             }

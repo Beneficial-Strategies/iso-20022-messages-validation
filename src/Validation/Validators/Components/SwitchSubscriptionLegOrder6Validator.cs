@@ -45,7 +45,7 @@ public partial class SwitchSubscriptionLegOrder6Validator : AbstractValidator<IS
             if ((RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false")) || (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "0")))
             {
                 if (!(!(x?.PhysicalDeliveryDetails is not null)))
-                    Fail("PhysicalDeliveryDetails", "must not be present");
+                    Fail("PhysicalDeliveryDetails", "must not be present when (PhysicalDeliveryIndicator equals false or PhysicalDeliveryIndicator equals 0)");
             }
         });
 
@@ -58,7 +58,7 @@ public partial class SwitchSubscriptionLegOrder6Validator : AbstractValidator<IS
             if ((RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true")) || (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "1")))
             {
                 if (!(x?.PhysicalDeliveryDetails is not null))
-                    Fail("PhysicalDeliveryDetails", "must be present");
+                    Fail("PhysicalDeliveryDetails", "must be present when (PhysicalDeliveryIndicator equals true or PhysicalDeliveryIndicator equals 1)");
             }
         });
 

@@ -39,7 +39,7 @@ public partial class BuyInNotificationV03Validator : AbstractValidator<IBuyInNot
             if (RuleOps.IsText(x?.NotificationDetails?.WarningIndicator, "false"))
             {
                 if (!(x?.TransactionIdentification is not null))
-                    Fail("TransactionIdentification", "must be present");
+                    Fail("TransactionIdentification", "must be present when NotificationDetails.WarningIndicator equals false");
             }
         });
 

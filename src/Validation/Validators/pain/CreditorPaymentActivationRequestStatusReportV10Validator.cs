@@ -38,7 +38,7 @@ public partial class CreditorPaymentActivationRequestStatusReportV10Validator : 
                 foreach (var i3 in x?.OriginalPaymentInformationAndStatus ?? [])
                 {
                     if (!(RuleOps.InList(i3?.PaymentInformationStatus, CodeLists.ValidationRuleRejected1Code)))
-                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must be one of ValidationRuleRejected1Code");
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must be one of ValidationRuleRejected1Code when OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus is in ValidationRuleStatus1Code and OriginalPaymentInformationAndStatus[*].PaymentInformationStatus is present");
                     r2++;
                 }
             }
@@ -56,7 +56,7 @@ public partial class CreditorPaymentActivationRequestStatusReportV10Validator : 
                 foreach (var i3 in x?.OriginalPaymentInformationAndStatus ?? [])
                 {
                     if (!(RuleOps.InList(i3?.PaymentInformationStatus, CodeLists.ValidationRuleRejected1Code)))
-                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must be one of ValidationRuleRejected1Code");
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must be one of ValidationRuleRejected1Code when OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus is in ValidationRulePending1Code and OriginalPaymentInformationAndStatus[*].PaymentInformationStatus is present");
                     r2++;
                 }
             }
@@ -74,7 +74,7 @@ public partial class CreditorPaymentActivationRequestStatusReportV10Validator : 
                 foreach (var i3 in x?.OriginalPaymentInformationAndStatus ?? [])
                 {
                     if (!(RuleOps.InList(i3?.PaymentInformationStatus, CodeLists.ValidationRuleRejected1Code)))
-                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must be one of ValidationRuleRejected1Code");
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must be one of ValidationRuleRejected1Code when OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus is in ValidationRuleRejected1Code and OriginalPaymentInformationAndStatus[*].PaymentInformationStatus is present");
                     r2++;
                 }
             }
@@ -92,7 +92,7 @@ public partial class CreditorPaymentActivationRequestStatusReportV10Validator : 
                 foreach (var i2 in x?.OriginalPaymentInformationAndStatus ?? [])
                 {
                     if (!(!(i2?.PaymentInformationStatus is not null)))
-                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must not be present");
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must not be present when OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus is in ValidationRuleReceived1Code and OriginalPaymentInformationAndStatus[0] is present");
                     r2++;
                 }
             }

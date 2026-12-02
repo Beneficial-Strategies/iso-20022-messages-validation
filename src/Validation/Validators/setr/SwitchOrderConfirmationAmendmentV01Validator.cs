@@ -55,7 +55,7 @@ public partial class SwitchOrderConfirmationAmendmentV01Validator : AbstractVali
                     foreach (var i2 in i1?.RelatedPartyDetails ?? [])
                     {
                         if (!(!(i2?.OrderOriginatorEligibility is not null)))
-                            Fail(row0Name + "RelatedPartyDetails[" + r2 + "].OrderOriginatorEligibility", "must not be present");
+                            Fail(row0Name + "RelatedPartyDetails[" + r2 + "].OrderOriginatorEligibility", "must not be present when InvestmentAccountDetails.OrderOriginatorEligibility is present");
                         r2++;
                     }
                 }

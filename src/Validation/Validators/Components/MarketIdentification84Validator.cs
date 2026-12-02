@@ -31,12 +31,12 @@ public partial class MarketIdentification84Validator : AbstractValidator<IMarket
             if (((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType8Choice.ICode)?.Value == MarketType2Code.OverTheCounter) && (x?.Identification is not null))
             {
                 if (!((x?.Identification as BeneficialStrategies.Iso20022.Choices.MarketIdentification1Choice.IDescription) is not null))
-                    Fail("Identification.Description", "must be present");
+                    Fail("Identification.Description", "must be present when Type.Code equals OTCO and Identification is present");
             }
             if (((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType8Choice.ICode)?.Value == MarketType2Code.StockExchange) && (x?.Identification is not null))
             {
                 if (!((x?.Identification as BeneficialStrategies.Iso20022.Choices.MarketIdentification1Choice.IMarketIdentifierCode) is not null))
-                    Fail("Identification.MarketIdentifierCode", "must be present");
+                    Fail("Identification.MarketIdentifierCode", "must be present when Type.Code equals EXCH and Identification is present");
             }
         });
 

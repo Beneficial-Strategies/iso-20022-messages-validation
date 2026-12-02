@@ -32,7 +32,7 @@ public partial class ReturnReasonInformation5Validator : AbstractValidator<IRetu
             if ((x?.ReturnReason as BeneficialStrategies.Iso20022.Choices.ReturnReason1Choice.ICode)?.Value == TransactionRejectReason2Code.Narrative)
             {
                 if (!((x?.AdditionalReturnReasonInformation?.Any() ?? false)))
-                    Fail("AdditionalReturnReasonInformation", "must be present");
+                    Fail("AdditionalReturnReasonInformation", "must be present when ReturnReason.Code equals NARR");
             }
         });
 

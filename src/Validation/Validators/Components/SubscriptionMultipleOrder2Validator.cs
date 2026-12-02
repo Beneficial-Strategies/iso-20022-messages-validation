@@ -40,7 +40,7 @@ public partial class SubscriptionMultipleOrder2Validator : AbstractValidator<ISu
             if ((x?.IndividualOrderDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
             {
                 if (!(!(x?.BulkCashSettlementDetails is not null)))
-                    Fail("BulkCashSettlementDetails", "must not be present");
+                    Fail("BulkCashSettlementDetails", "must not be present when IndividualOrderDetails.CashSettlementDetails is present");
             }
         });
 

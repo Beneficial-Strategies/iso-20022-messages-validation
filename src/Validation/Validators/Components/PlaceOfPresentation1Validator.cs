@@ -27,7 +27,7 @@ public partial class PlaceOfPresentation1Validator : AbstractValidator<IPlaceOfP
             if (RuleOps.InList(x?.Place, CodeLists.ValidationRuleAnyBank1Code))
             {
                 if (!(x?.Country is not null))
-                    Fail("Country", "must be present");
+                    Fail("Country", "must be present when Place is in ValidationRuleAnyBank1Code");
             }
         });
 

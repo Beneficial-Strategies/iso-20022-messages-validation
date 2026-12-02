@@ -81,7 +81,7 @@ public partial class SecuritiesSettlementTransactionInstructionV12Validator : Ab
             if (x?.AdditionalPhysicalOrRegistrationDetails is not null)
             {
                 if (!(x?.SettlementTypeAndAdditionalParameters?.Payment == DeliveryReceiptType2Code.SeparateSettlement))
-                    Fail("SettlementTypeAndAdditionalParameters.Payment", "must equal FREE");
+                    Fail("SettlementTypeAndAdditionalParameters.Payment", "must equal FREE when AdditionalPhysicalOrRegistrationDetails is present");
             }
         });
 
@@ -94,7 +94,7 @@ public partial class SecuritiesSettlementTransactionInstructionV12Validator : Ab
             if (x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Receive)
             {
                 if (!(!((x?.TradeDetails?.CurrencyToBuyOrSell as BeneficialStrategies.Iso20022.Choices.CurrencyToBuyOrSell1Choice.ICurrencyToBuy) is not null)))
-                    Fail("TradeDetails.CurrencyToBuyOrSell.CurrencyToBuy", "must not be present");
+                    Fail("TradeDetails.CurrencyToBuyOrSell.CurrencyToBuy", "must not be present when SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Receive");
             }
         });
 
@@ -107,7 +107,7 @@ public partial class SecuritiesSettlementTransactionInstructionV12Validator : Ab
             if (x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery)
             {
                 if (!(!((x?.TradeDetails?.CurrencyToBuyOrSell as BeneficialStrategies.Iso20022.Choices.CurrencyToBuyOrSell1Choice.ICurrencyToSell) is not null)))
-                    Fail("TradeDetails.CurrencyToBuyOrSell.CurrencyToSell", "must not be present");
+                    Fail("TradeDetails.CurrencyToBuyOrSell.CurrencyToSell", "must not be present when SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Delivery");
             }
         });
 
@@ -120,7 +120,7 @@ public partial class SecuritiesSettlementTransactionInstructionV12Validator : Ab
             if (x?.SettlementTypeAndAdditionalParameters?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
             {
                 if (!(x?.SettlementAmount is not null))
-                    Fail("SettlementAmount", "must be present");
+                    Fail("SettlementAmount", "must be present when SettlementTypeAndAdditionalParameters.Payment equals AgainstPaymentSettlement");
             }
         });
 
@@ -133,7 +133,7 @@ public partial class SecuritiesSettlementTransactionInstructionV12Validator : Ab
             if (((x?.Linkages ?? []).All(i1 => i1?.LinkedQuantity is not null)) && ((x?.Linkages ?? []).Any(i2 => i2?.LinkedQuantity is not null)))
             {
                 if (!(((x?.SettlementParameters?.SecuritiesTransactionType as BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionType47Choice.ICode)?.Value == SecuritiesTransactionType23Code.PairOff) || ((x?.SettlementParameters?.SecuritiesTransactionType as BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionType47Choice.ICode)?.Value == SecuritiesTransactionType23Code.Turnaround)))
-                    Fail("SettlementParameters.SecuritiesTransactionType.Code", "one of these must hold: SettlementParameters.SecuritiesTransactionType.Code equals PairOff or SettlementParameters.SecuritiesTransactionType.Code equals Turnaround");
+                    Fail("SettlementParameters.SecuritiesTransactionType.Code", "one of these must hold: SettlementParameters.SecuritiesTransactionType.Code equals PairOff or SettlementParameters.SecuritiesTransactionType.Code equals Turnaround when Linkages[*].LinkedQuantity is present");
             }
         });
 
@@ -146,9 +146,9 @@ public partial class SecuritiesSettlementTransactionInstructionV12Validator : Ab
             if ((x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) && (!(x?.StandingSettlementInstructionDetails is not null)))
             {
                 if (!(x?.ReceivingSettlementParties?.Depository is not null))
-                    Fail("ReceivingSettlementParties.Depository", "must be present");
+                    Fail("ReceivingSettlementParties.Depository", "must be present when SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Delivery and StandingSettlementInstructionDetails is absent");
                 if (!(x?.ReceivingSettlementParties?.Party1 is not null))
-                    Fail("ReceivingSettlementParties.Party1", "must be present");
+                    Fail("ReceivingSettlementParties.Party1", "must be present when SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Delivery and StandingSettlementInstructionDetails is absent");
             }
         });
 
@@ -161,9 +161,9 @@ public partial class SecuritiesSettlementTransactionInstructionV12Validator : Ab
             if ((x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) && (!(x?.StandingSettlementInstructionDetails is not null)))
             {
                 if (!(x?.DeliveringSettlementParties?.Depository is not null))
-                    Fail("DeliveringSettlementParties.Depository", "must be present");
+                    Fail("DeliveringSettlementParties.Depository", "must be present when SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Receive and StandingSettlementInstructionDetails is absent");
                 if (!(x?.DeliveringSettlementParties?.Party1 is not null))
-                    Fail("DeliveringSettlementParties.Party1", "must be present");
+                    Fail("DeliveringSettlementParties.Party1", "must be present when SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Receive and StandingSettlementInstructionDetails is absent");
             }
         });
 
@@ -176,7 +176,7 @@ public partial class SecuritiesSettlementTransactionInstructionV12Validator : Ab
             if ((x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) && (x?.StandingSettlementInstructionDetails is not null))
             {
                 if (!((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty15Choice.ISeller) is not null))
-                    Fail("StandingSettlementInstructionDetails.Counterparty.Seller", "must be present");
+                    Fail("StandingSettlementInstructionDetails.Counterparty.Seller", "must be present when SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Receive and StandingSettlementInstructionDetails is present");
             }
         });
 
@@ -189,7 +189,7 @@ public partial class SecuritiesSettlementTransactionInstructionV12Validator : Ab
             if ((x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) && (x?.StandingSettlementInstructionDetails is not null))
             {
                 if (!((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty15Choice.IBuyer) is not null))
-                    Fail("StandingSettlementInstructionDetails.Counterparty.Buyer", "must be present");
+                    Fail("StandingSettlementInstructionDetails.Counterparty.Buyer", "must be present when SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Delivery and StandingSettlementInstructionDetails is present");
             }
         });
 

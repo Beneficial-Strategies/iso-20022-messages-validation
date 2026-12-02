@@ -34,9 +34,9 @@ public partial class ChargesPerTransaction3Validator : AbstractValidator<ICharge
             if ((((x?.Record ?? []).All(i1 => i1?.ChargesAccountAgent is not null)) && ((x?.Record ?? []).Any(i2 => i2?.ChargesAccountAgent is not null))) || (((x?.Record ?? []).All(i3 => i3?.ChargesAccountAgentAccount is not null)) && ((x?.Record ?? []).Any(i4 => i4?.ChargesAccountAgentAccount is not null))))
             {
                 if (!(!(x?.ChargesAccountAgent is not null)))
-                    Fail("ChargesAccountAgent", "must not be present");
+                    Fail("ChargesAccountAgent", "must not be present when (Record[*].ChargesAccountAgent is present or Record[*].ChargesAccountAgentAccount is present)");
                 if (!(!(x?.ChargesAccountAgentAccount is not null)))
-                    Fail("ChargesAccountAgentAccount", "must not be present");
+                    Fail("ChargesAccountAgentAccount", "must not be present when (Record[*].ChargesAccountAgent is present or Record[*].ChargesAccountAgentAccount is present)");
             }
         });
 
@@ -52,14 +52,14 @@ public partial class ChargesPerTransaction3Validator : AbstractValidator<ICharge
                 foreach (var i1 in x?.Record ?? [])
                 {
                     if (!(!(i1?.ChargesAccountAgent is not null)))
-                        Fail("Record[" + r2 + "].ChargesAccountAgent", "must not be present");
+                        Fail("Record[" + r2 + "].ChargesAccountAgent", "must not be present when (ChargesAccountAgent is present or ChargesAccountAgentAccount is present)");
                     r2++;
                 }
                 var r4 = 0;
                 foreach (var i2 in x?.Record ?? [])
                 {
                     if (!(!(i2?.ChargesAccountAgentAccount is not null)))
-                        Fail("Record[" + r4 + "].ChargesAccountAgentAccount", "must not be present");
+                        Fail("Record[" + r4 + "].ChargesAccountAgentAccount", "must not be present when (ChargesAccountAgent is present or ChargesAccountAgentAccount is present)");
                     r4++;
                 }
             }

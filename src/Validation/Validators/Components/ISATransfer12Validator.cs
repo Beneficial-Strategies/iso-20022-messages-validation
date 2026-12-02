@@ -49,15 +49,15 @@ public partial class ISATransfer12Validator : AbstractValidator<IISATransfer12>
             if ((((x?.ProductTransferAndReference?.ProductTransfer ?? []).All(i1 => (i1?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null)) && ((x?.ProductTransferAndReference?.ProductTransfer ?? []).Any(i2 => (i2?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null))) || (((x?.ProductTransferAndReference?.ProductTransfer ?? []).All(i3 => (i3?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IPortfolio) is not null)) && ((x?.ProductTransferAndReference?.ProductTransfer ?? []).Any(i4 => (i4?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IPortfolio) is not null))))
             {
                 if (!(!(x?.SecondaryIndividualInvestor is not null)))
-                    Fail("SecondaryIndividualInvestor", "must not be present");
+                    Fail("SecondaryIndividualInvestor", "must not be present when (ProductTransferAndReference.ProductTransfer[*].Portfolio.ISA is present or ProductTransferAndReference.ProductTransfer[*].Portfolio.Portfolio is present)");
                 if (!((x?.OtherIndividualInvestor ?? []).All(i5 => !(i5 is not null))))
-                    Fail("OtherIndividualInvestor", "must not be present");
+                    Fail("OtherIndividualInvestor", "must not be present when (ProductTransferAndReference.ProductTransfer[*].Portfolio.ISA is present or ProductTransferAndReference.ProductTransfer[*].Portfolio.Portfolio is present)");
                 if (!(!(x?.PrimaryCorporateInvestor is not null)))
-                    Fail("PrimaryCorporateInvestor", "must not be present");
+                    Fail("PrimaryCorporateInvestor", "must not be present when (ProductTransferAndReference.ProductTransfer[*].Portfolio.ISA is present or ProductTransferAndReference.ProductTransfer[*].Portfolio.Portfolio is present)");
                 if (!(!(x?.SecondaryCorporateInvestor is not null)))
-                    Fail("SecondaryCorporateInvestor", "must not be present");
+                    Fail("SecondaryCorporateInvestor", "must not be present when (ProductTransferAndReference.ProductTransfer[*].Portfolio.ISA is present or ProductTransferAndReference.ProductTransfer[*].Portfolio.Portfolio is present)");
                 if (!((x?.OtherCorporateInvestor ?? []).All(i6 => !(i6 is not null))))
-                    Fail("OtherCorporateInvestor", "must not be present");
+                    Fail("OtherCorporateInvestor", "must not be present when (ProductTransferAndReference.ProductTransfer[*].Portfolio.ISA is present or ProductTransferAndReference.ProductTransfer[*].Portfolio.Portfolio is present)");
             }
         });
 
@@ -74,9 +74,9 @@ public partial class ISATransfer12Validator : AbstractValidator<IISATransfer12>
             if (!(x?.PrimaryIndividualInvestor is not null))
             {
                 if (!(!(x?.SecondaryIndividualInvestor is not null)))
-                    Fail("SecondaryIndividualInvestor", "must not be present");
+                    Fail("SecondaryIndividualInvestor", "must not be present when PrimaryIndividualInvestor is absent");
                 if (!((x?.OtherIndividualInvestor ?? []).All(i1 => !(i1 is not null))))
-                    Fail("OtherIndividualInvestor", "must not be present");
+                    Fail("OtherIndividualInvestor", "must not be present when PrimaryIndividualInvestor is absent");
             }
         });
 
@@ -90,9 +90,9 @@ public partial class ISATransfer12Validator : AbstractValidator<IISATransfer12>
             if (!(x?.PrimaryCorporateInvestor is not null))
             {
                 if (!(!(x?.SecondaryCorporateInvestor is not null)))
-                    Fail("SecondaryCorporateInvestor", "must not be present");
+                    Fail("SecondaryCorporateInvestor", "must not be present when PrimaryCorporateInvestor is absent");
                 if (!((x?.OtherCorporateInvestor ?? []).All(i1 => !(i1 is not null))))
-                    Fail("OtherCorporateInvestor", "must not be present");
+                    Fail("OtherCorporateInvestor", "must not be present when PrimaryCorporateInvestor is absent");
             }
         });
 
@@ -109,7 +109,7 @@ public partial class ISATransfer12Validator : AbstractValidator<IISATransfer12>
             if (x?.NomineeAccount?.Servicer is not null)
             {
                 if (!(x?.NomineeAccount?.Servicer != x?.TransferorAccount?.Servicer))
-                    Fail("NomineeAccount.Servicer", "must differ from TransferorAccount.Servicer");
+                    Fail("NomineeAccount.Servicer", "must differ from TransferorAccount.Servicer when NomineeAccount.Servicer is present");
             }
         });
 

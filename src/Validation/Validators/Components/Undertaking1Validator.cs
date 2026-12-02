@@ -74,7 +74,7 @@ public partial class Undertaking1Validator : AbstractValidator<IUndertaking1>
             if (x?.SecondAdvisingParty is not null)
             {
                 if (!(x?.AdvisingParty is not null))
-                    Fail("AdvisingParty", "must be present");
+                    Fail("AdvisingParty", "must be present when SecondAdvisingParty is present");
             }
         });
 
@@ -87,7 +87,7 @@ public partial class Undertaking1Validator : AbstractValidator<IUndertaking1>
             if (RuleOps.IsText(x?.CounterUndertakingIndicator, "true"))
             {
                 if (!(x?.CounterUndertaking is not null))
-                    Fail("CounterUndertaking", "must be present");
+                    Fail("CounterUndertaking", "must be present when CounterUndertakingIndicator equals true");
             }
         });
 
@@ -100,7 +100,7 @@ public partial class Undertaking1Validator : AbstractValidator<IUndertaking1>
             if (RuleOps.IsText(x?.CounterUndertakingIndicator, "false"))
             {
                 if (!(!(x?.CounterUndertaking is not null)))
-                    Fail("CounterUndertaking", "must not be present");
+                    Fail("CounterUndertaking", "must not be present when CounterUndertakingIndicator equals false");
             }
         });
 

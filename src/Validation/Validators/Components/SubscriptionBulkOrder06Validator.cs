@@ -44,7 +44,7 @@ public partial class SubscriptionBulkOrder06Validator : AbstractValidator<ISubsc
                 ctx.Report("SettlementCurrency2Rule", "SubscriptionBulkOrder06: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrency2Rule).", property, expected);
             if (x?.BulkCashSettlementDetails is not null)
             {
-                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n))))
+                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n)), ctx.Iso(), "SettlementCurrency2Rule", "IndividualOrderDetails"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });
@@ -59,7 +59,7 @@ public partial class SubscriptionBulkOrder06Validator : AbstractValidator<ISubsc
             if ((x?.IndividualOrderDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
             {
                 if (!(!(x?.BulkCashSettlementDetails is not null)))
-                    Fail("BulkCashSettlementDetails", "must not be present");
+                    Fail("BulkCashSettlementDetails", "must not be present when IndividualOrderDetails.CashSettlementDetails is present");
             }
         });
 
@@ -73,7 +73,7 @@ public partial class SubscriptionBulkOrder06Validator : AbstractValidator<ISubsc
             if (x?.RequestedSettlementCurrency is not null)
             {
                 if (!(RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat((x?.IndividualOrderDetails ?? []).Select(i2 => i2?.SettlementAmount).Select(v => (object?)v?.Currency)))))
-                    Fail("RequestedSettlementCurrency", "RequestedSettlementCurrency is one value in all items (with /IndividualOrderDetails[*]/SettlementAmount/@Currency)");
+                    Fail("RequestedSettlementCurrency", "RequestedSettlementCurrency is one value in all items (with /IndividualOrderDetails[*]/SettlementAmount/@Currency) when RequestedSettlementCurrency is present");
             }
         });
 

@@ -46,7 +46,7 @@ public partial class SwitchOrder2Validator : AbstractValidator<ISwitchOrder2>
             if ((x?.RedemptionLegDetails ?? []).Any(i1 => (i1?.FinancialInstrumentQuantityChoice_ as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity3Choice.IPercentageOfTotalSubscriptionAmount) is not null))
             {
                 if (!(x?.TotalSubscriptionAmount is not null))
-                    Fail("TotalSubscriptionAmount", "must be present");
+                    Fail("TotalSubscriptionAmount", "must be present when RedemptionLegDetails.FinancialInstrumentQuantityChoice.PercentageOfTotalSubscriptionAmount is present");
             }
         });
 
@@ -60,7 +60,7 @@ public partial class SwitchOrder2Validator : AbstractValidator<ISwitchOrder2>
             if ((x?.SubscriptionLegDetails ?? []).Any(i1 => (i1?.FinancialInstrumentQuantityChoice_ as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity4Choice.IPercentageOfTotalRedemptionAmount) is not null))
             {
                 if (!(x?.TotalRedemptionAmount is not null))
-                    Fail("TotalRedemptionAmount", "must be present");
+                    Fail("TotalRedemptionAmount", "must be present when SubscriptionLegDetails.FinancialInstrumentQuantityChoice.PercentageOfTotalRedemptionAmount is present");
             }
         });
 
@@ -79,7 +79,7 @@ public partial class SwitchOrder2Validator : AbstractValidator<ISwitchOrder2>
                 {
                     found1++;
                     if (!(i2?.FinancialInstrumentQuantityChoice_ is not null))
-                        Fail("RedemptionLegDetails[" + r2 + "].FinancialInstrumentQuantityChoice", "must be present");
+                        Fail("RedemptionLegDetails[" + r2 + "].FinancialInstrumentQuantityChoice", "must be present when SubscriptionLegDetails.FinancialInstrumentQuantityChoice is absent");
                     r2++;
                 }
                 if (found1 == 0)
@@ -93,7 +93,7 @@ public partial class SwitchOrder2Validator : AbstractValidator<ISwitchOrder2>
                 {
                     found3++;
                     if (!(i4?.FinancialInstrumentQuantityChoice_ is not null))
-                        Fail("SubscriptionLegDetails[" + r4 + "].FinancialInstrumentQuantityChoice", "must be present");
+                        Fail("SubscriptionLegDetails[" + r4 + "].FinancialInstrumentQuantityChoice", "must be present when SubscriptionLegDetails.FinancialInstrumentQuantityChoice is present");
                     r4++;
                 }
                 if (found3 == 0)

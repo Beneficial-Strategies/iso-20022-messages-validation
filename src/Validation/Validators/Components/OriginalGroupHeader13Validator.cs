@@ -31,7 +31,7 @@ public partial class OriginalGroupHeader13Validator : AbstractValidator<IOrigina
             if ((x?.GroupStatus is not null) && (!(RuleOps.InList(x?.GroupStatus, CodeLists.ValidationRulePendingAndRejected1Code))))
             {
                 if (!((x?.StatusReasonInformation ?? []).All(i1 => (i1?.AdditionalInformation ?? []).All(i2 => !(RuleOps.Has(i2))))))
-                    Fail("StatusReasonInformation[*].AdditionalInformation[*]", "must not be present");
+                    Fail("StatusReasonInformation[*].AdditionalInformation[*]", "must not be present when GroupStatus is present and GroupStatus is not in ValidationRulePendingAndRejected1Code");
             }
         });
 
