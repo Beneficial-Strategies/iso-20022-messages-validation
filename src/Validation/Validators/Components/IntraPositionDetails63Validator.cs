@@ -32,8 +32,13 @@ public partial class IntraPositionDetails63Validator : AbstractValidator<IIntraP
                 ctx.Report("BalanceFromToRule2", "IntraPositionDetails63: The SecuritiesBalanceType of BalanceFrom must be different from the SecuritiesBalanceType of BalanceTo. (BalanceFromToRule2).", property, expected);
             if ((((x?.IntraPositionMovement ?? []).All(i1 => (i1?.BalanceTo as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode) is not null)) && ((x?.IntraPositionMovement ?? []).Any(i2 => (i2?.BalanceTo as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode) is not null))) && ((x?.BalanceFrom as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode) is not null))
             {
-                if (!((x?.IntraPositionMovement ?? []).All(i3 => (i3?.BalanceTo as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode)?.Value != (x?.BalanceFrom as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode)?.Value)))
-                    Fail("IntraPositionMovement[*].BalanceTo.Code", "must differ from BalanceFrom.Code");
+                var r2 = 0;
+                foreach (var i3 in x?.IntraPositionMovement ?? [])
+                {
+                    if (!((i3?.BalanceTo as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode)?.Value != (x?.BalanceFrom as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode)?.Value))
+                        Fail("IntraPositionMovement[" + r2 + "].BalanceTo.Code", "must differ from BalanceFrom.Code");
+                    r2++;
+                }
             }
         });
 

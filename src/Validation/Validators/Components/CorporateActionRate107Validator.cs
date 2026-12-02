@@ -89,12 +89,12 @@ public partial class CorporateActionRate107Validator : AbstractValidator<ICorpor
 
         // ── WithholdingTaxRate2Rule ── at most one of WithholdingTaxRate[*].Amount /WithholdingTaxRate[*]/Rate,/WithholdingTaxRate[*]/NotSpecifiedRate is there
         // Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).
-        // (the rule is read from the prose (translations/WithholdingTaxRate2Rule.95f2aacc.json))
-        RuleFor(x => x)
-            .Must(x => RuleOps.AtMostOne((x?.WithholdingTaxRate ?? []).Select((i1, n) => ("WithholdingTaxRate[" + n + "].Amount", (object?)(new object?[] { (i1 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat40Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.WithholdingTaxRate ?? []).Select((i2, n) => ("WithholdingTaxRate[" + n + "].Rate", (object?)(new object?[] { (i2 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat40Choice.IRate) }.FirstOrDefault()), n)))))
-            .WithName("WithholdingTaxRate2Rule")
-            .WithErrorCode("WithholdingTaxRate2Rule")
-            .WithMessage("CorporateActionRate107: Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7). (WithholdingTaxRate2Rule).");
+        // (the rule is read from the prose (translations/WithholdingTaxRate2Rule.95f2aacc.json); each occurrence after the first names its row and the first one)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var extra in RuleOps.Surplus((x?.WithholdingTaxRate ?? []).Select((i4, n) => ("WithholdingTaxRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat40Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.WithholdingTaxRate ?? []).Select((i5, n) => ("WithholdingTaxRate[" + n + "].Rate", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat40Choice.IRate) }.FirstOrDefault()), n)))))
+                ctx.Report("WithholdingTaxRate2Rule", "CorporateActionRate107: Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7). (WithholdingTaxRate2Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
+        });
 
         AddHandWrittenRules();
     }

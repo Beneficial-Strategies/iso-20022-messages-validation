@@ -38,11 +38,16 @@ public partial class RedemptionBulkOrder6Validator : AbstractValidator<IRedempti
         // ── SettlementCurrencyRule ── if BulkCashSettlementDetails is present: IndividualOrderDetails[*].SettlementAmount.@Currency is one value in all items (with )
         // If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails.
         // (the rule is read from the prose (translations/SettlementCurrencyRule.0f3c4ee6.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.BulkCashSettlementDetails is not null) || (RuleOps.AllSame((x?.IndividualOrderDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency))))
-            .WithName("SettlementCurrencyRule")
-            .WithErrorCode("SettlementCurrencyRule")
-            .WithMessage("RedemptionBulkOrder6: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrencyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementCurrencyRule", "RedemptionBulkOrder6: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrencyRule).", property, expected);
+            if (x?.BulkCashSettlementDetails is not null)
+            {
+                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n))))
+                    Fail(different.Property, "must be the same as " + ctx.Path(different.First));
+            }
+        });
 
         // ── BulkCashSettlementDetailsRule ── if IndividualOrderDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.
@@ -67,7 +72,7 @@ public partial class RedemptionBulkOrder6Validator : AbstractValidator<IRedempti
                 ctx.Report("RequestedSettlementCurrencyRule", "RedemptionBulkOrder6: If RequestedSettlementCurrency is present, it must be the same Currency as in all occurrences of IndividualOrderDetails/SettlementAmount, if present. (RequestedSettlementCurrencyRule).", property, expected);
             if (x?.RequestedSettlementCurrency is not null)
             {
-                if (!(RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat((x?.IndividualOrderDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency)))))
+                if (!(RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat((x?.IndividualOrderDetails ?? []).Select(i2 => i2?.SettlementAmount).Select(v => (object?)v?.Currency)))))
                     Fail("RequestedSettlementCurrency", "RequestedSettlementCurrency is one value in all items (with /IndividualOrderDetails[*]/SettlementAmount/@Currency)");
             }
         });

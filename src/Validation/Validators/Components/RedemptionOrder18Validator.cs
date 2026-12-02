@@ -90,11 +90,16 @@ public partial class RedemptionOrder18Validator : AbstractValidator<IRedemptionO
 
         // ── RequestedSettlementCurrencyRule ── if RequestedSettlementCurrency is present and SettlementAmount is present: RequestedSettlementCurrency equals /SettlementAmount/@Currency
         // If RequestedSettlementCurrency is present, it must be the same Currency as in SettlementAmount, if present.
-        RuleFor(x => x)
-            .Must(x => !((x?.RequestedSettlementCurrency is not null) && (x?.SettlementAmount is not null)) || (x?.RequestedSettlementCurrency == x?.SettlementAmount?.Currency))
-            .WithName("RequestedSettlementCurrencyRule")
-            .WithErrorCode("RequestedSettlementCurrencyRule")
-            .WithMessage("RedemptionOrder18: If RequestedSettlementCurrency is present, it must be the same Currency as in SettlementAmount, if present. (RequestedSettlementCurrencyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestedSettlementCurrencyRule", "RedemptionOrder18: If RequestedSettlementCurrency is present, it must be the same Currency as in SettlementAmount, if present. (RequestedSettlementCurrencyRule).", property, expected);
+            if ((x?.RequestedSettlementCurrency is not null) && (x?.SettlementAmount is not null))
+            {
+                if (!(x?.RequestedSettlementCurrency == x?.SettlementAmount?.Currency))
+                    Fail("RequestedSettlementCurrency", "must equal SettlementAmount.Currency");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -98,12 +98,12 @@ public partial class Rate41Validator : AbstractValidator<IRate41>
 
         // ── WithholdingTaxRate2Rule ── at most one of WithholdingTaxRate[*].Amount /WithholdingTaxRate[*]/Rate,/WithholdingTaxRate[*]/NotSpecifiedRate is there
         // Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3).
-        // (the rule is read from the prose (translations/WithholdingTaxRate2Rule.3eac38b4.json))
-        RuleFor(x => x)
-            .Must(x => RuleOps.AtMostOne((x?.WithholdingTaxRate ?? []).Select((i1, n) => ("WithholdingTaxRate[" + n + "].Amount", (object?)(new object?[] { (i1 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat55Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.WithholdingTaxRate ?? []).Select((i2, n) => ("WithholdingTaxRate[" + n + "].Rate", (object?)(new object?[] { (i2 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat55Choice.IRate) }.FirstOrDefault()), n)))))
-            .WithName("WithholdingTaxRate2Rule")
-            .WithErrorCode("WithholdingTaxRate2Rule")
-            .WithMessage("Rate41: Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3). (WithholdingTaxRate2Rule).");
+        // (the rule is read from the prose (translations/WithholdingTaxRate2Rule.3eac38b4.json); each occurrence after the first names its row and the first one)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var extra in RuleOps.Surplus((x?.WithholdingTaxRate ?? []).Select((i4, n) => ("WithholdingTaxRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat55Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.WithholdingTaxRate ?? []).Select((i5, n) => ("WithholdingTaxRate[" + n + "].Rate", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat55Choice.IRate) }.FirstOrDefault()), n)))))
+                ctx.Report("WithholdingTaxRate2Rule", "Rate41: Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3). (WithholdingTaxRate2Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
+        });
 
         // ── DeemedRate1Rule ── DeemedRate[*].RateTypeAndAmountAndRateStatus.RateType.Code are all different
         // If DeemedRate is repeated, then DeemedRate/RateTypeAndAmountAndRateStatus/RateType/Code values and DeemedRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of DeemedRate. (MT 566 NVR C4).

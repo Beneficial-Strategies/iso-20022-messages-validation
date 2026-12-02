@@ -88,11 +88,21 @@ public partial class DirectDebitTransactionInformation14Validator : AbstractVali
 
         // ── ChargesAmountRule ── if ChargesInformation[*].Amount is present: ChargesInformation[*].Amount.@Currency equals /InterbankSettlementAmount/@Currency
         // If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount.
-        RuleFor(x => x)
-            .Must(x => !(((x?.ChargesInformation ?? []).All(i2 => i2?.Amount is not null)) && ((x?.ChargesInformation ?? []).Any(i3 => i3?.Amount is not null))) || ((x?.ChargesInformation ?? []).All(i1 => i1?.Amount?.Currency == x?.InterbankSettlementAmount?.Currency)))
-            .WithName("ChargesAmountRule")
-            .WithErrorCode("ChargesAmountRule")
-            .WithMessage("DirectDebitTransactionInformation14: If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount. (ChargesAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAmountRule", "DirectDebitTransactionInformation14: If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount. (ChargesAmountRule).", property, expected);
+            if (((x?.ChargesInformation ?? []).All(i1 => i1?.Amount is not null)) && ((x?.ChargesInformation ?? []).Any(i2 => i2?.Amount is not null)))
+            {
+                var r2 = 0;
+                foreach (var i3 in x?.ChargesInformation ?? [])
+                {
+                    if (!(i3?.Amount?.Currency == x?.InterbankSettlementAmount?.Currency))
+                        Fail("ChargesInformation[" + r2 + "].Amount.Currency", "must equal InterbankSettlementAmount.Currency");
+                    r2++;
+                }
+            }
+        });
 
         // ── InstructedAmountAndExchangeRate1Rule ── if InstructedAmount is present and InstructedAmount.@Currency differs from /InterbankSettlementAmount/@Currency: ExchangeRate is present
         // If InstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present.

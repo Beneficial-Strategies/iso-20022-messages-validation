@@ -182,9 +182,7 @@ def property_of(path):
     (the specification counts from 1)"""
     out = []
     for name, idx in segs(path):
-        if name.startswith("@"):
-            raise Unsupported(f"attribute {name}")
-        out.append(name + ("" if idx is None else "[*]" if idx == "*" else f"[{int(idx) - 1}]"))
+        out.append(name.lstrip("@") + ("" if idx is None else "[*]" if idx == "*" else f"[{int(idx) - 1}]"))  # @Currency is the Currency of an amount
     return ".".join(out)
 
 
@@ -285,9 +283,11 @@ class Gen:
             return None
         v = self.var()
         ctype = t
-        for n, _i in ss[1:]:
+        for k_, (n, _i) in enumerate(ss[1:], 1):
             if n.startswith("@"):
-                return None
+                if k_ != len(ss) - 1:
+                    return None
+                continue  # the Currency of an amount, last
             try:
                 ctype, _, c = self.member(v, ctype, n)
             except Unsupported as u:
@@ -301,7 +301,7 @@ class Gen:
         if lit is not None:
             # the row counts when its value is the literal (a code of the rule): the value of the row is then only that it counts
             value = f'({self.boolean(v, t, "EqualToValue", "/" + "/".join(rest), lit)}) ? "yes" : null'
-        label = name + '[" + n + "]' + "".join("." + n for n in rest)
+        label = name + '[" + n + "]' + "".join("." + n.lstrip("@") for n in rest)
         return f'({self.access(x, itype, name, t)} ?? []).Select(({v}, n) => ("{label}", (object?)({value}){", n" if with_row else ""}))'
 
     def walk(self, root_var, root_type, path, leaf):
@@ -398,7 +398,7 @@ class Gen:
         return cur if many else f"new object?[] {{ {cur} }}"
 
     # ---- BooleanRule -> bool expression over x
-    def boolean(self, x, itype, typ, left, right):
+    def boolean(self, x, itype, typ, left, right, rx=None, ritype=None):
         if typ in ("Presence", "Absence"):
             if typ == "Presence":
                 every = self.walk(x, itype, left, lambda e, t, c: self.present(e, t, c))
@@ -442,7 +442,7 @@ class Gen:
             both = self.values_of(x, itype, left) + (f".Concat({self.values_of(x, itype, right)})" if right else "")
             return f"RuleOps.AllSame({both})"
         if typ in ("EqualToNode", "DifferentFromNode"):
-            rexpr, rtype = self.expr_of(x, itype, right)
+            rexpr, rtype = self.expr_of(x if rx is None else rx, itype if rx is None else ritype, right)  # rx: the object the right path is read from, when it is not the one of the left
             op = "==" if typ == "EqualToNode" else "!="
             return self.walk(x, itype, left, lambda e, t, c: f"{self.unwrap(e, t)[0]} {op} {self.unwrap(rexpr, rtype)[0]}")
         if typ in ("EqualToValue", "DifferentFromValue"):
@@ -791,7 +791,7 @@ def emit_type(g, e, report):
             return ("must be one of " if typ == "WithInList" else "must not be one of ") + r_
         return g.english(("AND", [(typ, l, r_)]))
 
-    ROWWISE = ("Presence", "Absence", "EqualToValue", "DifferentFromValue", "WithInList", "NotWithInList")
+    ROWWISE = ("Presence", "Absence", "EqualToValue", "DifferentFromValue", "WithInList", "NotWithInList", "EqualToNode", "DifferentFromNode")
 
     def row_loops(body, counter, v, vt, t, l, r_, what, prefix, pad):
         """Writes (to body) one loop for each collection of the path, so that a failing test is named by its rows: Underlying[0].TransactionInformation[2].Case.
@@ -802,6 +802,8 @@ def emit_type(g, e, report):
             return False
         cur, ctype = v, vt
         for n_, ix in ss:
+            if n_.startswith("@"):
+                continue  # the Currency of an amount, last
             ct, _, coll = g.member(cur, ctype, n_)
             if (ix == "*") != bool(coll):
                 return False
@@ -809,6 +811,7 @@ def emit_type(g, e, report):
         rest_path = "/" + "/".join(n_ + ("" if ix is None else "[*]" if ix == "*" else f"[{ix}]") for n_, ix in ss[last + 1:])
         counter[0] += 1
         found = f"found{counter[0]}"
+        start = len(body)
         if t == "Presence":
             body.append(f"{pad}var {found} = 0;")  # the rows are counted to tell "no row has it" from "there is no row"
         cur, ctype, indent, rvs, parts, lit = v, vt, pad, [], [], ""
@@ -829,8 +832,11 @@ def emit_type(g, e, report):
             else:
                 lit += n_ + "."
                 cur, ctype = acc, ct
-        test = g.boolean(cur, ctype, t, rest_path, r_)
+        test = g.boolean(cur, ctype, t, rest_path, r_, rx=v, ritype=vt)
         label = " + ".join(parts) + f' + "{lit}{property_of(rest_path)}"'
+        if test.strip() == "true":
+            del body[start:]  # the test always holds (it is about a code that this version of the type does not have): nothing to say, no loop to write
+            return True
         if t == "Presence":
             body.append(f"{indent}{found}++;")
         body.append(f"{indent}if (!({test}))")
@@ -865,10 +871,33 @@ def emit_type(g, e, report):
                 t, l, r_ = br
                 path = re.sub(r"^substring\((.+?),\s*\d+,\s*\d+\)$", r"\1", l)
                 what = expected_of(t, l, r_)
-                if t in ROWWISE and "[*]" in path and path == l and row_loops(body, counter, v, vt, t, l, r_, what, prefix, pad):
+                if t in ROWWISE and "[*]" in path and path == l and "[*]" not in (r_ or "") and row_loops(body, counter, v, vt, t, l, r_, what, prefix, pad):
                     continue
+                if t == "SameInAll":
+                    # the rows whose value is not the first one's (the other path, when there is one, is the first): each is a failure that names its row
+                    try:
+                        rows = []
+                        if r_:
+                            rr = g.rows_of(v, vt, r_, True)
+                            if rr is None:
+                                sv = g.values_of(v, vt, r_)
+                                rows.append(f'new (string, object?, int)[] {{ ("{property_of(r_)}", {sv}.FirstOrDefault(), -1) }}')
+                            elif rr != []:
+                                rows.append(rr)
+                        lr = g.rows_of(v, vt, l, True)
+                        if lr is None or lr == []:
+                            raise Unsupported("rows")
+                        rows.append(lr)
+                    except Unsupported:
+                        rows = None
+                    if rows:
+                        body.append(f"{pad}foreach (var different in RuleOps.Differing({'.Concat('.join(rows[:1] + [q + ')' for q in rows[1:]])}))")
+                        body.append(f'{pad}    Fail({prefix}different.Property, "must be the same as " + ctx.Path({prefix}different.First));')
+                        continue
                 prop = property_of(path)
                 test = g.section(v, vt, ("AND", [br]))
+                if test.strip() == "true":
+                    continue  # the test always holds in this type
                 body.append(f"{pad}if (!({test}))")
                 body.append(f'{pad}    Fail({prefix}"{prop}", "{cs_str(what)}");')
 
@@ -884,7 +913,10 @@ def emit_type(g, e, report):
                     raise
             depth = 2
             if cond is not None and kind != "SimpleRule":
-                body.append(f"    if ({g.section('x', itype, cond)})")
+                cond_cs = g.section('x', itype, cond)
+                if cond_cs.strip() == "false":
+                    continue  # the condition is never met in this type (an element it names is not there): the rule never applies
+                body.append(f"    if ({cond_cs})")
                 body.append("    {")
                 depth = 2
             else:
@@ -920,6 +952,7 @@ def emit_type(g, e, report):
         return out + body + ["});"]
 
     for c in consts:
+        g.lenient_codes = g.lenient_variants = g.vacuous_ok = False  # the flags of a reading hold for that rule only
         cname = c["name"]
         prose = c["text"]
         tr = translation_of(c["translation"])
@@ -1014,6 +1047,9 @@ def emit_type(g, e, report):
             rule_lines.append("")
             continue
         report["generated_rules" if source.startswith("the spec") else "translated_rules"].append(f"{name}.{cname}")
+        if tr is not None and not source.startswith("the spec"):
+            # naming the fields reads the rule again, as the reading says to read it
+            g.lenient_codes, g.lenient_variants, g.vacuous_ok = tr["lenient_codes"], tr["lenient_variants"], tr["vacuous"]
         rows = many = None
         if len(rules) == 1 and rules[0][2] is None and not (len(rules[0]) > 3 and rules[0][3]) and len(rules[0][1][1]) == 1 and rules[0][1][1][0][0] == "AtMostOne":
             # "at most one occurrence": each occurrence after the first is a failure that names its row and the first one
@@ -1309,6 +1345,23 @@ internal static class RuleOps
         var numbers = rows.Select(r => Number(r.Value)).Where(n => n is not null).Select(n => n!.Value).ToList();
         var total = numbers.Sum();
         if (total > limit) yield return (total, numbers.Count);
+    }
+
+    /// <summary>The rows whose value is not the one of the first row that has one (the lowest <c>Row</c>): where each is, and where that first row is.</summary>
+    internal static IEnumerable<(string Property, string First)> Differing(IEnumerable<(string Property, object? Value, int Row)> rows)
+    {
+        string? first = null;
+        string? key = null;
+        foreach (var (property, value, _) in rows.Where(r => r.Value is not null).OrderBy(r => r.Row))
+        {
+            var k = Key(value!);
+            if (first is null)
+            {
+                first = property;
+                key = k;
+            }
+            else if (!string.Equals(k, key, StringComparison.Ordinal)) yield return (property, first);
+        }
     }
 
     /// <summary>At most one of the rows has a value (an absent value is not an occurrence).</summary>

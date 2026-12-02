@@ -78,4 +78,27 @@ public class NamedFailureTests(Xunit.Abstractions.ITestOutputHelper output)
 
         Assert.Equal("Underlying[0].TransactionInformation[1].Case", refusal.PropertyName);
     }
+
+    [Fact]
+    public void ARowInAnotherCurrencyThanTheTotal_IsNamedByItsRow()
+    {
+        var sample = IsoSample.Minimal<IFIToFICustomerCreditTransferV08>();
+        var header = IsoDataFactory.With(sample.GroupHeader, g => g.Set(x => x.TotalInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 40m }));
+        var transaction = sample.CreditTransferTransactionInformation.First();
+        IFIToFICustomerCreditTransferV08 Make(params string[] currencies) => IsoDataFactory.With(sample, b => b
+            .Set(x => x.GroupHeader).To(header)
+            .Set(x => x.CreditTransferTransactionInformation).To(currencies
+                .Select(c => IsoDataFactory.With(transaction, t => t.Set(x => x.InterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = c, Amount = 10m })))
+                .ToList()));
+
+        var refusals = new FIToFICustomerCreditTransferV08Validator().Validate(Make("EUR", "USD", "EUR", "GBP")).Errors
+            .Where(e => e.ErrorCode == "TotalInterbankSettlementAmountRule").ToList();
+        foreach (var r in refusals) output.WriteLine(r.PropertyName + " | " + r.ErrorMessage);
+
+        Assert.Equal(
+            new[] { "CreditTransferTransactionInformation[1].InterbankSettlementAmount.Currency", "CreditTransferTransactionInformation[3].InterbankSettlementAmount.Currency" },
+            refusals.Select(r => r.PropertyName));
+        Assert.All(refusals, r => Assert.EndsWith("must equal GroupHeader.TotalInterbankSettlementAmount.Currency.", r.ErrorMessage));
+        Assert.Empty(new FIToFICustomerCreditTransferV08Validator().Validate(Make("EUR", "EUR")).Errors.Where(e => e.ErrorCode == "TotalInterbankSettlementAmountRule"));
+    }
 }

@@ -88,11 +88,16 @@ public partial class DirectDebitTransactionInformation2Validator : AbstractValid
         // ── ChargesAmountRule ── if ChargesInformation.ChargesAmount is present: ChargesInformation[*].ChargesAmount.@Currency is one value in all items (with /InterbankSettlementAmount/@Currency)
         // If ChargesInformation/ChargesAmount is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount.
         // (the rule is read from the prose (translations/ChargesAmountRule.074d9650.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.ChargesInformation ?? []).Any(i2 => i2?.ChargesAmount is not null)) || (RuleOps.AllSame((x?.ChargesInformation ?? []).Select(i1 => i1?.ChargesAmount).Select(v => (object?)v?.Currency).Concat(new object?[] { x?.InterbankSettlementAmount?.Currency }))))
-            .WithName("ChargesAmountRule")
-            .WithErrorCode("ChargesAmountRule")
-            .WithMessage("DirectDebitTransactionInformation2: If ChargesInformation/ChargesAmount is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount. (ChargesAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAmountRule", "DirectDebitTransactionInformation2: If ChargesInformation/ChargesAmount is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount. (ChargesAmountRule).", property, expected);
+            if ((x?.ChargesInformation ?? []).Any(i1 => i1?.ChargesAmount is not null))
+            {
+                foreach (var different in RuleOps.Differing(new (string, object?, int)[] { ("InterbankSettlementAmount.Currency", new object?[] { x?.InterbankSettlementAmount?.Currency }.FirstOrDefault(), -1) }.Concat((x?.ChargesInformation ?? []).Select((i2, n) => ("ChargesInformation[" + n + "].ChargesAmount.Currency", (object?)(new object?[] { i2?.ChargesAmount?.Currency }.FirstOrDefault()), n)))))
+                    Fail(different.Property, "must be the same as " + ctx.Path(different.First));
+            }
+        });
 
         // ── InstructedAmountAndExchangeRate1Rule ── if InstructedAmount is present and InstructedAmount.@Currency differs from /InterbankSettlementAmount/@Currency: ExchangeRate is present
         // If InstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present.

@@ -34,11 +34,16 @@ public partial class RedemptionBulkExecution2Validator : AbstractValidator<IRede
         // ── SettlementCurrency1Rule ── if BulkCashSettlementDetails is present: IndividualExecutionDetails[*].NetAmount.@Currency is one value in all items (with /IndividualExecutionDetails[*]/GrossAmount/@Currency)
         // If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualExecutionDetails.
         // (the rule is read from the prose (translations/SettlementCurrency1Rule.54d63423.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.BulkCashSettlementDetails is not null) || (RuleOps.AllSame((x?.IndividualExecutionDetails ?? []).Select(i1 => i1?.NetAmount).Select(v => (object?)v?.Currency).Concat((x?.IndividualExecutionDetails ?? []).Select(i2 => i2?.GrossAmount).Select(v => (object?)v?.Currency)))))
-            .WithName("SettlementCurrency1Rule")
-            .WithErrorCode("SettlementCurrency1Rule")
-            .WithMessage("RedemptionBulkExecution2: If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualExecutionDetails. (SettlementCurrency1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementCurrency1Rule", "RedemptionBulkExecution2: If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualExecutionDetails. (SettlementCurrency1Rule).", property, expected);
+            if (x?.BulkCashSettlementDetails is not null)
+            {
+                foreach (var different in RuleOps.Differing((x?.IndividualExecutionDetails ?? []).Select((i1, n) => ("IndividualExecutionDetails[" + n + "].GrossAmount.Currency", (object?)(new object?[] { i1?.GrossAmount?.Currency }.FirstOrDefault()), n)).Concat((x?.IndividualExecutionDetails ?? []).Select((i2, n) => ("IndividualExecutionDetails[" + n + "].NetAmount.Currency", (object?)(new object?[] { i2?.NetAmount?.Currency }.FirstOrDefault()), n)))))
+                    Fail(different.Property, "must be the same as " + ctx.Path(different.First));
+            }
+        });
 
         // ── BulkCashSettlementDetails6Rule ── if IndividualExecutionDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.

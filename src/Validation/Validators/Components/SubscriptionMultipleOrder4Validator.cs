@@ -48,11 +48,16 @@ public partial class SubscriptionMultipleOrder4Validator : AbstractValidator<ISu
         // ── SettlementCurrency5Rule ── if BulkCashSettlementDetails is present: IndividualOrderDetails[*].SettlementAmount.@Currency is one value in all items (with )
         // If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails.
         // (the rule is read from the prose (translations/SettlementCurrency5Rule.0f3c4ee6.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.BulkCashSettlementDetails is not null) || (RuleOps.AllSame((x?.IndividualOrderDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency))))
-            .WithName("SettlementCurrency5Rule")
-            .WithErrorCode("SettlementCurrency5Rule")
-            .WithMessage("SubscriptionMultipleOrder4: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrency5Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementCurrency5Rule", "SubscriptionMultipleOrder4: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrency5Rule).", property, expected);
+            if (x?.BulkCashSettlementDetails is not null)
+            {
+                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n))))
+                    Fail(different.Property, "must be the same as " + ctx.Path(different.First));
+            }
+        });
 
         // ── CashSettlementDateRule ── if CashSettlementDate is absent: IndividualOrderDetails is present and IndividualOrderDetails[*].CashSettlementDate is present; and if CashSettlementDate is present: IndividualOrderDetails[*].CashSettlementDate is absent
         // Either CashSettlementDate is present or all occurrences of IndividualOrderDetails/CashSettlementDate are present, but not both.

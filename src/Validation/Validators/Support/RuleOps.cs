@@ -87,6 +87,23 @@ internal static class RuleOps
         if (total > limit) yield return (total, numbers.Count);
     }
 
+    /// <summary>The rows whose value is not the one of the first row that has one (the lowest <c>Row</c>): where each is, and where that first row is.</summary>
+    internal static IEnumerable<(string Property, string First)> Differing(IEnumerable<(string Property, object? Value, int Row)> rows)
+    {
+        string? first = null;
+        string? key = null;
+        foreach (var (property, value, _) in rows.Where(r => r.Value is not null).OrderBy(r => r.Row))
+        {
+            var k = Key(value!);
+            if (first is null)
+            {
+                first = property;
+                key = k;
+            }
+            else if (!string.Equals(k, key, StringComparison.Ordinal)) yield return (property, first);
+        }
+    }
+
     /// <summary>At most one of the rows has a value (an absent value is not an occurrence).</summary>
     internal static bool AtMostOne(IEnumerable<(string Property, object? Value, int Row)> rows) => rows.Count(r => r.Value is not null) <= 1;
 

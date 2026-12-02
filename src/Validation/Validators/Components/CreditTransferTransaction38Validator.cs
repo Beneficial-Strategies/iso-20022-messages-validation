@@ -141,11 +141,21 @@ public partial class CreditTransferTransaction38Validator : AbstractValidator<IC
 
         // ── TotalInterbankSettlementAmountRule ── if TotalInterbankSettlementAmount is present: DirectDebitTransactionInformation[*].InterbankSettlementAmount.@Currency equals /TotalInterbankSettlementAmount/@Currency
         // If CreditInformation/TotalInterbankSettlementAmount is present, then all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of CreditInformation/TotalInterbankSettlementAmount.
-        RuleFor(x => x)
-            .Must(x => !(x?.TotalInterbankSettlementAmount is not null) || ((x?.DirectDebitTransactionInformation ?? []).All(i1 => i1?.InterbankSettlementAmount?.Currency == x?.TotalInterbankSettlementAmount?.Currency)))
-            .WithName("TotalInterbankSettlementAmountRule")
-            .WithErrorCode("TotalInterbankSettlementAmountRule")
-            .WithMessage("CreditTransferTransaction38: If CreditInformation/TotalInterbankSettlementAmount is present, then all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of CreditInformation/TotalInterbankSettlementAmount. (TotalInterbankSettlementAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalInterbankSettlementAmountRule", "CreditTransferTransaction38: If CreditInformation/TotalInterbankSettlementAmount is present, then all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of CreditInformation/TotalInterbankSettlementAmount. (TotalInterbankSettlementAmountRule).", property, expected);
+            if (x?.TotalInterbankSettlementAmount is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
+                {
+                    if (!(i1?.InterbankSettlementAmount?.Currency == x?.TotalInterbankSettlementAmount?.Currency))
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].InterbankSettlementAmount.Currency", "must equal TotalInterbankSettlementAmount.Currency");
+                    r2++;
+                }
+            }
+        });
 
         // ── TotalInterbankSettlementAmountAndSumRule ── if TotalInterbankSettlementAmount is present: TotalInterbankSettlementAmount equals sum of /DirectDebitTransactionInformation[*]/InterbankSettlementAmount
         // If TotalInterbankSettlementAmount is present, then it must equal the sum of all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount.

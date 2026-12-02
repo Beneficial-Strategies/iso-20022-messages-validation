@@ -36,11 +36,16 @@ public partial class SubscriptionBulkExecution4Validator : AbstractValidator<ISu
         // ── SettlementCurrencyRule ── if BulkCashSettlementDetails is present: IndividualExecutionDetails[*].SettlementAmount.@Currency is one value in all items (with )
         // If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualExecutionDetails.
         // (the rule is read from the prose (translations/SettlementCurrencyRule.d5444833.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.BulkCashSettlementDetails is not null) || (RuleOps.AllSame((x?.IndividualExecutionDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency))))
-            .WithName("SettlementCurrencyRule")
-            .WithErrorCode("SettlementCurrencyRule")
-            .WithMessage("SubscriptionBulkExecution4: If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualExecutionDetails. (SettlementCurrencyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementCurrencyRule", "SubscriptionBulkExecution4: If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualExecutionDetails. (SettlementCurrencyRule).", property, expected);
+            if (x?.BulkCashSettlementDetails is not null)
+            {
+                foreach (var different in RuleOps.Differing((x?.IndividualExecutionDetails ?? []).Select((i1, n) => ("IndividualExecutionDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n))))
+                    Fail(different.Property, "must be the same as " + ctx.Path(different.First));
+            }
+        });
 
         // ── BulkCashSettlementDetailsRule ── if IndividualExecutionDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.
@@ -65,7 +70,7 @@ public partial class SubscriptionBulkExecution4Validator : AbstractValidator<ISu
                 ctx.Report("RequestedSettlementCurrencyRule", "SubscriptionBulkExecution4: If RequestedSettlementCurrency is present, it must be the same Currency as in all occurrences of IndividualExecutionDetails/SettlementAmount. (RequestedSettlementCurrencyRule).", property, expected);
             if (x?.RequestedSettlementCurrency is not null)
             {
-                if (!(RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat((x?.IndividualExecutionDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency)))))
+                if (!(RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat((x?.IndividualExecutionDetails ?? []).Select(i2 => i2?.SettlementAmount).Select(v => (object?)v?.Currency)))))
                     Fail("RequestedSettlementCurrency", "RequestedSettlementCurrency is one value in all items (with /IndividualExecutionDetails[*]/SettlementAmount/@Currency)");
             }
         });
