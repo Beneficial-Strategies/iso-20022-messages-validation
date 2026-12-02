@@ -289,6 +289,24 @@ public static class Iso20022ServiceCollectionExtensions
         Func<IsoValidationContext, IsoValidationContext> configure
     )
     {
+        if (configure is null) throw new ArgumentNullException(nameof(configure));
+        return services.ConfigureIsoValidationContext((_, iso) => configure(iso));
+    }
+
+    /// <summary>
+    /// As <see cref="ConfigureIsoValidationContext(IServiceCollection, Func{IsoValidationContext, IsoValidationContext})"/>, for a configuration that needs services of the container: the custom
+    /// validations of the application (<see cref="ICustomValidationsChangesRuleBehavior"/>) and its updater of the message usually do (a directory of counterparties, a clock).
+    /// <c>services.ConfigureIsoValidationContext((provider, iso) =&gt; iso.WithCustomValidations(provider.GetRequiredService&lt;XyzIdentifierIsCurrent&gt;()))</c>.
+    /// The state is made once, when the container is first asked for it (a singleton), so what it captures lives as long as the container: capture singletons.
+    /// </summary>
+    /// <param name="services">The service collection.</param>
+    /// <param name="configure">Makes the changed copy of the state from the container and the state it is given.</param>
+    /// <returns><paramref name="services"/>, for chaining.</returns>
+    public static IServiceCollection ConfigureIsoValidationContext(
+        this IServiceCollection services,
+        Func<IServiceProvider, IsoValidationContext, IsoValidationContext> configure
+    )
+    {
         services.AddSingleton(new IsoValidationContextConfiguration(configure ?? throw new ArgumentNullException(nameof(configure))));
         services.TryAddIsoValidationContext();
         return services;
@@ -297,7 +315,7 @@ public static class Iso20022ServiceCollectionExtensions
     private static void TryAddIsoValidationContext(this IServiceCollection services) =>
         services.TryAddSingleton(provider => provider
             .GetServices<IsoValidationContextConfiguration>()
-            .Aggregate(IsoValidationContext.Default, (iso, configuration) => configuration.Apply(iso)));
+            .Aggregate(IsoValidationContext.Default, (iso, configuration) => configuration.Apply(provider, iso)));
 
     private static Type ToMessageInterface(Type type) =>
         type.IsInterface

@@ -102,7 +102,7 @@ services.AddIso20022MessageValidators(["pain.001.001.13"]);
 * The message validators you name start from the registered state. The validators registered by `AddIso20022Validators()` (the components, on their own) do not:
   validate a component with the state of the call, or the default.
 
-How a rule reads the state and how to test with different values is in `docs/Validators.md`.
+How a rule reads the state and how to test with different values is in `docs/Validators.md`; adding validations of your own and attaching state to a message, with a complete startup, is in `docs/CustomizingValidation.md`. `ConfigureIsoValidationContext((provider, iso) => ...)` also hands you the container, for a configuration that needs its services.
 
 ## Migrating from a business-area registration
 

@@ -59,8 +59,17 @@ public static class IsoValidationContextExtensions
     /// <param name="context">The context of the validation.</param>
     public static void ApplyMessageContext<T>(this ValidationContext<T> context)
     {
-        if (context.InstanceToValidate is IOuterRecord message)
-            context.SetIsoScope(iso => iso.UpdateContextForMessage(iso, message) ?? iso);
+        if (context.InstanceToValidate is not IOuterRecord message) return;
+        context.SetIsoScope(iso => iso.UpdateContextForMessage(iso, message) ?? iso);
+        foreach (var validator in context.Iso().CustomValidations)
+        {
+            if (!validator.CanValidateInstancesOfType(message.GetType())) continue;
+            // the validator gets the message and the root data of this validation (the state among it); its failures are the failures of this validation
+            var custom = new ValidationContext<object>(message);
+            foreach (var entry in context.RootContextData) custom.RootContextData[entry.Key] = entry.Value;
+            custom.RootContextData[RootKey] = context.Iso();   // the state this message was given by the updater, not the one the caller started with
+            foreach (var failure in validator.Validate(custom).Errors) context.AddFailure(failure);
+        }
     }
 
     /// <summary>

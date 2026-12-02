@@ -172,7 +172,7 @@ class Unsupported(Exception):
 # data, not a different element; the list is the whole of what the data has, found by generating every expression.
 RULE_KINDS = {}      # the rules of this run by name, and the settings each reads: "rule" (a severity only), "coexistence", "occurrence", "misplaced"
 RULE_CONFLICTS = []  # a name that two readings give different kinds: the settings of a rule must be of one type
-RESERVED_MEMBERS = {"Default", "Rule", "SettingsOf", "WithRules", "SetAllSeverity", "WithCoexistence", "WithOccurrenceKey", "WithMisplacedValueFilter", "WithAgreement",
+RESERVED_MEMBERS = {"Default", "Rule", "SettingsOf", "WithRules", "SetAllSeverity", "WithCoexistence", "WithOccurrenceKey", "WithMisplacedValueFilter", "WithAgreement", "WithCustomValidations", "CustomValidations", "CustomProperties", "SetCustomProperty", "GetCustomProperty", "TryGetCustomProperty",
                     "WithMessageUpdater", "UpdateContextForMessage", "EqualityContract", "Equals", "GetHashCode", "ToString", "GetType", "Deconstruct", "MemberwiseClone"}
 SEVERITY = "ISeverityChangesRuleBehavior"
 # the settings a rule of each kind has: the record, and the interfaces it implements (what a rule reads is told by its interfaces, not by its class: a rule may have a record of its own, declared in
