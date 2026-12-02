@@ -30,8 +30,15 @@ public partial class Linkages9Validator : AbstractValidator<ILinkages9>
         // LinkedQuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: the usage is to be pre-agreed between the account owner and the account servicer: the agreement is not in the message data (usage guidance)
         //   If linked quantity for partial pair-off and turned quantity for partial turns is used, then its usage must be pre-agreed between the message account owner and account servicer.
 
-        // CoexistenceQuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
+        // ── CoexistenceQuantityRule ── every quantity of the message is at most 15 characters, the decimal point included (while the coexistence is on)
+        // During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
+        // (the rule is read from the prose (translations/CoexistenceQuantityRule.e6a0e775.json), and checked by CoexistenceChecks.QuantitiesAreShort, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.QuantitiesAreShort(x, 15))
+                ctx.Report("CoexistenceQuantityRule", "Linkages9: During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. (CoexistenceQuantityRule).", finding.Property, finding.Detail);
+        });
 
         AddHandWrittenRules();
     }

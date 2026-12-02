@@ -17,8 +17,15 @@ public partial class AmountAndDirection7Validator : AbstractValidator<IAmountAnd
         RuleFor(x => x.Amount).NotNull().WithMessage("AmountAndDirection7.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("AmountAndDirection7.Amount.Currency is required.")); 
 
-        // CoexistenceAmountRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
+        // ── CoexistenceAmountRule ── every amount of the message is at most 15 characters, the decimal point included (while the coexistence is on)
+        // During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
+        // (the rule is read from the prose (translations/CoexistenceAmountRule.9a7f5345.json), and checked by CoexistenceChecks.AmountsAreShort, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.AmountsAreShort(x, 15))
+                ctx.Report("CoexistenceAmountRule", "AmountAndDirection7: During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point. (CoexistenceAmountRule).", finding.Property, finding.Detail);
+        });
 
         AddHandWrittenRules();
     }

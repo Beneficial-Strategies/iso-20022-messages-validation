@@ -61,11 +61,25 @@ public partial class TransactionDetails57Validator : AbstractValidator<ITransact
         // AdditionalDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
         //   Unless bilaterally agreed between the Sender and Receiver, if TransactionAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
 
-        // CoexistenceQuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
+        // ── CoexistenceQuantityRule ── every quantity of the message is at most 15 characters, the decimal point included (while the coexistence is on)
+        // During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
+        // (the rule is read from the prose (translations/CoexistenceQuantityRule.e6a0e775.json), and checked by CoexistenceChecks.QuantitiesAreShort, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.QuantitiesAreShort(x, 15))
+                ctx.Report("CoexistenceQuantityRule", "TransactionDetails57: During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. (CoexistenceQuantityRule).", finding.Property, finding.Detail);
+        });
 
-        // CoexistenceAmountRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
+        // ── CoexistenceAmountRule ── every amount of the message is at most 15 characters, the decimal point included (while the coexistence is on)
+        // During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
+        // (the rule is read from the prose (translations/CoexistenceAmountRule.9a7f5345.json), and checked by CoexistenceChecks.AmountsAreShort, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.AmountsAreShort(x, 15))
+                ctx.Report("CoexistenceAmountRule", "TransactionDetails57: During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point. (CoexistenceAmountRule).", finding.Property, finding.Detail);
+        });
 
         // TwoLegTransactionOpeningClosing1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
         //   For settlement of two parts transactions (Securities Financing), the opening/initiation and closing/return of the transaction is confirmed by sending the below combination of SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) TriParty Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Lending Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB).

@@ -134,8 +134,15 @@ public partial class SecuritiesSettlementTransactionConfirmationV03Validator : A
             }
         });
 
-        // CoexistenceAmountRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
+        // ── CoexistenceAmountRule ── every amount of the message is at most 15 characters, the decimal point included (while the coexistence is on)
+        // During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
+        // (the rule is read from the prose (translations/CoexistenceAmountRule.9a7f5345.json), and checked by CoexistenceChecks.AmountsAreShort, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.AmountsAreShort(x, 15))
+                ctx.Report("CoexistenceAmountRule", "SecuritiesSettlementTransactionConfirmationV03: During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point. (CoexistenceAmountRule).", finding.Property, finding.Detail);
+        });
 
         // ── CoexistenceCharacterSetXRule ── during the coexistence with ISO 15022, every text field of the message uses only characters of the ISO 15022 character set X (the set the text means: it lists no digits and no space; ruling on issue 94)
         // During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.

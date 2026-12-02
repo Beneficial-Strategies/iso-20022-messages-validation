@@ -21,8 +21,15 @@ public partial class AmountPricePerFinancialInstrumentQuantity4Validator : Abstr
         RuleFor(x => x.FinancialInstrumentQuantity).NotNull().WithMessage("AmountPricePerFinancialInstrumentQuantity4.FinancialInstrumentQuantity is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentQuantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
 
-        // CoexistenceQuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message); the restricted data type is what implements it
-        //   During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. In this message subset, a restricted data type was implemented to comply with this coexistence rule.
+        // ── CoexistenceQuantityRule ── every quantity of the message is at most 15 characters, the decimal point included (while the coexistence is on)
+        // During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. In this message subset, a restricted data type was implemented to comply with this coexistence rule.
+        // (the rule is read from the prose (translations/CoexistenceQuantityRule.e130faba.json), and checked by CoexistenceChecks.QuantitiesAreShort, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.QuantitiesAreShort(x, 15))
+                ctx.Report("CoexistenceQuantityRule", "AmountPricePerFinancialInstrumentQuantity4: During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. In this message subset, a restricted data type was implemented to comply with this coexistence rule. (CoexistenceQuantityRule).", finding.Property, finding.Detail);
+        });
 
         AddHandWrittenRules();
     }

@@ -26,8 +26,15 @@ public partial class CorporateActionQuantity3Validator : AbstractValidator<ICorp
         RuleFor(x => x.BaseDenomination).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
         RuleFor(x => x.IncrementalDenomination).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
 
-        // CoexistenceQuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
+        // ── CoexistenceQuantityRule ── every quantity of the message is at most 15 characters, the decimal point included (while the coexistence is on)
+        // During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
+        // (the rule is read from the prose (translations/CoexistenceQuantityRule.e6a0e775.json), and checked by CoexistenceChecks.QuantitiesAreShort, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.QuantitiesAreShort(x, 15))
+                ctx.Report("CoexistenceQuantityRule", "CorporateActionQuantity3: During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. (CoexistenceQuantityRule).", finding.Property, finding.Detail);
+        });
 
         // MinimumExercisableQuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: a definition of what the two elements mean in comparison with the same-named elements of another message: a definition of meaning, not a constraint that a message breaks
         //   MinimumExercisableQuantity and MinimumExercisableMultipleQuantity are different from MinimumExercisableQuantity and MinimumExercisableMultipleQuantity used in the CorporateActionNotificationV01/CorporateActionGeneralIndformation/UnderlyingSecurity financial instrument attributes as they give indication on quantity of financial instrument in the precise context of the described corporate actions for a given account servicer. In CorporateActionNotificationV01/CorporateActionGeneralIndformation/UnderlyingSecurity, the quantity given are the quantity pertaining to the financial instrument in general, not specifics to the corporate action processing.

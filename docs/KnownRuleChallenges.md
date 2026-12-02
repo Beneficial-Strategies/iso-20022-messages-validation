@@ -28,10 +28,10 @@ and every component and choice they reach: **21,850 types**. The rest of the sta
 |---|---:|
 | **Rules of the specification** (guidelines excluded) | **15,369** |
 | Implemented, from the specification's expression | 7,408 |
-| Implemented, read from the specification's prose (`translations/`) | 2,936 |
+| Implemented, read from the specification's prose (`translations/`) | 3,297 |
 | Implemented, written by hand (`<Type>Validator.Rules.cs`) | 2 |
-| **Implemented** | **10,346 (67.3%)** |
-| Not checkable on the message: the known issues of this file | 5,023 (32.7%) |
+| **Implemented** | **10,707 (69.7%)** |
+| Not checkable on the message: the known issues of this file | 4,662 (30.3%) |
 | Still to do | 0 |
 | | |
 | Guidelines, credited to the UI layer | 1,771 |
@@ -44,11 +44,11 @@ script says 50.6% are implemented so far.
 ## The sentence for the release
 
 > Of the **15,369** rules specified in the standard for payments, cash management, ATM, card, collateral, trade services, securities clearing, reference data, foreign exchange, account management, authorities and administration (acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv), **5,870** cannot easily be implemented because of
-> interpretive or derivative challenges. This represents **32.7%** of the rules. The type system enforces a further 48,705 members
+> interpretive or derivative challenges. This represents **30.3%** of the rules. The type system enforces a further 48,705 members
 > (the formats, lengths and code sets of the standard), and 1,771 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
 
-The 5,023 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
+The 4,662 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
 
 ## The rule for a known issue
 
@@ -60,7 +60,7 @@ this file, and as a comment in the validator.
 A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 118 of the 120 distinct readings, 3,139 cases, run against the generated validators, none differs), and
 when it is doubtful moved here and relaxed, not kept as an error.
 
-## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (5,023)
+## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (4,662)
 
 | Rule | Where | Why it cannot be checked |
 |---|---:|---|
@@ -117,8 +117,10 @@ Rules whose satisfaction cannot (or cannot completely) be measured on the messag
   declared once in `translations/CoexistenceIdentificationRule.*.json`, and 12 exact `Type.Member` pairs below a message, because the bare `Identification` of an account,
   a security or a party is not a reference); and `Coexistence35to30TextFieldRule` of five types (`AlternatePartyIdentification2`, `SafekeepingPlaceTypeAndText2` and `3`,
   `GenericIdentification21`, `SecuritiesCertificate1`; the five `MarketIdentification` types name a path, `MarketIdentification/Description`, that the model does not have).
-  The others (380) stay known issues until they are written the same way: the amounts and quantities (which of them the text means is not said), the issuer and scheme
-  names, the party proprietary identification, and the character set Z.
+  `CoexistenceAmountRule` and `CoexistenceQuantityRule` on the 361 types that carry them (an amount is at most 15 characters, the decimal point included; the text does not say which
+  fields, so every value of an amount type is checked, and for a quantity every number of any variant of a quantity choice, on the maintainer's ruling, issue #103; the length is
+  that of the text the serializer writes: the invariant culture, the digits as given and a sign when there is one, no currency).
+  The others (19) stay known issues until they are written the same way: the issuer and scheme names, the party proprietary identification, and the character set Z.
 * **Interdependence across occurrences** ("one and only one BalanceType may be ELIG in all occurrences of HoldingBalance",
   "present in one or in all, not both"): measurable; wait for the reading.
 

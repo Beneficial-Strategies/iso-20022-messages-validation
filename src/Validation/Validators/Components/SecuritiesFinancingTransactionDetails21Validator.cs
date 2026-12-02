@@ -75,11 +75,25 @@ public partial class SecuritiesFinancingTransactionDetails21Validator : Abstract
                 ctx.Report("CoexistenceIdentificationRule", "SecuritiesFinancingTransactionDetails21: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
-        // CoexistenceQuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
+        // ── CoexistenceQuantityRule ── every quantity of the message is at most 15 characters, the decimal point included (while the coexistence is on)
+        // During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
+        // (the rule is read from the prose (translations/CoexistenceQuantityRule.e6a0e775.json), and checked by CoexistenceChecks.QuantitiesAreShort, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.QuantitiesAreShort(x, 15))
+                ctx.Report("CoexistenceQuantityRule", "SecuritiesFinancingTransactionDetails21: During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. (CoexistenceQuantityRule).", finding.Property, finding.Detail);
+        });
 
-        // CoexistenceAmountRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
+        // ── CoexistenceAmountRule ── every amount of the message is at most 15 characters, the decimal point included (while the coexistence is on)
+        // During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
+        // (the rule is read from the prose (translations/CoexistenceAmountRule.9a7f5345.json), and checked by CoexistenceChecks.AmountsAreShort, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.AmountsAreShort(x, 15))
+                ctx.Report("CoexistenceAmountRule", "SecuritiesFinancingTransactionDetails21: During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point. (CoexistenceAmountRule).", finding.Property, finding.Detail);
+        });
 
         // TwoLegTransactionOpeningClosingRule: a known issue (docs/KnownRuleChallenges.md), not checked: describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
         //   For transactions settling in two legs (Securities Financing), the opening/initiation and closing/return information of the transaction is provided by sending the below combination of SecuritiesMovementType codes and SecuritiesFinancingTransactionType codes: Repo Opening SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: Repo (REPU) Repo Closing SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: Repo (REPU) Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: ReverseRepo (RVPO) Securities Lending Initiation SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: SecuritiesLending (SECL) Securities Lending Return SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SecuritiesMovementType: Receive (RECE) SecuritiesFinancingTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SecuritiesMovementType: Delivery (DELI) SecuritiesFinancingTransactionType: SecuritiesBorrowing (SECB).

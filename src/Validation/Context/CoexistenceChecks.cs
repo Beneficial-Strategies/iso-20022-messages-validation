@@ -145,6 +145,75 @@ internal static class CoexistenceChecks
     }
 
     /// <summary>
+    /// The amounts of <paramref name="message"/>, at any depth, whose text is longer than <paramref name="maxLength"/> characters, the decimal point and a sign included
+    /// (the amount of ISO 15022 is at most 15). An amount is a value of an amount type (<c>ActiveCurrencyAndAmount</c> and its kind); its text is its number written as the
+    /// serializer writes it in XML (<c>Iso20022XmlSerializer.SerializeAmount</c>): the invariant culture, the digits as they were given (a trailing zero counts), a minus sign when there is one. A finding names the
+    /// amount and says how long it is; it does not echo the number.
+    /// </summary>
+    internal static IEnumerable<TextFieldFinding> AmountsAreShort(object? message, int maxLength)
+    {
+        if (message is null) yield break;
+        foreach (var (property, text, isAmount, _) in NumberLeaves(message, string.Empty, underQuantity: false, depth: 0))
+        {
+            if (isAmount && text.Length > maxLength) yield return new TextFieldFinding(property, "longer than " + maxLength + " characters (" + text.Length + ")");
+        }
+    }
+
+    /// <summary>
+    /// The quantities of <paramref name="message"/>, at any depth, whose text is longer than <paramref name="maxLength"/> characters, the decimal point and a sign
+    /// included. A quantity is every number held by any variant of a quantity choice (<c>FinancialInstrumentQuantity1Choice</c>: the units, the face amount, the amortised
+    /// value; <c>Quantity6Choice</c> and the others), written as in <see cref="AmountsAreShort"/>. The ruling of the maintainer (issue 103): all variants.
+    /// </summary>
+    internal static IEnumerable<TextFieldFinding> QuantitiesAreShort(object? message, int maxLength)
+    {
+        if (message is null) yield break;
+        foreach (var (property, text, _, underQuantity) in NumberLeaves(message, string.Empty, underQuantity: false, depth: 0))
+        {
+            if (underQuantity && text.Length > maxLength) yield return new TextFieldFinding(property, "longer than " + maxLength + " characters (" + text.Length + ")");
+        }
+    }
+
+    // Every number below an object, with the name of its property: an amount (a value of an amount type), or a decimal simple type (the units of a quantity). "underQuantity"
+    // says that a quantity choice is on the way to it. The text is the number as the type writes it; where the type is a record of an amount and a currency, it is the amount alone.
+    private static IEnumerable<(string Property, string Text, bool IsAmount, bool UnderQuantity)> NumberLeaves(object value, string property, bool underQuantity, int depth)
+    {
+        if (depth > 64) yield break; // a message is a tree; this stops a cycle in an object of the caller's own
+        foreach (var (member, _) in MembersOf(value.GetType()))
+        {
+            var memberValue = member.GetValue(value);
+            if (memberValue is null) continue;
+            var memberProperty = property.Length == 0 ? member.Name : property + "." + member.Name;
+            var memberType = member.PropertyType.IsGenericType ? member.PropertyType.GetGenericArguments()[0] : member.PropertyType;
+            var here = underQuantity || (memberType.IsInterface && memberType.Name.Contains("Quantity") && memberType.Name.EndsWith("Choice", StringComparison.Ordinal));
+            var isList = memberValue is IEnumerable && memberValue is not string && memberValue is not IIsoSimpleType && memberValue is not IIsoAmount;
+            var index = 0;
+            foreach (var item in isList ? ((IEnumerable)memberValue).Cast<object?>() : [memberValue])
+            {
+                var itemProperty = isList ? memberProperty + "[" + index++ + "]" : memberProperty;
+                if (item is null) continue;
+                if (item is IIsoAmount)
+                {
+                    yield return (itemProperty, AmountText(item), true, here);
+                }
+                else if (item is IIsoSimpleValue<decimal> number)
+                {
+                    yield return (itemProperty, number.ToString() ?? string.Empty, false, here);
+                }
+                else if (item is not IIsoSimpleType && MembersOf(item.GetType()).Length > 0) // a component, or the variant of a choice
+                {
+                    foreach (var found in NumberLeaves(item, itemProperty, here, depth + 1)) yield return found;
+                }
+            }
+        }
+    }
+
+    // The number of an amount as the serializer writes it: Iso20022XmlSerializer.SerializeAmount puts the currency in the Ccy attribute and the number as
+    // amount.ToString(CultureInfo.InvariantCulture) (the JSON converter of a decimal does the same), so the sign and the digits as given, a trailing zero included, are the text, and the
+    // currency is not. A simple type writes itself in the same way (its ToString is that text); a record of a currency and an amount does not, so its Amount is written.
+    private static string AmountText(object amount) =>
+        amount.GetType().GetProperty("Amount")?.GetValue(amount) is decimal d ? d.ToString(System.Globalization.CultureInfo.InvariantCulture) : amount.ToString() ?? string.Empty;
+
+    /// <summary>
     /// The references of ISO 15022 (transaction and document identifications): at most <paramref name="maxLength"/> characters, no slash at the start or the end,
     /// no two slashes in a row. <paramref name="fields"/> names them in two forms. A plain name (<c>"PoolIdentification"</c>) is a member of the object itself.
     /// A <c>Type.Member</c> name (<c>"DocumentIdentification11.Identification"</c>) is a member of a component below a <b>message</b>, found wherever the message holds that
