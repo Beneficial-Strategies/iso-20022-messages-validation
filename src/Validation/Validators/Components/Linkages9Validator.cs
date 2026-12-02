@@ -27,8 +27,16 @@ public partial class Linkages9Validator : AbstractValidator<ILinkages9>
         RuleFor(x => x.LinkedQuantity).SetValidator(pairedOrTurnedQuantity1ChoiceValidator!);
         RuleFor(x => x.ReferenceOwner).SetValidator(partyIdentification36ChoiceValidator!);
 
-        // LinkedQuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: the usage is to be pre-agreed between the account owner and the account servicer: the agreement is not in the message data (usage guidance)
-        //   If linked quantity for partial pair-off and turned quantity for partial turns is used, then its usage must be pre-agreed between the message account owner and account servicer.
+        // ── LinkedQuantityRule ── when LinkedQuantity is in use, the caller says whether its use was agreed (a failure when it says not)
+        // If linked quantity for partial pair-off and turned quantity for partial turns is used, then its usage must be pre-agreed between the message account owner and account servicer.
+        // (the rule is read from the prose (translations/LinkedQuantityRule.e857b8b3.json), and checked by AgreementChecks.UsedElementsAreAgreed, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            var rule = ctx.Iso().LinkedQuantityRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in AgreementChecks.UsedElementsAreAgreed(x, rule, "LinkedQuantityRule", "LinkedQuantity"))
+                ctx.Report("LinkedQuantityRule", "Linkages9: If linked quantity for partial pair-off and turned quantity for partial turns is used, then its usage must be pre-agreed between the message account owner and account servicer. (LinkedQuantityRule).", finding.Property, finding.Detail);
+        });
 
         // ── CoexistenceQuantityRule ── every quantity of the message is at most 15 characters, the decimal point included (while the coexistence is on)
         // During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.

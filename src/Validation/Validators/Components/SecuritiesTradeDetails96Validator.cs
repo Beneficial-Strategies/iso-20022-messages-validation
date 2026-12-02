@@ -41,8 +41,16 @@ public partial class SecuritiesTradeDetails96Validator : AbstractValidator<ISecu
         RuleFor(x => x.TradeOriginatorRole).SetValidator(tradeOriginator3ChoiceValidator!);
         RuleFor(x => x.TypeOfPrice).SetValidator(typeOfPrice29ChoiceValidator!);
 
-        // InvestorCapacityRule: a known issue (docs/KnownRuleChallenges.md), not checked: the use of the codes of InvestorCapacity must be bilaterally agreed: an agreement is not in the message data (usage guidance)
-        //   If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed.
+        // ── InvestorCapacityRule ── when InvestorCapacity is in use, the caller says whether its use was agreed (a failure when it says not)
+        // If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed.
+        // (the rule is read from the prose (translations/InvestorCapacityRule.f0664dc9.json), and checked by AgreementChecks.UsedElementsAreAgreed, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            var rule = ctx.Iso().InvestorCapacityRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in AgreementChecks.UsedElementsAreAgreed(x, rule, "InvestorCapacityRule", "InvestorCapacity"))
+                ctx.Report("InvestorCapacityRule", "SecuritiesTradeDetails96: If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed. (InvestorCapacityRule).", finding.Property, finding.Detail);
+        });
 
         // PlaceOfTradeRule: a known issue (docs/KnownRuleChallenges.md), not checked: Depends on the register of ISO 10383 market identifier codes (whether a MIC exists for the market), which is not in the data: not checkable.
         //   If PlaceOfTrade is used and an ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used.

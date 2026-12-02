@@ -69,8 +69,16 @@ public partial class SettlementDetails101Validator : AbstractValidator<ISettleme
         RuleFor(x => x.SecuritiesSubBalanceType).SetValidator(genericIdentification30Validator!);
         RuleFor(x => x.CashSubBalanceType).SetValidator(genericIdentification30Validator!);
 
-        // SettlementDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: the conditions of use must be pre-agreed between account owner and account servicer: a bilateral agreement, not in the data
-        //   If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer.
+        // ── SettlementDetailsRule ── each element of the type that is in use is asked of the caller: was its use agreed (a failure when it says not)
+        // If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer.
+        // (the rule is read from the prose (translations/SettlementDetailsRule.01db93b8.json), and checked by AgreementChecks.UsedElementsAreAgreed, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            var rule = ctx.Iso().SettlementDetailsRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in AgreementChecks.UsedElementsAreAgreed(x, rule, "SettlementDetailsRule"))
+                ctx.Report("SettlementDetailsRule", "SettlementDetails101: If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer. (SettlementDetailsRule).", finding.Property, finding.Detail);
+        });
 
         // CashClearingSystemRule: a known issue (docs/KnownRuleChallenges.md), not checked: Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data
         //   The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks.

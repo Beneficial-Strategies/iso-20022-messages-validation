@@ -1,5 +1,9 @@
 {
  "rule": "SettlementDetailsRule",
  "text": "If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer.",
- "known_issue": "the conditions of use must be pre-agreed between account owner and account servicer: a bilateral agreement, not in the data"
+ "reading": "each element of the type that is in use is asked of the caller: was its use agreed (a failure when it says not)",
+ "rules": [],
+ "check": "AgreementChecks.UsedElementsAreAgreed",
+ "context": true,
+ "rule_name": true
 }

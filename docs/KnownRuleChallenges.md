@@ -28,10 +28,10 @@ and every component and choice they reach: **21,850 types**. The rest of the sta
 |---|---:|
 | **Rules of the specification** (guidelines excluded) | **15,369** |
 | Implemented, from the specification's expression | 7,408 |
-| Implemented, read from the specification's prose (`translations/`) | 3,968 |
+| Implemented, read from the specification's prose (`translations/`) | 4,228 |
 | Implemented, written by hand (`<Type>Validator.Rules.cs`) | 2 |
-| **Implemented** | **11,378 (74.0%)** |
-| Not checkable on the message: the known issues of this file | 3,991 (26.0%) |
+| **Implemented** | **11,638 (75.7%)** |
+| Not checkable on the message: the known issues of this file | 3,731 (24.3%) |
 | Still to do | 0 |
 | | |
 | Guidelines, credited to the UI layer | 1,771 |
@@ -48,7 +48,7 @@ script says 50.6% are implemented so far.
 > (the formats, lengths and code sets of the standard), and 1,771 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
 
-The 3,991 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
+The 3,731 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
 
 ## The rule for a known issue
 
@@ -60,7 +60,7 @@ this file, and as a comment in the validator.
 A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 118 of the 120 distinct readings, 3,139 cases, run against the generated validators, none differs), and
 when it is doubtful moved here and relaxed, not kept as an error.
 
-## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (3,991)
+## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (3,731)
 
 | Rule | Where | Why it cannot be checked |
 |---|---:|---|
@@ -110,6 +110,12 @@ Rules whose satisfaction cannot (or cannot completely) be measured on the messag
   (`OccurrenceKey` of the rule, which returns a key whose own equality decides, asked with the rule, the collection and the item), and so can change it for one counterparty
   (`UpdateContextForMessage`). The same key serves "all different" rules, where the default key is the text of the value. A text whose alternatives are named with a typo that is not one of the
   ruled spellings (`GrossGrossDistributionRate`) stays a known issue, and so do the two texts about the legs of a switch.
+* **"The use must be pre-agreed"** (`InvestorCapacityRule` 76 types, `OtherProcessingRule` 15, `LinkedQuantityRule` 19, `SettlementDetailsRule` 150: 260 types, issue #110). Whether an agreement exists
+  is not in the message, so the caller tells. **Read and configurable**: each element the text names (`InvestorCapacity`, `OtherProcessing`, `LinkedQuantity`; for `SettlementDetailsRule`,
+  whose text names no element, each element of the type that is in use) is asked of `IsAgreed` of the rule, with the rule, the type and the element; a `false` is a failure that names the element.
+  The default is that everything is agreed, so the rule never fires until a caller says otherwise (`iso.WithAgreement(...)` for every such rule, or the member of one rule, per counterparty in
+  `UpdateContextForMessage`). Not read, because the text does not say which element: `SubSafekeepingReportingRule` (25), `SettlementDetailsElementsUsageRule` (16), and `QuantityRule` (11), whose text
+  is a statement of use, not a condition.
 * **A branch of the same agent.** `ChargesAccountAgentRule` (26 types): the charges account agent "must contain a branch of the
   debtor (creditor) agent". Measurable when both agents carry the same kind of identifier (BIC, clearing member, LEI) and partly
   when not. **Done in part**: an error only when both carry the same kind of identifier and the institutions differ (a BIC by its first eight characters; an LEI; a clearing member of the same system); silent otherwise.

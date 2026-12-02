@@ -91,3 +91,12 @@ public enum OccurrenceKind
 /// <param name="Kind">Whether the item is counted as an occurrence or compared as a value.</param>
 /// <param name="Item">The item: the variant of the choice that the rule named, or the value compared.</param>
 public record OccurrenceCandidate(string Rule, string Collection, OccurrenceKind Kind, object Item);
+
+/// <summary>
+/// An element in use whose use the specification says must be agreed, as <see cref="IAgreementChangesRuleBehavior.IsAgreed"/> is asked about it. It carries no text of the message.
+/// Like the context, it is not sealed.
+/// </summary>
+/// <param name="Rule">The name of the rule (<c>InvestorCapacityRule</c>), which is also the member of the context that holds its settings.</param>
+/// <param name="Type">The name of the type that holds the element (<c>SecuritiesTradeDetails1</c>).</param>
+/// <param name="Element">The member that is in use (<c>InvestorCapacity</c>).</param>
+public record AgreementCandidate(string Rule, string Type, string Element);

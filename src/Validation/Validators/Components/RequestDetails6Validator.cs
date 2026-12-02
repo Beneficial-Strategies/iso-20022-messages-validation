@@ -40,8 +40,16 @@ public partial class RequestDetails6Validator : AbstractValidator<IRequestDetail
         // ModificationRequestPresenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: The text does not say which members are the 'modification request types' (the type mixes request types with references and settings): a specification defect, no reading is guessed
         //   At least one securities settlement conditions modification request type must be present.
 
-        // OtherProcessingRule: a known issue (docs/KnownRuleChallenges.md), not checked: Whether the use of OtherProcessing was pre-agreed between sender and receiver is not in the message data (usage guidance)
-        //   If OtherProcessing is used, then its usage must be pre-agreed between the sender and receiver.
+        // ── OtherProcessingRule ── when OtherProcessing is in use, the caller says whether its use was agreed (a failure when it says not)
+        // If OtherProcessing is used, then its usage must be pre-agreed between the sender and receiver.
+        // (the rule is read from the prose (translations/OtherProcessingRule.63eaf916.json), and checked by AgreementChecks.UsedElementsAreAgreed, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            var rule = ctx.Iso().OtherProcessingRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in AgreementChecks.UsedElementsAreAgreed(x, rule, "OtherProcessingRule", "OtherProcessing"))
+                ctx.Report("OtherProcessingRule", "RequestDetails6: If OtherProcessing is used, then its usage must be pre-agreed between the sender and receiver. (OtherProcessingRule).", finding.Property, finding.Detail);
+        });
 
         // SettlementConditionModificationApplicabilityRule: a known issue (docs/KnownRuleChallenges.md), not checked: states that not every request type applies to every account servicer: a matter between the parties and not in the message data (and it names no element)
         //   All settlement condition modification request types do not apply to all account servicers.
