@@ -49,18 +49,35 @@ public partial class SubscriptionOrder4Validator : AbstractValidator<ISubscripti
         // ── PhysicalDeliveryDetailsRule ── if PhysicalDeliveryIndicator equals false: PhysicalDeliveryDetails is absent; and if PhysicalDeliveryIndicator equals true: PhysicalDeliveryDetails is present
         // If PhysicalDeliveryIndicator is "false" or "0" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is "true" or "1" (Yes), then PhysicalDeliveryDetails must be present.
         // (the rule is read from the prose (translations/PhysicalDeliveryDetailsRule.196cd76f.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false")) || (!(x?.PhysicalDeliveryDetails is not null))) && (!(RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true")) || (x?.PhysicalDeliveryDetails is not null)))
-            .WithName("PhysicalDeliveryDetailsRule")
-            .WithMessage("SubscriptionOrder4: If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present. (PhysicalDeliveryDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PhysicalDeliveryDetailsRule", "SubscriptionOrder4: If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present. (PhysicalDeliveryDetailsRule).", property, expected);
+            if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false"))
+            {
+                if (!(!(x?.PhysicalDeliveryDetails is not null)))
+                    Fail("PhysicalDeliveryDetails", "must not be present");
+            }
+            if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true"))
+            {
+                if (!(x?.PhysicalDeliveryDetails is not null))
+                    Fail("PhysicalDeliveryDetails", "must be present");
+            }
+        });
 
         // ── NetAmountGrossAmountRule ── if NetAmount is present or GrossAmount is present: Rounding is absent
         // If NetAmount or GrossAmount is present, then Rounding is not allowed.
         // (the rule is read from the prose (translations/NetAmountGrossAmountRule.e0832079.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.NetAmount is not null) || (x?.GrossAmount is not null)) || (!(x?.Rounding is not null)))
-            .WithName("NetAmountGrossAmountRule")
-            .WithMessage("SubscriptionOrder4: If NetAmount or GrossAmount is present, then Rounding is not allowed. (NetAmountGrossAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NetAmountGrossAmountRule", "SubscriptionOrder4: If NetAmount or GrossAmount is present, then Rounding is not allowed. (NetAmountGrossAmountRule).", property, expected);
+            if ((x?.NetAmount is not null) || (x?.GrossAmount is not null))
+            {
+                if (!(!(x?.Rounding is not null)))
+                    Fail("Rounding", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

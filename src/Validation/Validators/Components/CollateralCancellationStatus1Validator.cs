@@ -20,10 +20,16 @@ public partial class CollateralCancellationStatus1Validator : AbstractValidator<
 
         // ── StatusRejectionReasonRule ── if CollateralStatusCode equals Rejected: RejectionDetails is present
         // If Collateral StatusCode equals Rejected then RejectionDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.CollateralStatusCode == Status4Code.Rejected) || (x?.RejectionDetails is not null))
-            .WithName("StatusRejectionReasonRule")
-            .WithMessage("CollateralCancellationStatus1: If Collateral StatusCode equals Rejected then RejectionDetails must be present. (StatusRejectionReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusRejectionReasonRule", "CollateralCancellationStatus1: If Collateral StatusCode equals Rejected then RejectionDetails must be present. (StatusRejectionReasonRule).", property, expected);
+            if (x?.CollateralStatusCode == Status4Code.Rejected)
+            {
+                if (!(x?.RejectionDetails is not null))
+                    Fail("RejectionDetails", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

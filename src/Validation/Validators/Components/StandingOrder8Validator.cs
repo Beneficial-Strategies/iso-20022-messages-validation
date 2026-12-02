@@ -31,10 +31,13 @@ public partial class StandingOrder8Validator : AbstractValidator<IStandingOrder8
         // ── ModifyStandingOrderValueSetRule ── Amount is present or Creditor is present or CreditorAccount is present or Debtor is present or DebtorAccount is present or ExecutionType is present or Frequency is present or ValidityPeriod is present or ZeroSweepIndicator is present
         // At least one element must be present.
         // (the rule is read from the prose (translations/ModifyStandingOrderValueSetRule.3efefb6c.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Amount is not null) || (x?.Creditor is not null) || (x?.CreditorAccount is not null) || (x?.Debtor is not null) || (x?.DebtorAccount is not null) || (x?.ExecutionType is not null) || (x?.Frequency is not null) || (x?.ValidityPeriod is not null) || (x?.ZeroSweepIndicator is not null))
-            .WithName("ModifyStandingOrderValueSetRule")
-            .WithMessage("StandingOrder8: At least one element must be present. (ModifyStandingOrderValueSetRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ModifyStandingOrderValueSetRule", "StandingOrder8: At least one element must be present. (ModifyStandingOrderValueSetRule).", property, expected);
+            if (!((x?.Amount is not null) || (x?.Creditor is not null) || (x?.CreditorAccount is not null) || (x?.Debtor is not null) || (x?.DebtorAccount is not null) || (x?.ExecutionType is not null) || (x?.Frequency is not null) || (x?.ValidityPeriod is not null) || (x?.ZeroSweepIndicator is not null)))
+                Fail("Amount", "one of these must hold: Amount is present or Creditor is present or CreditorAccount is present or Debtor is present or DebtorAccount is present or ExecutionType is present or Frequency is present or ValidityPeriod is present or ZeroSweepIndicator is present");
+        });
 
         AddHandWrittenRules();
     }

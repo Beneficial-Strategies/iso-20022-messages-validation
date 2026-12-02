@@ -32,44 +32,87 @@ public partial class OriginalNotificationReference5Validator : AbstractValidator
 
         // ── DebtorRule ── if Debtor is present: OriginalItemAndStatus[*].OriginalItemReference.Debtor is absent
         // Either Debtor or OriginalItem/Debtor may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.Debtor is not null) || ((x?.OriginalItemAndStatus ?? []).All(i1 => !(i1?.OriginalItemReference?.Debtor is not null))))
-            .WithName("DebtorRule")
-            .WithMessage("OriginalNotificationReference5: Either Debtor or OriginalItem/Debtor may be present but not both. (DebtorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DebtorRule", "OriginalNotificationReference5: Either Debtor or OriginalItem/Debtor may be present but not both. (DebtorRule).", property, expected);
+            if (x?.Debtor is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.OriginalItemAndStatus ?? [])
+                {
+                    if (!(!(i1?.OriginalItemReference?.Debtor is not null)))
+                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.Debtor", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── DebtorAgentRule ── if DebtorAgent is present: OriginalItemAndStatus[*].OriginalItemReference.DebtorAgent is absent
         // Either DebtorAgent or OriginalItem/DebtorAgent may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.DebtorAgent is not null) || ((x?.OriginalItemAndStatus ?? []).All(i1 => !(i1?.OriginalItemReference?.DebtorAgent is not null))))
-            .WithName("DebtorAgentRule")
-            .WithMessage("OriginalNotificationReference5: Either DebtorAgent or OriginalItem/DebtorAgent may be present but not both. (DebtorAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DebtorAgentRule", "OriginalNotificationReference5: Either DebtorAgent or OriginalItem/DebtorAgent may be present but not both. (DebtorAgentRule).", property, expected);
+            if (x?.DebtorAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.OriginalItemAndStatus ?? [])
+                {
+                    if (!(!(i1?.OriginalItemReference?.DebtorAgent is not null)))
+                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.DebtorAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── IntermediaryAgentRule ── if IntermediaryAgent is present: OriginalItemAndStatus[*].OriginalItemReference.IntermediaryAgent is absent
         // Either IntermediaryAgent or OriginalItem/IntermediaryAgent may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.IntermediaryAgent is not null) || ((x?.OriginalItemAndStatus ?? []).All(i1 => !(i1?.OriginalItemReference?.IntermediaryAgent is not null))))
-            .WithName("IntermediaryAgentRule")
-            .WithMessage("OriginalNotificationReference5: Either IntermediaryAgent or OriginalItem/IntermediaryAgent may be present but not both. (IntermediaryAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgentRule", "OriginalNotificationReference5: Either IntermediaryAgent or OriginalItem/IntermediaryAgent may be present but not both. (IntermediaryAgentRule).", property, expected);
+            if (x?.IntermediaryAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.OriginalItemAndStatus ?? [])
+                {
+                    if (!(!(i1?.OriginalItemReference?.IntermediaryAgent is not null)))
+                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.IntermediaryAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── MandatoryDebtorRule ── Debtor is present or OriginalItemAndStatus[*].OriginalItemReference.Debtor is present
         // Either Debtor must be present or OriginalItem/Debtor must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Debtor is not null) || (((x?.OriginalItemAndStatus ?? []).All(i1 => i1?.OriginalItemReference?.Debtor is not null)) && ((x?.OriginalItemAndStatus ?? []).Any(i2 => i2?.OriginalItemReference?.Debtor is not null))))
-            .WithName("MandatoryDebtorRule")
-            .WithMessage("OriginalNotificationReference5: Either Debtor must be present or OriginalItem/Debtor must be present. (MandatoryDebtorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MandatoryDebtorRule", "OriginalNotificationReference5: Either Debtor must be present or OriginalItem/Debtor must be present. (MandatoryDebtorRule).", property, expected);
+            if (!((x?.Debtor is not null) || (((x?.OriginalItemAndStatus ?? []).All(i1 => i1?.OriginalItemReference?.Debtor is not null)) && ((x?.OriginalItemAndStatus ?? []).Any(i2 => i2?.OriginalItemReference?.Debtor is not null)))))
+                Fail("Debtor", "one of these must hold: Debtor is present or OriginalItemAndStatus[*].OriginalItemReference.Debtor is present");
+        });
 
         // ── IntermediaryAgentAndDebtorAgentRule ── if IntermediaryAgent is present: DebtorAgent is present
         // If IntermediaryAgent is present then DebtorAgent must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.IntermediaryAgent is not null) || (x?.DebtorAgent is not null))
-            .WithName("IntermediaryAgentAndDebtorAgentRule")
-            .WithMessage("OriginalNotificationReference5: If IntermediaryAgent is present then DebtorAgent must be present. (IntermediaryAgentAndDebtorAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgentAndDebtorAgentRule", "OriginalNotificationReference5: If IntermediaryAgent is present then DebtorAgent must be present. (IntermediaryAgentAndDebtorAgentRule).", property, expected);
+            if (x?.IntermediaryAgent is not null)
+            {
+                if (!(x?.DebtorAgent is not null))
+                    Fail("DebtorAgent", "must be present");
+            }
+        });
 
         // ── TotalAmountAndAmount1Rule ── if TotalAmount is present: OriginalItemAndStatus[*].Amount.@Currency equals /TotalAmount/@Currency
         // If TotalAmount is present, then all occurrences of OriginalItem/Amount must have the same currency as the currency of TotalAmount.
         RuleFor(x => x)
             .Must(x => !(x?.TotalAmount is not null) || ((x?.OriginalItemAndStatus ?? []).All(i1 => i1?.Amount?.Currency == x?.TotalAmount?.Currency)))
             .WithName("TotalAmountAndAmount1Rule")
+            .WithErrorCode("TotalAmountAndAmount1Rule")
             .WithMessage("OriginalNotificationReference5: If TotalAmount is present, then all occurrences of OriginalItem/Amount must have the same currency as the currency of TotalAmount. (TotalAmountAndAmount1Rule).");
 
         // ── AccountAndCurrencyRule ── if Account is present: OriginalItemAndStatus[*].Amount.@Currency equals /OriginalItemAndStatus[1]/Amount/@Currency
@@ -77,6 +120,7 @@ public partial class OriginalNotificationReference5Validator : AbstractValidator
         RuleFor(x => x)
             .Must(x => !(x?.Account is not null) || ((x?.OriginalItemAndStatus ?? []).All(i1 => i1?.Amount?.Currency == x?.OriginalItemAndStatus?.Skip(0).FirstOrDefault()?.Amount?.Currency)))
             .WithName("AccountAndCurrencyRule")
+            .WithErrorCode("AccountAndCurrencyRule")
             .WithMessage("OriginalNotificationReference5: If Account is present, then all occurrences of OriginalItem/Amount must have the same currency. (AccountAndCurrencyRule).");
 
         // TotalAmountAndAmount2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
@@ -84,38 +128,88 @@ public partial class OriginalNotificationReference5Validator : AbstractValidator
 
         // ── AccountRule ── if Account is present: OriginalItemAndStatus[*].OriginalItemReference.Account is absent
         // Either Account or OriginalItem/Account may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.Account is not null) || ((x?.OriginalItemAndStatus ?? []).All(i1 => !(i1?.OriginalItemReference?.Account is not null))))
-            .WithName("AccountRule")
-            .WithMessage("OriginalNotificationReference5: Either Account or OriginalItem/Account may be present but not both. (AccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountRule", "OriginalNotificationReference5: Either Account or OriginalItem/Account may be present but not both. (AccountRule).", property, expected);
+            if (x?.Account is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.OriginalItemAndStatus ?? [])
+                {
+                    if (!(!(i1?.OriginalItemReference?.Account is not null)))
+                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.Account", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── AccountOwnerRule ── if AccountOwner is present: OriginalItemAndStatus[*].OriginalItemReference.AccountOwner is absent
         // Either AccountOwner or OriginalItem/AccountOwner may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.AccountOwner is not null) || ((x?.OriginalItemAndStatus ?? []).All(i1 => !(i1?.OriginalItemReference?.AccountOwner is not null))))
-            .WithName("AccountOwnerRule")
-            .WithMessage("OriginalNotificationReference5: Either AccountOwner or OriginalItem/AccountOwner may be present but not both. (AccountOwnerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountOwnerRule", "OriginalNotificationReference5: Either AccountOwner or OriginalItem/AccountOwner may be present but not both. (AccountOwnerRule).", property, expected);
+            if (x?.AccountOwner is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.OriginalItemAndStatus ?? [])
+                {
+                    if (!(!(i1?.OriginalItemReference?.AccountOwner is not null)))
+                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.AccountOwner", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── AccountServicerRule ── if AccountServicer is present: OriginalItemAndStatus[*].OriginalItemReference.AccountServicer is absent
         // Either AccountServicer or OriginalItem/AccountServicer may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.AccountServicer is not null) || ((x?.OriginalItemAndStatus ?? []).All(i1 => !(i1?.OriginalItemReference?.AccountServicer is not null))))
-            .WithName("AccountServicerRule")
-            .WithMessage("OriginalNotificationReference5: Either AccountServicer or OriginalItem/AccountServicer may be present but not both. (AccountServicerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountServicerRule", "OriginalNotificationReference5: Either AccountServicer or OriginalItem/AccountServicer may be present but not both. (AccountServicerRule).", property, expected);
+            if (x?.AccountServicer is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.OriginalItemAndStatus ?? [])
+                {
+                    if (!(!(i1?.OriginalItemReference?.AccountServicer is not null)))
+                        Fail("OriginalItemAndStatus[" + r2 + "].OriginalItemReference.AccountServicer", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── ExpectedValueDateRule ── if ExpectedValueDate is present: OriginalItemAndStatus[*].ExpectedValueDate is absent
         // Either ExpectedValueDate or OriginalItem/ExpectedValueDate may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.ExpectedValueDate is not null) || ((x?.OriginalItemAndStatus ?? []).All(i1 => !(i1?.ExpectedValueDate is not null))))
-            .WithName("ExpectedValueDateRule")
-            .WithMessage("OriginalNotificationReference5: Either ExpectedValueDate or OriginalItem/ExpectedValueDate may be present but not both. (ExpectedValueDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ExpectedValueDateRule", "OriginalNotificationReference5: Either ExpectedValueDate or OriginalItem/ExpectedValueDate may be present but not both. (ExpectedValueDateRule).", property, expected);
+            if (x?.ExpectedValueDate is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.OriginalItemAndStatus ?? [])
+                {
+                    if (!(!(i1?.ExpectedValueDate is not null)))
+                        Fail("OriginalItemAndStatus[" + r2 + "].ExpectedValueDate", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── RelatedAccountRule ── if RelatedAccount is present: OriginalItemAndStatus[*].OriginalItemReference.RelatedAccount[*] is absent
         // Either RelatedAccount or OriginalItem/RelatedAccount may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.RelatedAccount is not null) || ((x?.OriginalItemAndStatus ?? []).All(i1 => !(i1?.OriginalItemReference?.RelatedAccount is not null))))
-            .WithName("RelatedAccountRule")
-            .WithMessage("OriginalNotificationReference5: Either RelatedAccount or OriginalItem/RelatedAccount may be present but not both. (RelatedAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RelatedAccountRule", "OriginalNotificationReference5: Either RelatedAccount or OriginalItem/RelatedAccount may be present but not both. (RelatedAccountRule).", property, expected);
+            if (x?.RelatedAccount is not null)
+            {
+                if (!((x?.OriginalItemAndStatus ?? []).All(i1 => !(i1?.OriginalItemReference?.RelatedAccount is not null))))
+                    Fail("OriginalItemAndStatus[*].OriginalItemReference.RelatedAccount[*]", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

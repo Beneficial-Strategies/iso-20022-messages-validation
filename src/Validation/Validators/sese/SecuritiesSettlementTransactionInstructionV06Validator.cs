@@ -73,66 +73,124 @@ public partial class SecuritiesSettlementTransactionInstructionV06Validator : Ab
         // ── AdditionalPhysicalOrRegistrationDetailsRule ── if AdditionalPhysicalOrRegistrationDetails is present: SettlementTypeAndAdditionalParameters.Payment equals FREE
         // If AdditionalPhysicalOrRegistrationDetails is used, then the instruction must be free of payment.
         // (the rule is read from the prose (translations/AdditionalPhysicalOrRegistrationDetailsRule.9ae7ed38.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.AdditionalPhysicalOrRegistrationDetails is not null) || (x?.SettlementTypeAndAdditionalParameters?.Payment == DeliveryReceiptType2Code.SeparateSettlement))
-            .WithName("AdditionalPhysicalOrRegistrationDetailsRule")
-            .WithMessage("SecuritiesSettlementTransactionInstructionV06: If AdditionalPhysicalOrRegistrationDetails is used, then the instruction must be free of payment. (AdditionalPhysicalOrRegistrationDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdditionalPhysicalOrRegistrationDetailsRule", "SecuritiesSettlementTransactionInstructionV06: If AdditionalPhysicalOrRegistrationDetails is used, then the instruction must be free of payment. (AdditionalPhysicalOrRegistrationDetailsRule).", property, expected);
+            if (x?.AdditionalPhysicalOrRegistrationDetails is not null)
+            {
+                if (!(x?.SettlementTypeAndAdditionalParameters?.Payment == DeliveryReceiptType2Code.SeparateSettlement))
+                    Fail("SettlementTypeAndAdditionalParameters.Payment", "must equal FREE");
+            }
+        });
 
         // ── CurrencyToBuyRule ── if SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Receive: TradeDetails.CurrencyToBuyOrSell.CurrencyToBuy is absent
         // If CurrencytoBuy is used, then the instruction must be a delivery. .
-        RuleFor(x => x)
-            .Must(x => !(x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) || (!((x?.TradeDetails?.CurrencyToBuyOrSell as BeneficialStrategies.Iso20022.Choices.CurrencyToBuyOrSell1Choice.ICurrencyToBuy) is not null)))
-            .WithName("CurrencyToBuyRule")
-            .WithMessage("SecuritiesSettlementTransactionInstructionV06: If CurrencytoBuy is used, then the instruction must be a delivery. . (CurrencyToBuyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CurrencyToBuyRule", "SecuritiesSettlementTransactionInstructionV06: If CurrencytoBuy is used, then the instruction must be a delivery. . (CurrencyToBuyRule).", property, expected);
+            if (x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Receive)
+            {
+                if (!(!((x?.TradeDetails?.CurrencyToBuyOrSell as BeneficialStrategies.Iso20022.Choices.CurrencyToBuyOrSell1Choice.ICurrencyToBuy) is not null)))
+                    Fail("TradeDetails.CurrencyToBuyOrSell.CurrencyToBuy", "must not be present");
+            }
+        });
 
         // ── CurrencyToSellRule ── if SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Delivery: TradeDetails.CurrencyToBuyOrSell.CurrencyToSell is absent
         // If CurrencytoSell is used, then the instruction must be a receive. .
-        RuleFor(x => x)
-            .Must(x => !(x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) || (!((x?.TradeDetails?.CurrencyToBuyOrSell as BeneficialStrategies.Iso20022.Choices.CurrencyToBuyOrSell1Choice.ICurrencyToSell) is not null)))
-            .WithName("CurrencyToSellRule")
-            .WithMessage("SecuritiesSettlementTransactionInstructionV06: If CurrencytoSell is used, then the instruction must be a receive. . (CurrencyToSellRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CurrencyToSellRule", "SecuritiesSettlementTransactionInstructionV06: If CurrencytoSell is used, then the instruction must be a receive. . (CurrencyToSellRule).", property, expected);
+            if (x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery)
+            {
+                if (!(!((x?.TradeDetails?.CurrencyToBuyOrSell as BeneficialStrategies.Iso20022.Choices.CurrencyToBuyOrSell1Choice.ICurrencyToSell) is not null)))
+                    Fail("TradeDetails.CurrencyToBuyOrSell.CurrencyToSell", "must not be present");
+            }
+        });
 
         // ── SettlementAmountRule ── if SettlementTypeAndAdditionalParameters.Payment equals AgainstPaymentSettlement: SettlementAmount is present
         // If the instruction is against payment, then SettlementAmount must be present. .
-        RuleFor(x => x)
-            .Must(x => !(x?.SettlementTypeAndAdditionalParameters?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement) || (x?.SettlementAmount is not null))
-            .WithName("SettlementAmountRule")
-            .WithMessage("SecuritiesSettlementTransactionInstructionV06: If the instruction is against payment, then SettlementAmount must be present. . (SettlementAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementAmountRule", "SecuritiesSettlementTransactionInstructionV06: If the instruction is against payment, then SettlementAmount must be present. . (SettlementAmountRule).", property, expected);
+            if (x?.SettlementTypeAndAdditionalParameters?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
+            {
+                if (!(x?.SettlementAmount is not null))
+                    Fail("SettlementAmount", "must be present");
+            }
+        });
 
         // ── PairOffTurnRule ── if Linkages[*].LinkedQuantity is present: SettlementParameters.SecuritiesTransactionType.Code equals PairOff or SettlementParameters.SecuritiesTransactionType.Code equals Turnaround
         // If LinkedQuantity is present in minimum one occurrence of Linkages, then the type of settlement transaction must be a pair-off or a turnaround, that is, SettlementDetails SettlementTransactionTypes must be PAIR or TURN.
-        RuleFor(x => x)
-            .Must(x => !(((x?.Linkages ?? []).All(i1 => i1?.LinkedQuantity is not null)) && ((x?.Linkages ?? []).Any(i2 => i2?.LinkedQuantity is not null))) || (((x?.SettlementParameters?.SecuritiesTransactionType as BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionType21Choice.ICode)?.Value == SecuritiesTransactionType7Code.PairOff) || ((x?.SettlementParameters?.SecuritiesTransactionType as BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionType21Choice.ICode)?.Value == SecuritiesTransactionType7Code.Turnaround)))
-            .WithName("PairOffTurnRule")
-            .WithMessage("SecuritiesSettlementTransactionInstructionV06: If LinkedQuantity is present in minimum one occurrence of Linkages, then the type of settlement transaction must be a pair-off or a turnaround, that is, SettlementDetails SettlementTransactionTypes must be PAIR or TURN. (PairOffTurnRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PairOffTurnRule", "SecuritiesSettlementTransactionInstructionV06: If LinkedQuantity is present in minimum one occurrence of Linkages, then the type of settlement transaction must be a pair-off or a turnaround, that is, SettlementDetails SettlementTransactionTypes must be PAIR or TURN. (PairOffTurnRule).", property, expected);
+            if (((x?.Linkages ?? []).All(i1 => i1?.LinkedQuantity is not null)) && ((x?.Linkages ?? []).Any(i2 => i2?.LinkedQuantity is not null)))
+            {
+                if (!(((x?.SettlementParameters?.SecuritiesTransactionType as BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionType21Choice.ICode)?.Value == SecuritiesTransactionType7Code.PairOff) || ((x?.SettlementParameters?.SecuritiesTransactionType as BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionType21Choice.ICode)?.Value == SecuritiesTransactionType7Code.Turnaround)))
+                    Fail("SettlementParameters.SecuritiesTransactionType.Code", "one of these must hold: SettlementParameters.SecuritiesTransactionType.Code equals PairOff or SettlementParameters.SecuritiesTransactionType.Code equals Turnaround");
+            }
+        });
 
         // ── ReceivingDepositoryAndParty1Rule ── if SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Delivery and StandingSettlementInstructionDetails is absent: ReceivingSettlementParties.Depository is present and ReceivingSettlementParties.Party1 is present
         // If the instruction is a delivery and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present. .
-        RuleFor(x => x)
-            .Must(x => !((x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) && (!(x?.StandingSettlementInstructionDetails is not null))) || ((x?.ReceivingSettlementParties?.Depository is not null) && (x?.ReceivingSettlementParties?.Party1 is not null)))
-            .WithName("ReceivingDepositoryAndParty1Rule")
-            .WithMessage("SecuritiesSettlementTransactionInstructionV06: If the instruction is a delivery and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present. . (ReceivingDepositoryAndParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceivingDepositoryAndParty1Rule", "SecuritiesSettlementTransactionInstructionV06: If the instruction is a delivery and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present. . (ReceivingDepositoryAndParty1Rule).", property, expected);
+            if ((x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) && (!(x?.StandingSettlementInstructionDetails is not null)))
+            {
+                if (!(x?.ReceivingSettlementParties?.Depository is not null))
+                    Fail("ReceivingSettlementParties.Depository", "must be present");
+                if (!(x?.ReceivingSettlementParties?.Party1 is not null))
+                    Fail("ReceivingSettlementParties.Party1", "must be present");
+            }
+        });
 
         // ── DeliveringDepositoryAndParty1Rule ── if SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Receive and StandingSettlementInstructionDetails is absent: DeliveringSettlementParties.Depository is present and DeliveringSettlementParties.Party1 is present
         // If the instruction is a receive and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) && (!(x?.StandingSettlementInstructionDetails is not null))) || ((x?.DeliveringSettlementParties?.Depository is not null) && (x?.DeliveringSettlementParties?.Party1 is not null)))
-            .WithName("DeliveringDepositoryAndParty1Rule")
-            .WithMessage("SecuritiesSettlementTransactionInstructionV06: If the instruction is a receive and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present. (DeliveringDepositoryAndParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliveringDepositoryAndParty1Rule", "SecuritiesSettlementTransactionInstructionV06: If the instruction is a receive and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present. (DeliveringDepositoryAndParty1Rule).", property, expected);
+            if ((x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) && (!(x?.StandingSettlementInstructionDetails is not null)))
+            {
+                if (!(x?.DeliveringSettlementParties?.Depository is not null))
+                    Fail("DeliveringSettlementParties.Depository", "must be present");
+                if (!(x?.DeliveringSettlementParties?.Party1 is not null))
+                    Fail("DeliveringSettlementParties.Party1", "must be present");
+            }
+        });
 
         // ── SellerSSIRule ── if SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Receive and StandingSettlementInstructionDetails is present: StandingSettlementInstructionDetails.Counterparty.Seller is present
         // If standing settlement instruction applies and the instruction is a receipt, then Seller must be present. .
-        RuleFor(x => x)
-            .Must(x => !((x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) && (x?.StandingSettlementInstructionDetails is not null)) || ((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty9Choice.ISeller) is not null))
-            .WithName("SellerSSIRule")
-            .WithMessage("SecuritiesSettlementTransactionInstructionV06: If standing settlement instruction applies and the instruction is a receipt, then Seller must be present. . (SellerSSIRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SellerSSIRule", "SecuritiesSettlementTransactionInstructionV06: If standing settlement instruction applies and the instruction is a receipt, then Seller must be present. . (SellerSSIRule).", property, expected);
+            if ((x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) && (x?.StandingSettlementInstructionDetails is not null))
+            {
+                if (!((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty9Choice.ISeller) is not null))
+                    Fail("StandingSettlementInstructionDetails.Counterparty.Seller", "must be present");
+            }
+        });
 
         // ── BuyerSSIRule ── if SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Delivery and StandingSettlementInstructionDetails is present: StandingSettlementInstructionDetails.Counterparty.Buyer is present
         // If standing settlement instruction applies and the instruction is a delivery, then Buyer must be present. .
-        RuleFor(x => x)
-            .Must(x => !((x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) && (x?.StandingSettlementInstructionDetails is not null)) || ((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty9Choice.IBuyer) is not null))
-            .WithName("BuyerSSIRule")
-            .WithMessage("SecuritiesSettlementTransactionInstructionV06: If standing settlement instruction applies and the instruction is a delivery, then Buyer must be present. . (BuyerSSIRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BuyerSSIRule", "SecuritiesSettlementTransactionInstructionV06: If standing settlement instruction applies and the instruction is a delivery, then Buyer must be present. . (BuyerSSIRule).", property, expected);
+            if ((x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) && (x?.StandingSettlementInstructionDetails is not null))
+            {
+                if (!((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty9Choice.IBuyer) is not null))
+                    Fail("StandingSettlementInstructionDetails.Counterparty.Buyer", "must be present");
+            }
+        });
 
         // SecuritiesFinancingSettlementRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: the SettlementInstruction is for the plain vanilla settlement of the opening and closing leg of securities financing; what is plain vanilla is a matter of meaning
         //   In the framework of Securities Financing (repo, reverse repo, sec lending, sec borrowing), the SettlementInstruction can only be used for the plain vanilla settlement of the opening leg and closing leg.

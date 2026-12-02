@@ -352,7 +352,10 @@ class TranslationTests(unittest.TestCase):
         self.assertEqual(report["pending"], [])
         self.assertEqual(report["translated_rules"], ["E.ProseRule"])
         self.assertIn("(the rule is read from the prose (translations/ProseRule.", code)
-        self.assertIn(".Must(x => !(x?.Name is not null) || ((x?.Coll ?? []).All(i1 => !(i1?.X is not null))))", code)
+        self.assertIn("if (x?.Name is not null)", code)
+        self.assertIn("foreach (var i1 in x?.Coll ?? [])", code)
+        self.assertRegex(code, r'Fail\("Coll\[" \+ r\d+ \+ "\]\.X", "must not be present"\);')  # the failure names the row
+        self.assertIn('ctx.Report("ProseRule"', code)  # the rule is the error code, and the path is made whole
         self.assertNotIn("partial", code)
 
     def test_a_translation_that_names_a_check_becomes_a_rule_that_names_each_field_it_refuses(self):
@@ -363,7 +366,7 @@ class TranslationTests(unittest.TestCase):
         self.assertEqual(report["translated_rules"], ["E.ProseRule"])
         self.assertIn("if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;", code)  # only when the state of the validation says so
         self.assertIn('CoexistenceChecks.AllTextFieldsInCharacterSetX(x, "A/B")', code)
-        self.assertIn('ErrorCode = "ProseRule"', code)
+        self.assertIn('ctx.Report("ProseRule"', code)  # the rule is the error code, and the path is made whole
         self.assertIn("finding.Property", code)  # the failure is on the property that holds the offending value
 
     def test_the_arguments_of_a_named_check_are_written_as_numbers_and_names(self):

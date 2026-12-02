@@ -33,18 +33,30 @@ public partial class SecuritiesTransactionCancellationRequestReportV01Validator 
         // ── ActivityIndicatorYesRule ── if ReportGeneralDetails.ActivityIndicator equals true: Cancellations is present
         // If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then Cancellations must be present.
         // (the rule is read from the prose (translations/ActivityIndicatorYesRule.68dd762f.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true")) || ((x?.Cancellations?.Any() ?? false)))
-            .WithName("ActivityIndicatorYesRule")
-            .WithMessage("SecuritiesTransactionCancellationRequestReportV01: If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then Cancellations must be present. (ActivityIndicatorYesRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorYesRule", "SecuritiesTransactionCancellationRequestReportV01: If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then Cancellations must be present. (ActivityIndicatorYesRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!((x?.Cancellations?.Any() ?? false)))
+                    Fail("Cancellations", "must be present");
+            }
+        });
 
         // ── ActivityIndicatorNoRule ── if ReportGeneralDetails.ActivityIndicator equals false: Cancellations is absent
         // If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then Cancellations must be absent.
         // (the rule is read from the prose (translations/ActivityIndicatorNoRule.0769d3ef.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false")) || ((x?.Cancellations ?? []).All(i1 => !(i1 is not null))))
-            .WithName("ActivityIndicatorNoRule")
-            .WithMessage("SecuritiesTransactionCancellationRequestReportV01: If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then Cancellations must be absent. (ActivityIndicatorNoRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorNoRule", "SecuritiesTransactionCancellationRequestReportV01: If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then Cancellations must be absent. (ActivityIndicatorNoRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.Cancellations ?? []).All(i1 => !(i1 is not null))))
+                    Fail("Cancellations", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

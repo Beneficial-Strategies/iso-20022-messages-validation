@@ -39,18 +39,30 @@ public partial class AgentCAStandingInstructionStatusAdviceV01Validator : Abstra
         // ── StandingInstructionCancellationRequestStatusRule ── if AgentCAStandingInstructionCancellationRequestIdentification is present: StandingInstructionCancellationRequestStatus is present
         // If AgentCAStandingInstructionCancellationRequestIdentification is present, then StandingInstructionCancellationRequestStatus must be present.
         // (the rule is read from the prose (translations/StandingInstructionCancellationRequestStatusRule.ece61c34.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.AgentCAStandingInstructionCancellationRequestIdentification is not null) || (x?.StandingInstructionCancellationRequestStatus is not null))
-            .WithName("StandingInstructionCancellationRequestStatusRule")
-            .WithMessage("AgentCAStandingInstructionStatusAdviceV01: If AgentCAStandingInstructionCancellationRequestIdentification is present, then StandingInstructionCancellationRequestStatus must be present. (StandingInstructionCancellationRequestStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StandingInstructionCancellationRequestStatusRule", "AgentCAStandingInstructionStatusAdviceV01: If AgentCAStandingInstructionCancellationRequestIdentification is present, then StandingInstructionCancellationRequestStatus must be present. (StandingInstructionCancellationRequestStatusRule).", property, expected);
+            if (x?.AgentCAStandingInstructionCancellationRequestIdentification is not null)
+            {
+                if (!(x?.StandingInstructionCancellationRequestStatus is not null))
+                    Fail("StandingInstructionCancellationRequestStatus", "must be present");
+            }
+        });
 
         // ── StandingInstructionRequestStatusRule ── if AgentCAStandingInstructionRequestIdentification is present: StandingInstructionRequestStatus is present
         // If AgentCAStandingInstructionRequestIdentification is present, then StandingInstructionRequestStatus must be present.
         // (the rule is read from the prose (translations/StandingInstructionRequestStatusRule.7f2f36ed.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.AgentCAStandingInstructionRequestIdentification is not null) || (x?.StandingInstructionRequestStatus is not null))
-            .WithName("StandingInstructionRequestStatusRule")
-            .WithMessage("AgentCAStandingInstructionStatusAdviceV01: If AgentCAStandingInstructionRequestIdentification is present, then StandingInstructionRequestStatus must be present. (StandingInstructionRequestStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StandingInstructionRequestStatusRule", "AgentCAStandingInstructionStatusAdviceV01: If AgentCAStandingInstructionRequestIdentification is present, then StandingInstructionRequestStatus must be present. (StandingInstructionRequestStatusRule).", property, expected);
+            if (x?.AgentCAStandingInstructionRequestIdentification is not null)
+            {
+                if (!(x?.StandingInstructionRequestStatus is not null))
+                    Fail("StandingInstructionRequestStatus", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

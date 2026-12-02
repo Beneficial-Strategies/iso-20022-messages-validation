@@ -22,10 +22,13 @@ public partial class PositionSetMetrics12Validator : AbstractValidator<IPosition
 
         // ── OneElementPresentRule ── VolumeMetrics is present or HaircutOrMargin is present or QuantityOrNominalAmount is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.VolumeMetrics is not null) || (x?.HaircutOrMargin is not null) || (x?.QuantityOrNominalAmount is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("PositionSetMetrics12: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "PositionSetMetrics12: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.VolumeMetrics is not null) || (x?.HaircutOrMargin is not null) || (x?.QuantityOrNominalAmount is not null)))
+                Fail("VolumeMetrics", "one of these must hold: VolumeMetrics is present or HaircutOrMargin is present or QuantityOrNominalAmount is present");
+        });
 
         AddHandWrittenRules();
     }

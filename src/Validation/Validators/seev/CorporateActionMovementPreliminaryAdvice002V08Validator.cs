@@ -67,46 +67,158 @@ public partial class CorporateActionMovementPreliminaryAdvice002V08Validator : A
         // ── RateAndCorporateActionEventRule ── if CorporateActionMovementDetails.RateAndAmountDetails.GrossDividendRate.NotSpecifiedRate equals NILP or CorporateActionMovementDetails.RateAndAmountDetails.InterestRateUsedForPayment.NotSpecifiedRate equals NILP: CorporateActionGeneralInformation.EventType.Code equals DVCA or CorporateActionGeneralInformation.EventType.Code equals INTR; and if CorporateActionMovementDetails.CashMovementDetails.RateAndAmountDetails.GrossDividendRate.NotSpecifiedRate equals NILP or CorporateActionMovementDetails.CashMovementDetails.RateAndAmountDetails.InterestRateUsedForPayment.NotSpecifiedRate equals NILP: CorporateActionGeneralInformation.EventType.Code equals DVCA or CorporateActionGeneralInformation.EventType.Code equals INTR
         // If CorporateActionMovementDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionMovementDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment). If CorporateActionMovementDetails/CashMovementDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionMovementDetails/CashMovementDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment).
         // (the rule is read from the prose (translations/RateAndCorporateActionEventRule.e31a6901.json))
-        RuleFor(x => x)
-            .Must(x => (!(((x?.CorporateActionMovementDetails ?? []).Any(i1 => (i1?.RateAndAmountDetails?.GrossDividendRate ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat25Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))) || ((x?.CorporateActionMovementDetails ?? []).Any(i3 => (i3?.RateAndAmountDetails?.InterestRateUsedForPayment ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat10Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment)))) || (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode)?.Value == CorporateActionEventType23Code.CashDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode)?.Value == CorporateActionEventType23Code.InterestPayment))) && (!(((x?.CorporateActionMovementDetails ?? []).Any(i5 => (i5?.CashMovementDetails ?? []).Any(i6 => (i6?.RateAndAmountDetails?.GrossDividendRate ?? []).Any(i7 => (i7 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat26Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment)))) || ((x?.CorporateActionMovementDetails ?? []).Any(i8 => (i8?.CashMovementDetails ?? []).Any(i9 => (i9?.RateAndAmountDetails?.InterestRateUsedForPayment ?? []).Any(i10 => (i10 as BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat10Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))))) || (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode)?.Value == CorporateActionEventType23Code.CashDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode)?.Value == CorporateActionEventType23Code.InterestPayment))))
-            .WithName("RateAndCorporateActionEventRule")
-            .WithMessage("CorporateActionMovementPreliminaryAdvice002V08: If CorporateActionMovementDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionMovementDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment). If CorporateActionMovementDetails/CashMovementDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionMovementDetails/CashMovementDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment). (RateAndCorporateActionEventRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RateAndCorporateActionEventRule", "CorporateActionMovementPreliminaryAdvice002V08: If CorporateActionMovementDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionMovementDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment). If CorporateActionMovementDetails/CashMovementDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionMovementDetails/CashMovementDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment). (RateAndCorporateActionEventRule).", property, expected);
+            if (((x?.CorporateActionMovementDetails ?? []).Any(i1 => (i1?.RateAndAmountDetails?.GrossDividendRate ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat25Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))) || ((x?.CorporateActionMovementDetails ?? []).Any(i3 => (i3?.RateAndAmountDetails?.InterestRateUsedForPayment ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat10Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))))
+            {
+                if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode)?.Value == CorporateActionEventType23Code.CashDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode)?.Value == CorporateActionEventType23Code.InterestPayment)))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals DVCA or CorporateActionGeneralInformation.EventType.Code equals INTR");
+            }
+            if (((x?.CorporateActionMovementDetails ?? []).Any(i5 => (i5?.CashMovementDetails ?? []).Any(i6 => (i6?.RateAndAmountDetails?.GrossDividendRate ?? []).Any(i7 => (i7 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat26Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment)))) || ((x?.CorporateActionMovementDetails ?? []).Any(i8 => (i8?.CashMovementDetails ?? []).Any(i9 => (i9?.RateAndAmountDetails?.InterestRateUsedForPayment ?? []).Any(i10 => (i10 as BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat10Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment)))))
+            {
+                if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode)?.Value == CorporateActionEventType23Code.CashDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode)?.Value == CorporateActionEventType23Code.InterestPayment)))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals DVCA or CorporateActionGeneralInformation.EventType.Code equals INTR");
+            }
+        });
 
         // ── SafekeepingAccount1Rule ── if AccountDetails.ForAllAccounts is present and AccountDetails.ForAllAccounts.IdentificationCode equals General: CorporateActionMovementDetails[*].SecuritiesMovementDetails[*].SecurityDetails.MinimumNominalQuantity is absent and CorporateActionMovementDetails[*].SecuritiesMovementDetails[*].SecurityDetails.MinimumQuantityToInstruct is absent and CorporateActionMovementDetails[*].SecuritiesMovementDetails[*].SecurityDetails.MinimumMultipleQuantityToInstruct is absent and CorporateActionMovementDetails[*].SecuritiesMovementDetails[*].SecurityDetails.ContractSize is absent
         // If AccountDetails/ForAllAccounts/IdentificationCode value is GENR (General), then any element in the list (MinimumNominalQuantity, MinimumExercisableQuantity,MinimumExercisableMultipleQuantity, ContractSize) must not be present in any occurrences of CorporateActionMovementDetails/SecuritiesMovementDetails/SecurityDetails; (MT564 Rule C2 - part 1).
-        RuleFor(x => x)
-            .Must(x => !(((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification36Choice.IForAllAccounts) is not null) && ((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification36Choice.IForAllAccounts)?.IdentificationCode == SafekeepingAccountIdentification1Code.General)) || (((x?.CorporateActionMovementDetails ?? []).All(i1 => (i1?.SecuritiesMovementDetails ?? []).All(i2 => !(i2?.SecurityDetails?.MinimumNominalQuantity is not null)))) && ((x?.CorporateActionMovementDetails ?? []).All(i3 => (i3?.SecuritiesMovementDetails ?? []).All(i4 => !(i4?.SecurityDetails?.MinimumQuantityToInstruct is not null)))) && ((x?.CorporateActionMovementDetails ?? []).All(i5 => (i5?.SecuritiesMovementDetails ?? []).All(i6 => !(i6?.SecurityDetails?.MinimumMultipleQuantityToInstruct is not null)))) && ((x?.CorporateActionMovementDetails ?? []).All(i7 => (i7?.SecuritiesMovementDetails ?? []).All(i8 => !(i8?.SecurityDetails?.ContractSize is not null))))))
-            .WithName("SafekeepingAccount1Rule")
-            .WithMessage("CorporateActionMovementPreliminaryAdvice002V08: If AccountDetails/ForAllAccounts/IdentificationCode value is GENR (General), then any element in the list (MinimumNominalQuantity, MinimumExercisableQuantity,MinimumExercisableMultipleQuantity, ContractSize) must not be present in any occurrences of CorporateActionMovementDetails/SecuritiesMovementDetails/SecurityDetails; (MT564 Rule C2 - part 1). (SafekeepingAccount1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccount1Rule", "CorporateActionMovementPreliminaryAdvice002V08: If AccountDetails/ForAllAccounts/IdentificationCode value is GENR (General), then any element in the list (MinimumNominalQuantity, MinimumExercisableQuantity,MinimumExercisableMultipleQuantity, ContractSize) must not be present in any occurrences of CorporateActionMovementDetails/SecuritiesMovementDetails/SecurityDetails; (MT564 Rule C2 - part 1). (SafekeepingAccount1Rule).", property, expected);
+            if (((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification36Choice.IForAllAccounts) is not null) && ((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification36Choice.IForAllAccounts)?.IdentificationCode == SafekeepingAccountIdentification1Code.General))
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CorporateActionMovementDetails ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i2 in i1?.SecuritiesMovementDetails ?? [])
+                    {
+                        if (!(!(i2?.SecurityDetails?.MinimumNominalQuantity is not null)))
+                            Fail("CorporateActionMovementDetails[" + r2 + "].SecuritiesMovementDetails[" + r3 + "].SecurityDetails.MinimumNominalQuantity", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+                var r5 = 0;
+                foreach (var i3 in x?.CorporateActionMovementDetails ?? [])
+                {
+                    var r6 = 0;
+                    foreach (var i4 in i3?.SecuritiesMovementDetails ?? [])
+                    {
+                        if (!(!(i4?.SecurityDetails?.MinimumQuantityToInstruct is not null)))
+                            Fail("CorporateActionMovementDetails[" + r5 + "].SecuritiesMovementDetails[" + r6 + "].SecurityDetails.MinimumQuantityToInstruct", "must not be present");
+                        r6++;
+                    }
+                    r5++;
+                }
+                var r8 = 0;
+                foreach (var i5 in x?.CorporateActionMovementDetails ?? [])
+                {
+                    var r9 = 0;
+                    foreach (var i6 in i5?.SecuritiesMovementDetails ?? [])
+                    {
+                        if (!(!(i6?.SecurityDetails?.MinimumMultipleQuantityToInstruct is not null)))
+                            Fail("CorporateActionMovementDetails[" + r8 + "].SecuritiesMovementDetails[" + r9 + "].SecurityDetails.MinimumMultipleQuantityToInstruct", "must not be present");
+                        r9++;
+                    }
+                    r8++;
+                }
+                var r11 = 0;
+                foreach (var i7 in x?.CorporateActionMovementDetails ?? [])
+                {
+                    var r12 = 0;
+                    foreach (var i8 in i7?.SecuritiesMovementDetails ?? [])
+                    {
+                        if (!(!(i8?.SecurityDetails?.ContractSize is not null)))
+                            Fail("CorporateActionMovementDetails[" + r11 + "].SecuritiesMovementDetails[" + r12 + "].SecurityDetails.ContractSize", "must not be present");
+                        r12++;
+                    }
+                    r11++;
+                }
+            }
+        });
 
         // ── SafekeepingAccount2Rule ── if AccountDetails.ForAllAccounts is present and AccountDetails.ForAllAccounts.IdentificationCode equals General: CorporateActionMovementDetails[*].CashMovementDetails[*].AmountDetails is absent
         // If AccountDetails/ForAllAccounts/IdentificationCode value is GENR (General), then AmountDetails must not be present in any occurrences of CorporateActionMovementDetails/CashMovementDetails. (MT564 Rule C2 - part 2).
-        RuleFor(x => x)
-            .Must(x => !(((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification36Choice.IForAllAccounts) is not null) && ((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification36Choice.IForAllAccounts)?.IdentificationCode == SafekeepingAccountIdentification1Code.General)) || ((x?.CorporateActionMovementDetails ?? []).All(i1 => (i1?.CashMovementDetails ?? []).All(i2 => !(i2?.AmountDetails is not null)))))
-            .WithName("SafekeepingAccount2Rule")
-            .WithMessage("CorporateActionMovementPreliminaryAdvice002V08: If AccountDetails/ForAllAccounts/IdentificationCode value is GENR (General), then AmountDetails must not be present in any occurrences of CorporateActionMovementDetails/CashMovementDetails. (MT564 Rule C2 - part 2). (SafekeepingAccount2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccount2Rule", "CorporateActionMovementPreliminaryAdvice002V08: If AccountDetails/ForAllAccounts/IdentificationCode value is GENR (General), then AmountDetails must not be present in any occurrences of CorporateActionMovementDetails/CashMovementDetails. (MT564 Rule C2 - part 2). (SafekeepingAccount2Rule).", property, expected);
+            if (((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification36Choice.IForAllAccounts) is not null) && ((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification36Choice.IForAllAccounts)?.IdentificationCode == SafekeepingAccountIdentification1Code.General))
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CorporateActionMovementDetails ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i2 in i1?.CashMovementDetails ?? [])
+                    {
+                        if (!(!(i2?.AmountDetails is not null)))
+                            Fail("CorporateActionMovementDetails[" + r2 + "].CashMovementDetails[" + r3 + "].AmountDetails", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         // ── OtherEventRule ── if CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals OtherEvent: AdditionalInformation is present and AdditionalInformation.AdditionalText is present and AdditionalInformation.AdditionalText.AdditionalInformation[1] is present
         // If CorporateActionGeneralInformation/EventType/Code is OTHR (Other), then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C4).
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode)?.Value == CorporateActionEventType23Code.OtherEvent)) || ((x?.AdditionalInformation is not null) && (x?.AdditionalInformation?.AdditionalText is not null) && (x?.AdditionalInformation?.AdditionalText?.AdditionalInformation?.Skip(0).FirstOrDefault() is not null)))
-            .WithName("OtherEventRule")
-            .WithMessage("CorporateActionMovementPreliminaryAdvice002V08: If CorporateActionGeneralInformation/EventType/Code is OTHR (Other), then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C4). (OtherEventRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OtherEventRule", "CorporateActionMovementPreliminaryAdvice002V08: If CorporateActionGeneralInformation/EventType/Code is OTHR (Other), then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C4). (OtherEventRule).", property, expected);
+            if (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode)?.Value == CorporateActionEventType23Code.OtherEvent))
+            {
+                if (!(x?.AdditionalInformation is not null))
+                    Fail("AdditionalInformation", "must be present");
+                if (!(x?.AdditionalInformation?.AdditionalText is not null))
+                    Fail("AdditionalInformation.AdditionalText", "must be present");
+                if (!(x?.AdditionalInformation?.AdditionalText?.AdditionalInformation?.Skip(0).FirstOrDefault() is not null))
+                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation[0]", "must be present");
+            }
+        });
 
         // ── IntermediateSecuritiesDistributionRule ── if CorporateActionGeneralInformation.EventType.Code equals IntermediateSecuritiesDistribution: CorporateActionMovementDetails[*].IntermediateSecuritiesDistributionType is present
         // If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then CorporateActionMovementDetails/IntermediateSecuritiesDistributionType must be present in at least one occurrence of CorporateActionMovementDetails. (MT 564 NVR C11).
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode)?.Value == CorporateActionEventType23Code.IntermediateSecuritiesDistribution) || (((x?.CorporateActionMovementDetails ?? []).All(i1 => i1?.IntermediateSecuritiesDistributionType is not null)) && ((x?.CorporateActionMovementDetails ?? []).Any(i2 => i2?.IntermediateSecuritiesDistributionType is not null))))
-            .WithName("IntermediateSecuritiesDistributionRule")
-            .WithMessage("CorporateActionMovementPreliminaryAdvice002V08: If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then CorporateActionMovementDetails/IntermediateSecuritiesDistributionType must be present in at least one occurrence of CorporateActionMovementDetails. (MT 564 NVR C11). (IntermediateSecuritiesDistributionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediateSecuritiesDistributionRule", "CorporateActionMovementPreliminaryAdvice002V08: If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then CorporateActionMovementDetails/IntermediateSecuritiesDistributionType must be present in at least one occurrence of CorporateActionMovementDetails. (MT 564 NVR C11). (IntermediateSecuritiesDistributionRule).", property, expected);
+            if ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType61Choice.ICode)?.Value == CorporateActionEventType23Code.IntermediateSecuritiesDistribution)
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.CorporateActionMovementDetails ?? [])
+                {
+                    found1++;
+                    if (!(i1?.IntermediateSecuritiesDistributionType is not null))
+                        Fail("CorporateActionMovementDetails[" + r2 + "].IntermediateSecuritiesDistributionType", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("CorporateActionMovementDetails", "must have at least one occurrence with IntermediateSecuritiesDistributionType");
+            }
+        });
 
         // ── AppliedOptionRule ── if CorporateActionMovementDetails.AppliedOptionIndicator equals true: CorporateActionGeneralInformation.MandatoryVoluntaryEventType.Code equals CHOS and CorporateActionDetails.AdditionalBusinessProcessIndicator.Code equals REAC
         // If CorporateActionMovementDetails/AppliedOptionIndicator value is 'true' or '1' (Yes) in one or more occurrences of CorporateActionMovementDetails, then CorporateActionGeneralInformation/MandatoryVoluntaryEventType/Code value must be CHOS (MandatoryWithOptions) and at least one of the CorporateActionDetails/AdditionalBusinessProcessIndicator/Code value must be REAC (RequiredAction).
         // (the rule is read from the prose (translations/AppliedOptionRule.387bd4a5.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionMovementDetails ?? []).Any(i1 => RuleOps.IsText(i1?.AppliedOptionIndicator, "true"))) || (((x?.CorporateActionGeneralInformation?.MandatoryVoluntaryEventType as BeneficialStrategies.Iso20022.Choices.CorporateActionMandatoryVoluntary4Choice.ICode)?.Value == CorporateActionMandatoryVoluntary1Code.MandatoryWithOptions) && ((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat13Choice.ICode)?.Value == AdditionalBusinessProcess6Code.RequiredAction)))
-            .WithName("AppliedOptionRule")
-            .WithMessage("CorporateActionMovementPreliminaryAdvice002V08: If CorporateActionMovementDetails/AppliedOptionIndicator value is 'true' or '1' (Yes) in one or more occurrences of CorporateActionMovementDetails, then CorporateActionGeneralInformation/MandatoryVoluntaryEventType/Code value must be CHOS (MandatoryWithOptions) and at least one of the CorporateActionDetails/AdditionalBusinessProcessIndicator/Code value must be REAC (RequiredAction). (AppliedOptionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AppliedOptionRule", "CorporateActionMovementPreliminaryAdvice002V08: If CorporateActionMovementDetails/AppliedOptionIndicator value is 'true' or '1' (Yes) in one or more occurrences of CorporateActionMovementDetails, then CorporateActionGeneralInformation/MandatoryVoluntaryEventType/Code value must be CHOS (MandatoryWithOptions) and at least one of the CorporateActionDetails/AdditionalBusinessProcessIndicator/Code value must be REAC (RequiredAction). (AppliedOptionRule).", property, expected);
+            if ((x?.CorporateActionMovementDetails ?? []).Any(i1 => RuleOps.IsText(i1?.AppliedOptionIndicator, "true")))
+            {
+                if (!((x?.CorporateActionGeneralInformation?.MandatoryVoluntaryEventType as BeneficialStrategies.Iso20022.Choices.CorporateActionMandatoryVoluntary4Choice.ICode)?.Value == CorporateActionMandatoryVoluntary1Code.MandatoryWithOptions))
+                    Fail("CorporateActionGeneralInformation.MandatoryVoluntaryEventType.Code", "must equal CHOS");
+                if (!((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat13Choice.ICode)?.Value == AdditionalBusinessProcess6Code.RequiredAction))
+                    Fail("CorporateActionDetails.AdditionalBusinessProcessIndicator.Code", "must equal REAC");
+            }
+        });
 
         AddHandWrittenRules();
     }

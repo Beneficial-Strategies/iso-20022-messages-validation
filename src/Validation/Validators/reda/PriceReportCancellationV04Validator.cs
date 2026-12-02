@@ -43,17 +43,29 @@ public partial class PriceReportCancellationV04Validator : AbstractValidator<IPr
 
         // ── CompletePriceCancellation1Rule ── if CompletePriceCancellation equals False: CancelledPriceValuationDetails[*] is present
         // If CompletePriceCancellation is "false" or "0" (No), then one or more instances of CancelledPriceValuationDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.CompletePriceCancellation, "False")) || (((x?.CancelledPriceValuationDetails ?? []).All(i1 => i1 is not null)) && ((x?.CancelledPriceValuationDetails?.Any() ?? false))))
-            .WithName("CompletePriceCancellation1Rule")
-            .WithMessage("PriceReportCancellationV04: If CompletePriceCancellation is \"false\" or \"0\" (No), then one or more instances of CancelledPriceValuationDetails must be present. (CompletePriceCancellation1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CompletePriceCancellation1Rule", "PriceReportCancellationV04: If CompletePriceCancellation is \"false\" or \"0\" (No), then one or more instances of CancelledPriceValuationDetails must be present. (CompletePriceCancellation1Rule).", property, expected);
+            if (RuleOps.IsText(x?.CompletePriceCancellation, "False"))
+            {
+                if (!(((x?.CancelledPriceValuationDetails ?? []).All(i1 => i1 is not null)) && ((x?.CancelledPriceValuationDetails?.Any() ?? false))))
+                    Fail("CancelledPriceValuationDetails[*]", "must be present");
+            }
+        });
 
         // ── CompletePriceCancellation2Rule ── if CompletePriceCancellation equals True: CancelledPriceValuationDetails[*] is absent
         // If CompletePriceCancellation is "true" or "1" (Yes), then CancelledPriceValuationDetails must not be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.CompletePriceCancellation, "True")) || ((x?.CancelledPriceValuationDetails ?? []).All(i1 => !(i1 is not null))))
-            .WithName("CompletePriceCancellation2Rule")
-            .WithMessage("PriceReportCancellationV04: If CompletePriceCancellation is \"true\" or \"1\" (Yes), then CancelledPriceValuationDetails must not be present. (CompletePriceCancellation2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CompletePriceCancellation2Rule", "PriceReportCancellationV04: If CompletePriceCancellation is \"true\" or \"1\" (Yes), then CancelledPriceValuationDetails must not be present. (CompletePriceCancellation2Rule).", property, expected);
+            if (RuleOps.IsText(x?.CompletePriceCancellation, "True"))
+            {
+                if (!((x?.CancelledPriceValuationDetails ?? []).All(i1 => !(i1 is not null))))
+                    Fail("CancelledPriceValuationDetails[*]", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

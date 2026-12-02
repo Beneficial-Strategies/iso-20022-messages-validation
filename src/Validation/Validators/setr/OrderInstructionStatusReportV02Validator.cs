@@ -50,10 +50,16 @@ public partial class OrderInstructionStatusReportV02Validator : AbstractValidato
         // ── MessageNameRule ── if MasterReference is present: MasterReference.MessageName is absent
         // If MasterReference is present, then MasterReference/MessageName is not allowed.
         // (the rule is read from the prose (translations/MessageNameRule.ead211e5.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.MasterReference is not null) || (!(x?.MasterReference?.MessageName is not null)))
-            .WithName("MessageNameRule")
-            .WithMessage("OrderInstructionStatusReportV02: If MasterReference is present, then MasterReference/MessageName is not allowed. (MessageNameRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MessageNameRule", "OrderInstructionStatusReportV02: If MasterReference is present, then MasterReference/MessageName is not allowed. (MessageNameRule).", property, expected);
+            if (x?.MasterReference is not null)
+            {
+                if (!(!(x?.MasterReference?.MessageName is not null)))
+                    Fail("MasterReference.MessageName", "must not be present");
+            }
+        });
 
         // RelatedReferenceGuideline: a guideline of the specification, not a rule to check:
         //   If RelatedReference/MessageName is present, it must contain 502 or must start with setr.001 or setr.004 or setr.007 or setr.010 or setr.013 or setr.025 and Reference must contain the business reference of a message in this list.

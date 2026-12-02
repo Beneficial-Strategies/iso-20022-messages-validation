@@ -67,7 +67,7 @@ public class EstimatedFundCashForecast2ValidatorTests
             .Set(x => x.ExceptionalNetCashFlowIndicator).To(true)
             .Set(x => x.SortingCriteriaDetails).To([ValidSortingCriteria(exceptional: null)]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ExceptionalCashFlowIndicatorRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ExceptionalCashFlowIndicatorRule");
     }
 
     [Fact]
@@ -78,7 +78,7 @@ public class EstimatedFundCashForecast2ValidatorTests
             .Set(x => x.SortingCriteriaDetails).To([ValidSortingCriteria(exceptional: false)]));
         // The specification asks for the indicator to be present, not to be true: the old hand-written validator wanted it true.
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ExceptionalCashFlowIndicatorRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ExceptionalCashFlowIndicatorRule");
     }
 
     [Fact]
@@ -88,13 +88,13 @@ public class EstimatedFundCashForecast2ValidatorTests
             .Set(x => x.ExceptionalNetCashFlowIndicator).To(true)
             .Set(x => x.SortingCriteriaDetails).To([ValidSortingCriteria(exceptional: true)]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ExceptionalCashFlowIndicatorRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ExceptionalCashFlowIndicatorRule");
     }
 
     [Fact]
     public void ExceptionalIndicatorFalse_DoesNotViolate_Rule()
     {
         var result = _sut.Validate(ValidMessage());
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ExceptionalCashFlowIndicatorRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ExceptionalCashFlowIndicatorRule");
     }
 }

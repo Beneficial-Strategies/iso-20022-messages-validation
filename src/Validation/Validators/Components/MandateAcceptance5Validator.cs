@@ -27,10 +27,16 @@ public partial class MandateAcceptance5Validator : AbstractValidator<IMandateAcc
 
         // ── OriginalMandateIdentificationPresenceRule ── if AcceptanceResult.Accepted differs from true: OriginalMandate.OriginalMandateIdentification is present or OriginalMandate.OriginalMandate.MandateIdentification is present
         // When AcceptanceResults/Accepted is "true" then OriginalMandate/OriginalMandateIdentification must be present or OriginalMandate/OriginalMandate/OriginalMandateIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(!RuleOps.IsText(x?.AcceptanceResult?.Accepted, "true")) || (((x?.OriginalMandate as BeneficialStrategies.Iso20022.Choices.OriginalMandate5Choice.IOriginalMandateIdentification) is not null) || ((x?.OriginalMandate as BeneficialStrategies.Iso20022.Choices.OriginalMandate5Choice.IOriginalMandate)?.MandateIdentification is not null)))
-            .WithName("OriginalMandateIdentificationPresenceRule")
-            .WithMessage("MandateAcceptance5: When AcceptanceResults/Accepted is \"true\" then OriginalMandate/OriginalMandateIdentification must be present or OriginalMandate/OriginalMandate/OriginalMandateIdentification must be present. (OriginalMandateIdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OriginalMandateIdentificationPresenceRule", "MandateAcceptance5: When AcceptanceResults/Accepted is \"true\" then OriginalMandate/OriginalMandateIdentification must be present or OriginalMandate/OriginalMandate/OriginalMandateIdentification must be present. (OriginalMandateIdentificationPresenceRule).", property, expected);
+            if (!RuleOps.IsText(x?.AcceptanceResult?.Accepted, "true"))
+            {
+                if (!(((x?.OriginalMandate as BeneficialStrategies.Iso20022.Choices.OriginalMandate5Choice.IOriginalMandateIdentification) is not null) || ((x?.OriginalMandate as BeneficialStrategies.Iso20022.Choices.OriginalMandate5Choice.IOriginalMandate)?.MandateIdentification is not null)))
+                    Fail("OriginalMandate.OriginalMandateIdentification", "one of these must hold: OriginalMandate.OriginalMandateIdentification is present or OriginalMandate.OriginalMandate.MandateIdentification is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

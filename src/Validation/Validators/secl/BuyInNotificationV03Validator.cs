@@ -32,10 +32,16 @@ public partial class BuyInNotificationV03Validator : AbstractValidator<IBuyInNot
 
         // ── TransactionIdentificationPresenceRule ── if NotificationDetails.WarningIndicator equals false: TransactionIdentification is present
         // If NotificationDetails/WarningIndicator is "false" or "0" (No), then TransactionIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.NotificationDetails?.WarningIndicator, "false")) || (x?.TransactionIdentification is not null))
-            .WithName("TransactionIdentificationPresenceRule")
-            .WithMessage("BuyInNotificationV03: If NotificationDetails/WarningIndicator is \"false\" or \"0\" (No), then TransactionIdentification must be present. (TransactionIdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionIdentificationPresenceRule", "BuyInNotificationV03: If NotificationDetails/WarningIndicator is \"false\" or \"0\" (No), then TransactionIdentification must be present. (TransactionIdentificationPresenceRule).", property, expected);
+            if (RuleOps.IsText(x?.NotificationDetails?.WarningIndicator, "false"))
+            {
+                if (!(x?.TransactionIdentification is not null))
+                    Fail("TransactionIdentification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

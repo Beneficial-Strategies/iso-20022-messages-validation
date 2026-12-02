@@ -62,18 +62,35 @@ public partial class SubscriptionOrder8Validator : AbstractValidator<ISubscripti
         // ── PhysicalDeliveryDetailsRule ── if PhysicalDeliveryIndicator equals false: PhysicalDeliveryDetails is absent; and if PhysicalDeliveryIndicator equals true: PhysicalDeliveryDetails is present
         // If PhysicalDeliveryIndicator is "false" or "0" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is "true" or "1" (Yes), then PhysicalDeliveryDetails must be present.
         // (the rule is read from the prose (translations/PhysicalDeliveryDetailsRule.196cd76f.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false")) || (!(x?.PhysicalDeliveryDetails is not null))) && (!(RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true")) || (x?.PhysicalDeliveryDetails is not null)))
-            .WithName("PhysicalDeliveryDetailsRule")
-            .WithMessage("SubscriptionOrder8: If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present. (PhysicalDeliveryDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PhysicalDeliveryDetailsRule", "SubscriptionOrder8: If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present. (PhysicalDeliveryDetailsRule).", property, expected);
+            if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false"))
+            {
+                if (!(!(x?.PhysicalDeliveryDetails is not null)))
+                    Fail("PhysicalDeliveryDetails", "must not be present");
+            }
+            if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true"))
+            {
+                if (!(x?.PhysicalDeliveryDetails is not null))
+                    Fail("PhysicalDeliveryDetails", "must be present");
+            }
+        });
 
         // ── RequestedSettlementCurrencyRule ── if RequestedSettlementCurrency is present: RequestedSettlementCurrency is one value in all items (with /SettlementAmount/@Currency)
         // If RequestedSettlementCurrency is present, it must be the same Currency as in SettlementAmount, if present.
         // (the rule is read from the prose (translations/RequestedSettlementCurrencyRule.42acd748.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.RequestedSettlementCurrency is not null) || (RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat(new object?[] { x?.SettlementAmount?.Currency }))))
-            .WithName("RequestedSettlementCurrencyRule")
-            .WithMessage("SubscriptionOrder8: If RequestedSettlementCurrency is present, it must be the same Currency as in SettlementAmount, if present. (RequestedSettlementCurrencyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestedSettlementCurrencyRule", "SubscriptionOrder8: If RequestedSettlementCurrency is present, it must be the same Currency as in SettlementAmount, if present. (RequestedSettlementCurrencyRule).", property, expected);
+            if (x?.RequestedSettlementCurrency is not null)
+            {
+                if (!(RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat(new object?[] { x?.SettlementAmount?.Currency }))))
+                    Fail("RequestedSettlementCurrency", "RequestedSettlementCurrency is one value in all items (with /SettlementAmount/@Currency)");
+            }
+        });
 
         AddHandWrittenRules();
     }

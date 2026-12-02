@@ -20,10 +20,13 @@ public partial class Rates3Validator : AbstractValidator<IRates3>
 
         // ── OneElementPresentRule ── Fixed is present or Floating is present or BuySellBack is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Fixed is not null) || (x?.Floating is not null) || (x?.BuySellBack is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("Rates3: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "Rates3: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Fixed is not null) || (x?.Floating is not null) || (x?.BuySellBack is not null)))
+                Fail("Fixed", "one of these must hold: Fixed is present or Floating is present or BuySellBack is present");
+        });
 
         AddHandWrittenRules();
     }

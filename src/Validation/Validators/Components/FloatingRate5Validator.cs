@@ -25,10 +25,13 @@ public partial class FloatingRate5Validator : AbstractValidator<IFloatingRate5>
 
         // ── OneElementPresentRule ── Rate is present or ReferencePeriod is present
         // At least one of the 5 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Rate is not null) || (x?.ReferencePeriod is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("FloatingRate5: At least one of the 5 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "FloatingRate5: At least one of the 5 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Rate is not null) || (x?.ReferencePeriod is not null)))
+                Fail("Rate", "one of these must hold: Rate is present or ReferencePeriod is present");
+        });
 
         AddHandWrittenRules();
     }

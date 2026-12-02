@@ -77,26 +77,51 @@ public partial class SubscriptionExecution6Validator : AbstractValidator<ISubscr
         // ── PhysicalDeliveryDetailsRule ── if PhysicalDeliveryIndicator equals false: PhysicalDeliveryDetails is absent; and if PhysicalDeliveryIndicator equals true: PhysicalDeliveryDetails is present
         // If PhysicalDeliveryIndicator is "false" or "0" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is "true" or "1" (Yes), then PhysicalDeliveryDetails must be present.
         // (the rule is read from the prose (translations/PhysicalDeliveryDetailsRule.196cd76f.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false")) || (!(x?.PhysicalDeliveryDetails is not null))) && (!(RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true")) || (x?.PhysicalDeliveryDetails is not null)))
-            .WithName("PhysicalDeliveryDetailsRule")
-            .WithMessage("SubscriptionExecution6: If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present. (PhysicalDeliveryDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PhysicalDeliveryDetailsRule", "SubscriptionExecution6: If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present. (PhysicalDeliveryDetailsRule).", property, expected);
+            if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false"))
+            {
+                if (!(!(x?.PhysicalDeliveryDetails is not null)))
+                    Fail("PhysicalDeliveryDetails", "must not be present");
+            }
+            if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true"))
+            {
+                if (!(x?.PhysicalDeliveryDetails is not null))
+                    Fail("PhysicalDeliveryDetails", "must be present");
+            }
+        });
 
         // ── PriceDifferenceReasonRule ── InformativePriceDetails[*].PriceDifferenceReason is absent
         // Any occurrence of InformativePriceDetails/PriceDifferenceReason may not be present.
         // (the rule is read from the prose (translations/PriceDifferenceReasonRule.d593165c.json))
-        RuleFor(x => x)
-            .Must(x => (x?.InformativePriceDetails ?? []).All(i1 => !(i1?.PriceDifferenceReason is not null)))
-            .WithName("PriceDifferenceReasonRule")
-            .WithMessage("SubscriptionExecution6: Any occurrence of InformativePriceDetails/PriceDifferenceReason may not be present. (PriceDifferenceReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PriceDifferenceReasonRule", "SubscriptionExecution6: Any occurrence of InformativePriceDetails/PriceDifferenceReason may not be present. (PriceDifferenceReasonRule).", property, expected);
+            var r2 = 0;
+            foreach (var i1 in x?.InformativePriceDetails ?? [])
+            {
+                if (!(!(i1?.PriceDifferenceReason is not null)))
+                    Fail("InformativePriceDetails[" + r2 + "].PriceDifferenceReason", "must not be present");
+                r2++;
+            }
+        });
 
         // ── RequestedSettlementCurrencyRule ── if RequestedSettlementCurrency is present: RequestedSettlementCurrency is one value in all items (with /SettlementAmount/@Currency)
         // If RequestedSettlementCurrency is present, it must be the same Currency as in SettlementAmount.
         // (the rule is read from the prose (translations/RequestedSettlementCurrencyRule.5ba17b2b.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.RequestedSettlementCurrency is not null) || (RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat(new object?[] { x?.SettlementAmount?.Currency }))))
-            .WithName("RequestedSettlementCurrencyRule")
-            .WithMessage("SubscriptionExecution6: If RequestedSettlementCurrency is present, it must be the same Currency as in SettlementAmount. (RequestedSettlementCurrencyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestedSettlementCurrencyRule", "SubscriptionExecution6: If RequestedSettlementCurrency is present, it must be the same Currency as in SettlementAmount. (RequestedSettlementCurrencyRule).", property, expected);
+            if (x?.RequestedSettlementCurrency is not null)
+            {
+                if (!(RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat(new object?[] { x?.SettlementAmount?.Currency }))))
+                    Fail("RequestedSettlementCurrency", "RequestedSettlementCurrency is one value in all items (with /SettlementAmount/@Currency)");
+            }
+        });
 
         AddHandWrittenRules();
     }

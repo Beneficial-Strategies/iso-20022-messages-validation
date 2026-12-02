@@ -23,18 +23,35 @@ public partial class MarketIdentification80Validator : AbstractValidator<IMarket
         // ── MarketTypeAndIdentificationRule ── if Type.Code equals OTCO and Identification is present: Identification.Description is present; and if Type.Code equals EXCH and Identification is present: Identification.MarketIdentifierCode is present
         // If Type/Code is OverTheCounter (OTCO) and if Identification is present, then Identification/Description must specify a system. If Type/Code is Exchange (EXCH) and if Identification is present, then Identification/MarketIdentifierCode must be present.
         // (the rule is read from the prose (translations/MarketTypeAndIdentificationRule.f3ad9d06.json))
-        RuleFor(x => x)
-            .Must(x => (!(((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType12Choice.ICode)?.Value == MarketType2Code.OverTheCounter) && (x?.Identification is not null)) || ((x?.Identification as BeneficialStrategies.Iso20022.Choices.MarketIdentification3Choice.IDescription) is not null)) && (!(((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType12Choice.ICode)?.Value == MarketType2Code.StockExchange) && (x?.Identification is not null)) || ((x?.Identification as BeneficialStrategies.Iso20022.Choices.MarketIdentification3Choice.IMarketIdentifierCode) is not null)))
-            .WithName("MarketTypeAndIdentificationRule")
-            .WithMessage("MarketIdentification80: If Type/Code is OverTheCounter (OTCO) and if Identification is present, then Identification/Description must specify a system. If Type/Code is Exchange (EXCH) and if Identification is present, then Identification/MarketIdentifierCode must be present. (MarketTypeAndIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MarketTypeAndIdentificationRule", "MarketIdentification80: If Type/Code is OverTheCounter (OTCO) and if Identification is present, then Identification/Description must specify a system. If Type/Code is Exchange (EXCH) and if Identification is present, then Identification/MarketIdentifierCode must be present. (MarketTypeAndIdentificationRule).", property, expected);
+            if (((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType12Choice.ICode)?.Value == MarketType2Code.OverTheCounter) && (x?.Identification is not null))
+            {
+                if (!((x?.Identification as BeneficialStrategies.Iso20022.Choices.MarketIdentification3Choice.IDescription) is not null))
+                    Fail("Identification.Description", "must be present");
+            }
+            if (((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType12Choice.ICode)?.Value == MarketType2Code.StockExchange) && (x?.Identification is not null))
+            {
+                if (!((x?.Identification as BeneficialStrategies.Iso20022.Choices.MarketIdentification3Choice.IMarketIdentifierCode) is not null))
+                    Fail("Identification.MarketIdentifierCode", "must be present");
+            }
+        });
 
         // ── IdentificationPresenceRule ── if Type.Code differs from VARI and Type.Code differs from OTCO: Identification is present
         // If Type/Code is not Various (VARI) OR Over The Counter (OTCO) then Identification must be present.
         // (the rule is read from the prose (translations/IdentificationPresenceRule.afb412a1.json))
-        RuleFor(x => x)
-            .Must(x => !(((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType12Choice.ICode)?.Value != MarketType2Code.Various) && ((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType12Choice.ICode)?.Value != MarketType2Code.OverTheCounter)) || (x?.Identification is not null))
-            .WithName("IdentificationPresenceRule")
-            .WithMessage("MarketIdentification80: If Type/Code is not Various (VARI) OR Over The Counter (OTCO) then Identification must be present. (IdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IdentificationPresenceRule", "MarketIdentification80: If Type/Code is not Various (VARI) OR Over The Counter (OTCO) then Identification must be present. (IdentificationPresenceRule).", property, expected);
+            if (((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType12Choice.ICode)?.Value != MarketType2Code.Various) && ((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType12Choice.ICode)?.Value != MarketType2Code.OverTheCounter))
+            {
+                if (!(x?.Identification is not null))
+                    Fail("Identification", "must be present");
+            }
+        });
 
         // PlaceOfTradeRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated
         //   If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used.

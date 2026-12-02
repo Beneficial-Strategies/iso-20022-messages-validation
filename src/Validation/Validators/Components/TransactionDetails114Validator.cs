@@ -49,10 +49,16 @@ public partial class TransactionDetails114Validator : AbstractValidator<ITransac
 
         // ── PostingAmountRule ── if Payment equals AgainstPaymentSettlement: PostingAmount is present
         // If the instruction is against payment, PostingAmount must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement) || (x?.PostingAmount is not null))
-            .WithName("PostingAmountRule")
-            .WithMessage("TransactionDetails114: If the instruction is against payment, PostingAmount must be present. (PostingAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PostingAmountRule", "TransactionDetails114: If the instruction is against payment, PostingAmount must be present. (PostingAmountRule).", property, expected);
+            if (x?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
+            {
+                if (!(x?.PostingAmount is not null))
+                    Fail("PostingAmount", "must be present");
+            }
+        });
 
         // AdditionalDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
         //   Unless bilaterally agreed between the sender and receiver, if TransactionAdditionalDetails is present, then it must not contain information that can be provided in a structured field.

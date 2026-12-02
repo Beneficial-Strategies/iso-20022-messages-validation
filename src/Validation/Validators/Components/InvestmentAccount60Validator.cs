@@ -21,10 +21,13 @@ public partial class InvestmentAccount60Validator : AbstractValidator<IInvestmen
         // ── AccountElementRule ── AccountIdentification is present or Type is present
         // Either AccountIdentification or Type must be present. Both may be present.
         // (the rule is read from the prose (translations/AccountElementRule.29e9ccf7.json))
-        RuleFor(x => x)
-            .Must(x => (x?.AccountIdentification is not null) || (x?.Type is not null))
-            .WithName("AccountElementRule")
-            .WithMessage("InvestmentAccount60: Either AccountIdentification or Type must be present. Both may be present. (AccountElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountElementRule", "InvestmentAccount60: Either AccountIdentification or Type must be present. Both may be present. (AccountElementRule).", property, expected);
+            if (!((x?.AccountIdentification is not null) || (x?.Type is not null)))
+                Fail("AccountIdentification", "one of these must hold: AccountIdentification is present or Type is present");
+        });
 
         AddHandWrittenRules();
     }

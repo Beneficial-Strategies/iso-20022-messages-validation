@@ -31,10 +31,16 @@ public partial class ActivationStatus3Validator : AbstractValidator<IActivationS
 
         // ── OriginalActivationPresenceRule ── if Status.Code equals Accepted: OriginalActivationReference is present
         // When Status/Code is "Accepted" then OriginalActivationReference must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.Status as BeneficialStrategies.Iso20022.Choices.ServiceStatus1Choice.ICode)?.Value == ServiceRequestStatus1Code.Accepted) || (x?.OriginalActivationReference is not null))
-            .WithName("OriginalActivationPresenceRule")
-            .WithMessage("ActivationStatus3: When Status/Code is \"Accepted\" then OriginalActivationReference must be present. (OriginalActivationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OriginalActivationPresenceRule", "ActivationStatus3: When Status/Code is \"Accepted\" then OriginalActivationReference must be present. (OriginalActivationPresenceRule).", property, expected);
+            if ((x?.Status as BeneficialStrategies.Iso20022.Choices.ServiceStatus1Choice.ICode)?.Value == ServiceRequestStatus1Code.Accepted)
+            {
+                if (!(x?.OriginalActivationReference is not null))
+                    Fail("OriginalActivationReference", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

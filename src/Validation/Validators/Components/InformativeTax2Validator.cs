@@ -26,10 +26,13 @@ public partial class InformativeTax2Validator : AbstractValidator<IInformativeTa
         // ── TaxElementRule ── TaxableIncomePerDividend is present or EUCapitalGain is present or EUDividendStatus is present or PercentageOfDebtClaim is present or IndividualTax is present
         // One of the elements (TaxableIncomePerDividend, EUCapitalGain, EUDividendStatus, PercentageOfDebtClaim, IndividualTax) must be present.
         // (the rule is read from the prose (translations/TaxElementRule.9947fa98.json))
-        RuleFor(x => x)
-            .Must(x => (x?.TaxableIncomePerDividend is not null) || (x?.EUCapitalGain is not null) || (x?.EUDividendStatus is not null) || (x?.PercentageOfDebtClaim is not null) || ((x?.IndividualTax?.Any() ?? false)))
-            .WithName("TaxElementRule")
-            .WithMessage("InformativeTax2: One of the elements (TaxableIncomePerDividend, EUCapitalGain, EUDividendStatus, PercentageOfDebtClaim, IndividualTax) must be present. (TaxElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TaxElementRule", "InformativeTax2: One of the elements (TaxableIncomePerDividend, EUCapitalGain, EUDividendStatus, PercentageOfDebtClaim, IndividualTax) must be present. (TaxElementRule).", property, expected);
+            if (!((x?.TaxableIncomePerDividend is not null) || (x?.EUCapitalGain is not null) || (x?.EUDividendStatus is not null) || (x?.PercentageOfDebtClaim is not null) || ((x?.IndividualTax?.Any() ?? false))))
+                Fail("TaxableIncomePerDividend", "one of these must hold: TaxableIncomePerDividend is present or EUCapitalGain is present or EUDividendStatus is present or PercentageOfDebtClaim is present or IndividualTax is present");
+        });
 
         AddHandWrittenRules();
     }

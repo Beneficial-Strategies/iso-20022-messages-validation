@@ -48,7 +48,7 @@ public class OriginalNotificationReference1ValidatorTests
             .Set(x => x.OriginalItem).To([IsoDataFactory.With(MinimalItem(), b2 => b2
                 .Set(x2 => x2.ExpectedValueDate).To(date))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ExpectedValueDateRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ExpectedValueDateRule");
     }
 
     [Fact]
@@ -57,7 +57,7 @@ public class OriginalNotificationReference1ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.ExpectedValueDate).To(new DateOnly(2026, 8, 13)));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ExpectedValueDateRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ExpectedValueDateRule");
     }
 
     // ── TotalAmountAndAmount1Rule: currency must match TotalAmount ──────────
@@ -69,7 +69,7 @@ public class OriginalNotificationReference1ValidatorTests
             .Set(x => x.TotalAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "EUR", Amount = 100m })
             .Set(x => x.OriginalItem).To([MinimalItem(currency: "USD", amount: 100m)]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalAmountAndAmount1Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TotalAmountAndAmount1Rule");
     }
 
     [Fact]
@@ -79,7 +79,7 @@ public class OriginalNotificationReference1ValidatorTests
             .Set(x => x.TotalAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 100m })
             .Set(x => x.OriginalItem).To([MinimalItem(currency: "USD", amount: 100m)]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "TotalAmountAndAmount1Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "TotalAmountAndAmount1Rule");
     }
 
     // ── TotalAmountAndAmount2Rule: TotalAmount must equal sum of OriginalItem/Amount ─
@@ -91,7 +91,7 @@ public class OriginalNotificationReference1ValidatorTests
             .Set(x => x.TotalAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 999m })
             .Set(x => x.OriginalItem).To([MinimalItem(amount: 100m)]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalAmountAndAmount2Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TotalAmountAndAmount2Rule");
     }
 
     [Fact]
@@ -101,7 +101,7 @@ public class OriginalNotificationReference1ValidatorTests
             .Set(x => x.TotalAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 100m })
             .Set(x => x.OriginalItem).To([MinimalItem(amount: 100m)]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "TotalAmountAndAmount2Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "TotalAmountAndAmount2Rule");
     }
 
     // ── AccountAndCurrencyRule: all OriginalItem/Amount share the same currency ─
@@ -113,7 +113,7 @@ public class OriginalNotificationReference1ValidatorTests
             .Set(x => x.Account).To(ValidAccount())
             .Set(x => x.OriginalItem).To([MinimalItem(currency: "USD"), MinimalItem(currency: "EUR")]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "AccountAndCurrencyRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "AccountAndCurrencyRule");
     }
 
     [Fact]
@@ -123,6 +123,6 @@ public class OriginalNotificationReference1ValidatorTests
             .Set(x => x.Account).To(ValidAccount())
             .Set(x => x.OriginalItem).To([MinimalItem(currency: "USD"), MinimalItem(currency: "USD")]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "AccountAndCurrencyRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "AccountAndCurrencyRule");
     }
 }

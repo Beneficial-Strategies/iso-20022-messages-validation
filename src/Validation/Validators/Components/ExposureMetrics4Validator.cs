@@ -29,10 +29,13 @@ public partial class ExposureMetrics4Validator : AbstractValidator<IExposureMetr
         // ── OneElementPresentRule ── PrincipalAmount is present or LoanValue is present or MarketValue is present or OutstandingMarginLoanAmount is present or ShortMarketValueAmount is present or MarginLoan is present or CashCollateralAmount is present or CollateralMarketValue is present
         // Following Must be True /PrincipalAmount Must be present Or /LoanValue Must be present Or /MarketValue Must be present Or /OutstandingMarginLoanAmount Must be present Or /ShortMarketValueAmount Must be present Or /MarginLoan Must be present Or /CashCollateralAmount Must be present Or /CollateralMarketValue Must be present
         // (the rule is read from the prose (translations/OneElementPresentRule.be3762c1.json))
-        RuleFor(x => x)
-            .Must(x => (x?.PrincipalAmount is not null) || (x?.LoanValue is not null) || (x?.MarketValue is not null) || (x?.OutstandingMarginLoanAmount is not null) || (x?.ShortMarketValueAmount is not null) || (x?.MarginLoan is not null) || (x?.CashCollateralAmount is not null) || (x?.CollateralMarketValue is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("ExposureMetrics4: Following Must be True /PrincipalAmount Must be present Or /LoanValue Must be present Or /MarketValue Must be present Or /OutstandingMarginLoanAmount Must be present Or /ShortMarketValueAmount Must be present Or /MarginLoan Must be present Or /CashCollateralAmount Must be present Or /CollateralMarketValue Must be present (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "ExposureMetrics4: Following Must be True /PrincipalAmount Must be present Or /LoanValue Must be present Or /MarketValue Must be present Or /OutstandingMarginLoanAmount Must be present Or /ShortMarketValueAmount Must be present Or /MarginLoan Must be present Or /CashCollateralAmount Must be present Or /CollateralMarketValue Must be present (OneElementPresentRule).", property, expected);
+            if (!((x?.PrincipalAmount is not null) || (x?.LoanValue is not null) || (x?.MarketValue is not null) || (x?.OutstandingMarginLoanAmount is not null) || (x?.ShortMarketValueAmount is not null) || (x?.MarginLoan is not null) || (x?.CashCollateralAmount is not null) || (x?.CollateralMarketValue is not null)))
+                Fail("PrincipalAmount", "one of these must hold: PrincipalAmount is present or LoanValue is present or MarketValue is present or OutstandingMarginLoanAmount is present or ShortMarketValueAmount is present or MarginLoan is present or CashCollateralAmount is present or CollateralMarketValue is present");
+        });
 
         AddHandWrittenRules();
     }

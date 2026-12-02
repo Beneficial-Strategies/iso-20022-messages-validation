@@ -29,10 +29,13 @@ public partial class FundOrderData5Validator : AbstractValidator<IFundOrderData5
         // ── OrderDataElementRule ── InvestmentAccountDetails is present or FinancialInstrumentDetails is present or UnitsNumber is present or NetAmount is present or GrossAmount is present or HoldingsRedemptionRate is present or SettlementAmount is present or UnitCurrency is present or QuotedCurrency is present
         // One of the elements (InvestmentAccountDetails, FinancialInstrumentDetails, UnitsNumber, NetAmount, GrossAmount, HoldingsRedemptionRate, SettlementAmount, UnitCurrency, QuotedCurrency) must be present.
         // (the rule is read from the prose (translations/OrderDataElementRule.99264d84.json))
-        RuleFor(x => x)
-            .Must(x => (x?.InvestmentAccountDetails is not null) || (x?.FinancialInstrumentDetails is not null) || (x?.UnitsNumber is not null) || (x?.NetAmount is not null) || (x?.GrossAmount is not null) || (x?.HoldingsRedemptionRate is not null) || (x?.SettlementAmount is not null) || (x?.UnitCurrency is not null) || (x?.QuotedCurrency is not null))
-            .WithName("OrderDataElementRule")
-            .WithMessage("FundOrderData5: One of the elements (InvestmentAccountDetails, FinancialInstrumentDetails, UnitsNumber, NetAmount, GrossAmount, HoldingsRedemptionRate, SettlementAmount, UnitCurrency, QuotedCurrency) must be present. (OrderDataElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OrderDataElementRule", "FundOrderData5: One of the elements (InvestmentAccountDetails, FinancialInstrumentDetails, UnitsNumber, NetAmount, GrossAmount, HoldingsRedemptionRate, SettlementAmount, UnitCurrency, QuotedCurrency) must be present. (OrderDataElementRule).", property, expected);
+            if (!((x?.InvestmentAccountDetails is not null) || (x?.FinancialInstrumentDetails is not null) || (x?.UnitsNumber is not null) || (x?.NetAmount is not null) || (x?.GrossAmount is not null) || (x?.HoldingsRedemptionRate is not null) || (x?.SettlementAmount is not null) || (x?.UnitCurrency is not null) || (x?.QuotedCurrency is not null)))
+                Fail("InvestmentAccountDetails", "one of these must hold: InvestmentAccountDetails is present or FinancialInstrumentDetails is present or UnitsNumber is present or NetAmount is present or GrossAmount is present or HoldingsRedemptionRate is present or SettlementAmount is present or UnitCurrency is present or QuotedCurrency is present");
+        });
 
         AddHandWrittenRules();
     }

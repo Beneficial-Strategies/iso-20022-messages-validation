@@ -36,10 +36,16 @@ public partial class MeetingVoteExecutionConfirmationV12Validator : AbstractVali
 
         // ── PaginationRule ── if Pagination is present: VoteExecutionConfirmationIdentification is present
         // If pagination is present, then VoteExecutionConfirmationIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Pagination is not null) || (x?.VoteExecutionConfirmationIdentification is not null))
-            .WithName("PaginationRule")
-            .WithMessage("MeetingVoteExecutionConfirmationV12: If pagination is present, then VoteExecutionConfirmationIdentification must be present. (PaginationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaginationRule", "MeetingVoteExecutionConfirmationV12: If pagination is present, then VoteExecutionConfirmationIdentification must be present. (PaginationRule).", property, expected);
+            if (x?.Pagination is not null)
+            {
+                if (!(x?.VoteExecutionConfirmationIdentification is not null))
+                    Fail("VoteExecutionConfirmationIdentification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

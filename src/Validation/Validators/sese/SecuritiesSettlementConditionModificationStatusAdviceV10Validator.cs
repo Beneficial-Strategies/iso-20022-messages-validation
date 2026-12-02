@@ -43,17 +43,29 @@ public partial class SecuritiesSettlementConditionModificationStatusAdviceV10Val
 
         // ── SafekeepingAccountOrBlockChainAddress1Rule ── if SafekeepingAccount is present: BlockChainAddressOrWallet is absent
         // If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.SafekeepingAccount is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress1Rule")
-            .WithMessage("SecuritiesSettlementConditionModificationStatusAdviceV10: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress1Rule", "SecuritiesSettlementConditionModificationStatusAdviceV10: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).", property, expected);
+            if (x?.SafekeepingAccount is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: SafekeepingAccount is absent
         // If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.SafekeepingAccount is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress2Rule")
-            .WithMessage("SecuritiesSettlementConditionModificationStatusAdviceV10: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress2Rule", "SecuritiesSettlementConditionModificationStatusAdviceV10: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.SafekeepingAccount is not null)))
+                    Fail("SafekeepingAccount", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

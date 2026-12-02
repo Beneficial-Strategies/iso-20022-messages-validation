@@ -37,7 +37,7 @@ public partial class CorporateActionRate141Validator : AbstractValidator<ICorpor
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var repeat in RuleOps.Repeated((x?.GrossDistributionRate ?? []).Select((i4, n) => ("GrossDistributionRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat35Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType76Choice.ICode) }.FirstOrDefault())))))
-                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate141: If GrossDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDistributionRate. (MT 566 NVR C4 ). (GrossDistributionRate2Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "GrossDistributionRate2Rule" });
+                ctx.Report("GrossDistributionRate2Rule", "CorporateActionRate141: If GrossDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDistributionRate. (MT 566 NVR C4 ). (GrossDistributionRate2Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
         // GrossDistributionRate3Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.
@@ -49,7 +49,7 @@ public partial class CorporateActionRate141Validator : AbstractValidator<ICorpor
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var repeat in RuleOps.Repeated((x?.NetDistributionRate ?? []).Select((i4, n) => ("NetDistributionRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat37Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType77Choice.ICode) }.FirstOrDefault())))))
-                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate141: If NetDistributionRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 566 NVR C4 ). (NetDistributionRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "NetDistributionRate1Rule" });
+                ctx.Report("NetDistributionRate1Rule", "CorporateActionRate141: If NetDistributionRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDistributionRate. (MT 566 NVR C4 ). (NetDistributionRate1Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
         // NetDistributionRate2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names one element only ('either NetDistributionRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed
@@ -57,10 +57,16 @@ public partial class CorporateActionRate141Validator : AbstractValidator<ICorpor
 
         // ── SecondLevelTax3Rule ── if SecondLevelTax[*] is present: WithholdingTaxRate[*] is present
         // If at least one occurrence of SecondLevelTax is present, then at least one occurrence of WithholdingTaxRate must be present. (MT 566 NVR C8).
-        RuleFor(x => x)
-            .Must(x => !(((x?.SecondLevelTax ?? []).All(i2 => i2 is not null)) && ((x?.SecondLevelTax?.Any() ?? false))) || (((x?.WithholdingTaxRate ?? []).All(i1 => i1 is not null)) && ((x?.WithholdingTaxRate?.Any() ?? false))))
-            .WithName("SecondLevelTax3Rule")
-            .WithMessage("CorporateActionRate141: If at least one occurrence of SecondLevelTax is present, then at least one occurrence of WithholdingTaxRate must be present. (MT 566 NVR C8). (SecondLevelTax3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SecondLevelTax3Rule", "CorporateActionRate141: If at least one occurrence of SecondLevelTax is present, then at least one occurrence of WithholdingTaxRate must be present. (MT 566 NVR C8). (SecondLevelTax3Rule).", property, expected);
+            if (((x?.SecondLevelTax ?? []).All(i1 => i1 is not null)) && ((x?.SecondLevelTax?.Any() ?? false)))
+            {
+                if (!(((x?.WithholdingTaxRate ?? []).All(i2 => i2 is not null)) && ((x?.WithholdingTaxRate?.Any() ?? false))))
+                    Fail("WithholdingTaxRate[*]", "must be present");
+            }
+        });
 
         // ── SecondLevelTax1Rule ── SecondLevelTax[*].RateTypeAndRate.RateType.Code are all different
         // If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 564 NVR C8).
@@ -68,7 +74,7 @@ public partial class CorporateActionRate141Validator : AbstractValidator<ICorpor
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var repeat in RuleOps.Repeated((x?.SecondLevelTax ?? []).Select((i4, n) => ("SecondLevelTax[" + n + "].RateTypeAndRate.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat55Choice.IRateTypeAndRate)?.Value?.RateType as BeneficialStrategies.Iso20022.Choices.RateType42Choice.ICode) }.FirstOrDefault())))))
-                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate141: If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 564 NVR C8). (SecondLevelTax1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "SecondLevelTax1Rule" });
+                ctx.Report("SecondLevelTax1Rule", "CorporateActionRate141: If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 564 NVR C8). (SecondLevelTax1Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
         // SecondLevelTax2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
@@ -80,7 +86,7 @@ public partial class CorporateActionRate141Validator : AbstractValidator<ICorpor
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var repeat in RuleOps.Repeated((x?.WithholdingTaxRate ?? []).Select((i4, n) => ("WithholdingTaxRate[" + n + "].RateTypeAndRate.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat55Choice.IRateTypeAndRate)?.Value?.RateType as BeneficialStrategies.Iso20022.Choices.RateType42Choice.ICode) }.FirstOrDefault())))))
-                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate141: If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 564 NVR C8). (WithholdingTaxRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "WithholdingTaxRate1Rule" });
+                ctx.Report("WithholdingTaxRate1Rule", "CorporateActionRate141: If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 564 NVR C8). (WithholdingTaxRate1Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
         // ── WithholdingTaxRate2Rule ── at most one of WithholdingTaxRate[*].Amount /WithholdingTaxRate[*]/Rate,/WithholdingTaxRate[*]/NotSpecifiedRate is there
@@ -89,6 +95,7 @@ public partial class CorporateActionRate141Validator : AbstractValidator<ICorpor
         RuleFor(x => x)
             .Must(x => RuleOps.AtMostOne((x?.WithholdingTaxRate ?? []).Select((i1, n) => ("WithholdingTaxRate[" + n + "].Amount", (object?)(new object?[] { (i1 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat55Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.WithholdingTaxRate ?? []).Select((i2, n) => ("WithholdingTaxRate[" + n + "].Rate", (object?)(new object?[] { (i2 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat55Choice.IRate) }.FirstOrDefault()), n)))))
             .WithName("WithholdingTaxRate2Rule")
+            .WithErrorCode("WithholdingTaxRate2Rule")
             .WithMessage("CorporateActionRate141: Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7). (WithholdingTaxRate2Rule).");
 
         AddHandWrittenRules();

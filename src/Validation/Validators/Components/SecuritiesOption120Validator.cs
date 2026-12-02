@@ -54,10 +54,16 @@ public partial class SecuritiesOption120Validator : AbstractValidator<ISecuritie
 
         // ── IncomeType1Rule ── if OtherIncomeType[*] is present: IncomeType is present
         // If at least one occurrence of OtherIncomeType is present, then IncomeType must be present.
-        RuleFor(x => x)
-            .Must(x => !(((x?.OtherIncomeType ?? []).All(i1 => i1 is not null)) && ((x?.OtherIncomeType?.Any() ?? false))) || (x?.IncomeType is not null))
-            .WithName("IncomeType1Rule")
-            .WithMessage("SecuritiesOption120: If at least one occurrence of OtherIncomeType is present, then IncomeType must be present. (IncomeType1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IncomeType1Rule", "SecuritiesOption120: If at least one occurrence of OtherIncomeType is present, then IncomeType must be present. (IncomeType1Rule).", property, expected);
+            if (((x?.OtherIncomeType ?? []).All(i1 => i1 is not null)) && ((x?.OtherIncomeType?.Any() ?? false)))
+            {
+                if (!(x?.IncomeType is not null))
+                    Fail("IncomeType", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

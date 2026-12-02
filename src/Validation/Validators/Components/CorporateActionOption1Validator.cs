@@ -61,10 +61,16 @@ public partial class CorporateActionOption1Validator : AbstractValidator<ICorpor
         // ── WithdrawalAllowedRule ── if WithdrawalAllowedIndicator equals true: PeriodDetails.RevocabilityPeriod is present
         // If the value of WithdrawalAllowedIndicator is true, then PeriodDetails/RevocabilityPeriod is Mandatory.
         // (the rule is read from the prose (translations/WithdrawalAllowedRule.b93d09b8.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true")) || (x?.PeriodDetails?.RevocabilityPeriod is not null))
-            .WithName("WithdrawalAllowedRule")
-            .WithMessage("CorporateActionOption1: If the value of WithdrawalAllowedIndicator is true, then PeriodDetails/RevocabilityPeriod is Mandatory. (WithdrawalAllowedRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("WithdrawalAllowedRule", "CorporateActionOption1: If the value of WithdrawalAllowedIndicator is true, then PeriodDetails/RevocabilityPeriod is Mandatory. (WithdrawalAllowedRule).", property, expected);
+            if (RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true"))
+            {
+                if (!(x?.PeriodDetails?.RevocabilityPeriod is not null))
+                    Fail("PeriodDetails.RevocabilityPeriod", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

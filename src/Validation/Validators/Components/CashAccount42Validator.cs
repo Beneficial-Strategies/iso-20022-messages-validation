@@ -36,10 +36,18 @@ public partial class CashAccount42Validator : AbstractValidator<ICashAccount42>
 
         // ── BilateralBalanceRule ── if MultilateralBalance[1] is absent: CurrentBilateralLimit[1] is present and CurrentBilateralLimit[1].BilateralBalance[1] is present
         // If MultilateralBalance is not present, then at least one occurrence of CurrentBilateralLimit/BilateralBalance must be present. If MultilateralBalance is present, then any occurrence of CurrentBilateralLimit/BilateralBalance is optional.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.MultilateralBalance?.Skip(0).FirstOrDefault() is not null)) || ((x?.CurrentBilateralLimit?.Skip(0).FirstOrDefault() is not null) && (x?.CurrentBilateralLimit?.Skip(0).FirstOrDefault()?.BilateralBalance?.Skip(0).FirstOrDefault() is not null)))
-            .WithName("BilateralBalanceRule")
-            .WithMessage("CashAccount42: If MultilateralBalance is not present, then at least one occurrence of CurrentBilateralLimit/BilateralBalance must be present. If MultilateralBalance is present, then any occurrence of CurrentBilateralLimit/BilateralBalance is optional. (BilateralBalanceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BilateralBalanceRule", "CashAccount42: If MultilateralBalance is not present, then at least one occurrence of CurrentBilateralLimit/BilateralBalance must be present. If MultilateralBalance is present, then any occurrence of CurrentBilateralLimit/BilateralBalance is optional. (BilateralBalanceRule).", property, expected);
+            if (!(x?.MultilateralBalance?.Skip(0).FirstOrDefault() is not null))
+            {
+                if (!(x?.CurrentBilateralLimit?.Skip(0).FirstOrDefault() is not null))
+                    Fail("CurrentBilateralLimit[0]", "must be present");
+                if (!(x?.CurrentBilateralLimit?.Skip(0).FirstOrDefault()?.BilateralBalance?.Skip(0).FirstOrDefault() is not null))
+                    Fail("CurrentBilateralLimit[0].BilateralBalance[0]", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

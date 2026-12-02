@@ -47,10 +47,13 @@ public partial class NetPosition3Validator : AbstractValidator<INetPosition3>
 
         // ── DepositoryOrPlaceOfListingPresenceRule ── Depository is present or TradeLegDetails[*].PlaceOfListing is present
         // At least Depository or PlaceOfListing must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Depository is not null) || (((x?.TradeLegDetails ?? []).All(i1 => i1?.PlaceOfListing is not null)) && ((x?.TradeLegDetails ?? []).Any(i2 => i2?.PlaceOfListing is not null))))
-            .WithName("DepositoryOrPlaceOfListingPresenceRule")
-            .WithMessage("NetPosition3: At least Depository or PlaceOfListing must be present. (DepositoryOrPlaceOfListingPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DepositoryOrPlaceOfListingPresenceRule", "NetPosition3: At least Depository or PlaceOfListing must be present. (DepositoryOrPlaceOfListingPresenceRule).", property, expected);
+            if (!((x?.Depository is not null) || (((x?.TradeLegDetails ?? []).All(i1 => i1?.PlaceOfListing is not null)) && ((x?.TradeLegDetails ?? []).Any(i2 => i2?.PlaceOfListing is not null)))))
+                Fail("Depository", "one of these must hold: Depository is present or TradeLegDetails[*].PlaceOfListing is present");
+        });
 
         AddHandWrittenRules();
     }

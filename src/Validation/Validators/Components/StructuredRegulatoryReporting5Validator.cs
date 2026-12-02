@@ -23,10 +23,13 @@ public partial class StructuredRegulatoryReporting5Validator : AbstractValidator
 
         // ── ReportingCodeAndInformationRule ── ReportingCode is present or Information[*] is present
         // Reporting code or information must be present. Both may be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ReportingCode is not null) || (((x?.Information ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.Information?.Any() ?? false))))
-            .WithName("ReportingCodeAndInformationRule")
-            .WithMessage("StructuredRegulatoryReporting5: Reporting code or information must be present. Both may be present. (ReportingCodeAndInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReportingCodeAndInformationRule", "StructuredRegulatoryReporting5: Reporting code or information must be present. Both may be present. (ReportingCodeAndInformationRule).", property, expected);
+            if (!((x?.ReportingCode is not null) || (((x?.Information ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.Information?.Any() ?? false)))))
+                Fail("ReportingCode", "one of these must hold: ReportingCode is present or Information[*] is present");
+        });
 
         AddHandWrittenRules();
     }

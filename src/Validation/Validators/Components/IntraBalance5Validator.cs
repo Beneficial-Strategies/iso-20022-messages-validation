@@ -37,10 +37,16 @@ public partial class IntraBalance5Validator : AbstractValidator<IIntraBalance5>
         // ── BalanceFromToRule ── if BalanceFrom is present and BalanceTo is present: BalanceFrom.Type.Code differs from /BalanceTo/Type/Code or BalanceFrom.Type.Proprietary.Identification differs from /BalanceTo/Type/Proprietary/Identification or BalanceFrom.Type.Proprietary.Issuer differs from /BalanceTo/Type/Proprietary/Issuer or BalanceFrom.Type.Proprietary.SchemeName differs from /BalanceTo/Type/Proprietary/SchemeName
         // The cash balance type of BalanceFrom must be different from the cash balance type of BalanceTo.
         // (the rule is read from the prose (translations/BalanceFromToRule.a2f75d99.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.BalanceFrom is not null) && (x?.BalanceTo is not null)) || (((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.ICode)?.Value != (x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.ICode)?.Value) || ((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.IProprietary)?.Identification != (x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.IProprietary)?.Identification) || ((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.IProprietary)?.Issuer != (x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.IProprietary)?.Issuer) || ((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.IProprietary)?.SchemeName != (x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.IProprietary)?.SchemeName)))
-            .WithName("BalanceFromToRule")
-            .WithMessage("IntraBalance5: The cash balance type of BalanceFrom must be different from the cash balance type of BalanceTo. (BalanceFromToRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceFromToRule", "IntraBalance5: The cash balance type of BalanceFrom must be different from the cash balance type of BalanceTo. (BalanceFromToRule).", property, expected);
+            if ((x?.BalanceFrom is not null) && (x?.BalanceTo is not null))
+            {
+                if (!(((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.ICode)?.Value != (x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.ICode)?.Value) || ((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.IProprietary)?.Identification != (x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.IProprietary)?.Identification) || ((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.IProprietary)?.Issuer != (x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.IProprietary)?.Issuer) || ((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.IProprietary)?.SchemeName != (x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.IProprietary)?.SchemeName)))
+                    Fail("BalanceFrom.Type.Code", "one of these must hold: BalanceFrom.Type.Code differs from /BalanceTo/Type/Code or BalanceFrom.Type.Proprietary.Identification differs from /BalanceTo/Type/Proprietary/Identification or BalanceFrom.Type.Proprietary.Issuer differs from /BalanceTo/Type/Proprietary/Issuer or BalanceFrom.Type.Proprietary.SchemeName differs from /BalanceTo/Type/Proprietary/SchemeName");
+            }
+        });
 
         AddHandWrittenRules();
     }

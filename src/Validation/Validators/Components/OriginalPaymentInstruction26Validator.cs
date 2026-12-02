@@ -29,20 +29,37 @@ public partial class OriginalPaymentInstruction26Validator : AbstractValidator<I
 
         // ── CancellationStatusReasonInformationRule ── if CancellationStatusReasonInformation[1] is present and CancellationStatusReasonInformation[*].AdditionalInformation[*] is present and PaymentInformationCancellationStatus is present: PaymentInformationCancellationStatus equals PendingCancellationRequest or PaymentInformationCancellationStatus equals RejectedCancellationRequest
         // If PaymentInformationCancellationStatus is present and is different from RJCR (RejectedCancellationRequest) or PNCR (PendingCancellationRequest), then CancellationStatusReasonInformation/AdditionalInformation is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.CancellationStatusReasonInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.CancellationStatusReasonInformation ?? []).All(i2 => (i2?.AdditionalInformation ?? []).All(i3 => RuleOps.Has(i3)))) && ((x?.CancellationStatusReasonInformation ?? []).Any(i4 => (i4?.AdditionalInformation?.Any() ?? false)))) && (x?.PaymentInformationCancellationStatus is not null)) || ((x?.PaymentInformationCancellationStatus == GroupCancellationStatus1Code.PendingCancellationRequest) || (x?.PaymentInformationCancellationStatus == GroupCancellationStatus1Code.RejectedCancellationRequest)))
-            .WithName("CancellationStatusReasonInformationRule")
-            .WithMessage("OriginalPaymentInstruction26: If PaymentInformationCancellationStatus is present and is different from RJCR (RejectedCancellationRequest) or PNCR (PendingCancellationRequest), then CancellationStatusReasonInformation/AdditionalInformation is not allowed. (CancellationStatusReasonInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CancellationStatusReasonInformationRule", "OriginalPaymentInstruction26: If PaymentInformationCancellationStatus is present and is different from RJCR (RejectedCancellationRequest) or PNCR (PendingCancellationRequest), then CancellationStatusReasonInformation/AdditionalInformation is not allowed. (CancellationStatusReasonInformationRule).", property, expected);
+            if ((x?.CancellationStatusReasonInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.CancellationStatusReasonInformation ?? []).All(i2 => (i2?.AdditionalInformation ?? []).All(i3 => RuleOps.Has(i3)))) && ((x?.CancellationStatusReasonInformation ?? []).Any(i4 => (i4?.AdditionalInformation?.Any() ?? false)))) && (x?.PaymentInformationCancellationStatus is not null))
+            {
+                if (!((x?.PaymentInformationCancellationStatus == GroupCancellationStatus1Code.PendingCancellationRequest) || (x?.PaymentInformationCancellationStatus == GroupCancellationStatus1Code.RejectedCancellationRequest)))
+                    Fail("PaymentInformationCancellationStatus", "one of these must hold: PaymentInformationCancellationStatus equals PendingCancellationRequest or PaymentInformationCancellationStatus equals RejectedCancellationRequest");
+            }
+        });
 
         // NumberOfTransactionsPerCancellationStatusGuideline: a guideline of the specification, not a rule to check:
         //   OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupCancellationStatus equals PACR (PartialCancellationRequest).
 
         // ── PaymentInformationOrTransactionResolvedCaseRule ── if ResolvedCase is present and TransactionInformationAndStatus[1] is present: TransactionInformationAndStatus[*].ResolvedCase is absent
         // ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.
-        RuleFor(x => x)
-            .Must(x => !((x?.ResolvedCase is not null) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault() is not null)) || ((x?.TransactionInformationAndStatus ?? []).All(i1 => !(i1?.ResolvedCase is not null))))
-            .WithName("PaymentInformationOrTransactionResolvedCaseRule")
-            .WithMessage("OriginalPaymentInstruction26: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (PaymentInformationOrTransactionResolvedCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentInformationOrTransactionResolvedCaseRule", "OriginalPaymentInstruction26: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (PaymentInformationOrTransactionResolvedCaseRule).", property, expected);
+            if ((x?.ResolvedCase is not null) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault() is not null))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(!(i2?.ResolvedCase is not null)))
+                        Fail("TransactionInformationAndStatus[" + r2 + "].ResolvedCase", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

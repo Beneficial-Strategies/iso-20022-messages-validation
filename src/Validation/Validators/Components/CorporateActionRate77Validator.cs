@@ -35,7 +35,7 @@ public partial class CorporateActionRate77Validator : AbstractValidator<ICorpora
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var repeat in RuleOps.Repeated((x?.TaxCreditRate ?? []).Select((i4, n) => ("TaxCreditRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat10Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType48Choice.ICode) }.FirstOrDefault())))))
-                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate77: If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8). (TaxCreditRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "TaxCreditRate1Rule" });
+                ctx.Report("TaxCreditRate1Rule", "CorporateActionRate77: If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8). (TaxCreditRate1Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
         // ── TaxCreditRate2Rule ── at most one of TaxCreditRate[*].Amount /TaxCreditRate[*]/NotSpecifiedRate is there
@@ -44,7 +44,7 @@ public partial class CorporateActionRate77Validator : AbstractValidator<ICorpora
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var extra in RuleOps.Surplus((x?.TaxCreditRate ?? []).Select((i3, n) => ("TaxCreditRate[" + n + "].Amount", (object?)(new object?[] { (i3 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat10Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.TaxCreditRate ?? []).Select((i4, n) => ("TaxCreditRate[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat10Choice.INotSpecifiedRate) }.FirstOrDefault()), n)))))
-                ctx.AddFailure(new ValidationFailure(extra.Property, "CorporateActionRate77: Only a single occurrence of either TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C7). (TaxCreditRate2Rule). " + extra.Property + ": more than one occurrence; the first is " + extra.First + ".") { ErrorCode = "TaxCreditRate2Rule" });
+                ctx.Report("TaxCreditRate2Rule", "CorporateActionRate77: Only a single occurrence of either TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C7). (TaxCreditRate2Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 
         AddHandWrittenRules();

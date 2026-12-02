@@ -22,10 +22,13 @@ public partial class SecurityCommodity9Validator : AbstractValidator<ISecurityCo
 
         // ── OneElementPresentRule ── Security[*] is present or Commodity[*] is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (((x?.Security ?? []).All(i1 => i1 is not null)) && ((x?.Security?.Any() ?? false))) || (((x?.Commodity ?? []).All(i2 => i2 is not null)) && ((x?.Commodity?.Any() ?? false))))
-            .WithName("OneElementPresentRule")
-            .WithMessage("SecurityCommodity9: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "SecurityCommodity9: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((((x?.Security ?? []).All(i1 => i1 is not null)) && ((x?.Security?.Any() ?? false))) || (((x?.Commodity ?? []).All(i2 => i2 is not null)) && ((x?.Commodity?.Any() ?? false)))))
+                Fail("Security[*]", "one of these must hold: Security[*] is present or Commodity[*] is present");
+        });
 
         AddHandWrittenRules();
     }

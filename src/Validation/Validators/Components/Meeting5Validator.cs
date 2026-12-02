@@ -28,10 +28,16 @@ public partial class Meeting5Validator : AbstractValidator<IMeeting5>
 
         // ── DateStatus1Rule ── if DateAndTime.DateCode equals Unknown: DateStatus is absent
         // If DateAndTime/DateCode is "UKWN" (Unknwon), then DateStatus must not be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.DateAndTime as BeneficialStrategies.Iso20022.Choices.DateFormat58Choice.IDateCode)?.Value == DateType1Code.Unknown) || (!(x?.DateStatus is not null)))
-            .WithName("DateStatus1Rule")
-            .WithMessage("Meeting5: If DateAndTime/DateCode is \"UKWN\" (Unknwon), then DateStatus must not be present. (DateStatus1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DateStatus1Rule", "Meeting5: If DateAndTime/DateCode is \"UKWN\" (Unknwon), then DateStatus must not be present. (DateStatus1Rule).", property, expected);
+            if ((x?.DateAndTime as BeneficialStrategies.Iso20022.Choices.DateFormat58Choice.IDateCode)?.Value == DateType1Code.Unknown)
+            {
+                if (!(!(x?.DateStatus is not null)))
+                    Fail("DateStatus", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

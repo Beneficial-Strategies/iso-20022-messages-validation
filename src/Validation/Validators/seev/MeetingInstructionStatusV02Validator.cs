@@ -51,26 +51,44 @@ public partial class MeetingInstructionStatusV02Validator : AbstractValidator<IM
         // ── Status1Rule ── if InstructionIdentification is present: InstructionStatus is present
         // If InstructionIdentification is present, then InstructionStatus must be present.
         // (the rule is read from the prose (translations/Status1Rule.f061d1a5.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.InstructionIdentification is not null) || (x?.InstructionStatus is not null))
-            .WithName("Status1Rule")
-            .WithMessage("MeetingInstructionStatusV02: If InstructionIdentification is present, then InstructionStatus must be present. (Status1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Status1Rule", "MeetingInstructionStatusV02: If InstructionIdentification is present, then InstructionStatus must be present. (Status1Rule).", property, expected);
+            if (x?.InstructionIdentification is not null)
+            {
+                if (!(x?.InstructionStatus is not null))
+                    Fail("InstructionStatus", "must be present");
+            }
+        });
 
         // ── Status2Rule ── if InstructionCancellationIdentification is present: CancellationStatus is present
         // If InstructionCancellationIdentification is present, then CancellationStatus must be present.
         // (the rule is read from the prose (translations/Status2Rule.f9fdc538.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.InstructionCancellationIdentification is not null) || (x?.CancellationStatus is not null))
-            .WithName("Status2Rule")
-            .WithMessage("MeetingInstructionStatusV02: If InstructionCancellationIdentification is present, then CancellationStatus must be present. (Status2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Status2Rule", "MeetingInstructionStatusV02: If InstructionCancellationIdentification is present, then CancellationStatus must be present. (Status2Rule).", property, expected);
+            if (x?.InstructionCancellationIdentification is not null)
+            {
+                if (!(x?.CancellationStatus is not null))
+                    Fail("CancellationStatus", "must be present");
+            }
+        });
 
         // ── Reminder1Rule ── if InstructionIdentification.Identification equals NONREF: InstructionStatus.GlobalInstructionStatus.ProcessingStatus.Status equals NOIN
         // If InstructionIdentification/Identification is "NONREF", then InstructionStatus/GlobalInstructionStatus/ProcessingStatus/Status must be NOIN.
         // (the rule is read from the prose (translations/Reminder1Rule.9fed48f4.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.InstructionIdentification?.Identification, "NONREF")) || (((x?.InstructionStatus as BeneficialStrategies.Iso20022.Choices.InstructionStatus1Choice.IGlobalInstructionStatus) as BeneficialStrategies.Iso20022.Choices.InstructionStatus2Choice.IProcessingStatus)?.Status == Status3Code.NotReceived))
-            .WithName("Reminder1Rule")
-            .WithMessage("MeetingInstructionStatusV02: If InstructionIdentification/Identification is \"NONREF\", then InstructionStatus/GlobalInstructionStatus/ProcessingStatus/Status must be NOIN. (Reminder1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Reminder1Rule", "MeetingInstructionStatusV02: If InstructionIdentification/Identification is \"NONREF\", then InstructionStatus/GlobalInstructionStatus/ProcessingStatus/Status must be NOIN. (Reminder1Rule).", property, expected);
+            if (RuleOps.IsText(x?.InstructionIdentification?.Identification, "NONREF"))
+            {
+                if (!(((x?.InstructionStatus as BeneficialStrategies.Iso20022.Choices.InstructionStatus1Choice.IGlobalInstructionStatus) as BeneficialStrategies.Iso20022.Choices.InstructionStatus2Choice.IProcessingStatus)?.Status == Status3Code.NotReceived))
+                    Fail("InstructionStatus.GlobalInstructionStatus.ProcessingStatus.Status", "must equal NOIN");
+            }
+        });
 
         AddHandWrittenRules();
     }

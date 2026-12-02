@@ -22,10 +22,13 @@ public partial class NotionalQuantity9Validator : AbstractValidator<INotionalQua
 
         // ── OneElementPresentRule ── TotalQuantity is present or UnitOfMeasure is present or Details is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.TotalQuantity is not null) || (x?.UnitOfMeasure is not null) || (x?.Details is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("NotionalQuantity9: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "NotionalQuantity9: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.TotalQuantity is not null) || (x?.UnitOfMeasure is not null) || (x?.Details is not null)))
+                Fail("TotalQuantity", "one of these must hold: TotalQuantity is present or UnitOfMeasure is present or Details is present");
+        });
 
         AddHandWrittenRules();
     }

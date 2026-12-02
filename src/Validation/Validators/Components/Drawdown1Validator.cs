@@ -34,10 +34,16 @@ public partial class Drawdown1Validator : AbstractValidator<IDrawdown1>
         // ── BeneficiaryDetailsRule ── if RecipientOfDrawdownIndicator equals false: BeneficiaryDetails is absent
         // If RecipientOfDrawdownIndicator is "false" or "0" (No), then BeneficiaryDetails is not allowed.
         // (the rule is read from the prose (translations/BeneficiaryDetailsRule.e86df3f6.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.RecipientOfDrawdownIndicator, "false")) || (!(x?.BeneficiaryDetails is not null)))
-            .WithName("BeneficiaryDetailsRule")
-            .WithMessage("Drawdown1: If RecipientOfDrawdownIndicator is \"false\" or \"0\" (No), then BeneficiaryDetails is not allowed. (BeneficiaryDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BeneficiaryDetailsRule", "Drawdown1: If RecipientOfDrawdownIndicator is \"false\" or \"0\" (No), then BeneficiaryDetails is not allowed. (BeneficiaryDetailsRule).", property, expected);
+            if (RuleOps.IsText(x?.RecipientOfDrawdownIndicator, "false"))
+            {
+                if (!(!(x?.BeneficiaryDetails is not null)))
+                    Fail("BeneficiaryDetails", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

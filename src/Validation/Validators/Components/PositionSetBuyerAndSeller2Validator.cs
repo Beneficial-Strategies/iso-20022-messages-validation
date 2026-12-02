@@ -21,10 +21,13 @@ public partial class PositionSetBuyerAndSeller2Validator : AbstractValidator<IPo
 
         // ── OneElementPresentRule ── Buyer is present or Seller is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Buyer is not null) || (x?.Seller is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("PositionSetBuyerAndSeller2: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "PositionSetBuyerAndSeller2: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Buyer is not null) || (x?.Seller is not null)))
+                Fail("Buyer", "one of these must hold: Buyer is present or Seller is present");
+        });
 
         AddHandWrittenRules();
     }

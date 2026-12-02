@@ -16,10 +16,13 @@ public partial class AdditionalDateTime1Validator : AbstractValidator<IAdditiona
     {
         // ── AdditionalDateTimePresenceRule ── AcceptanceDateTime is present or PoolingAdjustmentDate is present or ExpiryDateTime is present
         // AcceptanceDateTime or PoolingAdjustmentDate or ExpiryDateTime must be present. All can be present.
-        RuleFor(x => x)
-            .Must(x => (x?.AcceptanceDateTime is not null) || (x?.PoolingAdjustmentDate is not null) || (x?.ExpiryDateTime is not null))
-            .WithName("AdditionalDateTimePresenceRule")
-            .WithMessage("AdditionalDateTime1: AcceptanceDateTime or PoolingAdjustmentDate or ExpiryDateTime must be present. All can be present. (AdditionalDateTimePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdditionalDateTimePresenceRule", "AdditionalDateTime1: AcceptanceDateTime or PoolingAdjustmentDate or ExpiryDateTime must be present. All can be present. (AdditionalDateTimePresenceRule).", property, expected);
+            if (!((x?.AcceptanceDateTime is not null) || (x?.PoolingAdjustmentDate is not null) || (x?.ExpiryDateTime is not null)))
+                Fail("AcceptanceDateTime", "one of these must hold: AcceptanceDateTime is present or PoolingAdjustmentDate is present or ExpiryDateTime is present");
+        });
 
         AddHandWrittenRules();
     }

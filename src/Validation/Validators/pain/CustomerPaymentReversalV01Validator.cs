@@ -32,26 +32,49 @@ public partial class CustomerPaymentReversalV01Validator : AbstractValidator<ICu
         // ── GroupReversal1Rule ── if GroupHeader.GroupReversal equals true: TransactionInformation is absent; and if GroupHeader.GroupReversal equals false: TransactionInformation is present
         // If GroupHeader/GroupReversal is true, then TransactionInformation is not allowed. If GroupHeader/GroupReversal is false, then at least one occurrence of TransactionInformation must be present.
         // (the rule is read from the prose (translations/GroupReversal1Rule.51314c28.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true")) || ((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null)))) && (!(RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false")) || ((x?.TransactionInformation?.Any() ?? false))))
-            .WithName("GroupReversal1Rule")
-            .WithMessage("CustomerPaymentReversalV01: If GroupHeader/GroupReversal is true, then TransactionInformation is not allowed. If GroupHeader/GroupReversal is false, then at least one occurrence of TransactionInformation must be present. (GroupReversal1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReversal1Rule", "CustomerPaymentReversalV01: If GroupHeader/GroupReversal is true, then TransactionInformation is not allowed. If GroupHeader/GroupReversal is false, then at least one occurrence of TransactionInformation must be present. (GroupReversal1Rule).", property, expected);
+            if (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true"))
+            {
+                if (!((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
+                    Fail("TransactionInformation", "must not be present");
+            }
+            if (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false"))
+            {
+                if (!((x?.TransactionInformation?.Any() ?? false)))
+                    Fail("TransactionInformation", "must be present");
+            }
+        });
 
         // ── GroupReversal2Rule ── if GroupHeader.GroupReversal equals true: OriginalGroupInformation.ReversalReasonInformation.ReversalReason is present
         // If GroupHeader/GroupReversal is true, then OriginalGroupInformation/ReversalReasonInformation/ReversalReason must present.
         // (the rule is read from the prose (translations/GroupReversal2Rule.d225d328.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true")) || ((x?.OriginalGroupInformation?.ReversalReasonInformation ?? []).Any(i1 => i1?.ReversalReason is not null)))
-            .WithName("GroupReversal2Rule")
-            .WithMessage("CustomerPaymentReversalV01: If GroupHeader/GroupReversal is true, then OriginalGroupInformation/ReversalReasonInformation/ReversalReason must present. (GroupReversal2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReversal2Rule", "CustomerPaymentReversalV01: If GroupHeader/GroupReversal is true, then OriginalGroupInformation/ReversalReasonInformation/ReversalReason must present. (GroupReversal2Rule).", property, expected);
+            if (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true"))
+            {
+                if (!((x?.OriginalGroupInformation?.ReversalReasonInformation ?? []).Any(i1 => i1?.ReversalReason is not null)))
+                    Fail("OriginalGroupInformation.ReversalReasonInformation.ReversalReason", "must be present");
+            }
+        });
 
         // ── GroupReversal3Rule ── if GroupHeader.GroupReversal equals false: GroupHeader.NumberOfTransactions equals number of occurrences of TransactionInformation
         // If GroupHeader/GroupReversal is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation.
         // (the rule is read from the prose (translations/GroupReversal3Rule.65e1002a.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false")) || (RuleOps.Number(x?.GroupHeader?.NumberOfTransactions) == ((x?.TransactionInformation) ?? []).Count()))
-            .WithName("GroupReversal3Rule")
-            .WithMessage("CustomerPaymentReversalV01: If GroupHeader/GroupReversal is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation. (GroupReversal3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReversal3Rule", "CustomerPaymentReversalV01: If GroupHeader/GroupReversal is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation. (GroupReversal3Rule).", property, expected);
+            if (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false"))
+            {
+                if (!(RuleOps.Number(x?.GroupHeader?.NumberOfTransactions) == ((x?.TransactionInformation) ?? []).Count()))
+                    Fail("GroupHeader.NumberOfTransactions", "must equal the number of occurrences of TransactionInformation");
+            }
+        });
 
         AddHandWrittenRules();
     }

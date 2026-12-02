@@ -47,17 +47,29 @@ public partial class CorporateActionOption156Validator : AbstractValidator<ICorp
 
         // ── StatusQuantityOrStatusCashAmount1Rule ── if StatusQuantity is present: StatusCashAmount is absent
         // If StatusQuantity is present, then StatusCashAmount is not allowed. (MT 567 C5).
-        RuleFor(x => x)
-            .Must(x => !(x?.StatusQuantity is not null) || (!(x?.StatusCashAmount is not null)))
-            .WithName("StatusQuantityOrStatusCashAmount1Rule")
-            .WithMessage("CorporateActionOption156: If StatusQuantity is present, then StatusCashAmount is not allowed. (MT 567 C5). (StatusQuantityOrStatusCashAmount1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusQuantityOrStatusCashAmount1Rule", "CorporateActionOption156: If StatusQuantity is present, then StatusCashAmount is not allowed. (MT 567 C5). (StatusQuantityOrStatusCashAmount1Rule).", property, expected);
+            if (x?.StatusQuantity is not null)
+            {
+                if (!(!(x?.StatusCashAmount is not null)))
+                    Fail("StatusCashAmount", "must not be present");
+            }
+        });
 
         // ── StatusQuantityOrStatusCashAmount2Rule ── if StatusCashAmount is present: StatusQuantity is absent
         // If StatusCashAmount is present, then StatusQuantity is not allowed. (MT 567 C5).
-        RuleFor(x => x)
-            .Must(x => !(x?.StatusCashAmount is not null) || (!(x?.StatusQuantity is not null)))
-            .WithName("StatusQuantityOrStatusCashAmount2Rule")
-            .WithMessage("CorporateActionOption156: If StatusCashAmount is present, then StatusQuantity is not allowed. (MT 567 C5). (StatusQuantityOrStatusCashAmount2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusQuantityOrStatusCashAmount2Rule", "CorporateActionOption156: If StatusCashAmount is present, then StatusQuantity is not allowed. (MT 567 C5). (StatusQuantityOrStatusCashAmount2Rule).", property, expected);
+            if (x?.StatusCashAmount is not null)
+            {
+                if (!(!(x?.StatusQuantity is not null)))
+                    Fail("StatusQuantity", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

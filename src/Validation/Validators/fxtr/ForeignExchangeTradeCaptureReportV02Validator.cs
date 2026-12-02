@@ -40,18 +40,48 @@ public partial class ForeignExchangeTradeCaptureReportV02Validator : AbstractVal
         // ── RequestRejectedRule ── if RequestRejected equals true: QueryRejectReason is present; and if RequestRejected equals false: TotalNumberTrades is present and LastReportRequested is present
         // If Request Rejected is "true" or "1" (Yes), then Query Reject Reason must be present. If Request Rejected is "false" or "0" (No), then Total Number Trades and Last Report Requested must be present.
         // (the rule is read from the prose (translations/RequestRejectedRule.155e381e.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.RequestRejected, "true")) || (x?.QueryRejectReason is not null)) && (!(RuleOps.IsText(x?.RequestRejected, "false")) || ((x?.TotalNumberTrades is not null) && (x?.LastReportRequested is not null))))
-            .WithName("RequestRejectedRule")
-            .WithMessage("ForeignExchangeTradeCaptureReportV02: If Request Rejected is \"true\" or \"1\" (Yes), then Query Reject Reason must be present. If Request Rejected is \"false\" or \"0\" (No), then Total Number Trades and Last Report Requested must be present. (RequestRejectedRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestRejectedRule", "ForeignExchangeTradeCaptureReportV02: If Request Rejected is \"true\" or \"1\" (Yes), then Query Reject Reason must be present. If Request Rejected is \"false\" or \"0\" (No), then Total Number Trades and Last Report Requested must be present. (RequestRejectedRule).", property, expected);
+            if (RuleOps.IsText(x?.RequestRejected, "true"))
+            {
+                if (!(x?.QueryRejectReason is not null))
+                    Fail("QueryRejectReason", "must be present");
+            }
+            if (RuleOps.IsText(x?.RequestRejected, "false"))
+            {
+                if (!(x?.TotalNumberTrades is not null))
+                    Fail("TotalNumberTrades", "must be present");
+                if (!(x?.LastReportRequested is not null))
+                    Fail("LastReportRequested", "must be present");
+            }
+        });
 
         // ── RequestResponderRule ── if RequestResponder equals true: Reference is present and RequestRejected is present; and if RequestResponder equals false: TradeDetail is present and TradingSideIdentification is present and CounterpartySideIdentification is present
         // If RequestResponder is "true" or "1" (Yes), then Reference and Request Rejected must be present. If RequestResponder is "false" or "0" (No), then TradeDetail and TradingSideIdentification and CounterpartySideIdentification must be present.
         // (the rule is read from the prose (translations/RequestResponderRule.c53391cf.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.RequestResponder, "true")) || ((x?.Reference is not null) && (x?.RequestRejected is not null))) && (!(RuleOps.IsText(x?.RequestResponder, "false")) || ((x?.TradeDetail is not null) && (x?.TradingSideIdentification is not null) && (x?.CounterpartySideIdentification is not null))))
-            .WithName("RequestResponderRule")
-            .WithMessage("ForeignExchangeTradeCaptureReportV02: If RequestResponder is \"true\" or \"1\" (Yes), then Reference and Request Rejected must be present. If RequestResponder is \"false\" or \"0\" (No), then TradeDetail and TradingSideIdentification and CounterpartySideIdentification must be present. (RequestResponderRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestResponderRule", "ForeignExchangeTradeCaptureReportV02: If RequestResponder is \"true\" or \"1\" (Yes), then Reference and Request Rejected must be present. If RequestResponder is \"false\" or \"0\" (No), then TradeDetail and TradingSideIdentification and CounterpartySideIdentification must be present. (RequestResponderRule).", property, expected);
+            if (RuleOps.IsText(x?.RequestResponder, "true"))
+            {
+                if (!(x?.Reference is not null))
+                    Fail("Reference", "must be present");
+                if (!(x?.RequestRejected is not null))
+                    Fail("RequestRejected", "must be present");
+            }
+            if (RuleOps.IsText(x?.RequestResponder, "false"))
+            {
+                if (!(x?.TradeDetail is not null))
+                    Fail("TradeDetail", "must be present");
+                if (!(x?.TradingSideIdentification is not null))
+                    Fail("TradingSideIdentification", "must be present");
+                if (!(x?.CounterpartySideIdentification is not null))
+                    Fail("CounterpartySideIdentification", "must be present");
+            }
+        });
 
         // TotalNumberTradesRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text requires 'Trade Information', which the type does not have (it has TradeDetail): a defect of the specification's text, no meaning is guessed
         //   If TotalNumberTrades is not equal to 0, then Trade Information and TradingSideIdentification and CounterpartySideIdentification must be present.

@@ -20,10 +20,13 @@ public partial class Pledgee2Validator : AbstractValidator<IPledgee2>
 
         // ── PledgeeTypeAndIdentificationOrLEIRule ── PledgeeTypeAndIdentification is present or LEI is present
         // PledgeeTypeAndIdentification must be present or LEI must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.PledgeeTypeAndIdentification is not null) || (x?.LEI is not null))
-            .WithName("PledgeeTypeAndIdentificationOrLEIRule")
-            .WithMessage("Pledgee2: PledgeeTypeAndIdentification must be present or LEI must be present. (PledgeeTypeAndIdentificationOrLEIRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PledgeeTypeAndIdentificationOrLEIRule", "Pledgee2: PledgeeTypeAndIdentification must be present or LEI must be present. (PledgeeTypeAndIdentificationOrLEIRule).", property, expected);
+            if (!((x?.PledgeeTypeAndIdentification is not null) || (x?.LEI is not null)))
+                Fail("PledgeeTypeAndIdentification", "one of these must hold: PledgeeTypeAndIdentification is present or LEI is present");
+        });
 
         AddHandWrittenRules();
     }

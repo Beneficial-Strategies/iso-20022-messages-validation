@@ -17,10 +17,13 @@ public partial class InvestmentFundOrderExecution2Validator : AbstractValidator<
         // ── ReferenceRule ── OrderReference is present or DealReference is present
         // At least OrderReference or DealReference must be present.
         // (the rule is read from the prose (translations/ReferenceRule.89cd9f64.json))
-        RuleFor(x => x)
-            .Must(x => (x?.OrderReference is not null) || (x?.DealReference is not null))
-            .WithName("ReferenceRule")
-            .WithMessage("InvestmentFundOrderExecution2: At least OrderReference or DealReference must be present. (ReferenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReferenceRule", "InvestmentFundOrderExecution2: At least OrderReference or DealReference must be present. (ReferenceRule).", property, expected);
+            if (!((x?.OrderReference is not null) || (x?.DealReference is not null)))
+                Fail("OrderReference", "one of these must hold: OrderReference is present or DealReference is present");
+        });
 
         AddHandWrittenRules();
     }

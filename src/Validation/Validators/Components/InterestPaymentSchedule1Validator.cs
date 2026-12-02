@@ -18,10 +18,13 @@ public partial class InterestPaymentSchedule1Validator : AbstractValidator<IInte
 
         // ── InterestSchedulePresenceRule ── InterestScheduleIdentification is present or Amount is present or ExpectedDate is present or DueDate is present or AdditionalInformation is present
         // At least on element must be present in the InterestPaymentSchedule.
-        RuleFor(x => x)
-            .Must(x => (x?.InterestScheduleIdentification is not null) || (x?.Amount is not null) || (x?.ExpectedDate is not null) || (x?.DueDate is not null) || (x?.AdditionalInformation is not null))
-            .WithName("InterestSchedulePresenceRule")
-            .WithMessage("InterestPaymentSchedule1: At least on element must be present in the InterestPaymentSchedule. (InterestSchedulePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InterestSchedulePresenceRule", "InterestPaymentSchedule1: At least on element must be present in the InterestPaymentSchedule. (InterestSchedulePresenceRule).", property, expected);
+            if (!((x?.InterestScheduleIdentification is not null) || (x?.Amount is not null) || (x?.ExpectedDate is not null) || (x?.DueDate is not null) || (x?.AdditionalInformation is not null)))
+                Fail("InterestScheduleIdentification", "one of these must hold: InterestScheduleIdentification is present or Amount is present or ExpectedDate is present or DueDate is present or AdditionalInformation is present");
+        });
 
         AddHandWrittenRules();
     }

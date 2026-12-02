@@ -27,10 +27,13 @@ public partial class CorporateActionOption234Validator : AbstractValidator<ICorp
         // ── MovementDetailsRule ── SecuritiesMovementDetails is present or CashMovementDetails is present
         // At least one occurrence of SecuritiesMovementDetails or CashMovementDetails must be present.
         // (the rule is read from the prose (translations/MovementDetailsRule.5812c968.json))
-        RuleFor(x => x)
-            .Must(x => ((x?.SecuritiesMovementDetails?.Any() ?? false)) || ((x?.CashMovementDetails?.Any() ?? false)))
-            .WithName("MovementDetailsRule")
-            .WithMessage("CorporateActionOption234: At least one occurrence of SecuritiesMovementDetails or CashMovementDetails must be present. (MovementDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MovementDetailsRule", "CorporateActionOption234: At least one occurrence of SecuritiesMovementDetails or CashMovementDetails must be present. (MovementDetailsRule).", property, expected);
+            if (!(((x?.SecuritiesMovementDetails?.Any() ?? false)) || ((x?.CashMovementDetails?.Any() ?? false))))
+                Fail("SecuritiesMovementDetails", "one of these must hold: SecuritiesMovementDetails is present or CashMovementDetails is present");
+        });
 
         AddHandWrittenRules();
     }

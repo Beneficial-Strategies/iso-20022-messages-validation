@@ -21,10 +21,16 @@ public partial class VoteInstructionType1Validator : AbstractValidator<IVoteInst
 
         // ── AdditionalInformationRule ── if AdditionalInformation is present: VoteInstructionTypeCode.Proprietary.Identification is present
         // If AdditionalInformation is present, then VoteInstructionTypeCode/Proprietary/Identification must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.AdditionalInformation is not null) || ((x?.VoteInstructionTypeCode as BeneficialStrategies.Iso20022.Choices.VoteInstructionType1Choice.IProprietary)?.Identification is not null))
-            .WithName("AdditionalInformationRule")
-            .WithMessage("VoteInstructionType1: If AdditionalInformation is present, then VoteInstructionTypeCode/Proprietary/Identification must be present. (AdditionalInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdditionalInformationRule", "VoteInstructionType1: If AdditionalInformation is present, then VoteInstructionTypeCode/Proprietary/Identification must be present. (AdditionalInformationRule).", property, expected);
+            if (x?.AdditionalInformation is not null)
+            {
+                if (!((x?.VoteInstructionTypeCode as BeneficialStrategies.Iso20022.Choices.VoteInstructionType1Choice.IProprietary)?.Identification is not null))
+                    Fail("VoteInstructionTypeCode.Proprietary.Identification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

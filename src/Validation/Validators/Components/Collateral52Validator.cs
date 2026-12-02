@@ -22,10 +22,13 @@ public partial class Collateral52Validator : AbstractValidator<ICollateral52>
 
         // ── OneElementPresentRule ── CollateralValueDate is present or AssetType is present or NetExposureCollateralisationIndicator is present or BasketIdentifier is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.CollateralValueDate is not null) || (x?.AssetType is not null) || (x?.NetExposureCollateralisationIndicator is not null) || (x?.BasketIdentifier is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("Collateral52: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "Collateral52: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.CollateralValueDate is not null) || (x?.AssetType is not null) || (x?.NetExposureCollateralisationIndicator is not null) || (x?.BasketIdentifier is not null)))
+                Fail("CollateralValueDate", "one of these must hold: CollateralValueDate is present or AssetType is present or NetExposureCollateralisationIndicator is present or BasketIdentifier is present");
+        });
 
         AddHandWrittenRules();
     }

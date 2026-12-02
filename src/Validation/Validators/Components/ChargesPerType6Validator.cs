@@ -30,17 +30,43 @@ public partial class ChargesPerType6Validator : AbstractValidator<IChargesPerTyp
 
         // ── ChargesAccountAgent2Rule ── if Record[*].ChargesAccountAgent is present or Record[*].ChargesAccountAgentAccount is present: ChargesAccountAgent is absent and ChargesAccountAgentAccount is absent
         // When Record/ChargesAccountAgent is present or Record/ChargesAccountAgentAccount is present then ChargesAccountAgent must be absent and ChargesAccountAgentAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !((((x?.Record ?? []).All(i1 => i1?.ChargesAccountAgent is not null)) && ((x?.Record ?? []).Any(i2 => i2?.ChargesAccountAgent is not null))) || (((x?.Record ?? []).All(i3 => i3?.ChargesAccountAgentAccount is not null)) && ((x?.Record ?? []).Any(i4 => i4?.ChargesAccountAgentAccount is not null)))) || ((!(x?.ChargesAccountAgent is not null)) && (!(x?.ChargesAccountAgentAccount is not null))))
-            .WithName("ChargesAccountAgent2Rule")
-            .WithMessage("ChargesPerType6: When Record/ChargesAccountAgent is present or Record/ChargesAccountAgentAccount is present then ChargesAccountAgent must be absent and ChargesAccountAgentAccount must be absent. (ChargesAccountAgent2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAccountAgent2Rule", "ChargesPerType6: When Record/ChargesAccountAgent is present or Record/ChargesAccountAgentAccount is present then ChargesAccountAgent must be absent and ChargesAccountAgentAccount must be absent. (ChargesAccountAgent2Rule).", property, expected);
+            if ((((x?.Record ?? []).All(i1 => i1?.ChargesAccountAgent is not null)) && ((x?.Record ?? []).Any(i2 => i2?.ChargesAccountAgent is not null))) || (((x?.Record ?? []).All(i3 => i3?.ChargesAccountAgentAccount is not null)) && ((x?.Record ?? []).Any(i4 => i4?.ChargesAccountAgentAccount is not null))))
+            {
+                if (!(!(x?.ChargesAccountAgent is not null)))
+                    Fail("ChargesAccountAgent", "must not be present");
+                if (!(!(x?.ChargesAccountAgentAccount is not null)))
+                    Fail("ChargesAccountAgentAccount", "must not be present");
+            }
+        });
 
         // ── ChargesAccountAgentRule ── if ChargesAccountAgent is present or ChargesAccountAgentAccount is present: Record[*].ChargesAccountAgent is absent and Record[*].ChargesAccountAgentAccount is absent
         // When ChargesAccountAgent is present or ChargesAccountAgentAccount is present then Record/ChargesAccountAgent must be absent and Record/ChargesAccountAgentAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !((x?.ChargesAccountAgent is not null) || (x?.ChargesAccountAgentAccount is not null)) || (((x?.Record ?? []).All(i1 => !(i1?.ChargesAccountAgent is not null))) && ((x?.Record ?? []).All(i2 => !(i2?.ChargesAccountAgentAccount is not null)))))
-            .WithName("ChargesAccountAgentRule")
-            .WithMessage("ChargesPerType6: When ChargesAccountAgent is present or ChargesAccountAgentAccount is present then Record/ChargesAccountAgent must be absent and Record/ChargesAccountAgentAccount must be absent. (ChargesAccountAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAccountAgentRule", "ChargesPerType6: When ChargesAccountAgent is present or ChargesAccountAgentAccount is present then Record/ChargesAccountAgent must be absent and Record/ChargesAccountAgentAccount must be absent. (ChargesAccountAgentRule).", property, expected);
+            if ((x?.ChargesAccountAgent is not null) || (x?.ChargesAccountAgentAccount is not null))
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.Record ?? [])
+                {
+                    if (!(!(i1?.ChargesAccountAgent is not null)))
+                        Fail("Record[" + r2 + "].ChargesAccountAgent", "must not be present");
+                    r2++;
+                }
+                var r4 = 0;
+                foreach (var i2 in x?.Record ?? [])
+                {
+                    if (!(!(i2?.ChargesAccountAgentAccount is not null)))
+                        Fail("Record[" + r4 + "].ChargesAccountAgentAccount", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -27,10 +27,16 @@ public partial class AdditionalBalanceInformation6Validator : AbstractValidator<
 
         // ── EligibleForCollateralPurposesRule ── if SubBalanceType.Code equals EligibleForCollateralPurposes: Quantity.QuantityAndAvailability is absent
         // If Subbalance type is EligibleForCollateralPurposes, then QuantityAndAvailability cannot be used.
-        RuleFor(x => x)
-            .Must(x => !((x?.SubBalanceType as BeneficialStrategies.Iso20022.Choices.SubBalanceType6Choice.ICode)?.Value == SecuritiesBalanceType7Code.EligibleForCollateralPurposes) || (!((x?.Quantity as BeneficialStrategies.Iso20022.Choices.SubBalanceQuantity3Choice.IQuantityAndAvailability) is not null)))
-            .WithName("EligibleForCollateralPurposesRule")
-            .WithMessage("AdditionalBalanceInformation6: If Subbalance type is EligibleForCollateralPurposes, then QuantityAndAvailability cannot be used. (EligibleForCollateralPurposesRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("EligibleForCollateralPurposesRule", "AdditionalBalanceInformation6: If Subbalance type is EligibleForCollateralPurposes, then QuantityAndAvailability cannot be used. (EligibleForCollateralPurposesRule).", property, expected);
+            if ((x?.SubBalanceType as BeneficialStrategies.Iso20022.Choices.SubBalanceType6Choice.ICode)?.Value == SecuritiesBalanceType7Code.EligibleForCollateralPurposes)
+            {
+                if (!(!((x?.Quantity as BeneficialStrategies.Iso20022.Choices.SubBalanceQuantity3Choice.IQuantityAndAvailability) is not null)))
+                    Fail("Quantity.QuantityAndAvailability", "must not be present");
+            }
+        });
 
         // CoexistenceQuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.

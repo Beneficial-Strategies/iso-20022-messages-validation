@@ -50,8 +50,8 @@ public class ChargesPerType5ValidatorTests
             .Set(x => x.Record).To([IsoDataFactory.With(MinimalRecord(), b2 => b2
                 .Set(x2 => x2.ChargesAccount).To(ValidAccount()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ChargesAccountTypeOrRecord2Rule");
-        Assert.Contains(result.Errors, e => e.PropertyName == "ChargesAccountTypeOrRecord1Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ChargesAccountTypeOrRecord2Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ChargesAccountTypeOrRecord1Rule");
     }
 
     [Fact]
@@ -62,8 +62,8 @@ public class ChargesPerType5ValidatorTests
             .Set(x => x.Record).To([IsoDataFactory.With(MinimalRecord(), b2 => b2
                 .Set(x2 => x2.ChargesAccountOwner).To(ValidOwner()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ChargesAccountTypeOrRecord2Rule");
-        Assert.Contains(result.Errors, e => e.PropertyName == "ChargesAccountTypeOrRecord1Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ChargesAccountTypeOrRecord2Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ChargesAccountTypeOrRecord1Rule");
     }
 
     [Fact]
@@ -72,8 +72,8 @@ public class ChargesPerType5ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.ChargesAccount).To(ValidAccount()));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ChargesAccountTypeOrRecord2Rule");
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ChargesAccountTypeOrRecord1Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ChargesAccountTypeOrRecord2Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ChargesAccountTypeOrRecord1Rule");
     }
 
     [Fact]
@@ -83,7 +83,7 @@ public class ChargesPerType5ValidatorTests
             .Set(x => x.Record).To([IsoDataFactory.With(MinimalRecord(), b2 => b2
             .Set(x2 => x2.ChargesAccount).To(ValidAccount()))]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ChargesAccountTypeOrRecord2Rule");
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ChargesAccountTypeOrRecord1Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ChargesAccountTypeOrRecord2Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ChargesAccountTypeOrRecord1Rule");
     }
 }

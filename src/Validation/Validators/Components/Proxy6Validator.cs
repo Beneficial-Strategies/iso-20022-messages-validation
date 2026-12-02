@@ -22,10 +22,16 @@ public partial class Proxy6Validator : AbstractValidator<IProxy6>
 
         // ── ProxyAppointment1Rule ── if ProxyType equals Discretionary or ProxyType equals SecurityHolder: PersonDetails is present
         // If ProxyType is Discretionary "DISC" or SecurityHolder "HLDR", then PersonDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.ProxyType == ProxyType2Code.Discretionary) || (x?.ProxyType == ProxyType2Code.SecurityHolder)) || (x?.PersonDetails is not null))
-            .WithName("ProxyAppointment1Rule")
-            .WithMessage("Proxy6: If ProxyType is Discretionary \"DISC\" or SecurityHolder \"HLDR\", then PersonDetails must be present. (ProxyAppointment1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ProxyAppointment1Rule", "Proxy6: If ProxyType is Discretionary \"DISC\" or SecurityHolder \"HLDR\", then PersonDetails must be present. (ProxyAppointment1Rule).", property, expected);
+            if ((x?.ProxyType == ProxyType2Code.Discretionary) || (x?.ProxyType == ProxyType2Code.SecurityHolder))
+            {
+                if (!(x?.PersonDetails is not null))
+                    Fail("PersonDetails", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

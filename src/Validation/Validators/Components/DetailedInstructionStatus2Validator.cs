@@ -29,10 +29,16 @@ public partial class DetailedInstructionStatus2Validator : AbstractValidator<IDe
         // ── SubAccount1Rule ── if SubAccountIdentification is present: AccountIdentification is present
         // If SubAccountIdentification is present, then AccountIdentification is mandatory.
         // (the rule is read from the prose (translations/SubAccount1Rule.0f2fc987.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.SubAccountIdentification is not null) || (x?.AccountIdentification is not null))
-            .WithName("SubAccount1Rule")
-            .WithMessage("DetailedInstructionStatus2: If SubAccountIdentification is present, then AccountIdentification is mandatory. (SubAccount1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SubAccount1Rule", "DetailedInstructionStatus2: If SubAccountIdentification is present, then AccountIdentification is mandatory. (SubAccount1Rule).", property, expected);
+            if (x?.SubAccountIdentification is not null)
+            {
+                if (!(x?.AccountIdentification is not null))
+                    Fail("AccountIdentification", "must be present");
+            }
+        });
 
         // RightsHolderMultiplicty1Guideline: a guideline of the specification, not a rule to check:
         //   It is recommended that RightsHolder can only be repetitive in case of joint ownership.

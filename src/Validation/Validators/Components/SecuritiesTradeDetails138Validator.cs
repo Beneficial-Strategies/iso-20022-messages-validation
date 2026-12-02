@@ -51,24 +51,46 @@ public partial class SecuritiesTradeDetails138Validator : AbstractValidator<ISec
 
         // ── SettlementAmountRule ── if Payment equals AgainstPaymentSettlement: SettlementAmount is present
         // If the instruction is against payment, then SettlementAmount must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement) || (x?.SettlementAmount is not null))
-            .WithName("SettlementAmountRule")
-            .WithMessage("SecuritiesTradeDetails138: If the instruction is against payment, then SettlementAmount must be present. (SettlementAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementAmountRule", "SecuritiesTradeDetails138: If the instruction is against payment, then SettlementAmount must be present. (SettlementAmountRule).", property, expected);
+            if (x?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
+            {
+                if (!(x?.SettlementAmount is not null))
+                    Fail("SettlementAmount", "must be present");
+            }
+        });
 
         // ── ReceivingParty1Rule ── if SecuritiesMovementType equals Delivery: ReceivingSettlementParties is present and ReceivingSettlementParties.Party1 is present
         // If the instruction is a delivery, then ReceivingParty 1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) || ((x?.ReceivingSettlementParties is not null) && (x?.ReceivingSettlementParties?.Party1 is not null)))
-            .WithName("ReceivingParty1Rule")
-            .WithMessage("SecuritiesTradeDetails138: If the instruction is a delivery, then ReceivingParty 1 must be present. (ReceivingParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceivingParty1Rule", "SecuritiesTradeDetails138: If the instruction is a delivery, then ReceivingParty 1 must be present. (ReceivingParty1Rule).", property, expected);
+            if (x?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery)
+            {
+                if (!(x?.ReceivingSettlementParties is not null))
+                    Fail("ReceivingSettlementParties", "must be present");
+                if (!(x?.ReceivingSettlementParties?.Party1 is not null))
+                    Fail("ReceivingSettlementParties.Party1", "must be present");
+            }
+        });
 
         // ── DeliveringParty1Rule ── if SecuritiesMovementType equals Receive: DeliveringSettlementParties is present and DeliveringSettlementParties.Party1 is present
         // If the instruction is a receive, then DeliveringParty1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) || ((x?.DeliveringSettlementParties is not null) && (x?.DeliveringSettlementParties?.Party1 is not null)))
-            .WithName("DeliveringParty1Rule")
-            .WithMessage("SecuritiesTradeDetails138: If the instruction is a receive, then DeliveringParty1 must be present. (DeliveringParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliveringParty1Rule", "SecuritiesTradeDetails138: If the instruction is a receive, then DeliveringParty1 must be present. (DeliveringParty1Rule).", property, expected);
+            if (x?.SecuritiesMovementType == ReceiveDelivery1Code.Receive)
+            {
+                if (!(x?.DeliveringSettlementParties is not null))
+                    Fail("DeliveringSettlementParties", "must be present");
+                if (!(x?.DeliveringSettlementParties?.Party1 is not null))
+                    Fail("DeliveringSettlementParties.Party1", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

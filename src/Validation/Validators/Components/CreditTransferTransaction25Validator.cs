@@ -87,90 +87,162 @@ public partial class CreditTransferTransaction25Validator : AbstractValidator<IC
 
         // ── InstructedAmountAndExchangeRate1Rule ── if InstructedAmount is present and InstructedAmount.@Currency differs from /InterbankSettlementAmount/@Currency: ExchangeRate is present
         // If InstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.InstructedAmount is not null) && (x?.InstructedAmount?.Currency != x?.InterbankSettlementAmount?.Currency)) || (x?.ExchangeRate is not null))
-            .WithName("InstructedAmountAndExchangeRate1Rule")
-            .WithMessage("CreditTransferTransaction25: If InstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present. (InstructedAmountAndExchangeRate1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedAmountAndExchangeRate1Rule", "CreditTransferTransaction25: If InstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present. (InstructedAmountAndExchangeRate1Rule).", property, expected);
+            if ((x?.InstructedAmount is not null) && (x?.InstructedAmount?.Currency != x?.InterbankSettlementAmount?.Currency))
+            {
+                if (!(x?.ExchangeRate is not null))
+                    Fail("ExchangeRate", "must be present");
+            }
+        });
 
         // ── InstructedAmountAndExchangeRate2Rule ── if InstructedAmount is present and InstructedAmount.@Currency equals /InterbankSettlementAmount/@Currency: ExchangeRate is absent
         // If InstructedAmount is present and the currency is the same as the currency in InterbankSettlementAmount, then ExchangeRate is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.InstructedAmount is not null) && (x?.InstructedAmount?.Currency == x?.InterbankSettlementAmount?.Currency)) || (!(x?.ExchangeRate is not null)))
-            .WithName("InstructedAmountAndExchangeRate2Rule")
-            .WithMessage("CreditTransferTransaction25: If InstructedAmount is present and the currency is the same as the currency in InterbankSettlementAmount, then ExchangeRate is not allowed. (InstructedAmountAndExchangeRate2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedAmountAndExchangeRate2Rule", "CreditTransferTransaction25: If InstructedAmount is present and the currency is the same as the currency in InterbankSettlementAmount, then ExchangeRate is not allowed. (InstructedAmountAndExchangeRate2Rule).", property, expected);
+            if ((x?.InstructedAmount is not null) && (x?.InstructedAmount?.Currency == x?.InterbankSettlementAmount?.Currency))
+            {
+                if (!(!(x?.ExchangeRate is not null)))
+                    Fail("ExchangeRate", "must not be present");
+            }
+        });
 
         // ── ChargesInformationAndInstructedAmountRule ── if ChargesInformation[1] is present and ChargesInformation[*].Amount is present: InstructedAmount is present
         // If ChargesInformation is present, then InstructedAmount must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.ChargesInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.ChargesInformation ?? []).All(i2 => i2?.Amount is not null)) && ((x?.ChargesInformation ?? []).Any(i3 => i3?.Amount is not null)))) || (x?.InstructedAmount is not null))
-            .WithName("ChargesInformationAndInstructedAmountRule")
-            .WithMessage("CreditTransferTransaction25: If ChargesInformation is present, then InstructedAmount must be present. (ChargesInformationAndInstructedAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesInformationAndInstructedAmountRule", "CreditTransferTransaction25: If ChargesInformation is present, then InstructedAmount must be present. (ChargesInformationAndInstructedAmountRule).", property, expected);
+            if ((x?.ChargesInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.ChargesInformation ?? []).All(i2 => i2?.Amount is not null)) && ((x?.ChargesInformation ?? []).Any(i3 => i3?.Amount is not null))))
+            {
+                if (!(x?.InstructedAmount is not null))
+                    Fail("InstructedAmount", "must be present");
+            }
+        });
 
         // ChargesAmountGuideline: a guideline of the specification, not a rule to check:
         //   If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount is recommended to be the same as the currency of InterbankSettlementAmount.
 
         // ── ChargeBearerAndChargesInformationRule ── if ChargeBearer equals BorneByCreditor: ChargesInformation[1] is present
         // If ChargeBearer contains DEBT, then ChargesInformation may be present to communicate charges that have been added for (the) InstructedAgent(s). If ChargeBearer contains CRED, then at least one occurrence of ChargesInformation must be present to communicate charges that have been deducted from the InstructedAmount by (the) InstructingAgent(s). If ChargeBearer contains SHAR or SLEV, then ChargesInformation is optional.
-        RuleFor(x => x)
-            .Must(x => !(x?.ChargeBearer == ChargeBearerType1Code.BorneByCreditor) || (x?.ChargesInformation?.Skip(0).FirstOrDefault() is not null))
-            .WithName("ChargeBearerAndChargesInformationRule")
-            .WithMessage("CreditTransferTransaction25: If ChargeBearer contains DEBT, then ChargesInformation may be present to communicate charges that have been added for (the) InstructedAgent(s). If ChargeBearer contains CRED, then at least one occurrence of ChargesInformation must be present to communicate charges that have been deducted from the InstructedAmount by (the) InstructingAgent(s). If ChargeBearer contains SHAR or SLEV, then ChargesInformation is optional. (ChargeBearerAndChargesInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargeBearerAndChargesInformationRule", "CreditTransferTransaction25: If ChargeBearer contains DEBT, then ChargesInformation may be present to communicate charges that have been added for (the) InstructedAgent(s). If ChargeBearer contains CRED, then at least one occurrence of ChargesInformation must be present to communicate charges that have been deducted from the InstructedAmount by (the) InstructingAgent(s). If ChargeBearer contains SHAR or SLEV, then ChargesInformation is optional. (ChargeBearerAndChargesInformationRule).", property, expected);
+            if (x?.ChargeBearer == ChargeBearerType1Code.BorneByCreditor)
+            {
+                if (!(x?.ChargesInformation?.Skip(0).FirstOrDefault() is not null))
+                    Fail("ChargesInformation[0]", "must be present");
+            }
+        });
 
         // ── InstructionForCreditorAgentRule ── if InstructionForCreditorAgent[*].Code equals PayCreditorByCheque: CreditorAccount is absent
         // If InstructionForCreditorAgent/Code contains CHQB (PayCreditorByCheque), then CreditorAccount is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.InstructionForCreditorAgent ?? []).All(i1 => i1?.Code == Instruction3Code.PayCreditorByCheque)) || (!(x?.CreditorAccount is not null)))
-            .WithName("InstructionForCreditorAgentRule")
-            .WithMessage("CreditTransferTransaction25: If InstructionForCreditorAgent/Code contains CHQB (PayCreditorByCheque), then CreditorAccount is not allowed. (InstructionForCreditorAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructionForCreditorAgentRule", "CreditTransferTransaction25: If InstructionForCreditorAgent/Code contains CHQB (PayCreditorByCheque), then CreditorAccount is not allowed. (InstructionForCreditorAgentRule).", property, expected);
+            if ((x?.InstructionForCreditorAgent ?? []).All(i1 => i1?.Code == Instruction3Code.PayCreditorByCheque))
+            {
+                if (!(!(x?.CreditorAccount is not null)))
+                    Fail("CreditorAccount", "must not be present");
+            }
+        });
 
         // ── IntermediaryAgent2Rule ── if IntermediaryAgent2 is present: IntermediaryAgent1 is present
         // If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.IntermediaryAgent2 is not null) || (x?.IntermediaryAgent1 is not null))
-            .WithName("IntermediaryAgent2Rule")
-            .WithMessage("CreditTransferTransaction25: If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present. (IntermediaryAgent2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgent2Rule", "CreditTransferTransaction25: If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present. (IntermediaryAgent2Rule).", property, expected);
+            if (x?.IntermediaryAgent2 is not null)
+            {
+                if (!(x?.IntermediaryAgent1 is not null))
+                    Fail("IntermediaryAgent1", "must be present");
+            }
+        });
 
         // ── IntermediaryAgent3Rule ── if IntermediaryAgent3 is present: IntermediaryAgent2 is present
         // If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.IntermediaryAgent3 is not null) || (x?.IntermediaryAgent2 is not null))
-            .WithName("IntermediaryAgent3Rule")
-            .WithMessage("CreditTransferTransaction25: If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present. (IntermediaryAgent3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgent3Rule", "CreditTransferTransaction25: If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present. (IntermediaryAgent3Rule).", property, expected);
+            if (x?.IntermediaryAgent3 is not null)
+            {
+                if (!(x?.IntermediaryAgent2 is not null))
+                    Fail("IntermediaryAgent2", "must be present");
+            }
+        });
 
         // ── IntermediaryAgent1AccountRule ── if IntermediaryAgent1 is absent: IntermediaryAgent1Account is absent
         // If IntermediaryAgent1Account is present, then IntermediaryAgent1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.IntermediaryAgent1 is not null)) || (!(x?.IntermediaryAgent1Account is not null)))
-            .WithName("IntermediaryAgent1AccountRule")
-            .WithMessage("CreditTransferTransaction25: If IntermediaryAgent1Account is present, then IntermediaryAgent1 must be present. (IntermediaryAgent1AccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgent1AccountRule", "CreditTransferTransaction25: If IntermediaryAgent1Account is present, then IntermediaryAgent1 must be present. (IntermediaryAgent1AccountRule).", property, expected);
+            if (!(x?.IntermediaryAgent1 is not null))
+            {
+                if (!(!(x?.IntermediaryAgent1Account is not null)))
+                    Fail("IntermediaryAgent1Account", "must not be present");
+            }
+        });
 
         // ── IntermediaryAgent2AccountRule ── if IntermediaryAgent2 is absent: IntermediaryAgent2Account is absent
         // If IntermediaryAgent2Account is present, then IntermediaryAgent2 must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.IntermediaryAgent2 is not null)) || (!(x?.IntermediaryAgent2Account is not null)))
-            .WithName("IntermediaryAgent2AccountRule")
-            .WithMessage("CreditTransferTransaction25: If IntermediaryAgent2Account is present, then IntermediaryAgent2 must be present. (IntermediaryAgent2AccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgent2AccountRule", "CreditTransferTransaction25: If IntermediaryAgent2Account is present, then IntermediaryAgent2 must be present. (IntermediaryAgent2AccountRule).", property, expected);
+            if (!(x?.IntermediaryAgent2 is not null))
+            {
+                if (!(!(x?.IntermediaryAgent2Account is not null)))
+                    Fail("IntermediaryAgent2Account", "must not be present");
+            }
+        });
 
         // ── IntermediaryAgent3AccountRule ── if IntermediaryAgent3 is absent: IntermediaryAgent3Account is absent
         // If IntermediaryAgent3Account is present, then IntermediaryAgent3 must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.IntermediaryAgent3 is not null)) || (!(x?.IntermediaryAgent3Account is not null)))
-            .WithName("IntermediaryAgent3AccountRule")
-            .WithMessage("CreditTransferTransaction25: If IntermediaryAgent3Account is present, then IntermediaryAgent3 must be present. (IntermediaryAgent3AccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgent3AccountRule", "CreditTransferTransaction25: If IntermediaryAgent3Account is present, then IntermediaryAgent3 must be present. (IntermediaryAgent3AccountRule).", property, expected);
+            if (!(x?.IntermediaryAgent3 is not null))
+            {
+                if (!(!(x?.IntermediaryAgent3Account is not null)))
+                    Fail("IntermediaryAgent3Account", "must not be present");
+            }
+        });
 
         // ── PreviousInstructingAgentAccountRule ── if PreviousInstructingAgent is absent: PreviousInstructingAgentAccount is absent
         // If PreviousInstructingAgentAccount is present, then PreviousInstructingAgent must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.PreviousInstructingAgent is not null)) || (!(x?.PreviousInstructingAgentAccount is not null)))
-            .WithName("PreviousInstructingAgentAccountRule")
-            .WithMessage("CreditTransferTransaction25: If PreviousInstructingAgentAccount is present, then PreviousInstructingAgent must be present. (PreviousInstructingAgentAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PreviousInstructingAgentAccountRule", "CreditTransferTransaction25: If PreviousInstructingAgentAccount is present, then PreviousInstructingAgent must be present. (PreviousInstructingAgentAccountRule).", property, expected);
+            if (!(x?.PreviousInstructingAgent is not null))
+            {
+                if (!(!(x?.PreviousInstructingAgentAccount is not null)))
+                    Fail("PreviousInstructingAgentAccount", "must not be present");
+            }
+        });
 
         // ── InstructedAmountAndExchangeRate3Rule ── if InstructedAmount is absent: ExchangeRate is absent
         // If InstructedAmount is not present, then ExchangeRate is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.InstructedAmount is not null)) || (!(x?.ExchangeRate is not null)))
-            .WithName("InstructedAmountAndExchangeRate3Rule")
-            .WithMessage("CreditTransferTransaction25: If InstructedAmount is not present, then ExchangeRate is not allowed. (InstructedAmountAndExchangeRate3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedAmountAndExchangeRate3Rule", "CreditTransferTransaction25: If InstructedAmount is not present, then ExchangeRate is not allowed. (InstructedAmountAndExchangeRate3Rule).", property, expected);
+            if (!(x?.InstructedAmount is not null))
+            {
+                if (!(!(x?.ExchangeRate is not null)))
+                    Fail("ExchangeRate", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

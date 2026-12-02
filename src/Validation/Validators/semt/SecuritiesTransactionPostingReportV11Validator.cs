@@ -47,24 +47,48 @@ public partial class SecuritiesTransactionPostingReportV11Validator : AbstractVa
 
         // ── FinancialInstrumentDetailsReportingRule ── if StatementGeneralDetails.SubAccountIndicator equals false and StatementGeneralDetails.ActivityIndicator equals true: SubAccountDetails[*] is absent and FinancialInstrumentDetails[*] is present
         // If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is FALSE (No), then FinancialInstrumentDetails must be present and Sub Account Details must be absent.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "false")) && (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))) || (((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))) && (((x?.FinancialInstrumentDetails ?? []).All(i2 => i2 is not null)) && ((x?.FinancialInstrumentDetails?.Any() ?? false)))))
-            .WithName("FinancialInstrumentDetailsReportingRule")
-            .WithMessage("SecuritiesTransactionPostingReportV11: If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is FALSE (No), then FinancialInstrumentDetails must be present and Sub Account Details must be absent. (FinancialInstrumentDetailsReportingRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FinancialInstrumentDetailsReportingRule", "SecuritiesTransactionPostingReportV11: If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is FALSE (No), then FinancialInstrumentDetails must be present and Sub Account Details must be absent. (FinancialInstrumentDetailsReportingRule).", property, expected);
+            if ((RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "false")) && (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")))
+            {
+                if (!((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))))
+                    Fail("SubAccountDetails[*]", "must not be present");
+                if (!(((x?.FinancialInstrumentDetails ?? []).All(i2 => i2 is not null)) && ((x?.FinancialInstrumentDetails?.Any() ?? false))))
+                    Fail("FinancialInstrumentDetails[*]", "must be present");
+            }
+        });
 
         // ── SubAccountDetailsFinancialInstrumentPresenceRule ── if StatementGeneralDetails.SubAccountIndicator equals true and StatementGeneralDetails.ActivityIndicator equals true: SubAccountDetails[*] is present and FinancialInstrumentDetails[*] is absent
         // If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present and FinancialInstrumentDetails must be absent.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "true")) && (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))) || ((((x?.SubAccountDetails ?? []).All(i1 => i1 is not null)) && ((x?.SubAccountDetails?.Any() ?? false))) && ((x?.FinancialInstrumentDetails ?? []).All(i2 => !(i2 is not null)))))
-            .WithName("SubAccountDetailsFinancialInstrumentPresenceRule")
-            .WithMessage("SecuritiesTransactionPostingReportV11: If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present and FinancialInstrumentDetails must be absent. (SubAccountDetailsFinancialInstrumentPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SubAccountDetailsFinancialInstrumentPresenceRule", "SecuritiesTransactionPostingReportV11: If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present and FinancialInstrumentDetails must be absent. (SubAccountDetailsFinancialInstrumentPresenceRule).", property, expected);
+            if ((RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "true")) && (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")))
+            {
+                if (!(((x?.SubAccountDetails ?? []).All(i1 => i1 is not null)) && ((x?.SubAccountDetails?.Any() ?? false))))
+                    Fail("SubAccountDetails[*]", "must be present");
+                if (!((x?.FinancialInstrumentDetails ?? []).All(i2 => !(i2 is not null))))
+                    Fail("FinancialInstrumentDetails[*]", "must not be present");
+            }
+        });
 
         // ── FinancialInstrumentDetailsOrSubAccountDetailsRule ── if StatementGeneralDetails.ActivityIndicator equals false: SubAccountDetails[*] is absent and FinancialInstrumentDetails[*] is absent
         // If StatementGeneralDetails/ActivityIndicator is FALSE (No), then FinancialInstrumentDetails and SubAccountDetails must be absent.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false")) || (((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))) && ((x?.FinancialInstrumentDetails ?? []).All(i2 => !(i2 is not null)))))
-            .WithName("FinancialInstrumentDetailsOrSubAccountDetailsRule")
-            .WithMessage("SecuritiesTransactionPostingReportV11: If StatementGeneralDetails/ActivityIndicator is FALSE (No), then FinancialInstrumentDetails and SubAccountDetails must be absent. (FinancialInstrumentDetailsOrSubAccountDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FinancialInstrumentDetailsOrSubAccountDetailsRule", "SecuritiesTransactionPostingReportV11: If StatementGeneralDetails/ActivityIndicator is FALSE (No), then FinancialInstrumentDetails and SubAccountDetails must be absent. (FinancialInstrumentDetailsOrSubAccountDetailsRule).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))))
+                    Fail("SubAccountDetails[*]", "must not be present");
+                if (!((x?.FinancialInstrumentDetails ?? []).All(i2 => !(i2 is not null))))
+                    Fail("FinancialInstrumentDetails[*]", "must not be present");
+            }
+        });
 
         // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, not a rule to check:
         //   The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.

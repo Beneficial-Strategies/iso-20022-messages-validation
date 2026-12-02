@@ -27,10 +27,16 @@ public partial class RedemptionBulkOrderInstruction2Validator : AbstractValidato
         // ── RelatedPartiesDetailsRule ── if RelatedPartyDetails is present: BulkOrderDetails.IndividualOrderDetails[*].RelatedPartyDetails[*] is absent
         // Either RelatedPartiesDetails or BulkOrderDetails/IndividualOrderDetails/RelatedPartiesDetails may be present, but not both.
         // (the rule is read from the prose (translations/RelatedPartiesDetailsRule.a4936993.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.RelatedPartyDetails?.Any() ?? false)) || ((x?.BulkOrderDetails?.IndividualOrderDetails ?? []).All(i1 => (i1?.RelatedPartyDetails ?? []).All(i2 => !(i2 is not null)))))
-            .WithName("RelatedPartiesDetailsRule")
-            .WithMessage("RedemptionBulkOrderInstruction2: Either RelatedPartiesDetails or BulkOrderDetails/IndividualOrderDetails/RelatedPartiesDetails may be present, but not both. (RelatedPartiesDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RelatedPartiesDetailsRule", "RedemptionBulkOrderInstruction2: Either RelatedPartiesDetails or BulkOrderDetails/IndividualOrderDetails/RelatedPartiesDetails may be present, but not both. (RelatedPartiesDetailsRule).", property, expected);
+            if ((x?.RelatedPartyDetails?.Any() ?? false))
+            {
+                if (!((x?.BulkOrderDetails?.IndividualOrderDetails ?? []).All(i1 => (i1?.RelatedPartyDetails ?? []).All(i2 => !(i2 is not null)))))
+                    Fail("BulkOrderDetails.IndividualOrderDetails[*].RelatedPartyDetails[*]", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -42,10 +42,16 @@ public partial class MeetingEntitlementNotificationV06Validator : AbstractValida
 
         // ── PreviousEntitlementNotificationIdentificationRule ── if NotificationType equals Replacement: PreviousEntitlementNotificationIdentification is present
         // If NotificationType is REPL (Replacement), then PreviousEntitlementNotificationIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.NotificationType == NotificationType2Code.Replacement) || (x?.PreviousEntitlementNotificationIdentification is not null))
-            .WithName("PreviousEntitlementNotificationIdentificationRule")
-            .WithMessage("MeetingEntitlementNotificationV06: If NotificationType is REPL (Replacement), then PreviousEntitlementNotificationIdentification must be present. (PreviousEntitlementNotificationIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PreviousEntitlementNotificationIdentificationRule", "MeetingEntitlementNotificationV06: If NotificationType is REPL (Replacement), then PreviousEntitlementNotificationIdentification must be present. (PreviousEntitlementNotificationIdentificationRule).", property, expected);
+            if (x?.NotificationType == NotificationType2Code.Replacement)
+            {
+                if (!(x?.PreviousEntitlementNotificationIdentification is not null))
+                    Fail("PreviousEntitlementNotificationIdentification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

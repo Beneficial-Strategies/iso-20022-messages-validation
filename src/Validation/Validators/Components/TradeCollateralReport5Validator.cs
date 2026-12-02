@@ -28,10 +28,16 @@ public partial class TradeCollateralReport5Validator : AbstractValidator<ITradeC
 
         // ── CounterpartyRatingThresholdPresenceRule ── if CounterpartyRatingTriggerIndicator is absent or CounterpartyRatingTriggerIndicator equals 0: CounterpartyRatingThresholdIndicator is absent or CounterpartyRatingThresholdIndicator equals 0
         // CounterpartyRatingThresholdIndicator must be False or not present if CounterpartyRatingTriggerIndicator is False or not present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.CounterpartyRatingTriggerIndicator is not null)) || (RuleOps.IsText(x?.CounterpartyRatingTriggerIndicator, "0"))) || ((!(x?.CounterpartyRatingThresholdIndicator is not null)) || (RuleOps.IsText(x?.CounterpartyRatingThresholdIndicator, "0"))))
-            .WithName("CounterpartyRatingThresholdPresenceRule")
-            .WithMessage("TradeCollateralReport5: CounterpartyRatingThresholdIndicator must be False or not present if CounterpartyRatingTriggerIndicator is False or not present. (CounterpartyRatingThresholdPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CounterpartyRatingThresholdPresenceRule", "TradeCollateralReport5: CounterpartyRatingThresholdIndicator must be False or not present if CounterpartyRatingTriggerIndicator is False or not present. (CounterpartyRatingThresholdPresenceRule).", property, expected);
+            if ((!(x?.CounterpartyRatingTriggerIndicator is not null)) || (RuleOps.IsText(x?.CounterpartyRatingTriggerIndicator, "0")))
+            {
+                if (!((!(x?.CounterpartyRatingThresholdIndicator is not null)) || (RuleOps.IsText(x?.CounterpartyRatingThresholdIndicator, "0"))))
+                    Fail("CounterpartyRatingThresholdIndicator", "one of these must hold: CounterpartyRatingThresholdIndicator is absent or CounterpartyRatingThresholdIndicator equals 0");
+            }
+        });
 
         AddHandWrittenRules();
     }

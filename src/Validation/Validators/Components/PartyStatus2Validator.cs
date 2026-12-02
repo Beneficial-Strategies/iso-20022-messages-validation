@@ -23,10 +23,16 @@ public partial class PartyStatus2Validator : AbstractValidator<IPartyStatus2>
         // ── StatusReasonRule ── if Status equals REJT: StatusReason is present
         // If Status equals 'Rejected' then StatusReason must be present.
         // (the rule is read from the prose (translations/StatusReasonRule.d0c2b996.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Status == Status6Code.Rejected) || ((x?.StatusReason?.Any() ?? false)))
-            .WithName("StatusReasonRule")
-            .WithMessage("PartyStatus2: If Status equals 'Rejected' then StatusReason must be present. (StatusReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusReasonRule", "PartyStatus2: If Status equals 'Rejected' then StatusReason must be present. (StatusReasonRule).", property, expected);
+            if (x?.Status == Status6Code.Rejected)
+            {
+                if (!((x?.StatusReason?.Any() ?? false)))
+                    Fail("StatusReason", "must be present");
+            }
+        });
 
         // PartyPresenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names RelatedPartyIdentification and ResponsiblePartyIdentification, which PartyStatus2 does not have (it has SystemPartyIdentification): a defect of the specification's text, no meaning is guessed
         //   If Status equals 'Completed' then RelatedPartyIdentification must be present and ResponsiblePartyIdentification must be present.

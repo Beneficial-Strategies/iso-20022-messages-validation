@@ -39,18 +39,30 @@ public partial class AgentCANotificationStatusAdviceV01Validator : AbstractValid
         // ── NotificationAdviceStatusRule ── if AgentCANotificationAdviceIdentification is present: NotificationAdviceStatus is present
         // If AgentCANotificationAdviceIdentification is present then NotificationAdviceStatus must be present.
         // (the rule is read from the prose (translations/NotificationAdviceStatusRule.c21ca602.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.AgentCANotificationAdviceIdentification is not null) || (x?.NotificationAdviceStatus is not null))
-            .WithName("NotificationAdviceStatusRule")
-            .WithMessage("AgentCANotificationStatusAdviceV01: If AgentCANotificationAdviceIdentification is present then NotificationAdviceStatus must be present. (NotificationAdviceStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NotificationAdviceStatusRule", "AgentCANotificationStatusAdviceV01: If AgentCANotificationAdviceIdentification is present then NotificationAdviceStatus must be present. (NotificationAdviceStatusRule).", property, expected);
+            if (x?.AgentCANotificationAdviceIdentification is not null)
+            {
+                if (!(x?.NotificationAdviceStatus is not null))
+                    Fail("NotificationAdviceStatus", "must be present");
+            }
+        });
 
         // ── NotificationCancellationRequestStatusRule ── if AgentCANotificationCancellationRequestIdentification is present: NotificationCancellationRequestStatus is present
         // If AgentCANotificationCancellationRequestIdentification is present then NotificationCancellationRequestStatus must be present.
         // (the rule is read from the prose (translations/NotificationCancellationRequestStatusRule.984ae3f7.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.AgentCANotificationCancellationRequestIdentification is not null) || (x?.NotificationCancellationRequestStatus is not null))
-            .WithName("NotificationCancellationRequestStatusRule")
-            .WithMessage("AgentCANotificationStatusAdviceV01: If AgentCANotificationCancellationRequestIdentification is present then NotificationCancellationRequestStatus must be present. (NotificationCancellationRequestStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NotificationCancellationRequestStatusRule", "AgentCANotificationStatusAdviceV01: If AgentCANotificationCancellationRequestIdentification is present then NotificationCancellationRequestStatus must be present. (NotificationCancellationRequestStatusRule).", property, expected);
+            if (x?.AgentCANotificationCancellationRequestIdentification is not null)
+            {
+                if (!(x?.NotificationCancellationRequestStatus is not null))
+                    Fail("NotificationCancellationRequestStatus", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

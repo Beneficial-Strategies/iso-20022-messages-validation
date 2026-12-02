@@ -24,17 +24,29 @@ public partial class ReceivingPartiesAndAccount20Validator : AbstractValidator<I
 
         // ── ReceiversCustodianRule ── if ReceiversIntermediary1Details is present: ReceiversCustodianDetails is present
         // If ReceiversIntermediary1Details is present, then ReceiversCustodianDetails must be present. If ReceiversIntermediary1Details is not present, then ReceiversCustodianDetails is optional.
-        RuleFor(x => x)
-            .Must(x => !(x?.ReceiversIntermediary1Details is not null) || (x?.ReceiversCustodianDetails is not null))
-            .WithName("ReceiversCustodianRule")
-            .WithMessage("ReceivingPartiesAndAccount20: If ReceiversIntermediary1Details is present, then ReceiversCustodianDetails must be present. If ReceiversIntermediary1Details is not present, then ReceiversCustodianDetails is optional. (ReceiversCustodianRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceiversCustodianRule", "ReceivingPartiesAndAccount20: If ReceiversIntermediary1Details is present, then ReceiversCustodianDetails must be present. If ReceiversIntermediary1Details is not present, then ReceiversCustodianDetails is optional. (ReceiversCustodianRule).", property, expected);
+            if (x?.ReceiversIntermediary1Details is not null)
+            {
+                if (!(x?.ReceiversCustodianDetails is not null))
+                    Fail("ReceiversCustodianDetails", "must be present");
+            }
+        });
 
         // ── ReceiversIntermediary1DetailsRule ── if ReceiversIntermediary2Details is present: ReceiversIntermediary1Details is present
         // If ReceiversIntermediary2Details is present, then ReceiversIntermediary1Details must be present. If ReceiversIntermediary2Details is not present, then ReceiversIntermediary1Details is optional.
-        RuleFor(x => x)
-            .Must(x => !(x?.ReceiversIntermediary2Details is not null) || (x?.ReceiversIntermediary1Details is not null))
-            .WithName("ReceiversIntermediary1DetailsRule")
-            .WithMessage("ReceivingPartiesAndAccount20: If ReceiversIntermediary2Details is present, then ReceiversIntermediary1Details must be present. If ReceiversIntermediary2Details is not present, then ReceiversIntermediary1Details is optional. (ReceiversIntermediary1DetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceiversIntermediary1DetailsRule", "ReceivingPartiesAndAccount20: If ReceiversIntermediary2Details is present, then ReceiversIntermediary1Details must be present. If ReceiversIntermediary2Details is not present, then ReceiversIntermediary1Details is optional. (ReceiversIntermediary1DetailsRule).", property, expected);
+            if (x?.ReceiversIntermediary2Details is not null)
+            {
+                if (!(x?.ReceiversIntermediary1Details is not null))
+                    Fail("ReceiversIntermediary1Details", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

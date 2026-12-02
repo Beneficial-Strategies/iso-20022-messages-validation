@@ -38,18 +38,35 @@ public partial class InvestmentFundTransaction2Validator : AbstractValidator<IIn
         // ── TransactionTypeLegIdentificationRule ── if TransactionType equals SWII or TransactionType equals SWIO: LegIdentification is present; and if TransactionType differs from SWII and TransactionType differs from SWIO: LegIdentification is absent
         // If TransactionType is SWII or SWIO, then LegIdentification is mandatory. If TransactionType is not SWII and not SWIO, then LegIdentification is not allowed.
         // (the rule is read from the prose (translations/TransactionTypeLegIdentificationRule.d1408bd4.json))
-        RuleFor(x => x)
-            .Must(x => (!((RuleOps.IsText(x?.TransactionType, "SWII")) || (RuleOps.IsText(x?.TransactionType, "SWIO"))) || (x?.LegIdentification is not null)) && (!((!RuleOps.IsText(x?.TransactionType, "SWII")) && (!RuleOps.IsText(x?.TransactionType, "SWIO"))) || (!(x?.LegIdentification is not null))))
-            .WithName("TransactionTypeLegIdentificationRule")
-            .WithMessage("InvestmentFundTransaction2: If TransactionType is SWII or SWIO, then LegIdentification is mandatory. If TransactionType is not SWII and not SWIO, then LegIdentification is not allowed. (TransactionTypeLegIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionTypeLegIdentificationRule", "InvestmentFundTransaction2: If TransactionType is SWII or SWIO, then LegIdentification is mandatory. If TransactionType is not SWII and not SWIO, then LegIdentification is not allowed. (TransactionTypeLegIdentificationRule).", property, expected);
+            if ((RuleOps.IsText(x?.TransactionType, "SWII")) || (RuleOps.IsText(x?.TransactionType, "SWIO")))
+            {
+                if (!(x?.LegIdentification is not null))
+                    Fail("LegIdentification", "must be present");
+            }
+            if ((!RuleOps.IsText(x?.TransactionType, "SWII")) && (!RuleOps.IsText(x?.TransactionType, "SWIO")))
+            {
+                if (!(!(x?.LegIdentification is not null)))
+                    Fail("LegIdentification", "must not be present");
+            }
+        });
 
         // ── TransactionTypeLegExecutionIdentificcationRule ── if TransactionType differs from SWII and TransactionType differs from SWIO: LegExecutionIdentification is absent
         // If TransactionType is SWII or SWIO, then LegExecutionIdentification is optional. If TransactionType is not SWII and not SWIO, then LegExecutionIdentification is not allowed.
         // (the rule is read from the prose (translations/TransactionTypeLegExecutionIdentificcationRule.269f78a1.json))
-        RuleFor(x => x)
-            .Must(x => !((!RuleOps.IsText(x?.TransactionType, "SWII")) && (!RuleOps.IsText(x?.TransactionType, "SWIO"))) || (!(x?.LegExecutionIdentification is not null)))
-            .WithName("TransactionTypeLegExecutionIdentificcationRule")
-            .WithMessage("InvestmentFundTransaction2: If TransactionType is SWII or SWIO, then LegExecutionIdentification is optional. If TransactionType is not SWII and not SWIO, then LegExecutionIdentification is not allowed. (TransactionTypeLegExecutionIdentificcationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionTypeLegExecutionIdentificcationRule", "InvestmentFundTransaction2: If TransactionType is SWII or SWIO, then LegExecutionIdentification is optional. If TransactionType is not SWII and not SWIO, then LegExecutionIdentification is not allowed. (TransactionTypeLegExecutionIdentificcationRule).", property, expected);
+            if ((!RuleOps.IsText(x?.TransactionType, "SWII")) && (!RuleOps.IsText(x?.TransactionType, "SWIO")))
+            {
+                if (!(!(x?.LegExecutionIdentification is not null)))
+                    Fail("LegExecutionIdentification", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

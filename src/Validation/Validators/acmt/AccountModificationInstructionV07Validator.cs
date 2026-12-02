@@ -67,10 +67,21 @@ public partial class AccountModificationInstructionV07Validator : AbstractValida
 
         // ── UnitRule ── if ModifiedSavingsInvestmentPlan[*] is present: ModifiedSavingsInvestmentPlan[*].InvestmentPlan.Quantity.Unit is absent
         // If ModifiedSavingsInvestmentPlan is present, then ModifiedSavingsInvestmentPlan/InvestmentPlan/Quantity/Unit is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(((x?.ModifiedSavingsInvestmentPlan ?? []).All(i2 => i2 is not null)) && ((x?.ModifiedSavingsInvestmentPlan?.Any() ?? false))) || ((x?.ModifiedSavingsInvestmentPlan ?? []).All(i1 => !((i1?.InvestmentPlan?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IUnit) is not null))))
-            .WithName("UnitRule")
-            .WithMessage("AccountModificationInstructionV07: If ModifiedSavingsInvestmentPlan is present, then ModifiedSavingsInvestmentPlan/InvestmentPlan/Quantity/Unit is not allowed. (UnitRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("UnitRule", "AccountModificationInstructionV07: If ModifiedSavingsInvestmentPlan is present, then ModifiedSavingsInvestmentPlan/InvestmentPlan/Quantity/Unit is not allowed. (UnitRule).", property, expected);
+            if (((x?.ModifiedSavingsInvestmentPlan ?? []).All(i1 => i1 is not null)) && ((x?.ModifiedSavingsInvestmentPlan?.Any() ?? false)))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.ModifiedSavingsInvestmentPlan ?? [])
+                {
+                    if (!(!((i2?.InvestmentPlan?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IUnit) is not null)))
+                        Fail("ModifiedSavingsInvestmentPlan[" + r2 + "].InvestmentPlan.Quantity.Unit", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

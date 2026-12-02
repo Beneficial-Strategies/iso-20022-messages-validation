@@ -21,10 +21,16 @@ public partial class TransactionIdentifications33Validator : AbstractValidator<I
 
         // ── AccountOwnerTransactionIdentificationRule ── if AccountOwnerTransactionIdentification equals NONREF: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present or OtherIdentification is present
         // If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.AccountOwnerTransactionIdentification, "NONREF")) || ((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null) || (x?.OtherIdentification is not null)))
-            .WithName("AccountOwnerTransactionIdentificationRule")
-            .WithMessage("TransactionIdentifications33: If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present. (AccountOwnerTransactionIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountOwnerTransactionIdentificationRule", "TransactionIdentifications33: If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present. (AccountOwnerTransactionIdentificationRule).", property, expected);
+            if (RuleOps.IsText(x?.AccountOwnerTransactionIdentification, "NONREF"))
+            {
+                if (!((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null) || (x?.OtherIdentification is not null)))
+                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present or OtherIdentification is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

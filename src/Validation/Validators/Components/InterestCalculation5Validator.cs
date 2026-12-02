@@ -32,17 +32,29 @@ public partial class InterestCalculation5Validator : AbstractValidator<IInterest
 
         // ── CollateralAccountOrBlockChainAddress1Rule ── if CollateralAccountIdentification is present: BlockChainAddressOrWallet is absent
         // If CollateralAccountIdentification is present, BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.CollateralAccountIdentification is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("CollateralAccountOrBlockChainAddress1Rule")
-            .WithMessage("InterestCalculation5: If CollateralAccountIdentification is present, BlockChainAddressOrWallet must be absent. (CollateralAccountOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CollateralAccountOrBlockChainAddress1Rule", "InterestCalculation5: If CollateralAccountIdentification is present, BlockChainAddressOrWallet must be absent. (CollateralAccountOrBlockChainAddress1Rule).", property, expected);
+            if (x?.CollateralAccountIdentification is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── CollateralAccountOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: CollateralAccountIdentification is absent
         // If BlockChainAddressOrWallet is present, CollateralAccountIdentification must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.CollateralAccountIdentification is not null)))
-            .WithName("CollateralAccountOrBlockChainAddress2Rule")
-            .WithMessage("InterestCalculation5: If BlockChainAddressOrWallet is present, CollateralAccountIdentification must be absent. (CollateralAccountOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CollateralAccountOrBlockChainAddress2Rule", "InterestCalculation5: If BlockChainAddressOrWallet is present, CollateralAccountIdentification must be absent. (CollateralAccountOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.CollateralAccountIdentification is not null)))
+                    Fail("CollateralAccountIdentification", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

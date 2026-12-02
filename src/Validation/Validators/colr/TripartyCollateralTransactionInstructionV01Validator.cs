@@ -51,10 +51,16 @@ public partial class TripartyCollateralTransactionInstructionV01Validator : Abst
 
         // ── Securities lending and Transaction Amount ── if DealTransactionDetails is present and GeneralParameters.ExposureType.Code differs from SecuritiesLendingAndBorrowing and GeneralParameters.ExposureType.Proprietary is absent: DealTransactionDetails.DealDetailsAmount[*].Transaction is present
         // If deal transaction details is present and that collateral exposure is securities lending or borrowing then transaction amount is optional otherwise it is mandatory.
-        RuleFor(x => x)
-            .Must(x => !((x?.DealTransactionDetails is not null) && ((x?.GeneralParameters?.ExposureType as BeneficialStrategies.Iso20022.Choices.ExposureType23Choice.ICode)?.Value != ExposureType14Code.SecuritiesLendingAndBorrowing) && (!((x?.GeneralParameters?.ExposureType as BeneficialStrategies.Iso20022.Choices.ExposureType23Choice.IProprietary) is not null))) || ((x?.DealTransactionDetails?.DealDetailsAmount?.Transaction is not null) && (x?.DealTransactionDetails?.DealDetailsAmount?.Transaction is not null)))
-            .WithName("Securities lending and Transaction Amount")
-            .WithMessage("TripartyCollateralTransactionInstructionV01: If deal transaction details is present and that collateral exposure is securities lending or borrowing then transaction amount is optional otherwise it is mandatory. (Securities lending and Transaction Amount).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Securities lending and Transaction Amount", "TripartyCollateralTransactionInstructionV01: If deal transaction details is present and that collateral exposure is securities lending or borrowing then transaction amount is optional otherwise it is mandatory. (Securities lending and Transaction Amount).", property, expected);
+            if ((x?.DealTransactionDetails is not null) && ((x?.GeneralParameters?.ExposureType as BeneficialStrategies.Iso20022.Choices.ExposureType23Choice.ICode)?.Value != ExposureType14Code.SecuritiesLendingAndBorrowing) && (!((x?.GeneralParameters?.ExposureType as BeneficialStrategies.Iso20022.Choices.ExposureType23Choice.IProprietary) is not null)))
+            {
+                if (!((x?.DealTransactionDetails?.DealDetailsAmount?.Transaction is not null) && (x?.DealTransactionDetails?.DealDetailsAmount?.Transaction is not null)))
+                    Fail("DealTransactionDetails.DealDetailsAmount[*].Transaction", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

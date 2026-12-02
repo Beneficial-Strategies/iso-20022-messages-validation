@@ -22,10 +22,13 @@ public partial class Package4Validator : AbstractValidator<IPackage4>
 
         // ── OneElementPresentRule ── ComplexTradeIdentification is present or FXSwapLinkIdentification is present or Price is present or Spread is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ComplexTradeIdentification is not null) || (x?.FXSwapLinkIdentification is not null) || (x?.Price is not null) || (x?.Spread is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("Package4: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "Package4: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ComplexTradeIdentification is not null) || (x?.FXSwapLinkIdentification is not null) || (x?.Price is not null) || (x?.Spread is not null)))
+                Fail("ComplexTradeIdentification", "one of these must hold: ComplexTradeIdentification is present or FXSwapLinkIdentification is present or Price is present or Spread is present");
+        });
 
         AddHandWrittenRules();
     }

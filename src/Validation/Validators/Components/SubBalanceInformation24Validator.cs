@@ -31,10 +31,16 @@ public partial class SubBalanceInformation24Validator : AbstractValidator<ISubBa
 
         // ── AvailableWithNoStatusRule ── if SubBalanceType.Code equals AvailableWithNoAdditionalStatus: Quantity.Quantity.QuantityAndAvailability is absent
         // If Subbalance type is AvailableWithNoStatus, then QuantityAndAvailability cannot be used.
-        RuleFor(x => x)
-            .Must(x => !((x?.SubBalanceType as BeneficialStrategies.Iso20022.Choices.SubBalanceType13Choice.ICode)?.Value == SecuritiesBalanceType12Code.AvailableWithNoAdditionalStatus) || (!((x?.Quantity?.Quantity as BeneficialStrategies.Iso20022.Choices.SubBalanceQuantity9Choice.IQuantityAndAvailability) is not null)))
-            .WithName("AvailableWithNoStatusRule")
-            .WithMessage("SubBalanceInformation24: If Subbalance type is AvailableWithNoStatus, then QuantityAndAvailability cannot be used. (AvailableWithNoStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AvailableWithNoStatusRule", "SubBalanceInformation24: If Subbalance type is AvailableWithNoStatus, then QuantityAndAvailability cannot be used. (AvailableWithNoStatusRule).", property, expected);
+            if ((x?.SubBalanceType as BeneficialStrategies.Iso20022.Choices.SubBalanceType13Choice.ICode)?.Value == SecuritiesBalanceType12Code.AvailableWithNoAdditionalStatus)
+            {
+                if (!(!((x?.Quantity?.Quantity as BeneficialStrategies.Iso20022.Choices.SubBalanceQuantity9Choice.IQuantityAndAvailability) is not null)))
+                    Fail("Quantity.Quantity.QuantityAndAvailability", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -32,10 +32,16 @@ public partial class MarginCalculation2Validator : AbstractValidator<IMarginCalc
 
         // ── MarginTypePresenceRule ── if MarginTypeAmount is present: MarginTypeAmount.InitialMargin is present or MarginTypeAmount.VariationMargin[*] is present or MarginTypeAmount.OtherMargin[*] is present
         // 
-        RuleFor(x => x)
-            .Must(x => !(x?.MarginTypeAmount is not null) || ((x?.MarginTypeAmount?.InitialMargin is not null) || (((x?.MarginTypeAmount?.VariationMargin ?? []).All(i1 => i1 is not null)) && ((x?.MarginTypeAmount?.VariationMargin?.Any() ?? false))) || (((x?.MarginTypeAmount?.OtherMargin ?? []).All(i2 => i2 is not null)) && ((x?.MarginTypeAmount?.OtherMargin?.Any() ?? false)))))
-            .WithName("MarginTypePresenceRule")
-            .WithMessage("MarginCalculation2:  (MarginTypePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MarginTypePresenceRule", "MarginCalculation2:  (MarginTypePresenceRule).", property, expected);
+            if (x?.MarginTypeAmount is not null)
+            {
+                if (!((x?.MarginTypeAmount?.InitialMargin is not null) || (((x?.MarginTypeAmount?.VariationMargin ?? []).All(i1 => i1 is not null)) && ((x?.MarginTypeAmount?.VariationMargin?.Any() ?? false))) || (((x?.MarginTypeAmount?.OtherMargin ?? []).All(i2 => i2 is not null)) && ((x?.MarginTypeAmount?.OtherMargin?.Any() ?? false)))))
+                    Fail("MarginTypeAmount.InitialMargin", "one of these must hold: MarginTypeAmount.InitialMargin is present or MarginTypeAmount.VariationMargin[*] is present or MarginTypeAmount.OtherMargin[*] is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

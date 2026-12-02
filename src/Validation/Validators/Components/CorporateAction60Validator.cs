@@ -66,17 +66,39 @@ public partial class CorporateAction60Validator : AbstractValidator<ICorporateAc
 
         // ── DissenterRights1Rule ── if OfferType[*].Code equals DissenterRights: OfferType[*].Code differs from DissenterRightsNotApplicable
         // If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27)
-        RuleFor(x => x)
-            .Must(x => !((x?.OfferType ?? []).All(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRights)) || ((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRightsNotApplicable)))
-            .WithName("DissenterRights1Rule")
-            .WithMessage("CorporateAction60: If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DissenterRights1Rule", "CorporateAction60: If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights1Rule).", property, expected);
+            if ((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRights))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.OfferType ?? [])
+                {
+                    if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRightsNotApplicable))
+                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRightsNotApplicable");
+                    r2++;
+                }
+            }
+        });
 
         // ── DissenterRights2Rule ── if OfferType[*].Code equals DissenterRightsNotApplicable: OfferType[*].Code differs from DissenterRights
         // If OfferType/Code value is equal to NDISS (DissenterRightsNotApplicable), then OfferType/Code value equal to DISS (DissenterRights) is not allowed in any occurrence of OfferType. (MT 564 NVR C27)
-        RuleFor(x => x)
-            .Must(x => !((x?.OfferType ?? []).All(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRightsNotApplicable)) || ((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRights)))
-            .WithName("DissenterRights2Rule")
-            .WithMessage("CorporateAction60: If OfferType/Code value is equal to NDISS (DissenterRightsNotApplicable), then OfferType/Code value equal to DISS (DissenterRights) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DissenterRights2Rule", "CorporateAction60: If OfferType/Code value is equal to NDISS (DissenterRightsNotApplicable), then OfferType/Code value equal to DISS (DissenterRights) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights2Rule).", property, expected);
+            if ((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRightsNotApplicable))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.OfferType ?? [])
+                {
+                    if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRights))
+                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRights");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

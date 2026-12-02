@@ -33,10 +33,16 @@ public partial class Statement11Validator : AbstractValidator<IStatement11>
         // ── ReportNumberRule ── if ReportNumber.Long is present: UpdateType.Code equals DELT
         // If Long number (Exact5NumericTest) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc.
         // (the rule is read from the prose (translations/ReportNumberRule.81c6fd94.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.ReportNumber as BeneficialStrategies.Iso20022.Choices.Number3Choice.ILong) is not null) || ((x?.UpdateType as BeneficialStrategies.Iso20022.Choices.UpdateType2Choice.ICode)?.Value == StatementUpdateType1Code.Delta))
-            .WithName("ReportNumberRule")
-            .WithMessage("Statement11: If Long number (Exact5NumericTest) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc. (ReportNumberRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReportNumberRule", "Statement11: If Long number (Exact5NumericTest) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc. (ReportNumberRule).", property, expected);
+            if ((x?.ReportNumber as BeneficialStrategies.Iso20022.Choices.Number3Choice.ILong) is not null)
+            {
+                if (!((x?.UpdateType as BeneficialStrategies.Iso20022.Choices.UpdateType2Choice.ICode)?.Value == StatementUpdateType1Code.Delta))
+                    Fail("UpdateType.Code", "must equal DELT");
+            }
+        });
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
         // During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
@@ -45,7 +51,7 @@ public partial class Statement11Validator : AbstractValidator<IStatement11>
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "Statement11: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "Statement11: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         AddHandWrittenRules();

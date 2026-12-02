@@ -37,10 +37,16 @@ public partial class UnitPrice6Validator : AbstractValidator<IUnitPrice6>
         // ── CalculationBasisRule ── if Type.Structured differs from NAUP: CalculationBasis is absent
         // If Type/Structured is not NonAdjustedUnpublished, then CalculationBasis is not allowed. If Type/Structured is NonAdjustedUnpublished, then CalculationBasis may be present.
         // (the rule is read from the prose (translations/CalculationBasisRule.cdc03342.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Type?.Structured != TypeOfPrice6Code.NonAdjustedUnpublished) || (!(x?.CalculationBasis is not null)))
-            .WithName("CalculationBasisRule")
-            .WithMessage("UnitPrice6: If Type/Structured is not NonAdjustedUnpublished, then CalculationBasis is not allowed. If Type/Structured is NonAdjustedUnpublished, then CalculationBasis may be present. (CalculationBasisRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CalculationBasisRule", "UnitPrice6: If Type/Structured is not NonAdjustedUnpublished, then CalculationBasis is not allowed. If Type/Structured is NonAdjustedUnpublished, then CalculationBasis may be present. (CalculationBasisRule).", property, expected);
+            if (x?.Type?.Structured != TypeOfPrice6Code.NonAdjustedUnpublished)
+            {
+                if (!(!(x?.CalculationBasis is not null)))
+                    Fail("CalculationBasis", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

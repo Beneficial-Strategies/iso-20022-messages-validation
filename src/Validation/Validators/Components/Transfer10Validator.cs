@@ -35,10 +35,16 @@ public partial class Transfer10Validator : AbstractValidator<ITransfer10>
         // ── RoundingRule ── if Rounding is present: PortfolioTransferOutRate is present
         // Rounding may only be present if PortfolioTransferOutRate is present.
         // (the rule is read from the prose (translations/RoundingRule.bfd5d8d6.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Rounding is not null) || (x?.PortfolioTransferOutRate is not null))
-            .WithName("RoundingRule")
-            .WithMessage("Transfer10: Rounding may only be present if PortfolioTransferOutRate is present. (RoundingRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RoundingRule", "Transfer10: Rounding may only be present if PortfolioTransferOutRate is present. (RoundingRule).", property, expected);
+            if (x?.Rounding is not null)
+            {
+                if (!(x?.PortfolioTransferOutRate is not null))
+                    Fail("PortfolioTransferOutRate", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

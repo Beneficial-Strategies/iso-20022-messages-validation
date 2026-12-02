@@ -20,10 +20,13 @@ public partial class SecurityIdentification46Validator : AbstractValidator<ISecu
 
         // ── OneElementPresentRule ── ISIN is present or UniqueProductIdentifier is present or AlternativeInstrumentIdentification is present or ProductDescription is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ISIN is not null) || (x?.UniqueProductIdentifier is not null) || (x?.AlternativeInstrumentIdentification is not null) || (x?.ProductDescription is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("SecurityIdentification46: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "SecurityIdentification46: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ISIN is not null) || (x?.UniqueProductIdentifier is not null) || (x?.AlternativeInstrumentIdentification is not null) || (x?.ProductDescription is not null)))
+                Fail("ISIN", "one of these must hold: ISIN is present or UniqueProductIdentifier is present or AlternativeInstrumentIdentification is present or ProductDescription is present");
+        });
 
         AddHandWrittenRules();
     }

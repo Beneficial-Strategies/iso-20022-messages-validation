@@ -47,17 +47,39 @@ public partial class TripartyCollateralAndExposureReportV01Validator : AbstractV
 
         // ── CashBalancePresenceRule ── if StatementGeneralDetails.SummaryIndicator equals true: Transactions[*].CashBalance[*] is absent
         // If Summary Indicator is set to Y Cash Balance cannot be present
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.StatementGeneralDetails?.SummaryIndicator, "true")) || ((x?.Transactions ?? []).All(i1 => (i1?.CashBalance ?? []).All(i2 => !(i2 is not null)))))
-            .WithName("CashBalancePresenceRule")
-            .WithMessage("TripartyCollateralAndExposureReportV01: If Summary Indicator is set to Y Cash Balance cannot be present (CashBalancePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CashBalancePresenceRule", "TripartyCollateralAndExposureReportV01: If Summary Indicator is set to Y Cash Balance cannot be present (CashBalancePresenceRule).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.SummaryIndicator, "true"))
+            {
+                if (!((x?.Transactions ?? []).All(i1 => (i1?.CashBalance ?? []).All(i2 => !(i2 is not null)))))
+                    Fail("Transactions[*].CashBalance[*]", "must not be present");
+            }
+        });
 
         // ── CollateralIndicatorValueRule ── if StatementGeneralDetails.SummaryIndicator equals true and Transactions[*].SecuritiesBalance[*].CollateralIndicator is present and Transactions[*].ExposureType.Code equals SecuritiesLendingAndBorrowing: Transactions[*].SecuritiesBalance[*].CollateralIndicator equals false
         // If Summary Indicator is set to Yes and securitiesbalance/Collateral Indicator is present and it is a securities lending, then securitiesbalance/collateral indicator must be set to No.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.StatementGeneralDetails?.SummaryIndicator, "true")) && (((x?.Transactions ?? []).All(i3 => (i3?.SecuritiesBalance ?? []).All(i4 => i4?.CollateralIndicator is not null))) && ((x?.Transactions ?? []).Any(i5 => (i5?.SecuritiesBalance ?? []).Any(i6 => i6?.CollateralIndicator is not null)))) && ((x?.Transactions ?? []).All(i7 => (i7?.ExposureType as BeneficialStrategies.Iso20022.Choices.ExposureType23Choice.ICode)?.Value == ExposureType14Code.SecuritiesLendingAndBorrowing))) || ((x?.Transactions ?? []).All(i1 => (i1?.SecuritiesBalance ?? []).All(i2 => RuleOps.IsText(i2?.CollateralIndicator, "false")))))
-            .WithName("CollateralIndicatorValueRule")
-            .WithMessage("TripartyCollateralAndExposureReportV01: If Summary Indicator is set to Yes and securitiesbalance/Collateral Indicator is present and it is a securities lending, then securitiesbalance/collateral indicator must be set to No. (CollateralIndicatorValueRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CollateralIndicatorValueRule", "TripartyCollateralAndExposureReportV01: If Summary Indicator is set to Yes and securitiesbalance/Collateral Indicator is present and it is a securities lending, then securitiesbalance/collateral indicator must be set to No. (CollateralIndicatorValueRule).", property, expected);
+            if ((RuleOps.IsText(x?.StatementGeneralDetails?.SummaryIndicator, "true")) && (((x?.Transactions ?? []).All(i1 => (i1?.SecuritiesBalance ?? []).All(i2 => i2?.CollateralIndicator is not null))) && ((x?.Transactions ?? []).Any(i3 => (i3?.SecuritiesBalance ?? []).Any(i4 => i4?.CollateralIndicator is not null)))) && ((x?.Transactions ?? []).All(i5 => (i5?.ExposureType as BeneficialStrategies.Iso20022.Choices.ExposureType23Choice.ICode)?.Value == ExposureType14Code.SecuritiesLendingAndBorrowing)))
+            {
+                var r2 = 0;
+                foreach (var i6 in x?.Transactions ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i7 in i6?.SecuritiesBalance ?? [])
+                    {
+                        if (!(RuleOps.IsText(i7?.CollateralIndicator, "false")))
+                            Fail("Transactions[" + r2 + "].SecuritiesBalance[" + r3 + "].CollateralIndicator", "must equal false");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

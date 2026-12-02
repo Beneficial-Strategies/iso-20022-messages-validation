@@ -50,26 +50,63 @@ public partial class SecuritiesAccountPositionResponseV01Validator : AbstractVal
         // ── BalancePresenceRule ── if ReportGeneralDetails.ActivityIndicator equals true: Balances is present; and if ReportGeneralDetails.ActivityIndicator equals false: Balances is absent
         // If ReportGeneralDetails/ActivityIndicator is TRUE (Yes), then Balances must be present. If ReportGeneralDetails/ActivityIndicator is FALSE (No), then Balances must be absent.
         // (the rule is read from the prose (translations/BalancePresenceRule.47383ee7.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true")) || ((x?.Balances?.Any() ?? false))) && (!(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false")) || ((x?.Balances ?? []).All(i1 => !(i1 is not null)))))
-            .WithName("BalancePresenceRule")
-            .WithMessage("SecuritiesAccountPositionResponseV01: If ReportGeneralDetails/ActivityIndicator is TRUE (Yes), then Balances must be present. If ReportGeneralDetails/ActivityIndicator is FALSE (No), then Balances must be absent. (BalancePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalancePresenceRule", "SecuritiesAccountPositionResponseV01: If ReportGeneralDetails/ActivityIndicator is TRUE (Yes), then Balances must be present. If ReportGeneralDetails/ActivityIndicator is FALSE (No), then Balances must be absent. (BalancePresenceRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!((x?.Balances?.Any() ?? false)))
+                    Fail("Balances", "must be present");
+            }
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.Balances ?? []).All(i1 => !(i1 is not null))))
+                    Fail("Balances", "must not be present");
+            }
+        });
 
         // ── BalanceForAccountReportingRule ── if ReportGeneralDetails.ActivityIndicator equals true and ReportGeneralDetails.SubAccountIndicator equals false: in each Balances: BalanceForAccount is present and SubAccountDetails is absent
         // If ReportGeneralDetails/ActivityIndicator is TRUE (Yes) and ReportGeneralDetails/SubAccountIndicator is FALSE (NO), then Balances/BalanceForAccount must be present and Balances/SubAccountDetails must be absent.
         // (the rule is read from the prose (translations/BalanceForAccountReportingRule.4a993d73.json))
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true")) && (RuleOps.IsText(x?.ReportGeneralDetails?.SubAccountIndicator, "false"))) || ((x?.Balances ?? []).All(i1 => ((i1?.BalanceForAccount?.Any() ?? false)) && ((i1?.SubAccountDetails ?? []).All(i2 => !(i2 is not null))))))
-            .WithName("BalanceForAccountReportingRule")
-            .WithMessage("SecuritiesAccountPositionResponseV01: If ReportGeneralDetails/ActivityIndicator is TRUE (Yes) and ReportGeneralDetails/SubAccountIndicator is FALSE (NO), then Balances/BalanceForAccount must be present and Balances/SubAccountDetails must be absent. (BalanceForAccountReportingRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceForAccountReportingRule", "SecuritiesAccountPositionResponseV01: If ReportGeneralDetails/ActivityIndicator is TRUE (Yes) and ReportGeneralDetails/SubAccountIndicator is FALSE (NO), then Balances/BalanceForAccount must be present and Balances/SubAccountDetails must be absent. (BalanceForAccountReportingRule).", property, expected);
+            if ((RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true")) && (RuleOps.IsText(x?.ReportGeneralDetails?.SubAccountIndicator, "false")))
+            {
+                var row0 = 0;
+                foreach (var i1 in x?.Balances ?? [])
+                {
+                    var row0Name = "Balances[" + row0++ + "].";
+                    if (!((i1?.BalanceForAccount?.Any() ?? false)))
+                        Fail(row0Name + "BalanceForAccount", "must be present");
+                    if (!((i1?.SubAccountDetails ?? []).All(i2 => !(i2 is not null))))
+                        Fail(row0Name + "SubAccountDetails", "must not be present");
+                }
+            }
+        });
 
         // ── SubAccountReportingRule ── if ReportGeneralDetails.ActivityIndicator equals true and ReportGeneralDetails.SubAccountIndicator equals true: in each Balances: SubAccountDetails is present and BalanceForAccount is absent
         // If ReportGeneralDetails/ActivityIndicator is TRUE (Yes) and ReportGeneralDetails/SubAccountIndicator is TRUE (YES), then Balances/SubAccountDetails must be present and Balances/BalanceForAccount must be absent.
         // (the rule is read from the prose (translations/SubAccountReportingRule.fd522e3f.json))
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true")) && (RuleOps.IsText(x?.ReportGeneralDetails?.SubAccountIndicator, "true"))) || ((x?.Balances ?? []).All(i1 => ((i1?.SubAccountDetails?.Any() ?? false)) && ((i1?.BalanceForAccount ?? []).All(i2 => !(i2 is not null))))))
-            .WithName("SubAccountReportingRule")
-            .WithMessage("SecuritiesAccountPositionResponseV01: If ReportGeneralDetails/ActivityIndicator is TRUE (Yes) and ReportGeneralDetails/SubAccountIndicator is TRUE (YES), then Balances/SubAccountDetails must be present and Balances/BalanceForAccount must be absent. (SubAccountReportingRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SubAccountReportingRule", "SecuritiesAccountPositionResponseV01: If ReportGeneralDetails/ActivityIndicator is TRUE (Yes) and ReportGeneralDetails/SubAccountIndicator is TRUE (YES), then Balances/SubAccountDetails must be present and Balances/BalanceForAccount must be absent. (SubAccountReportingRule).", property, expected);
+            if ((RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true")) && (RuleOps.IsText(x?.ReportGeneralDetails?.SubAccountIndicator, "true")))
+            {
+                var row0 = 0;
+                foreach (var i1 in x?.Balances ?? [])
+                {
+                    var row0Name = "Balances[" + row0++ + "].";
+                    if (!((i1?.SubAccountDetails?.Any() ?? false)))
+                        Fail(row0Name + "SubAccountDetails", "must be present");
+                    if (!((i1?.BalanceForAccount ?? []).All(i2 => !(i2 is not null))))
+                        Fail(row0Name + "BalanceForAccount", "must not be present");
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

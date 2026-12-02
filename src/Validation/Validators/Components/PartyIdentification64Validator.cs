@@ -22,10 +22,16 @@ public partial class PartyIdentification64Validator : AbstractValidator<IPartyId
 
         // ── IdentificationPresenceRule ── if AnyBIC is absent or NameAndAddress is absent: ProprietaryIdentification is present
         // If AnyBIC is absent or NameAndAddress is absent then ProprietaryIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.AnyBIC is not null)) || (!(x?.NameAndAddress is not null))) || (x?.ProprietaryIdentification is not null))
-            .WithName("IdentificationPresenceRule")
-            .WithMessage("PartyIdentification64: If AnyBIC is absent or NameAndAddress is absent then ProprietaryIdentification must be present. (IdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IdentificationPresenceRule", "PartyIdentification64: If AnyBIC is absent or NameAndAddress is absent then ProprietaryIdentification must be present. (IdentificationPresenceRule).", property, expected);
+            if ((!(x?.AnyBIC is not null)) || (!(x?.NameAndAddress is not null)))
+            {
+                if (!(x?.ProprietaryIdentification is not null))
+                    Fail("ProprietaryIdentification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

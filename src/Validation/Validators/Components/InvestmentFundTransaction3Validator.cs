@@ -34,18 +34,30 @@ public partial class InvestmentFundTransaction3Validator : AbstractValidator<IIn
         // ── TransactionTypeLegIdentificationRule ── if TransactionType differs from SWII and TransactionType differs from SWIO: LegIdentification is absent
         // If TransactionType is SWII or SWIO, then LegIdentification is optional. If TransactionType is neither SWII nor SWIO, then LegIdentification is not allowed.
         // (the rule is read from the prose (translations/TransactionTypeLegIdentificationRule.6d13b053.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.TransactionType != TransactionType2Code.SwitchIn) && (x?.TransactionType != TransactionType2Code.SwitchOut)) || (!(x?.LegIdentification is not null)))
-            .WithName("TransactionTypeLegIdentificationRule")
-            .WithMessage("InvestmentFundTransaction3: If TransactionType is SWII or SWIO, then LegIdentification is optional. If TransactionType is neither SWII nor SWIO, then LegIdentification is not allowed. (TransactionTypeLegIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionTypeLegIdentificationRule", "InvestmentFundTransaction3: If TransactionType is SWII or SWIO, then LegIdentification is optional. If TransactionType is neither SWII nor SWIO, then LegIdentification is not allowed. (TransactionTypeLegIdentificationRule).", property, expected);
+            if ((x?.TransactionType != TransactionType2Code.SwitchIn) && (x?.TransactionType != TransactionType2Code.SwitchOut))
+            {
+                if (!(!(x?.LegIdentification is not null)))
+                    Fail("LegIdentification", "must not be present");
+            }
+        });
 
         // ── TransactionTypeLegExecutionIdentificationRule ── if TransactionType differs from SWII and TransactionType differs from SWIO: LegExecutionIdentification is absent
         // If TransactionType is SWII or SWIO, then LegExecutionIdentification is optional. If TransactionType is neither SWII nor SWIO, then LegExecutionIdentification is not allowed.
         // (the rule is read from the prose (translations/TransactionTypeLegExecutionIdentificationRule.f38ff360.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.TransactionType != TransactionType2Code.SwitchIn) && (x?.TransactionType != TransactionType2Code.SwitchOut)) || (!(x?.LegExecutionIdentification is not null)))
-            .WithName("TransactionTypeLegExecutionIdentificationRule")
-            .WithMessage("InvestmentFundTransaction3: If TransactionType is SWII or SWIO, then LegExecutionIdentification is optional. If TransactionType is neither SWII nor SWIO, then LegExecutionIdentification is not allowed. (TransactionTypeLegExecutionIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionTypeLegExecutionIdentificationRule", "InvestmentFundTransaction3: If TransactionType is SWII or SWIO, then LegExecutionIdentification is optional. If TransactionType is neither SWII nor SWIO, then LegExecutionIdentification is not allowed. (TransactionTypeLegExecutionIdentificationRule).", property, expected);
+            if ((x?.TransactionType != TransactionType2Code.SwitchIn) && (x?.TransactionType != TransactionType2Code.SwitchOut))
+            {
+                if (!(!(x?.LegExecutionIdentification is not null)))
+                    Fail("LegExecutionIdentification", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -21,10 +21,16 @@ public partial class SettlementFailsDerogation1Validator : AbstractValidator<ISe
 
         // ── JustificationPresenceRule ── if EligibilityIndicator equals true: Justification is present
         // If EligibilityIndicator is equal to true, then Justification must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.EligibilityIndicator, "true")) || (x?.Justification is not null))
-            .WithName("JustificationPresenceRule")
-            .WithMessage("SettlementFailsDerogation1: If EligibilityIndicator is equal to true, then Justification must be present. (JustificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("JustificationPresenceRule", "SettlementFailsDerogation1: If EligibilityIndicator is equal to true, then Justification must be present. (JustificationPresenceRule).", property, expected);
+            if (RuleOps.IsText(x?.EligibilityIndicator, "true"))
+            {
+                if (!(x?.Justification is not null))
+                    Fail("Justification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

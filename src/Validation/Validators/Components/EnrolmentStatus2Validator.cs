@@ -31,10 +31,16 @@ public partial class EnrolmentStatus2Validator : AbstractValidator<IEnrolmentSta
 
         // ── OriginalEnrolmentPresenceRule ── if Status.Code equals Accepted: OriginalEnrolmentReference is present
         // When Status/Code is "Accepted" then OriginalEnrolmentReference must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.Status as BeneficialStrategies.Iso20022.Choices.ServiceStatus1Choice.ICode)?.Value == ServiceRequestStatus1Code.Accepted) || (x?.OriginalEnrolmentReference is not null))
-            .WithName("OriginalEnrolmentPresenceRule")
-            .WithMessage("EnrolmentStatus2: When Status/Code is \"Accepted\" then OriginalEnrolmentReference must be present. (OriginalEnrolmentPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OriginalEnrolmentPresenceRule", "EnrolmentStatus2: When Status/Code is \"Accepted\" then OriginalEnrolmentReference must be present. (OriginalEnrolmentPresenceRule).", property, expected);
+            if ((x?.Status as BeneficialStrategies.Iso20022.Choices.ServiceStatus1Choice.ICode)?.Value == ServiceRequestStatus1Code.Accepted)
+            {
+                if (!(x?.OriginalEnrolmentReference is not null))
+                    Fail("OriginalEnrolmentReference", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

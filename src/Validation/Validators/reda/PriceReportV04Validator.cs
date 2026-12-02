@@ -42,10 +42,16 @@ public partial class PriceReportV04Validator : AbstractValidator<IPriceReportV04
 
         // ── NewPriceReportRule ── if Function equals NewPriceReport: CancellationIdentification is absent
         // If Function is "NEWP" then CancellationIdentification must not be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Function == PriceReportFunction1Code.NewPriceReport) || (!(x?.CancellationIdentification is not null)))
-            .WithName("NewPriceReportRule")
-            .WithMessage("PriceReportV04: If Function is \"NEWP\" then CancellationIdentification must not be present. (NewPriceReportRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NewPriceReportRule", "PriceReportV04: If Function is \"NEWP\" then CancellationIdentification must not be present. (NewPriceReportRule).", property, expected);
+            if (x?.Function == PriceReportFunction1Code.NewPriceReport)
+            {
+                if (!(!(x?.CancellationIdentification is not null)))
+                    Fail("CancellationIdentification", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

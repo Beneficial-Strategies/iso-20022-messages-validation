@@ -22,10 +22,13 @@ public partial class PartyIdentification59Validator : AbstractValidator<IPartyId
 
         // ── PartyNameOrLEIRule ── PartyName is present or LegalEntityIdentifier is present
         // PartyName must be present or LegalEntityIdentifier must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.PartyName is not null) || (x?.LegalEntityIdentifier is not null))
-            .WithName("PartyNameOrLEIRule")
-            .WithMessage("PartyIdentification59: PartyName must be present or LegalEntityIdentifier must be present. (PartyNameOrLEIRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PartyNameOrLEIRule", "PartyIdentification59: PartyName must be present or LegalEntityIdentifier must be present. (PartyNameOrLEIRule).", property, expected);
+            if (!((x?.PartyName is not null) || (x?.LegalEntityIdentifier is not null)))
+                Fail("PartyName", "one of these must hold: PartyName is present or LegalEntityIdentifier is present");
+        });
 
         AddHandWrittenRules();
     }

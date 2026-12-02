@@ -16,10 +16,16 @@ public partial class UnableToApplyMissing1Validator : AbstractValidator<IUnableT
     {
         // ── AdditionalMissingInformationRule ── if Code equals Narrative: AdditionalMissingInformation is present
         // If Code is equal to NARR (Narrative), then AdditionalMissingInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Code == UnableToApplyMissingInformation3Code.Narrative) || (x?.AdditionalMissingInformation is not null))
-            .WithName("AdditionalMissingInformationRule")
-            .WithMessage("UnableToApplyMissing1: If Code is equal to NARR (Narrative), then AdditionalMissingInformation must be present. (AdditionalMissingInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdditionalMissingInformationRule", "UnableToApplyMissing1: If Code is equal to NARR (Narrative), then AdditionalMissingInformation must be present. (AdditionalMissingInformationRule).", property, expected);
+            if (x?.Code == UnableToApplyMissingInformation3Code.Narrative)
+            {
+                if (!(x?.AdditionalMissingInformation is not null))
+                    Fail("AdditionalMissingInformation", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

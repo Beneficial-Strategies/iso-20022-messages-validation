@@ -26,10 +26,16 @@ public partial class StatusAndReason10Validator : AbstractValidator<IStatusAndRe
 
         // ── UnaffirmedReasonRule ── if AffirmationStatus.Code equals Unaffirmed: UnaffirmedReason is present
         // If AffirmationStatus is Unaffirmed then UnaffirmedReason must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.AffirmationStatus as BeneficialStrategies.Iso20022.Choices.AffirmationStatus7Choice.ICode)?.Value == AffirmationStatus1Code.Unaffirmed) || (x?.UnaffirmedReason is not null))
-            .WithName("UnaffirmedReasonRule")
-            .WithMessage("StatusAndReason10: If AffirmationStatus is Unaffirmed then UnaffirmedReason must be present. (UnaffirmedReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("UnaffirmedReasonRule", "StatusAndReason10: If AffirmationStatus is Unaffirmed then UnaffirmedReason must be present. (UnaffirmedReasonRule).", property, expected);
+            if ((x?.AffirmationStatus as BeneficialStrategies.Iso20022.Choices.AffirmationStatus7Choice.ICode)?.Value == AffirmationStatus1Code.Unaffirmed)
+            {
+                if (!(x?.UnaffirmedReason is not null))
+                    Fail("UnaffirmedReason", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

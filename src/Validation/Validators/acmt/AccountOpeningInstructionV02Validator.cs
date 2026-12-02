@@ -59,10 +59,16 @@ public partial class AccountOpeningInstructionV02Validator : AbstractValidator<I
         // ── InvestmentAccountIdentificationRule ── if InstructionDetails.OpeningType equals SUPA: InvestmentAccount.Identification is present
         // If InstructionDetails/OpeningType is SUPA, then InvestmentAccount/Identification must be present and must contain the identification of the main account to which the supplementary account is related.
         // (the rule is read from the prose (translations/InvestmentAccountIdentificationRule.36c79edb.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.InstructionDetails?.OpeningType == AccountOpeningType1Code.SupplementaryAccountOpening) || (x?.InvestmentAccount?.Identification is not null))
-            .WithName("InvestmentAccountIdentificationRule")
-            .WithMessage("AccountOpeningInstructionV02: If InstructionDetails/OpeningType is SUPA, then InvestmentAccount/Identification must be present and must contain the identification of the main account to which the supplementary account is related. (InvestmentAccountIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InvestmentAccountIdentificationRule", "AccountOpeningInstructionV02: If InstructionDetails/OpeningType is SUPA, then InvestmentAccount/Identification must be present and must contain the identification of the main account to which the supplementary account is related. (InvestmentAccountIdentificationRule).", property, expected);
+            if (x?.InstructionDetails?.OpeningType == AccountOpeningType1Code.SupplementaryAccountOpening)
+            {
+                if (!(x?.InvestmentAccount?.Identification is not null))
+                    Fail("InvestmentAccount.Identification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

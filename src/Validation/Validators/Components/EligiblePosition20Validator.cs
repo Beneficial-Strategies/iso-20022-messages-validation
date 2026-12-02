@@ -33,29 +33,44 @@ public partial class EligiblePosition20Validator : AbstractValidator<IEligiblePo
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var extra in RuleOps.Surplus((x?.HoldingBalance ?? []).Select((i2, n) => ("HoldingBalance[" + n + "].BalanceType", (object?)((i2?.BalanceType == SecuritiesEntryType2Code.Eligible) ? "yes" : null), n))))
-                ctx.AddFailure(new ValidationFailure(extra.Property, "EligiblePosition20: In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible). (HoldingBalanceTypeRule). " + extra.Property + ": more than one occurrence; the first is " + extra.First + ".") { ErrorCode = "HoldingBalanceTypeRule" });
+                ctx.Report("HoldingBalanceTypeRule", "EligiblePosition20: In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible). (HoldingBalanceTypeRule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 
         // ── AccountIdentificationOrBlockChainAddress1Rule ── AccountIdentification is present or BlockChainAddressOrWallet is present
         // Either AccountIdentification or BlockChainAddressOrWallet must be present but not both.
-        RuleFor(x => x)
-            .Must(x => (x?.AccountIdentification is not null) || (x?.BlockChainAddressOrWallet is not null))
-            .WithName("AccountIdentificationOrBlockChainAddress1Rule")
-            .WithMessage("EligiblePosition20: Either AccountIdentification or BlockChainAddressOrWallet must be present but not both. (AccountIdentificationOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountIdentificationOrBlockChainAddress1Rule", "EligiblePosition20: Either AccountIdentification or BlockChainAddressOrWallet must be present but not both. (AccountIdentificationOrBlockChainAddress1Rule).", property, expected);
+            if (!((x?.AccountIdentification is not null) || (x?.BlockChainAddressOrWallet is not null)))
+                Fail("AccountIdentification", "one of these must hold: AccountIdentification is present or BlockChainAddressOrWallet is present");
+        });
 
         // ── AccountIdentificationOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: AccountIdentification is absent
         // If BlockChainAddressOrWallet is present then AccountIdentification must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.AccountIdentification is not null)))
-            .WithName("AccountIdentificationOrBlockChainAddress2Rule")
-            .WithMessage("EligiblePosition20: If BlockChainAddressOrWallet is present then AccountIdentification must be absent. (AccountIdentificationOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountIdentificationOrBlockChainAddress2Rule", "EligiblePosition20: If BlockChainAddressOrWallet is present then AccountIdentification must be absent. (AccountIdentificationOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.AccountIdentification is not null)))
+                    Fail("AccountIdentification", "must not be present");
+            }
+        });
 
         // ── AccountIdentificationOrBlockChainAddress3Rule ── if AccountIdentification is present: BlockChainAddressOrWallet is absent
         // If AccountIdentification is present, then BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.AccountIdentification is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("AccountIdentificationOrBlockChainAddress3Rule")
-            .WithMessage("EligiblePosition20: If AccountIdentification is present, then BlockChainAddressOrWallet must be absent. (AccountIdentificationOrBlockChainAddress3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountIdentificationOrBlockChainAddress3Rule", "EligiblePosition20: If AccountIdentification is present, then BlockChainAddressOrWallet must be absent. (AccountIdentificationOrBlockChainAddress3Rule).", property, expected);
+            if (x?.AccountIdentification is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

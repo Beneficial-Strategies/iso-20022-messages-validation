@@ -44,10 +44,13 @@ public partial class TradeLegNotificationCancellationV05Validator : AbstractVali
 
         // ── DepositoryOrPlaceOfListingPresenceRule ── SettlementDetails.Depository is present or TradeLegDetails.PlaceOfListing is present
         // Depository or PlaceOfListing must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.SettlementDetails?.Depository is not null) || (x?.TradeLegDetails?.PlaceOfListing is not null))
-            .WithName("DepositoryOrPlaceOfListingPresenceRule")
-            .WithMessage("TradeLegNotificationCancellationV05: Depository or PlaceOfListing must be present. (DepositoryOrPlaceOfListingPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DepositoryOrPlaceOfListingPresenceRule", "TradeLegNotificationCancellationV05: Depository or PlaceOfListing must be present. (DepositoryOrPlaceOfListingPresenceRule).", property, expected);
+            if (!((x?.SettlementDetails?.Depository is not null) || (x?.TradeLegDetails?.PlaceOfListing is not null)))
+                Fail("SettlementDetails.Depository", "one of these must hold: SettlementDetails.Depository is present or TradeLegDetails.PlaceOfListing is present");
+        });
 
         AddHandWrittenRules();
     }

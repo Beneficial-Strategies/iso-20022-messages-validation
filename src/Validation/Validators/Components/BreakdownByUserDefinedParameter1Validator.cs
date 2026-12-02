@@ -33,10 +33,13 @@ public partial class BreakdownByUserDefinedParameter1Validator : AbstractValidat
         // ── UserDefinedRule ── Party is present or Country is present or Currency is present or UserDefined is present
         // At least one message element in the list (Party, Country, Currency, UserDefined) must be present. More than one element in the list (Party, Country, Currency, UserDefined) may be present.
         // (the rule is read from the prose (translations/UserDefinedRule.d9522714.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Party is not null) || (x?.Country is not null) || (x?.Currency is not null) || (x?.UserDefined is not null))
-            .WithName("UserDefinedRule")
-            .WithMessage("BreakdownByUserDefinedParameter1: At least one message element in the list (Party, Country, Currency, UserDefined) must be present. More than one element in the list (Party, Country, Currency, UserDefined) may be present. (UserDefinedRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("UserDefinedRule", "BreakdownByUserDefinedParameter1: At least one message element in the list (Party, Country, Currency, UserDefined) must be present. More than one element in the list (Party, Country, Currency, UserDefined) may be present. (UserDefinedRule).", property, expected);
+            if (!((x?.Party is not null) || (x?.Country is not null) || (x?.Currency is not null) || (x?.UserDefined is not null)))
+                Fail("Party", "one of these must hold: Party is present or Country is present or Currency is present or UserDefined is present");
+        });
 
         AddHandWrittenRules();
     }

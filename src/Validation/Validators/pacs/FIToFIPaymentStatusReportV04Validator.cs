@@ -34,31 +34,75 @@ public partial class FIToFIPaymentStatusReportV04Validator : AbstractValidator<I
 
         // ── GroupStatusAcceptedRule ── if OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus is in PartialGroupStatus1Code and TransactionInformationAndStatus[*].TransactionStatus is present: TransactionInformationAndStatus[*].TransactionStatus differs from Rejected
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC, ACCP, ACSP, ACSC or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (RuleOps.InList(x?.OriginalGroupInformationAndStatus?.GroupStatus, CodeLists.PartialGroupStatus1Code)) && (((x?.TransactionInformationAndStatus ?? []).All(i2 => i2?.TransactionStatus is not null)) && ((x?.TransactionInformationAndStatus ?? []).Any(i3 => i3?.TransactionStatus is not null)))) || ((x?.TransactionInformationAndStatus ?? []).All(i1 => i1?.TransactionStatus != TransactionIndividualStatus3Code.Rejected)))
-            .WithName("GroupStatusAcceptedRule")
-            .WithMessage("FIToFIPaymentStatusReportV04: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC, ACCP, ACSP, ACSC or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (GroupStatusAcceptedRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupStatusAcceptedRule", "FIToFIPaymentStatusReportV04: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC, ACCP, ACSP, ACSC or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (GroupStatusAcceptedRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (RuleOps.InList(x?.OriginalGroupInformationAndStatus?.GroupStatus, CodeLists.PartialGroupStatus1Code)) && (((x?.TransactionInformationAndStatus ?? []).All(i1 => i1?.TransactionStatus is not null)) && ((x?.TransactionInformationAndStatus ?? []).Any(i2 => i2?.TransactionStatus is not null))))
+            {
+                var r2 = 0;
+                foreach (var i3 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(i3?.TransactionStatus != TransactionIndividualStatus3Code.Rejected))
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not equal Rejected");
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupStatusPendingRule ── if OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus equals Pending and TransactionInformationAndStatus[*].TransactionStatus is present: TransactionInformationAndStatus[*].TransactionStatus differs from Rejected
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.Pending) && (((x?.TransactionInformationAndStatus ?? []).All(i2 => i2?.TransactionStatus is not null)) && ((x?.TransactionInformationAndStatus ?? []).Any(i3 => i3?.TransactionStatus is not null)))) || ((x?.TransactionInformationAndStatus ?? []).All(i1 => i1?.TransactionStatus != TransactionIndividualStatus3Code.Rejected)))
-            .WithName("GroupStatusPendingRule")
-            .WithMessage("FIToFIPaymentStatusReportV04: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (GroupStatusPendingRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupStatusPendingRule", "FIToFIPaymentStatusReportV04: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (GroupStatusPendingRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.Pending) && (((x?.TransactionInformationAndStatus ?? []).All(i1 => i1?.TransactionStatus is not null)) && ((x?.TransactionInformationAndStatus ?? []).Any(i2 => i2?.TransactionStatus is not null))))
+            {
+                var r2 = 0;
+                foreach (var i3 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(i3?.TransactionStatus != TransactionIndividualStatus3Code.Rejected))
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not equal Rejected");
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupStatusRejectedRule ── if OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus equals Rejected and TransactionInformationAndStatus[*].TransactionStatus is present: TransactionInformationAndStatus[*].TransactionStatus is not in PartialGroupStatus2Code
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus, if present, must be equal to RJCT.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.Rejected) && (((x?.TransactionInformationAndStatus ?? []).All(i2 => i2?.TransactionStatus is not null)) && ((x?.TransactionInformationAndStatus ?? []).Any(i3 => i3?.TransactionStatus is not null)))) || (!((x?.TransactionInformationAndStatus ?? []).All(i1 => RuleOps.InList(i1?.TransactionStatus, CodeLists.PartialGroupStatus2Code)))))
-            .WithName("GroupStatusRejectedRule")
-            .WithMessage("FIToFIPaymentStatusReportV04: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus, if present, must be equal to RJCT. (GroupStatusRejectedRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupStatusRejectedRule", "FIToFIPaymentStatusReportV04: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus, if present, must be equal to RJCT. (GroupStatusRejectedRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.Rejected) && (((x?.TransactionInformationAndStatus ?? []).All(i1 => i1?.TransactionStatus is not null)) && ((x?.TransactionInformationAndStatus ?? []).Any(i2 => i2?.TransactionStatus is not null))))
+            {
+                var r2 = 0;
+                foreach (var i3 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(!(RuleOps.InList(i3?.TransactionStatus, CodeLists.PartialGroupStatus2Code))))
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be one of PartialGroupStatus2Code");
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupStatusReceivedRule ── if OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus equals Received and TransactionInformationAndStatus[1] is present: TransactionInformationAndStatus[*].TransactionStatus is absent
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.Received) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault() is not null)) || ((x?.TransactionInformationAndStatus ?? []).All(i1 => !(i1?.TransactionStatus is not null))))
-            .WithName("GroupStatusReceivedRule")
-            .WithMessage("FIToFIPaymentStatusReportV04: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed. (GroupStatusReceivedRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupStatusReceivedRule", "FIToFIPaymentStatusReportV04: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed. (GroupStatusReceivedRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.Received) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault() is not null))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(!(i2?.TransactionStatus is not null)))
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

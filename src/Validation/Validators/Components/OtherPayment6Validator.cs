@@ -25,10 +25,13 @@ public partial class OtherPayment6Validator : AbstractValidator<IOtherPayment6>
 
         // ── OneElementPresentRule ── PaymentCurrency is present or PaymentType is present or PaymentDate is present or PaymentPayer is present or PaymentReceiver is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.PaymentCurrency is not null) || (x?.PaymentType is not null) || (x?.PaymentDate is not null) || (x?.PaymentPayer is not null) || (x?.PaymentReceiver is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("OtherPayment6: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "OtherPayment6: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.PaymentCurrency is not null) || (x?.PaymentType is not null) || (x?.PaymentDate is not null) || (x?.PaymentPayer is not null) || (x?.PaymentReceiver is not null)))
+                Fail("PaymentCurrency", "one of these must hold: PaymentCurrency is present or PaymentType is present or PaymentDate is present or PaymentPayer is present or PaymentReceiver is present");
+        });
 
         AddHandWrittenRules();
     }

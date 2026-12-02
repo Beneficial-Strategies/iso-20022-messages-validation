@@ -21,10 +21,16 @@ public partial class TaxDetailsValidator : AbstractValidator<ITaxDetails>
         // ── CertificateIdentificationAndOrTaxTypeRule ── if CertificateIdentification is absent: TaxType is present
         // If CertificateIdentification is not present, then TaxType is mandatory. If CertificateIdentification is present, then TaxType is optional.
         // (the rule is read from the prose (translations/CertificateIdentificationAndOrTaxTypeRule.f75457ad.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.CertificateIdentification is not null)) || (x?.TaxType is not null))
-            .WithName("CertificateIdentificationAndOrTaxTypeRule")
-            .WithMessage("TaxDetails: If CertificateIdentification is not present, then TaxType is mandatory. If CertificateIdentification is present, then TaxType is optional. (CertificateIdentificationAndOrTaxTypeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CertificateIdentificationAndOrTaxTypeRule", "TaxDetails: If CertificateIdentification is not present, then TaxType is mandatory. If CertificateIdentification is present, then TaxType is optional. (CertificateIdentificationAndOrTaxTypeRule).", property, expected);
+            if (!(x?.CertificateIdentification is not null))
+            {
+                if (!(x?.TaxType is not null))
+                    Fail("TaxType", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -50,10 +50,16 @@ public partial class SubscriptionOrderConfirmationV03Validator : AbstractValidat
         // ── RelatedPartiesDetailsRule ── if RelatedPartyDetails is present: MultipleExecutionDetails.IndividualExecutionDetails[*].RelatedPartyDetails[*] is absent
         // Either RelatedPartiesDetails or MultipleExecutionDetails/IndividualExecutionDetails/RelatedPartiesDetails may be present, but not both.
         // (the rule is read from the prose (translations/RelatedPartiesDetailsRule.2b953300.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.RelatedPartyDetails?.Any() ?? false)) || ((x?.MultipleExecutionDetails?.IndividualExecutionDetails ?? []).All(i1 => (i1?.RelatedPartyDetails ?? []).All(i2 => !(i2 is not null)))))
-            .WithName("RelatedPartiesDetailsRule")
-            .WithMessage("SubscriptionOrderConfirmationV03: Either RelatedPartiesDetails or MultipleExecutionDetails/IndividualExecutionDetails/RelatedPartiesDetails may be present, but not both. (RelatedPartiesDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RelatedPartiesDetailsRule", "SubscriptionOrderConfirmationV03: Either RelatedPartiesDetails or MultipleExecutionDetails/IndividualExecutionDetails/RelatedPartiesDetails may be present, but not both. (RelatedPartiesDetailsRule).", property, expected);
+            if ((x?.RelatedPartyDetails?.Any() ?? false))
+            {
+                if (!((x?.MultipleExecutionDetails?.IndividualExecutionDetails ?? []).All(i1 => (i1?.RelatedPartyDetails ?? []).All(i2 => !(i2 is not null)))))
+                    Fail("MultipleExecutionDetails.IndividualExecutionDetails[*].RelatedPartyDetails[*]", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -40,24 +40,42 @@ public partial class PaymentTransaction118Validator : AbstractValidator<IPayment
 
         // ── ReturnedInstructedAmountAndExchangeRate1Rule ── if ReturnedInstructedAmount is present and ReturnedInstructedAmount.@Currency differs from /ReturnedInterbankSettlementAmount/@Currency: ExchangeRate is present
         // If ReturnedInstructedAmount is present and the currency is different from the currency in ReturnedInterbankSettlementAmount, then ExchangeRate must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.ReturnedInstructedAmount is not null) && (x?.ReturnedInstructedAmount?.Currency != x?.ReturnedInterbankSettlementAmount?.Currency)) || (x?.ExchangeRate is not null))
-            .WithName("ReturnedInstructedAmountAndExchangeRate1Rule")
-            .WithMessage("PaymentTransaction118: If ReturnedInstructedAmount is present and the currency is different from the currency in ReturnedInterbankSettlementAmount, then ExchangeRate must be present. (ReturnedInstructedAmountAndExchangeRate1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReturnedInstructedAmountAndExchangeRate1Rule", "PaymentTransaction118: If ReturnedInstructedAmount is present and the currency is different from the currency in ReturnedInterbankSettlementAmount, then ExchangeRate must be present. (ReturnedInstructedAmountAndExchangeRate1Rule).", property, expected);
+            if ((x?.ReturnedInstructedAmount is not null) && (x?.ReturnedInstructedAmount?.Currency != x?.ReturnedInterbankSettlementAmount?.Currency))
+            {
+                if (!(x?.ExchangeRate is not null))
+                    Fail("ExchangeRate", "must be present");
+            }
+        });
 
         // ── ReturnedInstructedAmountAndExchangeRate2Rule ── if ReturnedInstructedAmount is present and ReturnedInstructedAmount.@Currency equals /ReturnedInterbankSettlementAmount/@Currency: ExchangeRate is absent
         // If ReturnedInstructedAmount is present and the currency is the same as the currency in ReturnedInterbankSettlementAmount, then ExchangeRate is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.ReturnedInstructedAmount is not null) && (x?.ReturnedInstructedAmount?.Currency == x?.ReturnedInterbankSettlementAmount?.Currency)) || (!(x?.ExchangeRate is not null)))
-            .WithName("ReturnedInstructedAmountAndExchangeRate2Rule")
-            .WithMessage("PaymentTransaction118: If ReturnedInstructedAmount is present and the currency is the same as the currency in ReturnedInterbankSettlementAmount, then ExchangeRate is not allowed. (ReturnedInstructedAmountAndExchangeRate2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReturnedInstructedAmountAndExchangeRate2Rule", "PaymentTransaction118: If ReturnedInstructedAmount is present and the currency is the same as the currency in ReturnedInterbankSettlementAmount, then ExchangeRate is not allowed. (ReturnedInstructedAmountAndExchangeRate2Rule).", property, expected);
+            if ((x?.ReturnedInstructedAmount is not null) && (x?.ReturnedInstructedAmount?.Currency == x?.ReturnedInterbankSettlementAmount?.Currency))
+            {
+                if (!(!(x?.ExchangeRate is not null)))
+                    Fail("ExchangeRate", "must not be present");
+            }
+        });
 
         // ── ChargesInformationAndReturnedInstructedAmountRule ── if ChargesInformation[1] is present and ChargesInformation[1].Amount is present: ReturnedInstructedAmount is present
         // If ChargesInformation is present, then ReturnedInstructedAmount must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.ChargesInformation?.Skip(0).FirstOrDefault() is not null) && (x?.ChargesInformation?.Skip(0).FirstOrDefault()?.Amount is not null)) || (x?.ReturnedInstructedAmount is not null))
-            .WithName("ChargesInformationAndReturnedInstructedAmountRule")
-            .WithMessage("PaymentTransaction118: If ChargesInformation is present, then ReturnedInstructedAmount must be present. (ChargesInformationAndReturnedInstructedAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesInformationAndReturnedInstructedAmountRule", "PaymentTransaction118: If ChargesInformation is present, then ReturnedInstructedAmount must be present. (ChargesInformationAndReturnedInstructedAmountRule).", property, expected);
+            if ((x?.ChargesInformation?.Skip(0).FirstOrDefault() is not null) && (x?.ChargesInformation?.Skip(0).FirstOrDefault()?.Amount is not null))
+            {
+                if (!(x?.ReturnedInstructedAmount is not null))
+                    Fail("ReturnedInstructedAmount", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

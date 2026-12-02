@@ -20,10 +20,13 @@ public partial class PositionSetMetrics11Validator : AbstractValidator<IPosition
 
         // ── OneElementPresentRule ── VolumeMetrics is present or CashReinvestmentRate is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.VolumeMetrics is not null) || (x?.CashReinvestmentRate is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("PositionSetMetrics11: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "PositionSetMetrics11: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.VolumeMetrics is not null) || (x?.CashReinvestmentRate is not null)))
+                Fail("VolumeMetrics", "one of these must hold: VolumeMetrics is present or CashReinvestmentRate is present");
+        });
 
         AddHandWrittenRules();
     }

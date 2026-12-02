@@ -23,17 +23,29 @@ public partial class InvestmentAccount42Validator : AbstractValidator<IInvestmen
 
         // ── AccountOrOwner1Rule ── if AccountIdentification is absent: OwnerIdentification is present
         // If AccountIdentification is not present, then OwnerIdentification must be present. Both AccountIdentification and OwnerIdentification may be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.AccountIdentification is not null)) || (x?.OwnerIdentification is not null))
-            .WithName("AccountOrOwner1Rule")
-            .WithMessage("InvestmentAccount42: If AccountIdentification is not present, then OwnerIdentification must be present. Both AccountIdentification and OwnerIdentification may be present. (AccountOrOwner1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountOrOwner1Rule", "InvestmentAccount42: If AccountIdentification is not present, then OwnerIdentification must be present. Both AccountIdentification and OwnerIdentification may be present. (AccountOrOwner1Rule).", property, expected);
+            if (!(x?.AccountIdentification is not null))
+            {
+                if (!(x?.OwnerIdentification is not null))
+                    Fail("OwnerIdentification", "must be present");
+            }
+        });
 
         // ── AccountOrOwner2Rule ── if OwnerIdentification is absent: AccountIdentification is present
         // If OwnerIdentification is not present, then AccountIdentification must be present. Both OwnerIdentification and AccountIdentification may be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.OwnerIdentification is not null)) || (x?.AccountIdentification is not null))
-            .WithName("AccountOrOwner2Rule")
-            .WithMessage("InvestmentAccount42: If OwnerIdentification is not present, then AccountIdentification must be present. Both OwnerIdentification and AccountIdentification may be present. (AccountOrOwner2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountOrOwner2Rule", "InvestmentAccount42: If OwnerIdentification is not present, then AccountIdentification must be present. Both OwnerIdentification and AccountIdentification may be present. (AccountOrOwner2Rule).", property, expected);
+            if (!(x?.OwnerIdentification is not null))
+            {
+                if (!(x?.AccountIdentification is not null))
+                    Fail("AccountIdentification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

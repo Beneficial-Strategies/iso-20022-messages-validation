@@ -20,10 +20,13 @@ public partial class ClearingPartyAndTime10Validator : AbstractValidator<ICleari
 
         // ── OneElementPresentRule ── CCP is present or ClearingDateTime is present or Reason is present
         // At least one of the 3 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.CCP is not null) || (x?.ClearingDateTime is not null) || (x?.Reason is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("ClearingPartyAndTime10: At least one of the 3 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "ClearingPartyAndTime10: At least one of the 3 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.CCP is not null) || (x?.ClearingDateTime is not null) || (x?.Reason is not null)))
+                Fail("CCP", "one of these must hold: CCP is present or ClearingDateTime is present or Reason is present");
+        });
 
         AddHandWrittenRules();
     }

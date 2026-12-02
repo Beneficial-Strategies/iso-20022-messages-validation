@@ -21,10 +21,13 @@ public partial class ExposureMetrics5Validator : AbstractValidator<IExposureMetr
 
         // ── OneElementPresentRule ── CashCollateralAmount is present or CollateralMarketValue is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.CashCollateralAmount is not null) || (x?.CollateralMarketValue is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("ExposureMetrics5: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "ExposureMetrics5: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.CashCollateralAmount is not null) || (x?.CollateralMarketValue is not null)))
+                Fail("CashCollateralAmount", "one of these must hold: CashCollateralAmount is present or CollateralMarketValue is present");
+        });
 
         AddHandWrittenRules();
     }

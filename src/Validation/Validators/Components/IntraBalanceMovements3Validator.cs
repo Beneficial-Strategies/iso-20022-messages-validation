@@ -30,10 +30,37 @@ public partial class IntraBalanceMovements3Validator : AbstractValidator<IIntraB
         // ── CashAccountRule ── if CashAccount is absent: Movement is present and Movement[*].CashAccount is present; and if CashAccount is present: Movement[*].CashAccount is absent
         // CashAccount must be present or Movement(*)/CashAccount must be present, but not both.
         // (the rule is read from the prose (translations/CashAccountRule.ec0da82d.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.CashAccount is not null)) || (((x?.Movement?.Any() ?? false)) && (((x?.Movement ?? []).All(i1 => i1?.CashAccount is not null)) && ((x?.Movement ?? []).Any(i2 => i2?.CashAccount is not null))))) && (!(x?.CashAccount is not null) || ((x?.Movement ?? []).All(i3 => !(i3?.CashAccount is not null)))))
-            .WithName("CashAccountRule")
-            .WithMessage("IntraBalanceMovements3: CashAccount must be present or Movement(*)/CashAccount must be present, but not both. (CashAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CashAccountRule", "IntraBalanceMovements3: CashAccount must be present or Movement(*)/CashAccount must be present, but not both. (CashAccountRule).", property, expected);
+            if (!(x?.CashAccount is not null))
+            {
+                if (!((x?.Movement?.Any() ?? false)))
+                    Fail("Movement", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Movement ?? [])
+                {
+                    found1++;
+                    if (!(i1?.CashAccount is not null))
+                        Fail("Movement[" + r2 + "].CashAccount", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Movement", "must have at least one occurrence with CashAccount");
+            }
+            if (x?.CashAccount is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Movement ?? [])
+                {
+                    if (!(!(i2?.CashAccount is not null)))
+                        Fail("Movement[" + r4 + "].CashAccount", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // CashAccountOwnerRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names Movement(*)/AccountOwner, but a Movement has CashAccountOwner and no AccountOwner: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   CashAccountOwner must be present or Movement(*)/AccountOwner must be present, but not both.
@@ -41,10 +68,37 @@ public partial class IntraBalanceMovements3Validator : AbstractValidator<IIntraB
         // ── StatusAndReasonRule ── if StatusAndReason is absent: Movement is present and Movement[*].StatusAndReason is present; and if StatusAndReason is present: Movement[*].StatusAndReason is absent
         // StatusAndReason must be present or Movement(*)/StatusAndReason must be present, but not both.
         // (the rule is read from the prose (translations/StatusAndReasonRule.48aa5bb1.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.StatusAndReason is not null)) || (((x?.Movement?.Any() ?? false)) && (((x?.Movement ?? []).All(i1 => i1?.StatusAndReason is not null)) && ((x?.Movement ?? []).Any(i2 => i2?.StatusAndReason is not null))))) && (!(x?.StatusAndReason is not null) || ((x?.Movement ?? []).All(i3 => !(i3?.StatusAndReason is not null)))))
-            .WithName("StatusAndReasonRule")
-            .WithMessage("IntraBalanceMovements3: StatusAndReason must be present or Movement(*)/StatusAndReason must be present, but not both. (StatusAndReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusAndReasonRule", "IntraBalanceMovements3: StatusAndReason must be present or Movement(*)/StatusAndReason must be present, but not both. (StatusAndReasonRule).", property, expected);
+            if (!(x?.StatusAndReason is not null))
+            {
+                if (!((x?.Movement?.Any() ?? false)))
+                    Fail("Movement", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Movement ?? [])
+                {
+                    found1++;
+                    if (!(i1?.StatusAndReason is not null))
+                        Fail("Movement[" + r2 + "].StatusAndReason", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Movement", "must have at least one occurrence with StatusAndReason");
+            }
+            if (x?.StatusAndReason is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Movement ?? [])
+                {
+                    if (!(!(i2?.StatusAndReason is not null)))
+                        Fail("Movement[" + r4 + "].StatusAndReason", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // CashAccountServicerRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names Movement(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   CashAccountServicer must be present or Movement(*)/AccountOwner must be present, but not both.

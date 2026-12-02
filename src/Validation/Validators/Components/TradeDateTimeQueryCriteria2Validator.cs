@@ -24,10 +24,13 @@ public partial class TradeDateTimeQueryCriteria2Validator : AbstractValidator<IT
 
         // ── OneElementPresentRule ── ReportingDateTime is present or ExecutionDateTime is present or MaturityDate is present or TerminationDate is present
         // At least one of the 4 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ReportingDateTime is not null) || (x?.ExecutionDateTime is not null) || (x?.MaturityDate is not null) || (x?.TerminationDate is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("TradeDateTimeQueryCriteria2: At least one of the 4 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "TradeDateTimeQueryCriteria2: At least one of the 4 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ReportingDateTime is not null) || (x?.ExecutionDateTime is not null) || (x?.MaturityDate is not null) || (x?.TerminationDate is not null)))
+                Fail("ReportingDateTime", "one of these must hold: ReportingDateTime is present or ExecutionDateTime is present or MaturityDate is present or TerminationDate is present");
+        });
 
         AddHandWrittenRules();
     }

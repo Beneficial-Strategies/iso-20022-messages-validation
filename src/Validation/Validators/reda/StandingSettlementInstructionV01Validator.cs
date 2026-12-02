@@ -48,10 +48,16 @@ public partial class StandingSettlementInstructionV01Validator : AbstractValidat
 
         // ── CashPartiesCurrencyPresenceRule ── if SettlementDetails.CashPartiesDetails is present: SettlementCurrency is present
         // If SettlementDetails/CashPartiesDetails is present then SettlementCurrency must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.SettlementDetails as BeneficialStrategies.Iso20022.Choices.SecuritiesOrCash1Choice.ICashPartiesDetails) is not null) || (x?.SettlementCurrency is not null))
-            .WithName("CashPartiesCurrencyPresenceRule")
-            .WithMessage("StandingSettlementInstructionV01: If SettlementDetails/CashPartiesDetails is present then SettlementCurrency must be present. (CashPartiesCurrencyPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CashPartiesCurrencyPresenceRule", "StandingSettlementInstructionV01: If SettlementDetails/CashPartiesDetails is present then SettlementCurrency must be present. (CashPartiesCurrencyPresenceRule).", property, expected);
+            if ((x?.SettlementDetails as BeneficialStrategies.Iso20022.Choices.SecuritiesOrCash1Choice.ICashPartiesDetails) is not null)
+            {
+                if (!(x?.SettlementCurrency is not null))
+                    Fail("SettlementCurrency", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -56,10 +56,29 @@ public partial class CorporateActionOption250Validator : AbstractValidator<ICorp
 
         // ── AdditionalTextRule ── if OptionType.Code is present and OptionType.Code equals Other: AdditionalInformation is present and AdditionalInformation.AdditionalText[*] is present and AdditionalInformation.AdditionalText[*].AdditionalInformation is present
         // If OptionType/Code is OTHR (Other), then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5).
-        RuleFor(x => x)
-            .Must(x => !(((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.Other)) || ((x?.AdditionalInformation is not null) && (((x?.AdditionalInformation?.AdditionalText ?? []).All(i1 => i1 is not null)) && ((x?.AdditionalInformation?.AdditionalText?.Any() ?? false))) && (((x?.AdditionalInformation?.AdditionalText ?? []).All(i2 => i2?.AdditionalInformation is not null)) && ((x?.AdditionalInformation?.AdditionalText ?? []).Any(i3 => i3?.AdditionalInformation is not null)))))
-            .WithName("AdditionalTextRule")
-            .WithMessage("CorporateActionOption250: If OptionType/Code is OTHR (Other), then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5). (AdditionalTextRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdditionalTextRule", "CorporateActionOption250: If OptionType/Code is OTHR (Other), then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5). (AdditionalTextRule).", property, expected);
+            if (((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.Other))
+            {
+                if (!(x?.AdditionalInformation is not null))
+                    Fail("AdditionalInformation", "must be present");
+                if (!(((x?.AdditionalInformation?.AdditionalText ?? []).All(i1 => i1 is not null)) && ((x?.AdditionalInformation?.AdditionalText?.Any() ?? false))))
+                    Fail("AdditionalInformation.AdditionalText[*]", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i2 in x?.AdditionalInformation?.AdditionalText ?? [])
+                {
+                    found1++;
+                    if (!(i2?.AdditionalInformation is not null))
+                        Fail("AdditionalInformation.AdditionalText[" + r2 + "].AdditionalInformation", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("AdditionalInformation.AdditionalText", "must have at least one occurrence with AdditionalInformation");
+            }
+        });
 
         // OptionNumberGuideline: a guideline of the specification, not a rule to check:
         //   For differentiation between options, it is recommended to use the OptionNumber rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code.
@@ -67,20 +86,36 @@ public partial class CorporateActionOption250Validator : AbstractValidator<ICorp
         // ── RevocabilityPeriodRule ── if WithdrawalAllowedIndicator equals true: PeriodDetails.RevocabilityPeriod is present
         // If WithdrawalAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the withdrawal of instruction is allowed.
         // (the rule is read from the prose (translations/RevocabilityPeriodRule.2ffc6f8a.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true")) || (x?.PeriodDetails?.RevocabilityPeriod is not null))
-            .WithName("RevocabilityPeriodRule")
-            .WithMessage("CorporateActionOption250: If WithdrawalAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the withdrawal of instruction is allowed. (RevocabilityPeriodRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RevocabilityPeriodRule", "CorporateActionOption250: If WithdrawalAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the withdrawal of instruction is allowed. (RevocabilityPeriodRule).", property, expected);
+            if (RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true"))
+            {
+                if (!(x?.PeriodDetails?.RevocabilityPeriod is not null))
+                    Fail("PeriodDetails.RevocabilityPeriod", "must be present");
+            }
+        });
 
         // OptionTypeUnknownProceedsUsageRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: the code PRUN should be kept throughout the life cycle of the event; the other messages of the event are not in this message's data (a rule about other messages)
         //   When used, the corporate action option type code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event.
 
         // ── InstructCashAmountRule ── if OptionFeatures[*].Code differs from InstructCashAmount: PriceDetails.MaximumCashToInstruct is absent and PriceDetails.MinimumCashToInstruct is absent and PriceDetails.MinimumMultipleCashToInstruct is absent
         // If OptionFeatures/Code QCAS (InstructCashAmount) is not present, then any message elements in the list (PriceDetails/MaximumCashToInstruct, PriceDetails/MinimumCashToInstruct, PriceDetails/MinimumMutipleCashToInstruct) must not be present. (MT564 NVR C20).
-        RuleFor(x => x)
-            .Must(x => !((x?.OptionFeatures ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OptionFeaturesFormat32Choice.ICode)?.Value != OptionFeatures15Code.InstructCashAmount)) || ((!(x?.PriceDetails?.MaximumCashToInstruct is not null)) && (!(x?.PriceDetails?.MinimumCashToInstruct is not null)) && (!(x?.PriceDetails?.MinimumMultipleCashToInstruct is not null))))
-            .WithName("InstructCashAmountRule")
-            .WithMessage("CorporateActionOption250: If OptionFeatures/Code QCAS (InstructCashAmount) is not present, then any message elements in the list (PriceDetails/MaximumCashToInstruct, PriceDetails/MinimumCashToInstruct, PriceDetails/MinimumMutipleCashToInstruct) must not be present. (MT564 NVR C20). (InstructCashAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructCashAmountRule", "CorporateActionOption250: If OptionFeatures/Code QCAS (InstructCashAmount) is not present, then any message elements in the list (PriceDetails/MaximumCashToInstruct, PriceDetails/MinimumCashToInstruct, PriceDetails/MinimumMutipleCashToInstruct) must not be present. (MT564 NVR C20). (InstructCashAmountRule).", property, expected);
+            if ((x?.OptionFeatures ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OptionFeaturesFormat32Choice.ICode)?.Value != OptionFeatures15Code.InstructCashAmount))
+            {
+                if (!(!(x?.PriceDetails?.MaximumCashToInstruct is not null)))
+                    Fail("PriceDetails.MaximumCashToInstruct", "must not be present");
+                if (!(!(x?.PriceDetails?.MinimumCashToInstruct is not null)))
+                    Fail("PriceDetails.MinimumCashToInstruct", "must not be present");
+                if (!(!(x?.PriceDetails?.MinimumMultipleCashToInstruct is not null)))
+                    Fail("PriceDetails.MinimumMultipleCashToInstruct", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

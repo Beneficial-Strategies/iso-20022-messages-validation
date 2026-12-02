@@ -69,24 +69,42 @@ public partial class CreditTransferTransaction55Validator : AbstractValidator<IC
 
         // ── IntermediaryAgent2Rule ── if IntermediaryAgent2 is present: IntermediaryAgent1 is present
         // If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.IntermediaryAgent2 is not null) || (x?.IntermediaryAgent1 is not null))
-            .WithName("IntermediaryAgent2Rule")
-            .WithMessage("CreditTransferTransaction55: If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present. (IntermediaryAgent2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgent2Rule", "CreditTransferTransaction55: If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present. (IntermediaryAgent2Rule).", property, expected);
+            if (x?.IntermediaryAgent2 is not null)
+            {
+                if (!(x?.IntermediaryAgent1 is not null))
+                    Fail("IntermediaryAgent1", "must be present");
+            }
+        });
 
         // ── IntermediaryAgent3Rule ── if IntermediaryAgent3 is present: IntermediaryAgent2 is present
         // If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.IntermediaryAgent3 is not null) || (x?.IntermediaryAgent2 is not null))
-            .WithName("IntermediaryAgent3Rule")
-            .WithMessage("CreditTransferTransaction55: If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present. (IntermediaryAgent3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgent3Rule", "CreditTransferTransaction55: If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present. (IntermediaryAgent3Rule).", property, expected);
+            if (x?.IntermediaryAgent3 is not null)
+            {
+                if (!(x?.IntermediaryAgent2 is not null))
+                    Fail("IntermediaryAgent2", "must be present");
+            }
+        });
 
         // ── InstructionForCreditorAgentRule ── if InstructionForCreditorAgent[*].Code is in ValidationRulePayCreditorByCheque1Code: CreditorAccount is absent
         // If InstructionForCreditorAgent/Code contains CHQB (PayCreditorByCheque), then CreditorAccount is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.InstructionForCreditorAgent ?? []).All(i1 => RuleOps.InList(i1?.Code, CodeLists.ValidationRulePayCreditorByCheque1Code))) || (!(x?.CreditorAccount is not null)))
-            .WithName("InstructionForCreditorAgentRule")
-            .WithMessage("CreditTransferTransaction55: If InstructionForCreditorAgent/Code contains CHQB (PayCreditorByCheque), then CreditorAccount is not allowed. (InstructionForCreditorAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructionForCreditorAgentRule", "CreditTransferTransaction55: If InstructionForCreditorAgent/Code contains CHQB (PayCreditorByCheque), then CreditorAccount is not allowed. (InstructionForCreditorAgentRule).", property, expected);
+            if ((x?.InstructionForCreditorAgent ?? []).All(i1 => RuleOps.InList(i1?.Code, CodeLists.ValidationRulePayCreditorByCheque1Code)))
+            {
+                if (!(!(x?.CreditorAccount is not null)))
+                    Fail("CreditorAccount", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

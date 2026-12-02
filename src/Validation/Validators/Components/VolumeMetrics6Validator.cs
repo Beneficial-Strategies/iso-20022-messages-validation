@@ -21,10 +21,13 @@ public partial class VolumeMetrics6Validator : AbstractValidator<IVolumeMetrics6
 
         // ── OneElementPresentRule ── Positive is present or Negative is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Positive is not null) || (x?.Negative is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("VolumeMetrics6: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "VolumeMetrics6: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Positive is not null) || (x?.Negative is not null)))
+                Fail("Positive", "one of these must hold: Positive is present or Negative is present");
+        });
 
         AddHandWrittenRules();
     }

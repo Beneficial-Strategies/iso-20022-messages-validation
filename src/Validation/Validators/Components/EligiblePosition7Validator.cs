@@ -34,7 +34,7 @@ public partial class EligiblePosition7Validator : AbstractValidator<IEligiblePos
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var extra in RuleOps.Surplus((x?.HoldingBalance ?? []).Select((i2, n) => ("HoldingBalance[" + n + "].BalanceType", (object?)((i2?.BalanceType == SecuritiesEntryType2Code.Eligible) ? "yes" : null), n))))
-                ctx.AddFailure(new ValidationFailure(extra.Property, "EligiblePosition7: In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible). (HoldingBalanceTypeRule). " + extra.Property + ": more than one occurrence; the first is " + extra.First + ".") { ErrorCode = "HoldingBalanceTypeRule" });
+                ctx.Report("HoldingBalanceTypeRule", "EligiblePosition7: In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible). (HoldingBalanceTypeRule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 
         AddHandWrittenRules();

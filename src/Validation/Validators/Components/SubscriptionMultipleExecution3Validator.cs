@@ -32,10 +32,16 @@ public partial class SubscriptionMultipleExecution3Validator : AbstractValidator
         // ── BulkCashSettlementDetails2Rule ── if IndividualExecutionDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.
         // (the rule is read from the prose (translations/BulkCashSettlementDetails2Rule.8419dae1.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null)) || (!(x?.BulkCashSettlementDetails is not null)))
-            .WithName("BulkCashSettlementDetails2Rule")
-            .WithMessage("SubscriptionMultipleExecution3: Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BulkCashSettlementDetails2Rule", "SubscriptionMultipleExecution3: Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails2Rule).", property, expected);
+            if ((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
+            {
+                if (!(!(x?.BulkCashSettlementDetails is not null)))
+                    Fail("BulkCashSettlementDetails", "must not be present");
+            }
+        });
 
         // SettlementCurrency4Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed
         //   If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails.
@@ -43,18 +49,61 @@ public partial class SubscriptionMultipleExecution3Validator : AbstractValidator
         // ── CashSettlementDateRule ── if CashSettlementDate is absent: IndividualExecutionDetails is present and IndividualExecutionDetails[*].CashSettlementDate is present; and if CashSettlementDate is present: IndividualExecutionDetails[*].CashSettlementDate is absent
         // Either CashSettlementDate is present or all occurrences of IndividualExecutionDetails/CashSettlementDate are present, but not both.
         // (the rule is read from the prose (translations/CashSettlementDateRule.5864d0d1.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.CashSettlementDate is not null)) || (((x?.IndividualExecutionDetails?.Any() ?? false)) && (((x?.IndividualExecutionDetails ?? []).All(i1 => i1?.CashSettlementDate is not null)) && ((x?.IndividualExecutionDetails ?? []).Any(i2 => i2?.CashSettlementDate is not null))))) && (!(x?.CashSettlementDate is not null) || ((x?.IndividualExecutionDetails ?? []).All(i3 => !(i3?.CashSettlementDate is not null)))))
-            .WithName("CashSettlementDateRule")
-            .WithMessage("SubscriptionMultipleExecution3: Either CashSettlementDate is present or all occurrences of IndividualExecutionDetails/CashSettlementDate are present, but not both. (CashSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CashSettlementDateRule", "SubscriptionMultipleExecution3: Either CashSettlementDate is present or all occurrences of IndividualExecutionDetails/CashSettlementDate are present, but not both. (CashSettlementDateRule).", property, expected);
+            if (!(x?.CashSettlementDate is not null))
+            {
+                if (!((x?.IndividualExecutionDetails?.Any() ?? false)))
+                    Fail("IndividualExecutionDetails", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.IndividualExecutionDetails ?? [])
+                {
+                    found1++;
+                    if (!(i1?.CashSettlementDate is not null))
+                        Fail("IndividualExecutionDetails[" + r2 + "].CashSettlementDate", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("IndividualExecutionDetails", "must have at least one occurrence with CashSettlementDate");
+            }
+            if (x?.CashSettlementDate is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.IndividualExecutionDetails ?? [])
+                {
+                    if (!(!(i2?.CashSettlementDate is not null)))
+                        Fail("IndividualExecutionDetails[" + r4 + "].CashSettlementDate", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // ── OrderOriginatorEligibility3Rule ── if InvestmentAccountDetails.OrderOriginatorEligibility is present: IndividualExecutionDetails[*].RelatedPartyDetails[*].OrderOriginatorEligibility is absent
         // Either InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of IndividualExecutionDetails/RelatedPartiesDetails/OrderOriginatorEligibility) may be present, but not both.
         // (the rule is read from the prose (translations/OrderOriginatorEligibility3Rule.db093af5.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null) || ((x?.IndividualExecutionDetails ?? []).All(i1 => (i1?.RelatedPartyDetails ?? []).All(i2 => !(i2?.OrderOriginatorEligibility is not null)))))
-            .WithName("OrderOriginatorEligibility3Rule")
-            .WithMessage("SubscriptionMultipleExecution3: Either InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of IndividualExecutionDetails/RelatedPartiesDetails/OrderOriginatorEligibility) may be present, but not both. (OrderOriginatorEligibility3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OrderOriginatorEligibility3Rule", "SubscriptionMultipleExecution3: Either InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of IndividualExecutionDetails/RelatedPartiesDetails/OrderOriginatorEligibility) may be present, but not both. (OrderOriginatorEligibility3Rule).", property, expected);
+            if (x?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.IndividualExecutionDetails ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i2 in i1?.RelatedPartyDetails ?? [])
+                    {
+                        if (!(!(i2?.OrderOriginatorEligibility is not null)))
+                            Fail("IndividualExecutionDetails[" + r2 + "].RelatedPartyDetails[" + r3 + "].OrderOriginatorEligibility", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

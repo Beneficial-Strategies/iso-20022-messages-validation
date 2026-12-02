@@ -25,10 +25,18 @@ public partial class Cheque16Validator : AbstractValidator<ICheque16>
 
         // ── ChequeMaturityDateRule ── if ChequeMaturityDate is present: ChequeType is present and ChequeType is in ChequeType3Code
         // If ChequeMaturityDate is present, then ChequeType must be present and equal to DRFT or ELDR.
-        RuleFor(x => x)
-            .Must(x => !(x?.ChequeMaturityDate is not null) || ((x?.ChequeType is not null) && (RuleOps.InList(x?.ChequeType, CodeLists.ChequeType3Code))))
-            .WithName("ChequeMaturityDateRule")
-            .WithMessage("Cheque16: If ChequeMaturityDate is present, then ChequeType must be present and equal to DRFT or ELDR. (ChequeMaturityDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChequeMaturityDateRule", "Cheque16: If ChequeMaturityDate is present, then ChequeType must be present and equal to DRFT or ELDR. (ChequeMaturityDateRule).", property, expected);
+            if (x?.ChequeMaturityDate is not null)
+            {
+                if (!(x?.ChequeType is not null))
+                    Fail("ChequeType", "must be present");
+                if (!(RuleOps.InList(x?.ChequeType, CodeLists.ChequeType3Code)))
+                    Fail("ChequeType", "must be one of ChequeType3Code");
+            }
+        });
 
         AddHandWrittenRules();
     }

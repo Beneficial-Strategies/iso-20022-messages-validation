@@ -23,24 +23,42 @@ public partial class CollateralParties9Validator : AbstractValidator<ICollateral
 
         // ── PartyAPresenceRule ── if PartyA is absent: ClientPartyA is present or TripartyAgent is present
         // If party A is absent then client of party A or triparty agent must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.PartyA is not null)) || ((x?.ClientPartyA is not null) || (x?.TripartyAgent is not null)))
-            .WithName("PartyAPresenceRule")
-            .WithMessage("CollateralParties9: If party A is absent then client of party A or triparty agent must be present. (PartyAPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PartyAPresenceRule", "CollateralParties9: If party A is absent then client of party A or triparty agent must be present. (PartyAPresenceRule).", property, expected);
+            if (!(x?.PartyA is not null))
+            {
+                if (!((x?.ClientPartyA is not null) || (x?.TripartyAgent is not null)))
+                    Fail("ClientPartyA", "one of these must hold: ClientPartyA is present or TripartyAgent is present");
+            }
+        });
 
         // ── ClientOfPartAPresenceRule ── if ClientPartyA is absent: PartyA is present or TripartyAgent is present
         // If client of party A is absent then party A or triparty agent must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.ClientPartyA is not null)) || ((x?.PartyA is not null) || (x?.TripartyAgent is not null)))
-            .WithName("ClientOfPartAPresenceRule")
-            .WithMessage("CollateralParties9: If client of party A is absent then party A or triparty agent must be present. (ClientOfPartAPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ClientOfPartAPresenceRule", "CollateralParties9: If client of party A is absent then party A or triparty agent must be present. (ClientOfPartAPresenceRule).", property, expected);
+            if (!(x?.ClientPartyA is not null))
+            {
+                if (!((x?.PartyA is not null) || (x?.TripartyAgent is not null)))
+                    Fail("PartyA", "one of these must hold: PartyA is present or TripartyAgent is present");
+            }
+        });
 
         // ── TripartyAgentPresenceRule ── if TripartyAgent is absent: PartyA is present or ClientPartyA is present
         // If triparty agent is absent then party A or client of party A must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.TripartyAgent is not null)) || ((x?.PartyA is not null) || (x?.ClientPartyA is not null)))
-            .WithName("TripartyAgentPresenceRule")
-            .WithMessage("CollateralParties9: If triparty agent is absent then party A or client of party A must be present. (TripartyAgentPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TripartyAgentPresenceRule", "CollateralParties9: If triparty agent is absent then party A or client of party A must be present. (TripartyAgentPresenceRule).", property, expected);
+            if (!(x?.TripartyAgent is not null))
+            {
+                if (!((x?.PartyA is not null) || (x?.ClientPartyA is not null)))
+                    Fail("PartyA", "one of these must hold: PartyA is present or ClientPartyA is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

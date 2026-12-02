@@ -27,24 +27,39 @@ public partial class PartyIdentificationAndAccount197Validator : AbstractValidat
         // ── IdentificationNationalityOfInvestorRule ── Identification is present or Nationality is present
         // Identification and/or Nationality must be present.
         // (the rule is read from the prose (translations/IdentificationNationalityOfInvestorRule.631f394a.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Identification is not null) || (x?.Nationality is not null))
-            .WithName("IdentificationNationalityOfInvestorRule")
-            .WithMessage("PartyIdentificationAndAccount197: Identification and/or Nationality must be present. (IdentificationNationalityOfInvestorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IdentificationNationalityOfInvestorRule", "PartyIdentificationAndAccount197: Identification and/or Nationality must be present. (IdentificationNationalityOfInvestorRule).", property, expected);
+            if (!((x?.Identification is not null) || (x?.Nationality is not null)))
+                Fail("Identification", "one of these must hold: Identification is present or Nationality is present");
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress1Rule ── if SafekeepingAccount is present: BlockChainAddressOrWallet is absent
         // If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.SafekeepingAccount is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress1Rule")
-            .WithMessage("PartyIdentificationAndAccount197: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress1Rule", "PartyIdentificationAndAccount197: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).", property, expected);
+            if (x?.SafekeepingAccount is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: SafekeepingAccount is absent
         // If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.SafekeepingAccount is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress2Rule")
-            .WithMessage("PartyIdentificationAndAccount197: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress2Rule", "PartyIdentificationAndAccount197: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.SafekeepingAccount is not null)))
+                    Fail("SafekeepingAccount", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -26,10 +26,16 @@ public partial class SubAccountIdentification1Validator : AbstractValidator<ISub
         // ── BalanceForSubAccountRule ── if ActivityIndicator equals true: BalanceForSubAccount is present
         // If SubAccountIdentification/ActivityIndicator is "true" or "1" (Yes), then SubAccountIdentification/ BalanceForSubAccount must be present.
         // (the rule is read from the prose (translations/BalanceForSubAccountRule.c4750d5b.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ActivityIndicator, "true")) || ((x?.BalanceForSubAccount?.Any() ?? false)))
-            .WithName("BalanceForSubAccountRule")
-            .WithMessage("SubAccountIdentification1: If SubAccountIdentification/ActivityIndicator is \"true\" or \"1\" (Yes), then SubAccountIdentification/ BalanceForSubAccount must be present. (BalanceForSubAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceForSubAccountRule", "SubAccountIdentification1: If SubAccountIdentification/ActivityIndicator is \"true\" or \"1\" (Yes), then SubAccountIdentification/ BalanceForSubAccount must be present. (BalanceForSubAccountRule).", property, expected);
+            if (RuleOps.IsText(x?.ActivityIndicator, "true"))
+            {
+                if (!((x?.BalanceForSubAccount?.Any() ?? false)))
+                    Fail("BalanceForSubAccount", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

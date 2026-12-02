@@ -21,10 +21,13 @@ public partial class OrderWaiver1Validator : AbstractValidator<IOrderWaiver1>
         // ── WaiverElementRule ── OrderWaiverReason is present or InformationValue is present
         // Either OrderWaiverReason or InformationValue must be present. Both may be present.
         // (the rule is read from the prose (translations/WaiverElementRule.07f40ccf.json))
-        RuleFor(x => x)
-            .Must(x => ((x?.OrderWaiverReason?.Any() ?? false)) || (x?.InformationValue is not null))
-            .WithName("WaiverElementRule")
-            .WithMessage("OrderWaiver1: Either OrderWaiverReason or InformationValue must be present. Both may be present. (WaiverElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("WaiverElementRule", "OrderWaiver1: Either OrderWaiverReason or InformationValue must be present. Both may be present. (WaiverElementRule).", property, expected);
+            if (!(((x?.OrderWaiverReason?.Any() ?? false)) || (x?.InformationValue is not null)))
+                Fail("OrderWaiverReason", "one of these must hold: OrderWaiverReason is present or InformationValue is present");
+        });
 
         AddHandWrittenRules();
     }

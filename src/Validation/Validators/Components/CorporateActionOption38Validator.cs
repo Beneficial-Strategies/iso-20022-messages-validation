@@ -45,10 +45,18 @@ public partial class CorporateActionOption38Validator : AbstractValidator<ICorpo
 
         // ── InstructionAdditionalInformationRule ── if OptionType.Code is present and OptionType.Code equals SplitInstruction: AdditionalInformation is present and AdditionalInformation.InstructionAdditionalInformation[1] is present
         // If OptionType/Code is SPLI, then at least one occurrence of AdditionalInformation/InstructionAdditionalInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !(((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption12Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption12Choice.ICode)?.Value == CorporateActionOption9Code.SplitInstruction)) || ((x?.AdditionalInformation is not null) && ((x?.AdditionalInformation?.InstructionAdditionalInformation?.Skip(0).Any() ?? false))))
-            .WithName("InstructionAdditionalInformationRule")
-            .WithMessage("CorporateActionOption38: If OptionType/Code is SPLI, then at least one occurrence of AdditionalInformation/InstructionAdditionalInformation must be present. (InstructionAdditionalInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructionAdditionalInformationRule", "CorporateActionOption38: If OptionType/Code is SPLI, then at least one occurrence of AdditionalInformation/InstructionAdditionalInformation must be present. (InstructionAdditionalInformationRule).", property, expected);
+            if (((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption12Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption12Choice.ICode)?.Value == CorporateActionOption9Code.SplitInstruction))
+            {
+                if (!(x?.AdditionalInformation is not null))
+                    Fail("AdditionalInformation", "must be present");
+                if (!((x?.AdditionalInformation?.InstructionAdditionalInformation?.Skip(0).Any() ?? false)))
+                    Fail("AdditionalInformation.InstructionAdditionalInformation[0]", "must be present");
+            }
+        });
 
         // OptionNumber1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the OptionNumber is different for each option), but the reading vocabulary has no uniqueness over the occurrences of a collection, and the type here is one option, the options being in its parent: a follow-up of the area work.
         //   For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType eg, in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.

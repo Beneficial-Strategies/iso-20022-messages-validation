@@ -45,18 +45,40 @@ public partial class LineItem13Validator : AbstractValidator<ILineItem13>
         // ── RoutingSummaryRule ── if RoutingSummary is present: LineItemDetails[*].RoutingSummary is absent
         // If RoutingSummary is present, then RoutingSummary is not allowed within each occurrence of LineItemDetails. If RoutingSummary is not present, then RoutingSummary is allowed within each occurrence of LineItemDetails.
         // (the rule is read from the prose (translations/RoutingSummaryRule.cc117ad7.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.RoutingSummary is not null) || ((x?.LineItemDetails ?? []).All(i1 => !(i1?.RoutingSummary is not null))))
-            .WithName("RoutingSummaryRule")
-            .WithMessage("LineItem13: If RoutingSummary is present, then RoutingSummary is not allowed within each occurrence of LineItemDetails. If RoutingSummary is not present, then RoutingSummary is allowed within each occurrence of LineItemDetails. (RoutingSummaryRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RoutingSummaryRule", "LineItem13: If RoutingSummary is present, then RoutingSummary is not allowed within each occurrence of LineItemDetails. If RoutingSummary is not present, then RoutingSummary is allowed within each occurrence of LineItemDetails. (RoutingSummaryRule).", property, expected);
+            if (x?.RoutingSummary is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.LineItemDetails ?? [])
+                {
+                    if (!(!(i1?.RoutingSummary is not null)))
+                        Fail("LineItemDetails[" + r2 + "].RoutingSummary", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── IncotermsRule ── if Incoterms is present: LineItemDetails[*].Incoterms is absent
         // If Incoterms is present, then Incoterms is not allowed within each occurrence of LineItemDetails. If Incoterms is not present, then Incoterms is allowed within each occurrence of LineItemDetails.
         // (the rule is read from the prose (translations/IncotermsRule.d67d3015.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Incoterms is not null) || ((x?.LineItemDetails ?? []).All(i1 => !(i1?.Incoterms is not null))))
-            .WithName("IncotermsRule")
-            .WithMessage("LineItem13: If Incoterms is present, then Incoterms is not allowed within each occurrence of LineItemDetails. If Incoterms is not present, then Incoterms is allowed within each occurrence of LineItemDetails. (IncotermsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IncotermsRule", "LineItem13: If Incoterms is present, then Incoterms is not allowed within each occurrence of LineItemDetails. If Incoterms is not present, then Incoterms is allowed within each occurrence of LineItemDetails. (IncotermsRule).", property, expected);
+            if (x?.Incoterms is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.LineItemDetails ?? [])
+                {
+                    if (!(!(i1?.Incoterms is not null)))
+                        Fail("LineItemDetails[" + r2 + "].Incoterms", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // AdjustmentFreightChargesAndTaxRule: a known issue (docs/KnownRuleChallenges.md), not checked: ambiguous: without 'only' the text does not forbid both levels, and read literally it would make adjustments, freight charges or taxes mandatory on every message; the sibling text of the same rule on other types (AdjustmentFreightChargesAndTaxRule.6cbfb6ea) says 'only'. No meaning is guessed
         //   Adjustments, freight charges and taxes must be entered at this level, or adjustments, freight charges and taxes must be entered at line item level.

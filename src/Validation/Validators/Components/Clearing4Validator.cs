@@ -22,10 +22,16 @@ public partial class Clearing4Validator : AbstractValidator<IClearing4>
 
         // ── NonGuaranteedTradePresenceRule ── if GuaranteedTrade equals false and GuaranteedTrade is present: NonGuaranteedTrade is present
         // If GuaranteedTrade Indicator is No then NonGuaranteed trade details must be present.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.GuaranteedTrade, "false")) && (x?.GuaranteedTrade is not null)) || (x?.NonGuaranteedTrade is not null))
-            .WithName("NonGuaranteedTradePresenceRule")
-            .WithMessage("Clearing4: If GuaranteedTrade Indicator is No then NonGuaranteed trade details must be present. (NonGuaranteedTradePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NonGuaranteedTradePresenceRule", "Clearing4: If GuaranteedTrade Indicator is No then NonGuaranteed trade details must be present. (NonGuaranteedTradePresenceRule).", property, expected);
+            if ((RuleOps.IsText(x?.GuaranteedTrade, "false")) && (x?.GuaranteedTrade is not null))
+            {
+                if (!(x?.NonGuaranteedTrade is not null))
+                    Fail("NonGuaranteedTrade", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

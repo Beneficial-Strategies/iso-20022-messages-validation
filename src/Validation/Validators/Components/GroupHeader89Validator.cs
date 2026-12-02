@@ -31,20 +31,32 @@ public partial class GroupHeader89Validator : AbstractValidator<IGroupHeader89>
 
         // ── ControlSumAndGroupReversalRule ── if GroupReversal is present and GroupReversal equals true: ControlSum is absent
         // If GroupReversal is true, then ControlSum is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupReversal, "true"))) || (!(x?.ControlSum is not null)))
-            .WithName("ControlSumAndGroupReversalRule")
-            .WithMessage("GroupHeader89: If GroupReversal is true, then ControlSum is not allowed. (ControlSumAndGroupReversalRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ControlSumAndGroupReversalRule", "GroupHeader89: If GroupReversal is true, then ControlSum is not allowed. (ControlSumAndGroupReversalRule).", property, expected);
+            if ((x?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupReversal, "true")))
+            {
+                if (!(!(x?.ControlSum is not null)))
+                    Fail("ControlSum", "must not be present");
+            }
+        });
 
         // GroupReversalAndNumberOfTransactionsGuideline: a guideline of the specification, not a rule to check:
         //   If GroupReversal is true, then NumberOfTransactions equals the number of transactions in the original message.
 
         // ── TotalInterbankSettlementAmountAndDateRule ── if TotalReversedInterbankSettlementAmount is present: InterbankSettlementDate is present
         // If TotalReversedInterbankSettlementAmount is present, then InterbankSettlementDate must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.TotalReversedInterbankSettlementAmount is not null) || (x?.InterbankSettlementDate is not null))
-            .WithName("TotalInterbankSettlementAmountAndDateRule")
-            .WithMessage("GroupHeader89: If TotalReversedInterbankSettlementAmount is present, then InterbankSettlementDate must be present. (TotalInterbankSettlementAmountAndDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalInterbankSettlementAmountAndDateRule", "GroupHeader89: If TotalReversedInterbankSettlementAmount is present, then InterbankSettlementDate must be present. (TotalInterbankSettlementAmountAndDateRule).", property, expected);
+            if (x?.TotalReversedInterbankSettlementAmount is not null)
+            {
+                if (!(x?.InterbankSettlementDate is not null))
+                    Fail("InterbankSettlementDate", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

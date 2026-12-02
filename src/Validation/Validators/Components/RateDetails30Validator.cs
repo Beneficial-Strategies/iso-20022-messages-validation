@@ -43,7 +43,7 @@ public partial class RateDetails30Validator : AbstractValidator<IRateDetails30>
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var repeat in RuleOps.Repeated((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat24Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType49Choice.ICode) }.FirstOrDefault())))))
-                ctx.AddFailure(new ValidationFailure(repeat.Property, "RateDetails30: If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C4 ). (GrossDividendRate2Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "GrossDividendRate2Rule" });
+                ctx.Report("GrossDividendRate2Rule", "RateDetails30: If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C4 ). (GrossDividendRate2Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
         // ── NetDividendRate1Rule ── NetDividendRate[*].RateTypeAndAmountAndRateStatus.RateType.Code are all different
@@ -52,7 +52,7 @@ public partial class RateDetails30Validator : AbstractValidator<IRateDetails30>
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var repeat in RuleOps.Repeated((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat26Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType50Choice.ICode) }.FirstOrDefault())))))
-                ctx.AddFailure(new ValidationFailure(repeat.Property, "RateDetails30: If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 566 NVR C4 ). (NetDividendRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "NetDividendRate1Rule" });
+                ctx.Report("NetDividendRate1Rule", "RateDetails30: If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 566 NVR C4 ). (NetDividendRate1Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
         // ── TaxCreditRate1Rule ── TaxCreditRate[*].RateTypeAndAmountAndRateStatus.RateType.Code are all different
@@ -61,7 +61,7 @@ public partial class RateDetails30Validator : AbstractValidator<IRateDetails30>
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var repeat in RuleOps.Repeated((x?.TaxCreditRate ?? []).Select((i4, n) => ("TaxCreditRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat9Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType48Choice.ICode) }.FirstOrDefault())))))
-                ctx.AddFailure(new ValidationFailure(repeat.Property, "RateDetails30: If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C4 ). (TaxCreditRate1Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "TaxCreditRate1Rule" });
+                ctx.Report("TaxCreditRate1Rule", "RateDetails30: If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C4 ). (TaxCreditRate1Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
         // GrossDividendRate3Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
@@ -76,15 +76,21 @@ public partial class RateDetails30Validator : AbstractValidator<IRateDetails30>
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var extra in RuleOps.Surplus((x?.TaxCreditRate ?? []).Select((i3, n) => ("TaxCreditRate[" + n + "].Rate", (object?)(new object?[] { (i3 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat9Choice.IRate) }.FirstOrDefault()), n)).Concat((x?.TaxCreditRate ?? []).Select((i4, n) => ("TaxCreditRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat9Choice.IAmount) }.FirstOrDefault()), n)))))
-                ctx.AddFailure(new ValidationFailure(extra.Property, "RateDetails30: Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount may be present, both elements may not be present together. (MT 566 NVR C3). (TaxCreditRate2Rule). " + extra.Property + ": more than one occurrence; the first is " + extra.First + ".") { ErrorCode = "TaxCreditRate2Rule" });
+                ctx.Report("TaxCreditRate2Rule", "RateDetails30: Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount may be present, both elements may not be present together. (MT 566 NVR C3). (TaxCreditRate2Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 
         // ── SecondLevelTax1Rule ── if SecondLevelTax[*] is present: WithholdingTaxRate[*] is present
         // If at least one occurrence of SecondLevelTax is present, then at least one occurrence of WithholdingTaxRate must be present. (MT 566 NVR C8).
-        RuleFor(x => x)
-            .Must(x => !(((x?.SecondLevelTax ?? []).All(i2 => i2 is not null)) && ((x?.SecondLevelTax?.Any() ?? false))) || (((x?.WithholdingTaxRate ?? []).All(i1 => i1 is not null)) && ((x?.WithholdingTaxRate?.Any() ?? false))))
-            .WithName("SecondLevelTax1Rule")
-            .WithMessage("RateDetails30: If at least one occurrence of SecondLevelTax is present, then at least one occurrence of WithholdingTaxRate must be present. (MT 566 NVR C8). (SecondLevelTax1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SecondLevelTax1Rule", "RateDetails30: If at least one occurrence of SecondLevelTax is present, then at least one occurrence of WithholdingTaxRate must be present. (MT 566 NVR C8). (SecondLevelTax1Rule).", property, expected);
+            if (((x?.SecondLevelTax ?? []).All(i1 => i1 is not null)) && ((x?.SecondLevelTax?.Any() ?? false)))
+            {
+                if (!(((x?.WithholdingTaxRate ?? []).All(i2 => i2 is not null)) && ((x?.WithholdingTaxRate?.Any() ?? false))))
+                    Fail("WithholdingTaxRate[*]", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

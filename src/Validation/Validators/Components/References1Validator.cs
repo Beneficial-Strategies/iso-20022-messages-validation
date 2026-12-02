@@ -16,45 +16,81 @@ public partial class References1Validator : AbstractValidator<IReferences1>
     {
         // ── ReferencePresence1Rule ── if PoolIdentification is absent and CommonIdentification is absent and AccountOwnerTransactionIdentification is absent and MarketInfrastructureTransactionIdentification is absent and TradeIdentification is absent: AccountServicerTransactionIdentification is present
         // If used, then at least one reference must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.PoolIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.TradeIdentification is not null))) || (x?.AccountServicerTransactionIdentification is not null))
-            .WithName("ReferencePresence1Rule")
-            .WithMessage("References1: If used, then at least one reference must be present. (ReferencePresence1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReferencePresence1Rule", "References1: If used, then at least one reference must be present. (ReferencePresence1Rule).", property, expected);
+            if ((!(x?.PoolIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.TradeIdentification is not null)))
+            {
+                if (!(x?.AccountServicerTransactionIdentification is not null))
+                    Fail("AccountServicerTransactionIdentification", "must be present");
+            }
+        });
 
         // ── ReferencePresence2Rule ── if PoolIdentification is absent and CommonIdentification is absent and AccountServicerTransactionIdentification is absent and MarketInfrastructureTransactionIdentification is absent and TradeIdentification is absent: AccountOwnerTransactionIdentification is present
         // If used, then at least one reference must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.PoolIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.TradeIdentification is not null))) || (x?.AccountOwnerTransactionIdentification is not null))
-            .WithName("ReferencePresence2Rule")
-            .WithMessage("References1: If used, then at least one reference must be present. (ReferencePresence2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReferencePresence2Rule", "References1: If used, then at least one reference must be present. (ReferencePresence2Rule).", property, expected);
+            if ((!(x?.PoolIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.TradeIdentification is not null)))
+            {
+                if (!(x?.AccountOwnerTransactionIdentification is not null))
+                    Fail("AccountOwnerTransactionIdentification", "must be present");
+            }
+        });
 
         // ── ReferencePresence3Rule ── if AccountOwnerTransactionIdentification is absent and CommonIdentification is absent and AccountServicerTransactionIdentification is absent and MarketInfrastructureTransactionIdentification is absent and TradeIdentification is absent: PoolIdentification is present
         // If used, then at least one reference must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.TradeIdentification is not null))) || (x?.PoolIdentification is not null))
-            .WithName("ReferencePresence3Rule")
-            .WithMessage("References1: If used, then at least one reference must be present. (ReferencePresence3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReferencePresence3Rule", "References1: If used, then at least one reference must be present. (ReferencePresence3Rule).", property, expected);
+            if ((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.TradeIdentification is not null)))
+            {
+                if (!(x?.PoolIdentification is not null))
+                    Fail("PoolIdentification", "must be present");
+            }
+        });
 
         // ── ReferencePresence4Rule ── if AccountOwnerTransactionIdentification is absent and PoolIdentification is absent and AccountServicerTransactionIdentification is absent and MarketInfrastructureTransactionIdentification is absent and TradeIdentification is absent: CommonIdentification is present
         // If used, then at least one reference must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.PoolIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.TradeIdentification is not null))) || (x?.CommonIdentification is not null))
-            .WithName("ReferencePresence4Rule")
-            .WithMessage("References1: If used, then at least one reference must be present. (ReferencePresence4Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReferencePresence4Rule", "References1: If used, then at least one reference must be present. (ReferencePresence4Rule).", property, expected);
+            if ((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.PoolIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.TradeIdentification is not null)))
+            {
+                if (!(x?.CommonIdentification is not null))
+                    Fail("CommonIdentification", "must be present");
+            }
+        });
 
         // ── ReferencePresence5Rule ── if AccountOwnerTransactionIdentification is absent and PoolIdentification is absent and AccountServicerTransactionIdentification is absent and CommonIdentification is absent and TradeIdentification is absent: MarketInfrastructureTransactionIdentification is present
         // If used, then at least one reference must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.PoolIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.TradeIdentification is not null))) || (x?.MarketInfrastructureTransactionIdentification is not null))
-            .WithName("ReferencePresence5Rule")
-            .WithMessage("References1: If used, then at least one reference must be present. (ReferencePresence5Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReferencePresence5Rule", "References1: If used, then at least one reference must be present. (ReferencePresence5Rule).", property, expected);
+            if ((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.PoolIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.TradeIdentification is not null)))
+            {
+                if (!(x?.MarketInfrastructureTransactionIdentification is not null))
+                    Fail("MarketInfrastructureTransactionIdentification", "must be present");
+            }
+        });
 
         // ── ReferencePresence6Rule ── if AccountOwnerTransactionIdentification is absent and PoolIdentification is absent and AccountServicerTransactionIdentification is absent and CommonIdentification is absent and MarketInfrastructureTransactionIdentification is absent: TradeIdentification is present
         // If used, then at least one reference must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.PoolIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null))) || (x?.TradeIdentification is not null))
-            .WithName("ReferencePresence6Rule")
-            .WithMessage("References1: If used, then at least one reference must be present. (ReferencePresence6Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReferencePresence6Rule", "References1: If used, then at least one reference must be present. (ReferencePresence6Rule).", property, expected);
+            if ((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.PoolIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.CommonIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)))
+            {
+                if (!(x?.TradeIdentification is not null))
+                    Fail("TradeIdentification", "must be present");
+            }
+        });
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
         // During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
@@ -63,7 +99,7 @@ public partial class References1Validator : AbstractValidator<IReferences1>
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "References1: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "References1: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         AddHandWrittenRules();

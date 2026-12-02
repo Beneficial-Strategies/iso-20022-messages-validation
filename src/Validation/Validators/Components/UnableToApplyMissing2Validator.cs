@@ -21,10 +21,16 @@ public partial class UnableToApplyMissing2Validator : AbstractValidator<IUnableT
 
         // ── AdditionalMissingInformationRule ── if Type.Code is in ValidationRuleNarrative1Code: AdditionalMissingInformation is present
         // If Code is equal to NARR (Narrative), then AdditionalMissingInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.InList((x?.Type as BeneficialStrategies.Iso20022.Choices.MissingData1Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code)) || (x?.AdditionalMissingInformation is not null))
-            .WithName("AdditionalMissingInformationRule")
-            .WithMessage("UnableToApplyMissing2: If Code is equal to NARR (Narrative), then AdditionalMissingInformation must be present. (AdditionalMissingInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdditionalMissingInformationRule", "UnableToApplyMissing2: If Code is equal to NARR (Narrative), then AdditionalMissingInformation must be present. (AdditionalMissingInformationRule).", property, expected);
+            if (RuleOps.InList((x?.Type as BeneficialStrategies.Iso20022.Choices.MissingData1Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code))
+            {
+                if (!(x?.AdditionalMissingInformation is not null))
+                    Fail("AdditionalMissingInformation", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

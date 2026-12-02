@@ -58,10 +58,20 @@ public partial class CorporateActionOption101Validator : AbstractValidator<ICorp
 
         // ── AdditionalTextRule ── if OptionType.Code is present and OptionType.Code equals Other: AdditionalInformation is present and AdditionalInformation.AdditionalText is present and AdditionalInformation.AdditionalText.AdditionalInformation is present
         // If OptionType/Code is OTHR, then AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5).
-        RuleFor(x => x)
-            .Must(x => !(((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption10Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption10Choice.ICode)?.Value == CorporateActionOption7Code.Other)) || ((x?.AdditionalInformation is not null) && (x?.AdditionalInformation?.AdditionalText is not null) && (x?.AdditionalInformation?.AdditionalText?.AdditionalInformation is not null)))
-            .WithName("AdditionalTextRule")
-            .WithMessage("CorporateActionOption101: If OptionType/Code is OTHR, then AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5). (AdditionalTextRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdditionalTextRule", "CorporateActionOption101: If OptionType/Code is OTHR, then AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5). (AdditionalTextRule).", property, expected);
+            if (((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption10Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption10Choice.ICode)?.Value == CorporateActionOption7Code.Other))
+            {
+                if (!(x?.AdditionalInformation is not null))
+                    Fail("AdditionalInformation", "must be present");
+                if (!(x?.AdditionalInformation?.AdditionalText is not null))
+                    Fail("AdditionalInformation.AdditionalText", "must be present");
+                if (!(x?.AdditionalInformation?.AdditionalText?.AdditionalInformation is not null))
+                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation", "must be present");
+            }
+        });
 
         // OptionNumberGuideline: a guideline of the specification, not a rule to check:
         //   It is recommended to use the OptionNumber rather than the OptionType for differentiation between options, eg, in the case where two or more offers can be described by the same corporate action option code.
@@ -69,10 +79,16 @@ public partial class CorporateActionOption101Validator : AbstractValidator<ICorp
         // ── RevocabilityPeriodRule ── if WithdrawalAllowedIndicator equals true or ChangeAllowedIndicator equals true: PeriodDetails.RevocabilityPeriod is present
         // If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.
         // (the rule is read from the prose (translations/RevocabilityPeriodRule.2e4a4556.json))
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true")) || (RuleOps.IsText(x?.ChangeAllowedIndicator, "true"))) || (x?.PeriodDetails?.RevocabilityPeriod is not null))
-            .WithName("RevocabilityPeriodRule")
-            .WithMessage("CorporateActionOption101: If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed. (RevocabilityPeriodRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RevocabilityPeriodRule", "CorporateActionOption101: If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed. (RevocabilityPeriodRule).", property, expected);
+            if ((RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true")) || (RuleOps.IsText(x?.ChangeAllowedIndicator, "true")))
+            {
+                if (!(x?.PeriodDetails?.RevocabilityPeriod is not null))
+                    Fail("PeriodDetails.RevocabilityPeriod", "must be present");
+            }
+        });
 
         // CoexistenceQuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.

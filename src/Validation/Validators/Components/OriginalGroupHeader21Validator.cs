@@ -24,10 +24,18 @@ public partial class OriginalGroupHeader21Validator : AbstractValidator<IOrigina
 
         // ── GroupCancellationAndReasonRule ── if GroupCancellation is present and GroupCancellation equals true: CancellationReasonInformation[1] is present and CancellationReasonInformation[1].Reason is present
         // If GroupCancellation is true, then CancellationReasonInformation/Reason must present.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupCancellation is not null) && (RuleOps.IsText(x?.GroupCancellation, "true"))) || ((x?.CancellationReasonInformation?.Skip(0).FirstOrDefault() is not null) && (x?.CancellationReasonInformation?.Skip(0).FirstOrDefault()?.Reason is not null)))
-            .WithName("GroupCancellationAndReasonRule")
-            .WithMessage("OriginalGroupHeader21: If GroupCancellation is true, then CancellationReasonInformation/Reason must present. (GroupCancellationAndReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupCancellationAndReasonRule", "OriginalGroupHeader21: If GroupCancellation is true, then CancellationReasonInformation/Reason must present. (GroupCancellationAndReasonRule).", property, expected);
+            if ((x?.GroupCancellation is not null) && (RuleOps.IsText(x?.GroupCancellation, "true")))
+            {
+                if (!(x?.CancellationReasonInformation?.Skip(0).FirstOrDefault() is not null))
+                    Fail("CancellationReasonInformation[0]", "must be present");
+                if (!(x?.CancellationReasonInformation?.Skip(0).FirstOrDefault()?.Reason is not null))
+                    Fail("CancellationReasonInformation[0].Reason", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -20,10 +20,13 @@ public partial class CustomBasket4Validator : AbstractValidator<ICustomBasket4>
 
         // ── OneElementPresentRule ── Structurer is present or Identification is present or Constituents[*] is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Structurer is not null) || (x?.Identification is not null) || (((x?.Constituents ?? []).All(i1 => i1 is not null)) && ((x?.Constituents?.Any() ?? false))))
-            .WithName("OneElementPresentRule")
-            .WithMessage("CustomBasket4: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "CustomBasket4: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Structurer is not null) || (x?.Identification is not null) || (((x?.Constituents ?? []).All(i1 => i1 is not null)) && ((x?.Constituents?.Any() ?? false)))))
+                Fail("Structurer", "one of these must hold: Structurer is present or Identification is present or Constituents[*] is present");
+        });
 
         AddHandWrittenRules();
     }

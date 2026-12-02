@@ -33,27 +33,54 @@ public partial class CustomerPaymentReversalV08Validator : AbstractValidator<ICu
 
         // ── GroupReversalAndPaymentInformationNotPresentRule ── if GroupHeader.GroupReversal is present and GroupHeader.GroupReversal equals true: OriginalPaymentInformationAndReversal[*] is absent
         // If GroupHeader/GroupReversal is true, then OriginalPaymentInformationAndReversal is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true"))) || ((x?.OriginalPaymentInformationAndReversal ?? []).All(i1 => !(i1 is not null))))
-            .WithName("GroupReversalAndPaymentInformationNotPresentRule")
-            .WithMessage("CustomerPaymentReversalV08: If GroupHeader/GroupReversal is true, then OriginalPaymentInformationAndReversal is not allowed. (GroupReversalAndPaymentInformationNotPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReversalAndPaymentInformationNotPresentRule", "CustomerPaymentReversalV08: If GroupHeader/GroupReversal is true, then OriginalPaymentInformationAndReversal is not allowed. (GroupReversalAndPaymentInformationNotPresentRule).", property, expected);
+            if ((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true")))
+            {
+                if (!((x?.OriginalPaymentInformationAndReversal ?? []).All(i1 => !(i1 is not null))))
+                    Fail("OriginalPaymentInformationAndReversal[*]", "must not be present");
+            }
+        });
 
         // ── GroupReversalAndReasonRule ── if GroupHeader.GroupReversal is present and GroupHeader.GroupReversal equals true: OriginalGroupInformation.ReversalReasonInformation[*].Reason is present
         // If GroupHeader/GroupReversal is true, then OriginalGroupInformation/ReversalReasonInformation/ReversalReason must present.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true"))) || (((x?.OriginalGroupInformation?.ReversalReasonInformation ?? []).All(i1 => i1?.Reason is not null)) && ((x?.OriginalGroupInformation?.ReversalReasonInformation ?? []).Any(i2 => i2?.Reason is not null))))
-            .WithName("GroupReversalAndReasonRule")
-            .WithMessage("CustomerPaymentReversalV08: If GroupHeader/GroupReversal is true, then OriginalGroupInformation/ReversalReasonInformation/ReversalReason must present. (GroupReversalAndReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReversalAndReasonRule", "CustomerPaymentReversalV08: If GroupHeader/GroupReversal is true, then OriginalGroupInformation/ReversalReasonInformation/ReversalReason must present. (GroupReversalAndReasonRule).", property, expected);
+            if ((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true")))
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.OriginalGroupInformation?.ReversalReasonInformation ?? [])
+                {
+                    found1++;
+                    if (!(i1?.Reason is not null))
+                        Fail("OriginalGroupInformation.ReversalReasonInformation[" + r2 + "].Reason", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("OriginalGroupInformation.ReversalReasonInformation", "must have at least one occurrence with Reason");
+            }
+        });
 
         // GroupReversalAndNumberOfTransactionsGuideline: a guideline of the specification, not a rule to check:
         //   If GroupHeader/GroupReversal is false and OriginalPaymentInformationAndReversal[*]/PaymentInformationReversal is false, then NumberOfTransactions must equal the number of occurrences of OriginalPaymentInformationAndReversal[*]/TransactionInformation.
 
         // ── GroupReversalAndPaymentInformationPresentRule ── if GroupHeader.GroupReversal is present and GroupHeader.GroupReversal equals false: OriginalPaymentInformationAndReversal[1] is present
         // If GroupHeader/GroupReversal is false, then at least one occurrence of OriginalPaymentInformationAndReversal must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false"))) || (x?.OriginalPaymentInformationAndReversal?.Skip(0).FirstOrDefault() is not null))
-            .WithName("GroupReversalAndPaymentInformationPresentRule")
-            .WithMessage("CustomerPaymentReversalV08: If GroupHeader/GroupReversal is false, then at least one occurrence of OriginalPaymentInformationAndReversal must be present. (GroupReversalAndPaymentInformationPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReversalAndPaymentInformationPresentRule", "CustomerPaymentReversalV08: If GroupHeader/GroupReversal is false, then at least one occurrence of OriginalPaymentInformationAndReversal must be present. (GroupReversalAndPaymentInformationPresentRule).", property, expected);
+            if ((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false")))
+            {
+                if (!(x?.OriginalPaymentInformationAndReversal?.Skip(0).FirstOrDefault() is not null))
+                    Fail("OriginalPaymentInformationAndReversal[0]", "must be present");
+            }
+        });
 
         // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
         //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.

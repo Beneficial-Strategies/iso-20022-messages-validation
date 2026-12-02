@@ -55,26 +55,48 @@ public partial class PortfolioTransferInstructionV09Validator : AbstractValidato
         // ── NomineeAccountServicerRule ── if NomineeAccount.Servicer is present: NomineeAccount.Servicer differs from /TransferorAccount/Servicer
         // NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer.
         // (the rule is read from the prose (translations/NomineeAccountServicerRule.be277fa4.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.NomineeAccount?.Servicer is not null) || (x?.NomineeAccount?.Servicer != x?.TransferorAccount?.Servicer))
-            .WithName("NomineeAccountServicerRule")
-            .WithMessage("PortfolioTransferInstructionV09: NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer. (NomineeAccountServicerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NomineeAccountServicerRule", "PortfolioTransferInstructionV09: NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer. (NomineeAccountServicerRule).", property, expected);
+            if (x?.NomineeAccount?.Servicer is not null)
+            {
+                if (!(x?.NomineeAccount?.Servicer != x?.TransferorAccount?.Servicer))
+                    Fail("NomineeAccount.Servicer", "must differ from TransferorAccount.Servicer");
+            }
+        });
 
         // ── InvestorRule ── if PrimaryIndividualInvestor is absent: SecondaryIndividualInvestor is absent and OtherIndividualInvestor is absent
         // If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed.
         // (the rule is read from the prose (translations/InvestorRule.87a4d939.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.PrimaryIndividualInvestor is not null)) || ((!(x?.SecondaryIndividualInvestor is not null)) && ((x?.OtherIndividualInvestor ?? []).All(i1 => !(i1 is not null)))))
-            .WithName("InvestorRule")
-            .WithMessage("PortfolioTransferInstructionV09: If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed. (InvestorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InvestorRule", "PortfolioTransferInstructionV09: If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed. (InvestorRule).", property, expected);
+            if (!(x?.PrimaryIndividualInvestor is not null))
+            {
+                if (!(!(x?.SecondaryIndividualInvestor is not null)))
+                    Fail("SecondaryIndividualInvestor", "must not be present");
+                if (!((x?.OtherIndividualInvestor ?? []).All(i1 => !(i1 is not null))))
+                    Fail("OtherIndividualInvestor", "must not be present");
+            }
+        });
 
         // ── CorporateRule ── if PrimaryCorporateInvestor is absent: SecondaryCorporateInvestor is absent and OtherCorporateInvestor is absent
         // If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed.
         // (the rule is read from the prose (translations/CorporateRule.1f25379f.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.PrimaryCorporateInvestor is not null)) || ((!(x?.SecondaryCorporateInvestor is not null)) && ((x?.OtherCorporateInvestor ?? []).All(i1 => !(i1 is not null)))))
-            .WithName("CorporateRule")
-            .WithMessage("PortfolioTransferInstructionV09: If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed. (CorporateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CorporateRule", "PortfolioTransferInstructionV09: If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed. (CorporateRule).", property, expected);
+            if (!(x?.PrimaryCorporateInvestor is not null))
+            {
+                if (!(!(x?.SecondaryCorporateInvestor is not null)))
+                    Fail("SecondaryCorporateInvestor", "must not be present");
+                if (!((x?.OtherCorporateInvestor ?? []).All(i1 => !(i1 is not null))))
+                    Fail("OtherCorporateInvestor", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

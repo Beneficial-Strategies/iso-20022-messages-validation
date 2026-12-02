@@ -44,17 +44,29 @@ public partial class SecuritiesSettlementTransactionAllegementReportV03Validator
 
         // ── AllegementDetailsActivityRule1 ── if StatementGeneralDetails.ActivityIndicator equals false: AllegementDetails[*] is absent
         // If StatementGeneralDetails/ActivityIndicator is FALSE (NO), then AllegementDetails is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false")) || ((x?.AllegementDetails ?? []).All(i1 => !(i1 is not null))))
-            .WithName("AllegementDetailsActivityRule1")
-            .WithMessage("SecuritiesSettlementTransactionAllegementReportV03: If StatementGeneralDetails/ActivityIndicator is FALSE (NO), then AllegementDetails is not allowed. (AllegementDetailsActivityRule1).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AllegementDetailsActivityRule1", "SecuritiesSettlementTransactionAllegementReportV03: If StatementGeneralDetails/ActivityIndicator is FALSE (NO), then AllegementDetails is not allowed. (AllegementDetailsActivityRule1).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.AllegementDetails ?? []).All(i1 => !(i1 is not null))))
+                    Fail("AllegementDetails[*]", "must not be present");
+            }
+        });
 
         // ── AllegementDetailsActivityRule2 ── if StatementGeneralDetails.ActivityIndicator equals true: AllegementDetails[1] is present
         // If StatementGeneralDetails/ActivityIndicator is TRUE (YES), then at least one occurrence of AllegementDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")) || (x?.AllegementDetails?.Skip(0).FirstOrDefault() is not null))
-            .WithName("AllegementDetailsActivityRule2")
-            .WithMessage("SecuritiesSettlementTransactionAllegementReportV03: If StatementGeneralDetails/ActivityIndicator is TRUE (YES), then at least one occurrence of AllegementDetails must be present. (AllegementDetailsActivityRule2).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AllegementDetailsActivityRule2", "SecuritiesSettlementTransactionAllegementReportV03: If StatementGeneralDetails/ActivityIndicator is TRUE (YES), then at least one occurrence of AllegementDetails must be present. (AllegementDetailsActivityRule2).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!(x?.AllegementDetails?.Skip(0).FirstOrDefault() is not null))
+                    Fail("AllegementDetails[0]", "must be present");
+            }
+        });
 
         // ── CoexistenceCharacterSetXRule ── during the coexistence with ISO 15022, every text field of the message uses only characters of the ISO 15022 character set X (the set the text means: it lists no digits and no space; ruling on issue 94)
         // During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
@@ -63,7 +75,7 @@ public partial class SecuritiesSettlementTransactionAllegementReportV03Validator
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesSettlementTransactionAllegementReportV03: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceCharacterSetXRule" });
+                ctx.Report("CoexistenceCharacterSetXRule", "SecuritiesSettlementTransactionAllegementReportV03: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule).", finding.Property, finding.Detail);
         });
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
@@ -73,7 +85,7 @@ public partial class SecuritiesSettlementTransactionAllegementReportV03Validator
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesSettlementTransactionAllegementReportV03: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "SecuritiesSettlementTransactionAllegementReportV03: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         AddHandWrittenRules();

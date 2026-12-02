@@ -46,31 +46,113 @@ public partial class CorporateActionInstructionStatusAdviceV15Validator : Abstra
 
         // ── BeneficialOwnerBreakdownRequestRule ── if CorporateActionInstruction.OptionType.Code equals BeneficialOwnerBreakdownRequest: CorporateActionGeneralInformation.EventType.Code equals WithholdingTaxReliefCertification
         // If CorporateActionInstruction/OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT567 NVR C6)
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption41Choice.ICode)?.Value == CorporateActionOption17Code.BeneficialOwnerBreakdownRequest) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType112Choice.ICode)?.Value == CorporateActionEventType40Code.WithholdingTaxReliefCertification))
-            .WithName("BeneficialOwnerBreakdownRequestRule")
-            .WithMessage("CorporateActionInstructionStatusAdviceV15: If CorporateActionInstruction/OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT567 NVR C6) (BeneficialOwnerBreakdownRequestRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BeneficialOwnerBreakdownRequestRule", "CorporateActionInstructionStatusAdviceV15: If CorporateActionInstruction/OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT567 NVR C6) (BeneficialOwnerBreakdownRequestRule).", property, expected);
+            if ((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption41Choice.ICode)?.Value == CorporateActionOption17Code.BeneficialOwnerBreakdownRequest)
+            {
+                if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType112Choice.ICode)?.Value == CorporateActionEventType40Code.WithholdingTaxReliefCertification))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal WithholdingTaxReliefCertification");
+            }
+        });
 
         // ── StatusQuantity1Rule ── if CorporateActionInstruction.StatusCashAmount is present: InstructionProcessingStatus[*].Cancelled.CancelledQuantity is absent and InstructionProcessingStatus[*].AcceptedForFurtherProcessing.AcceptedQuantity is absent and InstructionProcessingStatus[*].Rejected is absent and InstructionProcessingStatus[*].Pending is absent and CorporateActionInstruction.StatusQuantity is absent
         // If CorporateActionInstruction/StatusCashAmount is present, then the InstructionProcessingStatus/Cancelled/CancelledQuantity and InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity and InstructionProcessingStatus/Rejected and InstructionProcessingStatus/Pending must be absent and CorporateActionInstruction/StatusQuantity must be absent. (MT 567 C5 and C7)
-        RuleFor(x => x)
-            .Must(x => !(x?.CorporateActionInstruction?.StatusCashAmount is not null) || (((x?.InstructionProcessingStatus ?? []).All(i1 => !((i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.ICancelled)?.Value?.CancelledQuantity is not null))) && ((x?.InstructionProcessingStatus ?? []).All(i2 => !((i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null))) && ((x?.InstructionProcessingStatus ?? []).All(i3 => !((i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IRejected) is not null))) && ((x?.InstructionProcessingStatus ?? []).All(i4 => !((i4 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IPending) is not null))) && (!(x?.CorporateActionInstruction?.StatusQuantity is not null))))
-            .WithName("StatusQuantity1Rule")
-            .WithMessage("CorporateActionInstructionStatusAdviceV15: If CorporateActionInstruction/StatusCashAmount is present, then the InstructionProcessingStatus/Cancelled/CancelledQuantity and InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity and InstructionProcessingStatus/Rejected and InstructionProcessingStatus/Pending must be absent and CorporateActionInstruction/StatusQuantity must be absent. (MT 567 C5 and C7) (StatusQuantity1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusQuantity1Rule", "CorporateActionInstructionStatusAdviceV15: If CorporateActionInstruction/StatusCashAmount is present, then the InstructionProcessingStatus/Cancelled/CancelledQuantity and InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity and InstructionProcessingStatus/Rejected and InstructionProcessingStatus/Pending must be absent and CorporateActionInstruction/StatusQuantity must be absent. (MT 567 C5 and C7) (StatusQuantity1Rule).", property, expected);
+            if (x?.CorporateActionInstruction?.StatusCashAmount is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.InstructionProcessingStatus ?? [])
+                {
+                    if (!(!((i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.ICancelled)?.Value?.CancelledQuantity is not null)))
+                        Fail("InstructionProcessingStatus[" + r2 + "].Cancelled.CancelledQuantity", "must not be present");
+                    r2++;
+                }
+                var r4 = 0;
+                foreach (var i2 in x?.InstructionProcessingStatus ?? [])
+                {
+                    if (!(!((i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null)))
+                        Fail("InstructionProcessingStatus[" + r4 + "].AcceptedForFurtherProcessing.AcceptedQuantity", "must not be present");
+                    r4++;
+                }
+                var r6 = 0;
+                foreach (var i3 in x?.InstructionProcessingStatus ?? [])
+                {
+                    if (!(!((i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IRejected) is not null)))
+                        Fail("InstructionProcessingStatus[" + r6 + "].Rejected", "must not be present");
+                    r6++;
+                }
+                var r8 = 0;
+                foreach (var i4 in x?.InstructionProcessingStatus ?? [])
+                {
+                    if (!(!((i4 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IPending) is not null)))
+                        Fail("InstructionProcessingStatus[" + r8 + "].Pending", "must not be present");
+                    r8++;
+                }
+                if (!(!(x?.CorporateActionInstruction?.StatusQuantity is not null)))
+                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present");
+            }
+        });
 
         // ── StatusQuantity2Rule ── if CorporateActionInstruction.StatusQuantity is present: InstructionProcessingStatus[*].Cancelled.CancelledQuantity is absent and InstructionProcessingStatus[*].AcceptedForFurtherProcessing.AcceptedQuantity is absent and InstructionProcessingStatus[*].Rejected is absent and InstructionProcessingStatus[*].Pending is absent and CorporateActionInstruction.StatusCashAmount is absent
         // If CorporateActionInstruction/StatusQuantity is present, then the InstructionProcessingStatus/Cancelled/CancelledQuantity and InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity and InstructionProcessingStatus/Rejected and InstructionProcessingStatus/Pending must be absent and CorporateActionInstruction/StatusCashAmount must be absent. (MT 567 C5 and C7)
-        RuleFor(x => x)
-            .Must(x => !(x?.CorporateActionInstruction?.StatusQuantity is not null) || (((x?.InstructionProcessingStatus ?? []).All(i1 => !((i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.ICancelled)?.Value?.CancelledQuantity is not null))) && ((x?.InstructionProcessingStatus ?? []).All(i2 => !((i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null))) && ((x?.InstructionProcessingStatus ?? []).All(i3 => !((i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IRejected) is not null))) && ((x?.InstructionProcessingStatus ?? []).All(i4 => !((i4 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IPending) is not null))) && (!(x?.CorporateActionInstruction?.StatusCashAmount is not null))))
-            .WithName("StatusQuantity2Rule")
-            .WithMessage("CorporateActionInstructionStatusAdviceV15: If CorporateActionInstruction/StatusQuantity is present, then the InstructionProcessingStatus/Cancelled/CancelledQuantity and InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity and InstructionProcessingStatus/Rejected and InstructionProcessingStatus/Pending must be absent and CorporateActionInstruction/StatusCashAmount must be absent. (MT 567 C5 and C7) (StatusQuantity2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusQuantity2Rule", "CorporateActionInstructionStatusAdviceV15: If CorporateActionInstruction/StatusQuantity is present, then the InstructionProcessingStatus/Cancelled/CancelledQuantity and InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity and InstructionProcessingStatus/Rejected and InstructionProcessingStatus/Pending must be absent and CorporateActionInstruction/StatusCashAmount must be absent. (MT 567 C5 and C7) (StatusQuantity2Rule).", property, expected);
+            if (x?.CorporateActionInstruction?.StatusQuantity is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.InstructionProcessingStatus ?? [])
+                {
+                    if (!(!((i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.ICancelled)?.Value?.CancelledQuantity is not null)))
+                        Fail("InstructionProcessingStatus[" + r2 + "].Cancelled.CancelledQuantity", "must not be present");
+                    r2++;
+                }
+                var r4 = 0;
+                foreach (var i2 in x?.InstructionProcessingStatus ?? [])
+                {
+                    if (!(!((i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null)))
+                        Fail("InstructionProcessingStatus[" + r4 + "].AcceptedForFurtherProcessing.AcceptedQuantity", "must not be present");
+                    r4++;
+                }
+                var r6 = 0;
+                foreach (var i3 in x?.InstructionProcessingStatus ?? [])
+                {
+                    if (!(!((i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IRejected) is not null)))
+                        Fail("InstructionProcessingStatus[" + r6 + "].Rejected", "must not be present");
+                    r6++;
+                }
+                var r8 = 0;
+                foreach (var i4 in x?.InstructionProcessingStatus ?? [])
+                {
+                    if (!(!((i4 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IPending) is not null)))
+                        Fail("InstructionProcessingStatus[" + r8 + "].Pending", "must not be present");
+                    r8++;
+                }
+                if (!(!(x?.CorporateActionInstruction?.StatusCashAmount is not null)))
+                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present");
+            }
+        });
 
         // ── StatusQuantity3Rule ── if InstructionProcessingStatus[*].Cancelled.CancelledQuantity is present or InstructionProcessingStatus[*].AcceptedForFurtherProcessing.AcceptedQuantity is present or InstructionProcessingStatus[*].Rejected.RejectedQuantity is present or InstructionProcessingStatus[*].Pending.PendingQuantity is present: CorporateActionInstruction.StatusQuantity is absent and CorporateActionInstruction.StatusCashAmount is absent
         // If InstructionProcessingStatus/Cancelled/CancelledQuantity or InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity or InstructionProcessingStatus/Rejected or InstructionProcessingStatus/Pending are present, then CorporateActionInstruction/StatusCashAmount and CorporateActionInstruction/StatusQuantity must be absent. (MT 567 C5 and C7)
-        RuleFor(x => x)
-            .Must(x => !((((x?.InstructionProcessingStatus ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.ICancelled)?.Value?.CancelledQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.ICancelled)?.Value?.CancelledQuantity is not null))) || (((x?.InstructionProcessingStatus ?? []).All(i3 => (i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null))) || (((x?.InstructionProcessingStatus ?? []).All(i5 => (i5 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IRejected)?.Value?.RejectedQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i6 => (i6 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IRejected)?.Value?.RejectedQuantity is not null))) || (((x?.InstructionProcessingStatus ?? []).All(i7 => (i7 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IPending)?.Value?.PendingQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i8 => (i8 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IPending)?.Value?.PendingQuantity is not null)))) || ((!(x?.CorporateActionInstruction?.StatusQuantity is not null)) && (!(x?.CorporateActionInstruction?.StatusCashAmount is not null))))
-            .WithName("StatusQuantity3Rule")
-            .WithMessage("CorporateActionInstructionStatusAdviceV15: If InstructionProcessingStatus/Cancelled/CancelledQuantity or InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity or InstructionProcessingStatus/Rejected or InstructionProcessingStatus/Pending are present, then CorporateActionInstruction/StatusCashAmount and CorporateActionInstruction/StatusQuantity must be absent. (MT 567 C5 and C7) (StatusQuantity3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusQuantity3Rule", "CorporateActionInstructionStatusAdviceV15: If InstructionProcessingStatus/Cancelled/CancelledQuantity or InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity or InstructionProcessingStatus/Rejected or InstructionProcessingStatus/Pending are present, then CorporateActionInstruction/StatusCashAmount and CorporateActionInstruction/StatusQuantity must be absent. (MT 567 C5 and C7) (StatusQuantity3Rule).", property, expected);
+            if ((((x?.InstructionProcessingStatus ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.ICancelled)?.Value?.CancelledQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.ICancelled)?.Value?.CancelledQuantity is not null))) || (((x?.InstructionProcessingStatus ?? []).All(i3 => (i3 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IAcceptedForFurtherProcessing)?.Value?.AcceptedQuantity is not null))) || (((x?.InstructionProcessingStatus ?? []).All(i5 => (i5 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IRejected)?.Value?.RejectedQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i6 => (i6 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IRejected)?.Value?.RejectedQuantity is not null))) || (((x?.InstructionProcessingStatus ?? []).All(i7 => (i7 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IPending)?.Value?.PendingQuantity is not null)) && ((x?.InstructionProcessingStatus ?? []).Any(i8 => (i8 as BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus55Choice.IPending)?.Value?.PendingQuantity is not null))))
+            {
+                if (!(!(x?.CorporateActionInstruction?.StatusQuantity is not null)))
+                    Fail("CorporateActionInstruction.StatusQuantity", "must not be present");
+                if (!(!(x?.CorporateActionInstruction?.StatusCashAmount is not null)))
+                    Fail("CorporateActionInstruction.StatusCashAmount", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

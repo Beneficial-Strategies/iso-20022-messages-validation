@@ -24,17 +24,49 @@ public partial class Equalisation3Validator : AbstractValidator<IEqualisation3>
 
         // ── RedemptionEqualisationMethodologyTypes1Rule ── if EqualisationMethodologyType[*].EqualisationMethodologyTypeCode equals ContingentLiquidation: EqualisationMethodologyType[*].RelatedSubscription[*].DepreciationDepositPerUnit is absent
         // Contingent Liquidation and Depreciation Deposit are mutually exclusive.
-        RuleFor(x => x)
-            .Must(x => !((x?.EqualisationMethodologyType ?? []).All(i3 => i3?.EqualisationMethodologyTypeCode == EqualisationMethodologyType1Code.ContingentLiquidation)) || ((x?.EqualisationMethodologyType ?? []).All(i1 => (i1?.RelatedSubscription ?? []).All(i2 => !(i2?.DepreciationDepositPerUnit is not null)))))
-            .WithName("RedemptionEqualisationMethodologyTypes1Rule")
-            .WithMessage("Equalisation3: Contingent Liquidation and Depreciation Deposit are mutually exclusive. (RedemptionEqualisationMethodologyTypes1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RedemptionEqualisationMethodologyTypes1Rule", "Equalisation3: Contingent Liquidation and Depreciation Deposit are mutually exclusive. (RedemptionEqualisationMethodologyTypes1Rule).", property, expected);
+            if ((x?.EqualisationMethodologyType ?? []).All(i1 => i1?.EqualisationMethodologyTypeCode == EqualisationMethodologyType1Code.ContingentLiquidation))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.EqualisationMethodologyType ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i3 in i2?.RelatedSubscription ?? [])
+                    {
+                        if (!(!(i3?.DepreciationDepositPerUnit is not null)))
+                            Fail("EqualisationMethodologyType[" + r2 + "].RelatedSubscription[" + r3 + "].DepreciationDepositPerUnit", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         // ── RedemptionEqualisationMethodologyTypes2Rule ── if EqualisationMethodologyType[*].EqualisationMethodologyTypeCode equals DepreciationDeposit: EqualisationMethodologyType[*].RelatedSubscription[*].ContingentLiquidationPerUnit is absent
         // Contingent Liquidation and Depreciation Deposit are mutually exclusive.
-        RuleFor(x => x)
-            .Must(x => !((x?.EqualisationMethodologyType ?? []).All(i3 => i3?.EqualisationMethodologyTypeCode == EqualisationMethodologyType1Code.DepreciationDeposit)) || ((x?.EqualisationMethodologyType ?? []).All(i1 => (i1?.RelatedSubscription ?? []).All(i2 => !(i2?.ContingentLiquidationPerUnit is not null)))))
-            .WithName("RedemptionEqualisationMethodologyTypes2Rule")
-            .WithMessage("Equalisation3: Contingent Liquidation and Depreciation Deposit are mutually exclusive. (RedemptionEqualisationMethodologyTypes2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RedemptionEqualisationMethodologyTypes2Rule", "Equalisation3: Contingent Liquidation and Depreciation Deposit are mutually exclusive. (RedemptionEqualisationMethodologyTypes2Rule).", property, expected);
+            if ((x?.EqualisationMethodologyType ?? []).All(i1 => i1?.EqualisationMethodologyTypeCode == EqualisationMethodologyType1Code.DepreciationDeposit))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.EqualisationMethodologyType ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i3 in i2?.RelatedSubscription ?? [])
+                    {
+                        if (!(!(i3?.ContingentLiquidationPerUnit is not null)))
+                            Fail("EqualisationMethodologyType[" + r2 + "].RelatedSubscription[" + r3 + "].ContingentLiquidationPerUnit", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

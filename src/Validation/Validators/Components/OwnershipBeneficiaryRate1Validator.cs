@@ -17,10 +17,13 @@ public partial class OwnershipBeneficiaryRate1Validator : AbstractValidator<IOwn
         // ── OwnershipBeneficiaryRateRule ── Rate is present or Fraction is present
         // Either Rate or Fraction must be present. Both may be present.
         // (the rule is read from the prose (translations/OwnershipBeneficiaryRateRule.d8d83122.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Rate is not null) || (x?.Fraction is not null))
-            .WithName("OwnershipBeneficiaryRateRule")
-            .WithMessage("OwnershipBeneficiaryRate1: Either Rate or Fraction must be present. Both may be present. (OwnershipBeneficiaryRateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OwnershipBeneficiaryRateRule", "OwnershipBeneficiaryRate1: Either Rate or Fraction must be present. Both may be present. (OwnershipBeneficiaryRateRule).", property, expected);
+            if (!((x?.Rate is not null) || (x?.Fraction is not null)))
+                Fail("Rate", "one of these must hold: Rate is present or Fraction is present");
+        });
 
         AddHandWrittenRules();
     }

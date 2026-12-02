@@ -16,17 +16,29 @@ public partial class TimeFrame3Validator : AbstractValidator<ITimeFrame3>
     {
         // ── TradeMinusRule ── if TradeMinus is present: NonWorkingDayAdjustment is present
         // If TradeMinus element is present then NonWorkingDayAdjustment element must also be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.TradeMinus is not null) || (x?.NonWorkingDayAdjustment is not null))
-            .WithName("TradeMinusRule")
-            .WithMessage("TimeFrame3: If TradeMinus element is present then NonWorkingDayAdjustment element must also be present. (TradeMinusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TradeMinusRule", "TimeFrame3: If TradeMinus element is present then NonWorkingDayAdjustment element must also be present. (TradeMinusRule).", property, expected);
+            if (x?.TradeMinus is not null)
+            {
+                if (!(x?.NonWorkingDayAdjustment is not null))
+                    Fail("NonWorkingDayAdjustment", "must be present");
+            }
+        });
 
         // ── NonWorkingDayAdjustmentRule ── if NonWorkingDayAdjustment is present: TradeMinus is present
         // If NonWorkingDayAdjustment element is present then TradeMinus element must also be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.NonWorkingDayAdjustment is not null) || (x?.TradeMinus is not null))
-            .WithName("NonWorkingDayAdjustmentRule")
-            .WithMessage("TimeFrame3: If NonWorkingDayAdjustment element is present then TradeMinus element must also be present. (NonWorkingDayAdjustmentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NonWorkingDayAdjustmentRule", "TimeFrame3: If NonWorkingDayAdjustment element is present then TradeMinus element must also be present. (NonWorkingDayAdjustmentRule).", property, expected);
+            if (x?.NonWorkingDayAdjustment is not null)
+            {
+                if (!(x?.TradeMinus is not null))
+                    Fail("TradeMinus", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

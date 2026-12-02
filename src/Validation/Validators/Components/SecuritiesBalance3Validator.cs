@@ -42,31 +42,55 @@ public partial class SecuritiesBalance3Validator : AbstractValidator<ISecurities
 
         // ── CollateralFlagYesSettlementDateRule ── if CollateralIndicator equals true: ValuationDetails.SettlementDate is present
         // If collateral indicator is set to Y the settlement date in the valuations details must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.CollateralIndicator, "true")) || (x?.ValuationDetails?.SettlementDate is not null))
-            .WithName("CollateralFlagYesSettlementDateRule")
-            .WithMessage("SecuritiesBalance3: If collateral indicator is set to Y the settlement date in the valuations details must be present. (CollateralFlagYesSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CollateralFlagYesSettlementDateRule", "SecuritiesBalance3: If collateral indicator is set to Y the settlement date in the valuations details must be present. (CollateralFlagYesSettlementDateRule).", property, expected);
+            if (RuleOps.IsText(x?.CollateralIndicator, "true"))
+            {
+                if (!(x?.ValuationDetails?.SettlementDate is not null))
+                    Fail("ValuationDetails.SettlementDate", "must be present");
+            }
+        });
 
         // ── CollateralFlagNoSettlementDateRule ── if CollateralIndicator equals false: ValuationDetails.SettlementDate is absent
         // If collateral flag is set to N, the settlement date in the valuation details cannot be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.CollateralIndicator, "false")) || (!(x?.ValuationDetails?.SettlementDate is not null)))
-            .WithName("CollateralFlagNoSettlementDateRule")
-            .WithMessage("SecuritiesBalance3: If collateral flag is set to N, the settlement date in the valuation details cannot be present. (CollateralFlagNoSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CollateralFlagNoSettlementDateRule", "SecuritiesBalance3: If collateral flag is set to N, the settlement date in the valuation details cannot be present. (CollateralFlagNoSettlementDateRule).", property, expected);
+            if (RuleOps.IsText(x?.CollateralIndicator, "false"))
+            {
+                if (!(!(x?.ValuationDetails?.SettlementDate is not null)))
+                    Fail("ValuationDetails.SettlementDate", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress1Rule ── if SafekeepingAccount is present: BlockChainAddressOrWallet is absent
         // If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.SafekeepingAccount is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress1Rule")
-            .WithMessage("SecuritiesBalance3: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress1Rule", "SecuritiesBalance3: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).", property, expected);
+            if (x?.SafekeepingAccount is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: SafekeepingAccount is absent
         // If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.SafekeepingAccount is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress2Rule")
-            .WithMessage("SecuritiesBalance3: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress2Rule", "SecuritiesBalance3: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.SafekeepingAccount is not null)))
+                    Fail("SafekeepingAccount", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

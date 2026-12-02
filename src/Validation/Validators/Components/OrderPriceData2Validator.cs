@@ -25,10 +25,13 @@ public partial class OrderPriceData2Validator : AbstractValidator<IOrderPriceDat
 
         // ── OneElementPresenceRule ── LimitPrice is present or StopPrice is present or AdditionalLimitPrice is present or PeggedPrice is present or CurrencySecondLeg is present
         // LimitPrice must be present or StopPrice must be present or AdditionalLimitPrice must be present or PeggedPrice must be present or CurrencySecondLeg must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.LimitPrice is not null) || (x?.StopPrice is not null) || (x?.AdditionalLimitPrice is not null) || (x?.PeggedPrice is not null) || (x?.CurrencySecondLeg is not null))
-            .WithName("OneElementPresenceRule")
-            .WithMessage("OrderPriceData2: LimitPrice must be present or StopPrice must be present or AdditionalLimitPrice must be present or PeggedPrice must be present or CurrencySecondLeg must be present. (OneElementPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresenceRule", "OrderPriceData2: LimitPrice must be present or StopPrice must be present or AdditionalLimitPrice must be present or PeggedPrice must be present or CurrencySecondLeg must be present. (OneElementPresenceRule).", property, expected);
+            if (!((x?.LimitPrice is not null) || (x?.StopPrice is not null) || (x?.AdditionalLimitPrice is not null) || (x?.PeggedPrice is not null) || (x?.CurrencySecondLeg is not null)))
+                Fail("LimitPrice", "one of these must hold: LimitPrice is present or StopPrice is present or AdditionalLimitPrice is present or PeggedPrice is present or CurrencySecondLeg is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -38,17 +38,29 @@ public partial class CollateralParameters10Validator : AbstractValidator<ICollat
 
         // ── MainTradingAccountCollateralisationProviderRule ── if MainTradingAccountCollateralisation is present: CollateralSide equals CollateralGiver
         // The Main Trading Account Collateralisation indicator can be present only if the collateral side is the provider of collateral.
-        RuleFor(x => x)
-            .Must(x => !(x?.MainTradingAccountCollateralisation is not null) || (x?.CollateralSide == CollateralRole1Code.CollateralGiver))
-            .WithName("MainTradingAccountCollateralisationProviderRule")
-            .WithMessage("CollateralParameters10: The Main Trading Account Collateralisation indicator can be present only if the collateral side is the provider of collateral. (MainTradingAccountCollateralisationProviderRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MainTradingAccountCollateralisationProviderRule", "CollateralParameters10: The Main Trading Account Collateralisation indicator can be present only if the collateral side is the provider of collateral. (MainTradingAccountCollateralisationProviderRule).", property, expected);
+            if (x?.MainTradingAccountCollateralisation is not null)
+            {
+                if (!(x?.CollateralSide == CollateralRole1Code.CollateralGiver))
+                    Fail("CollateralSide", "must equal CollateralGiver");
+            }
+        });
 
         // ── MainTradingAccountCollateralisationTransactionTypeRule ── if MainTradingAccountCollateralisation is present: CollateralInstructionType.Code equals Initiation or CollateralInstructionType.Code equals CollateralAdjustment or CollateralInstructionType.Code equals PrincipalExposureAdjustment or CollateralInstructionType.Code equals MarginAdjustment
         // The Main Trading Account Collateralisation Indicator can be present only if the Collateral Transaction Type is an initiation, a collateral adjustment, a principal adjustment or a margin adjustment.
-        RuleFor(x => x)
-            .Must(x => !(x?.MainTradingAccountCollateralisation is not null) || (((x?.CollateralInstructionType as BeneficialStrategies.Iso20022.Choices.CollateralTransactionType1Choice.ICode)?.Value == CollateralTransactionType1Code.Initiation) || ((x?.CollateralInstructionType as BeneficialStrategies.Iso20022.Choices.CollateralTransactionType1Choice.ICode)?.Value == CollateralTransactionType1Code.CollateralAdjustment) || ((x?.CollateralInstructionType as BeneficialStrategies.Iso20022.Choices.CollateralTransactionType1Choice.ICode)?.Value == CollateralTransactionType1Code.PrincipalExposureAdjustment) || ((x?.CollateralInstructionType as BeneficialStrategies.Iso20022.Choices.CollateralTransactionType1Choice.ICode)?.Value == CollateralTransactionType1Code.MarginAdjustment)))
-            .WithName("MainTradingAccountCollateralisationTransactionTypeRule")
-            .WithMessage("CollateralParameters10: The Main Trading Account Collateralisation Indicator can be present only if the Collateral Transaction Type is an initiation, a collateral adjustment, a principal adjustment or a margin adjustment. (MainTradingAccountCollateralisationTransactionTypeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MainTradingAccountCollateralisationTransactionTypeRule", "CollateralParameters10: The Main Trading Account Collateralisation Indicator can be present only if the Collateral Transaction Type is an initiation, a collateral adjustment, a principal adjustment or a margin adjustment. (MainTradingAccountCollateralisationTransactionTypeRule).", property, expected);
+            if (x?.MainTradingAccountCollateralisation is not null)
+            {
+                if (!(((x?.CollateralInstructionType as BeneficialStrategies.Iso20022.Choices.CollateralTransactionType1Choice.ICode)?.Value == CollateralTransactionType1Code.Initiation) || ((x?.CollateralInstructionType as BeneficialStrategies.Iso20022.Choices.CollateralTransactionType1Choice.ICode)?.Value == CollateralTransactionType1Code.CollateralAdjustment) || ((x?.CollateralInstructionType as BeneficialStrategies.Iso20022.Choices.CollateralTransactionType1Choice.ICode)?.Value == CollateralTransactionType1Code.PrincipalExposureAdjustment) || ((x?.CollateralInstructionType as BeneficialStrategies.Iso20022.Choices.CollateralTransactionType1Choice.ICode)?.Value == CollateralTransactionType1Code.MarginAdjustment)))
+                    Fail("CollateralInstructionType.Code", "one of these must hold: CollateralInstructionType.Code equals Initiation or CollateralInstructionType.Code equals CollateralAdjustment or CollateralInstructionType.Code equals PrincipalExposureAdjustment or CollateralInstructionType.Code equals MarginAdjustment");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -32,24 +32,39 @@ public partial class AccountLink7Validator : AbstractValidator<IAccountLink7>
 
         // ── SecuritiesAccountOrBlockChainAddress1Rule ── if SecuritiesAccount is present: BlockChainAddressOrWallet is absent
         // If SecuritiesAccount is present, BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.SecuritiesAccount is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("SecuritiesAccountOrBlockChainAddress1Rule")
-            .WithMessage("AccountLink7: If SecuritiesAccount is present, BlockChainAddressOrWallet must be absent. (SecuritiesAccountOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SecuritiesAccountOrBlockChainAddress1Rule", "AccountLink7: If SecuritiesAccount is present, BlockChainAddressOrWallet must be absent. (SecuritiesAccountOrBlockChainAddress1Rule).", property, expected);
+            if (x?.SecuritiesAccount is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── SecuritiesAccountOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: SecuritiesAccount is absent
         // If BlockChainAddressOrWallet is present, SecuritiesAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.SecuritiesAccount is not null)))
-            .WithName("SecuritiesAccountOrBlockChainAddress2Rule")
-            .WithMessage("AccountLink7: If BlockChainAddressOrWallet is present, SecuritiesAccount must be absent. (SecuritiesAccountOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SecuritiesAccountOrBlockChainAddress2Rule", "AccountLink7: If BlockChainAddressOrWallet is present, SecuritiesAccount must be absent. (SecuritiesAccountOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.SecuritiesAccount is not null)))
+                    Fail("SecuritiesAccount", "must not be present");
+            }
+        });
 
         // ── SecuritiesAccountOrBlockChainAddress3Rule ── SecuritiesAccount is present or BlockChainAddressOrWallet is present
         // Either SecuritiesAccount or BlockChainAddressOrWallet must be present but not both.
-        RuleFor(x => x)
-            .Must(x => (x?.SecuritiesAccount is not null) || (x?.BlockChainAddressOrWallet is not null))
-            .WithName("SecuritiesAccountOrBlockChainAddress3Rule")
-            .WithMessage("AccountLink7: Either SecuritiesAccount or BlockChainAddressOrWallet must be present but not both. (SecuritiesAccountOrBlockChainAddress3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SecuritiesAccountOrBlockChainAddress3Rule", "AccountLink7: Either SecuritiesAccount or BlockChainAddressOrWallet must be present but not both. (SecuritiesAccountOrBlockChainAddress3Rule).", property, expected);
+            if (!((x?.SecuritiesAccount is not null) || (x?.BlockChainAddressOrWallet is not null)))
+                Fail("SecuritiesAccount", "one of these must hold: SecuritiesAccount is present or BlockChainAddressOrWallet is present");
+        });
 
         AddHandWrittenRules();
     }

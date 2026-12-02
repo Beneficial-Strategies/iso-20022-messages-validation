@@ -22,17 +22,27 @@ public partial class UnderlyingPaymentInstruction1Validator : AbstractValidator<
 
         // ── OriginalIdentificationRule ── OriginalInstructionIdentification is present and OriginalEndToEndIdentification is present
         // Either OriginalInstructionIdentification, OriginalEndToEndIdentification or both must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.OriginalInstructionIdentification is not null) && (x?.OriginalEndToEndIdentification is not null))
-            .WithName("OriginalIdentificationRule")
-            .WithMessage("UnderlyingPaymentInstruction1: Either OriginalInstructionIdentification, OriginalEndToEndIdentification or both must be present. (OriginalIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OriginalIdentificationRule", "UnderlyingPaymentInstruction1: Either OriginalInstructionIdentification, OriginalEndToEndIdentification or both must be present. (OriginalIdentificationRule).", property, expected);
+            if (!(x?.OriginalInstructionIdentification is not null))
+                Fail("OriginalInstructionIdentification", "must be present");
+            if (!(x?.OriginalEndToEndIdentification is not null))
+                Fail("OriginalEndToEndIdentification", "must be present");
+        });
 
         // ── OriginalRequestedDateRule ── RequestedExecutionDate is present and RequestedCollectionDate is present
         // Either RequestedExecutionDate or RequestedCollectionDate must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.RequestedExecutionDate is not null) && (x?.RequestedCollectionDate is not null))
-            .WithName("OriginalRequestedDateRule")
-            .WithMessage("UnderlyingPaymentInstruction1: Either RequestedExecutionDate or RequestedCollectionDate must be present. (OriginalRequestedDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OriginalRequestedDateRule", "UnderlyingPaymentInstruction1: Either RequestedExecutionDate or RequestedCollectionDate must be present. (OriginalRequestedDateRule).", property, expected);
+            if (!(x?.RequestedExecutionDate is not null))
+                Fail("RequestedExecutionDate", "must be present");
+            if (!(x?.RequestedCollectionDate is not null))
+                Fail("RequestedCollectionDate", "must be present");
+        });
 
         AddHandWrittenRules();
     }

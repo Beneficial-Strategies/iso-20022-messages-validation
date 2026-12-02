@@ -31,10 +31,16 @@ public partial class NetReportV01Validator : AbstractValidator<INetReportV01>
         // ── CounterpartyIdentificationRule ── if NetServiceCounterpartyIdentification is present: NetObligation[*].CounterpartyNettingIdentification is one value in all items (with )
         // NetServiceCounterpartyIdentification must only be used at this level if all of the underlying obligations are with a single counterparty.
         // (the rule is read from the prose (translations/CounterpartyIdentificationRule.5397697b.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.NetServiceCounterpartyIdentification is not null) || (RuleOps.AllSame((x?.NetObligation ?? []).Select(i1 => i1?.CounterpartyNettingIdentification))))
-            .WithName("CounterpartyIdentificationRule")
-            .WithMessage("NetReportV01: NetServiceCounterpartyIdentification must only be used at this level if all of the underlying obligations are with a single counterparty. (CounterpartyIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CounterpartyIdentificationRule", "NetReportV01: NetServiceCounterpartyIdentification must only be used at this level if all of the underlying obligations are with a single counterparty. (CounterpartyIdentificationRule).", property, expected);
+            if (x?.NetServiceCounterpartyIdentification is not null)
+            {
+                if (!(RuleOps.AllSame((x?.NetObligation ?? []).Select(i1 => i1?.CounterpartyNettingIdentification))))
+                    Fail("NetObligation[*].CounterpartyNettingIdentification", "NetObligation[*].CounterpartyNettingIdentification is one value in all items (with )");
+            }
+        });
 
         AddHandWrittenRules();
     }

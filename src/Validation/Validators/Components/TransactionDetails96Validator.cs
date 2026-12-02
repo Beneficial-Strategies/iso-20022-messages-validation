@@ -56,27 +56,45 @@ public partial class TransactionDetails96Validator : AbstractValidator<ITransact
 
         // ── PostingAmountRule ── if Payment equals AgainstPaymentSettlement: PostingAmount is present
         // If the instruction is against payment, PostingAmount must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement) || (x?.PostingAmount is not null))
-            .WithName("PostingAmountRule")
-            .WithMessage("TransactionDetails96: If the instruction is against payment, PostingAmount must be present. (PostingAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PostingAmountRule", "TransactionDetails96: If the instruction is against payment, PostingAmount must be present. (PostingAmountRule).", property, expected);
+            if (x?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
+            {
+                if (!(x?.PostingAmount is not null))
+                    Fail("PostingAmount", "must be present");
+            }
+        });
 
         // LateDeliveryDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: Depends on the meaning of the transaction (a pool trade resulting from an original TBA), which is not in the message data; the closing sentence (a date after the settlement date) is a description of the element, not a condition of the rule
         //   If LateDeliveryDate is present then the transaction must be a pool trades that result from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late.
 
         // ── ReceivingParty1Rule ── if SecuritiesMovementType equals Delivery: ReceivingSettlementParties.Party1 is present
         // If the instruction is a delivery, then ReceivingParty 1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) || (x?.ReceivingSettlementParties?.Party1 is not null))
-            .WithName("ReceivingParty1Rule")
-            .WithMessage("TransactionDetails96: If the instruction is a delivery, then ReceivingParty 1 must be present. (ReceivingParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceivingParty1Rule", "TransactionDetails96: If the instruction is a delivery, then ReceivingParty 1 must be present. (ReceivingParty1Rule).", property, expected);
+            if (x?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery)
+            {
+                if (!(x?.ReceivingSettlementParties?.Party1 is not null))
+                    Fail("ReceivingSettlementParties.Party1", "must be present");
+            }
+        });
 
         // ── DeliveringParty1Rule ── if SecuritiesMovementType equals Receive: DeliveringSettlementParties.Party1 is present
         // If the instruction is a receive, then DeliveringParty1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) || (x?.DeliveringSettlementParties?.Party1 is not null))
-            .WithName("DeliveringParty1Rule")
-            .WithMessage("TransactionDetails96: If the instruction is a receive, then DeliveringParty1 must be present. (DeliveringParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliveringParty1Rule", "TransactionDetails96: If the instruction is a receive, then DeliveringParty1 must be present. (DeliveringParty1Rule).", property, expected);
+            if (x?.SecuritiesMovementType == ReceiveDelivery1Code.Receive)
+            {
+                if (!(x?.DeliveringSettlementParties?.Party1 is not null))
+                    Fail("DeliveringSettlementParties.Party1", "must be present");
+            }
+        });
 
         // TwoLegTransactionOpeningClosing1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
         //   For settlement of two parts transactions (Securities Financing), the opening/initiation and closing/return of the transaction is identified by the providing of the below combination of SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) TriParty Repo Opening SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Lending Return SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB).

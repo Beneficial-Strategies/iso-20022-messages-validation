@@ -58,10 +58,16 @@ public partial class TransferStatusAndReason8Validator : AbstractValidator<ITran
 
         // ── ConversionRule ── if TransferEventType[*].Code equals ConversionStatus: Conversion is present
         // If at least one occurence of TransferEventType is ConversionStatus (CONV) then Conversion must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.TransferEventType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.TransferStatusType3Choice.ICode)?.Value == TransferStatusType2Code.ConversionStatus)) || (x?.Conversion is not null))
-            .WithName("ConversionRule")
-            .WithMessage("TransferStatusAndReason8: If at least one occurence of TransferEventType is ConversionStatus (CONV) then Conversion must be present. (ConversionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ConversionRule", "TransferStatusAndReason8: If at least one occurence of TransferEventType is ConversionStatus (CONV) then Conversion must be present. (ConversionRule).", property, expected);
+            if ((x?.TransferEventType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.TransferStatusType3Choice.ICode)?.Value == TransferStatusType2Code.ConversionStatus))
+            {
+                if (!(x?.Conversion is not null))
+                    Fail("Conversion", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

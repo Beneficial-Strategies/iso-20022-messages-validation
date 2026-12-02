@@ -21,10 +21,13 @@ public partial class TimeToMaturityPeriod2Validator : AbstractValidator<ITimeToM
 
         // ── OneElementPresentRule ── Start is present or End is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Start is not null) || (x?.End is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("TimeToMaturityPeriod2: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "TimeToMaturityPeriod2: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Start is not null) || (x?.End is not null)))
+                Fail("Start", "one of these must hold: Start is present or End is present");
+        });
 
         AddHandWrittenRules();
     }

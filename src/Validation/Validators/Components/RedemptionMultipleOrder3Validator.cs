@@ -34,10 +34,16 @@ public partial class RedemptionMultipleOrder3Validator : AbstractValidator<IRede
         // ── BulkCashSettlementDetails1Rule ── if IndividualOrderDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.
         // (the rule is read from the prose (translations/BulkCashSettlementDetails1Rule.006e6ad3.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.IndividualOrderDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null)) || (!(x?.BulkCashSettlementDetails is not null)))
-            .WithName("BulkCashSettlementDetails1Rule")
-            .WithMessage("RedemptionMultipleOrder3: Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BulkCashSettlementDetails1Rule", "RedemptionMultipleOrder3: Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails1Rule).", property, expected);
+            if ((x?.IndividualOrderDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
+            {
+                if (!(!(x?.BulkCashSettlementDetails is not null)))
+                    Fail("BulkCashSettlementDetails", "must not be present");
+            }
+        });
 
         // ── SettlementCurrency5Rule ── if BulkCashSettlementDetails is present: IndividualOrderDetails[*].SettlementAmount.@Currency is one value in all items (with )
         // If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails.
@@ -45,23 +51,67 @@ public partial class RedemptionMultipleOrder3Validator : AbstractValidator<IRede
         RuleFor(x => x)
             .Must(x => !(x?.BulkCashSettlementDetails is not null) || (RuleOps.AllSame((x?.IndividualOrderDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency))))
             .WithName("SettlementCurrency5Rule")
+            .WithErrorCode("SettlementCurrency5Rule")
             .WithMessage("RedemptionMultipleOrder3: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrency5Rule).");
 
         // ── CashSettlementDateRule ── if CashSettlementDate is absent: IndividualOrderDetails is present and IndividualOrderDetails[*].CashSettlementDate is present; and if CashSettlementDate is present: IndividualOrderDetails[*].CashSettlementDate is absent
         // Either CashSettlementDate is present or all occurrences of IndividualOrderDetails/CashSettlementDate are present, but not both.
         // (the rule is read from the prose (translations/CashSettlementDateRule.c4f5cef2.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.CashSettlementDate is not null)) || (((x?.IndividualOrderDetails?.Any() ?? false)) && (((x?.IndividualOrderDetails ?? []).All(i1 => i1?.CashSettlementDate is not null)) && ((x?.IndividualOrderDetails ?? []).Any(i2 => i2?.CashSettlementDate is not null))))) && (!(x?.CashSettlementDate is not null) || ((x?.IndividualOrderDetails ?? []).All(i3 => !(i3?.CashSettlementDate is not null)))))
-            .WithName("CashSettlementDateRule")
-            .WithMessage("RedemptionMultipleOrder3: Either CashSettlementDate is present or all occurrences of IndividualOrderDetails/CashSettlementDate are present, but not both. (CashSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CashSettlementDateRule", "RedemptionMultipleOrder3: Either CashSettlementDate is present or all occurrences of IndividualOrderDetails/CashSettlementDate are present, but not both. (CashSettlementDateRule).", property, expected);
+            if (!(x?.CashSettlementDate is not null))
+            {
+                if (!((x?.IndividualOrderDetails?.Any() ?? false)))
+                    Fail("IndividualOrderDetails", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.IndividualOrderDetails ?? [])
+                {
+                    found1++;
+                    if (!(i1?.CashSettlementDate is not null))
+                        Fail("IndividualOrderDetails[" + r2 + "].CashSettlementDate", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("IndividualOrderDetails", "must have at least one occurrence with CashSettlementDate");
+            }
+            if (x?.CashSettlementDate is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.IndividualOrderDetails ?? [])
+                {
+                    if (!(!(i2?.CashSettlementDate is not null)))
+                        Fail("IndividualOrderDetails[" + r4 + "].CashSettlementDate", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // ── OrderOriginatorEligibility3Rule ── if InvestmentAccountDetails.OrderOriginatorEligibility is present: IndividualOrderDetails[*].RelatedPartyDetails[*].OrderOriginatorEligibility is absent
         // Either InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of IndividualOrderDetails/RelatedPartiesDetails/OrderOriginatorEligibility) may be present, but not both.
         // (the rule is read from the prose (translations/OrderOriginatorEligibility3Rule.e9ee51da.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null) || ((x?.IndividualOrderDetails ?? []).All(i1 => (i1?.RelatedPartyDetails ?? []).All(i2 => !(i2?.OrderOriginatorEligibility is not null)))))
-            .WithName("OrderOriginatorEligibility3Rule")
-            .WithMessage("RedemptionMultipleOrder3: Either InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of IndividualOrderDetails/RelatedPartiesDetails/OrderOriginatorEligibility) may be present, but not both. (OrderOriginatorEligibility3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OrderOriginatorEligibility3Rule", "RedemptionMultipleOrder3: Either InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of IndividualOrderDetails/RelatedPartiesDetails/OrderOriginatorEligibility) may be present, but not both. (OrderOriginatorEligibility3Rule).", property, expected);
+            if (x?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.IndividualOrderDetails ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i2 in i1?.RelatedPartyDetails ?? [])
+                    {
+                        if (!(!(i2?.OrderOriginatorEligibility is not null)))
+                            Fail("IndividualOrderDetails[" + r2 + "].RelatedPartyDetails[" + r3 + "].OrderOriginatorEligibility", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

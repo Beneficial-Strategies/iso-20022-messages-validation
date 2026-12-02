@@ -16,10 +16,13 @@ public partial class TradePartyIdentificationQuery8Validator : AbstractValidator
     {
         // ── OneElementPresentRule ── LEI[*] is present or AnyBIC[*] is present or ClientIdentification[*] is present or NotReported is present
         // At least one of the 3 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (((x?.LEI ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.LEI?.Any() ?? false))) || (((x?.AnyBIC ?? []).All(i2 => RuleOps.Has(i2))) && ((x?.AnyBIC?.Any() ?? false))) || (((x?.ClientIdentification ?? []).All(i3 => RuleOps.Has(i3))) && ((x?.ClientIdentification?.Any() ?? false))) || (x?.NotReported is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("TradePartyIdentificationQuery8: At least one of the 3 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "TradePartyIdentificationQuery8: At least one of the 3 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((((x?.LEI ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.LEI?.Any() ?? false))) || (((x?.AnyBIC ?? []).All(i2 => RuleOps.Has(i2))) && ((x?.AnyBIC?.Any() ?? false))) || (((x?.ClientIdentification ?? []).All(i3 => RuleOps.Has(i3))) && ((x?.ClientIdentification?.Any() ?? false))) || (x?.NotReported is not null)))
+                Fail("LEI[*]", "one of these must hold: LEI[*] is present or AnyBIC[*] is present or ClientIdentification[*] is present or NotReported is present");
+        });
 
         AddHandWrittenRules();
     }

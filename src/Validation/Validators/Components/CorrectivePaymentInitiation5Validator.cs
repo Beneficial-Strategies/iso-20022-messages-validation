@@ -24,17 +24,29 @@ public partial class CorrectivePaymentInitiation5Validator : AbstractValidator<I
 
         // ── IdentificationRule ── InstructionIdentification is present and EndToEndIdentification is present and UETR is present
         // Either InstructionIdentification, EndToEndIdentification or UETR must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.InstructionIdentification is not null) && (x?.EndToEndIdentification is not null) && (x?.UETR is not null))
-            .WithName("IdentificationRule")
-            .WithMessage("CorrectivePaymentInitiation5: Either InstructionIdentification, EndToEndIdentification or UETR must be present. (IdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IdentificationRule", "CorrectivePaymentInitiation5: Either InstructionIdentification, EndToEndIdentification or UETR must be present. (IdentificationRule).", property, expected);
+            if (!(x?.InstructionIdentification is not null))
+                Fail("InstructionIdentification", "must be present");
+            if (!(x?.EndToEndIdentification is not null))
+                Fail("EndToEndIdentification", "must be present");
+            if (!(x?.UETR is not null))
+                Fail("UETR", "must be present");
+        });
 
         // ── RequestedDateRule ── RequestedExecutionDate is present and RequestedCollectionDate is present
         // Either RequestedExecutionDate or RequestedCollectionDate must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.RequestedExecutionDate is not null) && (x?.RequestedCollectionDate is not null))
-            .WithName("RequestedDateRule")
-            .WithMessage("CorrectivePaymentInitiation5: Either RequestedExecutionDate or RequestedCollectionDate must be present. (RequestedDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestedDateRule", "CorrectivePaymentInitiation5: Either RequestedExecutionDate or RequestedCollectionDate must be present. (RequestedDateRule).", property, expected);
+            if (!(x?.RequestedExecutionDate is not null))
+                Fail("RequestedExecutionDate", "must be present");
+            if (!(x?.RequestedCollectionDate is not null))
+                Fail("RequestedCollectionDate", "must be present");
+        });
 
         AddHandWrittenRules();
     }

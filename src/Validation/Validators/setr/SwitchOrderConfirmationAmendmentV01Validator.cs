@@ -41,10 +41,26 @@ public partial class SwitchOrderConfirmationAmendmentV01Validator : AbstractVali
         // ── OrderOriginatorEligibility4Rule ── in each SwitchExecutionDetails: if InvestmentAccountDetails.OrderOriginatorEligibility is present: RelatedPartyDetails[*].OrderOriginatorEligibility is absent
         // Either SwitchExecutionDetails/InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of SwitchExecutionDetails/RelatedPartyDetails/OrderOriginatorEligibility) may be present, but not both.
         // (the rule is read from the prose (translations/OrderOriginatorEligibility4Rule.c585ba10.json))
-        RuleFor(x => x)
-            .Must(x => (x?.SwitchExecutionDetails ?? []).All(i1 => !(i1?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null) || ((i1?.RelatedPartyDetails ?? []).All(i2 => !(i2?.OrderOriginatorEligibility is not null)))))
-            .WithName("OrderOriginatorEligibility4Rule")
-            .WithMessage("SwitchOrderConfirmationAmendmentV01: Either SwitchExecutionDetails/InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of SwitchExecutionDetails/RelatedPartyDetails/OrderOriginatorEligibility) may be present, but not both. (OrderOriginatorEligibility4Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OrderOriginatorEligibility4Rule", "SwitchOrderConfirmationAmendmentV01: Either SwitchExecutionDetails/InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of SwitchExecutionDetails/RelatedPartyDetails/OrderOriginatorEligibility) may be present, but not both. (OrderOriginatorEligibility4Rule).", property, expected);
+            var row0 = 0;
+            foreach (var i1 in x?.SwitchExecutionDetails ?? [])
+            {
+                var row0Name = "SwitchExecutionDetails[" + row0++ + "].";
+                if (i1?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null)
+                {
+                    var r2 = 0;
+                    foreach (var i2 in i1?.RelatedPartyDetails ?? [])
+                    {
+                        if (!(!(i2?.OrderOriginatorEligibility is not null)))
+                            Fail(row0Name + "RelatedPartyDetails[" + r2 + "].OrderOriginatorEligibility", "must not be present");
+                        r2++;
+                    }
+                }
+            }
+        });
 
         // MultipleSwitchExecutionRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.
         //   If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails may only be present once.

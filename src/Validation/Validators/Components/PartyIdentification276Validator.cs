@@ -22,10 +22,13 @@ public partial class PartyIdentification276Validator : AbstractValidator<IPartyI
 
         // ── LegalPersonOrNaturalPersonRule ── LegalPerson[*] is present or NaturalPerson[*] is present
         // At least one occurrence of either NaturalPerson or LegalPerson must be present.
-        RuleFor(x => x)
-            .Must(x => (((x?.LegalPerson ?? []).All(i1 => i1 is not null)) && ((x?.LegalPerson?.Any() ?? false))) || (((x?.NaturalPerson ?? []).All(i2 => i2 is not null)) && ((x?.NaturalPerson?.Any() ?? false))))
-            .WithName("LegalPersonOrNaturalPersonRule")
-            .WithMessage("PartyIdentification276: At least one occurrence of either NaturalPerson or LegalPerson must be present. (LegalPersonOrNaturalPersonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("LegalPersonOrNaturalPersonRule", "PartyIdentification276: At least one occurrence of either NaturalPerson or LegalPerson must be present. (LegalPersonOrNaturalPersonRule).", property, expected);
+            if (!((((x?.LegalPerson ?? []).All(i1 => i1 is not null)) && ((x?.LegalPerson?.Any() ?? false))) || (((x?.NaturalPerson ?? []).All(i2 => i2 is not null)) && ((x?.NaturalPerson?.Any() ?? false)))))
+                Fail("LegalPerson[*]", "one of these must hold: LegalPerson[*] is present or NaturalPerson[*] is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -38,18 +38,30 @@ public partial class AgentCADeactivationStatusAdviceV01Validator : AbstractValid
         // ── DeactivationInstructionStatusRule ── if AgentCADeactivationInstructionIdentification is present: DeactivationInstructionStatus is present
         // If AgentCADeactivationInstructionIdentification is present, then at least one occurrence of DeactivationInstructionStatus must be present.
         // (the rule is read from the prose (translations/DeactivationInstructionStatusRule.6403b8d7.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.AgentCADeactivationInstructionIdentification is not null) || ((x?.DeactivationInstructionStatus?.Any() ?? false)))
-            .WithName("DeactivationInstructionStatusRule")
-            .WithMessage("AgentCADeactivationStatusAdviceV01: If AgentCADeactivationInstructionIdentification is present, then at least one occurrence of DeactivationInstructionStatus must be present. (DeactivationInstructionStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeactivationInstructionStatusRule", "AgentCADeactivationStatusAdviceV01: If AgentCADeactivationInstructionIdentification is present, then at least one occurrence of DeactivationInstructionStatus must be present. (DeactivationInstructionStatusRule).", property, expected);
+            if (x?.AgentCADeactivationInstructionIdentification is not null)
+            {
+                if (!((x?.DeactivationInstructionStatus?.Any() ?? false)))
+                    Fail("DeactivationInstructionStatus", "must be present");
+            }
+        });
 
         // ── DeactivationCancellationRequestStatusRule ── if AgentCADeactivationCancellationRequestIdentification is present: DeactivationCancellationRequestStatus is present
         // If AgentCADeactivationCancellationRequestIdentification is present, then DeactivationCancellationRequestStatus must be present.
         // (the rule is read from the prose (translations/DeactivationCancellationRequestStatusRule.7d3e2ceb.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.AgentCADeactivationCancellationRequestIdentification is not null) || (x?.DeactivationCancellationRequestStatus is not null))
-            .WithName("DeactivationCancellationRequestStatusRule")
-            .WithMessage("AgentCADeactivationStatusAdviceV01: If AgentCADeactivationCancellationRequestIdentification is present, then DeactivationCancellationRequestStatus must be present. (DeactivationCancellationRequestStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeactivationCancellationRequestStatusRule", "AgentCADeactivationStatusAdviceV01: If AgentCADeactivationCancellationRequestIdentification is present, then DeactivationCancellationRequestStatus must be present. (DeactivationCancellationRequestStatusRule).", property, expected);
+            if (x?.AgentCADeactivationCancellationRequestIdentification is not null)
+            {
+                if (!(x?.DeactivationCancellationRequestStatus is not null))
+                    Fail("DeactivationCancellationRequestStatus", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

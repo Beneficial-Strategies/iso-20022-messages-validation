@@ -72,7 +72,7 @@ public class CustomerPaymentReversalV13ValidatorTests
                 ]))));
         var result = _sut.Validate(msg);
         Assert.False(result.IsValid);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupReversalAndPaymentInformationNotPresentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupReversalAndPaymentInformationNotPresentRule");
     }
 
     [Fact]
@@ -84,7 +84,7 @@ public class CustomerPaymentReversalV13ValidatorTests
             .Set(x => x.OriginalPaymentInformationAndReversal).To([]));
         var result = _sut.Validate(msg);
         Assert.False(result.IsValid);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupReversalAndReasonRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupReversalAndReasonRule");
     }
 
     [Fact]
@@ -94,7 +94,7 @@ public class CustomerPaymentReversalV13ValidatorTests
             .Set(x => x.OriginalPaymentInformationAndReversal).To([]));
         var result = _sut.Validate(msg);
         Assert.False(result.IsValid);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupReversalAndPaymentInformationPresentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupReversalAndPaymentInformationPresentRule");
     }
 
     [Fact]

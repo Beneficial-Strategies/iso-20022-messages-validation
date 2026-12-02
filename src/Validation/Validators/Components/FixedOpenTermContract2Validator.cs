@@ -16,10 +16,13 @@ public partial class FixedOpenTermContract2Validator : AbstractValidator<IFixedO
     {
         // ── OneElementPresentRule ── MaturityDate is present or TerminationOption is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.MaturityDate is not null) || (x?.TerminationOption is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("FixedOpenTermContract2: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "FixedOpenTermContract2: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.MaturityDate is not null) || (x?.TerminationOption is not null)))
+                Fail("MaturityDate", "one of these must hold: MaturityDate is present or TerminationOption is present");
+        });
 
         AddHandWrittenRules();
     }

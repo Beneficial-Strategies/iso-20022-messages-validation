@@ -34,97 +34,213 @@ public partial class PaymentReturnV11Validator : AbstractValidator<IPaymentRetur
 
         // ── InstructedAgentRule ── if GroupHeader.InstructedAgent is present: TransactionInformation[*].InstructedAgent is absent
         // If GroupHeader/InstructedAgent is present, then TransactionInformation/InstructedAgent is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InstructedAgent is not null) || ((x?.TransactionInformation ?? []).All(i1 => !(i1?.InstructedAgent is not null))))
-            .WithName("InstructedAgentRule")
-            .WithMessage("PaymentReturnV11: If GroupHeader/InstructedAgent is present, then TransactionInformation/InstructedAgent is not allowed. (InstructedAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedAgentRule", "PaymentReturnV11: If GroupHeader/InstructedAgent is present, then TransactionInformation/InstructedAgent is not allowed. (InstructedAgentRule).", property, expected);
+            if (x?.GroupHeader?.InstructedAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InstructedAgent is not null)))
+                        Fail("TransactionInformation[" + r2 + "].InstructedAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── InstructingAgentRule ── if GroupHeader.InstructingAgent is present: TransactionInformation[*].InstructingAgent is absent
         // If GroupHeader/InstructingAgent is present, then TransactionInformation/InstructingAgent is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InstructingAgent is not null) || ((x?.TransactionInformation ?? []).All(i1 => !(i1?.InstructingAgent is not null))))
-            .WithName("InstructingAgentRule")
-            .WithMessage("PaymentReturnV11: If GroupHeader/InstructingAgent is present, then TransactionInformation/InstructingAgent is not allowed. (InstructingAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructingAgentRule", "PaymentReturnV11: If GroupHeader/InstructingAgent is present, then TransactionInformation/InstructingAgent is not allowed. (InstructingAgentRule).", property, expected);
+            if (x?.GroupHeader?.InstructingAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InstructingAgent is not null)))
+                        Fail("TransactionInformation[" + r2 + "].InstructingAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupReturnAndNumberOfTransactionsRule ── if GroupHeader.GroupReturn is present and GroupHeader.GroupReturn equals false: GroupHeader.NumberOfTransactions equals Number Occurrences TransactionInformation
         // If GroupHeader/GroupReturn is false, then GroupHeader/NumberOfTransactions must equal the number of occurrences of TransactionInformation.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReturn, "false"))) || (RuleOps.Number(x?.GroupHeader?.NumberOfTransactions) == ((x?.TransactionInformation) ?? []).Count()))
-            .WithName("GroupReturnAndNumberOfTransactionsRule")
-            .WithMessage("PaymentReturnV11: If GroupHeader/GroupReturn is false, then GroupHeader/NumberOfTransactions must equal the number of occurrences of TransactionInformation. (GroupReturnAndNumberOfTransactionsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReturnAndNumberOfTransactionsRule", "PaymentReturnV11: If GroupHeader/GroupReturn is false, then GroupHeader/NumberOfTransactions must equal the number of occurrences of TransactionInformation. (GroupReturnAndNumberOfTransactionsRule).", property, expected);
+            if ((x?.GroupHeader?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReturn, "false")))
+            {
+                if (!(RuleOps.Number(x?.GroupHeader?.NumberOfTransactions) == ((x?.TransactionInformation) ?? []).Count()))
+                    Fail("GroupHeader.NumberOfTransactions", "must equal the number of occurrences of TransactionInformation");
+            }
+        });
 
         // ── GroupReturnAndReturnReasonRule ── if GroupHeader.GroupReturn is present and GroupHeader.GroupReturn equals true and OriginalGroupInformation.ReturnReasonInformation[*].AdditionalInformation[1] is present: OriginalGroupInformation.ReturnReasonInformation[*].Reason is present
         // If GroupHeader/GroupReturn is true, then OriginalGroupInformation/ReturnReasonInformation/ReturnReason must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReturn, "true")) && (((x?.OriginalGroupInformation?.ReturnReasonInformation ?? []).All(i3 => (i3?.AdditionalInformation?.Skip(0).Any() ?? false))) && ((x?.OriginalGroupInformation?.ReturnReasonInformation ?? []).Any(i5 => (i5?.AdditionalInformation?.Skip(0).Any() ?? false))))) || (((x?.OriginalGroupInformation?.ReturnReasonInformation ?? []).All(i1 => i1?.Reason is not null)) && ((x?.OriginalGroupInformation?.ReturnReasonInformation ?? []).Any(i2 => i2?.Reason is not null))))
-            .WithName("GroupReturnAndReturnReasonRule")
-            .WithMessage("PaymentReturnV11: If GroupHeader/GroupReturn is true, then OriginalGroupInformation/ReturnReasonInformation/ReturnReason must be present. (GroupReturnAndReturnReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReturnAndReturnReasonRule", "PaymentReturnV11: If GroupHeader/GroupReturn is true, then OriginalGroupInformation/ReturnReasonInformation/ReturnReason must be present. (GroupReturnAndReturnReasonRule).", property, expected);
+            if ((x?.GroupHeader?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReturn, "true")) && (((x?.OriginalGroupInformation?.ReturnReasonInformation ?? []).All(i1 => (i1?.AdditionalInformation?.Skip(0).Any() ?? false))) && ((x?.OriginalGroupInformation?.ReturnReasonInformation ?? []).Any(i3 => (i3?.AdditionalInformation?.Skip(0).Any() ?? false)))))
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i5 in x?.OriginalGroupInformation?.ReturnReasonInformation ?? [])
+                {
+                    found1++;
+                    if (!(i5?.Reason is not null))
+                        Fail("OriginalGroupInformation.ReturnReasonInformation[" + r2 + "].Reason", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("OriginalGroupInformation.ReturnReasonInformation", "must have at least one occurrence with Reason");
+            }
+        });
 
         // ── TotalReturnedInterbankSettlementAmountRule ── if GroupHeader.TotalReturnedInterbankSettlementAmount is present and TransactionInformation[1] is present and TransactionInformation[*].ReturnedInterbankSettlementAmount is present: TransactionInformation[*].ReturnedInterbankSettlementAmount.@Currency equals /GroupHeader/TotalReturnedInterbankSettlementAmount/@Currency
         // If GroupHeader/TotalReturnedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReturnedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReturnedInterbankSettlementAmount.
         RuleFor(x => x)
             .Must(x => !((x?.GroupHeader?.TotalReturnedInterbankSettlementAmount is not null) && (x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.TransactionInformation ?? []).All(i3 => i3?.ReturnedInterbankSettlementAmount is not null)) && ((x?.TransactionInformation ?? []).Any(i4 => i4?.ReturnedInterbankSettlementAmount is not null)))) || ((x?.TransactionInformation ?? []).All(i1 => i1?.ReturnedInterbankSettlementAmount?.Currency == x?.GroupHeader?.TotalReturnedInterbankSettlementAmount?.Currency)))
             .WithName("TotalReturnedInterbankSettlementAmountRule")
+            .WithErrorCode("TotalReturnedInterbankSettlementAmountRule")
             .WithMessage("PaymentReturnV11: If GroupHeader/TotalReturnedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReturnedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReturnedInterbankSettlementAmount. (TotalReturnedInterbankSettlementAmountRule).");
 
         // ── TotalReturnedInterbankSettlementAmountAndSumRule ── if GroupHeader.TotalReturnedInterbankSettlementAmount is present: GroupHeader.TotalReturnedInterbankSettlementAmount equals sum of TransactionInformation/ReturnedInterbankSttlementAmount
         // GroupHeader/TotalReturnedInterbankSettlementAmount must equal the sum of all occurrences of TransactionInformation/ReturnedInterbankSettlementAmount when present.
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.TotalReturnedInterbankSettlementAmount is not null) || (RuleOps.Number(x?.GroupHeader?.TotalReturnedInterbankSettlementAmount) == (x?.TransactionInformation ?? []).Sum(t => (decimal?)t?.ReturnedInterbankSettlementAmount?.Amount)))
-            .WithName("TotalReturnedInterbankSettlementAmountAndSumRule")
-            .WithMessage("PaymentReturnV11: GroupHeader/TotalReturnedInterbankSettlementAmount must equal the sum of all occurrences of TransactionInformation/ReturnedInterbankSettlementAmount when present. (TotalReturnedInterbankSettlementAmountAndSumRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalReturnedInterbankSettlementAmountAndSumRule", "PaymentReturnV11: GroupHeader/TotalReturnedInterbankSettlementAmount must equal the sum of all occurrences of TransactionInformation/ReturnedInterbankSettlementAmount when present. (TotalReturnedInterbankSettlementAmountAndSumRule).", property, expected);
+            if (x?.GroupHeader?.TotalReturnedInterbankSettlementAmount is not null)
+            {
+                if (!(RuleOps.Number(x?.GroupHeader?.TotalReturnedInterbankSettlementAmount) == (x?.TransactionInformation ?? []).Sum(t => (decimal?)t?.ReturnedInterbankSettlementAmount?.Amount)))
+                    Fail("GroupHeader.TotalReturnedInterbankSettlementAmount", "must equal the sum of TransactionInformation.ReturnedInterbankSettlementAmount");
+            }
+        });
 
         // ── OriginalGroupInformationRule ── if OriginalGroupInformation is present: TransactionInformation[*].OriginalGroupInformation is absent
         // If OriginalGroupInformation is present, then TransactionInformation/OriginalGroupInformation is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.OriginalGroupInformation is not null) || ((x?.TransactionInformation ?? []).All(i1 => !(i1?.OriginalGroupInformation is not null))))
-            .WithName("OriginalGroupInformationRule")
-            .WithMessage("PaymentReturnV11: If OriginalGroupInformation is present, then TransactionInformation/OriginalGroupInformation is not allowed. (OriginalGroupInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OriginalGroupInformationRule", "PaymentReturnV11: If OriginalGroupInformation is present, then TransactionInformation/OriginalGroupInformation is not allowed. (OriginalGroupInformationRule).", property, expected);
+            if (x?.OriginalGroupInformation is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformation ?? [])
+                {
+                    if (!(!(i1?.OriginalGroupInformation is not null)))
+                        Fail("TransactionInformation[" + r2 + "].OriginalGroupInformation", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── NoCoverSettlementMethodRule ── if GroupHeader.SettlementInformation is present and GroupHeader.SettlementInformation.SettlementMethod equals CoverMethod: substring(.OriginalGroupInformation.OriginalMessageNameIdentification,1,8) differs from pacs.003
         // GroupHeader/SettlementInformation/SettlementMethod must be different from COVE (Cover) when returning direct debit transactions.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.SettlementInformation is not null) && (x?.GroupHeader?.SettlementInformation?.SettlementMethod == SettlementMethod1Code.CoverMethod)) || (!RuleOps.IsText(RuleOps.Substring(x?.OriginalGroupInformation?.OriginalMessageNameIdentification, 1, 8), "pacs.003")))
-            .WithName("NoCoverSettlementMethodRule")
-            .WithMessage("PaymentReturnV11: GroupHeader/SettlementInformation/SettlementMethod must be different from COVE (Cover) when returning direct debit transactions. (NoCoverSettlementMethodRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NoCoverSettlementMethodRule", "PaymentReturnV11: GroupHeader/SettlementInformation/SettlementMethod must be different from COVE (Cover) when returning direct debit transactions. (NoCoverSettlementMethodRule).", property, expected);
+            if ((x?.GroupHeader?.SettlementInformation is not null) && (x?.GroupHeader?.SettlementInformation?.SettlementMethod == SettlementMethod1Code.CoverMethod))
+            {
+                if (!(!RuleOps.IsText(RuleOps.Substring(x?.OriginalGroupInformation?.OriginalMessageNameIdentification, 1, 8), "pacs.003")))
+                    Fail("OriginalGroupInformation.OriginalMessageNameIdentification", "must not equal pacs.003");
+            }
+        });
 
         // ── GroupHeaderInterbankSettlementDateRule ── if GroupHeader.InterbankSettlementDate is present: TransactionInformation[*].InterbankSettlementDate is absent
         // If GroupHeader/InterbankSettlementDate is present, then TransactionInformation/InterbankSettlementDate is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InterbankSettlementDate is not null) || ((x?.TransactionInformation ?? []).All(i1 => !(i1?.InterbankSettlementDate is not null))))
-            .WithName("GroupHeaderInterbankSettlementDateRule")
-            .WithMessage("PaymentReturnV11: If GroupHeader/InterbankSettlementDate is present, then TransactionInformation/InterbankSettlementDate is not allowed. (GroupHeaderInterbankSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupHeaderInterbankSettlementDateRule", "PaymentReturnV11: If GroupHeader/InterbankSettlementDate is present, then TransactionInformation/InterbankSettlementDate is not allowed. (GroupHeaderInterbankSettlementDateRule).", property, expected);
+            if (x?.GroupHeader?.InterbankSettlementDate is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InterbankSettlementDate is not null)))
+                        Fail("TransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── TransactionInterbankSettlementDateRule ── if GroupHeader.InterbankSettlementDate is absent: TransactionInformation[*].InterbankSettlementDate is present
         // If GroupHeader/InterbankSettlementDate is not present, then TransactionInformation/InterbankSettlementDate must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.GroupHeader?.InterbankSettlementDate is not null)) || (((x?.TransactionInformation ?? []).All(i1 => i1?.InterbankSettlementDate is not null)) && ((x?.TransactionInformation ?? []).Any(i2 => i2?.InterbankSettlementDate is not null))))
-            .WithName("TransactionInterbankSettlementDateRule")
-            .WithMessage("PaymentReturnV11: If GroupHeader/InterbankSettlementDate is not present, then TransactionInformation/InterbankSettlementDate must be present. (TransactionInterbankSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionInterbankSettlementDateRule", "PaymentReturnV11: If GroupHeader/InterbankSettlementDate is not present, then TransactionInformation/InterbankSettlementDate must be present. (TransactionInterbankSettlementDateRule).", property, expected);
+            if (!(x?.GroupHeader?.InterbankSettlementDate is not null))
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformation ?? [])
+                {
+                    found1++;
+                    if (!(i1?.InterbankSettlementDate is not null))
+                        Fail("TransactionInformation[" + r2 + "].InterbankSettlementDate", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("TransactionInformation", "must have at least one occurrence with InterbankSettlementDate");
+            }
+        });
 
         // ── GroupReturnAndTransactionInformationNotPresentRule ── if GroupHeader.GroupReturn is present and GroupHeader.GroupReturn equals true: TransactionInformation[*] is absent
         // If GroupHeader/GroupReturn is true, then TransactionInformation is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReturn, "true"))) || ((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
-            .WithName("GroupReturnAndTransactionInformationNotPresentRule")
-            .WithMessage("PaymentReturnV11: If GroupHeader/GroupReturn is true, then TransactionInformation is not allowed. (GroupReturnAndTransactionInformationNotPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReturnAndTransactionInformationNotPresentRule", "PaymentReturnV11: If GroupHeader/GroupReturn is true, then TransactionInformation is not allowed. (GroupReturnAndTransactionInformationNotPresentRule).", property, expected);
+            if ((x?.GroupHeader?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReturn, "true")))
+            {
+                if (!((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
+                    Fail("TransactionInformation[*]", "must not be present");
+            }
+        });
 
         // ── GroupReturnAndTransactionInformationPresentRule ── if GroupHeader.GroupReturn is present and GroupHeader.GroupReturn equals false: TransactionInformation[1] is present
         // If GroupHeader/GroupReturn is false, then at least one occurrence of TransactionInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReturn, "false"))) || (x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null))
-            .WithName("GroupReturnAndTransactionInformationPresentRule")
-            .WithMessage("PaymentReturnV11: If GroupHeader/GroupReturn is false, then at least one occurrence of TransactionInformation must be present. (GroupReturnAndTransactionInformationPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReturnAndTransactionInformationPresentRule", "PaymentReturnV11: If GroupHeader/GroupReturn is false, then at least one occurrence of TransactionInformation must be present. (GroupReturnAndTransactionInformationPresentRule).", property, expected);
+            if ((x?.GroupHeader?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReturn, "false")))
+            {
+                if (!(x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null))
+                    Fail("TransactionInformation[0]", "must be present");
+            }
+        });
 
         // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
         //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
 
         // ── PaymentTypeInformationRule ── if GroupHeader.PaymentTypeInformation is present: TransactionInformation[*].PaymentTypeInformation is absent
         // If GroupHeader/PaymentTypeInformation is present, then TransactionInformation/PaymentTypeInformation is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.PaymentTypeInformation is not null) || ((x?.TransactionInformation ?? []).All(i1 => !(i1?.PaymentTypeInformation is not null))))
-            .WithName("PaymentTypeInformationRule")
-            .WithMessage("PaymentReturnV11: If GroupHeader/PaymentTypeInformation is present, then TransactionInformation/PaymentTypeInformation is not allowed. (PaymentTypeInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentTypeInformationRule", "PaymentReturnV11: If GroupHeader/PaymentTypeInformation is present, then TransactionInformation/PaymentTypeInformation is not allowed. (PaymentTypeInformationRule).", property, expected);
+            if (x?.GroupHeader?.PaymentTypeInformation is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformation ?? [])
+                {
+                    if (!(!(i1?.PaymentTypeInformation is not null)))
+                        Fail("TransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

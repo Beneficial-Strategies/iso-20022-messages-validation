@@ -69,66 +69,120 @@ public partial class CreditTransferTransaction23Validator : AbstractValidator<IC
 
         // ── IntermediaryAgent2Rule ── if IntermediaryAgent2 is present: IntermediaryAgent1 is present
         // If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.IntermediaryAgent2 is not null) || (x?.IntermediaryAgent1 is not null))
-            .WithName("IntermediaryAgent2Rule")
-            .WithMessage("CreditTransferTransaction23: If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present. (IntermediaryAgent2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgent2Rule", "CreditTransferTransaction23: If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present. (IntermediaryAgent2Rule).", property, expected);
+            if (x?.IntermediaryAgent2 is not null)
+            {
+                if (!(x?.IntermediaryAgent1 is not null))
+                    Fail("IntermediaryAgent1", "must be present");
+            }
+        });
 
         // ── IntermediaryAgent3Rule ── if IntermediaryAgent3 is present: IntermediaryAgent2 is present
         // If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.IntermediaryAgent3 is not null) || (x?.IntermediaryAgent2 is not null))
-            .WithName("IntermediaryAgent3Rule")
-            .WithMessage("CreditTransferTransaction23: If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present. (IntermediaryAgent3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgent3Rule", "CreditTransferTransaction23: If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present. (IntermediaryAgent3Rule).", property, expected);
+            if (x?.IntermediaryAgent3 is not null)
+            {
+                if (!(x?.IntermediaryAgent2 is not null))
+                    Fail("IntermediaryAgent2", "must be present");
+            }
+        });
 
         // ── IntermediaryAgent1Rule ── if IntermediaryAgent1 is present: CreditorAgent is present
         // If IntermediaryAgent1 is present, then CreditorAgent must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.IntermediaryAgent1 is not null) || (x?.CreditorAgent is not null))
-            .WithName("IntermediaryAgent1Rule")
-            .WithMessage("CreditTransferTransaction23: If IntermediaryAgent1 is present, then CreditorAgent must be present. (IntermediaryAgent1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgent1Rule", "CreditTransferTransaction23: If IntermediaryAgent1 is present, then CreditorAgent must be present. (IntermediaryAgent1Rule).", property, expected);
+            if (x?.IntermediaryAgent1 is not null)
+            {
+                if (!(x?.CreditorAgent is not null))
+                    Fail("CreditorAgent", "must be present");
+            }
+        });
 
         // ── IntermediaryAgent1AccountRule ── if IntermediaryAgent1 is absent: IntermediaryAgent1Account is absent
         // If IntermediaryAgent1Account is present, then IntermediaryAgent1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.IntermediaryAgent1 is not null)) || (!(x?.IntermediaryAgent1Account is not null)))
-            .WithName("IntermediaryAgent1AccountRule")
-            .WithMessage("CreditTransferTransaction23: If IntermediaryAgent1Account is present, then IntermediaryAgent1 must be present. (IntermediaryAgent1AccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgent1AccountRule", "CreditTransferTransaction23: If IntermediaryAgent1Account is present, then IntermediaryAgent1 must be present. (IntermediaryAgent1AccountRule).", property, expected);
+            if (!(x?.IntermediaryAgent1 is not null))
+            {
+                if (!(!(x?.IntermediaryAgent1Account is not null)))
+                    Fail("IntermediaryAgent1Account", "must not be present");
+            }
+        });
 
         // ── IntermediaryAgent2AccountRule ── if IntermediaryAgent2 is absent: IntermediaryAgent2Account is absent
         // If IntermediaryAgent2Account is present, then IntermediaryAgent2 must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.IntermediaryAgent2 is not null)) || (!(x?.IntermediaryAgent2Account is not null)))
-            .WithName("IntermediaryAgent2AccountRule")
-            .WithMessage("CreditTransferTransaction23: If IntermediaryAgent2Account is present, then IntermediaryAgent2 must be present. (IntermediaryAgent2AccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgent2AccountRule", "CreditTransferTransaction23: If IntermediaryAgent2Account is present, then IntermediaryAgent2 must be present. (IntermediaryAgent2AccountRule).", property, expected);
+            if (!(x?.IntermediaryAgent2 is not null))
+            {
+                if (!(!(x?.IntermediaryAgent2Account is not null)))
+                    Fail("IntermediaryAgent2Account", "must not be present");
+            }
+        });
 
         // ── IntermediaryAgent3AccountRule ── if IntermediaryAgent3 is absent: IntermediaryAgent3Account is absent
         // If IntermediaryAgent3Account is present, then IntermediaryAgent3 must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.IntermediaryAgent3 is not null)) || (!(x?.IntermediaryAgent3Account is not null)))
-            .WithName("IntermediaryAgent3AccountRule")
-            .WithMessage("CreditTransferTransaction23: If IntermediaryAgent3Account is present, then IntermediaryAgent3 must be present. (IntermediaryAgent3AccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgent3AccountRule", "CreditTransferTransaction23: If IntermediaryAgent3Account is present, then IntermediaryAgent3 must be present. (IntermediaryAgent3AccountRule).", property, expected);
+            if (!(x?.IntermediaryAgent3 is not null))
+            {
+                if (!(!(x?.IntermediaryAgent3Account is not null)))
+                    Fail("IntermediaryAgent3Account", "must not be present");
+            }
+        });
 
         // ── PreviousInstructingAgentAccountRule ── if PreviousInstructingAgent is absent: PreviousInstructingAgentAccount is absent
         // If PreviousInstructingAgentAccount is present, then PreviousInstructingAgent must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.PreviousInstructingAgent is not null)) || (!(x?.PreviousInstructingAgentAccount is not null)))
-            .WithName("PreviousInstructingAgentAccountRule")
-            .WithMessage("CreditTransferTransaction23: If PreviousInstructingAgentAccount is present, then PreviousInstructingAgent must be present. (PreviousInstructingAgentAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PreviousInstructingAgentAccountRule", "CreditTransferTransaction23: If PreviousInstructingAgentAccount is present, then PreviousInstructingAgent must be present. (PreviousInstructingAgentAccountRule).", property, expected);
+            if (!(x?.PreviousInstructingAgent is not null))
+            {
+                if (!(!(x?.PreviousInstructingAgentAccount is not null)))
+                    Fail("PreviousInstructingAgentAccount", "must not be present");
+            }
+        });
 
         // ── DebtorAgentAccountRule ── if DebtorAgent is absent: DebtorAgentAccount is absent
         // If DebtorAgentAccount is present, then DebtorAgent must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.DebtorAgent is not null)) || (!(x?.DebtorAgentAccount is not null)))
-            .WithName("DebtorAgentAccountRule")
-            .WithMessage("CreditTransferTransaction23: If DebtorAgentAccount is present, then DebtorAgent must be present. (DebtorAgentAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DebtorAgentAccountRule", "CreditTransferTransaction23: If DebtorAgentAccount is present, then DebtorAgent must be present. (DebtorAgentAccountRule).", property, expected);
+            if (!(x?.DebtorAgent is not null))
+            {
+                if (!(!(x?.DebtorAgentAccount is not null)))
+                    Fail("DebtorAgentAccount", "must not be present");
+            }
+        });
 
         // ── CreditorAgentAccountRule ── if CreditorAgent is absent: CreditorAgentAccount is absent
         // If CreditorAgentAccount is present, then CreditorAgent must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.CreditorAgent is not null)) || (!(x?.CreditorAgentAccount is not null)))
-            .WithName("CreditorAgentAccountRule")
-            .WithMessage("CreditTransferTransaction23: If CreditorAgentAccount is present, then CreditorAgent must be present. (CreditorAgentAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CreditorAgentAccountRule", "CreditTransferTransaction23: If CreditorAgentAccount is present, then CreditorAgent must be present. (CreditorAgentAccountRule).", property, expected);
+            if (!(x?.CreditorAgent is not null))
+            {
+                if (!(!(x?.CreditorAgentAccount is not null)))
+                    Fail("CreditorAgentAccount", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

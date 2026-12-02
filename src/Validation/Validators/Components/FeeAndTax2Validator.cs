@@ -25,10 +25,13 @@ public partial class FeeAndTax2Validator : AbstractValidator<IFeeAndTax2>
         // ── FeeTaxElementRule ── CommercialAgreementReference is present or IndividualFee is present or IndividualTax is present or DigitalNetworkFee is present
         // One of the elements (CommercialAgreementReference, IndividualFee, IndividualTax, DigitalNetworkFee) must be present.
         // (the rule is read from the prose (translations/FeeTaxElementRule.f79c5fe4.json))
-        RuleFor(x => x)
-            .Must(x => (x?.CommercialAgreementReference is not null) || ((x?.IndividualFee?.Any() ?? false)) || ((x?.IndividualTax?.Any() ?? false)) || ((x?.DigitalNetworkFee?.Any() ?? false)))
-            .WithName("FeeTaxElementRule")
-            .WithMessage("FeeAndTax2: One of the elements (CommercialAgreementReference, IndividualFee, IndividualTax, DigitalNetworkFee) must be present. (FeeTaxElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FeeTaxElementRule", "FeeAndTax2: One of the elements (CommercialAgreementReference, IndividualFee, IndividualTax, DigitalNetworkFee) must be present. (FeeTaxElementRule).", property, expected);
+            if (!((x?.CommercialAgreementReference is not null) || ((x?.IndividualFee?.Any() ?? false)) || ((x?.IndividualTax?.Any() ?? false)) || ((x?.DigitalNetworkFee?.Any() ?? false))))
+                Fail("CommercialAgreementReference", "one of these must hold: CommercialAgreementReference is present or IndividualFee is present or IndividualTax is present or DigitalNetworkFee is present");
+        });
 
         AddHandWrittenRules();
     }

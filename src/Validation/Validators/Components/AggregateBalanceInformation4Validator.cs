@@ -42,10 +42,16 @@ public partial class AggregateBalanceInformation4Validator : AbstractValidator<I
         // ── BalanceAtSafekeepingPlaceRule ── if SafekeepingPlace is present: BalanceAtSafekeepingPlace is absent
         // If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed.
         // (the rule is read from the prose (translations/BalanceAtSafekeepingPlaceRule.8982673c.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.SafekeepingPlace is not null) || ((x?.BalanceAtSafekeepingPlace ?? []).All(i1 => !(i1 is not null))))
-            .WithName("BalanceAtSafekeepingPlaceRule")
-            .WithMessage("AggregateBalanceInformation4: If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed. (BalanceAtSafekeepingPlaceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceAtSafekeepingPlaceRule", "AggregateBalanceInformation4: If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed. (BalanceAtSafekeepingPlaceRule).", property, expected);
+            if (x?.SafekeepingPlace is not null)
+            {
+                if (!((x?.BalanceAtSafekeepingPlace ?? []).All(i1 => !(i1 is not null))))
+                    Fail("BalanceAtSafekeepingPlace", "must not be present");
+            }
+        });
 
         // AggregateQuantityGuideline: a guideline of the specification, not a rule to check:
         //   The AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity if AvailableQuantity and NotAvailableQuantity are both present.
@@ -53,10 +59,21 @@ public partial class AggregateBalanceInformation4Validator : AbstractValidator<I
         // ── AccruedInterestAmountSignRule ── if AccruedInterestAmount is present: AccruedInterestAmountSign is present; and if AccruedInterestAmount is absent: AccruedInterestAmountSign is absent
         // if AccruedInterestAmount is present, then AccruedInterestAmountSign must be present. If AccruedInterestAmount is not present, then AccruedInterestAmountSign may not be present.
         // (the rule is read from the prose (translations/AccruedInterestAmountSignRule.cbfcf08c.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.AccruedInterestAmount is not null) || (x?.AccruedInterestAmountSign is not null)) && (!(!(x?.AccruedInterestAmount is not null)) || (!(x?.AccruedInterestAmountSign is not null))))
-            .WithName("AccruedInterestAmountSignRule")
-            .WithMessage("AggregateBalanceInformation4: if AccruedInterestAmount is present, then AccruedInterestAmountSign must be present. If AccruedInterestAmount is not present, then AccruedInterestAmountSign may not be present. (AccruedInterestAmountSignRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccruedInterestAmountSignRule", "AggregateBalanceInformation4: if AccruedInterestAmount is present, then AccruedInterestAmountSign must be present. If AccruedInterestAmount is not present, then AccruedInterestAmountSign may not be present. (AccruedInterestAmountSignRule).", property, expected);
+            if (x?.AccruedInterestAmount is not null)
+            {
+                if (!(x?.AccruedInterestAmountSign is not null))
+                    Fail("AccruedInterestAmountSign", "must be present");
+            }
+            if (!(x?.AccruedInterestAmount is not null))
+            {
+                if (!(!(x?.AccruedInterestAmountSign is not null)))
+                    Fail("AccruedInterestAmountSign", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

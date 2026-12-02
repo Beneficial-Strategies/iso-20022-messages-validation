@@ -23,24 +23,39 @@ public partial class IssuanceAccount3Validator : AbstractValidator<IIssuanceAcco
 
         // ── IssuanceAccountOrBlockChainAddress1Rule ── if IssuanceAccount is present: IssuanceBlockChainAddressOrWallet is absent
         // If IssuanceAccount is present, IssuanceBlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.IssuanceAccount is not null) || (!(x?.IssuanceBlockChainAddressOrWallet is not null)))
-            .WithName("IssuanceAccountOrBlockChainAddress1Rule")
-            .WithMessage("IssuanceAccount3: If IssuanceAccount is present, IssuanceBlockChainAddressOrWallet must be absent. (IssuanceAccountOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IssuanceAccountOrBlockChainAddress1Rule", "IssuanceAccount3: If IssuanceAccount is present, IssuanceBlockChainAddressOrWallet must be absent. (IssuanceAccountOrBlockChainAddress1Rule).", property, expected);
+            if (x?.IssuanceAccount is not null)
+            {
+                if (!(!(x?.IssuanceBlockChainAddressOrWallet is not null)))
+                    Fail("IssuanceBlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── IssuanceAccountOrBlockChainAddress2Rule ── if IssuanceBlockChainAddressOrWallet is present: IssuanceAccount is absent
         // If IssuanceBlockChainAddressOrWallet is present, IssuanceAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.IssuanceBlockChainAddressOrWallet is not null) || (!(x?.IssuanceAccount is not null)))
-            .WithName("IssuanceAccountOrBlockChainAddress2Rule")
-            .WithMessage("IssuanceAccount3: If IssuanceBlockChainAddressOrWallet is present, IssuanceAccount must be absent. (IssuanceAccountOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IssuanceAccountOrBlockChainAddress2Rule", "IssuanceAccount3: If IssuanceBlockChainAddressOrWallet is present, IssuanceAccount must be absent. (IssuanceAccountOrBlockChainAddress2Rule).", property, expected);
+            if (x?.IssuanceBlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.IssuanceAccount is not null)))
+                    Fail("IssuanceAccount", "must not be present");
+            }
+        });
 
         // ── SecuritiesAccountOrBlockChainAddress3Rule ── IssuanceAccount is present or IssuanceBlockChainAddressOrWallet is present
         // Either IssuanceAccount or IssuanceBlockChainAddressOrWallet must be present but not both.
-        RuleFor(x => x)
-            .Must(x => (x?.IssuanceAccount is not null) || (x?.IssuanceBlockChainAddressOrWallet is not null))
-            .WithName("SecuritiesAccountOrBlockChainAddress3Rule")
-            .WithMessage("IssuanceAccount3: Either IssuanceAccount or IssuanceBlockChainAddressOrWallet must be present but not both. (SecuritiesAccountOrBlockChainAddress3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SecuritiesAccountOrBlockChainAddress3Rule", "IssuanceAccount3: Either IssuanceAccount or IssuanceBlockChainAddressOrWallet must be present but not both. (SecuritiesAccountOrBlockChainAddress3Rule).", property, expected);
+            if (!((x?.IssuanceAccount is not null) || (x?.IssuanceBlockChainAddressOrWallet is not null)))
+                Fail("IssuanceAccount", "one of these must hold: IssuanceAccount is present or IssuanceBlockChainAddressOrWallet is present");
+        });
 
         AddHandWrittenRules();
     }

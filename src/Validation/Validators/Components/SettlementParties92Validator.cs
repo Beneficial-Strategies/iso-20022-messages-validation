@@ -23,24 +23,42 @@ public partial class SettlementParties92Validator : AbstractValidator<ISettlemen
 
         // ── Party3PresenceRule ── if Party3 is present: Party2 is present
         // If Party3 is present, then Party2 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party3 is not null) || (x?.Party2 is not null))
-            .WithName("Party3PresenceRule")
-            .WithMessage("SettlementParties92: If Party3 is present, then Party2 must be present. (Party3PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party3PresenceRule", "SettlementParties92: If Party3 is present, then Party2 must be present. (Party3PresenceRule).", property, expected);
+            if (x?.Party3 is not null)
+            {
+                if (!(x?.Party2 is not null))
+                    Fail("Party2", "must be present");
+            }
+        });
 
         // ── Party4PresenceRule ── if Party4 is present: Party3 is present
         // If Party4 is present, then Party3 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party4 is not null) || (x?.Party3 is not null))
-            .WithName("Party4PresenceRule")
-            .WithMessage("SettlementParties92: If Party4 is present, then Party3 must be present. (Party4PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party4PresenceRule", "SettlementParties92: If Party4 is present, then Party3 must be present. (Party4PresenceRule).", property, expected);
+            if (x?.Party4 is not null)
+            {
+                if (!(x?.Party3 is not null))
+                    Fail("Party3", "must be present");
+            }
+        });
 
         // ── Party5PresenceRule ── if Party5 is present: Party4 is present
         // If Party5 is present, then Party4 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party5 is not null) || (x?.Party4 is not null))
-            .WithName("Party5PresenceRule")
-            .WithMessage("SettlementParties92: If Party5 is present, then Party4 must be present. (Party5PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party5PresenceRule", "SettlementParties92: If Party5 is present, then Party4 must be present. (Party5PresenceRule).", property, expected);
+            if (x?.Party5 is not null)
+            {
+                if (!(x?.Party4 is not null))
+                    Fail("Party4", "must be present");
+            }
+        });
 
         // BookTransferGuideline: a guideline of the specification, not a rule to check:
         //   In case of own account internal transfer, own account external transfer, portfolio transfer and in specie transfer (see SecuritiesTransactionType), the account of (delivering) Party2 at (delivering) Party1 must be provided. For more details, see the relevant market practice document on www.smpg.info.

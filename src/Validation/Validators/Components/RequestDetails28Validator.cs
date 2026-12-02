@@ -31,24 +31,42 @@ public partial class RequestDetails28Validator : AbstractValidator<IRequestDetai
 
         // ── FinancialInstrumentAndAttributesPresenceRule ── if Removal.RemovalType.Code equals Removal: FinancialInstrumentAndAttributes[*] is present
         // If removal type is REMO then Financial Instrument And Attributes must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.Removal?.RemovalType as BeneficialStrategies.Iso20022.Choices.Removal1Choice.ICode)?.Value == FinancialInstrumentRemoval1Code.Removal) || (((x?.FinancialInstrumentAndAttributes ?? []).All(i1 => i1 is not null)) && ((x?.FinancialInstrumentAndAttributes?.Any() ?? false))))
-            .WithName("FinancialInstrumentAndAttributesPresenceRule")
-            .WithMessage("RequestDetails28: If removal type is REMO then Financial Instrument And Attributes must be present. (FinancialInstrumentAndAttributesPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FinancialInstrumentAndAttributesPresenceRule", "RequestDetails28: If removal type is REMO then Financial Instrument And Attributes must be present. (FinancialInstrumentAndAttributesPresenceRule).", property, expected);
+            if ((x?.Removal?.RemovalType as BeneficialStrategies.Iso20022.Choices.Removal1Choice.ICode)?.Value == FinancialInstrumentRemoval1Code.Removal)
+            {
+                if (!(((x?.FinancialInstrumentAndAttributes ?? []).All(i1 => i1 is not null)) && ((x?.FinancialInstrumentAndAttributes?.Any() ?? false))))
+                    Fail("FinancialInstrumentAndAttributes[*]", "must be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress1Rule ── if SafekeepingAccount is present: BlockChainAddressOrWallet is absent
         // If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.SafekeepingAccount is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress1Rule")
-            .WithMessage("RequestDetails28: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress1Rule", "RequestDetails28: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).", property, expected);
+            if (x?.SafekeepingAccount is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: SafekeepingAccount is absent
         // If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.SafekeepingAccount is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress2Rule")
-            .WithMessage("RequestDetails28: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress2Rule", "RequestDetails28: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.SafekeepingAccount is not null)))
+                    Fail("SafekeepingAccount", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

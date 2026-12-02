@@ -58,10 +58,16 @@ public partial class SettlementDetails3Validator : AbstractValidator<ISettlement
 
         // ── FXStandingInstructionPresenceRule ── if HoldIndicator is present and HoldIndicator equals true: FXStandingInstruction is absent
         // If HoldIndicator is present and is value TRUE (Yes), then FXStandingInstruction must be absent.
-        RuleFor(x => x)
-            .Must(x => !((x?.HoldIndicator is not null) && (RuleOps.IsText(x?.HoldIndicator, "true"))) || (!(x?.FXStandingInstruction is not null)))
-            .WithName("FXStandingInstructionPresenceRule")
-            .WithMessage("SettlementDetails3: If HoldIndicator is present and is value TRUE (Yes), then FXStandingInstruction must be absent. (FXStandingInstructionPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FXStandingInstructionPresenceRule", "SettlementDetails3: If HoldIndicator is present and is value TRUE (Yes), then FXStandingInstruction must be absent. (FXStandingInstructionPresenceRule).", property, expected);
+            if ((x?.HoldIndicator is not null) && (RuleOps.IsText(x?.HoldIndicator, "true")))
+            {
+                if (!(!(x?.FXStandingInstruction is not null)))
+                    Fail("FXStandingInstruction", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

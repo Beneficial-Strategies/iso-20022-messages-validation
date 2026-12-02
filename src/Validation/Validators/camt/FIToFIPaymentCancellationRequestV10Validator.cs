@@ -53,17 +53,44 @@ public partial class FIToFIPaymentCancellationRequestV10Validator : AbstractVali
 
         // ── MessageOrGroupCaseRule ── if Case is present and Underlying[1] is present and Underlying[1].OriginalGroupInformationAndCancellation is present: Underlying[*].OriginalGroupInformationAndCancellation.Case is absent
         // Case may be present at either Case, OriginalGroupInformationAndCancellation or TransactionInformation level.
-        RuleFor(x => x)
-            .Must(x => !((x?.Case is not null) && (x?.Underlying?.Skip(0).FirstOrDefault() is not null) && (x?.Underlying?.Skip(0).FirstOrDefault()?.OriginalGroupInformationAndCancellation is not null)) || ((x?.Underlying ?? []).All(i1 => !(i1?.OriginalGroupInformationAndCancellation?.Case is not null))))
-            .WithName("MessageOrGroupCaseRule")
-            .WithMessage("FIToFIPaymentCancellationRequestV10: Case may be present at either Case, OriginalGroupInformationAndCancellation or TransactionInformation level. (MessageOrGroupCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MessageOrGroupCaseRule", "FIToFIPaymentCancellationRequestV10: Case may be present at either Case, OriginalGroupInformationAndCancellation or TransactionInformation level. (MessageOrGroupCaseRule).", property, expected);
+            if ((x?.Case is not null) && (x?.Underlying?.Skip(0).FirstOrDefault() is not null) && (x?.Underlying?.Skip(0).FirstOrDefault()?.OriginalGroupInformationAndCancellation is not null))
+            {
+                var r2 = 0;
+                foreach (var i3 in x?.Underlying ?? [])
+                {
+                    if (!(!(i3?.OriginalGroupInformationAndCancellation?.Case is not null)))
+                        Fail("Underlying[" + r2 + "].OriginalGroupInformationAndCancellation.Case", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── MessageOrTransactionCaseRule ── if Case is present and Underlying[1] is present and Underlying[1].TransactionInformation[1] is present: Underlying[*].TransactionInformation[*].Case is absent
         // Case may be present at either Case, OriginalGroupInformationAndCancellation or TransactionInformation level.
-        RuleFor(x => x)
-            .Must(x => !((x?.Case is not null) && (x?.Underlying?.Skip(0).FirstOrDefault() is not null) && (x?.Underlying?.Skip(0).FirstOrDefault()?.TransactionInformation?.Skip(0).FirstOrDefault() is not null)) || ((x?.Underlying ?? []).All(i1 => (i1?.TransactionInformation ?? []).All(i2 => !(i2?.Case is not null)))))
-            .WithName("MessageOrTransactionCaseRule")
-            .WithMessage("FIToFIPaymentCancellationRequestV10: Case may be present at either Case, OriginalGroupInformationAndCancellation or TransactionInformation level. (MessageOrTransactionCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MessageOrTransactionCaseRule", "FIToFIPaymentCancellationRequestV10: Case may be present at either Case, OriginalGroupInformationAndCancellation or TransactionInformation level. (MessageOrTransactionCaseRule).", property, expected);
+            if ((x?.Case is not null) && (x?.Underlying?.Skip(0).FirstOrDefault() is not null) && (x?.Underlying?.Skip(0).FirstOrDefault()?.TransactionInformation?.Skip(0).FirstOrDefault() is not null))
+            {
+                var r2 = 0;
+                foreach (var i4 in x?.Underlying ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i5 in i4?.TransactionInformation ?? [])
+                    {
+                        if (!(!(i5?.Case is not null)))
+                            Fail("Underlying[" + r2 + "].TransactionInformation[" + r3 + "].Case", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
         //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.

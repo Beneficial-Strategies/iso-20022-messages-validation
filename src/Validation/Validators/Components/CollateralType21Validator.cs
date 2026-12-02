@@ -24,10 +24,13 @@ public partial class CollateralType21Validator : AbstractValidator<ICollateralTy
 
         // ── OneElementPresentRule ── Security[*] is present or Cash[*] is present or Commodity[*] is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (((x?.Security ?? []).All(i1 => i1 is not null)) && ((x?.Security?.Any() ?? false))) || (((x?.Cash ?? []).All(i2 => i2 is not null)) && ((x?.Cash?.Any() ?? false))) || (((x?.Commodity ?? []).All(i3 => i3 is not null)) && ((x?.Commodity?.Any() ?? false))))
-            .WithName("OneElementPresentRule")
-            .WithMessage("CollateralType21: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "CollateralType21: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((((x?.Security ?? []).All(i1 => i1 is not null)) && ((x?.Security?.Any() ?? false))) || (((x?.Cash ?? []).All(i2 => i2 is not null)) && ((x?.Cash?.Any() ?? false))) || (((x?.Commodity ?? []).All(i3 => i3 is not null)) && ((x?.Commodity?.Any() ?? false)))))
+                Fail("Security[*]", "one of these must hold: Security[*] is present or Cash[*] is present or Commodity[*] is present");
+        });
 
         AddHandWrittenRules();
     }

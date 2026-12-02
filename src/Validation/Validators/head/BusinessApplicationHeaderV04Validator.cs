@@ -40,10 +40,16 @@ public partial class BusinessApplicationHeaderV04Validator : AbstractValidator<I
 
         // ── RelatedPresentWhenCopyDupl ── if CopyDuplicate is present: Related[1] is present
         // Related MUST contain the relevant BusinessMessageHeader elements of the BusinessMessage to which this BusinessMessage relates. If CopyDuplicate is present, then Related MUST be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.CopyDuplicate is not null) || (x?.Related?.Skip(0).FirstOrDefault() is not null))
-            .WithName("RelatedPresentWhenCopyDupl")
-            .WithMessage("BusinessApplicationHeaderV04: Related MUST contain the relevant BusinessMessageHeader elements of the BusinessMessage to which this BusinessMessage relates. If CopyDuplicate is present, then Related MUST be present. (RelatedPresentWhenCopyDupl).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RelatedPresentWhenCopyDupl", "BusinessApplicationHeaderV04: Related MUST contain the relevant BusinessMessageHeader elements of the BusinessMessage to which this BusinessMessage relates. If CopyDuplicate is present, then Related MUST be present. (RelatedPresentWhenCopyDupl).", property, expected);
+            if (x?.CopyDuplicate is not null)
+            {
+                if (!(x?.Related?.Skip(0).FirstOrDefault() is not null))
+                    Fail("Related[0]", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

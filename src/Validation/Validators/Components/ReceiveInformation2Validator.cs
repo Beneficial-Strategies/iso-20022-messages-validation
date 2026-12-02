@@ -29,26 +29,49 @@ public partial class ReceiveInformation2Validator : AbstractValidator<IReceiveIn
         // ── PhysicalTransferDetailsRule ── if PhysicalTransferIndicator equals true: PhysicalTransferDetails is present; and if PhysicalTransferIndicator equals false: PhysicalTransferDetails is absent
         // If PhysicalTransferIndicator is "true" or "1" (Yes), then PhysicalTransferDetails must be present. If PhysicalTransferIndicator is "false" or "0" (No), then PhysicalTransferDetails is not allowed.
         // (the rule is read from the prose (translations/PhysicalTransferDetailsRule.16180c0b.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.PhysicalTransferIndicator, "true")) || (x?.PhysicalTransferDetails is not null)) && (!(RuleOps.IsText(x?.PhysicalTransferIndicator, "false")) || (!(x?.PhysicalTransferDetails is not null))))
-            .WithName("PhysicalTransferDetailsRule")
-            .WithMessage("ReceiveInformation2: If PhysicalTransferIndicator is \"true\" or \"1\" (Yes), then PhysicalTransferDetails must be present. If PhysicalTransferIndicator is \"false\" or \"0\" (No), then PhysicalTransferDetails is not allowed. (PhysicalTransferDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PhysicalTransferDetailsRule", "ReceiveInformation2: If PhysicalTransferIndicator is \"true\" or \"1\" (Yes), then PhysicalTransferDetails must be present. If PhysicalTransferIndicator is \"false\" or \"0\" (No), then PhysicalTransferDetails is not allowed. (PhysicalTransferDetailsRule).", property, expected);
+            if (RuleOps.IsText(x?.PhysicalTransferIndicator, "true"))
+            {
+                if (!(x?.PhysicalTransferDetails is not null))
+                    Fail("PhysicalTransferDetails", "must be present");
+            }
+            if (RuleOps.IsText(x?.PhysicalTransferIndicator, "false"))
+            {
+                if (!(!(x?.PhysicalTransferDetails is not null)))
+                    Fail("PhysicalTransferDetails", "must not be present");
+            }
+        });
 
         // ── ReceiversCustodianDetailsRule ── if PhysicalTransferDetails is present: SettlementPartiesDetails.ReceiversCustodianDetails is absent
         // If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversCustodianDetails is not allowed.
         // (the rule is read from the prose (translations/ReceiversCustodianDetailsRule.5f628967.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.PhysicalTransferDetails is not null) || (!(x?.SettlementPartiesDetails?.ReceiversCustodianDetails is not null)))
-            .WithName("ReceiversCustodianDetailsRule")
-            .WithMessage("ReceiveInformation2: If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversCustodianDetails is not allowed. (ReceiversCustodianDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceiversCustodianDetailsRule", "ReceiveInformation2: If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversCustodianDetails is not allowed. (ReceiversCustodianDetailsRule).", property, expected);
+            if (x?.PhysicalTransferDetails is not null)
+            {
+                if (!(!(x?.SettlementPartiesDetails?.ReceiversCustodianDetails is not null)))
+                    Fail("SettlementPartiesDetails.ReceiversCustodianDetails", "must not be present");
+            }
+        });
 
         // ── ReceiversIntermediaryDetailsRule ── if PhysicalTransferDetails is present: SettlementPartiesDetails.ReceiversIntermediaryDetails is absent
         // If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversIntermediaryDetails is not allowed.
         // (the rule is read from the prose (translations/ReceiversIntermediaryDetailsRule.9e75a384.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.PhysicalTransferDetails is not null) || (!(x?.SettlementPartiesDetails?.ReceiversIntermediaryDetails is not null)))
-            .WithName("ReceiversIntermediaryDetailsRule")
-            .WithMessage("ReceiveInformation2: If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversIntermediaryDetails is not allowed. (ReceiversIntermediaryDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceiversIntermediaryDetailsRule", "ReceiveInformation2: If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversIntermediaryDetails is not allowed. (ReceiversIntermediaryDetailsRule).", property, expected);
+            if (x?.PhysicalTransferDetails is not null)
+            {
+                if (!(!(x?.SettlementPartiesDetails?.ReceiversIntermediaryDetails is not null)))
+                    Fail("SettlementPartiesDetails.ReceiversIntermediaryDetails", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

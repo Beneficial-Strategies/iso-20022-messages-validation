@@ -72,52 +72,156 @@ public partial class CorporateActionNotificationV14Validator : AbstractValidator
 
         // ── SafekeepingAccount1Rule ── if AccountDetails.ForAllAccounts is present and AccountDetails.ForAllAccounts.IdentificationCode equals General: CorporateActionOptionDetails[*].SecuritiesMovementDetails[*].SecurityDetails.MinimumNominalQuantity is absent and CorporateActionOptionDetails[*].SecuritiesMovementDetails[*].SecurityDetails.MinimumQuantityToInstruct is absent and CorporateActionOptionDetails[*].SecuritiesMovementDetails[*].SecurityDetails.MinimumMultipleQuantityToInstruct is absent and CorporateActionOptionDetails[*].SecuritiesMovementDetails[*].SecurityDetails.ContractSize is absent
         // If AccountDetails/ForAllAccounts/IdentificationCode value is GENR (General) then any element in the list (MinimumNominalQuantity, MinimumExercisableQuantity,MinimumExercisableMultipleQuantity, ContractSize) must not be present in any occurrences of CorporateActionOptionDetails/SecuritiesMovementDetails/SecurityDetails; (MT564 Rule C2 - part 1).
-        RuleFor(x => x)
-            .Must(x => !(((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification56Choice.IForAllAccounts) is not null) && ((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification56Choice.IForAllAccounts)?.IdentificationCode == SafekeepingAccountIdentification1Code.General)) || (((x?.CorporateActionOptionDetails ?? []).All(i1 => (i1?.SecuritiesMovementDetails ?? []).All(i2 => !(i2?.SecurityDetails?.MinimumNominalQuantity is not null)))) && ((x?.CorporateActionOptionDetails ?? []).All(i3 => (i3?.SecuritiesMovementDetails ?? []).All(i4 => !(i4?.SecurityDetails?.MinimumQuantityToInstruct is not null)))) && ((x?.CorporateActionOptionDetails ?? []).All(i5 => (i5?.SecuritiesMovementDetails ?? []).All(i6 => !(i6?.SecurityDetails?.MinimumMultipleQuantityToInstruct is not null)))) && ((x?.CorporateActionOptionDetails ?? []).All(i7 => (i7?.SecuritiesMovementDetails ?? []).All(i8 => !(i8?.SecurityDetails?.ContractSize is not null))))))
-            .WithName("SafekeepingAccount1Rule")
-            .WithMessage("CorporateActionNotificationV14: If AccountDetails/ForAllAccounts/IdentificationCode value is GENR (General) then any element in the list (MinimumNominalQuantity, MinimumExercisableQuantity,MinimumExercisableMultipleQuantity, ContractSize) must not be present in any occurrences of CorporateActionOptionDetails/SecuritiesMovementDetails/SecurityDetails; (MT564 Rule C2 - part 1). (SafekeepingAccount1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccount1Rule", "CorporateActionNotificationV14: If AccountDetails/ForAllAccounts/IdentificationCode value is GENR (General) then any element in the list (MinimumNominalQuantity, MinimumExercisableQuantity,MinimumExercisableMultipleQuantity, ContractSize) must not be present in any occurrences of CorporateActionOptionDetails/SecuritiesMovementDetails/SecurityDetails; (MT564 Rule C2 - part 1). (SafekeepingAccount1Rule).", property, expected);
+            if (((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification56Choice.IForAllAccounts) is not null) && ((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification56Choice.IForAllAccounts)?.IdentificationCode == SafekeepingAccountIdentification1Code.General))
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CorporateActionOptionDetails ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i2 in i1?.SecuritiesMovementDetails ?? [])
+                    {
+                        if (!(!(i2?.SecurityDetails?.MinimumNominalQuantity is not null)))
+                            Fail("CorporateActionOptionDetails[" + r2 + "].SecuritiesMovementDetails[" + r3 + "].SecurityDetails.MinimumNominalQuantity", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+                var r5 = 0;
+                foreach (var i3 in x?.CorporateActionOptionDetails ?? [])
+                {
+                    var r6 = 0;
+                    foreach (var i4 in i3?.SecuritiesMovementDetails ?? [])
+                    {
+                        if (!(!(i4?.SecurityDetails?.MinimumQuantityToInstruct is not null)))
+                            Fail("CorporateActionOptionDetails[" + r5 + "].SecuritiesMovementDetails[" + r6 + "].SecurityDetails.MinimumQuantityToInstruct", "must not be present");
+                        r6++;
+                    }
+                    r5++;
+                }
+                var r8 = 0;
+                foreach (var i5 in x?.CorporateActionOptionDetails ?? [])
+                {
+                    var r9 = 0;
+                    foreach (var i6 in i5?.SecuritiesMovementDetails ?? [])
+                    {
+                        if (!(!(i6?.SecurityDetails?.MinimumMultipleQuantityToInstruct is not null)))
+                            Fail("CorporateActionOptionDetails[" + r8 + "].SecuritiesMovementDetails[" + r9 + "].SecurityDetails.MinimumMultipleQuantityToInstruct", "must not be present");
+                        r9++;
+                    }
+                    r8++;
+                }
+                var r11 = 0;
+                foreach (var i7 in x?.CorporateActionOptionDetails ?? [])
+                {
+                    var r12 = 0;
+                    foreach (var i8 in i7?.SecuritiesMovementDetails ?? [])
+                    {
+                        if (!(!(i8?.SecurityDetails?.ContractSize is not null)))
+                            Fail("CorporateActionOptionDetails[" + r11 + "].SecuritiesMovementDetails[" + r12 + "].SecurityDetails.ContractSize", "must not be present");
+                        r12++;
+                    }
+                    r11++;
+                }
+            }
+        });
 
         // ── SafekeepingAccount2Rule ── if AccountDetails.ForAllAccounts is present and AccountDetails.ForAllAccounts.IdentificationCode equals General: CorporateActionOptionDetails[*].CashMovementDetails[*].AmountDetails is absent
         // If AccountDetails/ForAllAccounts/IdentificationCode value is GENR (General) then AmountDetails must not be present in any occurrences of CorporateActionOptionDetails/CashMovementDetails. (MT564 Rule C2 - part 2).
-        RuleFor(x => x)
-            .Must(x => !(((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification56Choice.IForAllAccounts) is not null) && ((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification56Choice.IForAllAccounts)?.IdentificationCode == SafekeepingAccountIdentification1Code.General)) || ((x?.CorporateActionOptionDetails ?? []).All(i1 => (i1?.CashMovementDetails ?? []).All(i2 => !(i2?.AmountDetails is not null)))))
-            .WithName("SafekeepingAccount2Rule")
-            .WithMessage("CorporateActionNotificationV14: If AccountDetails/ForAllAccounts/IdentificationCode value is GENR (General) then AmountDetails must not be present in any occurrences of CorporateActionOptionDetails/CashMovementDetails. (MT564 Rule C2 - part 2). (SafekeepingAccount2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccount2Rule", "CorporateActionNotificationV14: If AccountDetails/ForAllAccounts/IdentificationCode value is GENR (General) then AmountDetails must not be present in any occurrences of CorporateActionOptionDetails/CashMovementDetails. (MT564 Rule C2 - part 2). (SafekeepingAccount2Rule).", property, expected);
+            if (((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification56Choice.IForAllAccounts) is not null) && ((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification56Choice.IForAllAccounts)?.IdentificationCode == SafekeepingAccountIdentification1Code.General))
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CorporateActionOptionDetails ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i2 in i1?.CashMovementDetails ?? [])
+                    {
+                        if (!(!(i2?.AmountDetails is not null)))
+                            Fail("CorporateActionOptionDetails[" + r2 + "].CashMovementDetails[" + r3 + "].AmountDetails", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         // ── OtherEventRule ── if CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals OtherEvent: AdditionalInformation is present and AdditionalInformation.AdditionalText[*] is present and AdditionalInformation.AdditionalText[*].AdditionalInformation[*] is present
         // If CorporateActionGeneralInformation/EventType/Code is OTHR (Other) then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C4).
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.OtherEvent)) || ((x?.AdditionalInformation is not null) && (((x?.AdditionalInformation?.AdditionalText ?? []).All(i1 => i1 is not null)) && ((x?.AdditionalInformation?.AdditionalText?.Any() ?? false))) && (((x?.AdditionalInformation?.AdditionalText ?? []).All(i2 => (i2?.AdditionalInformation ?? []).All(i3 => RuleOps.Has(i3)))) && ((x?.AdditionalInformation?.AdditionalText ?? []).Any(i4 => (i4?.AdditionalInformation?.Any() ?? false))))))
-            .WithName("OtherEventRule")
-            .WithMessage("CorporateActionNotificationV14: If CorporateActionGeneralInformation/EventType/Code is OTHR (Other) then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C4). (OtherEventRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OtherEventRule", "CorporateActionNotificationV14: If CorporateActionGeneralInformation/EventType/Code is OTHR (Other) then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C4). (OtherEventRule).", property, expected);
+            if (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.OtherEvent))
+            {
+                if (!(x?.AdditionalInformation is not null))
+                    Fail("AdditionalInformation", "must be present");
+                if (!(((x?.AdditionalInformation?.AdditionalText ?? []).All(i1 => i1 is not null)) && ((x?.AdditionalInformation?.AdditionalText?.Any() ?? false))))
+                    Fail("AdditionalInformation.AdditionalText[*]", "must be present");
+                if (!(((x?.AdditionalInformation?.AdditionalText ?? []).All(i2 => (i2?.AdditionalInformation ?? []).All(i3 => RuleOps.Has(i3)))) && ((x?.AdditionalInformation?.AdditionalText ?? []).Any(i4 => (i4?.AdditionalInformation?.Any() ?? false)))))
+                    Fail("AdditionalInformation.AdditionalText[*].AdditionalInformation[*]", "must be present");
+            }
+        });
 
         // ── IntermediateSecurity1Rule ── if CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals IntermediateSecuritiesDistribution: IntermediateSecurity is absent
         // If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then IntermediateSecurity must be absent. (MT 564 NVR C6).
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.IntermediateSecuritiesDistribution)) || (!(x?.IntermediateSecurity is not null)))
-            .WithName("IntermediateSecurity1Rule")
-            .WithMessage("CorporateActionNotificationV14: If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then IntermediateSecurity must be absent. (MT 564 NVR C6). (IntermediateSecurity1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediateSecurity1Rule", "CorporateActionNotificationV14: If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then IntermediateSecurity must be absent. (MT 564 NVR C6). (IntermediateSecurity1Rule).", property, expected);
+            if (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.IntermediateSecuritiesDistribution))
+            {
+                if (!(!(x?.IntermediateSecurity is not null)))
+                    Fail("IntermediateSecurity", "must not be present");
+            }
+        });
 
         // ── IntermediateSecurity2Rule ── if CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals RightsIssue: IntermediateSecurity is present
         // If CorporateActionGeneralInformation/EventType/Code is RHTS (Rights Issue), then IntermediateSecurity must be present. (MT 564 NVR C6).
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.RightsIssue)) || (x?.IntermediateSecurity is not null))
-            .WithName("IntermediateSecurity2Rule")
-            .WithMessage("CorporateActionNotificationV14: If CorporateActionGeneralInformation/EventType/Code is RHTS (Rights Issue), then IntermediateSecurity must be present. (MT 564 NVR C6). (IntermediateSecurity2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediateSecurity2Rule", "CorporateActionNotificationV14: If CorporateActionGeneralInformation/EventType/Code is RHTS (Rights Issue), then IntermediateSecurity must be present. (MT 564 NVR C6). (IntermediateSecurity2Rule).", property, expected);
+            if (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.RightsIssue))
+            {
+                if (!(x?.IntermediateSecurity is not null))
+                    Fail("IntermediateSecurity", "must be present");
+            }
+        });
 
         // ── NotificationIdentificationRule ── if NotificationGeneralInformation.NotificationType equals Replacement or NotificationGeneralInformation.NotificationType equals Reminder: PreviousNotificationIdentification is present
         // If NotificationGeneralInformation/NotificationType is REPL (Replace) or RMDR (Reminder) then PreviousNotificationIdentification must be present. (MT 564 NVR C9).
-        RuleFor(x => x)
-            .Must(x => !((x?.NotificationGeneralInformation?.NotificationType == CorporateActionNotificationType1Code.Replacement) || (x?.NotificationGeneralInformation?.NotificationType == CorporateActionNotificationType1Code.Reminder)) || (x?.PreviousNotificationIdentification is not null))
-            .WithName("NotificationIdentificationRule")
-            .WithMessage("CorporateActionNotificationV14: If NotificationGeneralInformation/NotificationType is REPL (Replace) or RMDR (Reminder) then PreviousNotificationIdentification must be present. (MT 564 NVR C9). (NotificationIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NotificationIdentificationRule", "CorporateActionNotificationV14: If NotificationGeneralInformation/NotificationType is REPL (Replace) or RMDR (Reminder) then PreviousNotificationIdentification must be present. (MT 564 NVR C9). (NotificationIdentificationRule).", property, expected);
+            if ((x?.NotificationGeneralInformation?.NotificationType == CorporateActionNotificationType1Code.Replacement) || (x?.NotificationGeneralInformation?.NotificationType == CorporateActionNotificationType1Code.Reminder))
+            {
+                if (!(x?.PreviousNotificationIdentification is not null))
+                    Fail("PreviousNotificationIdentification", "must be present");
+            }
+        });
 
         // ── IntermediateSecuritiesDistribution1Rule ── if CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals IntermediateSecuritiesDistribution: CorporateActionDetails is present and CorporateActionDetails.IntermediateSecuritiesDistributionType is present
         // If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then CorporateActionDetails/ IntermediateSecuritiesDistributionType must be present. (MT 564 NVR C11).
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.IntermediateSecuritiesDistribution)) || ((x?.CorporateActionDetails is not null) && (x?.CorporateActionDetails?.IntermediateSecuritiesDistributionType is not null)))
-            .WithName("IntermediateSecuritiesDistribution1Rule")
-            .WithMessage("CorporateActionNotificationV14: If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then CorporateActionDetails/ IntermediateSecuritiesDistributionType must be present. (MT 564 NVR C11). (IntermediateSecuritiesDistribution1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediateSecuritiesDistribution1Rule", "CorporateActionNotificationV14: If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then CorporateActionDetails/ IntermediateSecuritiesDistributionType must be present. (MT 564 NVR C11). (IntermediateSecuritiesDistribution1Rule).", property, expected);
+            if (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.IntermediateSecuritiesDistribution))
+            {
+                if (!(x?.CorporateActionDetails is not null))
+                    Fail("CorporateActionDetails", "must be present");
+                if (!(x?.CorporateActionDetails?.IntermediateSecuritiesDistributionType is not null))
+                    Fail("CorporateActionDetails.IntermediateSecuritiesDistributionType", "must be present");
+            }
+        });
 
         // NameChangeRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names 'CorporateActionDetails/AdditionalInformation/NewCompanyName/AdditionalInformation', but NewCompanyName is a text without an AdditionalInformation below it: a defect of the specification's text, no meaning is guessed
         //   If CorporateActionDetails/AdditionalInformation/NewCompanyName/AdditionalInformation is present, then CorporateActionGeneralInformation/EventType/Code value CHAN (Change) must be present and CorporateActionDetails/ChangeType/Code value NAME (Name) must be present in at least one occurrence of CorporateActionDetails/ChangeType. (MT 564 NVR C10).
@@ -125,10 +229,21 @@ public partial class CorporateActionNotificationV14Validator : AbstractValidator
         // ── RateAndCorporateActionEventRule ── if CorporateActionOptionDetails.RateAndAmountDetails.GrossDividendRate.NotSpecifiedRate equals NILP or CorporateActionOptionDetails.RateAndAmountDetails.InterestRateUsedForPayment.NotSpecifiedRate equals NILP: CorporateActionGeneralInformation.EventType.Code equals DVCA or CorporateActionGeneralInformation.EventType.Code equals INTR; and if CorporateActionOptionDetails.CashMovementDetails.RateAndAmountDetails.GrossDividendRate.NotSpecifiedRate equals NILP or CorporateActionOptionDetails.CashMovementDetails.RateAndAmountDetails.InterestRateUsedForPayment.NotSpecifiedRate equals NILP: CorporateActionGeneralInformation.EventType.Code equals DVCA or CorporateActionGeneralInformation.EventType.Code equals INTR
         // If CorporateActionOptionDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionOptionDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment). If CorporateActionOptionDetails/CashMovementDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionOptionDetails/CashMovementDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment).
         // (the rule is read from the prose (translations/RateAndCorporateActionEventRule.4f6a7c1f.json))
-        RuleFor(x => x)
-            .Must(x => (!(((x?.CorporateActionOptionDetails ?? []).Any(i1 => (i1?.RateAndAmountDetails?.GrossDividendRate ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat36Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))) || ((x?.CorporateActionOptionDetails ?? []).Any(i3 => (i3?.RateAndAmountDetails?.InterestRateUsedForPayment ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat8Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment)))) || (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.CashDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.InterestPayment))) && (!(((x?.CorporateActionOptionDetails ?? []).Any(i5 => (i5?.CashMovementDetails ?? []).Any(i6 => (i6?.RateAndAmountDetails?.GrossDividendRate ?? []).Any(i7 => (i7 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat38Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment)))) || ((x?.CorporateActionOptionDetails ?? []).Any(i8 => (i8?.CashMovementDetails ?? []).Any(i9 => (i9?.RateAndAmountDetails?.InterestRateUsedForPayment ?? []).Any(i10 => (i10 as BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat8Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))))) || (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.CashDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.InterestPayment))))
-            .WithName("RateAndCorporateActionEventRule")
-            .WithMessage("CorporateActionNotificationV14: If CorporateActionOptionDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionOptionDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment). If CorporateActionOptionDetails/CashMovementDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionOptionDetails/CashMovementDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment). (RateAndCorporateActionEventRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RateAndCorporateActionEventRule", "CorporateActionNotificationV14: If CorporateActionOptionDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionOptionDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment). If CorporateActionOptionDetails/CashMovementDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionOptionDetails/CashMovementDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment). (RateAndCorporateActionEventRule).", property, expected);
+            if (((x?.CorporateActionOptionDetails ?? []).Any(i1 => (i1?.RateAndAmountDetails?.GrossDividendRate ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat36Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))) || ((x?.CorporateActionOptionDetails ?? []).Any(i3 => (i3?.RateAndAmountDetails?.InterestRateUsedForPayment ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat8Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))))
+            {
+                if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.CashDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.InterestPayment)))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals DVCA or CorporateActionGeneralInformation.EventType.Code equals INTR");
+            }
+            if (((x?.CorporateActionOptionDetails ?? []).Any(i5 => (i5?.CashMovementDetails ?? []).Any(i6 => (i6?.RateAndAmountDetails?.GrossDividendRate ?? []).Any(i7 => (i7 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat38Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment)))) || ((x?.CorporateActionOptionDetails ?? []).Any(i8 => (i8?.CashMovementDetails ?? []).Any(i9 => (i9?.RateAndAmountDetails?.InterestRateUsedForPayment ?? []).Any(i10 => (i10 as BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat8Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment)))))
+            {
+                if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.CashDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.InterestPayment)))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals DVCA or CorporateActionGeneralInformation.EventType.Code equals INTR");
+            }
+        });
 
         // TotalEligibleBalanceRule: a known issue (docs/KnownRuleChallenges.md), not checked: the condition names NotificationGeneralInformation/EligibleBalanceIndicator, which this type does not have (only older versions of the notification have it): a defect of the specification's text for this type, no meaning is guessed. The second sentence only says that TotalEligibleBalance 'may or may not be present', which forbids nothing.
         //   If NotificationGeneralInformation/EligibleBalanceIndicator is 'true' or '1' (Yes), then at least one occurrence of AccountDetails/AccountsListAndBalanceDetails must be present and TotalEligibleBalance must be present in all occurrences of AccountDetails/AccountsListAndBalanceDetails/Balance. If NotificationGeneralInformation/EligibleBalanceIndicator is 'false' or '0' (No) or is not present, then TotalEligibleBalance may or may not be present in all occurrences of AccountDetails/AccountsListAndBalanceDetails/Balance but it will not necessarily be the final eligible balance quantity.
@@ -139,182 +254,375 @@ public partial class CorporateActionNotificationV14Validator : AbstractValidator
         // ── NewMaturityDateRule ── if CorporateActionDetails.DateDetails.NewMaturityDate is present: CorporateActionGeneralInformation.EventType.Code equals EXTM
         // If CorporateActionDetails/DateDetails/NewMaturityDate is present, then CorporateActionGeneralInformation/EventType/Code must be EXTM (Maturity Extension).
         // (the rule is read from the prose (translations/NewMaturityDateRule.fd2d1f30.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.CorporateActionDetails?.DateDetails?.NewMaturityDate is not null) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.MaturityExtension))
-            .WithName("NewMaturityDateRule")
-            .WithMessage("CorporateActionNotificationV14: If CorporateActionDetails/DateDetails/NewMaturityDate is present, then CorporateActionGeneralInformation/EventType/Code must be EXTM (Maturity Extension). (NewMaturityDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NewMaturityDateRule", "CorporateActionNotificationV14: If CorporateActionDetails/DateDetails/NewMaturityDate is present, then CorporateActionGeneralInformation/EventType/Code must be EXTM (Maturity Extension). (NewMaturityDateRule).", property, expected);
+            if (x?.CorporateActionDetails?.DateDetails?.NewMaturityDate is not null)
+            {
+                if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.MaturityExtension))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal EXTM");
+            }
+        });
 
         // ── InformationEventRule ── if CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals Information: IntermediateSecurity is absent and CorporateActionOptionDetails[*] is absent
         // If CorporateActionGeneralInformation/EventType/Code is INFO (Information), then IntermediateSecurity must be absent and no occurrences of CorporateActionOptionDetails may be present. (MT 564 NVR C6).
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Information)) || ((!(x?.IntermediateSecurity is not null)) && ((x?.CorporateActionOptionDetails ?? []).All(i1 => !(i1 is not null)))))
-            .WithName("InformationEventRule")
-            .WithMessage("CorporateActionNotificationV14: If CorporateActionGeneralInformation/EventType/Code is INFO (Information), then IntermediateSecurity must be absent and no occurrences of CorporateActionOptionDetails may be present. (MT 564 NVR C6). (InformationEventRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InformationEventRule", "CorporateActionNotificationV14: If CorporateActionGeneralInformation/EventType/Code is INFO (Information), then IntermediateSecurity must be absent and no occurrences of CorporateActionOptionDetails may be present. (MT 564 NVR C6). (InformationEventRule).", property, expected);
+            if (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Information))
+            {
+                if (!(!(x?.IntermediateSecurity is not null)))
+                    Fail("IntermediateSecurity", "must not be present");
+                if (!((x?.CorporateActionOptionDetails ?? []).All(i1 => !(i1 is not null))))
+                    Fail("CorporateActionOptionDetails[*]", "must not be present");
+            }
+        });
 
         // ── DeclaredRateRule ── if CorporateActionOptionDetails[*] is present and CorporateActionOptionDetails[*].RateAndAmountDetails is present and CorporateActionOptionDetails[*].RateAndAmountDetails.IssuerDeclaredExchangeRate is present: CorporateActionDetails.RateAndAmountDetails.DeclaredRate is present
         // If CorporateActionOptionDetails/RateAndAmountDetails/IssuerDeclaredExchangeRate is present, then CorporateActionDetails/RateAndAmountDetails/DeclaredRate must be present.
-        RuleFor(x => x)
-            .Must(x => !((((x?.CorporateActionOptionDetails ?? []).All(i1 => i1 is not null)) && ((x?.CorporateActionOptionDetails?.Any() ?? false))) && (((x?.CorporateActionOptionDetails ?? []).All(i2 => i2?.RateAndAmountDetails is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i3 => i3?.RateAndAmountDetails is not null))) && (((x?.CorporateActionOptionDetails ?? []).All(i4 => i4?.RateAndAmountDetails?.IssuerDeclaredExchangeRate is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i5 => i5?.RateAndAmountDetails?.IssuerDeclaredExchangeRate is not null)))) || (x?.CorporateActionDetails?.RateAndAmountDetails?.DeclaredRate is not null))
-            .WithName("DeclaredRateRule")
-            .WithMessage("CorporateActionNotificationV14: If CorporateActionOptionDetails/RateAndAmountDetails/IssuerDeclaredExchangeRate is present, then CorporateActionDetails/RateAndAmountDetails/DeclaredRate must be present. (DeclaredRateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeclaredRateRule", "CorporateActionNotificationV14: If CorporateActionOptionDetails/RateAndAmountDetails/IssuerDeclaredExchangeRate is present, then CorporateActionDetails/RateAndAmountDetails/DeclaredRate must be present. (DeclaredRateRule).", property, expected);
+            if ((((x?.CorporateActionOptionDetails ?? []).All(i1 => i1 is not null)) && ((x?.CorporateActionOptionDetails?.Any() ?? false))) && (((x?.CorporateActionOptionDetails ?? []).All(i2 => i2?.RateAndAmountDetails is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i3 => i3?.RateAndAmountDetails is not null))) && (((x?.CorporateActionOptionDetails ?? []).All(i4 => i4?.RateAndAmountDetails?.IssuerDeclaredExchangeRate is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i5 => i5?.RateAndAmountDetails?.IssuerDeclaredExchangeRate is not null))))
+            {
+                if (!(x?.CorporateActionDetails?.RateAndAmountDetails?.DeclaredRate is not null))
+                    Fail("CorporateActionDetails.RateAndAmountDetails.DeclaredRate", "must be present");
+            }
+        });
 
         // ── AppliedOptionRule ── if CorporateActionOptionDetails.AppliedOptionIndicator equals true: CorporateActionGeneralInformation.MandatoryVoluntaryEventType.Code equals CHOS and CorporateActionDetails.AdditionalBusinessProcessIndicator.Code equals REAC
         // If CorporateActionOptionDetails/AppliedOptionIndicator value is 'true' or '1' (Yes) in one or more occurrences of CorporateActionOptionDetails, then CorporateActionGeneralInformation/MandatoryVoluntaryEventType/Code value must be CHOS (MandatoryWithOptions) and at least one of the CorporateActionDetails/AdditionalBusinessProcessIndicator/Code values must be REAC (RequiredAction).
         // (the rule is read from the prose (translations/AppliedOptionRule.b88a36b9.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionOptionDetails ?? []).Any(i2 => RuleOps.IsText(i2?.AppliedOptionIndicator, "true"))) || (((x?.CorporateActionGeneralInformation?.MandatoryVoluntaryEventType as BeneficialStrategies.Iso20022.Choices.CorporateActionMandatoryVoluntary3Choice.ICode)?.Value == CorporateActionMandatoryVoluntary1Code.MandatoryWithOptions) && ((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).Any(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat17Choice.ICode)?.Value == AdditionalBusinessProcess9Code.RequiredAction))))
-            .WithName("AppliedOptionRule")
-            .WithMessage("CorporateActionNotificationV14: If CorporateActionOptionDetails/AppliedOptionIndicator value is 'true' or '1' (Yes) in one or more occurrences of CorporateActionOptionDetails, then CorporateActionGeneralInformation/MandatoryVoluntaryEventType/Code value must be CHOS (MandatoryWithOptions) and at least one of the CorporateActionDetails/AdditionalBusinessProcessIndicator/Code values must be REAC (RequiredAction). (AppliedOptionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AppliedOptionRule", "CorporateActionNotificationV14: If CorporateActionOptionDetails/AppliedOptionIndicator value is 'true' or '1' (Yes) in one or more occurrences of CorporateActionOptionDetails, then CorporateActionGeneralInformation/MandatoryVoluntaryEventType/Code value must be CHOS (MandatoryWithOptions) and at least one of the CorporateActionDetails/AdditionalBusinessProcessIndicator/Code values must be REAC (RequiredAction). (AppliedOptionRule).", property, expected);
+            if ((x?.CorporateActionOptionDetails ?? []).Any(i1 => RuleOps.IsText(i1?.AppliedOptionIndicator, "true")))
+            {
+                if (!((x?.CorporateActionGeneralInformation?.MandatoryVoluntaryEventType as BeneficialStrategies.Iso20022.Choices.CorporateActionMandatoryVoluntary3Choice.ICode)?.Value == CorporateActionMandatoryVoluntary1Code.MandatoryWithOptions))
+                    Fail("CorporateActionGeneralInformation.MandatoryVoluntaryEventType.Code", "must equal CHOS");
+                if (!((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat17Choice.ICode)?.Value == AdditionalBusinessProcess9Code.RequiredAction)))
+                    Fail("CorporateActionDetails.AdditionalBusinessProcessIndicator.Code", "must equal REAC");
+            }
+        });
 
         // ── FirstBidIncrementPrice1Rule ── if CorporateActionDetails.PriceDetails.FirstBidIncrementPrice is present: CorporateActionOptionDetails[*].PriceDetails.FirstBidIncrementPrice is absent
         // If FirstBidIncrementPrice is present in CorporateActionDetails/PriceDetails, then FirstBidIncrementPrice is not allowed in any occurences of CorporateActionOptionDetails/PriceDetails. (MT 564 NVR C24)
-        RuleFor(x => x)
-            .Must(x => !(x?.CorporateActionDetails?.PriceDetails?.FirstBidIncrementPrice is not null) || ((x?.CorporateActionOptionDetails ?? []).All(i1 => !(i1?.PriceDetails?.FirstBidIncrementPrice is not null))))
-            .WithName("FirstBidIncrementPrice1Rule")
-            .WithMessage("CorporateActionNotificationV14: If FirstBidIncrementPrice is present in CorporateActionDetails/PriceDetails, then FirstBidIncrementPrice is not allowed in any occurences of CorporateActionOptionDetails/PriceDetails. (MT 564 NVR C24) (FirstBidIncrementPrice1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FirstBidIncrementPrice1Rule", "CorporateActionNotificationV14: If FirstBidIncrementPrice is present in CorporateActionDetails/PriceDetails, then FirstBidIncrementPrice is not allowed in any occurences of CorporateActionOptionDetails/PriceDetails. (MT 564 NVR C24) (FirstBidIncrementPrice1Rule).", property, expected);
+            if (x?.CorporateActionDetails?.PriceDetails?.FirstBidIncrementPrice is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CorporateActionOptionDetails ?? [])
+                {
+                    if (!(!(i1?.PriceDetails?.FirstBidIncrementPrice is not null)))
+                        Fail("CorporateActionOptionDetails[" + r2 + "].PriceDetails.FirstBidIncrementPrice", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── FirstBidIncrementPrice2Rule ── if CorporateActionOptionDetails[*].PriceDetails.FirstBidIncrementPrice is present: CorporateActionDetails.PriceDetails.FirstBidIncrementPrice is absent
         // If FirstBidIncrementPrice is present in any occurrences of CorporateActionOptionDetails/PriceDetails, then FirstBidIncrementPrice is not allowed in CorporateActionDetails/PriceDetails. (MT 564 NVR C24)
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.PriceDetails?.FirstBidIncrementPrice is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.PriceDetails?.FirstBidIncrementPrice is not null))) || (!(x?.CorporateActionDetails?.PriceDetails?.FirstBidIncrementPrice is not null)))
-            .WithName("FirstBidIncrementPrice2Rule")
-            .WithMessage("CorporateActionNotificationV14: If FirstBidIncrementPrice is present in any occurrences of CorporateActionOptionDetails/PriceDetails, then FirstBidIncrementPrice is not allowed in CorporateActionDetails/PriceDetails. (MT 564 NVR C24) (FirstBidIncrementPrice2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FirstBidIncrementPrice2Rule", "CorporateActionNotificationV14: If FirstBidIncrementPrice is present in any occurrences of CorporateActionOptionDetails/PriceDetails, then FirstBidIncrementPrice is not allowed in CorporateActionDetails/PriceDetails. (MT 564 NVR C24) (FirstBidIncrementPrice2Rule).", property, expected);
+            if (((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.PriceDetails?.FirstBidIncrementPrice is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.PriceDetails?.FirstBidIncrementPrice is not null)))
+            {
+                if (!(!(x?.CorporateActionDetails?.PriceDetails?.FirstBidIncrementPrice is not null)))
+                    Fail("CorporateActionDetails.PriceDetails.FirstBidIncrementPrice", "must not be present");
+            }
+        });
 
         // ── LastBidIncrementPrice1Rule ── if CorporateActionDetails.PriceDetails.LastBidIncrementPrice is present: CorporateActionOptionDetails[*].PriceDetails.LastBidIncrementPrice is absent
         // If LastBidIncrementPrice is present in CorporateActionDetails/PriceDetails, then LastBidIncrementPrice is not allowed in any occurences of CorporateActionOptionDetails/PriceDetails. (MT 564 NVR C24)
-        RuleFor(x => x)
-            .Must(x => !(x?.CorporateActionDetails?.PriceDetails?.LastBidIncrementPrice is not null) || ((x?.CorporateActionOptionDetails ?? []).All(i1 => !(i1?.PriceDetails?.LastBidIncrementPrice is not null))))
-            .WithName("LastBidIncrementPrice1Rule")
-            .WithMessage("CorporateActionNotificationV14: If LastBidIncrementPrice is present in CorporateActionDetails/PriceDetails, then LastBidIncrementPrice is not allowed in any occurences of CorporateActionOptionDetails/PriceDetails. (MT 564 NVR C24) (LastBidIncrementPrice1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("LastBidIncrementPrice1Rule", "CorporateActionNotificationV14: If LastBidIncrementPrice is present in CorporateActionDetails/PriceDetails, then LastBidIncrementPrice is not allowed in any occurences of CorporateActionOptionDetails/PriceDetails. (MT 564 NVR C24) (LastBidIncrementPrice1Rule).", property, expected);
+            if (x?.CorporateActionDetails?.PriceDetails?.LastBidIncrementPrice is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CorporateActionOptionDetails ?? [])
+                {
+                    if (!(!(i1?.PriceDetails?.LastBidIncrementPrice is not null)))
+                        Fail("CorporateActionOptionDetails[" + r2 + "].PriceDetails.LastBidIncrementPrice", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── LastBidIncrementPrice2Rule ── if CorporateActionOptionDetails[*].PriceDetails.LastBidIncrementPrice is present: CorporateActionDetails.PriceDetails.LastBidIncrementPrice is absent
         // If LastBidIncrementPrice is present in any occurrences of CorporateActionOptionDetails/PriceDetails, then LastBidIncrementPrice is not allowed in CorporateActionDetails/PriceDetails. (MT 564 NVR C24)
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.PriceDetails?.LastBidIncrementPrice is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.PriceDetails?.LastBidIncrementPrice is not null))) || (!(x?.CorporateActionDetails?.PriceDetails?.LastBidIncrementPrice is not null)))
-            .WithName("LastBidIncrementPrice2Rule")
-            .WithMessage("CorporateActionNotificationV14: If LastBidIncrementPrice is present in any occurrences of CorporateActionOptionDetails/PriceDetails, then LastBidIncrementPrice is not allowed in CorporateActionDetails/PriceDetails. (MT 564 NVR C24) (LastBidIncrementPrice2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("LastBidIncrementPrice2Rule", "CorporateActionNotificationV14: If LastBidIncrementPrice is present in any occurrences of CorporateActionOptionDetails/PriceDetails, then LastBidIncrementPrice is not allowed in CorporateActionDetails/PriceDetails. (MT 564 NVR C24) (LastBidIncrementPrice2Rule).", property, expected);
+            if (((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.PriceDetails?.LastBidIncrementPrice is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.PriceDetails?.LastBidIncrementPrice is not null)))
+            {
+                if (!(!(x?.CorporateActionDetails?.PriceDetails?.LastBidIncrementPrice is not null)))
+                    Fail("CorporateActionDetails.PriceDetails.LastBidIncrementPrice", "must not be present");
+            }
+        });
 
         // ── FirstBidIncrementPriceEventType1Rule ── if CorporateActionDetails.PriceDetails.FirstBidIncrementPrice is present: CorporateActionGeneralInformation.EventType.Code equals RepurchaseOffer or CorporateActionGeneralInformation.EventType.Code equals DutchAuction or CorporateActionGeneralInformation.EventType.Code equals Tender
         // If FirstBidIncrementPrice is present in CorporateActionDetails/PriceDetails, then CorporateActionGeneralInformation/EventType/Code value must be equal to either BIDS (Repurchase Offer) or DTCH (Dutch Auction) or TEND (Tender). (MT 564 NVR C30)
-        RuleFor(x => x)
-            .Must(x => !(x?.CorporateActionDetails?.PriceDetails?.FirstBidIncrementPrice is not null) || (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.RepurchaseOffer) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.DutchAuction) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Tender)))
-            .WithName("FirstBidIncrementPriceEventType1Rule")
-            .WithMessage("CorporateActionNotificationV14: If FirstBidIncrementPrice is present in CorporateActionDetails/PriceDetails, then CorporateActionGeneralInformation/EventType/Code value must be equal to either BIDS (Repurchase Offer) or DTCH (Dutch Auction) or TEND (Tender). (MT 564 NVR C30) (FirstBidIncrementPriceEventType1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FirstBidIncrementPriceEventType1Rule", "CorporateActionNotificationV14: If FirstBidIncrementPrice is present in CorporateActionDetails/PriceDetails, then CorporateActionGeneralInformation/EventType/Code value must be equal to either BIDS (Repurchase Offer) or DTCH (Dutch Auction) or TEND (Tender). (MT 564 NVR C30) (FirstBidIncrementPriceEventType1Rule).", property, expected);
+            if (x?.CorporateActionDetails?.PriceDetails?.FirstBidIncrementPrice is not null)
+            {
+                if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.RepurchaseOffer) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.DutchAuction) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Tender)))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals RepurchaseOffer or CorporateActionGeneralInformation.EventType.Code equals DutchAuction or CorporateActionGeneralInformation.EventType.Code equals Tender");
+            }
+        });
 
         // ── LastBidIncrementPriceEventType1Rule ── if CorporateActionDetails.PriceDetails.LastBidIncrementPrice is present: CorporateActionGeneralInformation.EventType.Code equals RepurchaseOffer or CorporateActionGeneralInformation.EventType.Code equals DutchAuction or CorporateActionGeneralInformation.EventType.Code equals Tender
         // If LastBidIncrementPrice is present in CorporateActionDetails/PriceDetails, then CorporateActionGeneralInformation/EventType/Code value must be equal to either BIDS (Repurchase Offer) or DTCH (Dutch Auction) or TEND (Tender). (MT 564 NVR C30)
-        RuleFor(x => x)
-            .Must(x => !(x?.CorporateActionDetails?.PriceDetails?.LastBidIncrementPrice is not null) || (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.RepurchaseOffer) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.DutchAuction) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Tender)))
-            .WithName("LastBidIncrementPriceEventType1Rule")
-            .WithMessage("CorporateActionNotificationV14: If LastBidIncrementPrice is present in CorporateActionDetails/PriceDetails, then CorporateActionGeneralInformation/EventType/Code value must be equal to either BIDS (Repurchase Offer) or DTCH (Dutch Auction) or TEND (Tender). (MT 564 NVR C30) (LastBidIncrementPriceEventType1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("LastBidIncrementPriceEventType1Rule", "CorporateActionNotificationV14: If LastBidIncrementPrice is present in CorporateActionDetails/PriceDetails, then CorporateActionGeneralInformation/EventType/Code value must be equal to either BIDS (Repurchase Offer) or DTCH (Dutch Auction) or TEND (Tender). (MT 564 NVR C30) (LastBidIncrementPriceEventType1Rule).", property, expected);
+            if (x?.CorporateActionDetails?.PriceDetails?.LastBidIncrementPrice is not null)
+            {
+                if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.RepurchaseOffer) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.DutchAuction) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Tender)))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals RepurchaseOffer or CorporateActionGeneralInformation.EventType.Code equals DutchAuction or CorporateActionGeneralInformation.EventType.Code equals Tender");
+            }
+        });
 
         // ── FirstBidIncrementPriceEventType2Rule ── if CorporateActionOptionDetails[*].PriceDetails.FirstBidIncrementPrice is present: CorporateActionGeneralInformation.EventType.Code equals RepurchaseOffer or CorporateActionGeneralInformation.EventType.Code equals DutchAuction or CorporateActionGeneralInformation.EventType.Code equals Tender
         // If FirstBidIncrementPrice is present in any occurrence of CorporateActionOptionDetails/PriceDetails, then CorporateActionGeneralInformation/EventType/Code value must be equal to either BIDS (Repurchase Offer) or DTCH (Dutch Auction) or TEND (Tender). (MT 564 NVR C30)
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.PriceDetails?.FirstBidIncrementPrice is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.PriceDetails?.FirstBidIncrementPrice is not null))) || (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.RepurchaseOffer) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.DutchAuction) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Tender)))
-            .WithName("FirstBidIncrementPriceEventType2Rule")
-            .WithMessage("CorporateActionNotificationV14: If FirstBidIncrementPrice is present in any occurrence of CorporateActionOptionDetails/PriceDetails, then CorporateActionGeneralInformation/EventType/Code value must be equal to either BIDS (Repurchase Offer) or DTCH (Dutch Auction) or TEND (Tender). (MT 564 NVR C30) (FirstBidIncrementPriceEventType2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FirstBidIncrementPriceEventType2Rule", "CorporateActionNotificationV14: If FirstBidIncrementPrice is present in any occurrence of CorporateActionOptionDetails/PriceDetails, then CorporateActionGeneralInformation/EventType/Code value must be equal to either BIDS (Repurchase Offer) or DTCH (Dutch Auction) or TEND (Tender). (MT 564 NVR C30) (FirstBidIncrementPriceEventType2Rule).", property, expected);
+            if (((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.PriceDetails?.FirstBidIncrementPrice is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.PriceDetails?.FirstBidIncrementPrice is not null)))
+            {
+                if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.RepurchaseOffer) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.DutchAuction) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Tender)))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals RepurchaseOffer or CorporateActionGeneralInformation.EventType.Code equals DutchAuction or CorporateActionGeneralInformation.EventType.Code equals Tender");
+            }
+        });
 
         // ── LastBidIncrementPriceEventType2Rule ── if CorporateActionOptionDetails[*].PriceDetails.LastBidIncrementPrice is present: CorporateActionGeneralInformation.EventType.Code equals RepurchaseOffer or CorporateActionGeneralInformation.EventType.Code equals DutchAuction or CorporateActionGeneralInformation.EventType.Code equals Tender
         // If LastBidIncrementPrice is present in any occurrence of CorporateActionOptionDetails/PriceDetails, then CorporateActionGeneralInformation/EventType/Code value must be equal to either BIDS (Repurchase Offer) or DTCH (Dutch Auction) or TEND (Tender). (MT 564 NVR C30)
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.PriceDetails?.LastBidIncrementPrice is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.PriceDetails?.LastBidIncrementPrice is not null))) || (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.RepurchaseOffer) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.DutchAuction) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Tender)))
-            .WithName("LastBidIncrementPriceEventType2Rule")
-            .WithMessage("CorporateActionNotificationV14: If LastBidIncrementPrice is present in any occurrence of CorporateActionOptionDetails/PriceDetails, then CorporateActionGeneralInformation/EventType/Code value must be equal to either BIDS (Repurchase Offer) or DTCH (Dutch Auction) or TEND (Tender). (MT 564 NVR C30) (LastBidIncrementPriceEventType2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("LastBidIncrementPriceEventType2Rule", "CorporateActionNotificationV14: If LastBidIncrementPrice is present in any occurrence of CorporateActionOptionDetails/PriceDetails, then CorporateActionGeneralInformation/EventType/Code value must be equal to either BIDS (Repurchase Offer) or DTCH (Dutch Auction) or TEND (Tender). (MT 564 NVR C30) (LastBidIncrementPriceEventType2Rule).", property, expected);
+            if (((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.PriceDetails?.LastBidIncrementPrice is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.PriceDetails?.LastBidIncrementPrice is not null)))
+            {
+                if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.RepurchaseOffer) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.DutchAuction) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Tender)))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals RepurchaseOffer or CorporateActionGeneralInformation.EventType.Code equals DutchAuction or CorporateActionGeneralInformation.EventType.Code equals Tender");
+            }
+        });
 
         // ── MinimumPrice1Rule ── if CorporateActionDetails.PriceDetails.MinimumPrice is present: CorporateActionOptionDetails[*].PriceDetails.MinimumPrice is absent
         // If MinimumPrice is present in CorporateActionDetails/PriceDetails, then MinimumPrice is not allowed in any occurences of CorporateActionOptionDetails/PriceDetails. (MT 564 NVR C24)
-        RuleFor(x => x)
-            .Must(x => !(x?.CorporateActionDetails?.PriceDetails?.MinimumPrice is not null) || ((x?.CorporateActionOptionDetails ?? []).All(i1 => !(i1?.PriceDetails?.MinimumPrice is not null))))
-            .WithName("MinimumPrice1Rule")
-            .WithMessage("CorporateActionNotificationV14: If MinimumPrice is present in CorporateActionDetails/PriceDetails, then MinimumPrice is not allowed in any occurences of CorporateActionOptionDetails/PriceDetails. (MT 564 NVR C24) (MinimumPrice1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MinimumPrice1Rule", "CorporateActionNotificationV14: If MinimumPrice is present in CorporateActionDetails/PriceDetails, then MinimumPrice is not allowed in any occurences of CorporateActionOptionDetails/PriceDetails. (MT 564 NVR C24) (MinimumPrice1Rule).", property, expected);
+            if (x?.CorporateActionDetails?.PriceDetails?.MinimumPrice is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CorporateActionOptionDetails ?? [])
+                {
+                    if (!(!(i1?.PriceDetails?.MinimumPrice is not null)))
+                        Fail("CorporateActionOptionDetails[" + r2 + "].PriceDetails.MinimumPrice", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── MinimumPrice2Rule ── if CorporateActionOptionDetails[*].PriceDetails.MinimumPrice is present: CorporateActionDetails.PriceDetails.MinimumPrice is absent
         // If MinimumPrice is present in any occurrences of CorporateActionOptionDetails/PriceDetails, then MinimumPrice is not allowed in CorporateActionDetails/PriceDetails. (MT 564 NVR C24)
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.PriceDetails?.MinimumPrice is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.PriceDetails?.MinimumPrice is not null))) || (!(x?.CorporateActionDetails?.PriceDetails?.MinimumPrice is not null)))
-            .WithName("MinimumPrice2Rule")
-            .WithMessage("CorporateActionNotificationV14: If MinimumPrice is present in any occurrences of CorporateActionOptionDetails/PriceDetails, then MinimumPrice is not allowed in CorporateActionDetails/PriceDetails. (MT 564 NVR C24) (MinimumPrice2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MinimumPrice2Rule", "CorporateActionNotificationV14: If MinimumPrice is present in any occurrences of CorporateActionOptionDetails/PriceDetails, then MinimumPrice is not allowed in CorporateActionDetails/PriceDetails. (MT 564 NVR C24) (MinimumPrice2Rule).", property, expected);
+            if (((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.PriceDetails?.MinimumPrice is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.PriceDetails?.MinimumPrice is not null)))
+            {
+                if (!(!(x?.CorporateActionDetails?.PriceDetails?.MinimumPrice is not null)))
+                    Fail("CorporateActionDetails.PriceDetails.MinimumPrice", "must not be present");
+            }
+        });
 
         // ── MaximumPrice1Rule ── if CorporateActionDetails.PriceDetails.MaximumPrice is present: CorporateActionOptionDetails[*].PriceDetails.MaximumPrice is absent
         // If MaximumPrice is present in CorporateActionDetails/PriceDetails, then MaximumPrice is not allowed in any occurences of CorporateActionOptionDetails/PriceDetails. (MT 564 NVR C24)
-        RuleFor(x => x)
-            .Must(x => !(x?.CorporateActionDetails?.PriceDetails?.MaximumPrice is not null) || ((x?.CorporateActionOptionDetails ?? []).All(i1 => !(i1?.PriceDetails?.MaximumPrice is not null))))
-            .WithName("MaximumPrice1Rule")
-            .WithMessage("CorporateActionNotificationV14: If MaximumPrice is present in CorporateActionDetails/PriceDetails, then MaximumPrice is not allowed in any occurences of CorporateActionOptionDetails/PriceDetails. (MT 564 NVR C24) (MaximumPrice1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MaximumPrice1Rule", "CorporateActionNotificationV14: If MaximumPrice is present in CorporateActionDetails/PriceDetails, then MaximumPrice is not allowed in any occurences of CorporateActionOptionDetails/PriceDetails. (MT 564 NVR C24) (MaximumPrice1Rule).", property, expected);
+            if (x?.CorporateActionDetails?.PriceDetails?.MaximumPrice is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CorporateActionOptionDetails ?? [])
+                {
+                    if (!(!(i1?.PriceDetails?.MaximumPrice is not null)))
+                        Fail("CorporateActionOptionDetails[" + r2 + "].PriceDetails.MaximumPrice", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── MaximumPrice2Rule ── if CorporateActionOptionDetails[*].PriceDetails.MaximumPrice is present: CorporateActionDetails.PriceDetails.MaximumPrice is absent
         // If MaximumPrice is present in any occurrences of CorporateActionOptionDetails/PriceDetails, then MaximumPrice is not allowed in CorporateActionDetails/PriceDetails. (MT 564 NVR C24)
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.PriceDetails?.MaximumPrice is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.PriceDetails?.MaximumPrice is not null))) || (!(x?.CorporateActionDetails?.PriceDetails?.MaximumPrice is not null)))
-            .WithName("MaximumPrice2Rule")
-            .WithMessage("CorporateActionNotificationV14: If MaximumPrice is present in any occurrences of CorporateActionOptionDetails/PriceDetails, then MaximumPrice is not allowed in CorporateActionDetails/PriceDetails. (MT 564 NVR C24) (MaximumPrice2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MaximumPrice2Rule", "CorporateActionNotificationV14: If MaximumPrice is present in any occurrences of CorporateActionOptionDetails/PriceDetails, then MaximumPrice is not allowed in CorporateActionDetails/PriceDetails. (MT 564 NVR C24) (MaximumPrice2Rule).", property, expected);
+            if (((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.PriceDetails?.MaximumPrice is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.PriceDetails?.MaximumPrice is not null)))
+            {
+                if (!(!(x?.CorporateActionDetails?.PriceDetails?.MaximumPrice is not null)))
+                    Fail("CorporateActionDetails.PriceDetails.MaximumPrice", "must not be present");
+            }
+        });
 
         // ── BidInterval1Rule ── if CorporateActionDetails.RateAndAmountDetails.BidInterval is present: CorporateActionOptionDetails[*].RateAndAmountDetails.BidInterval is absent
         // If BidInterval is present in CorporateActionDetails/RateAndAmountDetails, then BidInterval is not allowed in any occurences of CorporateActionOptionDetails/RateAndAmountDetails. (MT 564 NVR C25)
-        RuleFor(x => x)
-            .Must(x => !(x?.CorporateActionDetails?.RateAndAmountDetails?.BidInterval is not null) || ((x?.CorporateActionOptionDetails ?? []).All(i1 => !(i1?.RateAndAmountDetails?.BidInterval is not null))))
-            .WithName("BidInterval1Rule")
-            .WithMessage("CorporateActionNotificationV14: If BidInterval is present in CorporateActionDetails/RateAndAmountDetails, then BidInterval is not allowed in any occurences of CorporateActionOptionDetails/RateAndAmountDetails. (MT 564 NVR C25) (BidInterval1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BidInterval1Rule", "CorporateActionNotificationV14: If BidInterval is present in CorporateActionDetails/RateAndAmountDetails, then BidInterval is not allowed in any occurences of CorporateActionOptionDetails/RateAndAmountDetails. (MT 564 NVR C25) (BidInterval1Rule).", property, expected);
+            if (x?.CorporateActionDetails?.RateAndAmountDetails?.BidInterval is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CorporateActionOptionDetails ?? [])
+                {
+                    if (!(!(i1?.RateAndAmountDetails?.BidInterval is not null)))
+                        Fail("CorporateActionOptionDetails[" + r2 + "].RateAndAmountDetails.BidInterval", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── BidInterval2Rule ── if CorporateActionOptionDetails[*].RateAndAmountDetails.BidInterval is present: CorporateActionDetails.RateAndAmountDetails.BidInterval is absent
         // If BidInterval is present in any occurrences of CorporateActionOptionDetails/RateAndAmountDetails, then BidInterval is not allowed in CorporateActionDetails/RateAndAmountDetails. (MT 564 NVR C25)
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.RateAndAmountDetails?.BidInterval is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.RateAndAmountDetails?.BidInterval is not null))) || (!(x?.CorporateActionDetails?.RateAndAmountDetails?.BidInterval is not null)))
-            .WithName("BidInterval2Rule")
-            .WithMessage("CorporateActionNotificationV14: If BidInterval is present in any occurrences of CorporateActionOptionDetails/RateAndAmountDetails, then BidInterval is not allowed in CorporateActionDetails/RateAndAmountDetails. (MT 564 NVR C25) (BidInterval2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BidInterval2Rule", "CorporateActionNotificationV14: If BidInterval is present in any occurrences of CorporateActionOptionDetails/RateAndAmountDetails, then BidInterval is not allowed in CorporateActionDetails/RateAndAmountDetails. (MT 564 NVR C25) (BidInterval2Rule).", property, expected);
+            if (((x?.CorporateActionOptionDetails ?? []).All(i1 => i1?.RateAndAmountDetails?.BidInterval is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => i2?.RateAndAmountDetails?.BidInterval is not null)))
+            {
+                if (!(!(x?.CorporateActionDetails?.RateAndAmountDetails?.BidInterval is not null)))
+                    Fail("CorporateActionDetails.RateAndAmountDetails.BidInterval", "must not be present");
+            }
+        });
 
         // ── BeneficialOwnerBreakdownRequestUGRule ── if CorporateActionOptionDetails.OptionType.Code equals BOBD: CorporateActionGeneralInformation.EventType.Code equals WTRC
         // If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23).
         // (the rule is read from the prose (translations/BeneficialOwnerBreakdownRequestUGRule.643113d3.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionOptionDetails ?? []).Any(i1 => (i1?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.BeneficialOwnerBreakdownRequest)) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.WithholdingTaxReliefCertification))
-            .WithName("BeneficialOwnerBreakdownRequestUGRule")
-            .WithMessage("CorporateActionNotificationV14: If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23). (BeneficialOwnerBreakdownRequestUGRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BeneficialOwnerBreakdownRequestUGRule", "CorporateActionNotificationV14: If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23). (BeneficialOwnerBreakdownRequestUGRule).", property, expected);
+            if ((x?.CorporateActionOptionDetails ?? []).Any(i1 => (i1?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.BeneficialOwnerBreakdownRequest))
+            {
+                if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.WithholdingTaxReliefCertification))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal WTRC");
+            }
+        });
 
         // ── DissenterRightsUG3Rule ── if CorporateActionOptionDetails.OfferType.Code equals NDIS or CorporateActionOptionDetails.OfferType.Code equals DISS: CorporateActionDetails.OfferType.Code differs from NDIS and CorporateActionDetails.OfferType.Code differs from DISS
         // If OfferType/Code value is equal to NDIS (DissenterRightsNotApplicable) or DISS (DissenterRights) in any occurrence of CorporateActionOptionDetails, then in CorporateActionDetails, OfferType/Code values NDIS (DissenterRightsNotApplicable) and DISS (DissenterRights) are not allowed. (MT 564 NVR C28)
         // (the rule is read from the prose (translations/DissenterRightsUG3Rule.3106ee4d.json))
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionOptionDetails ?? []).Any(i3 => (i3?.OfferType ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRightsNotApplicable))) || ((x?.CorporateActionOptionDetails ?? []).Any(i5 => (i5?.OfferType ?? []).Any(i6 => (i6 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRights)))) || (((x?.CorporateActionDetails?.OfferType ?? []).Any(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRightsNotApplicable)) && ((x?.CorporateActionDetails?.OfferType ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRights))))
-            .WithName("DissenterRightsUG3Rule")
-            .WithMessage("CorporateActionNotificationV14: If OfferType/Code value is equal to NDIS (DissenterRightsNotApplicable) or DISS (DissenterRights) in any occurrence of CorporateActionOptionDetails, then in CorporateActionDetails, OfferType/Code values NDIS (DissenterRightsNotApplicable) and DISS (DissenterRights) are not allowed. (MT 564 NVR C28) (DissenterRightsUG3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DissenterRightsUG3Rule", "CorporateActionNotificationV14: If OfferType/Code value is equal to NDIS (DissenterRightsNotApplicable) or DISS (DissenterRights) in any occurrence of CorporateActionOptionDetails, then in CorporateActionDetails, OfferType/Code values NDIS (DissenterRightsNotApplicable) and DISS (DissenterRights) are not allowed. (MT 564 NVR C28) (DissenterRightsUG3Rule).", property, expected);
+            if (((x?.CorporateActionOptionDetails ?? []).Any(i1 => (i1?.OfferType ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRightsNotApplicable))) || ((x?.CorporateActionOptionDetails ?? []).Any(i3 => (i3?.OfferType ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRights))))
+            {
+                if (!((x?.CorporateActionDetails?.OfferType ?? []).Any(i5 => (i5 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRightsNotApplicable)))
+                    Fail("CorporateActionDetails.OfferType.Code", "must not equal NDIS");
+                if (!((x?.CorporateActionDetails?.OfferType ?? []).Any(i6 => (i6 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRights)))
+                    Fail("CorporateActionDetails.OfferType.Code", "must not equal DISS");
+            }
+        });
 
         // ── IncentivePremiumEventTypeUG1Rule ── if CorporateActionDetails.AdditionalBusinessProcessIndicator.Code equals INCP: CorporateActionGeneralInformation.EventType.Code equals CONS
         // If Code value is equal to INCP (IncentivePremiumPayment) in any occurrence of CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 564 NVR C26)
         // (the rule is read from the prose (translations/IncentivePremiumEventTypeUG1Rule.ba697bb6.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).Any(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat17Choice.ICode)?.Value == AdditionalBusinessProcess9Code.IncentivePremiumPayment)) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Consent))
-            .WithName("IncentivePremiumEventTypeUG1Rule")
-            .WithMessage("CorporateActionNotificationV14: If Code value is equal to INCP (IncentivePremiumPayment) in any occurrence of CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 564 NVR C26) (IncentivePremiumEventTypeUG1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IncentivePremiumEventTypeUG1Rule", "CorporateActionNotificationV14: If Code value is equal to INCP (IncentivePremiumPayment) in any occurrence of CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 564 NVR C26) (IncentivePremiumEventTypeUG1Rule).", property, expected);
+            if ((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).Any(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat17Choice.ICode)?.Value == AdditionalBusinessProcess9Code.IncentivePremiumPayment))
+            {
+                if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Consent))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal CONS");
+            }
+        });
 
         // ── BeneficialOwnerBreakdownRequestRule  ── if CorporateActionOptionDetails[*].OptionType.Code equals BeneficialOwnerBreakdownRequest: CorporateActionGeneralInformation.EventType.Code equals WithholdingTaxReliefCertification
         // If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23).
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionOptionDetails ?? []).All(i1 => (i1?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.BeneficialOwnerBreakdownRequest)) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.WithholdingTaxReliefCertification))
-            .WithName("BeneficialOwnerBreakdownRequestRule ")
-            .WithMessage("CorporateActionNotificationV14: If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23). (BeneficialOwnerBreakdownRequestRule ).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BeneficialOwnerBreakdownRequestRule ", "CorporateActionNotificationV14: If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23). (BeneficialOwnerBreakdownRequestRule ).", property, expected);
+            if ((x?.CorporateActionOptionDetails ?? []).All(i1 => (i1?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.BeneficialOwnerBreakdownRequest))
+            {
+                if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.WithholdingTaxReliefCertification))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal WithholdingTaxReliefCertification");
+            }
+        });
 
         // ── DissenterRights3Rule ── if CorporateActionOptionDetails[*].OfferType[*].Code equals DissenterRights or CorporateActionOptionDetails[*].OfferType[*].Code equals DissenterRightsNotApplicable: CorporateActionDetails.OfferType[*].Code differs from DissenterRights and CorporateActionDetails.OfferType[*].Code differs from DissenterRightsNotApplicable
         // If OfferType/Code value is equal to NDIS (DissenterRightsNotApplicable) or DISS (DissenterRights) in any occurrence of CorporateActionOptionDetails, then in CorporateActionDetails, OfferType/Code values NDIS (DissenterRightsNotApplicable) and DISS (DissenterRights) are not allowed. (MT 564 NVR C28)
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionOptionDetails ?? []).All(i3 => (i3?.OfferType ?? []).All(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRights))) || ((x?.CorporateActionOptionDetails ?? []).All(i5 => (i5?.OfferType ?? []).All(i6 => (i6 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRightsNotApplicable)))) || (((x?.CorporateActionDetails?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRights)) && ((x?.CorporateActionDetails?.OfferType ?? []).All(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRightsNotApplicable))))
-            .WithName("DissenterRights3Rule")
-            .WithMessage("CorporateActionNotificationV14: If OfferType/Code value is equal to NDIS (DissenterRightsNotApplicable) or DISS (DissenterRights) in any occurrence of CorporateActionOptionDetails, then in CorporateActionDetails, OfferType/Code values NDIS (DissenterRightsNotApplicable) and DISS (DissenterRights) are not allowed. (MT 564 NVR C28) (DissenterRights3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DissenterRights3Rule", "CorporateActionNotificationV14: If OfferType/Code value is equal to NDIS (DissenterRightsNotApplicable) or DISS (DissenterRights) in any occurrence of CorporateActionOptionDetails, then in CorporateActionDetails, OfferType/Code values NDIS (DissenterRightsNotApplicable) and DISS (DissenterRights) are not allowed. (MT 564 NVR C28) (DissenterRights3Rule).", property, expected);
+            if (((x?.CorporateActionOptionDetails ?? []).All(i1 => (i1?.OfferType ?? []).All(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRights))) || ((x?.CorporateActionOptionDetails ?? []).All(i3 => (i3?.OfferType ?? []).All(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRightsNotApplicable))))
+            {
+                var r2 = 0;
+                foreach (var i5 in x?.CorporateActionDetails?.OfferType ?? [])
+                {
+                    if (!((i5 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRights))
+                        Fail("CorporateActionDetails.OfferType[" + r2 + "].Code", "must not equal DissenterRights");
+                    r2++;
+                }
+                var r4 = 0;
+                foreach (var i6 in x?.CorporateActionDetails?.OfferType ?? [])
+                {
+                    if (!((i6 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRightsNotApplicable))
+                        Fail("CorporateActionDetails.OfferType[" + r4 + "].Code", "must not equal DissenterRightsNotApplicable");
+                    r4++;
+                }
+            }
+        });
 
         // ── IncentivePremiumEventType1Rule ── if CorporateActionDetails.AdditionalBusinessProcessIndicator[*].Code equals IncentivePremiumPayment: CorporateActionGeneralInformation.EventType.Code equals Consent
         // If Code value is equal to INCP (IncentivePremiumPayment) in any occurrence of CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 564 NVR C26)
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat17Choice.ICode)?.Value == AdditionalBusinessProcess9Code.IncentivePremiumPayment)) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Consent))
-            .WithName("IncentivePremiumEventType1Rule")
-            .WithMessage("CorporateActionNotificationV14: If Code value is equal to INCP (IncentivePremiumPayment) in any occurrence of CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 564 NVR C26) (IncentivePremiumEventType1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IncentivePremiumEventType1Rule", "CorporateActionNotificationV14: If Code value is equal to INCP (IncentivePremiumPayment) in any occurrence of CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 564 NVR C26) (IncentivePremiumEventType1Rule).", property, expected);
+            if ((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat17Choice.ICode)?.Value == AdditionalBusinessProcess9Code.IncentivePremiumPayment))
+            {
+                if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType84Choice.ICode)?.Value == CorporateActionEventType31Code.Consent))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal Consent");
+            }
+        });
 
         // ── PaymentDateRule ── if CorporateActionOptionDetails[*].CashMovementDetails[*] is present or CorporateActionOptionDetails[*].SecuritiesMovementDetails[*] is present: CorporateActionDetails.DateDetails.PaymentDate is absent
         // If at least one occurrence of CorporateActionOptionDetails/SecuritiesMovementDetails or at least one occurrence of CorporateActionOptionDetails/CashMovementDetails is present, then CorporateActionDetails/DateDetails/PaymentDate must be absent. (MT 564 NVR C16).
-        RuleFor(x => x)
-            .Must(x => !((((x?.CorporateActionOptionDetails ?? []).All(i1 => (i1?.CashMovementDetails ?? []).All(i2 => i2 is not null))) && ((x?.CorporateActionOptionDetails ?? []).Any(i3 => (i3?.CashMovementDetails?.Any() ?? false)))) || (((x?.CorporateActionOptionDetails ?? []).All(i4 => (i4?.SecuritiesMovementDetails ?? []).All(i5 => i5 is not null))) && ((x?.CorporateActionOptionDetails ?? []).Any(i6 => (i6?.SecuritiesMovementDetails?.Any() ?? false))))) || (!(x?.CorporateActionDetails?.DateDetails?.PaymentDate is not null)))
-            .WithName("PaymentDateRule")
-            .WithMessage("CorporateActionNotificationV14: If at least one occurrence of CorporateActionOptionDetails/SecuritiesMovementDetails or at least one occurrence of CorporateActionOptionDetails/CashMovementDetails is present, then CorporateActionDetails/DateDetails/PaymentDate must be absent. (MT 564 NVR C16). (PaymentDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentDateRule", "CorporateActionNotificationV14: If at least one occurrence of CorporateActionOptionDetails/SecuritiesMovementDetails or at least one occurrence of CorporateActionOptionDetails/CashMovementDetails is present, then CorporateActionDetails/DateDetails/PaymentDate must be absent. (MT 564 NVR C16). (PaymentDateRule).", property, expected);
+            if ((((x?.CorporateActionOptionDetails ?? []).All(i1 => (i1?.CashMovementDetails ?? []).All(i2 => i2 is not null))) && ((x?.CorporateActionOptionDetails ?? []).Any(i3 => (i3?.CashMovementDetails?.Any() ?? false)))) || (((x?.CorporateActionOptionDetails ?? []).All(i4 => (i4?.SecuritiesMovementDetails ?? []).All(i5 => i5 is not null))) && ((x?.CorporateActionOptionDetails ?? []).Any(i6 => (i6?.SecuritiesMovementDetails?.Any() ?? false)))))
+            {
+                if (!(!(x?.CorporateActionDetails?.DateDetails?.PaymentDate is not null)))
+                    Fail("CorporateActionDetails.DateDetails.PaymentDate", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

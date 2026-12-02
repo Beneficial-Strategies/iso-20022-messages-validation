@@ -54,10 +54,23 @@ public partial class CustodyStatementOfHoldingsValidator : AbstractValidator<ICu
         // ── BalanceForAccountOrSubAccountDetailsRule ── if StatementGeneralDetails.ActivityIndicator equals true: BalanceForAccount is present or SubAccountDetails is present; and if StatementGeneralDetails.ActivityIndicator equals false: BalanceForAccount is absent and SubAccountDetails is absent
         // If StatementGeneralDetails/ActivityIndicator is "true" or "1" (Yes), then either BalanceForAccount or SubAccountDetails is mandatory. If StatementGeneralDetails/ActivityIndicator is "false" or "0" (No), then BalanceForAccount and SubAccountDetails are not allowed.
         // (the rule is read from the prose (translations/BalanceForAccountOrSubAccountDetailsRule.174dd907.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")) || (((x?.BalanceForAccount?.Any() ?? false)) || ((x?.SubAccountDetails?.Any() ?? false)))) && (!(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false")) || (((x?.BalanceForAccount ?? []).All(i1 => !(i1 is not null))) && ((x?.SubAccountDetails ?? []).All(i2 => !(i2 is not null))))))
-            .WithName("BalanceForAccountOrSubAccountDetailsRule")
-            .WithMessage("CustodyStatementOfHoldings: If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either BalanceForAccount or SubAccountDetails is mandatory. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then BalanceForAccount and SubAccountDetails are not allowed. (BalanceForAccountOrSubAccountDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceForAccountOrSubAccountDetailsRule", "CustodyStatementOfHoldings: If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either BalanceForAccount or SubAccountDetails is mandatory. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then BalanceForAccount and SubAccountDetails are not allowed. (BalanceForAccountOrSubAccountDetailsRule).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!(((x?.BalanceForAccount?.Any() ?? false)) || ((x?.SubAccountDetails?.Any() ?? false))))
+                    Fail("BalanceForAccount", "one of these must hold: BalanceForAccount is present or SubAccountDetails is present");
+            }
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.BalanceForAccount ?? []).All(i1 => !(i1 is not null))))
+                    Fail("BalanceForAccount", "must not be present");
+                if (!((x?.SubAccountDetails ?? []).All(i2 => !(i2 is not null))))
+                    Fail("SubAccountDetails", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

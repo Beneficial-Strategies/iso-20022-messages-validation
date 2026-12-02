@@ -22,10 +22,13 @@ public partial class PostedMarginOrCollateral6Validator : AbstractValidator<IPos
 
         // ── OneElementPresentRule ── InitialMarginPostedPreHaircut is present or InitialMarginPostedPostHaircut is present or VariationMarginPostedPreHaircut is present or VariationMarginPostedPostHaircut is present or ExcessCollateralPosted is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.InitialMarginPostedPreHaircut is not null) || (x?.InitialMarginPostedPostHaircut is not null) || (x?.VariationMarginPostedPreHaircut is not null) || (x?.VariationMarginPostedPostHaircut is not null) || (x?.ExcessCollateralPosted is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("PostedMarginOrCollateral6: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "PostedMarginOrCollateral6: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.InitialMarginPostedPreHaircut is not null) || (x?.InitialMarginPostedPostHaircut is not null) || (x?.VariationMarginPostedPreHaircut is not null) || (x?.VariationMarginPostedPostHaircut is not null) || (x?.ExcessCollateralPosted is not null)))
+                Fail("InitialMarginPostedPreHaircut", "one of these must hold: InitialMarginPostedPreHaircut is present or InitialMarginPostedPostHaircut is present or VariationMarginPostedPreHaircut is present or VariationMarginPostedPostHaircut is present or ExcessCollateralPosted is present");
+        });
 
         AddHandWrittenRules();
     }

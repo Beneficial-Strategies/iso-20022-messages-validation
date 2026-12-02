@@ -23,18 +23,30 @@ public partial class BankTransactionCodeStructure1Validator : AbstractValidator<
         // ── DomainAndProprietary1Rule ── if Domain is absent: Proprietary is present
         // If Domain is absent, then Proprietary must be present.
         // (the rule is read from the prose (translations/DomainAndProprietary1Rule.fa068409.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.Domain is not null)) || (x?.Proprietary is not null))
-            .WithName("DomainAndProprietary1Rule")
-            .WithMessage("BankTransactionCodeStructure1: If Domain is absent, then Proprietary must be present. (DomainAndProprietary1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DomainAndProprietary1Rule", "BankTransactionCodeStructure1: If Domain is absent, then Proprietary must be present. (DomainAndProprietary1Rule).", property, expected);
+            if (!(x?.Domain is not null))
+            {
+                if (!(x?.Proprietary is not null))
+                    Fail("Proprietary", "must be present");
+            }
+        });
 
         // ── DomainAndProprietary2Rule ── if Proprietary is absent: Domain is present
         // If Proprietary is absent, then Domain must be present.
         // (the rule is read from the prose (translations/DomainAndProprietary2Rule.16643621.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.Proprietary is not null)) || (x?.Domain is not null))
-            .WithName("DomainAndProprietary2Rule")
-            .WithMessage("BankTransactionCodeStructure1: If Proprietary is absent, then Domain must be present. (DomainAndProprietary2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DomainAndProprietary2Rule", "BankTransactionCodeStructure1: If Proprietary is absent, then Domain must be present. (DomainAndProprietary2Rule).", property, expected);
+            if (!(x?.Proprietary is not null))
+            {
+                if (!(x?.Domain is not null))
+                    Fail("Domain", "must be present");
+            }
+        });
 
         // FamilyAndSubFamilyRule: a known issue (docs/KnownRuleChallenges.md), not checked: checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry
         //   A specific (non-generic) SubFamily code may only be provided if a specific (non-generic) Family code is present.

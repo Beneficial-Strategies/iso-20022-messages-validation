@@ -29,7 +29,7 @@ public partial class SecuritiesCertificate1Validator : AbstractValidator<ISecuri
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.TextFieldsAreValid(x, 30, "Number"))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesCertificate1: During ISO 15022 – 20022 coexistence, number must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’. (Coexistence35to30TextFieldRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "Coexistence35to30TextFieldRule" });
+                ctx.Report("Coexistence35to30TextFieldRule", "SecuritiesCertificate1: During ISO 15022 – 20022 coexistence, number must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’. (Coexistence35to30TextFieldRule).", finding.Property, finding.Detail);
         });
 
         AddHandWrittenRules();

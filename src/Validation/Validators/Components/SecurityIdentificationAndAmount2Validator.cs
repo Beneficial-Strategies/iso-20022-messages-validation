@@ -21,10 +21,16 @@ public partial class SecurityIdentificationAndAmount2Validator : AbstractValidat
         // ── DebtIssuerTypeRule ── if FinancialInstrumentType equals BOND: DebtIssuerType is present
         // If FinancialInstrumentType is equal to value 'BOND', then DebtIssuerType must be present.
         // (the rule is read from the prose (translations/DebtIssuerTypeRule.19397aea.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.FinancialInstrumentType == ProductType6Code.Bond) || (x?.DebtIssuerType is not null))
-            .WithName("DebtIssuerTypeRule")
-            .WithMessage("SecurityIdentificationAndAmount2: If FinancialInstrumentType is equal to value 'BOND', then DebtIssuerType must be present. (DebtIssuerTypeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DebtIssuerTypeRule", "SecurityIdentificationAndAmount2: If FinancialInstrumentType is equal to value 'BOND', then DebtIssuerType must be present. (DebtIssuerTypeRule).", property, expected);
+            if (x?.FinancialInstrumentType == ProductType6Code.Bond)
+            {
+                if (!(x?.DebtIssuerType is not null))
+                    Fail("DebtIssuerType", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

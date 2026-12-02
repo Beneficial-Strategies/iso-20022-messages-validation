@@ -57,38 +57,103 @@ public partial class ResolutionOfInvestigationV06Validator : AbstractValidator<I
 
         // ── PartialOrRejectedCancellationRule ── if Status.Confirmation is present and Status.Confirmation is in InvestigationExecutionConfirmation4Code: CancellationDetails[*] is present
         // If Status/Confirmation is present and equal to PECR or RJCR then CancellationDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !(((x?.Status as BeneficialStrategies.Iso20022.Choices.InvestigationStatus3Choice.IConfirmation) is not null) && (RuleOps.InList((x?.Status as BeneficialStrategies.Iso20022.Choices.InvestigationStatus3Choice.IConfirmation)?.Value, CodeLists.InvestigationExecutionConfirmation4Code))) || (((x?.CancellationDetails ?? []).All(i1 => i1 is not null)) && ((x?.CancellationDetails?.Any() ?? false))))
-            .WithName("PartialOrRejectedCancellationRule")
-            .WithMessage("ResolutionOfInvestigationV06: If Status/Confirmation is present and equal to PECR or RJCR then CancellationDetails must be present. (PartialOrRejectedCancellationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PartialOrRejectedCancellationRule", "ResolutionOfInvestigationV06: If Status/Confirmation is present and equal to PECR or RJCR then CancellationDetails must be present. (PartialOrRejectedCancellationRule).", property, expected);
+            if (((x?.Status as BeneficialStrategies.Iso20022.Choices.InvestigationStatus3Choice.IConfirmation) is not null) && (RuleOps.InList((x?.Status as BeneficialStrategies.Iso20022.Choices.InvestigationStatus3Choice.IConfirmation)?.Value, CodeLists.InvestigationExecutionConfirmation4Code)))
+            {
+                if (!(((x?.CancellationDetails ?? []).All(i1 => i1 is not null)) && ((x?.CancellationDetails?.Any() ?? false))))
+                    Fail("CancellationDetails[*]", "must be present");
+            }
+        });
 
         // ── MessageOrGroupResolvedCaseRule ── if ResolvedCase is present and CancellationDetails[1] is present and CancellationDetails[1].OriginalGroupInformationAndStatus[1] is present: CancellationDetails[1].OriginalGroupInformationAndStatus.ResolvedCase is absent
         // ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.
-        RuleFor(x => x)
-            .Must(x => !((x?.ResolvedCase is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault() is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalGroupInformationAndStatus is not null)) || (!(x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalGroupInformationAndStatus?.ResolvedCase is not null)))
-            .WithName("MessageOrGroupResolvedCaseRule")
-            .WithMessage("ResolutionOfInvestigationV06: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (MessageOrGroupResolvedCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MessageOrGroupResolvedCaseRule", "ResolutionOfInvestigationV06: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (MessageOrGroupResolvedCaseRule).", property, expected);
+            if ((x?.ResolvedCase is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault() is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalGroupInformationAndStatus is not null))
+            {
+                if (!(!(x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalGroupInformationAndStatus?.ResolvedCase is not null)))
+                    Fail("CancellationDetails[0].OriginalGroupInformationAndStatus.ResolvedCase", "must not be present");
+            }
+        });
 
         // ── MessageOrPaymentInformationResolvedCaseRule ── if ResolvedCase is present and CancellationDetails[1] is present and CancellationDetails[1].OriginalPaymentInformationAndStatus[1] is present: CancellationDetails[*].OriginalPaymentInformationAndStatus[*].ResolvedCase is absent
         // ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.
-        RuleFor(x => x)
-            .Must(x => !((x?.ResolvedCase is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault() is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndStatus?.Skip(0).FirstOrDefault() is not null)) || ((x?.CancellationDetails ?? []).All(i1 => (i1?.OriginalPaymentInformationAndStatus ?? []).All(i2 => !(i2?.ResolvedCase is not null)))))
-            .WithName("MessageOrPaymentInformationResolvedCaseRule")
-            .WithMessage("ResolutionOfInvestigationV06: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (MessageOrPaymentInformationResolvedCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MessageOrPaymentInformationResolvedCaseRule", "ResolutionOfInvestigationV06: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (MessageOrPaymentInformationResolvedCaseRule).", property, expected);
+            if ((x?.ResolvedCase is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault() is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndStatus?.Skip(0).FirstOrDefault() is not null))
+            {
+                var r2 = 0;
+                foreach (var i4 in x?.CancellationDetails ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i5 in i4?.OriginalPaymentInformationAndStatus ?? [])
+                    {
+                        if (!(!(i5?.ResolvedCase is not null)))
+                            Fail("CancellationDetails[" + r2 + "].OriginalPaymentInformationAndStatus[" + r3 + "].ResolvedCase", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         // ── MessageOrInitiationTransactionResolvedCaseRule ── if ResolvedCase is present and CancellationDetails[1] is present and CancellationDetails[1].OriginalPaymentInformationAndStatus[*] is present and CancellationDetails[1].OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus[*] is present: CancellationDetails[*].OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus[*].ResolvedCase is absent
         // ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.
-        RuleFor(x => x)
-            .Must(x => !((x?.ResolvedCase is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault() is not null) && (((x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndStatus ?? []).All(i6 => i6 is not null)) && ((x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndStatus?.Any() ?? false))) && (((x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndStatus ?? []).All(i9 => (i9?.TransactionInformationAndStatus ?? []).All(i10 => i10 is not null))) && ((x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndStatus ?? []).Any(i12 => (i12?.TransactionInformationAndStatus?.Any() ?? false))))) || ((x?.CancellationDetails ?? []).All(i1 => (i1?.OriginalPaymentInformationAndStatus ?? []).All(i2 => (i2?.TransactionInformationAndStatus ?? []).All(i3 => !(i3?.ResolvedCase is not null))))))
-            .WithName("MessageOrInitiationTransactionResolvedCaseRule")
-            .WithMessage("ResolutionOfInvestigationV06: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (MessageOrInitiationTransactionResolvedCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MessageOrInitiationTransactionResolvedCaseRule", "ResolutionOfInvestigationV06: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (MessageOrInitiationTransactionResolvedCaseRule).", property, expected);
+            if ((x?.ResolvedCase is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault() is not null) && (((x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndStatus ?? []).All(i3 => i3 is not null)) && ((x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndStatus?.Any() ?? false))) && (((x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndStatus ?? []).All(i6 => (i6?.TransactionInformationAndStatus ?? []).All(i7 => i7 is not null))) && ((x?.CancellationDetails?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndStatus ?? []).Any(i9 => (i9?.TransactionInformationAndStatus?.Any() ?? false)))))
+            {
+                var r2 = 0;
+                foreach (var i10 in x?.CancellationDetails ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i11 in i10?.OriginalPaymentInformationAndStatus ?? [])
+                    {
+                        var r4 = 0;
+                        foreach (var i12 in i11?.TransactionInformationAndStatus ?? [])
+                        {
+                            if (!(!(i12?.ResolvedCase is not null)))
+                                Fail("CancellationDetails[" + r2 + "].OriginalPaymentInformationAndStatus[" + r3 + "].TransactionInformationAndStatus[" + r4 + "].ResolvedCase", "must not be present");
+                            r4++;
+                        }
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         // ── MessageOrInterbankTransactionResolvedCaseRule ── if ResolvedCase is present and CancellationDetails[1] is present and CancellationDetails[1].TransactionInformationAndStatus[*] is present: CancellationDetails[*].TransactionInformationAndStatus[*].ResolvedCase is absent
         // ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.
-        RuleFor(x => x)
-            .Must(x => !((x?.ResolvedCase is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault() is not null) && (((x?.CancellationDetails?.Skip(0).FirstOrDefault()?.TransactionInformationAndStatus ?? []).All(i5 => i5 is not null)) && ((x?.CancellationDetails?.Skip(0).FirstOrDefault()?.TransactionInformationAndStatus?.Any() ?? false)))) || ((x?.CancellationDetails ?? []).All(i1 => (i1?.TransactionInformationAndStatus ?? []).All(i2 => !(i2?.ResolvedCase is not null)))))
-            .WithName("MessageOrInterbankTransactionResolvedCaseRule")
-            .WithMessage("ResolutionOfInvestigationV06: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (MessageOrInterbankTransactionResolvedCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MessageOrInterbankTransactionResolvedCaseRule", "ResolutionOfInvestigationV06: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (MessageOrInterbankTransactionResolvedCaseRule).", property, expected);
+            if ((x?.ResolvedCase is not null) && (x?.CancellationDetails?.Skip(0).FirstOrDefault() is not null) && (((x?.CancellationDetails?.Skip(0).FirstOrDefault()?.TransactionInformationAndStatus ?? []).All(i3 => i3 is not null)) && ((x?.CancellationDetails?.Skip(0).FirstOrDefault()?.TransactionInformationAndStatus?.Any() ?? false))))
+            {
+                var r2 = 0;
+                foreach (var i5 in x?.CancellationDetails ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i6 in i5?.TransactionInformationAndStatus ?? [])
+                    {
+                        if (!(!(i6?.ResolvedCase is not null)))
+                            Fail("CancellationDetails[" + r2 + "].TransactionInformationAndStatus[" + r3 + "].ResolvedCase", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

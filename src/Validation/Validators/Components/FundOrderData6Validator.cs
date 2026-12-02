@@ -25,10 +25,13 @@ public partial class FundOrderData6Validator : AbstractValidator<IFundOrderData6
         // ── SwitchOrderDataElementRule ── SettlementAmount is present or SettlementMethod is present or AdditionalAmount is present or UnitCurrency is present or QuotedCurrency is present
         // One of the elements (SettlementAmount, SettlementMethod, AdditionalAmount, UnitCurrency, QuotedCurrency) must be present.
         // (the rule is read from the prose (translations/SwitchOrderDataElementRule.67075841.json))
-        RuleFor(x => x)
-            .Must(x => (x?.SettlementAmount is not null) || (x?.SettlementMethod is not null) || (x?.AdditionalAmount is not null) || (x?.UnitCurrency is not null) || (x?.QuotedCurrency is not null))
-            .WithName("SwitchOrderDataElementRule")
-            .WithMessage("FundOrderData6: One of the elements (SettlementAmount, SettlementMethod, AdditionalAmount, UnitCurrency, QuotedCurrency) must be present. (SwitchOrderDataElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SwitchOrderDataElementRule", "FundOrderData6: One of the elements (SettlementAmount, SettlementMethod, AdditionalAmount, UnitCurrency, QuotedCurrency) must be present. (SwitchOrderDataElementRule).", property, expected);
+            if (!((x?.SettlementAmount is not null) || (x?.SettlementMethod is not null) || (x?.AdditionalAmount is not null) || (x?.UnitCurrency is not null) || (x?.QuotedCurrency is not null)))
+                Fail("SettlementAmount", "one of these must hold: SettlementAmount is present or SettlementMethod is present or AdditionalAmount is present or UnitCurrency is present or QuotedCurrency is present");
+        });
 
         AddHandWrittenRules();
     }

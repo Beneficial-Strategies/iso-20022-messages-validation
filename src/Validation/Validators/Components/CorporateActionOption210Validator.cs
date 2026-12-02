@@ -60,10 +60,29 @@ public partial class CorporateActionOption210Validator : AbstractValidator<ICorp
 
         // ── AdditionalTextRule ── if OptionType.Code is present and OptionType.Code equals Other: AdditionalInformation is present and AdditionalInformation.AdditionalText[*] is present and AdditionalInformation.AdditionalText[*].AdditionalInformation is present
         // If OptionType/Code is OTHR (Other), then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5).
-        RuleFor(x => x)
-            .Must(x => !(((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.Other)) || ((x?.AdditionalInformation is not null) && (((x?.AdditionalInformation?.AdditionalText ?? []).All(i1 => i1 is not null)) && ((x?.AdditionalInformation?.AdditionalText?.Any() ?? false))) && (((x?.AdditionalInformation?.AdditionalText ?? []).All(i2 => i2?.AdditionalInformation is not null)) && ((x?.AdditionalInformation?.AdditionalText ?? []).Any(i3 => i3?.AdditionalInformation is not null)))))
-            .WithName("AdditionalTextRule")
-            .WithMessage("CorporateActionOption210: If OptionType/Code is OTHR (Other), then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5). (AdditionalTextRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdditionalTextRule", "CorporateActionOption210: If OptionType/Code is OTHR (Other), then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5). (AdditionalTextRule).", property, expected);
+            if (((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.Other))
+            {
+                if (!(x?.AdditionalInformation is not null))
+                    Fail("AdditionalInformation", "must be present");
+                if (!(((x?.AdditionalInformation?.AdditionalText ?? []).All(i1 => i1 is not null)) && ((x?.AdditionalInformation?.AdditionalText?.Any() ?? false))))
+                    Fail("AdditionalInformation.AdditionalText[*]", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i2 in x?.AdditionalInformation?.AdditionalText ?? [])
+                {
+                    found1++;
+                    if (!(i2?.AdditionalInformation is not null))
+                        Fail("AdditionalInformation.AdditionalText[" + r2 + "].AdditionalInformation", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("AdditionalInformation.AdditionalText", "must have at least one occurrence with AdditionalInformation");
+            }
+        });
 
         // OptionNumberGuideline: a guideline of the specification, not a rule to check:
         //   For differentiation between options, it is recommended to use the OptionNumber rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code.
@@ -71,10 +90,16 @@ public partial class CorporateActionOption210Validator : AbstractValidator<ICorp
         // ── RevocabilityPeriodRule ── if WithdrawalAllowedIndicator equals true or ChangeAllowedIndicator equals true: PeriodDetails.RevocabilityPeriod is present
         // If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.
         // (the rule is read from the prose (translations/RevocabilityPeriodRule.e9b3ee58.json))
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true")) || (RuleOps.IsText(x?.ChangeAllowedIndicator, "true"))) || (x?.PeriodDetails?.RevocabilityPeriod is not null))
-            .WithName("RevocabilityPeriodRule")
-            .WithMessage("CorporateActionOption210: If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed. (RevocabilityPeriodRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RevocabilityPeriodRule", "CorporateActionOption210: If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed. (RevocabilityPeriodRule).", property, expected);
+            if ((RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true")) || (RuleOps.IsText(x?.ChangeAllowedIndicator, "true")))
+            {
+                if (!(x?.PeriodDetails?.RevocabilityPeriod is not null))
+                    Fail("PeriodDetails.RevocabilityPeriod", "must be present");
+            }
+        });
 
         // OptionTypeUnknownProceedsUsageRule: a known issue (docs/KnownRuleChallenges.md), not checked: a rule on the whole life cycle of the event (the code PRUN is to be maintained throughout), across messages, and a recommendation ('should'): not checkable on one message
         //   When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event.
@@ -82,47 +107,107 @@ public partial class CorporateActionOption210Validator : AbstractValidator<ICorp
         // ── AppliedOptionRule ── if DefaultProcessingOrStandingInstruction.DefaultOptionIndicator equals true: AppliedOptionIndicator differs from true
         // If DefaultProcessingOrStandingInstruction/DefaultOptionIndicator is present and its value is '1' or 'true' (Yes), then AppliedOptionIndicator value must not be '1' or 'true' (Yes).
         // (the rule is read from the prose (translations/AppliedOptionRule.358d4244.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText((x?.DefaultProcessingOrStandingInstruction as BeneficialStrategies.Iso20022.Choices.DefaultProcessingOrStandingInstruction1Choice.IDefaultOptionIndicator)?.Value, "true")) || (!RuleOps.IsText(x?.AppliedOptionIndicator, "true")))
-            .WithName("AppliedOptionRule")
-            .WithMessage("CorporateActionOption210: If DefaultProcessingOrStandingInstruction/DefaultOptionIndicator is present and its value is '1' or 'true' (Yes), then AppliedOptionIndicator value must not be '1' or 'true' (Yes). (AppliedOptionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AppliedOptionRule", "CorporateActionOption210: If DefaultProcessingOrStandingInstruction/DefaultOptionIndicator is present and its value is '1' or 'true' (Yes), then AppliedOptionIndicator value must not be '1' or 'true' (Yes). (AppliedOptionRule).", property, expected);
+            if (RuleOps.IsText((x?.DefaultProcessingOrStandingInstruction as BeneficialStrategies.Iso20022.Choices.DefaultProcessingOrStandingInstruction1Choice.IDefaultOptionIndicator)?.Value, "true"))
+            {
+                if (!(!RuleOps.IsText(x?.AppliedOptionIndicator, "true")))
+                    Fail("AppliedOptionIndicator", "must not equal true");
+            }
+        });
 
         // ── InstructCashAmountRule ── if OptionFeatures[*].Code differs from InstructCashAmount: PriceDetails.MaximumCashToInstruct is absent and PriceDetails.MinimumCashToInstruct is absent and PriceDetails.MinimumMultipleCashToInstruct is absent
         // If OptionFeatures/Code QCAS (InstructCashAmount) is not present, then any message elements in the list (PriceDetails/MaximumCashToInstruct, PriceDetails/MinimumCashToInstruct, PriceDetails/MinimumMutipleCashToInstruct) must not be present. (MT564 NVR C20).
-        RuleFor(x => x)
-            .Must(x => !((x?.OptionFeatures ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OptionFeaturesFormat24Choice.ICode)?.Value != OptionFeatures11Code.InstructCashAmount)) || ((!(x?.PriceDetails?.MaximumCashToInstruct is not null)) && (!(x?.PriceDetails?.MinimumCashToInstruct is not null)) && (!(x?.PriceDetails?.MinimumMultipleCashToInstruct is not null))))
-            .WithName("InstructCashAmountRule")
-            .WithMessage("CorporateActionOption210: If OptionFeatures/Code QCAS (InstructCashAmount) is not present, then any message elements in the list (PriceDetails/MaximumCashToInstruct, PriceDetails/MinimumCashToInstruct, PriceDetails/MinimumMutipleCashToInstruct) must not be present. (MT564 NVR C20). (InstructCashAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructCashAmountRule", "CorporateActionOption210: If OptionFeatures/Code QCAS (InstructCashAmount) is not present, then any message elements in the list (PriceDetails/MaximumCashToInstruct, PriceDetails/MinimumCashToInstruct, PriceDetails/MinimumMutipleCashToInstruct) must not be present. (MT564 NVR C20). (InstructCashAmountRule).", property, expected);
+            if ((x?.OptionFeatures ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OptionFeaturesFormat24Choice.ICode)?.Value != OptionFeatures11Code.InstructCashAmount))
+            {
+                if (!(!(x?.PriceDetails?.MaximumCashToInstruct is not null)))
+                    Fail("PriceDetails.MaximumCashToInstruct", "must not be present");
+                if (!(!(x?.PriceDetails?.MinimumCashToInstruct is not null)))
+                    Fail("PriceDetails.MinimumCashToInstruct", "must not be present");
+                if (!(!(x?.PriceDetails?.MinimumMultipleCashToInstruct is not null)))
+                    Fail("PriceDetails.MinimumMultipleCashToInstruct", "must not be present");
+            }
+        });
 
         // ── DissenterRights1UGRule ── if OfferType.Code equals DISS: OfferType[*].Code differs from NDIS
         // If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27)
         // (the rule is read from the prose (translations/DissenterRights1UGRule.bb7bd480.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.OfferType ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRights)) || ((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRightsNotApplicable)))
-            .WithName("DissenterRights1UGRule")
-            .WithMessage("CorporateActionOption210: If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights1UGRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DissenterRights1UGRule", "CorporateActionOption210: If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights1UGRule).", property, expected);
+            if ((x?.OfferType ?? []).Any(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRights))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.OfferType ?? [])
+                {
+                    if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRightsNotApplicable))
+                        Fail("OfferType[" + r2 + "].Code", "must not equal NDIS");
+                    r2++;
+                }
+            }
+        });
 
         // ── DissenterRights2UGRule ── if OfferType.Code equals NDIS: OfferType[*].Code differs from DISS
         // If OfferType/Code value is equal to NDIS (DissenterRightsNotApplicable), then OfferType/Code value equal to DISS (DissenterRights) is not allowed in any occurrence of OfferType. (MT 564 NVR C27)
         // (the rule is read from the prose (translations/DissenterRights2UGRule.7aa8b1c6.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.OfferType ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRightsNotApplicable)) || ((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRights)))
-            .WithName("DissenterRights2UGRule")
-            .WithMessage("CorporateActionOption210: If OfferType/Code value is equal to NDIS (DissenterRightsNotApplicable), then OfferType/Code value equal to DISS (DissenterRights) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights2UGRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DissenterRights2UGRule", "CorporateActionOption210: If OfferType/Code value is equal to NDIS (DissenterRightsNotApplicable), then OfferType/Code value equal to DISS (DissenterRights) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights2UGRule).", property, expected);
+            if ((x?.OfferType ?? []).Any(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRightsNotApplicable))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.OfferType ?? [])
+                {
+                    if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRights))
+                        Fail("OfferType[" + r2 + "].Code", "must not equal DISS");
+                    r2++;
+                }
+            }
+        });
 
         // ── DissenterRights1Rule ── if OfferType[*].Code equals DissenterRights: OfferType[*].Code differs from DissenterRightsNotApplicable
         // If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27)
-        RuleFor(x => x)
-            .Must(x => !((x?.OfferType ?? []).All(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRights)) || ((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRightsNotApplicable)))
-            .WithName("DissenterRights1Rule")
-            .WithMessage("CorporateActionOption210: If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DissenterRights1Rule", "CorporateActionOption210: If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights1Rule).", property, expected);
+            if ((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRights))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.OfferType ?? [])
+                {
+                    if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRightsNotApplicable))
+                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRightsNotApplicable");
+                    r2++;
+                }
+            }
+        });
 
         // ── DissenterRights2Rule ── if OfferType[*].Code equals DissenterRightsNotApplicable: OfferType[*].Code differs from DissenterRights
         // If OfferType/Code value is equal to NDISS (DissenterRightsNotApplicable), then OfferType/Code value equal to DISS (DissenterRights) is not allowed in any occurrence of OfferType. (MT 564 NVR C27)
-        RuleFor(x => x)
-            .Must(x => !((x?.OfferType ?? []).All(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRightsNotApplicable)) || ((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRights)))
-            .WithName("DissenterRights2Rule")
-            .WithMessage("CorporateActionOption210: If OfferType/Code value is equal to NDISS (DissenterRightsNotApplicable), then OfferType/Code value equal to DISS (DissenterRights) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DissenterRights2Rule", "CorporateActionOption210: If OfferType/Code value is equal to NDISS (DissenterRightsNotApplicable), then OfferType/Code value equal to DISS (DissenterRights) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights2Rule).", property, expected);
+            if ((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value == OfferType4Code.DissenterRightsNotApplicable))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.OfferType ?? [])
+                {
+                    if (!((i2 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat12Choice.ICode)?.Value != OfferType4Code.DissenterRights))
+                        Fail("OfferType[" + r2 + "].Code", "must not equal DissenterRights");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

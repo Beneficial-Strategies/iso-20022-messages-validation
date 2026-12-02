@@ -24,10 +24,13 @@ public partial class ClearingPartyAndTime22Validator : AbstractValidator<ICleari
 
         // ── OneElementPresentRule ── CCP is present or ClearingReceiptDateTime is present or ClearingDateTime is present or ClearingIdentifier is present or OriginalIdentifier is present or OriginalTradeRepositoryIdentifier is present or ClearingAccountOrigin is present
         // At least one of the 7 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.CCP is not null) || (x?.ClearingReceiptDateTime is not null) || (x?.ClearingDateTime is not null) || (x?.ClearingIdentifier is not null) || (x?.OriginalIdentifier is not null) || (x?.OriginalTradeRepositoryIdentifier is not null) || (x?.ClearingAccountOrigin is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("ClearingPartyAndTime22: At least one of the 7 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "ClearingPartyAndTime22: At least one of the 7 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.CCP is not null) || (x?.ClearingReceiptDateTime is not null) || (x?.ClearingDateTime is not null) || (x?.ClearingIdentifier is not null) || (x?.OriginalIdentifier is not null) || (x?.OriginalTradeRepositoryIdentifier is not null) || (x?.ClearingAccountOrigin is not null)))
+                Fail("CCP", "one of these must hold: CCP is present or ClearingReceiptDateTime is present or ClearingDateTime is present or ClearingIdentifier is present or OriginalIdentifier is present or OriginalTradeRepositoryIdentifier is present or ClearingAccountOrigin is present");
+        });
 
         AddHandWrittenRules();
     }

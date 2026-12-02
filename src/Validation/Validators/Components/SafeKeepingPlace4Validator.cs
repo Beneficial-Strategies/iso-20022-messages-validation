@@ -20,10 +20,13 @@ public partial class SafeKeepingPlace4Validator : AbstractValidator<ISafeKeeping
 
         // ── SafekeepingPlaceFormatOrLEIRule ── SafekeepingPlaceFormat is present or LEI is present
         // SafekeepingPlaceFormat must be present or LEI must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.SafekeepingPlaceFormat is not null) || (x?.LEI is not null))
-            .WithName("SafekeepingPlaceFormatOrLEIRule")
-            .WithMessage("SafeKeepingPlace4: SafekeepingPlaceFormat must be present or LEI must be present. (SafekeepingPlaceFormatOrLEIRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingPlaceFormatOrLEIRule", "SafeKeepingPlace4: SafekeepingPlaceFormat must be present or LEI must be present. (SafekeepingPlaceFormatOrLEIRule).", property, expected);
+            if (!((x?.SafekeepingPlaceFormat is not null) || (x?.LEI is not null)))
+                Fail("SafekeepingPlaceFormat", "one of these must hold: SafekeepingPlaceFormat is present or LEI is present");
+        });
 
         AddHandWrittenRules();
     }

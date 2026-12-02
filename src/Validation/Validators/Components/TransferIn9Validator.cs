@@ -29,18 +29,30 @@ public partial class TransferIn9Validator : AbstractValidator<ITransferIn9>
         // ── RequestedSettlementDateRule ── if TransferDetails.RequestedSettlementDate is present: SettlementDetails.RequestedSettlementDate is absent
         // Either TransferDetails/RequestedSettlementDate or SettlementDetails/RequestedSettlementDate may be present, but not both.
         // (the rule is read from the prose (translations/RequestedSettlementDateRule.8c024bee.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.TransferDetails ?? []).Any(i1 => i1?.RequestedSettlementDate is not null)) || (!(x?.SettlementDetails?.RequestedSettlementDate is not null)))
-            .WithName("RequestedSettlementDateRule")
-            .WithMessage("TransferIn9: Either TransferDetails/RequestedSettlementDate or SettlementDetails/RequestedSettlementDate may be present, but not both. (RequestedSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestedSettlementDateRule", "TransferIn9: Either TransferDetails/RequestedSettlementDate or SettlementDetails/RequestedSettlementDate may be present, but not both. (RequestedSettlementDateRule).", property, expected);
+            if ((x?.TransferDetails ?? []).Any(i1 => i1?.RequestedSettlementDate is not null))
+            {
+                if (!(!(x?.SettlementDetails?.RequestedSettlementDate is not null)))
+                    Fail("SettlementDetails.RequestedSettlementDate", "must not be present");
+            }
+        });
 
         // ── EffectiveSettlementDateRule ── if TransferDetails.EffectiveSettlementDate is present: SettlementDetails.EffectiveSettlementDate is absent
         // Either TransferDetails/EffectiveSettlementDate or SettlementDetails/EffectiveSettlementDate may be present, but not both.
         // (the rule is read from the prose (translations/EffectiveSettlementDateRule.a3cf7df1.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.TransferDetails ?? []).Any(i1 => i1?.EffectiveSettlementDate is not null)) || (!(x?.SettlementDetails?.EffectiveSettlementDate is not null)))
-            .WithName("EffectiveSettlementDateRule")
-            .WithMessage("TransferIn9: Either TransferDetails/EffectiveSettlementDate or SettlementDetails/EffectiveSettlementDate may be present, but not both. (EffectiveSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("EffectiveSettlementDateRule", "TransferIn9: Either TransferDetails/EffectiveSettlementDate or SettlementDetails/EffectiveSettlementDate may be present, but not both. (EffectiveSettlementDateRule).", property, expected);
+            if ((x?.TransferDetails ?? []).Any(i1 => i1?.EffectiveSettlementDate is not null))
+            {
+                if (!(!(x?.SettlementDetails?.EffectiveSettlementDate is not null)))
+                    Fail("SettlementDetails.EffectiveSettlementDate", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

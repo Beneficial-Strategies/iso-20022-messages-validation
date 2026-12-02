@@ -24,10 +24,13 @@ public partial class AssetClass2Validator : AbstractValidator<IAssetClass2>
 
         // ── OneElementPresentRule ── Commodity is present or Interest is present or ForeignExchange is present
         // At least one of the 3 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Commodity is not null) || (x?.Interest is not null) || (x?.ForeignExchange is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("AssetClass2: At least one of the 3 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "AssetClass2: At least one of the 3 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Commodity is not null) || (x?.Interest is not null) || (x?.ForeignExchange is not null)))
+                Fail("Commodity", "one of these must hold: Commodity is present or Interest is present or ForeignExchange is present");
+        });
 
         AddHandWrittenRules();
     }

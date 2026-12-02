@@ -38,17 +38,29 @@ public partial class UnsecuredMarketTransaction4Validator : AbstractValidator<IU
 
         // ── FloatingRateNotePresenceRule ── if InstrumentType equals FloatingRateNote: FloatingRateNote is present
         // When InstrumentType is equal to FloatingRateNote (FRNT) then FloatingRateNote must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.InstrumentType == FinancialInstrumentProductType1Code.FloatingRateNote) || (x?.FloatingRateNote is not null))
-            .WithName("FloatingRateNotePresenceRule")
-            .WithMessage("UnsecuredMarketTransaction4: When InstrumentType is equal to FloatingRateNote (FRNT) then FloatingRateNote must be present. (FloatingRateNotePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FloatingRateNotePresenceRule", "UnsecuredMarketTransaction4: When InstrumentType is equal to FloatingRateNote (FRNT) then FloatingRateNote must be present. (FloatingRateNotePresenceRule).", property, expected);
+            if (x?.InstrumentType == FinancialInstrumentProductType1Code.FloatingRateNote)
+            {
+                if (!(x?.FloatingRateNote is not null))
+                    Fail("FloatingRateNote", "must be present");
+            }
+        });
 
         // ── DealRatePresenceRule ── if RateType equals Fixed: DealRate is present
         // When RateType is equal to Fixed (FIXE), then DealRate must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.RateType == InterestRateType1Code.Fixed) || (x?.DealRate is not null))
-            .WithName("DealRatePresenceRule")
-            .WithMessage("UnsecuredMarketTransaction4: When RateType is equal to Fixed (FIXE), then DealRate must be present. (DealRatePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DealRatePresenceRule", "UnsecuredMarketTransaction4: When RateType is equal to Fixed (FIXE), then DealRate must be present. (DealRatePresenceRule).", property, expected);
+            if (x?.RateType == InterestRateType1Code.Fixed)
+            {
+                if (!(x?.DealRate is not null))
+                    Fail("DealRate", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -28,10 +28,21 @@ public partial class PortfolioTransfer3Validator : AbstractValidator<IPortfolioT
         // ── PaymentDetailsRule ── if PaymentDetails is present: FinancialInstrumentAssetForTransfer[*].PaymentDetails is absent
         // Either PaymentDetails or one or more occurrences of FinancialInstrumentAssetForTransfer/PaymentDetails may be present, but not both.
         // (the rule is read from the prose (translations/PaymentDetailsRule.172feb09.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.PaymentDetails is not null) || ((x?.FinancialInstrumentAssetForTransfer ?? []).All(i1 => !(i1?.PaymentDetails is not null))))
-            .WithName("PaymentDetailsRule")
-            .WithMessage("PortfolioTransfer3: Either PaymentDetails or one or more occurrences of FinancialInstrumentAssetForTransfer/PaymentDetails may be present, but not both. (PaymentDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentDetailsRule", "PortfolioTransfer3: Either PaymentDetails or one or more occurrences of FinancialInstrumentAssetForTransfer/PaymentDetails may be present, but not both. (PaymentDetailsRule).", property, expected);
+            if (x?.PaymentDetails is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.FinancialInstrumentAssetForTransfer ?? [])
+                {
+                    if (!(!(i1?.PaymentDetails is not null)))
+                        Fail("FinancialInstrumentAssetForTransfer[" + r2 + "].PaymentDetails", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

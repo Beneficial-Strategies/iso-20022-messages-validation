@@ -24,10 +24,13 @@ public partial class MatchingCriteria10Validator : AbstractValidator<IMatchingCr
 
         // ── OneElementPresentRule ── CounterpartyMatchingCriteria is present or LoanMatchingCriteria is present or CollateralMatchingCriteria is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.CounterpartyMatchingCriteria is not null) || (x?.LoanMatchingCriteria is not null) || (x?.CollateralMatchingCriteria is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("MatchingCriteria10: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "MatchingCriteria10: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.CounterpartyMatchingCriteria is not null) || (x?.LoanMatchingCriteria is not null) || (x?.CollateralMatchingCriteria is not null)))
+                Fail("CounterpartyMatchingCriteria", "one of these must hold: CounterpartyMatchingCriteria is present or LoanMatchingCriteria is present or CollateralMatchingCriteria is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -16,10 +16,13 @@ public partial class SecuritiesTransactionPrice5Validator : AbstractValidator<IS
     {
         // ── OneElementPresentRule ── Value is present or Type is present
         // At least one of the 2 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Value is not null) || (x?.Type is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("SecuritiesTransactionPrice5: At least one of the 2 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "SecuritiesTransactionPrice5: At least one of the 2 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Value is not null) || (x?.Type is not null)))
+                Fail("Value", "one of these must hold: Value is present or Type is present");
+        });
 
         AddHandWrittenRules();
     }

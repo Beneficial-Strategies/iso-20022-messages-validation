@@ -30,58 +30,123 @@ public partial class SettlementInformation1Validator : AbstractValidator<ISettle
         // ── ThirdReimbursementAgentRule ── if ThirdReimbursementAgent is present: InstructingReimbursementAgent is present and InstructedReimbursementAgent is present
         // If ThirdReimbursementAgent is present, then InstructingReimbursementAgent and InstructedReimbursementAgent must both be present.
         // (the rule is read from the prose (translations/ThirdReimbursementAgentRule.ae23bf05.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ThirdReimbursementAgent is not null) || ((x?.InstructingReimbursementAgent is not null) && (x?.InstructedReimbursementAgent is not null)))
-            .WithName("ThirdReimbursementAgentRule")
-            .WithMessage("SettlementInformation1: If ThirdReimbursementAgent is present, then InstructingReimbursementAgent and InstructedReimbursementAgent must both be present. (ThirdReimbursementAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ThirdReimbursementAgentRule", "SettlementInformation1: If ThirdReimbursementAgent is present, then InstructingReimbursementAgent and InstructedReimbursementAgent must both be present. (ThirdReimbursementAgentRule).", property, expected);
+            if (x?.ThirdReimbursementAgent is not null)
+            {
+                if (!(x?.InstructingReimbursementAgent is not null))
+                    Fail("InstructingReimbursementAgent", "must be present");
+                if (!(x?.InstructedReimbursementAgent is not null))
+                    Fail("InstructedReimbursementAgent", "must be present");
+            }
+        });
 
         // ── SettlementMethod1Rule ── if SettlementMethod equals INDA or SettlementMethod equals INGA: ClearingSystem is absent and InstructingReimbursementAgent is absent and InstructedReimbursementAgent is absent and ThirdReimbursementAgent is absent
         // If SettlementMethod is equal to INDA or INGA then: - SettlementAccount may be present; - ReimbursementAgent(s) is(are) not allowed; - ClearingSystem is not allowed.
         // (the rule is read from the prose (translations/SettlementMethod1Rule.5bfc4d3f.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.SettlementMethod == SettlementMethod1Code.InstructedAgent) || (x?.SettlementMethod == SettlementMethod1Code.InstructingAgent)) || ((!(x?.ClearingSystem is not null)) && (!(x?.InstructingReimbursementAgent is not null)) && (!(x?.InstructedReimbursementAgent is not null)) && (!(x?.ThirdReimbursementAgent is not null))))
-            .WithName("SettlementMethod1Rule")
-            .WithMessage("SettlementInformation1: If SettlementMethod is equal to INDA or INGA then: - SettlementAccount may be present; - ReimbursementAgent(s) is(are) not allowed; - ClearingSystem is not allowed. (SettlementMethod1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementMethod1Rule", "SettlementInformation1: If SettlementMethod is equal to INDA or INGA then: - SettlementAccount may be present; - ReimbursementAgent(s) is(are) not allowed; - ClearingSystem is not allowed. (SettlementMethod1Rule).", property, expected);
+            if ((x?.SettlementMethod == SettlementMethod1Code.InstructedAgent) || (x?.SettlementMethod == SettlementMethod1Code.InstructingAgent))
+            {
+                if (!(!(x?.ClearingSystem is not null)))
+                    Fail("ClearingSystem", "must not be present");
+                if (!(!(x?.InstructingReimbursementAgent is not null)))
+                    Fail("InstructingReimbursementAgent", "must not be present");
+                if (!(!(x?.InstructedReimbursementAgent is not null)))
+                    Fail("InstructedReimbursementAgent", "must not be present");
+                if (!(!(x?.ThirdReimbursementAgent is not null)))
+                    Fail("ThirdReimbursementAgent", "must not be present");
+            }
+        });
 
         // ── SettlementMethod2Rule ── if SettlementMethod equals COVE: SettlementAccount is absent and ClearingSystem is absent; and if SettlementMethod equals COVE: InstructingReimbursementAgent is present or InstructedReimbursementAgent is present
         // If SettlementMethod is equal to COVE then: - SettlementAccount is not allowed; - Reimbursement agent(s) must be present; - ClearingSystem is not allowed.
         // (the rule is read from the prose (translations/SettlementMethod2Rule.b5c39d99.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.SettlementMethod == SettlementMethod1Code.CoverMethod) || ((!(x?.SettlementAccount is not null)) && (!(x?.ClearingSystem is not null)))) && (!(x?.SettlementMethod == SettlementMethod1Code.CoverMethod) || ((x?.InstructingReimbursementAgent is not null) || (x?.InstructedReimbursementAgent is not null))))
-            .WithName("SettlementMethod2Rule")
-            .WithMessage("SettlementInformation1: If SettlementMethod is equal to COVE then: - SettlementAccount is not allowed; - Reimbursement agent(s) must be present; - ClearingSystem is not allowed. (SettlementMethod2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementMethod2Rule", "SettlementInformation1: If SettlementMethod is equal to COVE then: - SettlementAccount is not allowed; - Reimbursement agent(s) must be present; - ClearingSystem is not allowed. (SettlementMethod2Rule).", property, expected);
+            if (x?.SettlementMethod == SettlementMethod1Code.CoverMethod)
+            {
+                if (!(!(x?.SettlementAccount is not null)))
+                    Fail("SettlementAccount", "must not be present");
+                if (!(!(x?.ClearingSystem is not null)))
+                    Fail("ClearingSystem", "must not be present");
+            }
+            if (x?.SettlementMethod == SettlementMethod1Code.CoverMethod)
+            {
+                if (!((x?.InstructingReimbursementAgent is not null) || (x?.InstructedReimbursementAgent is not null)))
+                    Fail("InstructingReimbursementAgent", "one of these must hold: InstructingReimbursementAgent is present or InstructedReimbursementAgent is present");
+            }
+        });
 
         // ── SettlementMethod3Rule ── if SettlementMethod equals CLRG: SettlementAccount is absent and InstructingReimbursementAgent is absent and InstructedReimbursementAgent is absent and ThirdReimbursementAgent is absent and ClearingSystem is present
         // If SettlementMethod is equal to CLRG then: - SettlementAccount is not allowed; - Reimbursement agent(s) is(are) not allowed; - ClearingSystem must be present.
         // (the rule is read from the prose (translations/SettlementMethod3Rule.f1dd01c5.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.SettlementMethod == SettlementMethod1Code.ClearingSystem) || ((!(x?.SettlementAccount is not null)) && (!(x?.InstructingReimbursementAgent is not null)) && (!(x?.InstructedReimbursementAgent is not null)) && (!(x?.ThirdReimbursementAgent is not null)) && (x?.ClearingSystem is not null)))
-            .WithName("SettlementMethod3Rule")
-            .WithMessage("SettlementInformation1: If SettlementMethod is equal to CLRG then: - SettlementAccount is not allowed; - Reimbursement agent(s) is(are) not allowed; - ClearingSystem must be present. (SettlementMethod3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementMethod3Rule", "SettlementInformation1: If SettlementMethod is equal to CLRG then: - SettlementAccount is not allowed; - Reimbursement agent(s) is(are) not allowed; - ClearingSystem must be present. (SettlementMethod3Rule).", property, expected);
+            if (x?.SettlementMethod == SettlementMethod1Code.ClearingSystem)
+            {
+                if (!(!(x?.SettlementAccount is not null)))
+                    Fail("SettlementAccount", "must not be present");
+                if (!(!(x?.InstructingReimbursementAgent is not null)))
+                    Fail("InstructingReimbursementAgent", "must not be present");
+                if (!(!(x?.InstructedReimbursementAgent is not null)))
+                    Fail("InstructedReimbursementAgent", "must not be present");
+                if (!(!(x?.ThirdReimbursementAgent is not null)))
+                    Fail("ThirdReimbursementAgent", "must not be present");
+                if (!(x?.ClearingSystem is not null))
+                    Fail("ClearingSystem", "must be present");
+            }
+        });
 
         // ── InstructingReimbursementAgentAccountRule ── if InstructingReimbursementAgent is absent: InstructingReimbursementAgentAccount is absent
         // If InstructingReimbursementAgent is not present, then InstructingReimbursementAgentAccount is not allowed.
         // (the rule is read from the prose (translations/InstructingReimbursementAgentAccountRule.53a89109.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.InstructingReimbursementAgent is not null)) || (!(x?.InstructingReimbursementAgentAccount is not null)))
-            .WithName("InstructingReimbursementAgentAccountRule")
-            .WithMessage("SettlementInformation1: If InstructingReimbursementAgent is not present, then InstructingReimbursementAgentAccount is not allowed. (InstructingReimbursementAgentAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructingReimbursementAgentAccountRule", "SettlementInformation1: If InstructingReimbursementAgent is not present, then InstructingReimbursementAgentAccount is not allowed. (InstructingReimbursementAgentAccountRule).", property, expected);
+            if (!(x?.InstructingReimbursementAgent is not null))
+            {
+                if (!(!(x?.InstructingReimbursementAgentAccount is not null)))
+                    Fail("InstructingReimbursementAgentAccount", "must not be present");
+            }
+        });
 
         // ── InstructedReimbursementAgentAccountRule ── if InstructedReimbursementAgent is absent: InstructedReimbursementAgentAccount is absent
         // If InstructedReimbursementAgent is not present, then InstructedReimbursementAgentAccount is not allowed.
         // (the rule is read from the prose (translations/InstructedReimbursementAgentAccountRule.c3e75961.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.InstructedReimbursementAgent is not null)) || (!(x?.InstructedReimbursementAgentAccount is not null)))
-            .WithName("InstructedReimbursementAgentAccountRule")
-            .WithMessage("SettlementInformation1: If InstructedReimbursementAgent is not present, then InstructedReimbursementAgentAccount is not allowed. (InstructedReimbursementAgentAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedReimbursementAgentAccountRule", "SettlementInformation1: If InstructedReimbursementAgent is not present, then InstructedReimbursementAgentAccount is not allowed. (InstructedReimbursementAgentAccountRule).", property, expected);
+            if (!(x?.InstructedReimbursementAgent is not null))
+            {
+                if (!(!(x?.InstructedReimbursementAgentAccount is not null)))
+                    Fail("InstructedReimbursementAgentAccount", "must not be present");
+            }
+        });
 
         // ── ThirdReimbursementAgentAccountRule ── if ThirdReimbursementAgent is absent: ThirdReimbursementAgentAccount is absent
         // If ThirdReimbursementAgent is not present, then ThirdReimbursementAgentAccount is not allowed.
         // (the rule is read from the prose (translations/ThirdReimbursementAgentAccountRule.a0c87bf3.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.ThirdReimbursementAgent is not null)) || (!(x?.ThirdReimbursementAgentAccount is not null)))
-            .WithName("ThirdReimbursementAgentAccountRule")
-            .WithMessage("SettlementInformation1: If ThirdReimbursementAgent is not present, then ThirdReimbursementAgentAccount is not allowed. (ThirdReimbursementAgentAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ThirdReimbursementAgentAccountRule", "SettlementInformation1: If ThirdReimbursementAgent is not present, then ThirdReimbursementAgentAccount is not allowed. (ThirdReimbursementAgentAccountRule).", property, expected);
+            if (!(x?.ThirdReimbursementAgent is not null))
+            {
+                if (!(!(x?.ThirdReimbursementAgentAccount is not null)))
+                    Fail("ThirdReimbursementAgentAccount", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -45,31 +45,55 @@ public partial class SecuritiesSettlementTransactionStatusAdvice002V11Validator 
 
         // ── ProcessingStatusPresenceRule ── if MatchingStatus is absent and SettlementStatus is absent and InferredMatchingStatus is absent: ProcessingStatus is present
         // If InferredMatchingStatus, MatchingStatus and SettlementStatus are absent, then ProcessingStatus must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.MatchingStatus is not null)) && (!(x?.SettlementStatus is not null)) && (!(x?.InferredMatchingStatus is not null))) || (x?.ProcessingStatus is not null))
-            .WithName("ProcessingStatusPresenceRule")
-            .WithMessage("SecuritiesSettlementTransactionStatusAdvice002V11: If InferredMatchingStatus, MatchingStatus and SettlementStatus are absent, then ProcessingStatus must be present. (ProcessingStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ProcessingStatusPresenceRule", "SecuritiesSettlementTransactionStatusAdvice002V11: If InferredMatchingStatus, MatchingStatus and SettlementStatus are absent, then ProcessingStatus must be present. (ProcessingStatusPresenceRule).", property, expected);
+            if ((!(x?.MatchingStatus is not null)) && (!(x?.SettlementStatus is not null)) && (!(x?.InferredMatchingStatus is not null)))
+            {
+                if (!(x?.ProcessingStatus is not null))
+                    Fail("ProcessingStatus", "must be present");
+            }
+        });
 
         // ── MatchingStatusPresenceRule ── if ProcessingStatus is absent and SettlementStatus is absent and InferredMatchingStatus is absent: MatchingStatus is present
         // If ProcessingStatus, InferredMatchingStatus and SettlementStatus are absent, then MatchingStatus must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.ProcessingStatus is not null)) && (!(x?.SettlementStatus is not null)) && (!(x?.InferredMatchingStatus is not null))) || (x?.MatchingStatus is not null))
-            .WithName("MatchingStatusPresenceRule")
-            .WithMessage("SecuritiesSettlementTransactionStatusAdvice002V11: If ProcessingStatus, InferredMatchingStatus and SettlementStatus are absent, then MatchingStatus must be present. (MatchingStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MatchingStatusPresenceRule", "SecuritiesSettlementTransactionStatusAdvice002V11: If ProcessingStatus, InferredMatchingStatus and SettlementStatus are absent, then MatchingStatus must be present. (MatchingStatusPresenceRule).", property, expected);
+            if ((!(x?.ProcessingStatus is not null)) && (!(x?.SettlementStatus is not null)) && (!(x?.InferredMatchingStatus is not null)))
+            {
+                if (!(x?.MatchingStatus is not null))
+                    Fail("MatchingStatus", "must be present");
+            }
+        });
 
         // ── SettlementStatusPresenceRule ── if ProcessingStatus is absent and MatchingStatus is absent and InferredMatchingStatus is absent: SettlementStatus is present
         // If ProcessingStatus, InferredMatchingStatus and MatchingStatus are absent, then SettlementStatus must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.ProcessingStatus is not null)) && (!(x?.MatchingStatus is not null)) && (!(x?.InferredMatchingStatus is not null))) || (x?.SettlementStatus is not null))
-            .WithName("SettlementStatusPresenceRule")
-            .WithMessage("SecuritiesSettlementTransactionStatusAdvice002V11: If ProcessingStatus, InferredMatchingStatus and MatchingStatus are absent, then SettlementStatus must be present. (SettlementStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementStatusPresenceRule", "SecuritiesSettlementTransactionStatusAdvice002V11: If ProcessingStatus, InferredMatchingStatus and MatchingStatus are absent, then SettlementStatus must be present. (SettlementStatusPresenceRule).", property, expected);
+            if ((!(x?.ProcessingStatus is not null)) && (!(x?.MatchingStatus is not null)) && (!(x?.InferredMatchingStatus is not null)))
+            {
+                if (!(x?.SettlementStatus is not null))
+                    Fail("SettlementStatus", "must be present");
+            }
+        });
 
         // ── InferredMatchingStatusStatusPresenceRule ── if ProcessingStatus is absent and MatchingStatus is absent and SettlementStatus is absent: InferredMatchingStatus is present
         // If ProcessingStatus, MatchingStatus and SettlementStatus are absent, then InferredMatchingStatus must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.ProcessingStatus is not null)) && (!(x?.MatchingStatus is not null)) && (!(x?.SettlementStatus is not null))) || (x?.InferredMatchingStatus is not null))
-            .WithName("InferredMatchingStatusStatusPresenceRule")
-            .WithMessage("SecuritiesSettlementTransactionStatusAdvice002V11: If ProcessingStatus, MatchingStatus and SettlementStatus are absent, then InferredMatchingStatus must be present. (InferredMatchingStatusStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InferredMatchingStatusStatusPresenceRule", "SecuritiesSettlementTransactionStatusAdvice002V11: If ProcessingStatus, MatchingStatus and SettlementStatus are absent, then InferredMatchingStatus must be present. (InferredMatchingStatusStatusPresenceRule).", property, expected);
+            if ((!(x?.ProcessingStatus is not null)) && (!(x?.MatchingStatus is not null)) && (!(x?.SettlementStatus is not null)))
+            {
+                if (!(x?.InferredMatchingStatus is not null))
+                    Fail("InferredMatchingStatus", "must be present");
+            }
+        });
 
         // SettlementStatusAndMatchedRule: a known issue (docs/KnownRuleChallenges.md), not checked: describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data
         //   If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).

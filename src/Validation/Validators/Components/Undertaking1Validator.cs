@@ -67,24 +67,42 @@ public partial class Undertaking1Validator : AbstractValidator<IUndertaking1>
 
         // ── SecondAdvisingPartyRule ── if SecondAdvisingParty is present: AdvisingParty is present
         // If SecondAdvisingParty is present, then AdvisingParty must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.SecondAdvisingParty is not null) || (x?.AdvisingParty is not null))
-            .WithName("SecondAdvisingPartyRule")
-            .WithMessage("Undertaking1: If SecondAdvisingParty is present, then AdvisingParty must be present. (SecondAdvisingPartyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SecondAdvisingPartyRule", "Undertaking1: If SecondAdvisingParty is present, then AdvisingParty must be present. (SecondAdvisingPartyRule).", property, expected);
+            if (x?.SecondAdvisingParty is not null)
+            {
+                if (!(x?.AdvisingParty is not null))
+                    Fail("AdvisingParty", "must be present");
+            }
+        });
 
         // ── CounterUndertakingYesRule ── if CounterUndertakingIndicator equals true: CounterUndertaking is present
         // If CounterUndertakingIndicator is "true" or "1" (Yes), then CounterUndertakingDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.CounterUndertakingIndicator, "true")) || (x?.CounterUndertaking is not null))
-            .WithName("CounterUndertakingYesRule")
-            .WithMessage("Undertaking1: If CounterUndertakingIndicator is \"true\" or \"1\" (Yes), then CounterUndertakingDetails must be present. (CounterUndertakingYesRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CounterUndertakingYesRule", "Undertaking1: If CounterUndertakingIndicator is \"true\" or \"1\" (Yes), then CounterUndertakingDetails must be present. (CounterUndertakingYesRule).", property, expected);
+            if (RuleOps.IsText(x?.CounterUndertakingIndicator, "true"))
+            {
+                if (!(x?.CounterUndertaking is not null))
+                    Fail("CounterUndertaking", "must be present");
+            }
+        });
 
         // ── CounterUndertakingNoRule ── if CounterUndertakingIndicator equals false: CounterUndertaking is absent
         // If CounterUndertakingIndicator is "false" or "0" (No), then CounterUndertakingDetails must not be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.CounterUndertakingIndicator, "false")) || (!(x?.CounterUndertaking is not null)))
-            .WithName("CounterUndertakingNoRule")
-            .WithMessage("Undertaking1: If CounterUndertakingIndicator is \"false\" or \"0\" (No), then CounterUndertakingDetails must not be present. (CounterUndertakingNoRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CounterUndertakingNoRule", "Undertaking1: If CounterUndertakingIndicator is \"false\" or \"0\" (No), then CounterUndertakingDetails must not be present. (CounterUndertakingNoRule).", property, expected);
+            if (RuleOps.IsText(x?.CounterUndertakingIndicator, "false"))
+            {
+                if (!(!(x?.CounterUndertaking is not null)))
+                    Fail("CounterUndertaking", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

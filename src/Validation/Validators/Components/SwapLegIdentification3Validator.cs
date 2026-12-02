@@ -21,10 +21,13 @@ public partial class SwapLegIdentification3Validator : AbstractValidator<ISwapLe
 
         // ── SwapInOrSwapOutRule ── SwapIn is present or SwapOut is present
         // SwapIn or SwapOut must be present or both.
-        RuleFor(x => x)
-            .Must(x => (x?.SwapIn is not null) || (x?.SwapOut is not null))
-            .WithName("SwapInOrSwapOutRule")
-            .WithMessage("SwapLegIdentification3: SwapIn or SwapOut must be present or both. (SwapInOrSwapOutRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SwapInOrSwapOutRule", "SwapLegIdentification3: SwapIn or SwapOut must be present or both. (SwapInOrSwapOutRule).", property, expected);
+            if (!((x?.SwapIn is not null) || (x?.SwapOut is not null)))
+                Fail("SwapIn", "one of these must hold: SwapIn is present or SwapOut is present");
+        });
 
         AddHandWrittenRules();
     }

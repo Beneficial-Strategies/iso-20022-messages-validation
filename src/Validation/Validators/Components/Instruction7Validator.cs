@@ -31,10 +31,16 @@ public partial class Instruction7Validator : AbstractValidator<IInstruction7>
 
         // ── MeetingAttendeeRule ── if MeetingAttendee[*] is present: SpecificInstructionRequest.ParticipationMethod.Code equals InPerson
         // If at least one occurrence of MeetingAttendee is present, then SpecificInstructionRequest/ParticipationMethod/Code must be PHYS (InPerson).
-        RuleFor(x => x)
-            .Must(x => !(((x?.MeetingAttendee ?? []).All(i1 => i1 is not null)) && ((x?.MeetingAttendee?.Any() ?? false))) || ((x?.SpecificInstructionRequest?.ParticipationMethod as BeneficialStrategies.Iso20022.Choices.ParticipationMethod3Choice.ICode)?.Value == VotingParticipationMethod3Code.InPerson))
-            .WithName("MeetingAttendeeRule")
-            .WithMessage("Instruction7: If at least one occurrence of MeetingAttendee is present, then SpecificInstructionRequest/ParticipationMethod/Code must be PHYS (InPerson). (MeetingAttendeeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MeetingAttendeeRule", "Instruction7: If at least one occurrence of MeetingAttendee is present, then SpecificInstructionRequest/ParticipationMethod/Code must be PHYS (InPerson). (MeetingAttendeeRule).", property, expected);
+            if (((x?.MeetingAttendee ?? []).All(i1 => i1 is not null)) && ((x?.MeetingAttendee?.Any() ?? false)))
+            {
+                if (!((x?.SpecificInstructionRequest?.ParticipationMethod as BeneficialStrategies.Iso20022.Choices.ParticipationMethod3Choice.ICode)?.Value == VotingParticipationMethod3Code.InPerson))
+                    Fail("SpecificInstructionRequest.ParticipationMethod.Code", "must equal InPerson");
+            }
+        });
 
         AddHandWrittenRules();
     }

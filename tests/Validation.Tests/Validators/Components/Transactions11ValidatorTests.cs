@@ -52,7 +52,7 @@ public class Transactions11ValidatorTests
                     .Set(x3 => x3.Value).To(new DateOnly(2026, 1, 1))))))
             .Set(x => x.TransactionReport).To([MinimalReport(requestedExecutionDate: new DateOnly(2026, 1, 1))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TransferValueDateRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TransferValueDateRule");
     }
 
     [Fact]
@@ -63,7 +63,7 @@ public class Transactions11ValidatorTests
                 .Set(x2 => x2.RequestedExecutionDate).To(IsoDataFactory.Make<Choices.DateAndDateTime2Choice.IDate>(b3 => b3
                     .Set(x3 => x3.Value).To(new DateOnly(2026, 1, 1)))))));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "TransferValueDateRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "TransferValueDateRule");
     }
 
     // ── CreditDebitIndicator1Rule ─────────────────────────────────────────────
@@ -76,7 +76,7 @@ public class Transactions11ValidatorTests
                 .Set(x2 => x2.CreditDebitIndicator).To(Codesets.CreditDebitCode.Credit)))
             .Set(x => x.TransactionReport).To([MinimalReport(creditDebitIndicator: Codesets.CreditDebitCode.Credit)]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "CreditDebitIndicator1Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "CreditDebitIndicator1Rule");
     }
 
     [Fact]
@@ -86,6 +86,6 @@ public class Transactions11ValidatorTests
             .Set(x => x.PaymentCommonInformation).To(IsoDataFactory.Make<IPaymentCommon6>(b2 => b2
                 .Set(x2 => x2.CreditDebitIndicator).To(Codesets.CreditDebitCode.Credit))));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "CreditDebitIndicator1Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "CreditDebitIndicator1Rule");
     }
 }

@@ -48,24 +48,72 @@ public partial class CustomerPaymentCancellationRequestV12Validator : AbstractVa
 
         // ── MessageOrGroupCaseRule ── if Case is present and Underlying[1].OriginalGroupInformationAndCancellation is present: Underlying[*].OriginalGroupInformationAndCancellation.Case is absent
         // Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.
-        RuleFor(x => x)
-            .Must(x => !((x?.Case is not null) && (x?.Underlying?.Skip(0).FirstOrDefault()?.OriginalGroupInformationAndCancellation is not null)) || ((x?.Underlying ?? []).All(i1 => !(i1?.OriginalGroupInformationAndCancellation?.Case is not null))))
-            .WithName("MessageOrGroupCaseRule")
-            .WithMessage("CustomerPaymentCancellationRequestV12: Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level. (MessageOrGroupCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MessageOrGroupCaseRule", "CustomerPaymentCancellationRequestV12: Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level. (MessageOrGroupCaseRule).", property, expected);
+            if ((x?.Case is not null) && (x?.Underlying?.Skip(0).FirstOrDefault()?.OriginalGroupInformationAndCancellation is not null))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.Underlying ?? [])
+                {
+                    if (!(!(i2?.OriginalGroupInformationAndCancellation?.Case is not null)))
+                        Fail("Underlying[" + r2 + "].OriginalGroupInformationAndCancellation.Case", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── MessageOrPaymentInformationCaseRule ── if Case is present and Underlying[1].OriginalPaymentInformationAndCancellation[1] is present: Underlying[*].OriginalPaymentInformationAndCancellation[*].Case is absent
         // Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.
-        RuleFor(x => x)
-            .Must(x => !((x?.Case is not null) && (x?.Underlying?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndCancellation?.Skip(0).FirstOrDefault() is not null)) || ((x?.Underlying ?? []).All(i1 => (i1?.OriginalPaymentInformationAndCancellation ?? []).All(i2 => !(i2?.Case is not null)))))
-            .WithName("MessageOrPaymentInformationCaseRule")
-            .WithMessage("CustomerPaymentCancellationRequestV12: Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level. (MessageOrPaymentInformationCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MessageOrPaymentInformationCaseRule", "CustomerPaymentCancellationRequestV12: Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level. (MessageOrPaymentInformationCaseRule).", property, expected);
+            if ((x?.Case is not null) && (x?.Underlying?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndCancellation?.Skip(0).FirstOrDefault() is not null))
+            {
+                var r2 = 0;
+                foreach (var i3 in x?.Underlying ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i4 in i3?.OriginalPaymentInformationAndCancellation ?? [])
+                    {
+                        if (!(!(i4?.Case is not null)))
+                            Fail("Underlying[" + r2 + "].OriginalPaymentInformationAndCancellation[" + r3 + "].Case", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         // ── MessageOrTransactionCaseRule ── if Case is present and Underlying[1].OriginalPaymentInformationAndCancellation[1].TransactionInformation[1] is present: Underlying[*].OriginalPaymentInformationAndCancellation[*].TransactionInformation[*].Case is absent
         // Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.
-        RuleFor(x => x)
-            .Must(x => !((x?.Case is not null) && (x?.Underlying?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndCancellation?.Skip(0).FirstOrDefault()?.TransactionInformation?.Skip(0).FirstOrDefault() is not null)) || ((x?.Underlying ?? []).All(i1 => (i1?.OriginalPaymentInformationAndCancellation ?? []).All(i2 => (i2?.TransactionInformation ?? []).All(i3 => !(i3?.Case is not null))))))
-            .WithName("MessageOrTransactionCaseRule")
-            .WithMessage("CustomerPaymentCancellationRequestV12: Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level. (MessageOrTransactionCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MessageOrTransactionCaseRule", "CustomerPaymentCancellationRequestV12: Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level. (MessageOrTransactionCaseRule).", property, expected);
+            if ((x?.Case is not null) && (x?.Underlying?.Skip(0).FirstOrDefault()?.OriginalPaymentInformationAndCancellation?.Skip(0).FirstOrDefault()?.TransactionInformation?.Skip(0).FirstOrDefault() is not null))
+            {
+                var r2 = 0;
+                foreach (var i4 in x?.Underlying ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i5 in i4?.OriginalPaymentInformationAndCancellation ?? [])
+                    {
+                        var r4 = 0;
+                        foreach (var i6 in i5?.TransactionInformation ?? [])
+                        {
+                            if (!(!(i6?.Case is not null)))
+                                Fail("Underlying[" + r2 + "].OriginalPaymentInformationAndCancellation[" + r3 + "].TransactionInformation[" + r4 + "].Case", "must not be present");
+                            r4++;
+                        }
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
         //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.

@@ -26,10 +26,16 @@ public partial class Intermediary50Validator : AbstractValidator<IIntermediary50
         // ── OrderOriginatorEligibility1Rule ── if Role differs from UCL1 and Role differs from UCL2: OrderOriginatorEligibility is absent
         // OrderOriginatorEligibility may only be present if Role is either UCL1 (UnderlyingClient1) or UCL2 (UnderlyingClient2).
         // (the rule is read from the prose (translations/OrderOriginatorEligibility1Rule.92b00c43.json))
-        RuleFor(x => x)
-            .Must(x => !((!RuleOps.IsText(x?.Role, "UCL1")) && (!RuleOps.IsText(x?.Role, "UCL2"))) || (!(x?.OrderOriginatorEligibility is not null)))
-            .WithName("OrderOriginatorEligibility1Rule")
-            .WithMessage("Intermediary50: OrderOriginatorEligibility may only be present if Role is either UCL1 (UnderlyingClient1) or UCL2 (UnderlyingClient2). (OrderOriginatorEligibility1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OrderOriginatorEligibility1Rule", "Intermediary50: OrderOriginatorEligibility may only be present if Role is either UCL1 (UnderlyingClient1) or UCL2 (UnderlyingClient2). (OrderOriginatorEligibility1Rule).", property, expected);
+            if ((!RuleOps.IsText(x?.Role, "UCL1")) && (!RuleOps.IsText(x?.Role, "UCL2")))
+            {
+                if (!(!(x?.OrderOriginatorEligibility is not null)))
+                    Fail("OrderOriginatorEligibility", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

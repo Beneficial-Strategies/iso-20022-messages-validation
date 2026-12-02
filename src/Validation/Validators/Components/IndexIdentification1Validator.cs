@@ -16,10 +16,13 @@ public partial class IndexIdentification1Validator : AbstractValidator<IIndexIde
     {
         // ── OneElementPresentRule ── ISIN is present or Name is present or Index is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ISIN is not null) || (x?.Name is not null) || (x?.Index is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("IndexIdentification1: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "IndexIdentification1: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ISIN is not null) || (x?.Name is not null) || (x?.Index is not null)))
+                Fail("ISIN", "one of these must hold: ISIN is present or Name is present or Index is present");
+        });
 
         AddHandWrittenRules();
     }

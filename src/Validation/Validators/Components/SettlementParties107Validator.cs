@@ -26,31 +26,55 @@ public partial class SettlementParties107Validator : AbstractValidator<ISettleme
 
         // ── Party2PresenceRule ── if Party2 is present: Party1 is present
         // If Party2 is present, then Party1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party2 is not null) || (x?.Party1 is not null))
-            .WithName("Party2PresenceRule")
-            .WithMessage("SettlementParties107: If Party2 is present, then Party1 must be present. (Party2PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party2PresenceRule", "SettlementParties107: If Party2 is present, then Party1 must be present. (Party2PresenceRule).", property, expected);
+            if (x?.Party2 is not null)
+            {
+                if (!(x?.Party1 is not null))
+                    Fail("Party1", "must be present");
+            }
+        });
 
         // ── Party3PresenceRule ── if Party3 is present: Party2 is present
         // If Party3 is present, then Party2 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party3 is not null) || (x?.Party2 is not null))
-            .WithName("Party3PresenceRule")
-            .WithMessage("SettlementParties107: If Party3 is present, then Party2 must be present. (Party3PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party3PresenceRule", "SettlementParties107: If Party3 is present, then Party2 must be present. (Party3PresenceRule).", property, expected);
+            if (x?.Party3 is not null)
+            {
+                if (!(x?.Party2 is not null))
+                    Fail("Party2", "must be present");
+            }
+        });
 
         // ── Party4PresenceRule ── if Party4 is present: Party3 is present
         // If Party4 is present, then Party3 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party4 is not null) || (x?.Party3 is not null))
-            .WithName("Party4PresenceRule")
-            .WithMessage("SettlementParties107: If Party4 is present, then Party3 must be present. (Party4PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party4PresenceRule", "SettlementParties107: If Party4 is present, then Party3 must be present. (Party4PresenceRule).", property, expected);
+            if (x?.Party4 is not null)
+            {
+                if (!(x?.Party3 is not null))
+                    Fail("Party3", "must be present");
+            }
+        });
 
         // ── Party5PresenceRule ── if Party5 is present: Party4 is present
         // If Party5 is present, then Party4 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party5 is not null) || (x?.Party4 is not null))
-            .WithName("Party5PresenceRule")
-            .WithMessage("SettlementParties107: If Party5 is present, then Party4 must be present. (Party5PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party5PresenceRule", "SettlementParties107: If Party5 is present, then Party4 must be present. (Party5PresenceRule).", property, expected);
+            if (x?.Party5 is not null)
+            {
+                if (!(x?.Party4 is not null))
+                    Fail("Party4", "must be present");
+            }
+        });
 
         // SettlementChainGuideline: a guideline of the specification, not a rule to check:
         //   SMPG recommends that at least three settlement parties be instructed in equity or fixed income receive free or against payment settlement instructions; the depository, the participant of the depository (Party1) and the client of Party1 (Party2). The data format for the identification of Party1 depends on the market. If no country specific requirement is available, BIC is recommended. For more details, see the relevant market practice document on www.smpg.info.

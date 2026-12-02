@@ -16,31 +16,55 @@ public partial class ValueForMoney1Validator : AbstractValidator<IValueForMoney1
     {
         // ── AssessmentOfValueRule ── if EMTDataReportingVFMUK equals Yes: AssessmentOfValueRequiredUnderCOLLUK is present
         // If EMTDataReporting is present, then AssessmentOfValueRequiredUnderCOLLUK must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.EMTDataReportingVFMUK == EMTDataReportingVFMUKType1Code.Yes) || (x?.AssessmentOfValueRequiredUnderCOLLUK is not null))
-            .WithName("AssessmentOfValueRule")
-            .WithMessage("ValueForMoney1: If EMTDataReporting is present, then AssessmentOfValueRequiredUnderCOLLUK must be present. (AssessmentOfValueRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AssessmentOfValueRule", "ValueForMoney1: If EMTDataReporting is present, then AssessmentOfValueRequiredUnderCOLLUK must be present. (AssessmentOfValueRule).", property, expected);
+            if (x?.EMTDataReportingVFMUK == EMTDataReportingVFMUKType1Code.Yes)
+            {
+                if (!(x?.AssessmentOfValueRequiredUnderCOLLUK is not null))
+                    Fail("AssessmentOfValueRequiredUnderCOLLUK", "must be present");
+            }
+        });
 
         // ── OutcomeOfPRINValueAssessmentRule ── if AssessmentOfValueRequiredUnderCOLLUK differs from No and OtherReviewRelatedToValueAndOrChargesUK is absent: OutcomeOfPRINValueAssessmentOrReviewUK is present
         // If AssessmentOfValueRequiredUnderCOLLUK value is NSCO, and OtherReviewRelatedToValueAndOrChargesUK is absent, then OutcomeOfPRINValueAssessmentOrReviewUK must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.AssessmentOfValueRequiredUnderCOLLUK != AssessmentOfValueRequiredUnderCOLLUKType1Code.No) && (!(x?.OtherReviewRelatedToValueAndOrChargesUK is not null))) || (x?.OutcomeOfPRINValueAssessmentOrReviewUK is not null))
-            .WithName("OutcomeOfPRINValueAssessmentRule")
-            .WithMessage("ValueForMoney1: If AssessmentOfValueRequiredUnderCOLLUK value is NSCO, and OtherReviewRelatedToValueAndOrChargesUK is absent, then OutcomeOfPRINValueAssessmentOrReviewUK must be present. (OutcomeOfPRINValueAssessmentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OutcomeOfPRINValueAssessmentRule", "ValueForMoney1: If AssessmentOfValueRequiredUnderCOLLUK value is NSCO, and OtherReviewRelatedToValueAndOrChargesUK is absent, then OutcomeOfPRINValueAssessmentOrReviewUK must be present. (OutcomeOfPRINValueAssessmentRule).", property, expected);
+            if ((x?.AssessmentOfValueRequiredUnderCOLLUK != AssessmentOfValueRequiredUnderCOLLUKType1Code.No) && (!(x?.OtherReviewRelatedToValueAndOrChargesUK is not null)))
+            {
+                if (!(x?.OutcomeOfPRINValueAssessmentOrReviewUK is not null))
+                    Fail("OutcomeOfPRINValueAssessmentOrReviewUK", "must be present");
+            }
+        });
 
         // ── OutcomeOfCOLLAssessmentOfValueRule ── if AssessmentOfValueRequiredUnderCOLLUK equals Yes: OutcomeOfCOLLAssessmentOfValueUK is present
         // If AssessmentOfValueRequiredUnderCOLLUK value is YSCO then OutcomeOfCOLLAssessmentOfValueUK must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.AssessmentOfValueRequiredUnderCOLLUK == AssessmentOfValueRequiredUnderCOLLUKType1Code.Yes) || (x?.OutcomeOfCOLLAssessmentOfValueUK is not null))
-            .WithName("OutcomeOfCOLLAssessmentOfValueRule")
-            .WithMessage("ValueForMoney1: If AssessmentOfValueRequiredUnderCOLLUK value is YSCO then OutcomeOfCOLLAssessmentOfValueUK must be present. (OutcomeOfCOLLAssessmentOfValueRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OutcomeOfCOLLAssessmentOfValueRule", "ValueForMoney1: If AssessmentOfValueRequiredUnderCOLLUK value is YSCO then OutcomeOfCOLLAssessmentOfValueUK must be present. (OutcomeOfCOLLAssessmentOfValueRule).", property, expected);
+            if (x?.AssessmentOfValueRequiredUnderCOLLUK == AssessmentOfValueRequiredUnderCOLLUKType1Code.Yes)
+            {
+                if (!(x?.OutcomeOfCOLLAssessmentOfValueUK is not null))
+                    Fail("OutcomeOfCOLLAssessmentOfValueUK", "must be present");
+            }
+        });
 
         // ── OtherReviewRelatedToValueAndOrChargesUKRule ── if AssessmentOfValueRequiredUnderCOLLUK equals No and OutcomeOfPRINValueAssessmentOrReviewUK is absent: OtherReviewRelatedToValueAndOrChargesUK is present
         // If AssessmentOfValueRequiredUnderCOLLUK value is NSCO, and OutcomeOfPRINValueAssessmentOrReviewUK is absent, then OtherReviewRelatedToValueAndOrChargesUK must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.AssessmentOfValueRequiredUnderCOLLUK == AssessmentOfValueRequiredUnderCOLLUKType1Code.No) && (!(x?.OutcomeOfPRINValueAssessmentOrReviewUK is not null))) || (x?.OtherReviewRelatedToValueAndOrChargesUK is not null))
-            .WithName("OtherReviewRelatedToValueAndOrChargesUKRule")
-            .WithMessage("ValueForMoney1: If AssessmentOfValueRequiredUnderCOLLUK value is NSCO, and OutcomeOfPRINValueAssessmentOrReviewUK is absent, then OtherReviewRelatedToValueAndOrChargesUK must be present. (OtherReviewRelatedToValueAndOrChargesUKRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OtherReviewRelatedToValueAndOrChargesUKRule", "ValueForMoney1: If AssessmentOfValueRequiredUnderCOLLUK value is NSCO, and OutcomeOfPRINValueAssessmentOrReviewUK is absent, then OtherReviewRelatedToValueAndOrChargesUK must be present. (OtherReviewRelatedToValueAndOrChargesUKRule).", property, expected);
+            if ((x?.AssessmentOfValueRequiredUnderCOLLUK == AssessmentOfValueRequiredUnderCOLLUKType1Code.No) && (!(x?.OutcomeOfPRINValueAssessmentOrReviewUK is not null)))
+            {
+                if (!(x?.OtherReviewRelatedToValueAndOrChargesUK is not null))
+                    Fail("OtherReviewRelatedToValueAndOrChargesUK", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

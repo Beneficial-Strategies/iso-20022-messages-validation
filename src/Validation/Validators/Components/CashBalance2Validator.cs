@@ -31,10 +31,16 @@ public partial class CashBalance2Validator : AbstractValidator<ICashBalance2>
         // ── AvailabilityAndTypeRule ── if Type.Code equals FWAV: Availability is absent
         // If Type is equal to ForwardAvailable, Availability is not allowed.
         // (the rule is read from the prose (translations/AvailabilityAndTypeRule.0d0238cf.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.Type as BeneficialStrategies.Iso20022.Choices.BalanceType2Choice.ICode)?.Value == BalanceType9Code.ForwardAvailable) || ((x?.Availability ?? []).All(i1 => !(i1 is not null))))
-            .WithName("AvailabilityAndTypeRule")
-            .WithMessage("CashBalance2: If Type is equal to ForwardAvailable, Availability is not allowed. (AvailabilityAndTypeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AvailabilityAndTypeRule", "CashBalance2: If Type is equal to ForwardAvailable, Availability is not allowed. (AvailabilityAndTypeRule).", property, expected);
+            if ((x?.Type as BeneficialStrategies.Iso20022.Choices.BalanceType2Choice.ICode)?.Value == BalanceType9Code.ForwardAvailable)
+            {
+                if (!((x?.Availability ?? []).All(i1 => !(i1 is not null))))
+                    Fail("Availability", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -49,26 +49,44 @@ public partial class AgentCAElectionStatusAdviceV01Validator : AbstractValidator
         // ── ElectionAdviceStatusRule ── if AgentCAElectionAdviceIdentification is present: ElectionAdviceStatus is present
         // If AgentCAElectionAdviceIdentification is present, then ElectionAdviceStatus must be present.
         // (the rule is read from the prose (translations/ElectionAdviceStatusRule.3761c8c4.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.AgentCAElectionAdviceIdentification is not null) || (x?.ElectionAdviceStatus is not null))
-            .WithName("ElectionAdviceStatusRule")
-            .WithMessage("AgentCAElectionStatusAdviceV01: If AgentCAElectionAdviceIdentification is present, then ElectionAdviceStatus must be present. (ElectionAdviceStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ElectionAdviceStatusRule", "AgentCAElectionStatusAdviceV01: If AgentCAElectionAdviceIdentification is present, then ElectionAdviceStatus must be present. (ElectionAdviceStatusRule).", property, expected);
+            if (x?.AgentCAElectionAdviceIdentification is not null)
+            {
+                if (!(x?.ElectionAdviceStatus is not null))
+                    Fail("ElectionAdviceStatus", "must be present");
+            }
+        });
 
         // ── ElectionAmendmentRequestStatusRule ── if AgentCAElectionAmendmentRequestIdentification is present: ElectionAmendmentRequestStatus is present
         // If AgentCAElectionAmendmentRequestIdentification is present, then ElectionAmendmentRequestStatus must be present.
         // (the rule is read from the prose (translations/ElectionAmendmentRequestStatusRule.5efc6330.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.AgentCAElectionAmendmentRequestIdentification is not null) || (x?.ElectionAmendmentRequestStatus is not null))
-            .WithName("ElectionAmendmentRequestStatusRule")
-            .WithMessage("AgentCAElectionStatusAdviceV01: If AgentCAElectionAmendmentRequestIdentification is present, then ElectionAmendmentRequestStatus must be present. (ElectionAmendmentRequestStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ElectionAmendmentRequestStatusRule", "AgentCAElectionStatusAdviceV01: If AgentCAElectionAmendmentRequestIdentification is present, then ElectionAmendmentRequestStatus must be present. (ElectionAmendmentRequestStatusRule).", property, expected);
+            if (x?.AgentCAElectionAmendmentRequestIdentification is not null)
+            {
+                if (!(x?.ElectionAmendmentRequestStatus is not null))
+                    Fail("ElectionAmendmentRequestStatus", "must be present");
+            }
+        });
 
         // ── ElectionCancellationRequestStatusRule ── if AgentCAElectionCancellationRequestIdentification is present: ElectionCancellationRequestStatus is present
         // If AgentCAElectionCancellationRequestIdentification is present, then ElectionCancellationRequestStatus must be present.
         // (the rule is read from the prose (translations/ElectionCancellationRequestStatusRule.2886b5ee.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.AgentCAElectionCancellationRequestIdentification is not null) || (x?.ElectionCancellationRequestStatus is not null))
-            .WithName("ElectionCancellationRequestStatusRule")
-            .WithMessage("AgentCAElectionStatusAdviceV01: If AgentCAElectionCancellationRequestIdentification is present, then ElectionCancellationRequestStatus must be present. (ElectionCancellationRequestStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ElectionCancellationRequestStatusRule", "AgentCAElectionStatusAdviceV01: If AgentCAElectionCancellationRequestIdentification is present, then ElectionCancellationRequestStatus must be present. (ElectionCancellationRequestStatusRule).", property, expected);
+            if (x?.AgentCAElectionCancellationRequestIdentification is not null)
+            {
+                if (!(x?.ElectionCancellationRequestStatus is not null))
+                    Fail("ElectionCancellationRequestStatus", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

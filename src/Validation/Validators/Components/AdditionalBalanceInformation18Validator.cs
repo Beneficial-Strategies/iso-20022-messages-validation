@@ -29,10 +29,16 @@ public partial class AdditionalBalanceInformation18Validator : AbstractValidator
 
         // ── EligibleForCollateralPurposesRule ── if SubBalanceType.Code equals EligibleForCollateralPurposes: Quantity.Quantity.QuantityAndAvailability is absent
         // If Subbalance type is EligibleForCollateralPurposes, then QuantityAndAvailability cannot be used.
-        RuleFor(x => x)
-            .Must(x => !((x?.SubBalanceType as BeneficialStrategies.Iso20022.Choices.SubBalanceType12Choice.ICode)?.Value == SecuritiesBalanceType7Code.EligibleForCollateralPurposes) || (!((x?.Quantity?.Quantity as BeneficialStrategies.Iso20022.Choices.SubBalanceQuantity6Choice.IQuantityAndAvailability) is not null)))
-            .WithName("EligibleForCollateralPurposesRule")
-            .WithMessage("AdditionalBalanceInformation18: If Subbalance type is EligibleForCollateralPurposes, then QuantityAndAvailability cannot be used. (EligibleForCollateralPurposesRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("EligibleForCollateralPurposesRule", "AdditionalBalanceInformation18: If Subbalance type is EligibleForCollateralPurposes, then QuantityAndAvailability cannot be used. (EligibleForCollateralPurposesRule).", property, expected);
+            if ((x?.SubBalanceType as BeneficialStrategies.Iso20022.Choices.SubBalanceType12Choice.ICode)?.Value == SecuritiesBalanceType7Code.EligibleForCollateralPurposes)
+            {
+                if (!(!((x?.Quantity?.Quantity as BeneficialStrategies.Iso20022.Choices.SubBalanceQuantity6Choice.IQuantityAndAvailability) is not null)))
+                    Fail("Quantity.Quantity.QuantityAndAvailability", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

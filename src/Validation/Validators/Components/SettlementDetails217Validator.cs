@@ -77,10 +77,16 @@ public partial class SettlementDetails217Validator : AbstractValidator<ISettleme
 
         // ── FXStandingInstructionPresenceRule ── if HoldIndicator is present and HoldIndicator.Indicator equals true: FXStandingInstruction is absent
         // If HoldIndicator is present and is value TRUE (Yes), then FXStandingInstruction must not be present. In ISO 15022, and therefore in ISO 20022, the FXStandingInstruction indicator can only be used when the transaction is instructed in a released mode.
-        RuleFor(x => x)
-            .Must(x => !((x?.HoldIndicator is not null) && (RuleOps.IsText(x?.HoldIndicator?.Indicator, "true"))) || (!(x?.FXStandingInstruction is not null)))
-            .WithName("FXStandingInstructionPresenceRule")
-            .WithMessage("SettlementDetails217: If HoldIndicator is present and is value TRUE (Yes), then FXStandingInstruction must not be present. In ISO 15022, and therefore in ISO 20022, the FXStandingInstruction indicator can only be used when the transaction is instructed in a released mode. (FXStandingInstructionPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FXStandingInstructionPresenceRule", "SettlementDetails217: If HoldIndicator is present and is value TRUE (Yes), then FXStandingInstruction must not be present. In ISO 15022, and therefore in ISO 20022, the FXStandingInstruction indicator can only be used when the transaction is instructed in a released mode. (FXStandingInstructionPresenceRule).", property, expected);
+            if ((x?.HoldIndicator is not null) && (RuleOps.IsText(x?.HoldIndicator?.Indicator, "true")))
+            {
+                if (!(!(x?.FXStandingInstruction is not null)))
+                    Fail("FXStandingInstruction", "must not be present");
+            }
+        });
 
         // SettlementParametersGuideline: a guideline of the specification, not a rule to check:
         //   • Physical settlement: In case of physical receipt at local agent level, the receiving agent must receive a receipt free instruction for reconciliation purposes. If the final beneficiary of the securities uses a global custodian, the receipt free instruction will be sent to the global custodian that will forward it to his receiving agent on the market. For physical settlement, SettlementTransactionCondition/Physical must be used. • Partial settlement: This market practice only applies in markets where partial settlement is allowed. If an account owner wants to specify in its original instruction that partial settlement is allowed or not, they must use the PartialSettlementIndicator. • Book Transfer: The use of SecuritiesTransactionTypes OWNI, OWNE, INSP and PORT and other booktransfer related fields is governed by a market practice document. • Block Trades: The parent transaction must be identified using the BloclTrade field with code BLPA. The children transactions must be identified using the code BLCH. For more details, see the relevant market practice document on www.smpg.info.

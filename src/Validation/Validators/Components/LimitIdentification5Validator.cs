@@ -28,17 +28,29 @@ public partial class LimitIdentification5Validator : AbstractValidator<ILimitIde
 
         // ── BilateralLimitCounterparty1Rule ── if Type.Code equals Multilateral: BilateralLimitCounterpartyIdentification is absent
         // If Type is MULT, then BilateralLimitCounterpartyIdentification is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.Type as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.Multilateral) || (!(x?.BilateralLimitCounterpartyIdentification is not null)))
-            .WithName("BilateralLimitCounterparty1Rule")
-            .WithMessage("LimitIdentification5: If Type is MULT, then BilateralLimitCounterpartyIdentification is not allowed. (BilateralLimitCounterparty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BilateralLimitCounterparty1Rule", "LimitIdentification5: If Type is MULT, then BilateralLimitCounterpartyIdentification is not allowed. (BilateralLimitCounterparty1Rule).", property, expected);
+            if ((x?.Type as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.Multilateral)
+            {
+                if (!(!(x?.BilateralLimitCounterpartyIdentification is not null)))
+                    Fail("BilateralLimitCounterpartyIdentification", "must not be present");
+            }
+        });
 
         // ── BilateralLimitCounterparty2Rule ── if Type.Code equals Bilateral or Type.Code equals NetBilateral or Type.Code equals IndirectBilateral: BilateralLimitCounterpartyIdentification is present
         // If Type is BILI or NELI or INBI, then BilateralLimitCounterpartyIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(((x?.Type as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.Bilateral) || ((x?.Type as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.NetBilateral) || ((x?.Type as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.IndirectBilateral)) || (x?.BilateralLimitCounterpartyIdentification is not null))
-            .WithName("BilateralLimitCounterparty2Rule")
-            .WithMessage("LimitIdentification5: If Type is BILI or NELI or INBI, then BilateralLimitCounterpartyIdentification must be present. (BilateralLimitCounterparty2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BilateralLimitCounterparty2Rule", "LimitIdentification5: If Type is BILI or NELI or INBI, then BilateralLimitCounterpartyIdentification must be present. (BilateralLimitCounterparty2Rule).", property, expected);
+            if (((x?.Type as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.Bilateral) || ((x?.Type as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.NetBilateral) || ((x?.Type as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.IndirectBilateral))
+            {
+                if (!(x?.BilateralLimitCounterpartyIdentification is not null))
+                    Fail("BilateralLimitCounterpartyIdentification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

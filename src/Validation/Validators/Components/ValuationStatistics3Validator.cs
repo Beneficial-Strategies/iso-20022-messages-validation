@@ -35,6 +35,7 @@ public partial class ValuationStatistics3Validator : AbstractValidator<IValuatio
         RuleFor(x => x)
             .Must(x => RuleOps.AllSame(new object?[] { x?.PriceChange?.Amount?.Currency }.Concat(new object?[] { x?.Currency })))
             .WithName("CurrencyPriceChangeRule")
+            .WithErrorCode("CurrencyPriceChangeRule")
             .WithMessage("ValuationStatistics3: Currency in PriceChange/Amount must be the same as Currency. (CurrencyPriceChangeRule).");
 
         // ── CurrencyPredefinedPeriodsRule ── ByPredefinedTimePeriods.HighestPriceValue12Months.Amount.@Currency is one value in all items (with /Currency) and ByPredefinedTimePeriods.LowestPriceValue12Months.Amount.@Currency is one value in all items (with /Currency) and ByPredefinedTimePeriods.OneYearPriceChange.Amount.@Currency is one value in all items (with /Currency) and ByPredefinedTimePeriods.ThreeYearPriceChange.Amount.@Currency is one value in all items (with /Currency) and ByPredefinedTimePeriods.FiveYearPriceChange.Amount.@Currency is one value in all items (with /Currency)
@@ -43,6 +44,7 @@ public partial class ValuationStatistics3Validator : AbstractValidator<IValuatio
         RuleFor(x => x)
             .Must(x => (RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.LowestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.OneYearPriceChange?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.ThreeYearPriceChange?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.FiveYearPriceChange?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))))
             .WithName("CurrencyPredefinedPeriodsRule")
+            .WithErrorCode("CurrencyPredefinedPeriodsRule")
             .WithMessage("ValuationStatistics3: Currency in ByPredefinedTimePeriods/HighestPriceValue12Months/Amount, ByPredefinedTimePeriods/LowestPriceValue12Months/Amount, ByPredefinedTimePeriods/OneYearPriceChange/Amount, ByPredefinedTimePeriods/ThreeYearPriceChange/Amount and ByPredefinedTimePeriods/FiveYearPriceChange/Amount must be the same as Currency. (CurrencyPredefinedPeriodsRule).");
 
         // ── CurrencyUserDefinedPeriodsRule ── ByUserDefinedTimePeriod[*].HighestPriceValue.Amount.@Currency is one value in all items (with /Currency) and ByUserDefinedTimePeriod[*].LowestPriceValue.Amount.@Currency is one value in all items (with /Currency) and ByUserDefinedTimePeriod[*].PriceChange.Amount.@Currency is one value in all items (with /Currency)
@@ -51,6 +53,7 @@ public partial class ValuationStatistics3Validator : AbstractValidator<IValuatio
         RuleFor(x => x)
             .Must(x => (RuleOps.AllSame((x?.ByUserDefinedTimePeriod ?? []).Select(i1 => i1?.HighestPriceValue).Select(i2 => i2?.Amount).Select(v => (object?)v?.Currency).Concat(new object?[] { x?.Currency }))) && (RuleOps.AllSame((x?.ByUserDefinedTimePeriod ?? []).Select(i3 => i3?.LowestPriceValue).Select(i4 => i4?.Amount).Select(v => (object?)v?.Currency).Concat(new object?[] { x?.Currency }))) && (RuleOps.AllSame((x?.ByUserDefinedTimePeriod ?? []).Select(i5 => i5?.PriceChange).Select(i6 => i6?.Amount).Select(v => (object?)v?.Currency).Concat(new object?[] { x?.Currency }))))
             .WithName("CurrencyUserDefinedPeriodsRule")
+            .WithErrorCode("CurrencyUserDefinedPeriodsRule")
             .WithMessage("ValuationStatistics3: Currency in ByUserDefinedTimePeriod/HighestPriceValue/Amount, ByUserDefinedTimePeriod/LowestPriceValue/Amount and ByUserDefinedTimePeriod/PriceChange/Amount must be the same as Currency. (CurrencyUserDefinedPeriodsRule).");
 
         AddHandWrittenRules();

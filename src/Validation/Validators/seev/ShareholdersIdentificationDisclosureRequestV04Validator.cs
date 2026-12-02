@@ -39,10 +39,16 @@ public partial class ShareholdersIdentificationDisclosureRequestV04Validator : A
 
         // ── PreviousDisclosureRequestIdentificationRule ── if DisclosureRequestType equals Replacement: PreviousDisclosureRequestIdentification is present
         // If DisclosureRequestType is REPL (Replacement), then PreviousDisclosureRequestIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.DisclosureRequestType == DisclosureRequestType1Code.Replacement) || (x?.PreviousDisclosureRequestIdentification is not null))
-            .WithName("PreviousDisclosureRequestIdentificationRule")
-            .WithMessage("ShareholdersIdentificationDisclosureRequestV04: If DisclosureRequestType is REPL (Replacement), then PreviousDisclosureRequestIdentification must be present. (PreviousDisclosureRequestIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PreviousDisclosureRequestIdentificationRule", "ShareholdersIdentificationDisclosureRequestV04: If DisclosureRequestType is REPL (Replacement), then PreviousDisclosureRequestIdentification must be present. (PreviousDisclosureRequestIdentificationRule).", property, expected);
+            if (x?.DisclosureRequestType == DisclosureRequestType1Code.Replacement)
+            {
+                if (!(x?.PreviousDisclosureRequestIdentification is not null))
+                    Fail("PreviousDisclosureRequestIdentification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -42,42 +42,77 @@ public partial class Pension2Validator : AbstractValidator<IPension2>
         // ── BlockTransferRetirementAgeProtectionRule ── if BlockTransfer equals false: RetirementAgeProtection is absent
         // If BlockTransfer is "false" or "0" (No), then RetirementAgeProtection is not allowed.
         // (the rule is read from the prose (translations/BlockTransferRetirementAgeProtectionRule.0c0a5296.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.BlockTransfer, "false")) || (!(x?.RetirementAgeProtection is not null)))
-            .WithName("BlockTransferRetirementAgeProtectionRule")
-            .WithMessage("Pension2: If BlockTransfer is \"false\" or \"0\" (No), then RetirementAgeProtection is not allowed. (BlockTransferRetirementAgeProtectionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BlockTransferRetirementAgeProtectionRule", "Pension2: If BlockTransfer is \"false\" or \"0\" (No), then RetirementAgeProtection is not allowed. (BlockTransferRetirementAgeProtectionRule).", property, expected);
+            if (RuleOps.IsText(x?.BlockTransfer, "false"))
+            {
+                if (!(!(x?.RetirementAgeProtection is not null)))
+                    Fail("RetirementAgeProtection", "must not be present");
+            }
+        });
 
         // ── RetirementAgeRule ── if RetirementAgeProtection equals false: RetirementAge is absent
         // If RetirementAgeProtection is "false" or "0" (No), then RetirementAge is not allowed.
         // (the rule is read from the prose (translations/RetirementAgeRule.7b48d3a9.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.RetirementAgeProtection, "false")) || (!(x?.RetirementAge is not null)))
-            .WithName("RetirementAgeRule")
-            .WithMessage("Pension2: If RetirementAgeProtection is \"false\" or \"0\" (No), then RetirementAge is not allowed. (RetirementAgeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RetirementAgeRule", "Pension2: If RetirementAgeProtection is \"false\" or \"0\" (No), then RetirementAge is not allowed. (RetirementAgeRule).", property, expected);
+            if (RuleOps.IsText(x?.RetirementAgeProtection, "false"))
+            {
+                if (!(!(x?.RetirementAge is not null)))
+                    Fail("RetirementAge", "must not be present");
+            }
+        });
 
         // ── BlockTransferTaxFreeCashProtectionRule ── if BlockTransfer equals false: TaxFreeCashProtection is absent
         // If BlockTransfer is "false" or "0" (No), then TaxFreeCashProtection is not allowed.
         // (the rule is read from the prose (translations/BlockTransferTaxFreeCashProtectionRule.019f4474.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.BlockTransfer, "false")) || (!(x?.TaxFreeCashProtection is not null)))
-            .WithName("BlockTransferTaxFreeCashProtectionRule")
-            .WithMessage("Pension2: If BlockTransfer is \"false\" or \"0\" (No), then TaxFreeCashProtection is not allowed. (BlockTransferTaxFreeCashProtectionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BlockTransferTaxFreeCashProtectionRule", "Pension2: If BlockTransfer is \"false\" or \"0\" (No), then TaxFreeCashProtection is not allowed. (BlockTransferTaxFreeCashProtectionRule).", property, expected);
+            if (RuleOps.IsText(x?.BlockTransfer, "false"))
+            {
+                if (!(!(x?.TaxFreeCashProtection is not null)))
+                    Fail("TaxFreeCashProtection", "must not be present");
+            }
+        });
 
         // ── TaxFreeCashAmountRule ── if TaxFreeCashProtection equals false: TaxFreeCashAmount is absent
         // If TaxFreeCashProtection is "false" or "0" (No), then TaxFreeCashAmount is not allowed.
         // (the rule is read from the prose (translations/TaxFreeCashAmountRule.45356107.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.TaxFreeCashProtection, "false")) || (!(x?.TaxFreeCashAmount is not null)))
-            .WithName("TaxFreeCashAmountRule")
-            .WithMessage("Pension2: If TaxFreeCashProtection is \"false\" or \"0\" (No), then TaxFreeCashAmount is not allowed. (TaxFreeCashAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TaxFreeCashAmountRule", "Pension2: If TaxFreeCashProtection is \"false\" or \"0\" (No), then TaxFreeCashAmount is not allowed. (TaxFreeCashAmountRule).", property, expected);
+            if (RuleOps.IsText(x?.TaxFreeCashProtection, "false"))
+            {
+                if (!(!(x?.TaxFreeCashAmount is not null)))
+                    Fail("TaxFreeCashAmount", "must not be present");
+            }
+        });
 
         // ── RingFencedDrawdownAssetsRule ── if DrawdownStatus.Code equals NONE: RingFencedDrawdownAssets is absent; and if DrawdownStatus.Code equals PART or DrawdownStatus.Code equals FULL: RingFencedDrawdownAssets is present
         // If DrawdownStatus/Code/NONE is present, then RingFencedDrawdownAssets is not allowed. If DrawdownStatus/Code/PART or FULL is present, then RingFencedDrawdownAssets must be present.
         // (the rule is read from the prose (translations/RingFencedDrawdownAssetsRule.63cfa0a8.json))
-        RuleFor(x => x)
-            .Must(x => (!((x?.DrawdownStatus as BeneficialStrategies.Iso20022.Choices.DrawdownStatus1Choice.ICode)?.Value == DrawdownStatus1Code.None) || (!(x?.RingFencedDrawdownAssets is not null))) && (!(((x?.DrawdownStatus as BeneficialStrategies.Iso20022.Choices.DrawdownStatus1Choice.ICode)?.Value == DrawdownStatus1Code.Partial) || ((x?.DrawdownStatus as BeneficialStrategies.Iso20022.Choices.DrawdownStatus1Choice.ICode)?.Value == DrawdownStatus1Code.Full)) || (x?.RingFencedDrawdownAssets is not null)))
-            .WithName("RingFencedDrawdownAssetsRule")
-            .WithMessage("Pension2: If DrawdownStatus/Code/NONE is present, then RingFencedDrawdownAssets is not allowed. If DrawdownStatus/Code/PART or FULL is present, then RingFencedDrawdownAssets must be present. (RingFencedDrawdownAssetsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RingFencedDrawdownAssetsRule", "Pension2: If DrawdownStatus/Code/NONE is present, then RingFencedDrawdownAssets is not allowed. If DrawdownStatus/Code/PART or FULL is present, then RingFencedDrawdownAssets must be present. (RingFencedDrawdownAssetsRule).", property, expected);
+            if ((x?.DrawdownStatus as BeneficialStrategies.Iso20022.Choices.DrawdownStatus1Choice.ICode)?.Value == DrawdownStatus1Code.None)
+            {
+                if (!(!(x?.RingFencedDrawdownAssets is not null)))
+                    Fail("RingFencedDrawdownAssets", "must not be present");
+            }
+            if (((x?.DrawdownStatus as BeneficialStrategies.Iso20022.Choices.DrawdownStatus1Choice.ICode)?.Value == DrawdownStatus1Code.Partial) || ((x?.DrawdownStatus as BeneficialStrategies.Iso20022.Choices.DrawdownStatus1Choice.ICode)?.Value == DrawdownStatus1Code.Full))
+            {
+                if (!(x?.RingFencedDrawdownAssets is not null))
+                    Fail("RingFencedDrawdownAssets", "must be present");
+            }
+        });
 
         // TransferScopeTrancheIdentification1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Only says that DrawdownTrancheIdentification 'may be present' if TransferScope is SDDT: it forbids nothing, so there is nothing to check.
         //   If TransferScope/Code/SDDT is present, then DrawdownTrancheIdentification may be present.
@@ -88,18 +123,32 @@ public partial class Pension2Validator : AbstractValidator<IPension2>
         // ── TaxFreeCashAndValueRule ── if TaxFreeCashProtection equals true: TaxFreeCashAmount is present and ValueOfPensionPolicyOrPlanOrScheme is present
         // If TaxFreeCashProtection is "true" or "1" (Yes), then TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme must be present.
         // (the rule is read from the prose (translations/TaxFreeCashAndValueRule.7956bbf8.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.TaxFreeCashProtection, "true")) || ((x?.TaxFreeCashAmount is not null) && (x?.ValueOfPensionPolicyOrPlanOrScheme is not null)))
-            .WithName("TaxFreeCashAndValueRule")
-            .WithMessage("Pension2: If TaxFreeCashProtection is \"true\" or \"1\" (Yes), then TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme must be present. (TaxFreeCashAndValueRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TaxFreeCashAndValueRule", "Pension2: If TaxFreeCashProtection is \"true\" or \"1\" (Yes), then TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme must be present. (TaxFreeCashAndValueRule).", property, expected);
+            if (RuleOps.IsText(x?.TaxFreeCashProtection, "true"))
+            {
+                if (!(x?.TaxFreeCashAmount is not null))
+                    Fail("TaxFreeCashAmount", "must be present");
+                if (!(x?.ValueOfPensionPolicyOrPlanOrScheme is not null))
+                    Fail("ValueOfPensionPolicyOrPlanOrScheme", "must be present");
+            }
+        });
 
         // ── TransferScopeTrancheIdentification2Rule ── if TransferScope.Code differs from SDDT: DrawdownTrancheIdentification is absent
         // If TransferScope/Code/SDDT is not present, then DrawdownTrancheIdentification is not allowed.
         // (the rule is read from the prose (translations/TransferScopeTrancheIdentification2Rule.e5107706.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.TransferScope as BeneficialStrategies.Iso20022.Choices.PensionTransferScope1Choice.ICode)?.Value != PensionTransferScope1Code.DrawdownTranche) || (!(x?.DrawdownTrancheIdentification is not null)))
-            .WithName("TransferScopeTrancheIdentification2Rule")
-            .WithMessage("Pension2: If TransferScope/Code/SDDT is not present, then DrawdownTrancheIdentification is not allowed. (TransferScopeTrancheIdentification2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransferScopeTrancheIdentification2Rule", "Pension2: If TransferScope/Code/SDDT is not present, then DrawdownTrancheIdentification is not allowed. (TransferScopeTrancheIdentification2Rule).", property, expected);
+            if ((x?.TransferScope as BeneficialStrategies.Iso20022.Choices.PensionTransferScope1Choice.ICode)?.Value != PensionTransferScope1Code.DrawdownTranche)
+            {
+                if (!(!(x?.DrawdownTrancheIdentification is not null)))
+                    Fail("DrawdownTrancheIdentification", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

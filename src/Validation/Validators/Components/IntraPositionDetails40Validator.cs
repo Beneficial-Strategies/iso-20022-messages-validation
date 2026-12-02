@@ -26,10 +26,16 @@ public partial class IntraPositionDetails40Validator : AbstractValidator<IIntraP
 
         // ── BalanceFromToRule2 ── if IntraPositionMovement[*].BalanceTo.Code is present and BalanceFrom.Code is present: IntraPositionMovement[*].BalanceTo.Code differs from /BalanceFrom/Code
         // BalanceFrom/Code must be different from the IntraPositionMovement/BalanceTo/Code.
-        RuleFor(x => x)
-            .Must(x => !((((x?.IntraPositionMovement ?? []).All(i2 => (i2?.BalanceTo as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6Choice.ICode) is not null)) && ((x?.IntraPositionMovement ?? []).Any(i3 => (i3?.BalanceTo as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6Choice.ICode) is not null))) && ((x?.BalanceFrom as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6Choice.ICode) is not null)) || ((x?.IntraPositionMovement ?? []).All(i1 => (i1?.BalanceTo as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6Choice.ICode)?.Value != (x?.BalanceFrom as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6Choice.ICode)?.Value)))
-            .WithName("BalanceFromToRule2")
-            .WithMessage("IntraPositionDetails40: BalanceFrom/Code must be different from the IntraPositionMovement/BalanceTo/Code. (BalanceFromToRule2).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceFromToRule2", "IntraPositionDetails40: BalanceFrom/Code must be different from the IntraPositionMovement/BalanceTo/Code. (BalanceFromToRule2).", property, expected);
+            if ((((x?.IntraPositionMovement ?? []).All(i1 => (i1?.BalanceTo as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6Choice.ICode) is not null)) && ((x?.IntraPositionMovement ?? []).Any(i2 => (i2?.BalanceTo as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6Choice.ICode) is not null))) && ((x?.BalanceFrom as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6Choice.ICode) is not null))
+            {
+                if (!((x?.IntraPositionMovement ?? []).All(i3 => (i3?.BalanceTo as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6Choice.ICode)?.Value != (x?.BalanceFrom as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6Choice.ICode)?.Value)))
+                    Fail("IntraPositionMovement[*].BalanceTo.Code", "must differ from BalanceFrom.Code");
+            }
+        });
 
         AddHandWrittenRules();
     }

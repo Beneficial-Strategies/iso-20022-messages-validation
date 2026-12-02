@@ -16,10 +16,13 @@ public partial class TimePeriod3Validator : AbstractValidator<ITimePeriod3>
     {
         // ── OneElementPresentRule ── FromTime is present or ToTime is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.FromTime is not null) || (x?.ToTime is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("TimePeriod3: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "TimePeriod3: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.FromTime is not null) || (x?.ToTime is not null)))
+                Fail("FromTime", "one of these must hold: FromTime is present or ToTime is present");
+        });
 
         AddHandWrittenRules();
     }

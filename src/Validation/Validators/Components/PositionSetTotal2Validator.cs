@@ -22,10 +22,13 @@ public partial class PositionSetTotal2Validator : AbstractValidator<IPositionSet
 
         // ── OneElementPresentRule ── NumberOfTrades is present or PositiveValue is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.NumberOfTrades is not null) || (x?.PositiveValue is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("PositionSetTotal2: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "PositionSetTotal2: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.NumberOfTrades is not null) || (x?.PositiveValue is not null)))
+                Fail("NumberOfTrades", "one of these must hold: NumberOfTrades is present or PositiveValue is present");
+        });
 
         AddHandWrittenRules();
     }

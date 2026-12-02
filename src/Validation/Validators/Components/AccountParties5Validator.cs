@@ -50,10 +50,16 @@ public partial class AccountParties5Validator : AbstractValidator<IAccountPartie
         // ── BeneficiaryRule ── if CustodianForMinor is present: Beneficiary is present
         // If CustodianForMinor is present, then at least one occurrence of Beneficiary must be present.
         // (the rule is read from the prose (translations/BeneficiaryRule.ede1ff35.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.CustodianForMinor is not null) || ((x?.Beneficiary?.Any() ?? false)))
-            .WithName("BeneficiaryRule")
-            .WithMessage("AccountParties5: If CustodianForMinor is present, then at least one occurrence of Beneficiary must be present. (BeneficiaryRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BeneficiaryRule", "AccountParties5: If CustodianForMinor is present, then at least one occurrence of Beneficiary must be present. (BeneficiaryRule).", property, expected);
+            if (x?.CustodianForMinor is not null)
+            {
+                if (!((x?.Beneficiary?.Any() ?? false)))
+                    Fail("Beneficiary", "must be present");
+            }
+        });
 
         // RegistrationAddressIndicator1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names PrimaryOwner, which AccountParties6 and AccountParties5 do not have (they have PrincipalAccountParty), and paths (Organisation/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed
         //   If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Organisation/Address/RegistrationAddressIndicator or of PrimaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be "true" or "1" (Yes).

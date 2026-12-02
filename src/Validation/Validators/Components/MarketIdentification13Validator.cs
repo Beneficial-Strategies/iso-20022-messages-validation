@@ -26,10 +26,16 @@ public partial class MarketIdentification13Validator : AbstractValidator<IMarket
         // ── IdentificationPresenceRule ── if Type.Code differs from VARI: Identification is present
         // If Type is not VARIOUS then Identification must be present.
         // (the rule is read from the prose (translations/IdentificationPresenceRule.17b9a779.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType12Choice.ICode)?.Value != MarketType2Code.Various) || (x?.Identification is not null))
-            .WithName("IdentificationPresenceRule")
-            .WithMessage("MarketIdentification13: If Type is not VARIOUS then Identification must be present. (IdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IdentificationPresenceRule", "MarketIdentification13: If Type is not VARIOUS then Identification must be present. (IdentificationPresenceRule).", property, expected);
+            if ((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType12Choice.ICode)?.Value != MarketType2Code.Various)
+            {
+                if (!(x?.Identification is not null))
+                    Fail("Identification", "must be present");
+            }
+        });
 
         // PlaceOfTradeRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated
         //   If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used.

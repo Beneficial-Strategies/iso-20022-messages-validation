@@ -41,10 +41,25 @@ public partial class LineItem9Validator : AbstractValidator<ILineItem9>
         // ── AdjustmentFreightChargesAndTaxRule ── if Adjustment is present or FreightCharges is present or Tax is present: CommercialLineItems[*].Adjustment is absent and CommercialLineItems[*].FreightCharges is absent and CommercialLineItems[*].Tax is absent
         // Either all adjustments, freight charges and taxes must be entered at this level only, or all adjustments, freight charges and taxes must be entered at line item level only.
         // (the rule is read from the prose (translations/AdjustmentFreightChargesAndTaxRule.6cbfb6ea.json))
-        RuleFor(x => x)
-            .Must(x => !(((x?.Adjustment?.Any() ?? false)) || (x?.FreightCharges is not null) || ((x?.Tax?.Any() ?? false))) || (((x?.CommercialLineItems ?? []).All(i1 => (i1?.Adjustment ?? []).All(i2 => !(i2 is not null)))) && ((x?.CommercialLineItems ?? []).All(i3 => !(i3?.FreightCharges is not null))) && ((x?.CommercialLineItems ?? []).All(i4 => (i4?.Tax ?? []).All(i5 => !(i5 is not null))))))
-            .WithName("AdjustmentFreightChargesAndTaxRule")
-            .WithMessage("LineItem9: Either all adjustments, freight charges and taxes must be entered at this level only, or all adjustments, freight charges and taxes must be entered at line item level only. (AdjustmentFreightChargesAndTaxRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdjustmentFreightChargesAndTaxRule", "LineItem9: Either all adjustments, freight charges and taxes must be entered at this level only, or all adjustments, freight charges and taxes must be entered at line item level only. (AdjustmentFreightChargesAndTaxRule).", property, expected);
+            if (((x?.Adjustment?.Any() ?? false)) || (x?.FreightCharges is not null) || ((x?.Tax?.Any() ?? false)))
+            {
+                if (!((x?.CommercialLineItems ?? []).All(i1 => (i1?.Adjustment ?? []).All(i2 => !(i2 is not null)))))
+                    Fail("CommercialLineItems[*].Adjustment", "must not be present");
+                var r2 = 0;
+                foreach (var i3 in x?.CommercialLineItems ?? [])
+                {
+                    if (!(!(i3?.FreightCharges is not null)))
+                        Fail("CommercialLineItems[" + r2 + "].FreightCharges", "must not be present");
+                    r2++;
+                }
+                if (!((x?.CommercialLineItems ?? []).All(i4 => (i4?.Tax ?? []).All(i5 => !(i5 is not null)))))
+                    Fail("CommercialLineItems[*].Tax", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

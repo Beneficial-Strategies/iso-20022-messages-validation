@@ -44,7 +44,7 @@ public class CustomerPaymentStatusReportV15ValidatorTests
             ]));
         var result = _sut.Validate(msg);
         Assert.False(result.IsValid);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupStatusAcceptedRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupStatusAcceptedRule");
     }
 
     [Fact]
@@ -59,7 +59,7 @@ public class CustomerPaymentStatusReportV15ValidatorTests
             ]));
         var result = _sut.Validate(msg);
         Assert.False(result.IsValid);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupStatusPendingRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupStatusPendingRule");
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public class CustomerPaymentStatusReportV15ValidatorTests
             ]));
         var result = _sut.Validate(msg);
         Assert.False(result.IsValid);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupStatusRejectedRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupStatusRejectedRule");
     }
 
     [Fact]
@@ -108,7 +108,7 @@ public class CustomerPaymentStatusReportV15ValidatorTests
             ]));
         var result = _sut.Validate(msg);
         Assert.False(result.IsValid);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupStatusReceivedRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupStatusReceivedRule");
     }
 
     [Fact]

@@ -16,10 +16,13 @@ public partial class ContractModification9Validator : AbstractValidator<IContrac
     {
         // ── OneElementPresentRule ── ActionType is present or Level is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ActionType is not null) || (x?.Level is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("ContractModification9: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "ContractModification9: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ActionType is not null) || (x?.Level is not null)))
+                Fail("ActionType", "one of these must hold: ActionType is present or Level is present");
+        });
 
         AddHandWrittenRules();
     }

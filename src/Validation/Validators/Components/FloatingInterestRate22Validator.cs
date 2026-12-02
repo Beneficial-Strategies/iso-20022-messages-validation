@@ -31,10 +31,13 @@ public partial class FloatingInterestRate22Validator : AbstractValidator<IFloati
         // ── OneElementPresentRule ── ReferenceRate is present or Term is present or PaymentFrequency is present or ResetFrequency is present or Spread is present or RateAdjustment is present or DayCountBasis is present
         // Following Must be True /ReferenceRate Must be present Or /Term Must be present Or /PaymentFrequency Must be present Or /ResetFrequency Must be present Or /Spread Must be present Or /RateAdjustment Must be present Or /DayCountBasis Must be present
         // (the rule is read from the prose (translations/OneElementPresentRule.7fdf8428.json))
-        RuleFor(x => x)
-            .Must(x => (x?.ReferenceRate is not null) || (x?.Term is not null) || (x?.PaymentFrequency is not null) || (x?.ResetFrequency is not null) || (x?.Spread is not null) || ((x?.RateAdjustment?.Any() ?? false)) || (x?.DayCountBasis is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("FloatingInterestRate22: Following Must be True /ReferenceRate Must be present Or /Term Must be present Or /PaymentFrequency Must be present Or /ResetFrequency Must be present Or /Spread Must be present Or /RateAdjustment Must be present Or /DayCountBasis Must be present (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "FloatingInterestRate22: Following Must be True /ReferenceRate Must be present Or /Term Must be present Or /PaymentFrequency Must be present Or /ResetFrequency Must be present Or /Spread Must be present Or /RateAdjustment Must be present Or /DayCountBasis Must be present (OneElementPresentRule).", property, expected);
+            if (!((x?.ReferenceRate is not null) || (x?.Term is not null) || (x?.PaymentFrequency is not null) || (x?.ResetFrequency is not null) || (x?.Spread is not null) || ((x?.RateAdjustment?.Any() ?? false)) || (x?.DayCountBasis is not null)))
+                Fail("ReferenceRate", "one of these must hold: ReferenceRate is present or Term is present or PaymentFrequency is present or ResetFrequency is present or Spread is present or RateAdjustment is present or DayCountBasis is present");
+        });
 
         AddHandWrittenRules();
     }

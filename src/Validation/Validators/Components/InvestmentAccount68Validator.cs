@@ -29,10 +29,13 @@ public partial class InvestmentAccount68Validator : AbstractValidator<IInvestmen
         // ── AccountIdentificationRule ── OwnerIdentification is present or AccountIdentification is present or AccountName is present
         // At least one occurrence of one message element in the list (OwnerIdentification, AccountIdentification, AccountName) must be present. If an element in the list is repetitive, more than one occurrence of this message element may be present. More than one message element in the list may be present.
         // (the rule is read from the prose (translations/AccountIdentificationRule.de051432.json))
-        RuleFor(x => x)
-            .Must(x => ((x?.OwnerIdentification?.Any() ?? false)) || (x?.AccountIdentification is not null) || (x?.AccountName is not null))
-            .WithName("AccountIdentificationRule")
-            .WithMessage("InvestmentAccount68: At least one occurrence of one message element in the list (OwnerIdentification, AccountIdentification, AccountName) must be present. If an element in the list is repetitive, more than one occurrence of this message element may be present. More than one message element in the list may be present. (AccountIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountIdentificationRule", "InvestmentAccount68: At least one occurrence of one message element in the list (OwnerIdentification, AccountIdentification, AccountName) must be present. If an element in the list is repetitive, more than one occurrence of this message element may be present. More than one message element in the list may be present. (AccountIdentificationRule).", property, expected);
+            if (!(((x?.OwnerIdentification?.Any() ?? false)) || (x?.AccountIdentification is not null) || (x?.AccountName is not null)))
+                Fail("OwnerIdentification", "one of these must hold: OwnerIdentification is present or AccountIdentification is present or AccountName is present");
+        });
 
         // AccountIdentificationGuideline: a guideline of the specification, not a rule to check:
         //   It is recommended that AccountIdentification be used to identify an account.

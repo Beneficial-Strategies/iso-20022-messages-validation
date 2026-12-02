@@ -21,10 +21,13 @@ public partial class Series1Validator : AbstractValidator<ISeries1>
         // ── SeriesElementRule ── SeriesDate is present or SeriesName is present
         // Either SeriesDate or SeriesName must be present. Both may be present.
         // (the rule is read from the prose (translations/SeriesElementRule.d2fb3776.json))
-        RuleFor(x => x)
-            .Must(x => (x?.SeriesDate is not null) || (x?.SeriesName is not null))
-            .WithName("SeriesElementRule")
-            .WithMessage("Series1: Either SeriesDate or SeriesName must be present. Both may be present. (SeriesElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SeriesElementRule", "Series1: Either SeriesDate or SeriesName must be present. Both may be present. (SeriesElementRule).", property, expected);
+            if (!((x?.SeriesDate is not null) || (x?.SeriesName is not null)))
+                Fail("SeriesDate", "one of these must hold: SeriesDate is present or SeriesName is present");
+        });
 
         AddHandWrittenRules();
     }

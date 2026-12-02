@@ -18,10 +18,13 @@ public partial class DigitalTokenAmount3Validator : AbstractValidator<IDigitalTo
 
         // ── IdentifierOrDescriptionRule ── Identifier is present or Description is present
         // Identifier must be present or Description must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Identifier is not null) || (x?.Description is not null))
-            .WithName("IdentifierOrDescriptionRule")
-            .WithMessage("DigitalTokenAmount3: Identifier must be present or Description must be present. (IdentifierOrDescriptionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IdentifierOrDescriptionRule", "DigitalTokenAmount3: Identifier must be present or Description must be present. (IdentifierOrDescriptionRule).", property, expected);
+            if (!((x?.Identifier is not null) || (x?.Description is not null)))
+                Fail("Identifier", "one of these must hold: Identifier is present or Description is present");
+        });
 
         AddHandWrittenRules();
     }

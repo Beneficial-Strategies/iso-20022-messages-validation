@@ -39,10 +39,16 @@ public partial class NotificationItem10Validator : AbstractValidator<INotificati
 
         // ── IntermediaryAgentAndDebtorAgentRule ── if IntermediaryAgent is present: DebtorAgent is present
         // If IntermediaryAgent is present then DebtorAgent must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.IntermediaryAgent is not null) || (x?.DebtorAgent is not null))
-            .WithName("IntermediaryAgentAndDebtorAgentRule")
-            .WithMessage("NotificationItem10: If IntermediaryAgent is present then DebtorAgent must be present. (IntermediaryAgentAndDebtorAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgentAndDebtorAgentRule", "NotificationItem10: If IntermediaryAgent is present then DebtorAgent must be present. (IntermediaryAgentAndDebtorAgentRule).", property, expected);
+            if (x?.IntermediaryAgent is not null)
+            {
+                if (!(x?.DebtorAgent is not null))
+                    Fail("DebtorAgent", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

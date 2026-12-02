@@ -20,32 +20,58 @@ public partial class SecurityIdentification14Validator : AbstractValidator<ISecu
 
         // ── DescriptionPresenceRule ── if Description is absent: ISIN is present or OtherIdentification[*] is present
         // If Description is not present then either ISIN or at least one occurrence of OtherIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.Description is not null)) || ((x?.ISIN is not null) || (((x?.OtherIdentification ?? []).All(i1 => i1 is not null)) && ((x?.OtherIdentification?.Any() ?? false)))))
-            .WithName("DescriptionPresenceRule")
-            .WithMessage("SecurityIdentification14: If Description is not present then either ISIN or at least one occurrence of OtherIdentification must be present. (DescriptionPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DescriptionPresenceRule", "SecurityIdentification14: If Description is not present then either ISIN or at least one occurrence of OtherIdentification must be present. (DescriptionPresenceRule).", property, expected);
+            if (!(x?.Description is not null))
+            {
+                if (!((x?.ISIN is not null) || (((x?.OtherIdentification ?? []).All(i1 => i1 is not null)) && ((x?.OtherIdentification?.Any() ?? false)))))
+                    Fail("ISIN", "one of these must hold: ISIN is present or OtherIdentification[*] is present");
+            }
+        });
 
         // ── OtherIdentificationPresenceRule ── if OtherIdentification[*] is absent: ISIN is present or Description is present
         // If OtherIdentification is not present then either ISIN or Description must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.OtherIdentification ?? []).All(i1 => !(i1 is not null))) || ((x?.ISIN is not null) || (x?.Description is not null)))
-            .WithName("OtherIdentificationPresenceRule")
-            .WithMessage("SecurityIdentification14: If OtherIdentification is not present then either ISIN or Description must be present. (OtherIdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OtherIdentificationPresenceRule", "SecurityIdentification14: If OtherIdentification is not present then either ISIN or Description must be present. (OtherIdentificationPresenceRule).", property, expected);
+            if ((x?.OtherIdentification ?? []).All(i1 => !(i1 is not null)))
+            {
+                if (!((x?.ISIN is not null) || (x?.Description is not null)))
+                    Fail("ISIN", "one of these must hold: ISIN is present or Description is present");
+            }
+        });
 
         // ── ISINPresenceRule ── if ISIN is absent: OtherIdentification[*] is present or Description is present
         // If ISIN is not present then either Description or at least one occurrence of OtherIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.ISIN is not null)) || ((((x?.OtherIdentification ?? []).All(i1 => i1 is not null)) && ((x?.OtherIdentification?.Any() ?? false))) || (x?.Description is not null)))
-            .WithName("ISINPresenceRule")
-            .WithMessage("SecurityIdentification14: If ISIN is not present then either Description or at least one occurrence of OtherIdentification must be present. (ISINPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ISINPresenceRule", "SecurityIdentification14: If ISIN is not present then either Description or at least one occurrence of OtherIdentification must be present. (ISINPresenceRule).", property, expected);
+            if (!(x?.ISIN is not null))
+            {
+                if (!((((x?.OtherIdentification ?? []).All(i1 => i1 is not null)) && ((x?.OtherIdentification?.Any() ?? false))) || (x?.Description is not null)))
+                    Fail("OtherIdentification[*]", "one of these must hold: OtherIdentification[*] is present or Description is present");
+            }
+        });
 
         // ── DescriptionUsageRule ── if Description is present: ISIN is absent and OtherIdentification is absent
         // Description must be used alone as the last resort.
         // (the rule is read from the prose (translations/DescriptionUsageRule.89f8a196.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Description is not null) || ((!(x?.ISIN is not null)) && ((x?.OtherIdentification ?? []).All(i1 => !(i1 is not null)))))
-            .WithName("DescriptionUsageRule")
-            .WithMessage("SecurityIdentification14: Description must be used alone as the last resort. (DescriptionUsageRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DescriptionUsageRule", "SecurityIdentification14: Description must be used alone as the last resort. (DescriptionUsageRule).", property, expected);
+            if (x?.Description is not null)
+            {
+                if (!(!(x?.ISIN is not null)))
+                    Fail("ISIN", "must not be present");
+                if (!((x?.OtherIdentification ?? []).All(i1 => !(i1 is not null))))
+                    Fail("OtherIdentification", "must not be present");
+            }
+        });
 
         // ISINGuideline: a guideline of the specification, not a rule to check:
         //   When a ISIN code exist. It is strongly recommended that the ISIN be used.

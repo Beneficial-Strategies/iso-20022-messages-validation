@@ -17,10 +17,16 @@ public partial class PriceType1Validator : AbstractValidator<IPriceType1>
         // ── OtherCodeRule ── if Structured equals OTHR: AdditionalInformation is present
         // If Structured is OTHR, then AdditionalInformation is mandatory.
         // (the rule is read from the prose (translations/OtherCodeRule.8677fa95.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Structured == TypeOfPrice7Code.Other) || (x?.AdditionalInformation is not null))
-            .WithName("OtherCodeRule")
-            .WithMessage("PriceType1: If Structured is OTHR, then AdditionalInformation is mandatory. (OtherCodeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OtherCodeRule", "PriceType1: If Structured is OTHR, then AdditionalInformation is mandatory. (OtherCodeRule).", property, expected);
+            if (x?.Structured == TypeOfPrice7Code.Other)
+            {
+                if (!(x?.AdditionalInformation is not null))
+                    Fail("AdditionalInformation", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

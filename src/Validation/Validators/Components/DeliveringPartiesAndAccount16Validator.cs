@@ -24,17 +24,29 @@ public partial class DeliveringPartiesAndAccount16Validator : AbstractValidator<
 
         // ── DeliverersCustodianRule ── if DeliverersIntermediary1Details is present: DeliverersCustodianDetails is present
         // If DeliverersIntermediary1Details is present, then DeliverersCustodianDetails must be present. If DeliverersIntermediary1Details is not present then DeliverersCustodianDetails is optional.
-        RuleFor(x => x)
-            .Must(x => !(x?.DeliverersIntermediary1Details is not null) || (x?.DeliverersCustodianDetails is not null))
-            .WithName("DeliverersCustodianRule")
-            .WithMessage("DeliveringPartiesAndAccount16: If DeliverersIntermediary1Details is present, then DeliverersCustodianDetails must be present. If DeliverersIntermediary1Details is not present then DeliverersCustodianDetails is optional. (DeliverersCustodianRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliverersCustodianRule", "DeliveringPartiesAndAccount16: If DeliverersIntermediary1Details is present, then DeliverersCustodianDetails must be present. If DeliverersIntermediary1Details is not present then DeliverersCustodianDetails is optional. (DeliverersCustodianRule).", property, expected);
+            if (x?.DeliverersIntermediary1Details is not null)
+            {
+                if (!(x?.DeliverersCustodianDetails is not null))
+                    Fail("DeliverersCustodianDetails", "must be present");
+            }
+        });
 
         // ── DeliverersIntermediary1DetailsRule ── if DeliverersIntermediary2Details is present: DeliverersIntermediary1Details is present
         // If DeliverersIntermediary2Details is present, then DeliverersIntermediary1Details must be present. If DeliverersIntermediary2Details is not present then DeliverersIntermediary1Details is optional.
-        RuleFor(x => x)
-            .Must(x => !(x?.DeliverersIntermediary2Details is not null) || (x?.DeliverersIntermediary1Details is not null))
-            .WithName("DeliverersIntermediary1DetailsRule")
-            .WithMessage("DeliveringPartiesAndAccount16: If DeliverersIntermediary2Details is present, then DeliverersIntermediary1Details must be present. If DeliverersIntermediary2Details is not present then DeliverersIntermediary1Details is optional. (DeliverersIntermediary1DetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliverersIntermediary1DetailsRule", "DeliveringPartiesAndAccount16: If DeliverersIntermediary2Details is present, then DeliverersIntermediary1Details must be present. If DeliverersIntermediary2Details is not present then DeliverersIntermediary1Details is optional. (DeliverersIntermediary1DetailsRule).", property, expected);
+            if (x?.DeliverersIntermediary2Details is not null)
+            {
+                if (!(x?.DeliverersIntermediary1Details is not null))
+                    Fail("DeliverersIntermediary1Details", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

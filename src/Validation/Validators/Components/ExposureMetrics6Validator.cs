@@ -20,10 +20,13 @@ public partial class ExposureMetrics6Validator : AbstractValidator<IExposureMetr
 
         // ── OneElementPresentRule ── PostedMarginOrCollateral is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => x?.PostedMarginOrCollateral is not null)
-            .WithName("OneElementPresentRule")
-            .WithMessage("ExposureMetrics6: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "ExposureMetrics6: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!(x?.PostedMarginOrCollateral is not null))
+                Fail("PostedMarginOrCollateral", "must be present");
+        });
 
         AddHandWrittenRules();
     }

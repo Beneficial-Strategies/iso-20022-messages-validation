@@ -21,10 +21,16 @@ public partial class CollateralStatusReason1Validator : AbstractValidator<IColla
         // ── StatusReasonRule ── if Status equals REJT: Reason is present
         // If Status equals 'Rejected' then Reason must be present.
         // (the rule is read from the prose (translations/StatusReasonRule.6c68b322.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Status == Status6Code.Rejected) || ((x?.Reason?.Any() ?? false)))
-            .WithName("StatusReasonRule")
-            .WithMessage("CollateralStatusReason1: If Status equals 'Rejected' then Reason must be present. (StatusReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusReasonRule", "CollateralStatusReason1: If Status equals 'Rejected' then Reason must be present. (StatusReasonRule).", property, expected);
+            if (x?.Status == Status6Code.Rejected)
+            {
+                if (!((x?.Reason?.Any() ?? false)))
+                    Fail("Reason", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -23,10 +23,16 @@ public partial class InvestigationRequestAction1Validator : AbstractValidator<II
 
         // ── ObjectionActionReasonRule ── if Action.Code is in ValidationRuleRequestObjection1Code and Action is present and Action.Code is present: ActionReason is present
         // If Action/Code is equal to RQOB for Request Objection, ActionReason must be present.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.InList((x?.Action as BeneficialStrategies.Iso20022.Choices.InvestigationRequestAction1Choice.ICode)?.Value, CodeLists.ValidationRuleRequestObjection1Code)) && (x?.Action is not null) && ((x?.Action as BeneficialStrategies.Iso20022.Choices.InvestigationRequestAction1Choice.ICode) is not null)) || (x?.ActionReason is not null))
-            .WithName("ObjectionActionReasonRule")
-            .WithMessage("InvestigationRequestAction1: If Action/Code is equal to RQOB for Request Objection, ActionReason must be present. (ObjectionActionReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ObjectionActionReasonRule", "InvestigationRequestAction1: If Action/Code is equal to RQOB for Request Objection, ActionReason must be present. (ObjectionActionReasonRule).", property, expected);
+            if ((RuleOps.InList((x?.Action as BeneficialStrategies.Iso20022.Choices.InvestigationRequestAction1Choice.ICode)?.Value, CodeLists.ValidationRuleRequestObjection1Code)) && (x?.Action is not null) && ((x?.Action as BeneficialStrategies.Iso20022.Choices.InvestigationRequestAction1Choice.ICode) is not null))
+            {
+                if (!(x?.ActionReason is not null))
+                    Fail("ActionReason", "must be present");
+            }
+        });
 
         // ObjectionActionRule: a known issue (docs/KnownRuleChallenges.md), not checked: depends on whether the requestor has already received a response, a fact of the exchange between the parties and not of the message
         //   External code RQOB for Request Objection can only be populated in Action/Code when Requestor has already received a response from the Responder.

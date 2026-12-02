@@ -29,17 +29,29 @@ public partial class SubAccountIdentification56Validator : AbstractValidator<ISu
 
         // ── ActivityAndBalanceForSubAccount1Rule ── if ActivityIndicator equals true: BalanceForSubAccount[1] is present
         // If the ActivityIndicator is TRUE (Yes), then at least one occurrence of BalanceForSubAccount must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ActivityIndicator, "true")) || (x?.BalanceForSubAccount?.Skip(0).FirstOrDefault() is not null))
-            .WithName("ActivityAndBalanceForSubAccount1Rule")
-            .WithMessage("SubAccountIdentification56: If the ActivityIndicator is TRUE (Yes), then at least one occurrence of BalanceForSubAccount must be present. (ActivityAndBalanceForSubAccount1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityAndBalanceForSubAccount1Rule", "SubAccountIdentification56: If the ActivityIndicator is TRUE (Yes), then at least one occurrence of BalanceForSubAccount must be present. (ActivityAndBalanceForSubAccount1Rule).", property, expected);
+            if (RuleOps.IsText(x?.ActivityIndicator, "true"))
+            {
+                if (!(x?.BalanceForSubAccount?.Skip(0).FirstOrDefault() is not null))
+                    Fail("BalanceForSubAccount[0]", "must be present");
+            }
+        });
 
         // ── ActivityAndBalanceForSubAccount2Rule ── if ActivityIndicator equals false: BalanceForSubAccount[*] is absent
         // If the ActivityIndicator is FALSE (No), then BalanceForSubAccount must not be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ActivityIndicator, "false")) || ((x?.BalanceForSubAccount ?? []).All(i1 => !(i1 is not null))))
-            .WithName("ActivityAndBalanceForSubAccount2Rule")
-            .WithMessage("SubAccountIdentification56: If the ActivityIndicator is FALSE (No), then BalanceForSubAccount must not be present. (ActivityAndBalanceForSubAccount2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityAndBalanceForSubAccount2Rule", "SubAccountIdentification56: If the ActivityIndicator is FALSE (No), then BalanceForSubAccount must not be present. (ActivityAndBalanceForSubAccount2Rule).", property, expected);
+            if (RuleOps.IsText(x?.ActivityIndicator, "false"))
+            {
+                if (!((x?.BalanceForSubAccount ?? []).All(i1 => !(i1 is not null))))
+                    Fail("BalanceForSubAccount[*]", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

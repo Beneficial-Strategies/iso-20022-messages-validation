@@ -25,24 +25,52 @@ public partial class Transactions11Validator : AbstractValidator<ITransactions11
 
         // ── PaymentInstructionStatusRule ── if PaymentCommonInformation.CommonStatus[1] is present: TransactionReport[*].TransactionOrError.Transaction.Payment.Status[1] is absent
         // If PaymentCommonInformation/PaymentInstructionStatus is present, then TransactionReport/Transaction/Payment/InstructionStatus/PaymentInstructionStatus is not allowed. If PaymentCommonInformation/PaymentInstructionStatus is not present, then TransactionReport/Transaction/Payment/InstructionStatus/PaymentInstructionStatus is optional.
-        RuleFor(x => x)
-            .Must(x => !(x?.PaymentCommonInformation?.CommonStatus?.Skip(0).FirstOrDefault() is not null) || ((x?.TransactionReport ?? []).All(i1 => !((i1?.TransactionOrError as BeneficialStrategies.Iso20022.Choices.TransactionOrError6Choice.ITransaction)?.Value?.Payment?.Status?.Skip(0).FirstOrDefault() is not null))))
-            .WithName("PaymentInstructionStatusRule")
-            .WithMessage("Transactions11: If PaymentCommonInformation/PaymentInstructionStatus is present, then TransactionReport/Transaction/Payment/InstructionStatus/PaymentInstructionStatus is not allowed. If PaymentCommonInformation/PaymentInstructionStatus is not present, then TransactionReport/Transaction/Payment/InstructionStatus/PaymentInstructionStatus is optional. (PaymentInstructionStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentInstructionStatusRule", "Transactions11: If PaymentCommonInformation/PaymentInstructionStatus is present, then TransactionReport/Transaction/Payment/InstructionStatus/PaymentInstructionStatus is not allowed. If PaymentCommonInformation/PaymentInstructionStatus is not present, then TransactionReport/Transaction/Payment/InstructionStatus/PaymentInstructionStatus is optional. (PaymentInstructionStatusRule).", property, expected);
+            if (x?.PaymentCommonInformation?.CommonStatus?.Skip(0).FirstOrDefault() is not null)
+            {
+                if (!((x?.TransactionReport ?? []).All(i2 => !((i2?.TransactionOrError as BeneficialStrategies.Iso20022.Choices.TransactionOrError6Choice.ITransaction)?.Value?.Payment?.Status?.Skip(0).FirstOrDefault() is not null))))
+                    Fail("TransactionReport[*].TransactionOrError.Transaction.Payment.Status[0]", "must not be present");
+            }
+        });
 
         // ── TransferValueDateRule ── if PaymentCommonInformation.RequestedExecutionDate is present: TransactionReport[*].TransactionOrError.Transaction.Payment.RequestedExecutionDate is absent
         // If PaymentCommonInformation/RequestedExecutionDate is present, then TransactionReport/Transaction/Payment/RequestedExecutionDate is not allowed. If PaymentCommonInformation/RequestedExecutionDate is not present, then TransactionReport/Transaction/Payment/RequestedExecutionDate is optional.
-        RuleFor(x => x)
-            .Must(x => !(x?.PaymentCommonInformation?.RequestedExecutionDate is not null) || ((x?.TransactionReport ?? []).All(i1 => !((i1?.TransactionOrError as BeneficialStrategies.Iso20022.Choices.TransactionOrError6Choice.ITransaction)?.Value?.Payment?.RequestedExecutionDate is not null))))
-            .WithName("TransferValueDateRule")
-            .WithMessage("Transactions11: If PaymentCommonInformation/RequestedExecutionDate is present, then TransactionReport/Transaction/Payment/RequestedExecutionDate is not allowed. If PaymentCommonInformation/RequestedExecutionDate is not present, then TransactionReport/Transaction/Payment/RequestedExecutionDate is optional. (TransferValueDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransferValueDateRule", "Transactions11: If PaymentCommonInformation/RequestedExecutionDate is present, then TransactionReport/Transaction/Payment/RequestedExecutionDate is not allowed. If PaymentCommonInformation/RequestedExecutionDate is not present, then TransactionReport/Transaction/Payment/RequestedExecutionDate is optional. (TransferValueDateRule).", property, expected);
+            if (x?.PaymentCommonInformation?.RequestedExecutionDate is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionReport ?? [])
+                {
+                    if (!(!((i1?.TransactionOrError as BeneficialStrategies.Iso20022.Choices.TransactionOrError6Choice.ITransaction)?.Value?.Payment?.RequestedExecutionDate is not null)))
+                        Fail("TransactionReport[" + r2 + "].TransactionOrError.Transaction.Payment.RequestedExecutionDate", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── CreditDebitIndicator1Rule ── if PaymentCommonInformation.CreditDebitIndicator is present: TransactionReport[*].TransactionOrError.Transaction.CreditDebitIndicator is absent
         // If PaymentCommonInformation/CreditDebitIndicator is present, then TransactionReport/Transaction/CreditDebitIndicator is not allowed. If PaymentCommonInformation/CreditDebitIndicator is not present, then TransactionReport/Transaction/CreditDebitIndicator is optional.
-        RuleFor(x => x)
-            .Must(x => !(x?.PaymentCommonInformation?.CreditDebitIndicator is not null) || ((x?.TransactionReport ?? []).All(i1 => !((i1?.TransactionOrError as BeneficialStrategies.Iso20022.Choices.TransactionOrError6Choice.ITransaction)?.Value?.CreditDebitIndicator is not null))))
-            .WithName("CreditDebitIndicator1Rule")
-            .WithMessage("Transactions11: If PaymentCommonInformation/CreditDebitIndicator is present, then TransactionReport/Transaction/CreditDebitIndicator is not allowed. If PaymentCommonInformation/CreditDebitIndicator is not present, then TransactionReport/Transaction/CreditDebitIndicator is optional. (CreditDebitIndicator1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CreditDebitIndicator1Rule", "Transactions11: If PaymentCommonInformation/CreditDebitIndicator is present, then TransactionReport/Transaction/CreditDebitIndicator is not allowed. If PaymentCommonInformation/CreditDebitIndicator is not present, then TransactionReport/Transaction/CreditDebitIndicator is optional. (CreditDebitIndicator1Rule).", property, expected);
+            if (x?.PaymentCommonInformation?.CreditDebitIndicator is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionReport ?? [])
+                {
+                    if (!(!((i1?.TransactionOrError as BeneficialStrategies.Iso20022.Choices.TransactionOrError6Choice.ITransaction)?.Value?.CreditDebitIndicator is not null)))
+                        Fail("TransactionReport[" + r2 + "].TransactionOrError.Transaction.CreditDebitIndicator", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

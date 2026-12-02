@@ -16,10 +16,13 @@ public partial class CorporateSectorCriteria6Validator : AbstractValidator<ICorp
     {
         // ── OneElementPresentRule ── FinancialInstitutionSector[*] is present or NonFinancialInstitutionSector[*] is present or NotReported is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (((x?.FinancialInstitutionSector ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.FinancialInstitutionSector?.Any() ?? false))) || (((x?.NonFinancialInstitutionSector ?? []).All(i2 => RuleOps.Has(i2))) && ((x?.NonFinancialInstitutionSector?.Any() ?? false))) || (x?.NotReported is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("CorporateSectorCriteria6: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "CorporateSectorCriteria6: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((((x?.FinancialInstitutionSector ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.FinancialInstitutionSector?.Any() ?? false))) || (((x?.NonFinancialInstitutionSector ?? []).All(i2 => RuleOps.Has(i2))) && ((x?.NonFinancialInstitutionSector?.Any() ?? false))) || (x?.NotReported is not null)))
+                Fail("FinancialInstitutionSector[*]", "one of these must hold: FinancialInstitutionSector[*] is present or NonFinancialInstitutionSector[*] is present or NotReported is present");
+        });
 
         AddHandWrittenRules();
     }

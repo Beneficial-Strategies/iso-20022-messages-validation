@@ -54,27 +54,45 @@ public partial class TransactionDetails26Validator : AbstractValidator<ITransact
 
         // ── PostingAmountRule ── if Payment equals AgainstPaymentSettlement: PostingAmount is present
         // If the instruction is against payment, PostingAmount must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement) || (x?.PostingAmount is not null))
-            .WithName("PostingAmountRule")
-            .WithMessage("TransactionDetails26: If the instruction is against payment, PostingAmount must be present. (PostingAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PostingAmountRule", "TransactionDetails26: If the instruction is against payment, PostingAmount must be present. (PostingAmountRule).", property, expected);
+            if (x?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
+            {
+                if (!(x?.PostingAmount is not null))
+                    Fail("PostingAmount", "must be present");
+            }
+        });
 
         // LateDeliveryDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: Depends on the meaning of the transaction (a pool trade resulting from an original TBA), which is not in the message data; the closing sentence (a date after the settlement date) is a description of the element, not a condition of the rule
         //   If LateDeliveryDate is used, then the transaction must be a pool trades that result from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late.
 
         // ── ReceivingParty1Rule ── if SecuritiesMovementType equals Delivery: ReceivingSettlementParties.Party1 is present
         // If the instruction is a delivery, then ReceivingParty 1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) || (x?.ReceivingSettlementParties?.Party1 is not null))
-            .WithName("ReceivingParty1Rule")
-            .WithMessage("TransactionDetails26: If the instruction is a delivery, then ReceivingParty 1 must be present. (ReceivingParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceivingParty1Rule", "TransactionDetails26: If the instruction is a delivery, then ReceivingParty 1 must be present. (ReceivingParty1Rule).", property, expected);
+            if (x?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery)
+            {
+                if (!(x?.ReceivingSettlementParties?.Party1 is not null))
+                    Fail("ReceivingSettlementParties.Party1", "must be present");
+            }
+        });
 
         // ── DeliveringParty1Rule ── if SecuritiesMovementType equals Receive: DeliveringSettlementParties.Party1 is present
         // If the instruction is a receive, then DeliveringParty1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) || (x?.DeliveringSettlementParties?.Party1 is not null))
-            .WithName("DeliveringParty1Rule")
-            .WithMessage("TransactionDetails26: If the instruction is a receive, then DeliveringParty1 must be present. (DeliveringParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliveringParty1Rule", "TransactionDetails26: If the instruction is a receive, then DeliveringParty1 must be present. (DeliveringParty1Rule).", property, expected);
+            if (x?.SecuritiesMovementType == ReceiveDelivery1Code.Receive)
+            {
+                if (!(x?.DeliveringSettlementParties?.Party1 is not null))
+                    Fail("DeliveringSettlementParties.Party1", "must be present");
+            }
+        });
 
         // CoexistenceQuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.

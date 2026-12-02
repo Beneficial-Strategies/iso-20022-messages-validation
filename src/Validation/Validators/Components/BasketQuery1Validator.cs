@@ -16,10 +16,13 @@ public partial class BasketQuery1Validator : AbstractValidator<IBasketQuery1>
     {
         // ── OneElementPresentRule ── Structurer is present or Identifier is present or ISIN is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Structurer is not null) || (x?.Identifier is not null) || (x?.ISIN is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("BasketQuery1: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "BasketQuery1: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Structurer is not null) || (x?.Identifier is not null) || (x?.ISIN is not null)))
+                Fail("Structurer", "one of these must hold: Structurer is present or Identifier is present or ISIN is present");
+        });
 
         AddHandWrittenRules();
     }

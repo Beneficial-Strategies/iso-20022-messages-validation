@@ -22,10 +22,13 @@ public partial class TradeAdditionalQueryCriteria7Validator : AbstractValidator<
 
         // ── OneElementPresentRule ── ActionType[*] is present or ExecutionVenue is present or NatureOfCounterparty[*] is present or CorporateSector[*] is present
         // At least one of the 4 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (((x?.ActionType ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.ActionType?.Any() ?? false))) || (x?.ExecutionVenue is not null) || (((x?.NatureOfCounterparty ?? []).All(i2 => RuleOps.Has(i2))) && ((x?.NatureOfCounterparty?.Any() ?? false))) || (((x?.CorporateSector ?? []).All(i3 => i3 is not null)) && ((x?.CorporateSector?.Any() ?? false))))
-            .WithName("OneElementPresentRule")
-            .WithMessage("TradeAdditionalQueryCriteria7: At least one of the 4 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "TradeAdditionalQueryCriteria7: At least one of the 4 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((((x?.ActionType ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.ActionType?.Any() ?? false))) || (x?.ExecutionVenue is not null) || (((x?.NatureOfCounterparty ?? []).All(i2 => RuleOps.Has(i2))) && ((x?.NatureOfCounterparty?.Any() ?? false))) || (((x?.CorporateSector ?? []).All(i3 => i3 is not null)) && ((x?.CorporateSector?.Any() ?? false)))))
+                Fail("ActionType[*]", "one of these must hold: ActionType[*] is present or ExecutionVenue is present or NatureOfCounterparty[*] is present or CorporateSector[*] is present");
+        });
 
         AddHandWrittenRules();
     }

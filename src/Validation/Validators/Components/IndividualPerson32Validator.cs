@@ -23,10 +23,13 @@ public partial class IndividualPerson32Validator : AbstractValidator<IIndividual
         // ── PersonElementRule ── Name is present or BirthDate is present or CountryAndResidentialStatus is present or OtherIdentification is present
         // One of the elements (Name, BirthDate, CountryAndResidentialStatus, OtherIdentification) must be present.
         // (the rule is read from the prose (translations/PersonElementRule.0adfcffc.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Name is not null) || (x?.BirthDate is not null) || (x?.CountryAndResidentialStatus is not null) || ((x?.OtherIdentification?.Any() ?? false)))
-            .WithName("PersonElementRule")
-            .WithMessage("IndividualPerson32: One of the elements (Name, BirthDate, CountryAndResidentialStatus, OtherIdentification) must be present. (PersonElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PersonElementRule", "IndividualPerson32: One of the elements (Name, BirthDate, CountryAndResidentialStatus, OtherIdentification) must be present. (PersonElementRule).", property, expected);
+            if (!((x?.Name is not null) || (x?.BirthDate is not null) || (x?.CountryAndResidentialStatus is not null) || ((x?.OtherIdentification?.Any() ?? false))))
+                Fail("Name", "one of these must hold: Name is present or BirthDate is present or CountryAndResidentialStatus is present or OtherIdentification is present");
+        });
 
         AddHandWrittenRules();
     }

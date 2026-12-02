@@ -47,7 +47,7 @@ public class OriginalGroupHeader22ValidatorTests
     public void StatusOtherThanRejectedOrPending_WithAdditionalInformation_BreaksStatusReasonInformationRule(ExternalPaymentGroupStatus1Code status)
     {
         var result = _sut.TestValidate(WithStatusAndInformation(status));
-        Assert.Contains(result.Errors, e => e.ErrorMessage.EndsWith("(StatusReasonInformationRule)."));
+        Assert.Contains(result.Errors, e => e.ErrorCode == "StatusReasonInformationRule");
     }
 
     [Theory]
@@ -56,6 +56,6 @@ public class OriginalGroupHeader22ValidatorTests
     public void StatusRejectedOrPending_WithAdditionalInformation_KeepsStatusReasonInformationRule(ExternalPaymentGroupStatus1Code status)
     {
         var result = _sut.TestValidate(WithStatusAndInformation(status));
-        Assert.DoesNotContain(result.Errors, e => e.ErrorMessage.EndsWith("(StatusReasonInformationRule)."));
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "StatusReasonInformationRule");
     }
 }

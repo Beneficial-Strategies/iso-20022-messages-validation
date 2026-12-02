@@ -60,10 +60,13 @@ public partial class TradeLeg9Validator : AbstractValidator<ITradeLeg9>
 
         // ── DepositoryOrPlaceOfListingPresenceRule ── PlaceOfListing is present or SettlementDetails.Depository is present
         // Depository or PlaceOfListing must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.PlaceOfListing is not null) || (x?.SettlementDetails?.Depository is not null))
-            .WithName("DepositoryOrPlaceOfListingPresenceRule")
-            .WithMessage("TradeLeg9: Depository or PlaceOfListing must be present. (DepositoryOrPlaceOfListingPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DepositoryOrPlaceOfListingPresenceRule", "TradeLeg9: Depository or PlaceOfListing must be present. (DepositoryOrPlaceOfListingPresenceRule).", property, expected);
+            if (!((x?.PlaceOfListing is not null) || (x?.SettlementDetails?.Depository is not null)))
+                Fail("PlaceOfListing", "one of these must hold: PlaceOfListing is present or SettlementDetails.Depository is present");
+        });
 
         AddHandWrittenRules();
     }

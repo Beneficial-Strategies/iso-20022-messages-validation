@@ -21,24 +21,39 @@ public partial class AccountAndBalance54Validator : AbstractValidator<IAccountAn
 
         // ── SafekeepingAccountOrBlockChainAddress1Rule ── SafekeepingAccount is present or BlockChainAddressOrWallet is present
         // Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.
-        RuleFor(x => x)
-            .Must(x => (x?.SafekeepingAccount is not null) || (x?.BlockChainAddressOrWallet is not null))
-            .WithName("SafekeepingAccountOrBlockChainAddress1Rule")
-            .WithMessage("AccountAndBalance54: Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both. (SafekeepingAccountOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress1Rule", "AccountAndBalance54: Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both. (SafekeepingAccountOrBlockChainAddress1Rule).", property, expected);
+            if (!((x?.SafekeepingAccount is not null) || (x?.BlockChainAddressOrWallet is not null)))
+                Fail("SafekeepingAccount", "one of these must hold: SafekeepingAccount is present or BlockChainAddressOrWallet is present");
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: SafekeepingAccount is absent
         // If BlockChainAddressOrWallet is present then SafekeepingAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.SafekeepingAccount is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress2Rule")
-            .WithMessage("AccountAndBalance54: If BlockChainAddressOrWallet is present then SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress2Rule", "AccountAndBalance54: If BlockChainAddressOrWallet is present then SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.SafekeepingAccount is not null)))
+                    Fail("SafekeepingAccount", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress3Rule ── if SafekeepingAccount is present: BlockChainAddressOrWallet is absent
         // If SafekeepingAccount is present, then BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.SafekeepingAccount is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress3Rule")
-            .WithMessage("AccountAndBalance54: If SafekeepingAccount is present, then BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress3Rule", "AccountAndBalance54: If SafekeepingAccount is present, then BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress3Rule).", property, expected);
+            if (x?.SafekeepingAccount is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

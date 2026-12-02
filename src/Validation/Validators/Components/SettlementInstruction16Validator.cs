@@ -24,17 +24,29 @@ public partial class SettlementInstruction16Validator : AbstractValidator<ISettl
 
         // ── InstructingReimbursementAgentAccountRule ── if InstructingReimbursementAgent is absent: InstructingReimbursementAgentAccount is absent
         // If InstructingReimbursementAgentAcount is present, then InstructingReimbursementAgent must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.InstructingReimbursementAgent is not null)) || (!(x?.InstructingReimbursementAgentAccount is not null)))
-            .WithName("InstructingReimbursementAgentAccountRule")
-            .WithMessage("SettlementInstruction16: If InstructingReimbursementAgentAcount is present, then InstructingReimbursementAgent must be present. (InstructingReimbursementAgentAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructingReimbursementAgentAccountRule", "SettlementInstruction16: If InstructingReimbursementAgentAcount is present, then InstructingReimbursementAgent must be present. (InstructingReimbursementAgentAccountRule).", property, expected);
+            if (!(x?.InstructingReimbursementAgent is not null))
+            {
+                if (!(!(x?.InstructingReimbursementAgentAccount is not null)))
+                    Fail("InstructingReimbursementAgentAccount", "must not be present");
+            }
+        });
 
         // ── InstructedReimbursementAgentAccountRule ── if InstructedReimbursementAgent is absent: InstructedReimbursementAgentAccount is absent
         // If InstructedReimbursementAgentAccount is present, then InstructedReimbursementAgent must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.InstructedReimbursementAgent is not null)) || (!(x?.InstructedReimbursementAgentAccount is not null)))
-            .WithName("InstructedReimbursementAgentAccountRule")
-            .WithMessage("SettlementInstruction16: If InstructedReimbursementAgentAccount is present, then InstructedReimbursementAgent must be present. (InstructedReimbursementAgentAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedReimbursementAgentAccountRule", "SettlementInstruction16: If InstructedReimbursementAgentAccount is present, then InstructedReimbursementAgent must be present. (InstructedReimbursementAgentAccountRule).", property, expected);
+            if (!(x?.InstructedReimbursementAgent is not null))
+            {
+                if (!(!(x?.InstructedReimbursementAgentAccount is not null)))
+                    Fail("InstructedReimbursementAgentAccount", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -17,10 +17,13 @@ public partial class ReconciliationFlag2Validator : AbstractValidator<IReconcili
         // ── OneElementPresentRule ── ReportType is present or BothCounterpartiesReporting is present or PairedStatus is present or LoanReconciliationStatus is present or CollateralReconciliationStatus is present or ModificationStatus is present
         // Following Must be True /ReportType Must be present Or /BothCounterpartiesReporting Must be present Or /PairedStatus Must be present Or /LoanReconciliationStatus Must be present Or /CollateralReconciliationStatus Must be present Or /ModificationStatus Must be present
         // (the rule is read from the prose (translations/OneElementPresentRule.f41ff7e3.json))
-        RuleFor(x => x)
-            .Must(x => (x?.ReportType is not null) || (x?.BothCounterpartiesReporting is not null) || (x?.PairedStatus is not null) || (x?.LoanReconciliationStatus is not null) || (x?.CollateralReconciliationStatus is not null) || (x?.ModificationStatus is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("ReconciliationFlag2: Following Must be True /ReportType Must be present Or /BothCounterpartiesReporting Must be present Or /PairedStatus Must be present Or /LoanReconciliationStatus Must be present Or /CollateralReconciliationStatus Must be present Or /ModificationStatus Must be present (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "ReconciliationFlag2: Following Must be True /ReportType Must be present Or /BothCounterpartiesReporting Must be present Or /PairedStatus Must be present Or /LoanReconciliationStatus Must be present Or /CollateralReconciliationStatus Must be present Or /ModificationStatus Must be present (OneElementPresentRule).", property, expected);
+            if (!((x?.ReportType is not null) || (x?.BothCounterpartiesReporting is not null) || (x?.PairedStatus is not null) || (x?.LoanReconciliationStatus is not null) || (x?.CollateralReconciliationStatus is not null) || (x?.ModificationStatus is not null)))
+                Fail("ReportType", "one of these must hold: ReportType is present or BothCounterpartiesReporting is present or PairedStatus is present or LoanReconciliationStatus is present or CollateralReconciliationStatus is present or ModificationStatus is present");
+        });
 
         AddHandWrittenRules();
     }

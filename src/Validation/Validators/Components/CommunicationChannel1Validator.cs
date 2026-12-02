@@ -23,10 +23,16 @@ public partial class CommunicationChannel1Validator : AbstractValidator<ICommuni
 
         // ── DeliverToPartyTypeSPECAddressRule ── if DeliverToPartyType.Code is in ValidationRuleSpecifiedAddress1Code: DeliverToAddress is present
         // If DeliverToPartyType is SpecifiedAddress (SPEC), then DeliverToAddress must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.InList((x?.DeliverToPartyType as BeneficialStrategies.Iso20022.Choices.PartyType1Choice.ICode)?.Value, CodeLists.ValidationRuleSpecifiedAddress1Code)) || (x?.DeliverToAddress is not null))
-            .WithName("DeliverToPartyTypeSPECAddressRule")
-            .WithMessage("CommunicationChannel1: If DeliverToPartyType is SpecifiedAddress (SPEC), then DeliverToAddress must be present. (DeliverToPartyTypeSPECAddressRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliverToPartyTypeSPECAddressRule", "CommunicationChannel1: If DeliverToPartyType is SpecifiedAddress (SPEC), then DeliverToAddress must be present. (DeliverToPartyTypeSPECAddressRule).", property, expected);
+            if (RuleOps.InList((x?.DeliverToPartyType as BeneficialStrategies.Iso20022.Choices.PartyType1Choice.ICode)?.Value, CodeLists.ValidationRuleSpecifiedAddress1Code))
+            {
+                if (!(x?.DeliverToAddress is not null))
+                    Fail("DeliverToAddress", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

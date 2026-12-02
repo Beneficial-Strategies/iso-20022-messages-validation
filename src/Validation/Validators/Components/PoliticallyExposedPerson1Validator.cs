@@ -23,10 +23,16 @@ public partial class PoliticallyExposedPerson1Validator : AbstractValidator<IPol
 
         // ── PoliticallyExposedPersonTypeRule ── if PoliticallyExposedPersonType.Code equals NoPoliticalExposure: PoliticallyExposedPersonStatus is absent
         // If PoliticallyExposedPersonType/Code is 'NoPoliticalExposure' (NPEX) then PoliticallyExposedPersonStatus is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.PoliticallyExposedPersonType as BeneficialStrategies.Iso20022.Choices.PoliticalExposureType2Choice.ICode)?.Value == PoliticalExposureType2Code.NoPoliticalExposure) || (!(x?.PoliticallyExposedPersonStatus is not null)))
-            .WithName("PoliticallyExposedPersonTypeRule")
-            .WithMessage("PoliticallyExposedPerson1: If PoliticallyExposedPersonType/Code is 'NoPoliticalExposure' (NPEX) then PoliticallyExposedPersonStatus is not allowed. (PoliticallyExposedPersonTypeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PoliticallyExposedPersonTypeRule", "PoliticallyExposedPerson1: If PoliticallyExposedPersonType/Code is 'NoPoliticalExposure' (NPEX) then PoliticallyExposedPersonStatus is not allowed. (PoliticallyExposedPersonTypeRule).", property, expected);
+            if ((x?.PoliticallyExposedPersonType as BeneficialStrategies.Iso20022.Choices.PoliticalExposureType2Choice.ICode)?.Value == PoliticalExposureType2Code.NoPoliticalExposure)
+            {
+                if (!(!(x?.PoliticallyExposedPersonStatus is not null)))
+                    Fail("PoliticallyExposedPersonStatus", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

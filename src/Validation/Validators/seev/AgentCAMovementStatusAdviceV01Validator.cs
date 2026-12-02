@@ -52,18 +52,30 @@ public partial class AgentCAMovementStatusAdviceV01Validator : AbstractValidator
         // ── MovementStatusDetailsRule ── if AgentCAElectionStatusAdviceIdentification is present or AgentCAGlobalDistributionStatusAdviceIdentification is present or AgentCAMovementInstructionIdentification is present: MovementStatusDetails is present
         // If AgentCAElectionStatusAdviceIdentification, AgentCAGlobalDistributionStatusAdviceIdentification or AgentCAMovementInstructionIdentification is present, then MovementStatusDetails must be present.
         // (the rule is read from the prose (translations/MovementStatusDetailsRule.bb50f018.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.AgentCAElectionStatusAdviceIdentification is not null) || (x?.AgentCAGlobalDistributionStatusAdviceIdentification is not null) || (x?.AgentCAMovementInstructionIdentification is not null)) || (x?.MovementStatusDetails is not null))
-            .WithName("MovementStatusDetailsRule")
-            .WithMessage("AgentCAMovementStatusAdviceV01: If AgentCAElectionStatusAdviceIdentification, AgentCAGlobalDistributionStatusAdviceIdentification or AgentCAMovementInstructionIdentification is present, then MovementStatusDetails must be present. (MovementStatusDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MovementStatusDetailsRule", "AgentCAMovementStatusAdviceV01: If AgentCAElectionStatusAdviceIdentification, AgentCAGlobalDistributionStatusAdviceIdentification or AgentCAMovementInstructionIdentification is present, then MovementStatusDetails must be present. (MovementStatusDetailsRule).", property, expected);
+            if ((x?.AgentCAElectionStatusAdviceIdentification is not null) || (x?.AgentCAGlobalDistributionStatusAdviceIdentification is not null) || (x?.AgentCAMovementInstructionIdentification is not null))
+            {
+                if (!(x?.MovementStatusDetails is not null))
+                    Fail("MovementStatusDetails", "must be present");
+            }
+        });
 
         // ── MovementCancellationStatusDetailsRule ── if AgentCAMovementCancellationRequestIdentification is present: MovementCancellationStatusDetails is present
         // If AgentCAMovementCancellationRequestIdentification is present then MovementCancellationStatusDetails must be present.
         // (the rule is read from the prose (translations/MovementCancellationStatusDetailsRule.ea582a1b.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.AgentCAMovementCancellationRequestIdentification is not null) || (x?.MovementCancellationStatusDetails is not null))
-            .WithName("MovementCancellationStatusDetailsRule")
-            .WithMessage("AgentCAMovementStatusAdviceV01: If AgentCAMovementCancellationRequestIdentification is present then MovementCancellationStatusDetails must be present. (MovementCancellationStatusDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MovementCancellationStatusDetailsRule", "AgentCAMovementStatusAdviceV01: If AgentCAMovementCancellationRequestIdentification is present then MovementCancellationStatusDetails must be present. (MovementCancellationStatusDetailsRule).", property, expected);
+            if (x?.AgentCAMovementCancellationRequestIdentification is not null)
+            {
+                if (!(x?.MovementCancellationStatusDetails is not null))
+                    Fail("MovementCancellationStatusDetails", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

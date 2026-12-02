@@ -33,10 +33,16 @@ public partial class CorporateActionRate15Validator : AbstractValidator<ICorpora
 
         // ── GrossDividendRate1Rule ── if TaxRelatedRate[1] is present and TaxRelatedRate[1].Amount is present: GrossDividendRate[1] is present
         // If one occurrence of TaxeRelatedRate is present then at least one occurrence of GrossDividendRate must be present. (MT564 NVR C6).
-        RuleFor(x => x)
-            .Must(x => !((x?.TaxRelatedRate?.Skip(0).FirstOrDefault() is not null) && (x?.TaxRelatedRate?.Skip(0).FirstOrDefault()?.Amount is not null)) || (x?.GrossDividendRate?.Skip(0).FirstOrDefault() is not null))
-            .WithName("GrossDividendRate1Rule")
-            .WithMessage("CorporateActionRate15: If one occurrence of TaxeRelatedRate is present then at least one occurrence of GrossDividendRate must be present. (MT564 NVR C6). (GrossDividendRate1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GrossDividendRate1Rule", "CorporateActionRate15: If one occurrence of TaxeRelatedRate is present then at least one occurrence of GrossDividendRate must be present. (MT564 NVR C6). (GrossDividendRate1Rule).", property, expected);
+            if ((x?.TaxRelatedRate?.Skip(0).FirstOrDefault() is not null) && (x?.TaxRelatedRate?.Skip(0).FirstOrDefault()?.Amount is not null))
+            {
+                if (!(x?.GrossDividendRate?.Skip(0).FirstOrDefault() is not null))
+                    Fail("GrossDividendRate[0]", "must be present");
+            }
+        });
 
         // ── GrossDividendRate2Rule ── GrossDividendRate[*].RateTypeAndAmountAndRateStatus.RateType.Code are all different
         // If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C9).
@@ -44,7 +50,7 @@ public partial class CorporateActionRate15Validator : AbstractValidator<ICorpora
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var repeat in RuleOps.Repeated((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat5Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType13Choice.ICode) }.FirstOrDefault())))))
-                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate15: If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C9). (GrossDividendRate2Rule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "GrossDividendRate2Rule" });
+                ctx.Report("GrossDividendRate2Rule", "CorporateActionRate15: If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C9). (GrossDividendRate2Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
         // ── TaxRelatedRateRule ── TaxRelatedRate[*].RateType.Code are all different
@@ -53,7 +59,7 @@ public partial class CorporateActionRate15Validator : AbstractValidator<ICorpora
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var repeat in RuleOps.Repeated((x?.TaxRelatedRate ?? []).Select((i3, n) => ("TaxRelatedRate[" + n + "].RateType.Code", (object?)(new object?[] { (i3?.RateType as BeneficialStrategies.Iso20022.Choices.RateType11Choice.ICode) }.FirstOrDefault())))))
-                ctx.AddFailure(new ValidationFailure(repeat.Property, "CorporateActionRate15: If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 564 NVR C9). (TaxRelatedRateRule). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") { ErrorCode = "TaxRelatedRateRule" });
+                ctx.Report("TaxRelatedRateRule", "CorporateActionRate15: If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 564 NVR C9). (TaxRelatedRateRule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
         // GrossDividendRate3Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.

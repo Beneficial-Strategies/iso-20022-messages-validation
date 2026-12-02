@@ -67,17 +67,29 @@ public partial class FinancialInstrument105Validator : AbstractValidator<IFinanc
 
         // ── Conversion1Rule ── if TransferType.Code equals Conversion: Conversion is present
         // If TransferType/Code/CONV (Conversion) is present, then Conversion must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.TransferType as BeneficialStrategies.Iso20022.Choices.TransferType2Choice.ICode)?.Value == TransferType4Code.Conversion) || (x?.Conversion is not null))
-            .WithName("Conversion1Rule")
-            .WithMessage("FinancialInstrument105: If TransferType/Code/CONV (Conversion) is present, then Conversion must be present. (Conversion1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Conversion1Rule", "FinancialInstrument105: If TransferType/Code/CONV (Conversion) is present, then Conversion must be present. (Conversion1Rule).", property, expected);
+            if ((x?.TransferType as BeneficialStrategies.Iso20022.Choices.TransferType2Choice.ICode)?.Value == TransferType4Code.Conversion)
+            {
+                if (!(x?.Conversion is not null))
+                    Fail("Conversion", "must be present");
+            }
+        });
 
         // ── Conversion2Rule ── if TransferType.Code differs from Conversion: Conversion is absent
         // If TransferType/Code/CONV (Conversion) is not present, then Conversion is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.TransferType as BeneficialStrategies.Iso20022.Choices.TransferType2Choice.ICode)?.Value != TransferType4Code.Conversion) || (!(x?.Conversion is not null)))
-            .WithName("Conversion2Rule")
-            .WithMessage("FinancialInstrument105: If TransferType/Code/CONV (Conversion) is not present, then Conversion is not allowed. (Conversion2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Conversion2Rule", "FinancialInstrument105: If TransferType/Code/CONV (Conversion) is not present, then Conversion is not allowed. (Conversion2Rule).", property, expected);
+            if ((x?.TransferType as BeneficialStrategies.Iso20022.Choices.TransferType2Choice.ICode)?.Value != TransferType4Code.Conversion)
+            {
+                if (!(!(x?.Conversion is not null)))
+                    Fail("Conversion", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

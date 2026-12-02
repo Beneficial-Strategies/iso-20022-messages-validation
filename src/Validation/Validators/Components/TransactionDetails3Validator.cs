@@ -44,10 +44,16 @@ public partial class TransactionDetails3Validator : AbstractValidator<ITransacti
         // ── ClientRule ── if Capacity equals AGEN: Client is present
         // If Capacity is Agent (AGEN), then Client must be present.
         // (the rule is read from the prose (translations/ClientRule.326b152c.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Capacity == TradingCapacity3Code.Agent) || (x?.Client is not null))
-            .WithName("ClientRule")
-            .WithMessage("TransactionDetails3: If Capacity is Agent (AGEN), then Client must be present. (ClientRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ClientRule", "TransactionDetails3: If Capacity is Agent (AGEN), then Client must be present. (ClientRule).", property, expected);
+            if (x?.Capacity == TradingCapacity3Code.Agent)
+            {
+                if (!(x?.Client is not null))
+                    Fail("Client", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -29,10 +29,13 @@ public partial class AccountManagementMessageReference3Validator : AbstractValid
         // ── LinkedReferenceOrAccountApplicationIdentificationRule ── LinkedReference is present or AccountApplicationIdentification is present
         // Either LinkedReference or AccountApplicationIdentification must be present.
         // (the rule is read from the prose (translations/LinkedReferenceOrAccountApplicationIdentificationRule.53a53349.json))
-        RuleFor(x => x)
-            .Must(x => (x?.LinkedReference is not null) || (x?.AccountApplicationIdentification is not null))
-            .WithName("LinkedReferenceOrAccountApplicationIdentificationRule")
-            .WithMessage("AccountManagementMessageReference3: Either LinkedReference or AccountApplicationIdentification must be present. (LinkedReferenceOrAccountApplicationIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("LinkedReferenceOrAccountApplicationIdentificationRule", "AccountManagementMessageReference3: Either LinkedReference or AccountApplicationIdentification must be present. (LinkedReferenceOrAccountApplicationIdentificationRule).", property, expected);
+            if (!((x?.LinkedReference is not null) || (x?.AccountApplicationIdentification is not null)))
+                Fail("LinkedReference", "one of these must hold: LinkedReference is present or AccountApplicationIdentification is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -29,10 +29,16 @@ public partial class StandingSettlementInstruction5Validator : AbstractValidator
 
         // ── VendorPresenceRule ── if SettlementStandingInstructionDatabase.Code equals VendorDatabase: Vendor is present
         // If the settlement standing instruction database is a vendor database, then the vendor must be identified.
-        RuleFor(x => x)
-            .Must(x => !((x?.SettlementStandingInstructionDatabase as BeneficialStrategies.Iso20022.Choices.SettlementStandingInstructionDatabase1Choice.ICode)?.Value == SettlementStandingInstructionDatabase1Code.VendorDatabase) || (x?.Vendor is not null))
-            .WithName("VendorPresenceRule")
-            .WithMessage("StandingSettlementInstruction5: If the settlement standing instruction database is a vendor database, then the vendor must be identified. (VendorPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("VendorPresenceRule", "StandingSettlementInstruction5: If the settlement standing instruction database is a vendor database, then the vendor must be identified. (VendorPresenceRule).", property, expected);
+            if ((x?.SettlementStandingInstructionDatabase as BeneficialStrategies.Iso20022.Choices.SettlementStandingInstructionDatabase1Choice.ICode)?.Value == SettlementStandingInstructionDatabase1Code.VendorDatabase)
+            {
+                if (!(x?.Vendor is not null))
+                    Fail("Vendor", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

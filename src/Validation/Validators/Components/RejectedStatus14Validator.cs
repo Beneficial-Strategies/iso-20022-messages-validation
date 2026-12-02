@@ -21,10 +21,13 @@ public partial class RejectedStatus14Validator : AbstractValidator<IRejectedStat
         // ── RejectedElementRule ── Reason is present or AdditionalInformation is present
         // Either Reason or AdditionalInformation must be present. Both may be present.
         // (the rule is read from the prose (translations/RejectedElementRule.3ffab4c0.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Reason is not null) || (x?.AdditionalInformation is not null))
-            .WithName("RejectedElementRule")
-            .WithMessage("RejectedStatus14: Either Reason or AdditionalInformation must be present. Both may be present. (RejectedElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RejectedElementRule", "RejectedStatus14: Either Reason or AdditionalInformation must be present. Both may be present. (RejectedElementRule).", property, expected);
+            if (!((x?.Reason is not null) || (x?.AdditionalInformation is not null)))
+                Fail("Reason", "one of these must hold: Reason is present or AdditionalInformation is present");
+        });
 
         AddHandWrittenRules();
     }

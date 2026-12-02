@@ -41,49 +41,81 @@ public partial class PaymentInstruction37Validator : AbstractValidator<IPaymentI
 
         // ── ChargeBearerRule ── ChargeBearer is absent or DirectDebitTransactionInformation[*].ChargeBearer is absent
         // If ChargeBearer is present, then DirectDebitTransactionInformation/ChargeBearer is not allowed. If DirectDebitTransactionInformation/ChargeBearer is present, then ChargeBearer is not allowed. DirectDebitTransactionInformation/ChargeBearer and ChargeBearer may both be absent.
-        RuleFor(x => x)
-            .Must(x => (!(x?.ChargeBearer is not null)) || ((x?.DirectDebitTransactionInformation ?? []).All(i1 => !(i1?.ChargeBearer is not null))))
-            .WithName("ChargeBearerRule")
-            .WithMessage("PaymentInstruction37: If ChargeBearer is present, then DirectDebitTransactionInformation/ChargeBearer is not allowed. If DirectDebitTransactionInformation/ChargeBearer is present, then ChargeBearer is not allowed. DirectDebitTransactionInformation/ChargeBearer and ChargeBearer may both be absent. (ChargeBearerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargeBearerRule", "PaymentInstruction37: If ChargeBearer is present, then DirectDebitTransactionInformation/ChargeBearer is not allowed. If DirectDebitTransactionInformation/ChargeBearer is present, then ChargeBearer is not allowed. DirectDebitTransactionInformation/ChargeBearer and ChargeBearer may both be absent. (ChargeBearerRule).", property, expected);
+            if (!((!(x?.ChargeBearer is not null)) || ((x?.DirectDebitTransactionInformation ?? []).All(i1 => !(i1?.ChargeBearer is not null)))))
+                Fail("ChargeBearer", "one of these must hold: ChargeBearer is absent or DirectDebitTransactionInformation[*].ChargeBearer is absent");
+        });
 
         // UltimateCreditorGuideline: a guideline of the specification, not a rule to check:
         //   UltimateCreditor may only be present if different from Creditor.
 
         // ── ChargesAccountRule ── if ChargesAccountAgent is present: ChargesAccount is present
         // If ChargesAccountAgent is present, then ChargesAccount must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.ChargesAccountAgent is not null) || (x?.ChargesAccount is not null))
-            .WithName("ChargesAccountRule")
-            .WithMessage("PaymentInstruction37: If ChargesAccountAgent is present, then ChargesAccount must be present. (ChargesAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAccountRule", "PaymentInstruction37: If ChargesAccountAgent is present, then ChargesAccount must be present. (ChargesAccountRule).", property, expected);
+            if (x?.ChargesAccountAgent is not null)
+            {
+                if (!(x?.ChargesAccount is not null))
+                    Fail("ChargesAccount", "must be present");
+            }
+        });
 
         // ── PaymentTypeInformationRule ── if PaymentTypeInformation is present: DirectDebitTransactionInformation[*].PaymentTypeInformation is absent
         // If PaymentTypeInformation is present, then DirectDebitTransactionInformation/PaymentTypeInformation is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.PaymentTypeInformation is not null) || ((x?.DirectDebitTransactionInformation ?? []).All(i1 => !(i1?.PaymentTypeInformation is not null))))
-            .WithName("PaymentTypeInformationRule")
-            .WithMessage("PaymentInstruction37: If PaymentTypeInformation is present, then DirectDebitTransactionInformation/PaymentTypeInformation is not allowed. (PaymentTypeInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentTypeInformationRule", "PaymentInstruction37: If PaymentTypeInformation is present, then DirectDebitTransactionInformation/PaymentTypeInformation is not allowed. (PaymentTypeInformationRule).", property, expected);
+            if (x?.PaymentTypeInformation is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
+                {
+                    if (!(!(i1?.PaymentTypeInformation is not null)))
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── CreditorSchemeIdentificationRule ── CreditorSchemeIdentification is absent or DirectDebitTransactionInformation[*].DirectDebitTransaction.CreditorSchemeIdentification is absent
         // If CreditorSchemeIdentification is present, then DirectDebitTransactionInformation/CreditorSchemeIdentification is not allowed. If DirectDebitTransactionInformation/CreditorSchemeIdentification is present, then CreditorSchemeIdentification is not allowed. DirectDebitTransactionInformation/CreditorSchemeIdentification and CreditorSchemeIdentification may both be absent.
-        RuleFor(x => x)
-            .Must(x => (!(x?.CreditorSchemeIdentification is not null)) || ((x?.DirectDebitTransactionInformation ?? []).All(i1 => !(i1?.DirectDebitTransaction?.CreditorSchemeIdentification is not null))))
-            .WithName("CreditorSchemeIdentificationRule")
-            .WithMessage("PaymentInstruction37: If CreditorSchemeIdentification is present, then DirectDebitTransactionInformation/CreditorSchemeIdentification is not allowed. If DirectDebitTransactionInformation/CreditorSchemeIdentification is present, then CreditorSchemeIdentification is not allowed. DirectDebitTransactionInformation/CreditorSchemeIdentification and CreditorSchemeIdentification may both be absent. (CreditorSchemeIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CreditorSchemeIdentificationRule", "PaymentInstruction37: If CreditorSchemeIdentification is present, then DirectDebitTransactionInformation/CreditorSchemeIdentification is not allowed. If DirectDebitTransactionInformation/CreditorSchemeIdentification is present, then CreditorSchemeIdentification is not allowed. DirectDebitTransactionInformation/CreditorSchemeIdentification and CreditorSchemeIdentification may both be absent. (CreditorSchemeIdentificationRule).", property, expected);
+            if (!((!(x?.CreditorSchemeIdentification is not null)) || ((x?.DirectDebitTransactionInformation ?? []).All(i1 => !(i1?.DirectDebitTransaction?.CreditorSchemeIdentification is not null)))))
+                Fail("CreditorSchemeIdentification", "one of these must hold: CreditorSchemeIdentification is absent or DirectDebitTransactionInformation[*].DirectDebitTransaction.CreditorSchemeIdentification is absent");
+        });
 
         // ── UltimateCreditorRule ── UltimateCreditor is absent or DirectDebitTransactionInformation[*].UltimateCreditor is absent
         // If UltimateCreditor is present, then DirectDebitTransactionInformation/UltimateCreditor is not allowed. If DirectDebitTransactionInformation/UltimateCreditor is present, then UltimateCreditor is not allowed. DirectDebitTransactionInformation/UltimateCreditor and UltimateCreditor may both be absent.
-        RuleFor(x => x)
-            .Must(x => (!(x?.UltimateCreditor is not null)) || ((x?.DirectDebitTransactionInformation ?? []).All(i1 => !(i1?.UltimateCreditor is not null))))
-            .WithName("UltimateCreditorRule")
-            .WithMessage("PaymentInstruction37: If UltimateCreditor is present, then DirectDebitTransactionInformation/UltimateCreditor is not allowed. If DirectDebitTransactionInformation/UltimateCreditor is present, then UltimateCreditor is not allowed. DirectDebitTransactionInformation/UltimateCreditor and UltimateCreditor may both be absent. (UltimateCreditorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("UltimateCreditorRule", "PaymentInstruction37: If UltimateCreditor is present, then DirectDebitTransactionInformation/UltimateCreditor is not allowed. If DirectDebitTransactionInformation/UltimateCreditor is present, then UltimateCreditor is not allowed. DirectDebitTransactionInformation/UltimateCreditor and UltimateCreditor may both be absent. (UltimateCreditorRule).", property, expected);
+            if (!((!(x?.UltimateCreditor is not null)) || ((x?.DirectDebitTransactionInformation ?? []).All(i1 => !(i1?.UltimateCreditor is not null)))))
+                Fail("UltimateCreditor", "one of these must hold: UltimateCreditor is absent or DirectDebitTransactionInformation[*].UltimateCreditor is absent");
+        });
 
         // ── ChargesAccountAgentRule ── if ChargesAccountAgent is present: ChargesAccountAgent is a branch of /CreditorAgent
         // If ChargesAccountAgent is present, then it must contain a branch of the CreditorAgent. It must not contain a completely different agent.
         // (the rule is read from the prose (translations/ChargesAccountAgentRule.144e9be4.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ChargesAccountAgent is not null) || (RuleOps.IsBranchOf(x?.ChargesAccountAgent, x?.CreditorAgent)))
-            .WithName("ChargesAccountAgentRule")
-            .WithMessage("PaymentInstruction37: If ChargesAccountAgent is present, then it must contain a branch of the CreditorAgent. It must not contain a completely different agent. (ChargesAccountAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAccountAgentRule", "PaymentInstruction37: If ChargesAccountAgent is present, then it must contain a branch of the CreditorAgent. It must not contain a completely different agent. (ChargesAccountAgentRule).", property, expected);
+            if (x?.ChargesAccountAgent is not null)
+            {
+                if (!(RuleOps.IsBranchOf(x?.ChargesAccountAgent, x?.CreditorAgent)))
+                    Fail("ChargesAccountAgent", "ChargesAccountAgent is a branch of /CreditorAgent");
+            }
+        });
 
         AddHandWrittenRules();
     }

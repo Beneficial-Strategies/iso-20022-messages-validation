@@ -21,10 +21,16 @@ public partial class TransactionCertificateContract2Validator : AbstractValidato
 
         // ── TransactionAmountInContractCurrencyPresenceRule ── if ContractReference.RegisteredContractIdentification is absent: TransactionAmountInContractCurrency is absent
         // If ContractReference/RegisteredContractIdentification is absent then TransactionAmountInContractCurrency must be absent.
-        RuleFor(x => x)
-            .Must(x => !(!((x?.ContractReference as BeneficialStrategies.Iso20022.Choices.ContractRegistrationReference2Choice.IRegisteredContractIdentification) is not null)) || (!(x?.TransactionAmountInContractCurrency is not null)))
-            .WithName("TransactionAmountInContractCurrencyPresenceRule")
-            .WithMessage("TransactionCertificateContract2: If ContractReference/RegisteredContractIdentification is absent then TransactionAmountInContractCurrency must be absent. (TransactionAmountInContractCurrencyPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionAmountInContractCurrencyPresenceRule", "TransactionCertificateContract2: If ContractReference/RegisteredContractIdentification is absent then TransactionAmountInContractCurrency must be absent. (TransactionAmountInContractCurrencyPresenceRule).", property, expected);
+            if (!((x?.ContractReference as BeneficialStrategies.Iso20022.Choices.ContractRegistrationReference2Choice.IRegisteredContractIdentification) is not null))
+            {
+                if (!(!(x?.TransactionAmountInContractCurrency is not null)))
+                    Fail("TransactionAmountInContractCurrency", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -42,18 +42,35 @@ public partial class AggregateBalanceInformation3Validator : AbstractValidator<I
         // ── BalanceAtSafekeepingPlaceRule ── if SafekeepingPlace is present: BalanceAtSafekeepingPlace is absent
         // If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed.
         // (the rule is read from the prose (translations/BalanceAtSafekeepingPlaceRule.8982673c.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.SafekeepingPlace is not null) || ((x?.BalanceAtSafekeepingPlace ?? []).All(i1 => !(i1 is not null))))
-            .WithName("BalanceAtSafekeepingPlaceRule")
-            .WithMessage("AggregateBalanceInformation3: If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed. (BalanceAtSafekeepingPlaceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceAtSafekeepingPlaceRule", "AggregateBalanceInformation3: If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed. (BalanceAtSafekeepingPlaceRule).", property, expected);
+            if (x?.SafekeepingPlace is not null)
+            {
+                if (!((x?.BalanceAtSafekeepingPlace ?? []).All(i1 => !(i1 is not null))))
+                    Fail("BalanceAtSafekeepingPlace", "must not be present");
+            }
+        });
 
         // ── AccruedInterestAmountSignRule ── if AccruedInterestAmount is present: AccruedInterestAmountSign is present; and if AccruedInterestAmount is absent: AccruedInterestAmountSign is absent
         // If AccruedInterestAmount is present, then AccruedInterestAmountSign must be present. If AccruedInterestAmount is not present, then AccruedInterestAmountSign may not be present.
         // (the rule is read from the prose (translations/AccruedInterestAmountSignRule.1e950da1.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.AccruedInterestAmount is not null) || (x?.AccruedInterestAmountSign is not null)) && (!(!(x?.AccruedInterestAmount is not null)) || (!(x?.AccruedInterestAmountSign is not null))))
-            .WithName("AccruedInterestAmountSignRule")
-            .WithMessage("AggregateBalanceInformation3: If AccruedInterestAmount is present, then AccruedInterestAmountSign must be present. If AccruedInterestAmount is not present, then AccruedInterestAmountSign may not be present. (AccruedInterestAmountSignRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccruedInterestAmountSignRule", "AggregateBalanceInformation3: If AccruedInterestAmount is present, then AccruedInterestAmountSign must be present. If AccruedInterestAmount is not present, then AccruedInterestAmountSign may not be present. (AccruedInterestAmountSignRule).", property, expected);
+            if (x?.AccruedInterestAmount is not null)
+            {
+                if (!(x?.AccruedInterestAmountSign is not null))
+                    Fail("AccruedInterestAmountSign", "must be present");
+            }
+            if (!(x?.AccruedInterestAmount is not null))
+            {
+                if (!(!(x?.AccruedInterestAmountSign is not null)))
+                    Fail("AccruedInterestAmountSign", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

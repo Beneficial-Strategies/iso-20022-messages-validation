@@ -21,10 +21,13 @@ public partial class AccountStatusUpdateInstructionReason1Validator : AbstractVa
         // ── ReasonElementRule ── Code is present or AdditionalInformation is present
         // Either Code or AdditionalInformation must be present. Both may be present.
         // (the rule is read from the prose (translations/ReasonElementRule.60a6d099.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Code is not null) || (x?.AdditionalInformation is not null))
-            .WithName("ReasonElementRule")
-            .WithMessage("AccountStatusUpdateInstructionReason1: Either Code or AdditionalInformation must be present. Both may be present. (ReasonElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReasonElementRule", "AccountStatusUpdateInstructionReason1: Either Code or AdditionalInformation must be present. Both may be present. (ReasonElementRule).", property, expected);
+            if (!((x?.Code is not null) || (x?.AdditionalInformation is not null)))
+                Fail("Code", "one of these must hold: Code is present or AdditionalInformation is present");
+        });
 
         AddHandWrittenRules();
     }

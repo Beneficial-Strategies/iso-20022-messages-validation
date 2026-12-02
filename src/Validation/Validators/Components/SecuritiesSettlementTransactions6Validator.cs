@@ -28,18 +28,72 @@ public partial class SecuritiesSettlementTransactions6Validator : AbstractValida
         // ── SafekeepingAccountRule ── if SafekeepingAccount is absent: Transaction is present and Transaction[*].SafekeepingAccount is present; and if SafekeepingAccount is present: Transaction[*].SafekeepingAccount is absent
         // SafekeepingAccount must be present or Transaction(*)/SafekeepingAccount must be present, but not both.
         // (the rule is read from the prose (translations/SafekeepingAccountRule.464de534.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.SafekeepingAccount is not null)) || (((x?.Transaction?.Any() ?? false)) && (((x?.Transaction ?? []).All(i1 => i1?.SafekeepingAccount is not null)) && ((x?.Transaction ?? []).Any(i2 => i2?.SafekeepingAccount is not null))))) && (!(x?.SafekeepingAccount is not null) || ((x?.Transaction ?? []).All(i3 => !(i3?.SafekeepingAccount is not null)))))
-            .WithName("SafekeepingAccountRule")
-            .WithMessage("SecuritiesSettlementTransactions6: SafekeepingAccount must be present or Transaction(*)/SafekeepingAccount must be present, but not both. (SafekeepingAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountRule", "SecuritiesSettlementTransactions6: SafekeepingAccount must be present or Transaction(*)/SafekeepingAccount must be present, but not both. (SafekeepingAccountRule).", property, expected);
+            if (!(x?.SafekeepingAccount is not null))
+            {
+                if (!((x?.Transaction?.Any() ?? false)))
+                    Fail("Transaction", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Transaction ?? [])
+                {
+                    found1++;
+                    if (!(i1?.SafekeepingAccount is not null))
+                        Fail("Transaction[" + r2 + "].SafekeepingAccount", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Transaction", "must have at least one occurrence with SafekeepingAccount");
+            }
+            if (x?.SafekeepingAccount is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Transaction ?? [])
+                {
+                    if (!(!(i2?.SafekeepingAccount is not null)))
+                        Fail("Transaction[" + r4 + "].SafekeepingAccount", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // ── AccountOwnerRule ── if AccountOwner is absent: Transaction is present and Transaction[*].AccountOwner is present; and if AccountOwner is present: Transaction[*].AccountOwner is absent
         // AccountOwner must be present or Transaction(*)/AccountOwner must be present, but not both.
         // (the rule is read from the prose (translations/AccountOwnerRule.96baae2b.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.AccountOwner is not null)) || (((x?.Transaction?.Any() ?? false)) && (((x?.Transaction ?? []).All(i1 => i1?.AccountOwner is not null)) && ((x?.Transaction ?? []).Any(i2 => i2?.AccountOwner is not null))))) && (!(x?.AccountOwner is not null) || ((x?.Transaction ?? []).All(i3 => !(i3?.AccountOwner is not null)))))
-            .WithName("AccountOwnerRule")
-            .WithMessage("SecuritiesSettlementTransactions6: AccountOwner must be present or Transaction(*)/AccountOwner must be present, but not both. (AccountOwnerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountOwnerRule", "SecuritiesSettlementTransactions6: AccountOwner must be present or Transaction(*)/AccountOwner must be present, but not both. (AccountOwnerRule).", property, expected);
+            if (!(x?.AccountOwner is not null))
+            {
+                if (!((x?.Transaction?.Any() ?? false)))
+                    Fail("Transaction", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Transaction ?? [])
+                {
+                    found1++;
+                    if (!(i1?.AccountOwner is not null))
+                        Fail("Transaction[" + r2 + "].AccountOwner", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Transaction", "must have at least one occurrence with AccountOwner");
+            }
+            if (x?.AccountOwner is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Transaction ?? [])
+                {
+                    if (!(!(i2?.AccountOwner is not null)))
+                        Fail("Transaction[" + r4 + "].AccountOwner", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

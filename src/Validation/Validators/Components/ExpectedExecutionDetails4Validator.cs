@@ -21,10 +21,13 @@ public partial class ExpectedExecutionDetails4Validator : AbstractValidator<IExp
         // ── DateElementRule ── ExpectedTradeDateTime is present or ExpectedCashSettlementDate is present
         // Either ExpectedTradeDateTime or ExpectedCashSettlementDate must be present. Both may be present.
         // (the rule is read from the prose (translations/DateElementRule.85295ebd.json))
-        RuleFor(x => x)
-            .Must(x => (x?.ExpectedTradeDateTime is not null) || (x?.ExpectedCashSettlementDate is not null))
-            .WithName("DateElementRule")
-            .WithMessage("ExpectedExecutionDetails4: Either ExpectedTradeDateTime or ExpectedCashSettlementDate must be present. Both may be present. (DateElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DateElementRule", "ExpectedExecutionDetails4: Either ExpectedTradeDateTime or ExpectedCashSettlementDate must be present. Both may be present. (DateElementRule).", property, expected);
+            if (!((x?.ExpectedTradeDateTime is not null) || (x?.ExpectedCashSettlementDate is not null)))
+                Fail("ExpectedTradeDateTime", "one of these must hold: ExpectedTradeDateTime is present or ExpectedCashSettlementDate is present");
+        });
 
         AddHandWrittenRules();
     }

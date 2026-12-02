@@ -50,10 +50,13 @@ public partial class SecuritiesTradeConfirmationStatusAdviceV02Validator : Abstr
 
         // ── StatusPresenceRule ── AffirmationStatus is present or ProcessingStatus is present or MatchingStatus is present or ReplacementProcessingStatus is present or CancellationProcessingStatus is present
         // AffirmationStatus or ProcessingStatus or MatchingStatus or ReplacementProcessingStatus or CancellationProcessingStatus must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.AffirmationStatus is not null) || (x?.ProcessingStatus is not null) || (x?.MatchingStatus is not null) || (x?.ReplacementProcessingStatus is not null) || (x?.CancellationProcessingStatus is not null))
-            .WithName("StatusPresenceRule")
-            .WithMessage("SecuritiesTradeConfirmationStatusAdviceV02: AffirmationStatus or ProcessingStatus or MatchingStatus or ReplacementProcessingStatus or CancellationProcessingStatus must be present. (StatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusPresenceRule", "SecuritiesTradeConfirmationStatusAdviceV02: AffirmationStatus or ProcessingStatus or MatchingStatus or ReplacementProcessingStatus or CancellationProcessingStatus must be present. (StatusPresenceRule).", property, expected);
+            if (!((x?.AffirmationStatus is not null) || (x?.ProcessingStatus is not null) || (x?.MatchingStatus is not null) || (x?.ReplacementProcessingStatus is not null) || (x?.CancellationProcessingStatus is not null)))
+                Fail("AffirmationStatus", "one of these must hold: AffirmationStatus is present or ProcessingStatus is present or MatchingStatus is present or ReplacementProcessingStatus is present or CancellationProcessingStatus is present");
+        });
 
         AddHandWrittenRules();
     }

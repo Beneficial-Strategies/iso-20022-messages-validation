@@ -23,10 +23,19 @@ public partial class CorrectiveInterbankTransaction3Validator : AbstractValidato
 
         // ── IdentificationRule ── InstructionIdentification is present and EndToEndIdentification is present and TransactionIdentification is present and UETR is present
         // Either InstructionIdentification, EndToEndIdentification, TransactionIdentification or UETR must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.InstructionIdentification is not null) && (x?.EndToEndIdentification is not null) && (x?.TransactionIdentification is not null) && (x?.UETR is not null))
-            .WithName("IdentificationRule")
-            .WithMessage("CorrectiveInterbankTransaction3: Either InstructionIdentification, EndToEndIdentification, TransactionIdentification or UETR must be present. (IdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IdentificationRule", "CorrectiveInterbankTransaction3: Either InstructionIdentification, EndToEndIdentification, TransactionIdentification or UETR must be present. (IdentificationRule).", property, expected);
+            if (!(x?.InstructionIdentification is not null))
+                Fail("InstructionIdentification", "must be present");
+            if (!(x?.EndToEndIdentification is not null))
+                Fail("EndToEndIdentification", "must be present");
+            if (!(x?.TransactionIdentification is not null))
+                Fail("TransactionIdentification", "must be present");
+            if (!(x?.UETR is not null))
+                Fail("UETR", "must be present");
+        });
 
         AddHandWrittenRules();
     }

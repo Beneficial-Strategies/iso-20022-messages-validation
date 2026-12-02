@@ -20,10 +20,13 @@ public partial class PartyAddress1Validator : AbstractValidator<IPartyAddress1>
 
         // ── PartyAddressRule ── AnyBIC is present or PostalAddress is present or EmailAddress is present or URLAddress is present
         // At least one message element in the list (AnyBic, PostalAddress, EmailAddress, URLAddress) must be present. More than one message element in the list may be present.
-        RuleFor(x => x)
-            .Must(x => (x?.AnyBIC is not null) || (x?.PostalAddress is not null) || (x?.EmailAddress is not null) || (x?.URLAddress is not null))
-            .WithName("PartyAddressRule")
-            .WithMessage("PartyAddress1: At least one message element in the list (AnyBic, PostalAddress, EmailAddress, URLAddress) must be present. More than one message element in the list may be present. (PartyAddressRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PartyAddressRule", "PartyAddress1: At least one message element in the list (AnyBic, PostalAddress, EmailAddress, URLAddress) must be present. More than one message element in the list may be present. (PartyAddressRule).", property, expected);
+            if (!((x?.AnyBIC is not null) || (x?.PostalAddress is not null) || (x?.EmailAddress is not null) || (x?.URLAddress is not null)))
+                Fail("AnyBIC", "one of these must hold: AnyBIC is present or PostalAddress is present or EmailAddress is present or URLAddress is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -41,10 +41,16 @@ public partial class AggregateBalanceInformation2Validator : AbstractValidator<I
         // ── BalanceAtSafekeepingPlaceRule ── if SafekeepingPlace is present: BalanceAtSafekeepingPlace is absent
         // If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed.
         // (the rule is read from the prose (translations/BalanceAtSafekeepingPlaceRule.8982673c.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.SafekeepingPlace is not null) || ((x?.BalanceAtSafekeepingPlace ?? []).All(i1 => !(i1 is not null))))
-            .WithName("BalanceAtSafekeepingPlaceRule")
-            .WithMessage("AggregateBalanceInformation2: If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed. (BalanceAtSafekeepingPlaceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceAtSafekeepingPlaceRule", "AggregateBalanceInformation2: If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed. (BalanceAtSafekeepingPlaceRule).", property, expected);
+            if (x?.SafekeepingPlace is not null)
+            {
+                if (!((x?.BalanceAtSafekeepingPlace ?? []).All(i1 => !(i1 is not null))))
+                    Fail("BalanceAtSafekeepingPlace", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

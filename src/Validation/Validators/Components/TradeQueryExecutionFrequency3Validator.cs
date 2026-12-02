@@ -17,26 +17,44 @@ public partial class TradeQueryExecutionFrequency3Validator : AbstractValidator<
         // ── Frequency1Rule ── if FrequencyType equals ADHO: DeliveryDay is present
         // If FrequencyType is Adhoc (ADHO), then DeliveryDay must be present.
         // (the rule is read from the prose (translations/Frequency1Rule.7f826a32.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.FrequencyType == Frequency14Code.Adhoc) || ((x?.DeliveryDay?.Any() ?? false)))
-            .WithName("Frequency1Rule")
-            .WithMessage("TradeQueryExecutionFrequency3: If FrequencyType is Adhoc (ADHO), then DeliveryDay must be present. (Frequency1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Frequency1Rule", "TradeQueryExecutionFrequency3: If FrequencyType is Adhoc (ADHO), then DeliveryDay must be present. (Frequency1Rule).", property, expected);
+            if (x?.FrequencyType == Frequency14Code.Adhoc)
+            {
+                if (!((x?.DeliveryDay?.Any() ?? false)))
+                    Fail("DeliveryDay", "must be present");
+            }
+        });
 
         // ── Frequency2Rule ── if FrequencyType equals WEEK: DeliveryDay occurs 1 time(s)
         // If FrequencyType is Weekly (WEEK), then DeliveryDay must be present and may occur only once.
         // (the rule is read from the prose (translations/Frequency2Rule.007b0862.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.FrequencyType == Frequency14Code.Weekly) || ((x?.DeliveryDay ?? []).Count(v => (object?)v is not null) == 1))
-            .WithName("Frequency2Rule")
-            .WithMessage("TradeQueryExecutionFrequency3: If FrequencyType is Weekly (WEEK), then DeliveryDay must be present and may occur only once. (Frequency2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Frequency2Rule", "TradeQueryExecutionFrequency3: If FrequencyType is Weekly (WEEK), then DeliveryDay must be present and may occur only once. (Frequency2Rule).", property, expected);
+            if (x?.FrequencyType == Frequency14Code.Weekly)
+            {
+                if (!((x?.DeliveryDay ?? []).Count(v => (object?)v is not null) == 1))
+                    Fail("DeliveryDay", "DeliveryDay occurs 1 time(s)");
+            }
+        });
 
         // ── Frequency3Rule ── if FrequencyType equals MNTH: DayOfMonth occurs 1 time(s)
         // If FrequencyType is Monthly (MNTH), then DayOfMonth must be present and may occur only once.
         // (the rule is read from the prose (translations/Frequency3Rule.f8a5e556.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.FrequencyType == Frequency14Code.Monthly) || ((x?.DayOfMonth ?? []).Count(v => (object?)v is not null) == 1))
-            .WithName("Frequency3Rule")
-            .WithMessage("TradeQueryExecutionFrequency3: If FrequencyType is Monthly (MNTH), then DayOfMonth must be present and may occur only once. (Frequency3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Frequency3Rule", "TradeQueryExecutionFrequency3: If FrequencyType is Monthly (MNTH), then DayOfMonth must be present and may occur only once. (Frequency3Rule).", property, expected);
+            if (x?.FrequencyType == Frequency14Code.Monthly)
+            {
+                if (!((x?.DayOfMonth ?? []).Count(v => (object?)v is not null) == 1))
+                    Fail("DayOfMonth", "DayOfMonth occurs 1 time(s)");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -26,7 +26,7 @@ public partial class GenericIdentification21Validator : AbstractValidator<IGener
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.TextFieldsAreValid(x, 30, "Identification"))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "GenericIdentification21: During ISO 15022 – 20022 coexistence, Identification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’. (Coexistence35to30TextFieldRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "Coexistence35to30TextFieldRule" });
+                ctx.Report("Coexistence35to30TextFieldRule", "GenericIdentification21: During ISO 15022 – 20022 coexistence, Identification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’. (Coexistence35to30TextFieldRule).", finding.Property, finding.Detail);
         });
 
         AddHandWrittenRules();

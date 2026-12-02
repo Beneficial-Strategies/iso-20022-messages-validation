@@ -74,15 +74,21 @@ public partial class InvestmentAccount49Validator : AbstractValidator<IInvestmen
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var sum in RuleOps.SumOver((x?.ReinvestmentDetails ?? []).Select((i2, n) => ("ReinvestmentDetails[" + n + "].ReinvestmentPercentage", (object?)(new object?[] { i2?.ReinvestmentPercentage }.FirstOrDefault()), n)), 100))
-                ctx.AddFailure(new ValidationFailure("ReinvestmentDetails", "InvestmentAccount49: Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100. (ReinvestmentPercentage1Rule). ReinvestmentDetails: the sum of ReinvestmentPercentage over its " + sum.Rows + " occurrences is " + sum.Total.ToString(System.Globalization.CultureInfo.InvariantCulture) + ", more than 100.") { ErrorCode = "ReinvestmentPercentage1Rule" });
+                ctx.Report("ReinvestmentPercentage1Rule", "InvestmentAccount49: Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100. (ReinvestmentPercentage1Rule).", "ReinvestmentDetails", "the sum of ReinvestmentPercentage over its " + sum.Rows + " occurrences is " + sum.Total.ToString(System.Globalization.CultureInfo.InvariantCulture) + ", more than 100");
         });
 
         // ── IncomePreferenceReinvestment1Rule ── if IncomePreference equals Cash: ReinvestmentDetails[*] is absent
         // If IncomePreference is CASH (Cash), then ReinvestmentDetails is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.IncomePreference == IncomePreference2Code.Cash) || ((x?.ReinvestmentDetails ?? []).All(i1 => !(i1 is not null))))
-            .WithName("IncomePreferenceReinvestment1Rule")
-            .WithMessage("InvestmentAccount49: If IncomePreference is CASH (Cash), then ReinvestmentDetails is not allowed. (IncomePreferenceReinvestment1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IncomePreferenceReinvestment1Rule", "InvestmentAccount49: If IncomePreference is CASH (Cash), then ReinvestmentDetails is not allowed. (IncomePreferenceReinvestment1Rule).", property, expected);
+            if (x?.IncomePreference == IncomePreference2Code.Cash)
+            {
+                if (!((x?.ReinvestmentDetails ?? []).All(i1 => !(i1 is not null))))
+                    Fail("ReinvestmentDetails[*]", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

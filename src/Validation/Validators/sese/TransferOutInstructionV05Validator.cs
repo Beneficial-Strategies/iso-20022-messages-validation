@@ -46,10 +46,16 @@ public partial class TransferOutInstructionV05Validator : AbstractValidator<ITra
         // ── RequestedSettlementDateRule ── if TransferDetails.RequestedSettlementDate is present: SettlementDetails.RequestedSettlementDate is absent
         // Either TransferDetails/RequestedSettlementDate or SettlementDetails/RequestedSettlementDate may be present, but not both.
         // (the rule is read from the prose (translations/RequestedSettlementDateRule.8c024bee.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.TransferDetails ?? []).Any(i1 => i1?.RequestedSettlementDate is not null)) || (!(x?.SettlementDetails?.RequestedSettlementDate is not null)))
-            .WithName("RequestedSettlementDateRule")
-            .WithMessage("TransferOutInstructionV05: Either TransferDetails/RequestedSettlementDate or SettlementDetails/RequestedSettlementDate may be present, but not both. (RequestedSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestedSettlementDateRule", "TransferOutInstructionV05: Either TransferDetails/RequestedSettlementDate or SettlementDetails/RequestedSettlementDate may be present, but not both. (RequestedSettlementDateRule).", property, expected);
+            if ((x?.TransferDetails ?? []).Any(i1 => i1?.RequestedSettlementDate is not null))
+            {
+                if (!(!(x?.SettlementDetails?.RequestedSettlementDate is not null)))
+                    Fail("SettlementDetails.RequestedSettlementDate", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -23,18 +23,30 @@ public partial class SecuritiesAccountStatus2Validator : AbstractValidator<ISecu
         // ── StatusReasonRule ── if Status equals REJT: StatusReason is present
         // If Status equals REJT (Rejected) then StatusReason must be present.
         // (the rule is read from the prose (translations/StatusReasonRule.62e1b365.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Status == Status6Code.Rejected) || ((x?.StatusReason?.Any() ?? false)))
-            .WithName("StatusReasonRule")
-            .WithMessage("SecuritiesAccountStatus2: If Status equals REJT (Rejected) then StatusReason must be present. (StatusReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusReasonRule", "SecuritiesAccountStatus2: If Status equals REJT (Rejected) then StatusReason must be present. (StatusReasonRule).", property, expected);
+            if (x?.Status == Status6Code.Rejected)
+            {
+                if (!((x?.StatusReason?.Any() ?? false)))
+                    Fail("StatusReason", "must be present");
+            }
+        });
 
         // ── PresenceRule ── if Status equals COMP: RelatedSecuritiesAccount is present
         // If Status equals COMP (Completed) then RelatedSecuritiesAccount must be present.
         // (the rule is read from the prose (translations/PresenceRule.c3d0bab5.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Status == Status6Code.Completed) || (x?.RelatedSecuritiesAccount is not null))
-            .WithName("PresenceRule")
-            .WithMessage("SecuritiesAccountStatus2: If Status equals COMP (Completed) then RelatedSecuritiesAccount must be present. (PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PresenceRule", "SecuritiesAccountStatus2: If Status equals COMP (Completed) then RelatedSecuritiesAccount must be present. (PresenceRule).", property, expected);
+            if (x?.Status == Status6Code.Completed)
+            {
+                if (!(x?.RelatedSecuritiesAccount is not null))
+                    Fail("RelatedSecuritiesAccount", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

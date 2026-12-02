@@ -19,18 +19,35 @@ public partial class Commission11Validator : AbstractValidator<ICommission11>
         // ── TypeAmountRateRule ── if Type is present or ExtendedType is present: Amount is present or Rate is present; and if Amount is present or Rate is present: Type is present or ExtendedType is present
         // If Type or ExtendedType is present, then either Amount or Rate must be present. If Amount or Rate is present, then either Type or Extended Type must be present.
         // (the rule is read from the prose (translations/TypeAmountRateRule.1e0f0ce0.json))
-        RuleFor(x => x)
-            .Must(x => (!((x?.Type is not null) || (x?.ExtendedType is not null)) || ((x?.Amount is not null) || (x?.Rate is not null))) && (!((x?.Amount is not null) || (x?.Rate is not null)) || ((x?.Type is not null) || (x?.ExtendedType is not null))))
-            .WithName("TypeAmountRateRule")
-            .WithMessage("Commission11: If Type or ExtendedType is present, then either Amount or Rate must be present. If Amount or Rate is present, then either Type or Extended Type must be present. (TypeAmountRateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TypeAmountRateRule", "Commission11: If Type or ExtendedType is present, then either Amount or Rate must be present. If Amount or Rate is present, then either Type or Extended Type must be present. (TypeAmountRateRule).", property, expected);
+            if ((x?.Type is not null) || (x?.ExtendedType is not null))
+            {
+                if (!((x?.Amount is not null) || (x?.Rate is not null)))
+                    Fail("Amount", "one of these must hold: Amount is present or Rate is present");
+            }
+            if ((x?.Amount is not null) || (x?.Rate is not null))
+            {
+                if (!((x?.Type is not null) || (x?.ExtendedType is not null)))
+                    Fail("Type", "one of these must hold: Type is present or ExtendedType is present");
+            }
+        });
 
         // ── CommercialAgreementRule ── if CommercialAgreementReference is present: NewCommercialAgreementReferenceIndicator is present
         // If CommercialAgreementReference is present, then NewCommercialAgreementReferenceIndicator must be present too.
         // (the rule is read from the prose (translations/CommercialAgreementRule.cc81ca97.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.CommercialAgreementReference is not null) || (x?.NewCommercialAgreementReferenceIndicator is not null))
-            .WithName("CommercialAgreementRule")
-            .WithMessage("Commission11: If CommercialAgreementReference is present, then NewCommercialAgreementReferenceIndicator must be present too. (CommercialAgreementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CommercialAgreementRule", "Commission11: If CommercialAgreementReference is present, then NewCommercialAgreementReferenceIndicator must be present too. (CommercialAgreementRule).", property, expected);
+            if (x?.CommercialAgreementReference is not null)
+            {
+                if (!(x?.NewCommercialAgreementReferenceIndicator is not null))
+                    Fail("NewCommercialAgreementReferenceIndicator", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

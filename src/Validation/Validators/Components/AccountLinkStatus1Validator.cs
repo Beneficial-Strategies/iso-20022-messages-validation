@@ -21,10 +21,16 @@ public partial class AccountLinkStatus1Validator : AbstractValidator<IAccountLin
         // ── StatusReasonRule ── if Status equals REJT: StatusReason is present
         // If Status equals "Rejected" then StatusReason must be present.
         // (the rule is read from the prose (translations/StatusReasonRule.9def5825.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Status == Status6Code.Rejected) || ((x?.StatusReason?.Any() ?? false)))
-            .WithName("StatusReasonRule")
-            .WithMessage("AccountLinkStatus1: If Status equals \"Rejected\" then StatusReason must be present. (StatusReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusReasonRule", "AccountLinkStatus1: If Status equals \"Rejected\" then StatusReason must be present. (StatusReasonRule).", property, expected);
+            if (x?.Status == Status6Code.Rejected)
+            {
+                if (!((x?.StatusReason?.Any() ?? false)))
+                    Fail("StatusReason", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

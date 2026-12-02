@@ -26,15 +26,21 @@ public partial class TransactionIdentifications18Validator : AbstractValidator<I
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "TransactionIdentifications18: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "TransactionIdentifications18: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         // ── AccountOwnerTransactionIdentificationComplexRule ── if AccountOwnerTransactionIdentification equals NONREF: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present or OtherIdentification is present
         // If no reference is available for the AccountOwnerTransactionIdentification, for example then the AccountOwnerTransactionIdentification must be NONREF and at least one of the other references must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.AccountOwnerTransactionIdentification, "NONREF")) || ((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null) || (x?.OtherIdentification is not null)))
-            .WithName("AccountOwnerTransactionIdentificationComplexRule")
-            .WithMessage("TransactionIdentifications18: If no reference is available for the AccountOwnerTransactionIdentification, for example then the AccountOwnerTransactionIdentification must be NONREF and at least one of the other references must be present. (AccountOwnerTransactionIdentificationComplexRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountOwnerTransactionIdentificationComplexRule", "TransactionIdentifications18: If no reference is available for the AccountOwnerTransactionIdentification, for example then the AccountOwnerTransactionIdentification must be NONREF and at least one of the other references must be present. (AccountOwnerTransactionIdentificationComplexRule).", property, expected);
+            if (RuleOps.IsText(x?.AccountOwnerTransactionIdentification, "NONREF"))
+            {
+                if (!((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null) || (x?.OtherIdentification is not null)))
+                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present or OtherIdentification is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

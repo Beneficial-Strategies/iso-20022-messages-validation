@@ -28,10 +28,13 @@ public partial class Balance30Validator : AbstractValidator<IBalance30>
         // ── BalanceForAccountOrSubAccountRule ── BalanceForAccount is present or SubAccountDetails is present
         // BalanceForAccount must be present or SubAccountDetails must be present, both may be present.
         // (the rule is read from the prose (translations/BalanceForAccountOrSubAccountRule.35d0d5d9.json))
-        RuleFor(x => x)
-            .Must(x => ((x?.BalanceForAccount?.Any() ?? false)) || ((x?.SubAccountDetails?.Any() ?? false)))
-            .WithName("BalanceForAccountOrSubAccountRule")
-            .WithMessage("Balance30: BalanceForAccount must be present or SubAccountDetails must be present, both may be present. (BalanceForAccountOrSubAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceForAccountOrSubAccountRule", "Balance30: BalanceForAccount must be present or SubAccountDetails must be present, both may be present. (BalanceForAccountOrSubAccountRule).", property, expected);
+            if (!(((x?.BalanceForAccount?.Any() ?? false)) || ((x?.SubAccountDetails?.Any() ?? false))))
+                Fail("BalanceForAccount", "one of these must hold: BalanceForAccount is present or SubAccountDetails is present");
+        });
 
         AddHandWrittenRules();
     }

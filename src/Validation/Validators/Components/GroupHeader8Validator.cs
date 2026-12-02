@@ -29,10 +29,16 @@ public partial class GroupHeader8Validator : AbstractValidator<IGroupHeader8>
         // ── ControlSumAndGroupReversalRule ── if GroupReversal equals true: ControlSum is absent
         // If GroupReversal is true, then ControlSum is not allowed.
         // (the rule is read from the prose (translations/ControlSumAndGroupReversalRule.9650a708.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.GroupReversal, "true")) || (!(x?.ControlSum is not null)))
-            .WithName("ControlSumAndGroupReversalRule")
-            .WithMessage("GroupHeader8: If GroupReversal is true, then ControlSum is not allowed. (ControlSumAndGroupReversalRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ControlSumAndGroupReversalRule", "GroupHeader8: If GroupReversal is true, then ControlSum is not allowed. (ControlSumAndGroupReversalRule).", property, expected);
+            if (RuleOps.IsText(x?.GroupReversal, "true"))
+            {
+                if (!(!(x?.ControlSum is not null)))
+                    Fail("ControlSum", "must not be present");
+            }
+        });
 
         // GroupReversalAndNumberOfTransactionsGuideline: a guideline of the specification, not a rule to check:
         //   If GroupReversal is true, then NumberOfTransactions equals the number of transactions in the original message.

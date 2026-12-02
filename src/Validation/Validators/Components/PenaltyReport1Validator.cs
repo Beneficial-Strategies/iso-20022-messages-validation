@@ -30,10 +30,13 @@ public partial class PenaltyReport1Validator : AbstractValidator<IPenaltyReport1
 
         // ── ReportDatePeriodPresenceRule ── ReportDate is present or ReportPeriod is present
         // At least on occurence of ReportDate or ReportPeriod must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ReportDate is not null) || (x?.ReportPeriod is not null))
-            .WithName("ReportDatePeriodPresenceRule")
-            .WithMessage("PenaltyReport1: At least on occurence of ReportDate or ReportPeriod must be present. (ReportDatePeriodPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReportDatePeriodPresenceRule", "PenaltyReport1: At least on occurence of ReportDate or ReportPeriod must be present. (ReportDatePeriodPresenceRule).", property, expected);
+            if (!((x?.ReportDate is not null) || (x?.ReportPeriod is not null)))
+                Fail("ReportDate", "one of these must hold: ReportDate is present or ReportPeriod is present");
+        });
 
         AddHandWrittenRules();
     }

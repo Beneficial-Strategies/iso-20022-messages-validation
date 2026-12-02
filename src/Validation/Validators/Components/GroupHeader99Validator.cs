@@ -36,17 +36,29 @@ public partial class GroupHeader99Validator : AbstractValidator<IGroupHeader99>
 
         // ── TotalInterbankSettlementAmountAndDateRule ── if TotalReturnedInterbankSettlementAmount is present: InterbankSettlementDate is present
         // If TotalReturnedInterbankSettlementAmount is present, then InterbankSettlementDate must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.TotalReturnedInterbankSettlementAmount is not null) || (x?.InterbankSettlementDate is not null))
-            .WithName("TotalInterbankSettlementAmountAndDateRule")
-            .WithMessage("GroupHeader99: If TotalReturnedInterbankSettlementAmount is present, then InterbankSettlementDate must be present. (TotalInterbankSettlementAmountAndDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalInterbankSettlementAmountAndDateRule", "GroupHeader99: If TotalReturnedInterbankSettlementAmount is present, then InterbankSettlementDate must be present. (TotalInterbankSettlementAmountAndDateRule).", property, expected);
+            if (x?.TotalReturnedInterbankSettlementAmount is not null)
+            {
+                if (!(x?.InterbankSettlementDate is not null))
+                    Fail("InterbankSettlementDate", "must be present");
+            }
+        });
 
         // ── ControlSumAndGroupReturnRule ── if GroupReturn is present and GroupReturn equals true: ControlSum is absent
         // If GroupReturn is true, then ControlSum is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupReturn, "true"))) || (!(x?.ControlSum is not null)))
-            .WithName("ControlSumAndGroupReturnRule")
-            .WithMessage("GroupHeader99: If GroupReturn is true, then ControlSum is not allowed. (ControlSumAndGroupReturnRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ControlSumAndGroupReturnRule", "GroupHeader99: If GroupReturn is true, then ControlSum is not allowed. (ControlSumAndGroupReturnRule).", property, expected);
+            if ((x?.GroupReturn is not null) && (RuleOps.IsText(x?.GroupReturn, "true")))
+            {
+                if (!(!(x?.ControlSum is not null)))
+                    Fail("ControlSum", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

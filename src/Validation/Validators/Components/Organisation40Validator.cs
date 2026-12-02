@@ -27,10 +27,13 @@ public partial class Organisation40Validator : AbstractValidator<IOrganisation40
         // ── OrganisationElementRule ── Name is present or ShortName is present or Identification is present or LegalEntityIdentifier is present or Purpose is present or RegistrationCountry is present or RegistrationDate is present or ModifiedPostalAddress is present or TypeOfOrganisation is present or PlaceOfListing is present
         // One of the elements (Name, ShortName, Identification, LegalEntityIdentifier, Purpose, RegistrationCountry, RegistrationDate, ModifiedPostalAddress, TypeOfOrganisation, PlaceOfListing) must be present.
         // (the rule is read from the prose (translations/OrganisationElementRule.a63f545e.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Name is not null) || (x?.ShortName is not null) || (x?.Identification is not null) || (x?.LegalEntityIdentifier is not null) || (x?.Purpose is not null) || (x?.RegistrationCountry is not null) || (x?.RegistrationDate is not null) || ((x?.ModifiedPostalAddress?.Any() ?? false)) || (x?.TypeOfOrganisation is not null) || ((x?.PlaceOfListing?.Any() ?? false)))
-            .WithName("OrganisationElementRule")
-            .WithMessage("Organisation40: One of the elements (Name, ShortName, Identification, LegalEntityIdentifier, Purpose, RegistrationCountry, RegistrationDate, ModifiedPostalAddress, TypeOfOrganisation, PlaceOfListing) must be present. (OrganisationElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OrganisationElementRule", "Organisation40: One of the elements (Name, ShortName, Identification, LegalEntityIdentifier, Purpose, RegistrationCountry, RegistrationDate, ModifiedPostalAddress, TypeOfOrganisation, PlaceOfListing) must be present. (OrganisationElementRule).", property, expected);
+            if (!((x?.Name is not null) || (x?.ShortName is not null) || (x?.Identification is not null) || (x?.LegalEntityIdentifier is not null) || (x?.Purpose is not null) || (x?.RegistrationCountry is not null) || (x?.RegistrationDate is not null) || ((x?.ModifiedPostalAddress?.Any() ?? false)) || (x?.TypeOfOrganisation is not null) || ((x?.PlaceOfListing?.Any() ?? false))))
+                Fail("Name", "one of these must hold: Name is present or ShortName is present or Identification is present or LegalEntityIdentifier is present or Purpose is present or RegistrationCountry is present or RegistrationDate is present or ModifiedPostalAddress is present or TypeOfOrganisation is present or PlaceOfListing is present");
+        });
 
         AddHandWrittenRules();
     }

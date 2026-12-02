@@ -34,10 +34,13 @@ public partial class CollateralData33Validator : AbstractValidator<ICollateralDa
         // ── OneElementPresentRule ── NetExposureCollateralisationIndicator is present or ComponentType is present or CashCollateralCurrency is present or PriceCurrency is present or Quality is present or Maturity is present or IssuerJurisdiction is present or Type is present or TradeRepository is present or ReconciliationFlag is present or ReinvestedCash is present
         // Following Must be True /NetExposureCollateralisationIndicator Must be present Or /ComponentType Must be present Or /CashCollateralCurrency Must be present Or /PriceCurrency Must be present Or /Quality Must be present Or /Maturity Must be present Or /IssuerJurisdiction Must be present Or /Type Must be present Or /TradeRepository Must be present Or /ReconciliationFlag Must be present Or /ReinvestedCash Must be present
         // (the rule is read from the prose (translations/OneElementPresentRule.5d4144be.json))
-        RuleFor(x => x)
-            .Must(x => (x?.NetExposureCollateralisationIndicator is not null) || (x?.ComponentType is not null) || (x?.CashCollateralCurrency is not null) || (x?.PriceCurrency is not null) || (x?.Quality is not null) || (x?.Maturity is not null) || (x?.IssuerJurisdiction is not null) || (x?.Type is not null) || (x?.TradeRepository is not null) || (x?.ReconciliationFlag is not null) || (x?.ReinvestedCash is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("CollateralData33: Following Must be True /NetExposureCollateralisationIndicator Must be present Or /ComponentType Must be present Or /CashCollateralCurrency Must be present Or /PriceCurrency Must be present Or /Quality Must be present Or /Maturity Must be present Or /IssuerJurisdiction Must be present Or /Type Must be present Or /TradeRepository Must be present Or /ReconciliationFlag Must be present Or /ReinvestedCash Must be present (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "CollateralData33: Following Must be True /NetExposureCollateralisationIndicator Must be present Or /ComponentType Must be present Or /CashCollateralCurrency Must be present Or /PriceCurrency Must be present Or /Quality Must be present Or /Maturity Must be present Or /IssuerJurisdiction Must be present Or /Type Must be present Or /TradeRepository Must be present Or /ReconciliationFlag Must be present Or /ReinvestedCash Must be present (OneElementPresentRule).", property, expected);
+            if (!((x?.NetExposureCollateralisationIndicator is not null) || (x?.ComponentType is not null) || (x?.CashCollateralCurrency is not null) || (x?.PriceCurrency is not null) || (x?.Quality is not null) || (x?.Maturity is not null) || (x?.IssuerJurisdiction is not null) || (x?.Type is not null) || (x?.TradeRepository is not null) || (x?.ReconciliationFlag is not null) || (x?.ReinvestedCash is not null)))
+                Fail("NetExposureCollateralisationIndicator", "one of these must hold: NetExposureCollateralisationIndicator is present or ComponentType is present or CashCollateralCurrency is present or PriceCurrency is present or Quality is present or Maturity is present or IssuerJurisdiction is present or Type is present or TradeRepository is present or ReconciliationFlag is present or ReinvestedCash is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -16,10 +16,13 @@ public partial class InterestRateContractTerm3Validator : AbstractValidator<IInt
     {
         // ── OneElementPresentRule ── Unit is present or Value is present
         // At least one of the 2 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Unit is not null) || (x?.Value is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("InterestRateContractTerm3: At least one of the 2 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "InterestRateContractTerm3: At least one of the 2 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Unit is not null) || (x?.Value is not null)))
+                Fail("Unit", "one of these must hold: Unit is present or Value is present");
+        });
 
         AddHandWrittenRules();
     }

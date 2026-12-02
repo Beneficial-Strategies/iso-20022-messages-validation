@@ -66,10 +66,16 @@ public partial class MeetingNotificationV07Validator : AbstractValidator<IMeetin
 
         // ── PreviousNotificationIdentificationRule ── if NotificationGeneralInformation.NotificationType equals Replacement: NotificationUpdate.PreviousNotificationIdentification is present
         // If NotificationGeneralInformation/NotificationType is REPL (Replacement), then NotificationUpdate/PreviousNotificationIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.NotificationGeneralInformation?.NotificationType == NotificationType3Code.Replacement) || (x?.NotificationUpdate?.PreviousNotificationIdentification is not null))
-            .WithName("PreviousNotificationIdentificationRule")
-            .WithMessage("MeetingNotificationV07: If NotificationGeneralInformation/NotificationType is REPL (Replacement), then NotificationUpdate/PreviousNotificationIdentification must be present. (PreviousNotificationIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PreviousNotificationIdentificationRule", "MeetingNotificationV07: If NotificationGeneralInformation/NotificationType is REPL (Replacement), then NotificationUpdate/PreviousNotificationIdentification must be present. (PreviousNotificationIdentificationRule).", property, expected);
+            if (x?.NotificationGeneralInformation?.NotificationType == NotificationType3Code.Replacement)
+            {
+                if (!(x?.NotificationUpdate?.PreviousNotificationIdentification is not null))
+                    Fail("NotificationUpdate.PreviousNotificationIdentification", "must be present");
+            }
+        });
 
         // ── AgentRole1Rule ── at most one of IssuerAgent[*].Role=PRIN  is there
         // IssuerAgent/Role PRIN (Principal Agent) can only be present in a single occurrence of Issuer Agent.
@@ -77,7 +83,7 @@ public partial class MeetingNotificationV07Validator : AbstractValidator<IMeetin
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var extra in RuleOps.Surplus((x?.IssuerAgent ?? []).Select((i2, n) => ("IssuerAgent[" + n + "].Role", (object?)((i2?.Role == AgentRole1Code.PrincipalAgent) ? "yes" : null), n))))
-                ctx.AddFailure(new ValidationFailure(extra.Property, "MeetingNotificationV07: IssuerAgent/Role PRIN (Principal Agent) can only be present in a single occurrence of Issuer Agent. (AgentRole1Rule). " + extra.Property + ": more than one occurrence; the first is " + extra.First + ".") { ErrorCode = "AgentRole1Rule" });
+                ctx.Report("AgentRole1Rule", "MeetingNotificationV07: IssuerAgent/Role PRIN (Principal Agent) can only be present in a single occurrence of Issuer Agent. (AgentRole1Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 
         AddHandWrittenRules();

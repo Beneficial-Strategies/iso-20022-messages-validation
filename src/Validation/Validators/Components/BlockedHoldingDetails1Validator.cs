@@ -16,31 +16,55 @@ public partial class BlockedHoldingDetails1Validator : AbstractValidator<IBlocke
     {
         // ── PartialHoldingUnits1Rule ── if BlockedHolding equals NonPartialHolding: PartialHoldingUnits is absent
         // If BlockHolding is “NPRH” then PartialHoldingUnits must not be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockedHolding == Holding1Code.NonPartialHolding) || (!(x?.PartialHoldingUnits is not null)))
-            .WithName("PartialHoldingUnits1Rule")
-            .WithMessage("BlockedHoldingDetails1: If BlockHolding is “NPRH” then PartialHoldingUnits must not be present. (PartialHoldingUnits1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PartialHoldingUnits1Rule", "BlockedHoldingDetails1: If BlockHolding is “NPRH” then PartialHoldingUnits must not be present. (PartialHoldingUnits1Rule).", property, expected);
+            if (x?.BlockedHolding == Holding1Code.NonPartialHolding)
+            {
+                if (!(!(x?.PartialHoldingUnits is not null)))
+                    Fail("PartialHoldingUnits", "must not be present");
+            }
+        });
 
         // ── PartialHoldingUnits2Rule ── if BlockedHolding equals PartialHolding: PartialHoldingUnits is present
         // If BlockHolding is “PRTH” then PartialHoldingUnits is mandatory.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockedHolding == Holding1Code.PartialHolding) || (x?.PartialHoldingUnits is not null))
-            .WithName("PartialHoldingUnits2Rule")
-            .WithMessage("BlockedHoldingDetails1: If BlockHolding is “PRTH” then PartialHoldingUnits is mandatory. (PartialHoldingUnits2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PartialHoldingUnits2Rule", "BlockedHoldingDetails1: If BlockHolding is “PRTH” then PartialHoldingUnits is mandatory. (PartialHoldingUnits2Rule).", property, expected);
+            if (x?.BlockedHolding == Holding1Code.PartialHolding)
+            {
+                if (!(x?.PartialHoldingUnits is not null))
+                    Fail("PartialHoldingUnits", "must be present");
+            }
+        });
 
         // ── PartialHoldingUnits3Rule ── if BlockedHolding equals Certificate: PartialHoldingUnits is absent
         // If BlockHolding is “CERT” then PartialHoldingUnits must not be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockedHolding == Holding1Code.Certificate) || (!(x?.PartialHoldingUnits is not null)))
-            .WithName("PartialHoldingUnits3Rule")
-            .WithMessage("BlockedHoldingDetails1: If BlockHolding is “CERT” then PartialHoldingUnits must not be present. (PartialHoldingUnits3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PartialHoldingUnits3Rule", "BlockedHoldingDetails1: If BlockHolding is “CERT” then PartialHoldingUnits must not be present. (PartialHoldingUnits3Rule).", property, expected);
+            if (x?.BlockedHolding == Holding1Code.Certificate)
+            {
+                if (!(!(x?.PartialHoldingUnits is not null)))
+                    Fail("PartialHoldingUnits", "must not be present");
+            }
+        });
 
         // ── HoldingCertificateNumberRule ── if BlockedHolding equals Certificate: HoldingCertificateNumber is present
         // If BlockHolding is “CERT” then HoldingCertificateNumber is mandatory.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockedHolding == Holding1Code.Certificate) || (x?.HoldingCertificateNumber is not null))
-            .WithName("HoldingCertificateNumberRule")
-            .WithMessage("BlockedHoldingDetails1: If BlockHolding is “CERT” then HoldingCertificateNumber is mandatory. (HoldingCertificateNumberRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("HoldingCertificateNumberRule", "BlockedHoldingDetails1: If BlockHolding is “CERT” then HoldingCertificateNumber is mandatory. (HoldingCertificateNumberRule).", property, expected);
+            if (x?.BlockedHolding == Holding1Code.Certificate)
+            {
+                if (!(x?.HoldingCertificateNumber is not null))
+                    Fail("HoldingCertificateNumber", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

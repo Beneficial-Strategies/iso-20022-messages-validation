@@ -48,10 +48,16 @@ public partial class Undertaking4Validator : AbstractValidator<IUndertaking4>
 
         // ── MultipleDemandIndicatorRule ── if MultipleDemandIndicator equals true: PartialDemandIndicator differs from false
         // If MultipleDemandIndicator is "true" or "1" (Yes), then PartialDemandIndicator cannot be "false" or "0" (No).
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.MultipleDemandIndicator, "true")) || (!RuleOps.IsText(x?.PartialDemandIndicator, "false")))
-            .WithName("MultipleDemandIndicatorRule")
-            .WithMessage("Undertaking4: If MultipleDemandIndicator is \"true\" or \"1\" (Yes), then PartialDemandIndicator cannot be \"false\" or \"0\" (No). (MultipleDemandIndicatorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MultipleDemandIndicatorRule", "Undertaking4: If MultipleDemandIndicator is \"true\" or \"1\" (Yes), then PartialDemandIndicator cannot be \"false\" or \"0\" (No). (MultipleDemandIndicatorRule).", property, expected);
+            if (RuleOps.IsText(x?.MultipleDemandIndicator, "true"))
+            {
+                if (!(!RuleOps.IsText(x?.PartialDemandIndicator, "false")))
+                    Fail("PartialDemandIndicator", "must not equal false");
+            }
+        });
 
         AddHandWrittenRules();
     }

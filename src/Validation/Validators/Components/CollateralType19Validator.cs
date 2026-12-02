@@ -22,10 +22,13 @@ public partial class CollateralType19Validator : AbstractValidator<ICollateralTy
 
         // ── OneElementPresentRule ── Security[*] is present or Cash[*] is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (((x?.Security ?? []).All(i1 => i1 is not null)) && ((x?.Security?.Any() ?? false))) || (((x?.Cash ?? []).All(i2 => i2 is not null)) && ((x?.Cash?.Any() ?? false))))
-            .WithName("OneElementPresentRule")
-            .WithMessage("CollateralType19: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "CollateralType19: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((((x?.Security ?? []).All(i1 => i1 is not null)) && ((x?.Security?.Any() ?? false))) || (((x?.Cash ?? []).All(i2 => i2 is not null)) && ((x?.Cash?.Any() ?? false)))))
+                Fail("Security[*]", "one of these must hold: Security[*] is present or Cash[*] is present");
+        });
 
         AddHandWrittenRules();
     }

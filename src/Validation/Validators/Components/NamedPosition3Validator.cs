@@ -29,10 +29,13 @@ public partial class NamedPosition3Validator : AbstractValidator<INamedPosition3
 
         // ── OneElementPresentRule ── GeneralInformation[*] is present or Loan[*] is present or Collateral[*] is present or Margin[*] is present or Reuse[*] is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (((x?.GeneralInformation ?? []).All(i1 => i1 is not null)) && ((x?.GeneralInformation?.Any() ?? false))) || (((x?.Loan ?? []).All(i2 => i2 is not null)) && ((x?.Loan?.Any() ?? false))) || (((x?.Collateral ?? []).All(i3 => i3 is not null)) && ((x?.Collateral?.Any() ?? false))) || (((x?.Margin ?? []).All(i4 => i4 is not null)) && ((x?.Margin?.Any() ?? false))) || (((x?.Reuse ?? []).All(i5 => i5 is not null)) && ((x?.Reuse?.Any() ?? false))))
-            .WithName("OneElementPresentRule")
-            .WithMessage("NamedPosition3: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "NamedPosition3: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((((x?.GeneralInformation ?? []).All(i1 => i1 is not null)) && ((x?.GeneralInformation?.Any() ?? false))) || (((x?.Loan ?? []).All(i2 => i2 is not null)) && ((x?.Loan?.Any() ?? false))) || (((x?.Collateral ?? []).All(i3 => i3 is not null)) && ((x?.Collateral?.Any() ?? false))) || (((x?.Margin ?? []).All(i4 => i4 is not null)) && ((x?.Margin?.Any() ?? false))) || (((x?.Reuse ?? []).All(i5 => i5 is not null)) && ((x?.Reuse?.Any() ?? false)))))
+                Fail("GeneralInformation[*]", "one of these must hold: GeneralInformation[*] is present or Loan[*] is present or Collateral[*] is present or Margin[*] is present or Reuse[*] is present");
+        });
 
         AddHandWrittenRules();
     }

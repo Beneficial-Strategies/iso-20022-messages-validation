@@ -29,10 +29,13 @@ public partial class LiquidityDebitTransfer4Validator : AbstractValidator<ILiqui
 
         // ── DebtorAccountRule ── Debtor is present or DebtorAccount is present
         // At least DebitAccount or Debtor must be present, or both.
-        RuleFor(x => x)
-            .Must(x => (x?.Debtor is not null) || (x?.DebtorAccount is not null))
-            .WithName("DebtorAccountRule")
-            .WithMessage("LiquidityDebitTransfer4: At least DebitAccount or Debtor must be present, or both. (DebtorAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DebtorAccountRule", "LiquidityDebitTransfer4: At least DebitAccount or Debtor must be present, or both. (DebtorAccountRule).", property, expected);
+            if (!((x?.Debtor is not null) || (x?.DebtorAccount is not null)))
+                Fail("Debtor", "one of these must hold: Debtor is present or DebtorAccount is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -34,10 +34,16 @@ public partial class RedemptionMultipleExecution07Validator : AbstractValidator<
         // ── BulkCashSettlementDetailsRule ── if IndividualExecutionDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either one or more occurrences of IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.
         // (the rule is read from the prose (translations/BulkCashSettlementDetailsRule.ececb998.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null)) || (!(x?.BulkCashSettlementDetails is not null)))
-            .WithName("BulkCashSettlementDetailsRule")
-            .WithMessage("RedemptionMultipleExecution07: Either one or more occurrences of IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BulkCashSettlementDetailsRule", "RedemptionMultipleExecution07: Either one or more occurrences of IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetailsRule).", property, expected);
+            if ((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
+            {
+                if (!(!(x?.BulkCashSettlementDetails is not null)))
+                    Fail("BulkCashSettlementDetails", "must not be present");
+            }
+        });
 
         // ── SettlementCurrencyRule ── if BulkCashSettlementDetails is present: IndividualExecutionDetails[*].SettlementAmount.@Currency is one value in all items (with )
         // If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualExecutionDetails.
@@ -45,15 +51,32 @@ public partial class RedemptionMultipleExecution07Validator : AbstractValidator<
         RuleFor(x => x)
             .Must(x => !(x?.BulkCashSettlementDetails is not null) || (RuleOps.AllSame((x?.IndividualExecutionDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency))))
             .WithName("SettlementCurrencyRule")
+            .WithErrorCode("SettlementCurrencyRule")
             .WithMessage("RedemptionMultipleExecution07: If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualExecutionDetails. (SettlementCurrencyRule).");
 
         // ── OrderOriginatorEligibility3Rule ── if InvestmentAccountDetails.OrderOriginatorEligibility is present: IndividualExecutionDetails[*].RelatedPartyDetails[*].OrderOriginatorEligibility is absent
         // Either InvestmentAccountDetails/OrderOriginatorEligibility or one or more occurrences of IndividualExecutionDetails/RelatedPartyDetails/OrderOriginatorEligibility may be present, but not both.
         // (the rule is read from the prose (translations/OrderOriginatorEligibility3Rule.78f61f3f.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null) || ((x?.IndividualExecutionDetails ?? []).All(i1 => (i1?.RelatedPartyDetails ?? []).All(i2 => !(i2?.OrderOriginatorEligibility is not null)))))
-            .WithName("OrderOriginatorEligibility3Rule")
-            .WithMessage("RedemptionMultipleExecution07: Either InvestmentAccountDetails/OrderOriginatorEligibility or one or more occurrences of IndividualExecutionDetails/RelatedPartyDetails/OrderOriginatorEligibility may be present, but not both. (OrderOriginatorEligibility3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OrderOriginatorEligibility3Rule", "RedemptionMultipleExecution07: Either InvestmentAccountDetails/OrderOriginatorEligibility or one or more occurrences of IndividualExecutionDetails/RelatedPartyDetails/OrderOriginatorEligibility may be present, but not both. (OrderOriginatorEligibility3Rule).", property, expected);
+            if (x?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.IndividualExecutionDetails ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i2 in i1?.RelatedPartyDetails ?? [])
+                    {
+                        if (!(!(i2?.OrderOriginatorEligibility is not null)))
+                            Fail("IndividualExecutionDetails[" + r2 + "].RelatedPartyDetails[" + r3 + "].OrderOriginatorEligibility", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         // ── TotalSettlementCurrencyRule ── if TotalSettlementAmount is present: IndividualExecutionDetails[*].SettlementAmount.@Currency is one value in all items (with )
         // If TotalSettlementAmount is present, then Currency in IndividualExecutionDetails/SettlementAmount, must be the same in all occurrences of IndividualExecutionDetails.
@@ -61,6 +84,7 @@ public partial class RedemptionMultipleExecution07Validator : AbstractValidator<
         RuleFor(x => x)
             .Must(x => !(x?.TotalSettlementAmount is not null) || (RuleOps.AllSame((x?.IndividualExecutionDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency))))
             .WithName("TotalSettlementCurrencyRule")
+            .WithErrorCode("TotalSettlementCurrencyRule")
             .WithMessage("RedemptionMultipleExecution07: If TotalSettlementAmount is present, then Currency in IndividualExecutionDetails/SettlementAmount, must be the same in all occurrences of IndividualExecutionDetails. (TotalSettlementCurrencyRule).");
 
         AddHandWrittenRules();

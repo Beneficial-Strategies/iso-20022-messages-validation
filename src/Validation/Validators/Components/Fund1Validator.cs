@@ -35,24 +35,42 @@ public partial class Fund1Validator : AbstractValidator<IFund1>
 
         // ── FundIdentification1Rule ── if Identification is absent: Name is present or LegalEntityIdentifier is present
         // If Identification is not present, then Name or LegalEntityIdentifier must be present. Identification, Name and Legal Entity Identifier may all be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.Identification is not null)) || ((x?.Name is not null) || (x?.LegalEntityIdentifier is not null)))
-            .WithName("FundIdentification1Rule")
-            .WithMessage("Fund1: If Identification is not present, then Name or LegalEntityIdentifier must be present. Identification, Name and Legal Entity Identifier may all be present. (FundIdentification1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FundIdentification1Rule", "Fund1: If Identification is not present, then Name or LegalEntityIdentifier must be present. Identification, Name and Legal Entity Identifier may all be present. (FundIdentification1Rule).", property, expected);
+            if (!(x?.Identification is not null))
+            {
+                if (!((x?.Name is not null) || (x?.LegalEntityIdentifier is not null)))
+                    Fail("Name", "one of these must hold: Name is present or LegalEntityIdentifier is present");
+            }
+        });
 
         // ── FundIdentification2Rule ── if Name is absent: Identification is present or LegalEntityIdentifier is absent
         // If Name is not present, then Identification or Legal Entity Identifier must be present. Identification, Name and Legal Entity Identifier may all be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.Name is not null)) || ((x?.Identification is not null) || (!(x?.LegalEntityIdentifier is not null))))
-            .WithName("FundIdentification2Rule")
-            .WithMessage("Fund1: If Name is not present, then Identification or Legal Entity Identifier must be present. Identification, Name and Legal Entity Identifier may all be present. (FundIdentification2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FundIdentification2Rule", "Fund1: If Name is not present, then Identification or Legal Entity Identifier must be present. Identification, Name and Legal Entity Identifier may all be present. (FundIdentification2Rule).", property, expected);
+            if (!(x?.Name is not null))
+            {
+                if (!((x?.Identification is not null) || (!(x?.LegalEntityIdentifier is not null))))
+                    Fail("Identification", "one of these must hold: Identification is present or LegalEntityIdentifier is absent");
+            }
+        });
 
         // ── FundIdentification3Rule ── if LegalEntityIdentifier is absent: Identification is present or Name is present
         // If Legal Entity Identifier is not present, then Identification or Name must be present. Identification, Name and Legal Entity Identifier may all be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.LegalEntityIdentifier is not null)) || ((x?.Identification is not null) || (x?.Name is not null)))
-            .WithName("FundIdentification3Rule")
-            .WithMessage("Fund1: If Legal Entity Identifier is not present, then Identification or Name must be present. Identification, Name and Legal Entity Identifier may all be present. (FundIdentification3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FundIdentification3Rule", "Fund1: If Legal Entity Identifier is not present, then Identification or Name must be present. Identification, Name and Legal Entity Identifier may all be present. (FundIdentification3Rule).", property, expected);
+            if (!(x?.LegalEntityIdentifier is not null))
+            {
+                if (!((x?.Identification is not null) || (x?.Name is not null)))
+                    Fail("Identification", "one of these must hold: Identification is present or Name is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

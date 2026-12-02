@@ -25,10 +25,16 @@ public partial class LimitCriteria7Validator : AbstractValidator<ILimitCriteria7
 
         // ── ReturnCriteriaAndOrSearchCriteriaRule ── if ReturnCriteria is absent: SearchCriteria[1] is present
         // If ReturnCriteria is not present, then at least one occurrence of SearchCriteria must be present. If ReturnCriteria is present, then any occurrence of SearchCriteria is optional.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.ReturnCriteria is not null)) || (x?.SearchCriteria?.Skip(0).FirstOrDefault() is not null))
-            .WithName("ReturnCriteriaAndOrSearchCriteriaRule")
-            .WithMessage("LimitCriteria7: If ReturnCriteria is not present, then at least one occurrence of SearchCriteria must be present. If ReturnCriteria is present, then any occurrence of SearchCriteria is optional. (ReturnCriteriaAndOrSearchCriteriaRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReturnCriteriaAndOrSearchCriteriaRule", "LimitCriteria7: If ReturnCriteria is not present, then at least one occurrence of SearchCriteria must be present. If ReturnCriteria is present, then any occurrence of SearchCriteria is optional. (ReturnCriteriaAndOrSearchCriteriaRule).", property, expected);
+            if (!(x?.ReturnCriteria is not null))
+            {
+                if (!(x?.SearchCriteria?.Skip(0).FirstOrDefault() is not null))
+                    Fail("SearchCriteria[0]", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

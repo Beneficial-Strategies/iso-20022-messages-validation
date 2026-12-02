@@ -30,26 +30,44 @@ public partial class Trade9Validator : AbstractValidator<ITrade9>
         // ── ForeignExchangeTradeProduct1Rule ── if ForeignExchangeTradeProduct equals FORW or ForeignExchangeTradeProduct equals NDFO or ForeignExchangeTradeProduct equals SPOT: ForeignExchangeDetails is present
         // If ForeignExchangeTradeProduct is equal to 'FORW' (Foreign Exchange Forward) or 'NDFO' (Foreign Exchange Non Deliverable Forward) or 'SPOT' (Foreign Exchange Spot), then ForeignExchangeDetails must be present.
         // (the rule is read from the prose (translations/ForeignExchangeTradeProduct1Rule.0969b603.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeForward) || (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeNonDeliverableForward) || (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSpot)) || (x?.ForeignExchangeDetails is not null))
-            .WithName("ForeignExchangeTradeProduct1Rule")
-            .WithMessage("Trade9: If ForeignExchangeTradeProduct is equal to 'FORW' (Foreign Exchange Forward) or 'NDFO' (Foreign Exchange Non Deliverable Forward) or 'SPOT' (Foreign Exchange Spot), then ForeignExchangeDetails must be present. (ForeignExchangeTradeProduct1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ForeignExchangeTradeProduct1Rule", "Trade9: If ForeignExchangeTradeProduct is equal to 'FORW' (Foreign Exchange Forward) or 'NDFO' (Foreign Exchange Non Deliverable Forward) or 'SPOT' (Foreign Exchange Spot), then ForeignExchangeDetails must be present. (ForeignExchangeTradeProduct1Rule).", property, expected);
+            if ((x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeForward) || (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeNonDeliverableForward) || (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSpot))
+            {
+                if (!(x?.ForeignExchangeDetails is not null))
+                    Fail("ForeignExchangeDetails", "must be present");
+            }
+        });
 
         // ── ForeignExchangeTradeProduct2Rule ── if ForeignExchangeTradeProduct equals SWAP: SwapLeg is present
         // If Foreign Exchange Trade Product is equal to 'SWAP' (Foreign Exchange Swap), then SwapLeg must be present.
         // (the rule is read from the prose (translations/ForeignExchangeTradeProduct2Rule.83e8b77c.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSWAP) || ((x?.SwapLeg?.Any() ?? false)))
-            .WithName("ForeignExchangeTradeProduct2Rule")
-            .WithMessage("Trade9: If Foreign Exchange Trade Product is equal to 'SWAP' (Foreign Exchange Swap), then SwapLeg must be present. (ForeignExchangeTradeProduct2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ForeignExchangeTradeProduct2Rule", "Trade9: If Foreign Exchange Trade Product is equal to 'SWAP' (Foreign Exchange Swap), then SwapLeg must be present. (ForeignExchangeTradeProduct2Rule).", property, expected);
+            if (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSWAP)
+            {
+                if (!((x?.SwapLeg?.Any() ?? false)))
+                    Fail("SwapLeg", "must be present");
+            }
+        });
 
         // ── SwapLegRule ── if ForeignExchangeTradeProduct equals SWAP: SwapLeg is present
         // If Foreign ExchangeTradeProduct is equal to 'SWAP' (Foreign Exchange Swap), then SwapLeg must be present.
         // (the rule is read from the prose (translations/SwapLegRule.a1f66f3e.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSWAP) || ((x?.SwapLeg?.Any() ?? false)))
-            .WithName("SwapLegRule")
-            .WithMessage("Trade9: If Foreign ExchangeTradeProduct is equal to 'SWAP' (Foreign Exchange Swap), then SwapLeg must be present. (SwapLegRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SwapLegRule", "Trade9: If Foreign ExchangeTradeProduct is equal to 'SWAP' (Foreign Exchange Swap), then SwapLeg must be present. (SwapLegRule).", property, expected);
+            if (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSWAP)
+            {
+                if (!((x?.SwapLeg?.Any() ?? false)))
+                    Fail("SwapLeg", "must be present");
+            }
+        });
 
         // FixingCurrencyAndFixingDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
         //   If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward), then FixingCurrency and FixingDate must be present.

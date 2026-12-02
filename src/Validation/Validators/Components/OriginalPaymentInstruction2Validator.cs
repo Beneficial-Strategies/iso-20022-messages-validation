@@ -23,24 +23,51 @@ public partial class OriginalPaymentInstruction2Validator : AbstractValidator<IO
 
         // ── PaymentInformationReversalAndTransactionInformationNotPresentRule ── if PaymentInformationReversal is present and PaymentInformationReversal equals true: TransactionInformation[*] is absent
         // If PaymentInformationReversal is true, then TransactionInformation is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.PaymentInformationReversal is not null) && (RuleOps.IsText(x?.PaymentInformationReversal, "true"))) || ((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
-            .WithName("PaymentInformationReversalAndTransactionInformationNotPresentRule")
-            .WithMessage("OriginalPaymentInstruction2: If PaymentInformationReversal is true, then TransactionInformation is not allowed. (PaymentInformationReversalAndTransactionInformationNotPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentInformationReversalAndTransactionInformationNotPresentRule", "OriginalPaymentInstruction2: If PaymentInformationReversal is true, then TransactionInformation is not allowed. (PaymentInformationReversalAndTransactionInformationNotPresentRule).", property, expected);
+            if ((x?.PaymentInformationReversal is not null) && (RuleOps.IsText(x?.PaymentInformationReversal, "true")))
+            {
+                if (!((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
+                    Fail("TransactionInformation[*]", "must not be present");
+            }
+        });
 
         // ── PaymentInformationReversalAndTransactionInformationPresentRule ── if PaymentInformationReversal is present and PaymentInformationReversal equals false: TransactionInformation[*] is present
         // If PaymentInformationReversal is false, then at least one occurrence of TransactionInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.PaymentInformationReversal is not null) && (RuleOps.IsText(x?.PaymentInformationReversal, "false"))) || (((x?.TransactionInformation ?? []).All(i1 => i1 is not null)) && ((x?.TransactionInformation?.Any() ?? false))))
-            .WithName("PaymentInformationReversalAndTransactionInformationPresentRule")
-            .WithMessage("OriginalPaymentInstruction2: If PaymentInformationReversal is false, then at least one occurrence of TransactionInformation must be present. (PaymentInformationReversalAndTransactionInformationPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentInformationReversalAndTransactionInformationPresentRule", "OriginalPaymentInstruction2: If PaymentInformationReversal is false, then at least one occurrence of TransactionInformation must be present. (PaymentInformationReversalAndTransactionInformationPresentRule).", property, expected);
+            if ((x?.PaymentInformationReversal is not null) && (RuleOps.IsText(x?.PaymentInformationReversal, "false")))
+            {
+                if (!(((x?.TransactionInformation ?? []).All(i1 => i1 is not null)) && ((x?.TransactionInformation?.Any() ?? false))))
+                    Fail("TransactionInformation[*]", "must be present");
+            }
+        });
 
         // ── PaymentInformationReversalAndReasonRule ── if PaymentInformationReversal is present and PaymentInformationReversal equals true: ReversalReasonInformation[*].Reason is present
         // If PaymentInformationReversal is true, then ReversalReasonInformation/ReversalReason must present.
-        RuleFor(x => x)
-            .Must(x => !((x?.PaymentInformationReversal is not null) && (RuleOps.IsText(x?.PaymentInformationReversal, "true"))) || (((x?.ReversalReasonInformation ?? []).All(i1 => i1?.Reason is not null)) && ((x?.ReversalReasonInformation ?? []).Any(i2 => i2?.Reason is not null))))
-            .WithName("PaymentInformationReversalAndReasonRule")
-            .WithMessage("OriginalPaymentInstruction2: If PaymentInformationReversal is true, then ReversalReasonInformation/ReversalReason must present. (PaymentInformationReversalAndReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentInformationReversalAndReasonRule", "OriginalPaymentInstruction2: If PaymentInformationReversal is true, then ReversalReasonInformation/ReversalReason must present. (PaymentInformationReversalAndReasonRule).", property, expected);
+            if ((x?.PaymentInformationReversal is not null) && (RuleOps.IsText(x?.PaymentInformationReversal, "true")))
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.ReversalReasonInformation ?? [])
+                {
+                    found1++;
+                    if (!(i1?.Reason is not null))
+                        Fail("ReversalReasonInformation[" + r2 + "].Reason", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("ReversalReasonInformation", "must have at least one occurrence with Reason");
+            }
+        });
 
         AddHandWrittenRules();
     }

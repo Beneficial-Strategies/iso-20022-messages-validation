@@ -41,10 +41,16 @@ public partial class NotificationEntry1Validator : AbstractValidator<INotificati
         // ── StatusAndBookingDateRule ── if Status equals PDNG: BookingDate is absent
         // If Status is pending, BookingDate is not allowed.
         // (the rule is read from the prose (translations/StatusAndBookingDateRule.c753de93.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Status == EntryStatus4Code.Pending) || (!(x?.BookingDate is not null)))
-            .WithName("StatusAndBookingDateRule")
-            .WithMessage("NotificationEntry1: If Status is pending, BookingDate is not allowed. (StatusAndBookingDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusAndBookingDateRule", "NotificationEntry1: If Status is pending, BookingDate is not allowed. (StatusAndBookingDateRule).", property, expected);
+            if (x?.Status == EntryStatus4Code.Pending)
+            {
+                if (!(!(x?.BookingDate is not null)))
+                    Fail("BookingDate", "must not be present");
+            }
+        });
 
         // ReferenceGuideline: a guideline of the specification, not a rule to check:
         //   At least one reference should present to identify the underlying transaction(s).

@@ -23,10 +23,16 @@ public partial class RequestHandling4Validator : AbstractValidator<IRequestHandl
 
         // ── DescriptionRule ── if Status.Code is present: Description is absent
         // If Description is present, then Status/Code is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.Status as BeneficialStrategies.Iso20022.Choices.RequestStatus1Choice.ICode) is not null) || (!(x?.Description is not null)))
-            .WithName("DescriptionRule")
-            .WithMessage("RequestHandling4: If Description is present, then Status/Code is not allowed. (DescriptionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DescriptionRule", "RequestHandling4: If Description is present, then Status/Code is not allowed. (DescriptionRule).", property, expected);
+            if ((x?.Status as BeneficialStrategies.Iso20022.Choices.RequestStatus1Choice.ICode) is not null)
+            {
+                if (!(!(x?.Description is not null)))
+                    Fail("Description", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -31,10 +31,16 @@ public partial class InvestigationReason2Validator : AbstractValidator<IInvestig
 
         // ── InvestigationReasonAndAdditionalRequestDataRule ── if Reason.Code is in ValidationRuleNarrative1Code: AdditionalRequestData[*] is present
         // If Reason/Code is Narrative (NARR), then AdditionalRequestData must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.InList((x?.Reason as BeneficialStrategies.Iso20022.Choices.InvestigationReason1Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code)) || ((x?.AdditionalRequestData is not null) && (x?.AdditionalRequestData is not null)))
-            .WithName("InvestigationReasonAndAdditionalRequestDataRule")
-            .WithMessage("InvestigationReason2: If Reason/Code is Narrative (NARR), then AdditionalRequestData must be present. (InvestigationReasonAndAdditionalRequestDataRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InvestigationReasonAndAdditionalRequestDataRule", "InvestigationReason2: If Reason/Code is Narrative (NARR), then AdditionalRequestData must be present. (InvestigationReasonAndAdditionalRequestDataRule).", property, expected);
+            if (RuleOps.InList((x?.Reason as BeneficialStrategies.Iso20022.Choices.InvestigationReason1Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code))
+            {
+                if (!((x?.AdditionalRequestData is not null) && (x?.AdditionalRequestData is not null)))
+                    Fail("AdditionalRequestData[*]", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

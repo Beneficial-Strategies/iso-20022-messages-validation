@@ -30,10 +30,13 @@ public partial class Fee1Validator : AbstractValidator<IFee1>
         // ── FeeElementRule ── Basis is present or StandardAmount is present or StandardRate is present or DiscountDetails is present or RequestedAmount is present or RequestedRate is present or NonStandardSLAReference is present or RecipientIdentification is present
         // One of the elements (Basis, StandardAmount, StandardRate, DiscountDetails, RequestedAmount, RequestedRate, NonStandardSLAReference, RecipientIdentification) must be present.
         // (the rule is read from the prose (translations/FeeElementRule.06d424b6.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Basis is not null) || (x?.StandardAmount is not null) || (x?.StandardRate is not null) || (x?.DiscountDetails is not null) || (x?.RequestedAmount is not null) || (x?.RequestedRate is not null) || (x?.NonStandardSLAReference is not null) || (x?.RecipientIdentification is not null))
-            .WithName("FeeElementRule")
-            .WithMessage("Fee1: One of the elements (Basis, StandardAmount, StandardRate, DiscountDetails, RequestedAmount, RequestedRate, NonStandardSLAReference, RecipientIdentification) must be present. (FeeElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FeeElementRule", "Fee1: One of the elements (Basis, StandardAmount, StandardRate, DiscountDetails, RequestedAmount, RequestedRate, NonStandardSLAReference, RecipientIdentification) must be present. (FeeElementRule).", property, expected);
+            if (!((x?.Basis is not null) || (x?.StandardAmount is not null) || (x?.StandardRate is not null) || (x?.DiscountDetails is not null) || (x?.RequestedAmount is not null) || (x?.RequestedRate is not null) || (x?.NonStandardSLAReference is not null) || (x?.RecipientIdentification is not null)))
+                Fail("Basis", "one of these must hold: Basis is present or StandardAmount is present or StandardRate is present or DiscountDetails is present or RequestedAmount is present or RequestedRate is present or NonStandardSLAReference is present or RecipientIdentification is present");
+        });
 
         // StandardFeeAmountCalculation: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.
         //   If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount.

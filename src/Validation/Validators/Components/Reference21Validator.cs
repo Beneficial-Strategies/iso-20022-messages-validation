@@ -16,38 +16,68 @@ public partial class Reference21Validator : AbstractValidator<IReference21>
     {
         // ── SenderCollateralTransactionIdentificationPresenceRule ── if SenderCollateralTransactionIdentification is absent: ReceiverCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or ReceiverCollateralContractIdentification is present or CommonTransactionIdentification is present
         // If Sender Collateral Transaction Identification is absent then Receiver Collateral Transaction Identification or Sender Collateral Contract Identification or Receiver Collateral Contract Identification or Common Transaction Identification must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.SenderCollateralTransactionIdentification is not null)) || ((x?.ReceiverCollateralTransactionIdentification is not null) || (x?.SenderCollateralContractIdentification is not null) || (x?.ReceiverCollateralContractIdentification is not null) || (x?.CommonTransactionIdentification is not null)))
-            .WithName("SenderCollateralTransactionIdentificationPresenceRule")
-            .WithMessage("Reference21: If Sender Collateral Transaction Identification is absent then Receiver Collateral Transaction Identification or Sender Collateral Contract Identification or Receiver Collateral Contract Identification or Common Transaction Identification must be present. (SenderCollateralTransactionIdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SenderCollateralTransactionIdentificationPresenceRule", "Reference21: If Sender Collateral Transaction Identification is absent then Receiver Collateral Transaction Identification or Sender Collateral Contract Identification or Receiver Collateral Contract Identification or Common Transaction Identification must be present. (SenderCollateralTransactionIdentificationPresenceRule).", property, expected);
+            if (!(x?.SenderCollateralTransactionIdentification is not null))
+            {
+                if (!((x?.ReceiverCollateralTransactionIdentification is not null) || (x?.SenderCollateralContractIdentification is not null) || (x?.ReceiverCollateralContractIdentification is not null) || (x?.CommonTransactionIdentification is not null)))
+                    Fail("ReceiverCollateralTransactionIdentification", "one of these must hold: ReceiverCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or ReceiverCollateralContractIdentification is present or CommonTransactionIdentification is present");
+            }
+        });
 
         // ── ReceiverCollateralTransactionIdentificationPresenceRule ── if ReceiverCollateralTransactionIdentification is absent: SenderCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or ReceiverCollateralContractIdentification is present or CommonTransactionIdentification is present
         // If Receiver Collateral Transaction Identification is absent then Sender Collateral Transaction Identification or Sender Collateral Contract Identification or Receiver Collateral Contract Identification or Common Transaction Identification must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.ReceiverCollateralTransactionIdentification is not null)) || ((x?.SenderCollateralTransactionIdentification is not null) || (x?.SenderCollateralContractIdentification is not null) || (x?.ReceiverCollateralContractIdentification is not null) || (x?.CommonTransactionIdentification is not null)))
-            .WithName("ReceiverCollateralTransactionIdentificationPresenceRule")
-            .WithMessage("Reference21: If Receiver Collateral Transaction Identification is absent then Sender Collateral Transaction Identification or Sender Collateral Contract Identification or Receiver Collateral Contract Identification or Common Transaction Identification must be present. (ReceiverCollateralTransactionIdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceiverCollateralTransactionIdentificationPresenceRule", "Reference21: If Receiver Collateral Transaction Identification is absent then Sender Collateral Transaction Identification or Sender Collateral Contract Identification or Receiver Collateral Contract Identification or Common Transaction Identification must be present. (ReceiverCollateralTransactionIdentificationPresenceRule).", property, expected);
+            if (!(x?.ReceiverCollateralTransactionIdentification is not null))
+            {
+                if (!((x?.SenderCollateralTransactionIdentification is not null) || (x?.SenderCollateralContractIdentification is not null) || (x?.ReceiverCollateralContractIdentification is not null) || (x?.CommonTransactionIdentification is not null)))
+                    Fail("SenderCollateralTransactionIdentification", "one of these must hold: SenderCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or ReceiverCollateralContractIdentification is present or CommonTransactionIdentification is present");
+            }
+        });
 
         // ── SenderCollateralContractIdentificationPresenceRule ── if SenderCollateralContractIdentification is absent: SenderCollateralTransactionIdentification is present or ReceiverCollateralTransactionIdentification is present or ReceiverCollateralContractIdentification is present or CommonTransactionIdentification is present
         // If Sender Collateral Contract Identification is absent then Sender Collateral Transaction Identification or Receiver Collateral Transaction Identification or Receiver Collateral Contract Identification or Common Transaction Identification must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.SenderCollateralContractIdentification is not null)) || ((x?.SenderCollateralTransactionIdentification is not null) || (x?.ReceiverCollateralTransactionIdentification is not null) || (x?.ReceiverCollateralContractIdentification is not null) || (x?.CommonTransactionIdentification is not null)))
-            .WithName("SenderCollateralContractIdentificationPresenceRule")
-            .WithMessage("Reference21: If Sender Collateral Contract Identification is absent then Sender Collateral Transaction Identification or Receiver Collateral Transaction Identification or Receiver Collateral Contract Identification or Common Transaction Identification must be present. (SenderCollateralContractIdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SenderCollateralContractIdentificationPresenceRule", "Reference21: If Sender Collateral Contract Identification is absent then Sender Collateral Transaction Identification or Receiver Collateral Transaction Identification or Receiver Collateral Contract Identification or Common Transaction Identification must be present. (SenderCollateralContractIdentificationPresenceRule).", property, expected);
+            if (!(x?.SenderCollateralContractIdentification is not null))
+            {
+                if (!((x?.SenderCollateralTransactionIdentification is not null) || (x?.ReceiverCollateralTransactionIdentification is not null) || (x?.ReceiverCollateralContractIdentification is not null) || (x?.CommonTransactionIdentification is not null)))
+                    Fail("SenderCollateralTransactionIdentification", "one of these must hold: SenderCollateralTransactionIdentification is present or ReceiverCollateralTransactionIdentification is present or ReceiverCollateralContractIdentification is present or CommonTransactionIdentification is present");
+            }
+        });
 
         // ── ReceiverCollateralContractIdentificationPresenceRule ── if ReceiverCollateralContractIdentification is absent: SenderCollateralTransactionIdentification is present or ReceiverCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or CommonTransactionIdentification is present
         // If Receiver Collateral Contract Identification is absent then Sender Collateral Transaction Identification or Receiver Collateral Transaction Identification or Sender Collateral Contract Identification or Common Transaction Identification must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.ReceiverCollateralContractIdentification is not null)) || ((x?.SenderCollateralTransactionIdentification is not null) || (x?.ReceiverCollateralTransactionIdentification is not null) || (x?.SenderCollateralContractIdentification is not null) || (x?.CommonTransactionIdentification is not null)))
-            .WithName("ReceiverCollateralContractIdentificationPresenceRule")
-            .WithMessage("Reference21: If Receiver Collateral Contract Identification is absent then Sender Collateral Transaction Identification or Receiver Collateral Transaction Identification or Sender Collateral Contract Identification or Common Transaction Identification must be present. (ReceiverCollateralContractIdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceiverCollateralContractIdentificationPresenceRule", "Reference21: If Receiver Collateral Contract Identification is absent then Sender Collateral Transaction Identification or Receiver Collateral Transaction Identification or Sender Collateral Contract Identification or Common Transaction Identification must be present. (ReceiverCollateralContractIdentificationPresenceRule).", property, expected);
+            if (!(x?.ReceiverCollateralContractIdentification is not null))
+            {
+                if (!((x?.SenderCollateralTransactionIdentification is not null) || (x?.ReceiverCollateralTransactionIdentification is not null) || (x?.SenderCollateralContractIdentification is not null) || (x?.CommonTransactionIdentification is not null)))
+                    Fail("SenderCollateralTransactionIdentification", "one of these must hold: SenderCollateralTransactionIdentification is present or ReceiverCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or CommonTransactionIdentification is present");
+            }
+        });
 
         // ── CommonTransactionIdentificationPresenceRule ── if CommonTransactionIdentification is absent: SenderCollateralTransactionIdentification is present or ReceiverCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or ReceiverCollateralContractIdentification is present
         // If Common Transaction Identification is absent then Sender Collateral Transaction Identification or Receiver Collateral Transaction Identification or Sender Collateral Contract Identification or Receiver Collateral Contract Identification must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.CommonTransactionIdentification is not null)) || ((x?.SenderCollateralTransactionIdentification is not null) || (x?.ReceiverCollateralTransactionIdentification is not null) || (x?.SenderCollateralContractIdentification is not null) || (x?.ReceiverCollateralContractIdentification is not null)))
-            .WithName("CommonTransactionIdentificationPresenceRule")
-            .WithMessage("Reference21: If Common Transaction Identification is absent then Sender Collateral Transaction Identification or Receiver Collateral Transaction Identification or Sender Collateral Contract Identification or Receiver Collateral Contract Identification must be present. (CommonTransactionIdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CommonTransactionIdentificationPresenceRule", "Reference21: If Common Transaction Identification is absent then Sender Collateral Transaction Identification or Receiver Collateral Transaction Identification or Sender Collateral Contract Identification or Receiver Collateral Contract Identification must be present. (CommonTransactionIdentificationPresenceRule).", property, expected);
+            if (!(x?.CommonTransactionIdentification is not null))
+            {
+                if (!((x?.SenderCollateralTransactionIdentification is not null) || (x?.ReceiverCollateralTransactionIdentification is not null) || (x?.SenderCollateralContractIdentification is not null) || (x?.ReceiverCollateralContractIdentification is not null)))
+                    Fail("SenderCollateralTransactionIdentification", "one of these must hold: SenderCollateralTransactionIdentification is present or ReceiverCollateralTransactionIdentification is present or SenderCollateralContractIdentification is present or ReceiverCollateralContractIdentification is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

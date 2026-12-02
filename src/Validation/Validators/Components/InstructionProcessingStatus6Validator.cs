@@ -16,10 +16,16 @@ public partial class InstructionProcessingStatus6Validator : AbstractValidator<I
     {
         // ── AttendanceCardNumber1Rule ── if AttendanceCardNumber is present: Status equals AttendanceConfirmed
         // If AttendanceCardNumber is present, then Status must be ATTC (AttendanceConfirmed).
-        RuleFor(x => x)
-            .Must(x => !(x?.AttendanceCardNumber is not null) || (x?.Status == Status11Code.AttendanceConfirmed))
-            .WithName("AttendanceCardNumber1Rule")
-            .WithMessage("InstructionProcessingStatus6: If AttendanceCardNumber is present, then Status must be ATTC (AttendanceConfirmed). (AttendanceCardNumber1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AttendanceCardNumber1Rule", "InstructionProcessingStatus6: If AttendanceCardNumber is present, then Status must be ATTC (AttendanceConfirmed). (AttendanceCardNumber1Rule).", property, expected);
+            if (x?.AttendanceCardNumber is not null)
+            {
+                if (!(x?.Status == Status11Code.AttendanceConfirmed))
+                    Fail("Status", "must equal AttendanceConfirmed");
+            }
+        });
 
         AddHandWrittenRules();
     }

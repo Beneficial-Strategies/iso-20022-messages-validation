@@ -17,10 +17,16 @@ public partial class ChargeType2Validator : AbstractValidator<IChargeType2>
         // ── OtherCodeRule ── if Structured equals OTHR: AdditionalInformation is present
         // If Structured is OTHR, then AdditionalInformation is mandatory.
         // (the rule is read from the prose (translations/OtherCodeRule.8677fa95.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Structured == ChargeType7Code.Other) || (x?.AdditionalInformation is not null))
-            .WithName("OtherCodeRule")
-            .WithMessage("ChargeType2: If Structured is OTHR, then AdditionalInformation is mandatory. (OtherCodeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OtherCodeRule", "ChargeType2: If Structured is OTHR, then AdditionalInformation is mandatory. (OtherCodeRule).", property, expected);
+            if (x?.Structured == ChargeType7Code.Other)
+            {
+                if (!(x?.AdditionalInformation is not null))
+                    Fail("AdditionalInformation", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -51,8 +51,8 @@ public class ChargesPerTransaction5ValidatorTests
             .Set(x => x.Record).To([IsoDataFactory.With(MinimalRecord(), b2 => b2
                 .Set(x2 => x2.ChargesAccount).To(ValidAccount()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ChargesAccountTransactionOrRecord2Rule");
-        Assert.Contains(result.Errors, e => e.PropertyName == "ChargesAccountTransactionOrRecord1Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ChargesAccountTransactionOrRecord2Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ChargesAccountTransactionOrRecord1Rule");
     }
 
     [Fact]
@@ -63,8 +63,8 @@ public class ChargesPerTransaction5ValidatorTests
             .Set(x => x.Record).To([IsoDataFactory.With(MinimalRecord(), b2 => b2
                 .Set(x2 => x2.ChargesAccountOwner).To(ValidOwner()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ChargesAccountTransactionOrRecord2Rule");
-        Assert.Contains(result.Errors, e => e.PropertyName == "ChargesAccountTransactionOrRecord1Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ChargesAccountTransactionOrRecord2Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ChargesAccountTransactionOrRecord1Rule");
     }
 
     [Fact]
@@ -73,8 +73,8 @@ public class ChargesPerTransaction5ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.ChargesAccount).To(ValidAccount()));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ChargesAccountTransactionOrRecord2Rule");
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ChargesAccountTransactionOrRecord1Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ChargesAccountTransactionOrRecord2Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ChargesAccountTransactionOrRecord1Rule");
     }
 
     [Fact]
@@ -84,7 +84,7 @@ public class ChargesPerTransaction5ValidatorTests
             .Set(x => x.Record).To([IsoDataFactory.With(MinimalRecord(), b2 => b2
             .Set(x2 => x2.ChargesAccount).To(ValidAccount()))]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ChargesAccountTransactionOrRecord2Rule");
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ChargesAccountTransactionOrRecord1Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ChargesAccountTransactionOrRecord2Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ChargesAccountTransactionOrRecord1Rule");
     }
 }

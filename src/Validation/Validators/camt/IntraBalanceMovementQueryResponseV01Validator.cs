@@ -33,34 +33,72 @@ public partial class IntraBalanceMovementQueryResponseV01Validator : AbstractVal
         // ── ActivityIndicatorYesRule ── if ReportGeneralDetails.ActivityIndicator equals true: ReportOrError is present
         // If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then ReportOrError must be present.
         // (the rule is read from the prose (translations/ActivityIndicatorYesRule.fa5ad350.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true")) || (x?.ReportOrError is not null))
-            .WithName("ActivityIndicatorYesRule")
-            .WithMessage("IntraBalanceMovementQueryResponseV01: If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then ReportOrError must be present. (ActivityIndicatorYesRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorYesRule", "IntraBalanceMovementQueryResponseV01: If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then ReportOrError must be present. (ActivityIndicatorYesRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!(x?.ReportOrError is not null))
+                    Fail("ReportOrError", "must be present");
+            }
+        });
 
         // ── ActivityIndicatorNoRule ── if ReportGeneralDetails.ActivityIndicator equals false: ReportOrError is absent
         // If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then ReportOrError must be absent.
         // (the rule is read from the prose (translations/ActivityIndicatorNoRule.3aa9bddb.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false")) || (!(x?.ReportOrError is not null)))
-            .WithName("ActivityIndicatorNoRule")
-            .WithMessage("IntraBalanceMovementQueryResponseV01: If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then ReportOrError must be absent. (ActivityIndicatorNoRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorNoRule", "IntraBalanceMovementQueryResponseV01: If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then ReportOrError must be absent. (ActivityIndicatorNoRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!(!(x?.ReportOrError is not null)))
+                    Fail("ReportOrError", "must not be present");
+            }
+        });
 
         // ── QueryTypeFullRule ── if ReportGeneralDetails.QueryType equals FULL and ReportOrError.Movements is present: ReportOrError.Movements.Movement[*].MovementDetails is present
         // If ReportGeneralDetails/QueryType is equal to Full, then ReportOrError/Movements(*)/Movement/MovementDetails must be present.
         // (the rule is read from the prose (translations/QueryTypeFullRule.cd33d968.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.ReportGeneralDetails?.QueryType == MovementResponseType1Code.Full) && ((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError7Choice.IMovements) is not null)) || ((((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError7Choice.IMovements)?.Movement ?? []).All(i1 => i1?.MovementDetails is not null)) && (((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError7Choice.IMovements)?.Movement ?? []).Any(i2 => i2?.MovementDetails is not null))))
-            .WithName("QueryTypeFullRule")
-            .WithMessage("IntraBalanceMovementQueryResponseV01: If ReportGeneralDetails/QueryType is equal to Full, then ReportOrError/Movements(*)/Movement/MovementDetails must be present. (QueryTypeFullRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("QueryTypeFullRule", "IntraBalanceMovementQueryResponseV01: If ReportGeneralDetails/QueryType is equal to Full, then ReportOrError/Movements(*)/Movement/MovementDetails must be present. (QueryTypeFullRule).", property, expected);
+            if ((x?.ReportGeneralDetails?.QueryType == MovementResponseType1Code.Full) && ((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError7Choice.IMovements) is not null))
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in (x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError7Choice.IMovements)?.Movement ?? [])
+                {
+                    found1++;
+                    if (!(i1?.MovementDetails is not null))
+                        Fail("ReportOrError.Movements.Movement[" + r2 + "].MovementDetails", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("ReportOrError.Movements.Movement", "must have at least one occurrence with MovementDetails");
+            }
+        });
 
         // ── QueryTypeStatusRule ── if ReportGeneralDetails.QueryType equals STTS and ReportOrError.Movements is present: ReportOrError.Movements.Movement[*].MovementDetails is absent
         // If ReportGeneralDetails/QueryType is equal to Status, then ReportOrError/Movements(*)/Movement/MovementDetails must be absent.
         // (the rule is read from the prose (translations/QueryTypeStatusRule.43c83078.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.ReportGeneralDetails?.QueryType == MovementResponseType1Code.Status) && ((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError7Choice.IMovements) is not null)) || (((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError7Choice.IMovements)?.Movement ?? []).All(i1 => !(i1?.MovementDetails is not null))))
-            .WithName("QueryTypeStatusRule")
-            .WithMessage("IntraBalanceMovementQueryResponseV01: If ReportGeneralDetails/QueryType is equal to Status, then ReportOrError/Movements(*)/Movement/MovementDetails must be absent. (QueryTypeStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("QueryTypeStatusRule", "IntraBalanceMovementQueryResponseV01: If ReportGeneralDetails/QueryType is equal to Status, then ReportOrError/Movements(*)/Movement/MovementDetails must be absent. (QueryTypeStatusRule).", property, expected);
+            if ((x?.ReportGeneralDetails?.QueryType == MovementResponseType1Code.Status) && ((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError7Choice.IMovements) is not null))
+            {
+                var r2 = 0;
+                foreach (var i1 in (x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError7Choice.IMovements)?.Movement ?? [])
+                {
+                    if (!(!(i1?.MovementDetails is not null)))
+                        Fail("ReportOrError.Movements.Movement[" + r2 + "].MovementDetails", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }
