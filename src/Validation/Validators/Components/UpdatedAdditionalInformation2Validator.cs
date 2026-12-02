@@ -16,8 +16,14 @@ public partial class UpdatedAdditionalInformation2Validator : AbstractValidator<
     {
         RuleFor(x => x.AdditionalInformation).NotEmpty().WithMessage("UpdatedAdditionalInformation2.AdditionalInformation must have at least 1 item(s) (1..n)."); 
 
-        // AdditionalInforrmationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-        //   The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+        // ── AdditionalInforrmationRule ── a value in AdditionalInformation that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs; the text writes Additionalnformation, a misspelling that the maintainer ruled is AdditionalInformation
+        // The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+        // (the rule is read from the prose (translations/AdditionalInforrmationRule.c0a5ef1f.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "AdditionalInformation"))
+                ctx.Report("AdditionalInforrmationRule", "UpdatedAdditionalInformation2: The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalInforrmationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // CoexistenceCharacterSetZRule: a known issue (docs/KnownRuleChallenges.md), not checked: applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message): not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, characters used in AdditionalInformation must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF.

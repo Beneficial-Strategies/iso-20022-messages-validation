@@ -73,6 +73,19 @@ public record IsoValidationContext
     /// <summary>A copy in which the coexistence of ISO 15022 and ISO 20022 is (or is not) in force.</summary>
     public IsoValidationContext WithCoexistence(bool enabled) => this with { Iso15022CoexistenceEnabled = () => enabled };
 
+    /// <summary>
+    /// Says when two items of a collection are <b>the same</b> for the rules that count or compare occurrences ("only a single occurrence of either A or B may be present", "the rate
+    /// types must all be different"). It is asked for each item the rule looks at, with the rule, the collection and the item (<see cref="OccurrenceCandidate"/>), and returns a key: two items
+    /// with equal keys (the key's own <see cref="object.Equals(object?)"/>, which a record or a tuple gives by value) are one occurrence. A text of the specification does not
+    /// say what makes an occurrence the same as another, so the caller may. The default reads the text as it is most plainly said: for a rule of a single occurrence
+    /// (<see cref="OccurrenceKind.Occurrence"/>) every item is an occurrence of its own, so at most one item may be of the named alternatives; for a rule of different values
+    /// (<see cref="OccurrenceKind.Value"/>) the key is the text of the value.
+    /// </summary>
+    public Func<OccurrenceCandidate, object?> OccurrenceKey { get; init; } = static candidate => candidate.Kind == OccurrenceKind.Value ? RuleOps.Key(candidate.Item) : new object();
+
+    /// <summary>A copy in which <paramref name="key"/> says when two items are the same occurrence (see <see cref="OccurrenceKey"/>).</summary>
+    public IsoValidationContext WithOccurrenceKey(Func<OccurrenceCandidate, object?> key) => this with { OccurrenceKey = key ?? throw new ArgumentNullException(nameof(key)) };
+
     /// <summary>A copy that reports a misplaced value only where <paramref name="report"/> says so.</summary>
     public IsoValidationContext WithMisplacedValueFilter(Func<MisplacedValueCandidate, bool> report) => this with { ReportMisplacedValue = report };
 
@@ -86,3 +99,20 @@ public record IsoValidationContext
 /// <param name="AdditionalProperty">The member of the free text that holds it (<c>AdditionalReasonInformation</c>).</param>
 /// <param name="TargetProperty">The member next to it where the value belongs (<c>Destination</c>).</param>
 public record MisplacedValueCandidate(string SimpleType, string AdditionalProperty, string TargetProperty);
+
+/// <summary>What <see cref="IsoValidationContext.OccurrenceKey"/> is asked for.</summary>
+public enum OccurrenceKind
+{
+    /// <summary>An item that a rule counts as an occurrence ("a single occurrence of A or B"): the key says which occurrence it is.</summary>
+    Occurrence,
+
+    /// <summary>A value that a rule compares with the others ("all different"): the key says which value it is.</summary>
+    Value,
+}
+
+/// <summary>An item of a collection that a rule counts or compares, as <see cref="IsoValidationContext.OccurrenceKey"/> is asked about it. Like the context, it is not sealed.</summary>
+/// <param name="Rule">The name of the rule.</param>
+/// <param name="Collection">The member of the collection (<c>WithholdingTaxRate</c>).</param>
+/// <param name="Kind">Whether the item is counted as an occurrence or compared as a value.</param>
+/// <param name="Item">The item: the variant of the choice that the rule named, or the value compared.</param>
+public record OccurrenceCandidate(string Rule, string Collection, OccurrenceKind Kind, object Item);

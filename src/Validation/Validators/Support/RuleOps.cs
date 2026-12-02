@@ -62,15 +62,15 @@ internal static class RuleOps
     /// The rows whose value repeats that of an earlier row: where it is, the row it repeats, and the value when it is a code (a code is not private; any other value is not
     /// named). An absent value is not a repeat.
     /// </summary>
-    internal static IEnumerable<(string Property, string Of, string? Code)> Repeated(IEnumerable<(string Property, object? Value)> rows)
+    internal static IEnumerable<(string Property, string Of, string? Code)> Repeated(IEnumerable<(string Property, object? Value)> rows, IsoValidationContext iso, string rule, string collection)
     {
-        var first = new Dictionary<string, string>(StringComparer.Ordinal);
+        var first = new Dictionary<object, string>();
         foreach (var (property, value) in rows)
         {
             if (value is null) continue;
             var held = value.GetType().GetProperty("Value")?.GetValue(value) ?? value;
-            var key = held.ToString() ?? string.Empty;
-            if (first.TryGetValue(key, out var of)) yield return (property, of, held is Enum ? key : null);
+            var key = iso.OccurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Value, value)) ?? string.Empty;
+            if (first.TryGetValue(key, out var of)) yield return (property, of, held is Enum ? held.ToString() : null);
             else first[key] = property;
         }
     }
@@ -107,19 +107,31 @@ internal static class RuleOps
     /// <summary>At most one of the rows has a value (an absent value is not an occurrence).</summary>
     internal static bool AtMostOne(IEnumerable<(string Property, object? Value, int Row)> rows) => rows.Count(r => r.Value is not null) <= 1;
 
-    /// <summary>The occurrences after the first (in the order of the items): where each is, and where the first is.</summary>
-    internal static IEnumerable<(string Property, string First)> Surplus(IEnumerable<(string Property, object? Value, int Row)> rows)
+    /// <summary>
+    /// The occurrences after the first (in the order of the items) that are not the same occurrence as the first (the key of the state says what is the same; by default every item is
+    /// its own): where each is, and where the first is.
+    /// </summary>
+    internal static IEnumerable<(string Property, string First)> Surplus(IEnumerable<(string Property, object? Value, int Row)> rows, IsoValidationContext iso, string rule, string collection)
     {
         string? first = null;
+        object? firstKey = null;
         foreach (var (property, value, _) in rows.Where(r => r.Value is not null).OrderBy(r => r.Row))
         {
-            if (first is null) first = property;
-            else yield return (property, first);
+            var key = iso.OccurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Occurrence, value!));
+            if (first is null)
+            {
+                first = property;
+                firstKey = key;
+            }
+            else if (!Equals(key, firstKey))
+            {
+                yield return (property, first);
+            }
         }
     }
 
     // A variant of a choice (the Code of a rate type) is compared by the value it holds, not by the object.
-    private static string? Key(object v) => (v.GetType().GetProperty("Value")?.GetValue(v) ?? v).ToString();
+    internal static string? Key(object v) => (v.GetType().GetProperty("Value")?.GetValue(v) ?? v).ToString();
 
     /// <summary>
     /// Whether a financial institution is a branch of another: it is not, only when the two carry the same kind of identifier and the

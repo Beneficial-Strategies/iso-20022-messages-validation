@@ -1,7 +1,13 @@
 {
  "rule": "HoldingAdditionalDetailsRule",
  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.",
- "reading": "",
+ "reading": "a value in HoldingAdditionalDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs; the text writes HoldingAdditionnalDetails, a misspelling that the maintainer ruled is HoldingAdditionalDetails",
  "rules": [],
- "known_issue": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text"
+ "check": "MisplacedValueChecks.AdditionalTextsHoldAStructuredValue",
+ "context": true,
+ "related": true,
+ "severity": "Warning",
+ "args": [
+  "HoldingAdditionalDetails"
+ ]
 }

@@ -79,7 +79,7 @@ public class RuleOpsTests
         Assert.False(RuleOps.AtMostOne(rows));
         Assert.True(RuleOps.AtMostOne(rows.Take(1)));
         Assert.True(RuleOps.AtMostOne(new (string, object?, int)[] { }));
-        Assert.Equal(new[] { ("B[2].Amount", "B[0].Rate"), ("B[3].Amount", "B[0].Rate") }, RuleOps.Surplus(rows));
+        Assert.Equal(new[] { ("B[2].Amount", "B[0].Rate"), ("B[3].Amount", "B[0].Rate") }, RuleOps.Surplus(rows, IsoValidationContext.Default, "R", "B"));
     }
 
     [Fact]

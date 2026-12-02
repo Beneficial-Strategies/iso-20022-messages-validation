@@ -67,4 +67,50 @@ public class AtMostOneRuleTests(Xunit.Abstractions.ITestOutputHelper output)
     {
         Assert.Empty(Eligible(SecuritiesEntryType2Code.Eligible, SecuritiesEntryType2Code.Blocked));
     }
+
+    // ── what "the same occurrence" is: the state of the validation says (IsoValidationContext.OccurrenceKey) ───────────────────────────────────────────
+
+    private static List<FluentValidation.Results.ValidationFailure> WithholdingWith(IsoValidationContext state, params Choices.IRateAndAmountFormat41Choice[] items)
+    {
+        var message = IsoDataFactory.With(IsoSample.Minimal<ICorporateActionRate100>(), b => b.Set(x => x.WithholdingTaxRate).To(items.ToList()));
+        return new CorporateActionRate100Validator().ValidateWith(message, state).Errors.Where(e => e.ErrorCode == "WithholdingTaxRate2Rule").ToList();
+    }
+
+    [Fact]
+    public void ByDefault_EveryItemIsAnOccurrenceOfItsOwn_SoTwoAmountsAreTwoOccurrences()
+    {
+        var amount = Variant<Choices.RateAndAmountFormat41Choice.IAmount>();
+
+        Assert.Single(WithholdingWith(IsoValidationContext.Default, amount, amount));   // the very same item twice is still two occurrences
+    }
+
+    [Fact]
+    public void ACallerCanSayWhichItemsAreTheSameOccurrence_AndThenTheyAreNotCountedTwice()
+    {
+        var amount = Variant<Choices.RateAndAmountFormat41Choice.IAmount>();
+        var rate = Variant<Choices.RateAndAmountFormat41Choice.IRate>();
+        // for this rule an amount is one kind of occurrence and a rate another; every other rule keeps the default (each item its own)
+        var sameKind = IsoValidationContext.Default.WithOccurrenceKey(c =>
+            c.Rule == "WithholdingTaxRate2Rule" && c.Kind == OccurrenceKind.Occurrence
+                ? (c.Item is Choices.RateAndAmountFormat41Choice.IAmount ? "amount" : c.Item is Choices.RateAndAmountFormat41Choice.IRate ? "rate" : "other")
+                : new object());
+
+        Assert.Empty(WithholdingWith(sameKind, amount, amount));           // two amounts: one occurrence, by the caller's key
+        Assert.Single(WithholdingWith(sameKind, amount, rate));            // an amount and a rate are not
+    }
+
+    [Fact]
+    public void TheKeyIsAskedWithTheRuleTheCollectionAndTheItem()
+    {
+        var asked = new List<OccurrenceCandidate>();
+        var state = IsoValidationContext.Default.WithOccurrenceKey(c => { asked.Add(c); return new object(); });
+
+        WithholdingWith(state, Variant<Choices.RateAndAmountFormat41Choice.IAmount>(), Variant<Choices.RateAndAmountFormat41Choice.IRate>());
+
+        asked = asked.Where(c => c.Rule == "WithholdingTaxRate2Rule").ToList();   // the other rate rules of the type ask about their own collections
+        Assert.All(asked, c => Assert.Equal("WithholdingTaxRate2Rule", c.Rule));
+        Assert.All(asked, c => Assert.Equal("WithholdingTaxRate", c.Collection));
+        Assert.All(asked, c => Assert.Equal(OccurrenceKind.Occurrence, c.Kind));
+        Assert.Equal(2, asked.Count);
+    }
 }

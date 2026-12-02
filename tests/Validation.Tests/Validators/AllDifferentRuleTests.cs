@@ -79,4 +79,16 @@ public class AllDifferentRuleTests(Xunit.Abstractions.ITestOutputHelper output)
     {
         Assert.False(Refused(Enum.GetValues<TaxType4Code>()[0]));
     }
+
+    [Fact]
+    public void ACallerCanSayWhichValuesAreTheSame_AndTheCodesThatItCallsTheSameAreRepeats()
+    {
+        var codes = Enum.GetValues<TaxType4Code>();
+        var everythingIsTheSame = IsoValidationContext.Default.WithOccurrenceKey(c => c.Kind == OccurrenceKind.Value ? "any" : new object());
+        var message = IsoDataFactory.With(IsoSample.Minimal<ICorporateActionRate15>(), b => b.Set(x => x.TaxRelatedRate).To(new[] { codes[0], codes[1] }.Select(Rate).ToList()));
+
+        var refusals = new CorporateActionRate15Validator().ValidateWith(message, everythingIsTheSame).Errors.Where(e => e.ErrorCode == "TaxRelatedRateRule").ToList();
+
+        Assert.Equal(new[] { "TaxRelatedRate[1].RateType.Code" }, refusals.Select(r => r.PropertyName));   // two different codes, one value for the caller
+    }
 }

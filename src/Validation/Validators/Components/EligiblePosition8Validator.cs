@@ -33,7 +33,7 @@ public partial class EligiblePosition8Validator : AbstractValidator<IEligiblePos
         // (the rule is read from the prose (translations/HoldingBalanceTypeRule.61677670.json); each occurrence after the first names its row and the first one)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var extra in RuleOps.Surplus((x?.HoldingBalance ?? []).Select((i2, n) => ("HoldingBalance[" + n + "].BalanceType", (object?)((i2?.BalanceType == SecuritiesEntryType2Code.Eligible) ? "yes" : null), n))))
+            foreach (var extra in RuleOps.Surplus((x?.HoldingBalance ?? []).Select((i2, n) => ("HoldingBalance[" + n + "].BalanceType", (object?)((i2?.BalanceType == SecuritiesEntryType2Code.Eligible) ? "yes" : null), n)), ctx.Iso(), "HoldingBalanceTypeRule", "HoldingBalance"))
                 ctx.Report("HoldingBalanceTypeRule", "EligiblePosition8: In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible). (HoldingBalanceTypeRule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 

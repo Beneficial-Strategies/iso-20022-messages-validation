@@ -1,7 +1,20 @@
 {
  "rule": "SecondLevelTax2Rule",
  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).",
- "reading": "",
- "known_issue": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
- "rules": []
+ "reading": "at most one item of SecondLevelTax is Amount or Rate or NotSpecifiedRate (the other alternatives of the choice are not limited)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "AtMostOne",
+      "/SecondLevelTax[*]/Amount",
+      "/SecondLevelTax[*]/Rate,/SecondLevelTax[*]/NotSpecifiedRate"
+     ]
+    ]
+   }
+  }
+ ],
+ "lenient_variants": true
 }

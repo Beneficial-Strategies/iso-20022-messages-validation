@@ -519,66 +519,6 @@
   "why": "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process",
   "text": "ContractDates/ClosingDate should not be used as part of an account opening and maintenance process."
  },
- "AdditionalBalanceBreakdown1.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation11.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation14.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation15.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation16.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation17.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation18.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation19.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation20.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation22.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation23.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation24.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation5.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation6.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "AdditionalBalanceInformation9.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
  "AdditionalInformation11.PartyRule": {
   "why": "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data",
   "text": "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified."
@@ -799,41 +739,21 @@
   "why": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text",
   "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
  },
- "AggregateBalancePerSafekeepingPlace11.HoldingAdditionalDetailsRule": {
-  "why": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
- },
  "AggregateBalancePerSafekeepingPlace12.HoldingAdditionalDetailsRule": {
   "why": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text",
   "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
- },
- "AggregateBalancePerSafekeepingPlace15.HoldingAdditionalDetailsRule": {
-  "why": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
  },
  "AggregateBalancePerSafekeepingPlace16.HoldingAdditionalDetailsRule": {
   "why": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text",
   "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
  },
- "AggregateBalancePerSafekeepingPlace20.HoldingAdditionalDetailsRule": {
-  "why": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
- },
  "AggregateBalancePerSafekeepingPlace21.HoldingAdditionalDetailsRule": {
   "why": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text",
   "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
  },
- "AggregateBalancePerSafekeepingPlace24.HoldingAdditionalDetailsRule": {
-  "why": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
- },
  "AggregateBalancePerSafekeepingPlace25.HoldingAdditionalDetailsRule": {
   "why": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text",
   "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
- },
- "AggregateBalancePerSafekeepingPlace28.HoldingAdditionalDetailsRule": {
-  "why": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
  },
  "AggregateBalancePerSafekeepingPlace29.HoldingAdditionalDetailsRule": {
   "why": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text",
@@ -843,14 +763,6 @@
   "why": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text",
   "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
  },
- "AggregateBalancePerSafekeepingPlace31.HoldingAdditionalDetailsRule": {
-  "why": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
- },
- "AggregateBalancePerSafekeepingPlace32.HoldingAdditionalDetailsRule": {
-  "why": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
- },
  "AggregateBalancePerSafekeepingPlace34.HoldingAdditionalDetailsRule": {
   "why": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text",
   "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
@@ -859,45 +771,21 @@
   "why": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text",
   "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
  },
- "AggregateBalancePerSafekeepingPlace36.HoldingAdditionalDetailsRule": {
-  "why": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
- },
  "AggregateBalancePerSafekeepingPlace37.HoldingAdditionalDetailsRule": {
   "why": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text",
   "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
- },
- "AggregateBalancePerSafekeepingPlace39.HoldingAdditionalDetailsRule": {
-  "why": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
  },
  "AggregateBalancePerSafekeepingPlace40.HoldingAdditionalDetailsRule": {
   "why": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text",
   "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
  },
- "AggregateBalancePerSafekeepingPlace41.HoldingAdditionalDetailsRule": {
-  "why": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
- },
  "AggregateBalancePerSafekeepingPlace42.HoldingAdditionalDetailsRule": {
   "why": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text",
   "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
  },
- "AggregateBalancePerSafekeepingPlace43.HoldingAdditionalDetailsRule": {
-  "why": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
- },
- "AggregateBalancePerSafekeepingPlace44.HoldingAdditionalDetailsRule": {
-  "why": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
- },
  "AggregateBalancePerSafekeepingPlace7.HoldingAdditionalDetailsRule": {
   "why": "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text",
   "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
- },
- "AggregateBalancePerSafekeepingPlace8.HoldingAdditionalDetailsRule": {
-  "why": "The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."
  },
  "BalanceAmounts3.EligibleCollateralValueRule": {
   "why": "Guideline on who may use the element ((I)CSD-participant communication or bilaterally agreed): the kind of communication is not in the message data",
@@ -4975,161 +4863,29 @@
   "why": "explains how two elements differ from elements of the same name in the underlying security (a definition of meaning), not a constraint on the data; the text also names CorporateActionGeneralIndformation, which is misspelled",
   "text": "MinimumExercisableQuantity and MinimumExercisableMultipleQuantity are different from MinimumExercisableQuantity and MinimumExercisableMultipleQuantity used in the CorporateActionGeneralIndformation/UnderlyingSecurity financial instrument attributes as they give indication on quantity of financial instrument in the precise context of the described corporate actions for a given account servicer. In CorporateActionGeneralIndformation/UnderlyingSecurity, the quantity given are the quantity pertaining to the financial instrument in general, not specifics to the corporate action processing."
  },
- "CorporateActionRate100.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate100.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate100.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate101.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "CorporateActionRate101.NettDividendRate2Rule": {
   "why": "the text names one element only ('either NetDividendRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "CorporateActionRate101.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate102.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate102.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate102.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate103.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate103.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate103.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate103.WithholdingTaxRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate104.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate104.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate104.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate104.WithholdingTaxRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7)."
  },
  "CorporateActionRate105.DeclaredRateRule": {
   "why": "usage guidance ('may only be used if the dividend or interest is actually paid in a different currency, or the event allows several currency options'): what is actually paid, and whether the event offers currency options, are not in this type's data",
   "text": "DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one or if the dividend or the interest event makes it possible to elect amongst multiple currency options."
  },
- "CorporateActionRate106.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate106.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate106.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate107.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "CorporateActionRate107.NettDividendRate2Rule": {
   "why": "the text names one element only ('either NetDividendRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "CorporateActionRate107.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate108.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
  "CorporateActionRate108.NettDividendRate2Rule": {
   "why": "the text names one element only ('either NetDividendRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
- "CorporateActionRate108.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate109.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate109.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate109.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
  "CorporateActionRate110.DeclaredRateRule": {
   "why": "usage guidance ('may only be used if the dividend or interest is actually paid in a different currency, or the event allows several currency options'): what is actually paid, and whether the event offers currency options, are not in this type's data",
   "text": "DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one or if the dividend or the interest event makes it possible to elect amongst multiple currency options."
  },
- "CorporateActionRate111.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate111.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate111.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate111.WithholdingTaxRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate119.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate120.GrossDistributionRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "CorporateActionRate120.NetDistributionRate2Rule": {
   "why": "the text names one element only ('either NetDistributionRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDistributionRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "CorporateActionRate120.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
  },
  "CorporateActionRate122.DeclaredRateRule": {
   "why": "usage guidance ('may only be used if the dividend or interest is actually paid in a different currency, or the event allows several currency options'): what is actually paid, and whether the event offers currency options, are not in this type's data",
@@ -5139,93 +4895,21 @@
   "why": "Checkable (the RateType/Code values of GrossDistributionRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work. The text also says 'each occurrence of GrossDividendRate', an element that CorporateActionRate138 does not have (it has GrossDistributionRate): a defect of the text, whose meaning is not guessed.",
   "text": "If GrossDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8)."
  },
- "CorporateActionRate124.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate124.WithholdingTaxRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate126.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate126.WithholdingTaxRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate131.GrossDistributionRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "CorporateActionRate131.NetDistributionRate2Rule": {
   "why": "the text names one element only ('either NetDistributionRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDistributionRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "CorporateActionRate131.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate133.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
  },
  "CorporateActionRate135.DeclaredRateRule": {
   "why": "usage guidance ('may only be used if the dividend or interest is actually paid in a different currency, or the event allows several currency options'): what is actually paid, and whether the event offers currency options, are not in this type's data",
   "text": "DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one or if the dividend or the interest event makes it possible to elect amongst multiple currency options."
  },
- "CorporateActionRate136.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate136.WithholdingTaxRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7)."
- },
  "CorporateActionRate138.GrossDistributionRate2Rule": {
   "why": "Checkable (the RateType/Code values of GrossDistributionRate/RateTypeAndAmountAndRateStatus are all different across its occurrences), but the reading vocabulary has no uniqueness operator: a follow-up of the area work. The text also says 'each occurrence of GrossDividendRate', an element that CorporateActionRate138 does not have (it has GrossDistributionRate): a defect of the text, whose meaning is not guessed.",
   "text": "If GrossDistributionRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8)."
  },
- "CorporateActionRate138.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate138.WithholdingTaxRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate139.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate139.WithholdingTaxRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate140.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate141.GrossDistributionRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "CorporateActionRate141.NetDistributionRate2Rule": {
   "why": "the text names one element only ('either NetDistributionRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDistributionRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "CorporateActionRate141.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate15.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8)."
- },
- "CorporateActionRate25.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8)."
  },
  "CorporateActionRate25.NetDividendRate1Rule": {
   "why": "Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
@@ -5243,17 +4927,9 @@
   "why": "Checkable (at most one occurrence of NettDividendRate is Amount; the occurrences of the other alternative are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work. The text names NettDividendRate, which the type spells NetDividendRate.",
   "text": "Only a single occurrence of NettDividendRate/Amount may be present. (MT 566 NVR C3)."
  },
- "CorporateActionRate28.TaxCreditRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8)."
- },
  "CorporateActionRate35.DeclaredRateRule": {
   "why": "usage guidance: whether the dividend or interest is actually paid in a currency other than the declared one is not in the message data",
   "text": "The DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one."
- },
- "CorporateActionRate36.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8)."
  },
  "CorporateActionRate36.NetDividendRate1Rule": {
   "why": "Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
@@ -5262,10 +4938,6 @@
  "CorporateActionRate36.NetDividendRate2Rule": {
   "why": "the text names NettDividendRate/Amount and NettDividendRate/NotSpecifiedRate, but CorporateActionRate44 has NetDividendRate and no NettDividendRate: a defect of the specification's text, and the element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.",
   "text": "Only a single occurrence of either NettDividendRate/Amount or NettDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8)."
- },
- "CorporateActionRate37.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8)."
  },
  "CorporateActionRate37.NetDividendRate1Rule": {
   "why": "Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
@@ -5299,10 +4971,6 @@
   "why": "usage guidance: whether the dividend or interest is actually paid in a currency other than the declared one is not in the message data",
   "text": "The DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one."
  },
- "CorporateActionRate44.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8)."
- },
  "CorporateActionRate44.NetDividendRate1Rule": {
   "why": "Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
   "text": "NettDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of Nett DividendRate. (MT 564 NVR C9)."
@@ -5310,10 +4978,6 @@
  "CorporateActionRate44.NetDividendRate2Rule": {
   "why": "the text names NettDividendRate/Amount and NettDividendRate/NotSpecifiedRate, but CorporateActionRate44 has NetDividendRate and no NettDividendRate: a defect of the specification's text, and the element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.",
   "text": "Only a single occurrence of either NettDividendRate/Amount or NettDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8)."
- },
- "CorporateActionRate45.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8)."
  },
  "CorporateActionRate45.NetDividendRate1Rule": {
   "why": "Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
@@ -5331,10 +4995,6 @@
   "why": "Checkable (at most one occurrence of NettDividendRate is Amount; the occurrences of the other alternative are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work. The text names NettDividendRate, which the type spells NetDividendRate.",
   "text": "Only a single occurrence of NettDividendRate/Amount may be present. (MT 566 NVR C3)."
  },
- "CorporateActionRate48.TaxCreditRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8)."
- },
  "CorporateActionRate5.GrossDividendRate2Rule": {
   "why": "Checkable (each occurrence of GrossDividendRate has RateTypeAndAmountAndRateStatus, and their RateType/Code values are all different), but the reading vocabulary has no uniqueness operator, and a reading of the first half alone would leave the rule half checked: a follow-up of the area work.",
   "text": "If GrossDividendRate is repeated, then: - GrossDividendRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8 and C9)."
@@ -5351,189 +5011,45 @@
   "why": "usage guidance: whether the dividend or interest is actually paid in a currency other than the declared one is not in the message data",
   "text": "The DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one."
  },
- "CorporateActionRate67.NetDividendRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of NetDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate68.NetDividendRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of NetDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate70.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "CorporateActionRate70.NettDividendRate2Rule": {
   "why": "the text names one element only ('either NetDividendRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "CorporateActionRate74.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
  "CorporateActionRate74.NettDividendRate2Rule": {
   "why": "the text names one element only ('either NetDividendRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
- "CorporateActionRate76.NetDividendRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of NetDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
  "CorporateActionRate78.DeclaredRateRule": {
   "why": "usage guidance: whether the dividend or interest is actually paid in a currency other than the declared one is not in the message data",
   "text": "The DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one."
- },
- "CorporateActionRate79.NetDividendRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of NetDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate80.NetDividendRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of NetDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate81.NetDividendRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of NetDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate82.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
  "CorporateActionRate82.NettDividendRate2Rule": {
   "why": "the text names one element only ('either NetDividendRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
- "CorporateActionRate83.NetDividendRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of NetDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate84.NetDividendRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of NetDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate85.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "CorporateActionRate85.NettDividendRate2Rule": {
   "why": "the text names one element only ('either NetDividendRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "CorporateActionRate86.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate86.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate86.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate87.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate87.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate87.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate87.WithholdingTaxRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate88.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
  "CorporateActionRate88.NettDividendRate2Rule": {
   "why": "the text names one element only ('either NetDividendRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
- "CorporateActionRate88.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
  "CorporateActionRate91.DeclaredRateRule": {
   "why": "usage guidance ('may only be used if the dividend or interest is actually paid in a different currency, or the event allows several currency options'): what is actually paid, and whether the event offers currency options, are not in this type's data",
   "text": "DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one or if the dividend or the interest event makes it possible to elect amongst multiple currency options."
- },
- "CorporateActionRate92.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
  "CorporateActionRate92.NettDividendRate2Rule": {
   "why": "the text names one element only ('either NetDividendRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
- "CorporateActionRate92.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate94.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate94.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate94.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
  "CorporateActionRate96.DeclaredRateRule": {
   "why": "usage guidance ('may only be used if the dividend or interest is actually paid in a different currency, or the event allows several currency options'): what is actually paid, and whether the event offers currency options, are not in this type's data",
   "text": "DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one or if the dividend or the interest event makes it possible to elect amongst multiple currency options."
  },
- "CorporateActionRate97.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate97.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate97.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate97.WithholdingTaxRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate98.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "CorporateActionRate98.NettDividendRate2Rule": {
   "why": "the text names one element only ('either NetDividendRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "CorporateActionRate98.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate99.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate99.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate99.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "CorporateActionRate99.WithholdingTaxRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7)."
  },
  "CorporateActionSupplementaryIndicators2.ConcurrentCallRule": {
   "why": "the text names 'Lottery FeatureType', an element that the type does not have (it holds only indicators): a defect of the specification's text, no meaning is guessed",
@@ -8015,14 +7531,6 @@
   "why": "the text names RelatedPartyIdentification and ResponsiblePartyIdentification, which PartyStatus2 does not have (it has SystemPartyIdentification): a defect of the specification's text, no meaning is guessed",
   "text": "If Status equals 'Completed' then RelatedPartyIdentification must be present and ResponsiblePartyIdentification must be present."
  },
- "PartyTextInformation2.AdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if DeclarationlDetails and/or PartyContactDetails are present, then they must not contain information that can be provided in a structured field."
- },
- "PartyTextInformation4.AdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if DeclarationlDetails and/or PartyContactDetails are present, then they must not contain information that can be provided in a structured field."
- },
  "PaymentContext30.OneElementPresenceRule": {
   "why": "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.",
   "text": "At least one of these subelements mut be present."
@@ -8499,81 +8007,17 @@
   "why": "usage guidance: who may use the SafekeepingPlace functionality (global custodians that let clients choose where securities are held) is not in the message data",
   "text": "The SafekeepingPlace functionality in the settlement instructions is only to be used for global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."
  },
- "Rate35.DeemedRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of DeemedRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate may be present, only one of those elements may be present. (MT 566 NVR C3)."
- },
- "Rate35.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "Rate35.NetDividendRate2Rule": {
   "why": "the text names only NetDividendRate/Amount, yet says 'both elements may not be present together': the second element is not named, a defect of the specification's text, and which element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "Rate35.SecondLevelTax2Rule": {
-  "why": "the text names SecondLevelTax/NotSpecifiedRate, which the choice of SecondLevelTax does not have (RateTypeAndRate, Amount, Rate): a defect of the specification's text for this type; no meaning is guessed. Also: Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3)."
- },
- "Rate36.DeemedRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate36.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate36.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate37.DeemedRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of DeemedRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate may be present, only one of those elements may be present. (MT 566 NVR C3)."
- },
- "Rate37.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
  "Rate37.NetDividendRate2Rule": {
   "why": "the text names only NetDividendRate/Amount, yet says 'both elements may not be present together': the second element is not named, a defect of the specification's text, and which element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
- "Rate37.SecondLevelTax2Rule": {
-  "why": "the text names SecondLevelTax/NotSpecifiedRate, which the choice of SecondLevelTax does not have (RateTypeAndRate, Amount, Rate): a defect of the specification's text for this type; no meaning is guessed. Also: Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3)."
- },
- "Rate38.DeemedRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate38.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate38.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate41.DeemedRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of DeemedRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate may be present, only one of those elements may be present. (MT 566 NVR C3)."
- },
- "Rate41.GrossDistributionRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "Rate41.NetDistributionRate2Rule": {
   "why": "the text names one element only ('either NetDistributionRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDistributionRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "Rate41.SecondLevelTax2Rule": {
-  "why": "the text names SecondLevelTax/NotSpecifiedRate, which the choice of SecondLevelTax does not have (RateTypeAndRate, Amount, Rate): a defect of the specification's text for this type; no meaning is guessed. Also: Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3)."
- },
- "Rate42.DeemedRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
  },
  "Rate42.GrossDistributionRate2Rule": {
   "why": "Checkable (the RateType codes of the occurrences of GrossDistributionRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
@@ -8583,49 +8027,13 @@
   "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDistributionRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on; the text also names GrossGrossDistributionRate, which the type does not have (a doubled word)",
   "text": "Only a single occurrence of either GrossDistributionRate/Amount or GrossGrossDistributionRate/AmountAndRateStatus or GrossGrossDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
  },
- "Rate42.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate43.DeemedRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate43.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate44.DeemedRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
  "Rate44.GrossDistributionRate3Rule": {
   "why": "Checkable (at most one occurrence of GrossDistributionRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.",
   "text": "Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus or GrossDDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
  },
- "Rate44.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate45.DeemedRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of DeemedRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate may be present, only one of those elements may be present. (MT 566 NVR C3)."
- },
- "Rate45.GrossDistributionRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "Rate45.NetDistributionRate2Rule": {
   "why": "the text names one element only ('either NetDistributionRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDistributionRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "Rate45.SecondLevelTax2Rule": {
-  "why": "the text names SecondLevelTax/NotSpecifiedRate, which the choice of SecondLevelTax does not have (RateTypeAndRate, Amount, Rate): a defect of the specification's text for this type; no meaning is guessed. Also: Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3)."
- },
- "Rate46.DeemedRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
  },
  "Rate46.GrossDistributionRate2Rule": {
   "why": "Checkable (the RateType codes of the occurrences of GrossDistributionRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
@@ -8635,41 +8043,9 @@
   "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDistributionRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on; the text also names GrossGrossDistributionRate, which the type does not have (a doubled word)",
   "text": "Only a single occurrence of either GrossDistributionRate/Amount or GrossGrossDistributionRate/AmountAndRateStatus or GrossGrossDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
  },
- "Rate46.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate47.DeemedRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate47.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate48.DeemedRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate48.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate49.DeemedRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
  "Rate49.GrossDistributionRate3Rule": {
   "why": "Checkable (at most one occurrence of GrossDistributionRate is Amount, AmountAndRateStatus or NotSpecifiedRate; the occurrences of the other alternative, RateTypeAndAmountAndRateStatus, are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work.",
   "text": "Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus or GrossDDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate49.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate50.DeemedRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
  },
  "Rate50.GrossDistributionRate2Rule": {
   "why": "Checkable (the RateType codes of the occurrences of GrossDistributionRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.",
@@ -8679,53 +8055,21 @@
   "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDistributionRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on; the text also names GrossGrossDistributionRate, which the type does not have (a doubled word)",
   "text": "Only a single occurrence of either GrossDistributionRate/Amount or GrossGrossDistributionRate/AmountAndRateStatus or GrossGrossDistributionRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
  },
- "Rate50.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "Rate51.DeemedRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of DeemedRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate may be present, only one of those elements may be present. (MT 566 NVR C3)."
- },
- "Rate51.GrossDistributionRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDistributionRate/Amount or GrossDistributionRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "Rate51.NetDistributionRate2Rule": {
   "why": "the text names one element only ('either NetDistributionRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed",
   "text": "Only a single occurrence of either NetDistributionRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "Rate51.SecondLevelTax2Rule": {
-  "why": "the text names SecondLevelTax/NotSpecifiedRate, which the choice of SecondLevelTax does not have (RateTypeAndRate, Amount, Rate): a defect of the specification's text for this type; no meaning is guessed. Also: Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3)."
- },
- "RateDetails10.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8)."
  },
  "RateDetails10.NetDividendRate1Rule": {
   "why": "Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
   "text": "If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C9)."
  },
- "RateDetails10.TaxCreditRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of TaxCreditRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present and any one of the three previous elements may not be present together. (MT 564 NVR C8)."
- },
  "RateDetails11.NetDividendRate1Rule": {
   "why": "Checkable (the RateType codes of the occurrences of NettDividendRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work. The text also names NettDividendRate, which the type spells NetDividendRate.",
   "text": "If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 566 NVR C4 )."
  },
- "RateDetails14.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8)."
- },
  "RateDetails14.NetDividendRate1Rule": {
   "why": "Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
   "text": "If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C9)."
- },
- "RateDetails14.TaxCreditRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of TaxCreditRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present and any one of the three previous elements may not be present together. (MT 564 NVR C8)."
  },
  "RateDetails15.NetDividendRate1Rule": {
   "why": "Checkable (the RateType codes of the occurrences of NettDividendRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work. The text also names NettDividendRate, which the type spells NetDividendRate.",
@@ -8735,153 +8079,33 @@
   "why": "Checkable (the RateType codes of the occurrences of NettDividendRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work. The text also names NettDividendRate, which the type spells NetDividendRate.",
   "text": "If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 566 NVR C4 )."
  },
- "RateDetails22.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails22.NetDividendRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of NetDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails22.TaxCreditRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails23.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "RateDetails23.NetDividendRate2Rule": {
   "why": "the text names only NetDividendRate/Amount, yet says 'both elements may not be present together': the second element is not named, a defect of the specification's text, and which element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "RateDetails24.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
  "RateDetails24.NetDividendRate2Rule": {
   "why": "the text names only NetDividendRate/Amount, yet says 'both elements may not be present together': the second element is not named, a defect of the specification's text, and which element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
- "RateDetails25.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails25.NetDividendRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of NetDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails25.TaxCreditRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails26.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails26.NetDividendRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of NetDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails26.TaxCreditRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails27.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "RateDetails27.NetDividendRate2Rule": {
   "why": "the text names only NetDividendRate/Amount, yet says 'both elements may not be present together': the second element is not named, a defect of the specification's text, and which element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "RateDetails28.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails28.NetDividendRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of NetDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails28.TaxCreditRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present and only one of those elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails3.GrossDividendRate3Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8)."
  },
  "RateDetails3.NetDividendRate1Rule": {
   "why": "Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.",
   "text": "If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C9)."
  },
- "RateDetails3.TaxCreditRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of TaxCreditRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present and any one of the three previous elements may not be present together. (MT 564 NVR C8)."
- },
- "RateDetails30.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "RateDetails30.NetDividendRate2Rule": {
   "why": "the text names only NetDividendRate/Amount, yet says 'both elements may not be present together': the second element is not named, a defect of the specification's text, and which element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "RateDetails31.DeemedRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails31.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails31.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails32.DeemedRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of DeemedRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate may be present, only one of those elements may be present. (MT 566 NVR C3)."
- },
- "RateDetails32.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
  "RateDetails32.NetDividendRate2Rule": {
   "why": "the text names only NetDividendRate/Amount, yet says 'both elements may not be present together': the second element is not named, a defect of the specification's text, and which element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
  },
- "RateDetails32.SecondLevelTax2Rule": {
-  "why": "the text names SecondLevelTax/NotSpecifiedRate, which the choice of SecondLevelTax does not have (RateTypeAndRate, Amount, Rate): a defect of the specification's text for this type; no meaning is guessed. Also: Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3)."
- },
- "RateDetails33.DeemedRate2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of DeemedRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate may be present, only one of those elements may be present. (MT 566 NVR C3)."
- },
- "RateDetails33.GrossDividendRate3Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
  "RateDetails33.NetDividendRate2Rule": {
   "why": "the text names only NetDividendRate/Amount, yet says 'both elements may not be present together': the second element is not named, a defect of the specification's text, and which element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.",
   "text": "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3)."
- },
- "RateDetails33.SecondLevelTax2Rule": {
-  "why": "the text names SecondLevelTax/NotSpecifiedRate, which the choice of SecondLevelTax does not have (RateTypeAndRate, Amount, Rate): a defect of the specification's text for this type; no meaning is guessed. Also: Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3)."
- },
- "RateDetails34.DeemedRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails34.NetDividendRate2Rule": {
-  "why": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
-  "text": "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7)."
- },
- "RateDetails34.SecondLevelTax2Rule": {
-  "why": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of SecondLevelTax, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
-  "text": "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7)."
  },
  "RateDetails7.NetDividendRate1Rule": {
   "why": "Checkable (the RateType codes of the occurrences of NettDividendRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work. The text also names NettDividendRate, which the type spells NetDividendRate.",
@@ -14655,62 +13879,6 @@
   "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
   "text": "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver."
  },
- "SubBalanceInformation11.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "SubBalanceInformation14.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "SubBalanceInformation15.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "SubBalanceInformation16.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "SubBalanceInformation17.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "SubBalanceInformation18.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "SubBalanceInformation19.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "SubBalanceInformation20.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "SubBalanceInformation22.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "SubBalanceInformation23.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "SubBalanceInformation24.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "SubBalanceInformation5.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "SubBalanceInformation6.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
- "SubBalanceInformation9.SubBalanceAdditionalDetailsRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field."
- },
  "SubscriptionBulkExecution2.SettlementCurrency3Rule": {
   "why": "the text names IndividualExecutionOrderDetails, which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed",
   "text": "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionOrderDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualExecutionDetails."
@@ -16779,37 +15947,9 @@
   "why": "the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on",
   "text": "If IssuanceType is \"CRQB\" then LocalUndertakingDetails must be present."
  },
- "UpdatedAdditionalInformation10.AdditionalInformationRule": {
-  "why": "whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
- },
- "UpdatedAdditionalInformation13.AdditionalInformationRule": {
-  "why": "whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
- },
- "UpdatedAdditionalInformation16.AdditionalInformationRule": {
-  "why": "whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
- },
- "UpdatedAdditionalInformation2.AdditionalInforrmationRule": {
-  "why": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
- },
  "UpdatedAdditionalInformation2.CoexistenceCharacterSetZRule": {
   "why": "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message): not checked (a coexistence rule)",
   "text": "During ISO 15022 \u2013 20022 coexistence, characters used in AdditionalInformation must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , \u2018 += ! \u201c % & * < > ; @ # { CR LF."
- },
- "UpdatedAdditionalInformation20.AdditionalInformationRule": {
-  "why": "whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
- },
- "UpdatedAdditionalInformation26.AdditionalInformationRule": {
-  "why": "whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
- },
- "UpdatedAdditionalInformation8.AdditionalInformationRule": {
-  "why": "whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)",
-  "text": "The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed."
  },
  "UpdatedURLlnformation.CoexistenceCharacterSetZRule": {
   "why": "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)",

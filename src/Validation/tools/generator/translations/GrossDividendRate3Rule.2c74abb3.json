@@ -1,7 +1,20 @@
 {
  "rule": "GrossDividendRate3Rule",
  "text": "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8).",
- "reading": "",
- "known_issue": "Checkable in part (a choice already allows one variant only), but the text does not say what 'a single occurrence' limits: at most one item of the collection, or at most one item of each variant (the collection is 0..n and, in the types where a sibling rule says the items are repeated with different rate types, repeating is allowed). No reading is guessed; to be ruled on.",
- "rules": []
+ "reading": "at most one item of GrossDividendRate is Amount or NotSpecifiedRate (the other alternatives of the choice are not limited)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "AtMostOne",
+      "/GrossDividendRate[*]/Amount",
+      "/GrossDividendRate[*]/NotSpecifiedRate"
+     ]
+    ]
+   }
+  }
+ ],
+ "lenient_variants": true
 }
