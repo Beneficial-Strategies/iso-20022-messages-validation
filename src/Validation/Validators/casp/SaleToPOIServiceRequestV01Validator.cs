@@ -29,6 +29,13 @@ public partial class SaleToPOIServiceRequestV01Validator : AbstractValidator<ISa
     /// <summary>The rules of the specification that are written by hand, in <c>SaleToPOIServiceRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISaleToPOIServiceRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SaleToPOIServiceRequestV01Validator()
         : this(new Header37Validator(), new ServiceRequest2Validator(), new ContentInformationType18Validator()) { }

@@ -38,6 +38,13 @@ public partial class AccountAdditionalInformationRequestV03Validator : AbstractV
     /// <summary>The rules of the specification that are written by hand, in <c>AccountAdditionalInformationRequestV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountAdditionalInformationRequestV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountAdditionalInformationRequestV03Validator()
         : this(new References3Validator(), new OrganisationIdentification29Validator(), new BranchAndFinancialInstitutionIdentification6Validator(), new AccountForAction1Validator(), new PartyAndSignature3Validator(), new SupplementaryData1Validator()) { }

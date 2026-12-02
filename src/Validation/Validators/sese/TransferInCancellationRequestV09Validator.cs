@@ -44,6 +44,13 @@ public partial class TransferInCancellationRequestV09Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>TransferInCancellationRequestV09Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITransferInCancellationRequestV09> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TransferInCancellationRequestV09Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference11Validator(), new AdditionalReference10Validator(), new TransferReference15Validator(), new MarketPracticeVersion1Validator(), new CopyInformation5Validator()) { }

@@ -38,6 +38,13 @@ public partial class SecuritiesTradeConfirmationCancellationV01Validator : Abstr
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesTradeConfirmationCancellationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesTradeConfirmationCancellationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesTradeConfirmationCancellationV01Validator()
         : this(new TransactiontIdentification4Validator(), new Linkages15Validator(), new OtherParties18Validator(), new SupplementaryData1Validator()) { }

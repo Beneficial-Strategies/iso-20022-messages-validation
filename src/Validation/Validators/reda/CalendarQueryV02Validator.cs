@@ -28,6 +28,13 @@ public partial class CalendarQueryV02Validator : AbstractValidator<ICalendarQuer
     /// <summary>The rules of the specification that are written by hand, in <c>CalendarQueryV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICalendarQueryV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CalendarQueryV02Validator()
         : this(new MessageHeader9Validator(), new CalendarSearchCriteria1Validator(), new SupplementaryData1Validator()) { }

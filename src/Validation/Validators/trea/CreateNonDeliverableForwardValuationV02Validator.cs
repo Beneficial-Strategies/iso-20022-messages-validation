@@ -36,6 +36,13 @@ public partial class CreateNonDeliverableForwardValuationV02Validator : Abstract
     /// <summary>The rules of the specification that are written by hand, in <c>CreateNonDeliverableForwardValuationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICreateNonDeliverableForwardValuationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CreateNonDeliverableForwardValuationV02Validator()
         : this(new TradeAgreement1Validator(), new TradePartyIdentification3Validator(), new AmountsAndValueDate1Validator(), new ValuationData2Validator(), new AgreedRate1Validator()) { }

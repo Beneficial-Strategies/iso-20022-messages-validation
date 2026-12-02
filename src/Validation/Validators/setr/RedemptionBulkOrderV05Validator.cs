@@ -45,6 +45,13 @@ public partial class RedemptionBulkOrderV05Validator : AbstractValidator<IRedemp
     /// <summary>The rules of the specification that are written by hand, in <c>RedemptionBulkOrderV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRedemptionBulkOrderV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RedemptionBulkOrderV05Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference11Validator(), new AdditionalReference10Validator(), new RedemptionBulkOrder08Validator(), new CopyInformation5Validator(), new Extension1Validator()) { }

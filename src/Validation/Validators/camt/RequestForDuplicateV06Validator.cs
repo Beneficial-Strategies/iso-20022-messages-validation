@@ -36,6 +36,13 @@ public partial class RequestForDuplicateV06Validator : AbstractValidator<IReques
     /// <summary>The rules of the specification that are written by hand, in <c>RequestForDuplicateV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRequestForDuplicateV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RequestForDuplicateV06Validator()
         : this(new CaseAssignment5Validator(), new Case5Validator(), new SupplementaryData1Validator()) { }

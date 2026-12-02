@@ -30,6 +30,13 @@ public partial class MultilateralSettlementRequestV01Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>MultilateralSettlementRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMultilateralSettlementRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MultilateralSettlementRequestV01Validator()
         : this(new GroupHeader104Validator(), new MultilateralSettlementRequest2Validator(), new SupplementaryData1Validator()) { }

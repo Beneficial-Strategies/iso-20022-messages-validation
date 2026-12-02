@@ -36,6 +36,13 @@ public partial class FinancialInstitutionDirectDebitV02Validator : AbstractValid
     /// <summary>The rules of the specification that are written by hand, in <c>FinancialInstitutionDirectDebitV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFinancialInstitutionDirectDebitV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInstitutionDirectDebitV02Validator()
         : this(new GroupHeader63Validator(), new CreditTransferTransaction9Validator(), new SupplementaryData1Validator()) { }

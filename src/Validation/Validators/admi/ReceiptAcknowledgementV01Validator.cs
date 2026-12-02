@@ -29,6 +29,13 @@ public partial class ReceiptAcknowledgementV01Validator : AbstractValidator<IRec
     /// <summary>The rules of the specification that are written by hand, in <c>ReceiptAcknowledgementV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReceiptAcknowledgementV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReceiptAcknowledgementV01Validator()
         : this(new MessageHeader10Validator(), new ReceiptAcknowledgementReport2Validator(), new SupplementaryData1Validator()) { }

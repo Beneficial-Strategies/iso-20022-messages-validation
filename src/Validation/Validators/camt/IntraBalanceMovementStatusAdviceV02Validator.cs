@@ -46,6 +46,13 @@ public partial class IntraBalanceMovementStatusAdviceV02Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>IntraBalanceMovementStatusAdviceV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraBalanceMovementStatusAdviceV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraBalanceMovementStatusAdviceV02Validator()
         : this(new DocumentIdentification51Validator(), new TransactionIdentifications24Validator(), new ProcessingStatus67Choice_Validator(), new SettlementStatus16Choice_Validator(), new CashAccount40Validator(), new SystemPartyIdentification8Validator(), new BranchAndFinancialInstitutionIdentification8Validator(), new IntraBalance5Validator(), new SupplementaryData1Validator()) { }

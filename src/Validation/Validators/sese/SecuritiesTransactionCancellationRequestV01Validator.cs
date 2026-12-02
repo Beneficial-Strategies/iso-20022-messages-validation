@@ -74,6 +74,13 @@ public partial class SecuritiesTransactionCancellationRequestV01Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesTransactionCancellationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesTransactionCancellationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesTransactionCancellationRequestV01Validator()
         : this(new DocumentIdentification11Validator(), new TransactionDetails11Validator(), new PartyIdentification10Choice_Validator(), new Extension2Validator()) { }

@@ -42,6 +42,13 @@ public partial class PortfolioTransferCancellationRequestV08Validator : Abstract
     /// <summary>The rules of the specification that are written by hand, in <c>PortfolioTransferCancellationRequestV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPortfolioTransferCancellationRequestV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PortfolioTransferCancellationRequestV08Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference9Validator(), new AdditionalReference8Validator(), new TransferReference13Validator(), new MarketPracticeVersion1Validator()) { }

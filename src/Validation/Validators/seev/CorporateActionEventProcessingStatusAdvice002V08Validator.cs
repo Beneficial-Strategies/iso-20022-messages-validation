@@ -43,6 +43,13 @@ public partial class CorporateActionEventProcessingStatusAdvice002V08Validator :
     /// <summary>The rules of the specification that are written by hand, in <c>CorporateActionEventProcessingStatusAdvice002V08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICorporateActionEventProcessingStatusAdvice002V08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CorporateActionEventProcessingStatusAdvice002V08Validator()
         : this(new DocumentIdentification17Validator(), new DocumentIdentification34Validator(), new CorporateActionGeneralInformation158Validator(), new EventProcessingStatus6Choice_Validator(), new CorporateActionNarrative19Validator(), new SupplementaryData1Validator()) { }

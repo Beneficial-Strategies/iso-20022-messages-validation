@@ -23,6 +23,13 @@ public partial class DTCCCANODerivativeSD1V03Validator : AbstractValidator<IDTCC
     /// <summary>The rules of the specification that are written by hand, in <c>DTCCCANODerivativeSD1V03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDTCCCANODerivativeSD1V03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DTCCCANODerivativeSD1V03Validator()
         : this(new CorporateActionNotificationSD2Validator()) { }

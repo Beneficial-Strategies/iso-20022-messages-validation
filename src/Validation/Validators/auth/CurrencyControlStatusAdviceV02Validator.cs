@@ -33,6 +33,13 @@ public partial class CurrencyControlStatusAdviceV02Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>CurrencyControlStatusAdviceV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICurrencyControlStatusAdviceV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CurrencyControlStatusAdviceV02Validator()
         : this(new CurrencyControlHeader6Validator(), new CurrencyControlGroupStatus2Validator(), new CurrencyControlPackageStatus2Validator(), new SupplementaryData1Validator()) { }

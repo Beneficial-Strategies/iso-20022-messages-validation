@@ -29,6 +29,13 @@ public partial class AcceptorDiagnosticResponseV08Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>AcceptorDiagnosticResponseV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcceptorDiagnosticResponseV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcceptorDiagnosticResponseV08Validator()
         : this(new Header59Validator(), new AcceptorDiagnosticResponse7Validator(), new ContentInformationType27Validator()) { }

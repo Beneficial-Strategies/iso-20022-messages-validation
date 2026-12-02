@@ -28,6 +28,13 @@ public partial class FinancialInstrumentReportingReferenceDataDeltaReportV01Vali
     /// <summary>The rules of the specification that are written by hand, in <c>FinancialInstrumentReportingReferenceDataDeltaReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFinancialInstrumentReportingReferenceDataDeltaReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInstrumentReportingReferenceDataDeltaReportV01Validator()
         : this(new SecuritiesMarketReportHeader1Validator(), new SecuritiesReferenceDeltaStatusReport2Choice_Validator(), new SupplementaryData1Validator()) { }

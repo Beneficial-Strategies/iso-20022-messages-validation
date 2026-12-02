@@ -33,6 +33,13 @@ public partial class ActivityReportV03Validator : AbstractValidator<IActivityRep
     /// <summary>The rules of the specification that are written by hand, in <c>ActivityReportV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IActivityReportV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ActivityReportV03Validator()
         : this(new MessageIdentification1Validator(), new ActivityReportItems2Validator()) { }

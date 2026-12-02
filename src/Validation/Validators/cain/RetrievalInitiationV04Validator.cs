@@ -82,6 +82,13 @@ public partial class RetrievalInitiationV04Validator : AbstractValidator<IRetrie
     /// <summary>The rules of the specification that are written by hand, in <c>RetrievalInitiationV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRetrievalInitiationV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RetrievalInitiationV04Validator()
         : this(new Header72Validator(), new TransactionCharacteristics6Validator(), new OriginatorData2Validator(), new AcquirerData1Validator(), new SenderData1Validator(), new CardData17Validator(), new ReceiverData1Validator(), new IssuerData1Validator(), new DestinationData1Validator(), new ProgrammeMode6Validator(), new TransactionIdentification60Validator(), new DateTime2Validator(), new AcceptorData2Validator(), new TransactorData1Validator(), new Terminal12Validator(), new Context30Validator(), new PayerData1Validator(), new PayeeData1Validator(), new Token5Validator(), new Wallet4Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new AdditionalFee4Validator(), new Reconciliation5Validator(), new DisputeData5Validator(), new OriginalTransaction4Validator(), new ProcessingResult31Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator()) { }

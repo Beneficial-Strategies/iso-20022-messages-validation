@@ -1170,6 +1170,15 @@ def emit_type(g, e, report):
         out.append("")
         out.append("    /// <summary>The rules of the specification that are written by hand, in <c>" + cls + ".Rules.cs</c>.</summary>")
         out.append("    partial void AddHandWrittenRules();")
+    if area and PACKAGE:
+        # the validator of a message gives the application its say first: the state of the validation is updated for this message (IsoValidationContext.UpdateContextForMessage)
+        out.append("")
+        out.append("    /// <inheritdoc/>")
+        out.append(f"    protected override bool PreValidate(ValidationContext<{itype_cs}> context, FluentValidation.Results.ValidationResult result)")
+        out.append("    {")
+        out.append("        context.ApplyMessageContext();")
+        out.append("        return base.PreValidate(context, result);")
+        out.append("    }")
     if all_vals:
         out.append("")
         out.append("    /// <summary>Validates with the default validator of each member.</summary>")

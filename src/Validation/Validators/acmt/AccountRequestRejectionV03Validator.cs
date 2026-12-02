@@ -37,6 +37,13 @@ public partial class AccountRequestRejectionV03Validator : AbstractValidator<IAc
     /// <summary>The rules of the specification that are written by hand, in <c>AccountRequestRejectionV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountRequestRejectionV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountRequestRejectionV03Validator()
         : this(new References6Validator(), new OrganisationIdentification29Validator(), new BranchAndFinancialInstitutionIdentification6Validator(), new AccountForAction1Validator(), new PartyAndSignature3Validator(), new SupplementaryData1Validator()) { }

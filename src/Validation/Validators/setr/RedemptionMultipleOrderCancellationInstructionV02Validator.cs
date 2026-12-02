@@ -39,6 +39,13 @@ public partial class RedemptionMultipleOrderCancellationInstructionV02Validator 
     /// <summary>The rules of the specification that are written by hand, in <c>RedemptionMultipleOrderCancellationInstructionV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRedemptionMultipleOrderCancellationInstructionV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RedemptionMultipleOrderCancellationInstructionV02Validator()
         : this(new AdditionalReference3Validator(), new RedemptionMultipleOrderInstruction1Validator()) { }

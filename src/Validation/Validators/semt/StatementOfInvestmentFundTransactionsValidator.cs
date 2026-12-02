@@ -73,6 +73,13 @@ public partial class StatementOfInvestmentFundTransactionsValidator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>StatementOfInvestmentFundTransactionsValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IStatementOfInvestmentFundTransactions> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StatementOfInvestmentFundTransactionsValidator()
         : this(new AdditionalReference2Validator(), new PaginationValidator(), new Statement5Validator(), new InvestmentAccount12Validator(), new InvestmentFundTransactionsByFund1Validator(), new SubAccountIdentification4Validator(), new Extension1Validator()) { }

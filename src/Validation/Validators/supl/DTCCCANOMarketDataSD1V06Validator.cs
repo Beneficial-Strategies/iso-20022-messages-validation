@@ -57,6 +57,13 @@ public partial class DTCCCANOMarketDataSD1V06Validator : AbstractValidator<IDTCC
     /// <summary>The rules of the specification that are written by hand, in <c>DTCCCANOMarketDataSD1V06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDTCCCANOMarketDataSD1V06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DTCCCANOMarketDataSD1V06Validator()
         : this(new CorporateActionNotificationSD3Validator(), new CorporateActionGeneralInformationSD13Validator(), new FinancialInstrumentAttributesSD8Validator(), new CorporateActionSD11Validator(), new CorporateActionDateSD5Validator(), new CorporateActionPriceSD3Validator(), new CorporateActionPeriodSD2Validator(), new CorporateActionQuantitySD1Validator(), new CorporateActionRateSD5Validator(), new CorporateActionOptionSD9Validator(), new SecuritiesOptionSD6Validator(), new FinancialInstrumentAttributesSD3Validator(), new CorporateActionRateSD7Validator(), new CorporateActionPriceSD2Validator(), new FractionDispositionTypeSD2Validator(), new CashOptionSD7Validator(), new PartyIdentificationSD2Validator(), new PartyIdentificationSD1Validator()) { }

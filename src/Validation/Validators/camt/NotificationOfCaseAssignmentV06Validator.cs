@@ -50,6 +50,13 @@ public partial class NotificationOfCaseAssignmentV06Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>NotificationOfCaseAssignmentV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<INotificationOfCaseAssignmentV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public NotificationOfCaseAssignmentV06Validator()
         : this(new ReportHeader7Validator(), new Case6Validator(), new CaseAssignment6Validator(), new CaseForwardingNotification3Validator(), new SupplementaryData1Validator()) { }

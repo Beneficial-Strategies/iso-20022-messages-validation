@@ -43,6 +43,13 @@ public partial class TradeLegStatementV05Validator : AbstractValidator<ITradeLeg
     /// <summary>The rules of the specification that are written by hand, in <c>TradeLegStatementV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITradeLegStatementV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TradeLegStatementV05Validator()
         : this(new Statement86Validator(), new Pagination1Validator(), new PartyIdentification253Choice_Validator(), new SecuritiesAccount18Validator(), new TradeLegStatement5Validator(), new SupplementaryData1Validator()) { }

@@ -169,6 +169,13 @@ public partial class SecuritiesFinancingConfirmationV02Validator : AbstractValid
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesFinancingConfirmationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesFinancingConfirmationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesFinancingConfirmationV02Validator()
         : this(new TransactionTypeAndAdditionalParameters3Validator(), new AdditionalParameters2Validator(), new SecuritiesTradeDetails6Validator(), new SecurityIdentification14Validator(), new FinancialInstrumentAttributes20Validator(), new QuantityAndAccount18Validator(), new SecuritiesFinancingTransactionDetails3Validator(), new StandingSettlementInstruction3Validator(), new SettlementDetails30Validator(), new SettlementParties10Validator(), new CashParties7Validator(), new AmountAndDirection2Validator(), new OtherAmounts4Validator(), new OtherParties9Validator(), new SupplementaryData1Validator()) { }

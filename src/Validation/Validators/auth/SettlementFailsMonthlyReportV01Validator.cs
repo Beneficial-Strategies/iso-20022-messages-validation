@@ -32,6 +32,13 @@ public partial class SettlementFailsMonthlyReportV01Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>SettlementFailsMonthlyReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISettlementFailsMonthlyReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SettlementFailsMonthlyReportV01Validator()
         : this(new SettlementFailsReportHeader2Validator(), new SettlementFailsData3Validator(), new SettlementFailsDailyData3Validator(), new SupplementaryData1Validator()) { }

@@ -38,6 +38,13 @@ public partial class SwitchOrderConfirmationCancellationInstructionV03Validator 
     /// <summary>The rules of the specification that are written by hand, in <c>SwitchOrderConfirmationCancellationInstructionV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISwitchOrderConfirmationCancellationInstructionV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SwitchOrderConfirmationCancellationInstructionV03Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference11Validator(), new AdditionalReference10Validator(), new InvestmentFundOrder14Validator(), new CopyInformation5Validator()) { }

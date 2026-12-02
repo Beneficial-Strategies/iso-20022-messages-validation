@@ -143,6 +143,13 @@ public partial class SecuritiesBalanceCustodyReport002V11Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesBalanceCustodyReport002V11Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesBalanceCustodyReport002V11> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesBalanceCustodyReport002V11Validator()
         : this(new Pagination1Validator(), new Statement77Validator(), new PartyIdentification156Validator(), new PartyIdentification157Validator(), new SecuritiesAccount42Validator(), new BlockChainAddressWallet10Validator(), new Intermediary45Validator(), new AggregateBalanceInformation44Validator(), new SubAccountIdentification69Validator(), new TotalValueInPageAndStatement3Validator()) { }

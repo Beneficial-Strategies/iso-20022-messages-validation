@@ -267,6 +267,13 @@ public partial class CorporateActionMovementPreliminaryAdviceV14Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>CorporateActionMovementPreliminaryAdviceV14Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICorporateActionMovementPreliminaryAdviceV14> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CorporateActionMovementPreliminaryAdviceV14Validator()
         : this(new Pagination1Validator(), new CorporateActionPreliminaryAdviceType3Validator(), new DocumentIdentification31Validator(), new DocumentIdentification9Validator(), new DocumentIdentification32Validator(), new CorporateActionEventReference3Validator(), new CorporateActionReversalReason5Validator(), new CorporateActionGeneralInformation163Validator(), new AccountIdentification47Choice_Validator(), new CorporateAction69Validator(), new CorporateActionOption209Validator(), new CorporateActionNarrative52Validator(), new PartyIdentification129Choice_Validator(), new PartyIdentification120Choice_Validator(), new SupplementaryData1Validator()) { }

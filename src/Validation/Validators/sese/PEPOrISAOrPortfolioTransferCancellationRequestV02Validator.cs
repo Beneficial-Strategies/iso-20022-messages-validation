@@ -38,6 +38,13 @@ public partial class PEPOrISAOrPortfolioTransferCancellationRequestV02Validator 
     /// <summary>The rules of the specification that are written by hand, in <c>PEPOrISAOrPortfolioTransferCancellationRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPEPOrISAOrPortfolioTransferCancellationRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PEPOrISAOrPortfolioTransferCancellationRequestV02Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference3Validator(), new PEPISATransfer7Validator(), new TransferReference3Validator()) { }

@@ -164,6 +164,13 @@ public partial class FinancialInstitutionCreditTransferV11Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>FinancialInstitutionCreditTransferV11Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFinancialInstitutionCreditTransferV11> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInstitutionCreditTransferV11Validator()
         : this(new GroupHeader113Validator(), new CreditTransferTransaction62Validator(), new SupplementaryData1Validator()) { }

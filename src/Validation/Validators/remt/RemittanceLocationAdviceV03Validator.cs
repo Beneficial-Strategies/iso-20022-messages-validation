@@ -29,6 +29,13 @@ public partial class RemittanceLocationAdviceV03Validator : AbstractValidator<IR
     /// <summary>The rules of the specification that are written by hand, in <c>RemittanceLocationAdviceV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRemittanceLocationAdviceV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RemittanceLocationAdviceV03Validator()
         : this(new GroupHeader122Validator(), new RemittanceLocation10Validator(), new SupplementaryData1Validator()) { }

@@ -70,6 +70,13 @@ public partial class SecuritiesSettlementConditionModificationStatusAdviceV02Val
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementConditionModificationStatusAdviceV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementConditionModificationStatusAdviceV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementConditionModificationStatusAdviceV02Validator()
         : this(new Identification1Validator(), new PartyIdentification36Choice_Validator(), new SecuritiesAccount13Validator(), new RequestDetails6Validator(), new ProcessingStatus14Choice_Validator(), new SupplementaryData1Validator()) { }

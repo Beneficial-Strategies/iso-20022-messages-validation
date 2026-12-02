@@ -51,6 +51,13 @@ public partial class RedemptionOrderConfirmationV04Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>RedemptionOrderConfirmationV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRedemptionOrderConfirmationV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RedemptionOrderConfirmationV04Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference9Validator(), new AdditionalReference8Validator(), new RedemptionMultipleExecution5Validator(), new CopyInformation4Validator(), new Extension1Validator()) { }

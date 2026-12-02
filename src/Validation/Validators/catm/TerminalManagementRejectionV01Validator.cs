@@ -27,6 +27,13 @@ public partial class TerminalManagementRejectionV01Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>TerminalManagementRejectionV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITerminalManagementRejectionV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TerminalManagementRejectionV01Validator()
         : this(new Header6Validator(), new AcceptorRejection1Validator()) { }

@@ -32,6 +32,13 @@ public partial class DTCCCAINSD1V07Validator : AbstractValidator<IDTCCCAINSD1V07
     /// <summary>The rules of the specification that are written by hand, in <c>DTCCCAINSD1V07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDTCCCAINSD1V07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DTCCCAINSD1V07Validator()
         : this(new OptionalDividendAccountQuantitySD3Validator(), new TaxExemptQuantitySD2Validator(), new TaxCategory2Validator(), new WireInstructionSD3Validator(), new ReorganisationInstructionSD13Validator()) { }

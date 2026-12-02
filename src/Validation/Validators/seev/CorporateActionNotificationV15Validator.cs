@@ -656,6 +656,13 @@ public partial class CorporateActionNotificationV15Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>CorporateActionNotificationV15Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICorporateActionNotificationV15> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CorporateActionNotificationV15Validator()
         : this(new Pagination1Validator(), new CorporateActionNotification9Validator(), new DocumentIdentification31Validator(), new DocumentIdentification9Validator(), new DocumentIdentification32Validator(), new CorporateActionEventReference3Validator(), new CorporateActionGeneralInformation176Validator(), new AccountIdentification71Choice_Validator(), new FinancialInstrumentAttributes110Validator(), new CorporateAction84Validator(), new CorporateActionOption236Validator(), new CorporateActionNarrative60Validator(), new PartyIdentification129Choice_Validator(), new PartyIdentification120Choice_Validator(), new SupplementaryData1Validator()) { }

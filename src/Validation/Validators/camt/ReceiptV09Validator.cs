@@ -37,6 +37,13 @@ public partial class ReceiptV09Validator : AbstractValidator<IReceiptV09>
     /// <summary>The rules of the specification that are written by hand, in <c>ReceiptV09Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReceiptV09> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReceiptV09Validator()
         : this(new MessageHeader9Validator(), new Receipt7Validator(), new SupplementaryData1Validator()) { }

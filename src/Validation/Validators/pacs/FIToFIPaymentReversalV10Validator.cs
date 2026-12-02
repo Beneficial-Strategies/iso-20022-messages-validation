@@ -241,6 +241,13 @@ public partial class FIToFIPaymentReversalV10Validator : AbstractValidator<IFITo
     /// <summary>The rules of the specification that are written by hand, in <c>FIToFIPaymentReversalV10Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFIToFIPaymentReversalV10> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FIToFIPaymentReversalV10Validator()
         : this(new GroupHeader89Validator(), new OriginalGroupHeader16Validator(), new PaymentTransaction119Validator(), new SupplementaryData1Validator()) { }

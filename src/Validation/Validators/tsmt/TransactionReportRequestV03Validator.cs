@@ -31,6 +31,13 @@ public partial class TransactionReportRequestV03Validator : AbstractValidator<IT
     /// <summary>The rules of the specification that are written by hand, in <c>TransactionReportRequestV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITransactionReportRequestV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TransactionReportRequestV03Validator()
         : this(new MessageIdentification1Validator(), new ReportSpecification4Validator()) { }

@@ -40,6 +40,13 @@ public partial class DeleteLimitV07Validator : AbstractValidator<IDeleteLimitV07
     /// <summary>The rules of the specification that are written by hand, in <c>DeleteLimitV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDeleteLimitV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DeleteLimitV07Validator()
         : this(new MessageHeader1Validator(), new LimitStructure2Choice_Validator(), new SupplementaryData1Validator()) { }

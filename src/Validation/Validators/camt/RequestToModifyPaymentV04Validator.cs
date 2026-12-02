@@ -63,6 +63,13 @@ public partial class RequestToModifyPaymentV04Validator : AbstractValidator<IReq
     /// <summary>The rules of the specification that are written by hand, in <c>RequestToModifyPaymentV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRequestToModifyPaymentV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RequestToModifyPaymentV04Validator()
         : this(new CaseAssignment3Validator(), new Case3Validator(), new UnderlyingTransaction3Choice_Validator(), new RequestedModification6Validator(), new SupplementaryData1Validator()) { }

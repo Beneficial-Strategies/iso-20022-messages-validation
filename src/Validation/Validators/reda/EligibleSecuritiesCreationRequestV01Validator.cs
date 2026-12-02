@@ -31,6 +31,13 @@ public partial class EligibleSecuritiesCreationRequestV01Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>EligibleSecuritiesCreationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IEligibleSecuritiesCreationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public EligibleSecuritiesCreationRequestV01Validator()
         : this(new MessageHeader1Validator(), new EligibleSecurity5Validator(), new SupplementaryData1Validator()) { }

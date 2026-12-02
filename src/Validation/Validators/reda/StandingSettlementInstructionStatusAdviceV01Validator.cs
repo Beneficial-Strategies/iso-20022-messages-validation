@@ -46,6 +46,13 @@ public partial class StandingSettlementInstructionStatusAdviceV01Validator : Abs
     /// <summary>The rules of the specification that are written by hand, in <c>StandingSettlementInstructionStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IStandingSettlementInstructionStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StandingSettlementInstructionStatusAdviceV01Validator()
         : this(new EffectiveDate1Validator(), new AccountIdentification26Validator(), new MarketIdentificationOrCashPurpose1Choice_Validator(), new PartyOrCurrency1Choice_Validator(), new ProcessingStatus43Choice_Validator(), new SupplementaryData1Validator()) { }

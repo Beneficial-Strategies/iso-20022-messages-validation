@@ -76,6 +76,13 @@ public partial class SecuritiesTradeConfirmationV04Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesTradeConfirmationV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesTradeConfirmationV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesTradeConfirmationV04Validator()
         : this(new TransactiontIdentification4Validator(), new NumberCount1Choice_Validator(), new Linkages52Validator(), new Order24Validator(), new SecurityIdentification19Validator(), new FinancialInstrumentAttributes124Validator(), new UnderlyingFinancialInstrument7Validator(), new FinancialInstrumentStipulations4Validator(), new ConfirmationParties6Validator(), new SettlementDetails213Validator(), new StandingSettlementInstruction13Validator(), new SettlementParties59Validator(), new CashParties33Validator(), new Clearing5Validator(), new AmountAndDirection28Validator(), new OtherAmounts16Validator(), new OtherPrices5Validator(), new OtherParties32Validator(), new TwoLegTransactionDetails5Validator(), new RegulatoryStipulations1Validator(), new SupplementaryData1Validator()) { }

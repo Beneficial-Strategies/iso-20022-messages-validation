@@ -47,6 +47,13 @@ public partial class PortfolioTransferNotificationV05Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>PortfolioTransferNotificationV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPortfolioTransferNotificationV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PortfolioTransferNotificationV05Validator()
         : this(new Pagination1Validator(), new Statement62Validator(), new PartyIdentification98Validator(), new SecuritiesAccount19Validator(), new SecuritiesTradeDetails72Validator()) { }

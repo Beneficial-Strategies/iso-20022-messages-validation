@@ -295,6 +295,23 @@ class HandWrittenRuleTests(unittest.TestCase):
         self.assertIn("        AddHandWrittenRules();", code)
         self.assertIn("partial void AddHandWrittenRules();", code)
 
+    def test_the_validator_of_a_message_lets_the_application_update_the_state_first_and_that_of_a_component_does_not(self):
+        old, gv.PACKAGE, old_msgs, gv.MSGS = gv.PACKAGE, True, gv.MSGS, "/nonexistent/"
+        try:
+            def code_of(extra_children):
+                m = FakeModel()
+                m.ifaces["IE"] = OrderedDict(Name=("Max35Text", False, False))
+                report = {k: [] for k in ("no_interface", "mismatch", "prose_only", "guidelines", "unsupported", "pending", "generated_rules")}
+                entity = {"name": "E", "children": extra_children + [{"name": "Name", "xmlElementName": "messageElement", "minOccurs": "1", "maxOccurs": "1"}]}
+                return gv.emit_type(gv.Gen(m), entity, report)[1]
+            message = code_of([{"name": "pacs.008.001.08", "xmlElementName": "messageDefinitionIdentifier"}])
+            component = code_of([])
+        finally:
+            gv.PACKAGE, gv.MSGS = old, old_msgs
+        self.assertIn("protected override bool PreValidate(ValidationContext<IE> context, FluentValidation.Results.ValidationResult result)", message)
+        self.assertIn("context.ApplyMessageContext();", message)
+        self.assertNotIn("PreValidate", component)
+
     def test_a_guideline_is_a_comment_and_is_not_pending(self):
         with tempfile.TemporaryDirectory() as d:
             report, code = self.emit(d)

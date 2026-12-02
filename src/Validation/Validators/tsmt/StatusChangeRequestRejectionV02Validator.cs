@@ -40,6 +40,13 @@ public partial class StatusChangeRequestRejectionV02Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>StatusChangeRequestRejectionV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IStatusChangeRequestRejectionV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StatusChangeRequestRejectionV02Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new TransactionStatus3Validator(), new Reason2Validator()) { }

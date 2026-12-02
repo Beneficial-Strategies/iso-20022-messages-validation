@@ -41,6 +41,13 @@ public partial class IntentToPayNotificationV02Validator : AbstractValidator<IIn
     /// <summary>The rules of the specification that are written by hand, in <c>IntentToPayNotificationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntentToPayNotificationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntentToPayNotificationV02Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new BICIdentification1Validator(), new IntentToPay2Validator()) { }

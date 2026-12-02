@@ -34,6 +34,13 @@ public partial class FundProcessingPassportReportV02Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>FundProcessingPassportReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFundProcessingPassportReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FundProcessingPassportReportV02Validator()
         : this(new MessageIdentification1Validator(), new FundProcessingPassport1Validator()) { }

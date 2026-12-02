@@ -31,6 +31,13 @@ public partial class CancelNonDeliverableForwardValuationV02Validator : Abstract
     /// <summary>The rules of the specification that are written by hand, in <c>CancelNonDeliverableForwardValuationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICancelNonDeliverableForwardValuationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CancelNonDeliverableForwardValuationV02Validator()
         : this(new TradeAgreement2Validator(), new TradePartyIdentification3Validator(), new AmountsAndValueDate1Validator(), new AgreedRate1Validator(), new ValuationData2Validator()) { }

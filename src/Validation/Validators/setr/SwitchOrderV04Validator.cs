@@ -63,6 +63,13 @@ public partial class SwitchOrderV04Validator : AbstractValidator<ISwitchOrderV04
     /// <summary>The rules of the specification that are written by hand, in <c>SwitchOrderV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISwitchOrderV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SwitchOrderV04Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference9Validator(), new AdditionalReference8Validator(), new PaginationValidator(), new SwitchOrder7Validator(), new CopyInformation4Validator(), new Extension1Validator()) { }

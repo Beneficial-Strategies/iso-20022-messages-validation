@@ -41,6 +41,13 @@ public partial class SecurityCSDLinkMaintenanceRequestV01Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>SecurityCSDLinkMaintenanceRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecurityCSDLinkMaintenanceRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecurityCSDLinkMaintenanceRequestV01Validator()
         : this(new MessageHeader1Validator(), new SecurityCSDLink9Validator(), new SecurityCSDLinkUpdate3Validator(), new SupplementaryData1Validator()) { }

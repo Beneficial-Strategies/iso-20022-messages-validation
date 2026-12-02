@@ -40,6 +40,13 @@ public partial class SubscriptionBulkOrderCancellationRequestV04Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>SubscriptionBulkOrderCancellationRequestV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISubscriptionBulkOrderCancellationRequestV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SubscriptionBulkOrderCancellationRequestV04Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference9Validator(), new AdditionalReference8Validator(), new InvestmentFundOrder9Validator(), new CopyInformation4Validator()) { }

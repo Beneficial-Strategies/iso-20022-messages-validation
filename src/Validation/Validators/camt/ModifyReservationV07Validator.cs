@@ -41,6 +41,13 @@ public partial class ModifyReservationV07Validator : AbstractValidator<IModifyRe
     /// <summary>The rules of the specification that are written by hand, in <c>ModifyReservationV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IModifyReservationV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ModifyReservationV07Validator()
         : this(new MessageHeader1Validator(), new CurrentOrDefaultReservation4Choice_Validator(), new Reservation4Validator(), new SupplementaryData1Validator()) { }

@@ -41,6 +41,13 @@ public partial class MeetingInstructionV02Validator : AbstractValidator<IMeeting
     /// <summary>The rules of the specification that are written by hand, in <c>MeetingInstructionV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMeetingInstructionV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MeetingInstructionV02Validator()
         : this(new MessageIdentification1Validator(), new MeetingReference3Validator(), new PartyIdentification9Choice_Validator(), new SecurityIdentification3Validator(), new Instruction1Validator()) { }

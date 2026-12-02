@@ -29,6 +29,13 @@ public partial class PayInCallV02Validator : AbstractValidator<IPayInCallV02>
     /// <summary>The rules of the specification that are written by hand, in <c>PayInCallV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPayInCallV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PayInCallV02Validator()
         : this(new PartyIdentification73Choice_Validator(), new ReportData5Validator(), new SupplementaryData1Validator()) { }

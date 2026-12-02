@@ -29,6 +29,13 @@ public partial class ReversalResponseV02Validator : AbstractValidator<IReversalR
     /// <summary>The rules of the specification that are written by hand, in <c>ReversalResponseV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReversalResponseV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReversalResponseV02Validator()
         : this(new Header42Validator(), new ReversalResponse2Validator(), new ContentInformationType20Validator()) { }

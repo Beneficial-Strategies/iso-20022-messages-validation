@@ -29,6 +29,13 @@ public partial class FinancialInitiationV02Validator : AbstractValidator<IFinanc
     /// <summary>The rules of the specification that are written by hand, in <c>FinancialInitiationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFinancialInitiationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInitiationV02Validator()
         : this(new Header42Validator(), new FinancialInitiation1Validator(), new ContentInformationType20Validator()) { }

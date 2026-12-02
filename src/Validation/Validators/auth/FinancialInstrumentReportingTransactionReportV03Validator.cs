@@ -26,6 +26,13 @@ public partial class FinancialInstrumentReportingTransactionReportV03Validator :
     /// <summary>The rules of the specification that are written by hand, in <c>FinancialInstrumentReportingTransactionReportV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFinancialInstrumentReportingTransactionReportV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInstrumentReportingTransactionReportV03Validator()
         : this(new ReportingTransactionType3Choice_Validator(), new SupplementaryData1Validator()) { }

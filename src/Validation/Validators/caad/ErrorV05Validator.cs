@@ -50,6 +50,13 @@ public partial class ErrorV05Validator : AbstractValidator<IErrorV05>
     /// <summary>The rules of the specification that are written by hand, in <c>ErrorV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IErrorV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ErrorV05Validator()
         : this(new Header72Validator(), new OriginatorData2Validator(), new SenderData1Validator(), new ReceiverData1Validator(), new DestinationData1Validator(), new ProgrammeMode7Validator(), new ErrorDetails4Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new AdditionalFee4Validator(), new Reconciliation5Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator()) { }

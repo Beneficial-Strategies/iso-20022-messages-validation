@@ -129,6 +129,13 @@ public partial class SecuritiesBalanceCustodyReportV04Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesBalanceCustodyReportV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesBalanceCustodyReportV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesBalanceCustodyReportV04Validator()
         : this(new PaginationValidator(), new Statement21Validator(), new PartyIdentification36Choice_Validator(), new PartyIdentification49Choice_Validator(), new SecuritiesAccount11Validator(), new Intermediary21Validator(), new AggregateBalanceInformation12Validator(), new SubAccountIdentification17Validator(), new TotalValueInPageAndStatement1Validator()) { }

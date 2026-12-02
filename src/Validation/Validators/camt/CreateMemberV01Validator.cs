@@ -36,6 +36,13 @@ public partial class CreateMemberV01Validator : AbstractValidator<ICreateMemberV
     /// <summary>The rules of the specification that are written by hand, in <c>CreateMemberV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICreateMemberV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CreateMemberV01Validator()
         : this(new MessageHeader1Validator(), new MemberIdentification3Choice_Validator(), new Member6Validator(), new SupplementaryData1Validator()) { }

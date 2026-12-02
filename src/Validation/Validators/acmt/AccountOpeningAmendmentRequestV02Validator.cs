@@ -49,6 +49,13 @@ public partial class AccountOpeningAmendmentRequestV02Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>AccountOpeningAmendmentRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountOpeningAmendmentRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountOpeningAmendmentRequestV02Validator()
         : this(new References4Validator(), new OrganisationIdentification8Validator(), new AccountContract2Validator(), new ContractDocument1Validator(), new CustomerAccount4Validator(), new BranchAndFinancialInstitutionIdentification5Validator(), new Organisation12Validator(), new OperationMandate2Validator(), new Group1Validator(), new CashAccount24Validator(), new PartyAndSignature2Validator(), new SupplementaryData1Validator()) { }

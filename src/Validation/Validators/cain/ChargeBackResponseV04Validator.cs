@@ -85,6 +85,13 @@ public partial class ChargeBackResponseV04Validator : AbstractValidator<IChargeB
     /// <summary>The rules of the specification that are written by hand, in <c>ChargeBackResponseV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IChargeBackResponseV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ChargeBackResponseV04Validator()
         : this(new Header72Validator(), new TransactionCharacteristics6Validator(), new OriginatorData2Validator(), new AcquirerData1Validator(), new SenderData1Validator(), new CardData17Validator(), new ReceiverData1Validator(), new IssuerData1Validator(), new DestinationData1Validator(), new ProgrammeMode6Validator(), new TransactionIdentification59Validator(), new DateTime2Validator(), new TransactionAmounts5Validator(), new AcceptorData2Validator(), new TransactorData1Validator(), new Terminal12Validator(), new Context29Validator(), new OriginalTransactionAmounts4Validator(), new PayerData1Validator(), new PayeeData1Validator(), new Token5Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new AdditionalFee4Validator(), new Reconciliation5Validator(), new DisputeData5Validator(), new DisputeDocumentation2Validator(), new ProcessingResult30Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator()) { }

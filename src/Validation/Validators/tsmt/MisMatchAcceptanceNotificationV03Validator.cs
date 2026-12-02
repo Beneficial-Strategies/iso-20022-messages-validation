@@ -45,6 +45,13 @@ public partial class MisMatchAcceptanceNotificationV03Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>MisMatchAcceptanceNotificationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMisMatchAcceptanceNotificationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MisMatchAcceptanceNotificationV03Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new DocumentIdentification3Validator(), new TransactionStatus4Validator(), new DocumentIdentification5Validator(), new PendingActivity2Validator()) { }

@@ -31,6 +31,13 @@ public partial class PartyQueryV01Validator : AbstractValidator<IPartyQueryV01>
     /// <summary>The rules of the specification that are written by hand, in <c>PartyQueryV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPartyQueryV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PartyQueryV01Validator()
         : this(new MessageHeader2Validator(), new PartyDataSearchCriteria2Validator(), new PartyDataReturnCriteria2Validator(), new SupplementaryData1Validator()) { }

@@ -47,6 +47,13 @@ public partial class SecuritiesBalanceTransparencyReportV02Validator : AbstractV
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesBalanceTransparencyReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesBalanceTransparencyReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesBalanceTransparencyReportV02Validator()
         : this(new MessageIdentification1Validator(), new PartyIdentification100Validator(), new PaginationValidator(), new Statement59Validator(), new SafekeepingAccount7Validator(), new SupplementaryData1Validator()) { }

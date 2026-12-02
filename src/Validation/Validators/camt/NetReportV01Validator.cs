@@ -48,6 +48,13 @@ public partial class NetReportV01Validator : AbstractValidator<INetReportV01>
     /// <summary>The rules of the specification that are written by hand, in <c>NetReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<INetReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public NetReportV01Validator()
         : this(new NetReportData1Validator(), new PartyIdentification73Choice_Validator(), new NetObligation1Validator(), new SupplementaryData1Validator()) { }

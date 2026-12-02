@@ -30,6 +30,13 @@ public partial class AcceptorCompletionAdviceV13Validator : AbstractValidator<IA
     /// <summary>The rules of the specification that are written by hand, in <c>AcceptorCompletionAdviceV13Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcceptorCompletionAdviceV13> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcceptorCompletionAdviceV13Validator()
         : this(new Header70Validator(), new AcceptorCompletionAdvice13Validator(), new ContentInformationType37Validator()) { }

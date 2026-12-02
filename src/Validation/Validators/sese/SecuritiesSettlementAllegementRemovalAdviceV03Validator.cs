@@ -70,6 +70,13 @@ public partial class SecuritiesSettlementAllegementRemovalAdviceV03Validator : A
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementAllegementRemovalAdviceV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementAllegementRemovalAdviceV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementAllegementRemovalAdviceV03Validator()
         : this(new SettlementTypeAndIdentification3Validator(), new Identification1Validator(), new PartyIdentification36Choice_Validator(), new SecuritiesAccount13Validator(), new TransactionDetails29Validator(), new SupplementaryData1Validator()) { }

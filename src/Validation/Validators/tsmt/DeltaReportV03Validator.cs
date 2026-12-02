@@ -64,6 +64,13 @@ public partial class DeltaReportV03Validator : AbstractValidator<IDeltaReportV03
     /// <summary>The rules of the specification that are written by hand, in <c>DeltaReportV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDeltaReportV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DeltaReportV03Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new DocumentIdentification3Validator(), new TransactionStatus4Validator(), new Count1Validator(), new DocumentIdentification5Validator(), new PartyIdentification26Validator(), new BICIdentification1Validator(), new DocumentIdentification1Validator(), new ComparisonResult2Validator(), new PendingActivity2Validator()) { }

@@ -100,6 +100,13 @@ public partial class AdministrativeResponseV02Validator : AbstractValidator<IAdm
     /// <summary>The rules of the specification that are written by hand, in <c>AdministrativeResponseV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAdministrativeResponseV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AdministrativeResponseV02Validator()
         : this(new Header71Validator(), new LocalData9Validator(), new PartyIdentification286Validator(), new CardData11Validator(), new ProgrammeMode4Validator(), new TransactionIdentification56Validator(), new DateTime2Validator(), new ExchangeRateInformation5Validator(), new PartyIdentification288Validator(), new Terminal7Validator(), new PointOfInteractionComponent16Validator(), new Context19Validator(), new PartyIdentification287Validator(), new Token2Validator(), new CustomerDevice5Validator(), new Wallet3Validator(), new Cardholder22Validator(), new Customer4Validator(), new Verification6Validator(), new RiskContext3Validator(), new SpecialProgrammeQualification2Validator(), new Instalment6Validator(), new AdditionalService2Validator(), new Jurisdiction2Validator(), new SettlementService5Validator(), new AdditionalFee3Validator(), new Reconciliation4Validator(), new ProcessingResult27Validator(), new OriginalTransaction3Validator(), new AdditionalData2Validator(), new ProtectedData2Validator(), new SupplementaryData1Validator(), new ContentInformationType41Validator(), new ISO8583MessageReasonCodeValidator()) { }

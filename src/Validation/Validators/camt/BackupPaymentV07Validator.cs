@@ -49,6 +49,13 @@ public partial class BackupPaymentV07Validator : AbstractValidator<IBackupPaymen
     /// <summary>The rules of the specification that are written by hand, in <c>BackupPaymentV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBackupPaymentV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BackupPaymentV07Validator()
         : this(new MessageHeader1Validator(), new PaymentInstruction13Validator(), new Amount2Choice_Validator(), new SystemMember3Validator(), new SupplementaryData1Validator()) { }

@@ -101,6 +101,13 @@ public partial class CardManagementInitiationV03Validator : AbstractValidator<IC
     /// <summary>The rules of the specification that are written by hand, in <c>CardManagementInitiationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICardManagementInitiationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CardManagementInitiationV03Validator()
         : this(new Header71Validator(), new TransactionCharacteristics2Validator(), new PartyIdentification286Validator(), new CardData11Validator(), new AccountDetails4Validator(), new ProgrammeMode4Validator(), new TransactionIdentification57Validator(), new PINData1Validator(), new DateTime2Validator(), new ExchangeRateInformation5Validator(), new TransactionAmounts4Validator(), new AdditionalAmounts4Validator(), new OriginalDataElements4Validator(), new PartyIdentification288Validator(), new Terminal7Validator(), new PointOfInteractionComponent16Validator(), new Context23Validator(), new Token2Validator(), new CustomerDevice5Validator(), new Wallet3Validator(), new Cardholder22Validator(), new Verification6Validator(), new RiskContext3Validator(), new AdditionalService2Validator(), new Jurisdiction2Validator(), new SettlementService5Validator(), new AdditionalFee3Validator(), new Reconciliation4Validator(), new ProcessingResult27Validator(), new AdditionalData2Validator(), new StrongCustomerAuthentication2Validator(), new ProtectedData2Validator(), new SupplementaryData1Validator(), new ContentInformationType41Validator()) { }

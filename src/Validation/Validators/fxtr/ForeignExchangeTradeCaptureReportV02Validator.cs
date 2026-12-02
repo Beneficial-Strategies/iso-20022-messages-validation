@@ -92,6 +92,13 @@ public partial class ForeignExchangeTradeCaptureReportV02Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>ForeignExchangeTradeCaptureReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IForeignExchangeTradeCaptureReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ForeignExchangeTradeCaptureReportV02Validator()
         : this(new Header23Validator(), new MessageIdentification1Validator(), new TradePartyIdentification9Validator(), new Trade7Validator(), new AdditionalReferences2Validator(), new SupplementaryData1Validator()) { }

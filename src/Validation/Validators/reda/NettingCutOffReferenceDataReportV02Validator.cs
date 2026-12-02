@@ -29,6 +29,13 @@ public partial class NettingCutOffReferenceDataReportV02Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>NettingCutOffReferenceDataReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<INettingCutOffReferenceDataReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public NettingCutOffReferenceDataReportV02Validator()
         : this(new NettingCutOffReportData2Validator(), new CutOffData2Validator(), new SupplementaryData1Validator()) { }

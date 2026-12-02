@@ -156,6 +156,13 @@ public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndert
     /// <summary>The rules of the specification that are written by hand, in <c>UndertakingIssuanceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IUndertakingIssuanceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public UndertakingIssuanceV01Validator()
         : this(new Undertaking3Validator(), new PartyAndSignature2Validator()) { }

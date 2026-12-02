@@ -40,6 +40,13 @@ public partial class MarketClaimStatusAdviceV03Validator : AbstractValidator<IMa
     /// <summary>The rules of the specification that are written by hand, in <c>MarketClaimStatusAdviceV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMarketClaimStatusAdviceV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MarketClaimStatusAdviceV03Validator()
         : this(new DocumentIdentification9Validator(), new References26Validator(), new CorporateActionGeneralInformation181Validator(), new AccountIdentification70Validator(), new MarketClaimProcessingStatus1Choice_Validator(), new CorporateActionOption234Validator(), new SupplementaryData1Validator()) { }

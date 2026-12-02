@@ -32,6 +32,13 @@ public partial class BuyerProtectionInstructionReportRequestV01Validator : Abstr
     /// <summary>The rules of the specification that are written by hand, in <c>BuyerProtectionInstructionReportRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBuyerProtectionInstructionReportRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BuyerProtectionInstructionReportRequestV01Validator()
         : this(new BuyerProtectionSelectionCriteria1Validator(), new SupplementaryData1Validator()) { }

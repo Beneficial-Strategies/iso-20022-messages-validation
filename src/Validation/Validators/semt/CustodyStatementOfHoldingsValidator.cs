@@ -78,6 +78,13 @@ public partial class CustodyStatementOfHoldingsValidator : AbstractValidator<ICu
     /// <summary>The rules of the specification that are written by hand, in <c>CustodyStatementOfHoldingsValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICustodyStatementOfHoldings> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CustodyStatementOfHoldingsValidator()
         : this(new AdditionalReference2Validator(), new PaginationValidator(), new Statement3Validator(), new SafekeepingAccount1Validator(), new AggregateBalanceInformation1Validator(), new SubAccountIdentification1Validator(), new TotalValueInPageAndStatementValidator(), new Extension1Validator()) { }

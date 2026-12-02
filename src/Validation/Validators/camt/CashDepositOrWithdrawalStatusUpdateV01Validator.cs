@@ -31,6 +31,13 @@ public partial class CashDepositOrWithdrawalStatusUpdateV01Validator : AbstractV
     /// <summary>The rules of the specification that are written by hand, in <c>CashDepositOrWithdrawalStatusUpdateV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICashDepositOrWithdrawalStatusUpdateV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CashDepositOrWithdrawalStatusUpdateV01Validator()
         : this(new GroupHeader134Validator(), new RequestIdentificationAndStatus1Validator(), new SupplementaryData1Validator()) { }

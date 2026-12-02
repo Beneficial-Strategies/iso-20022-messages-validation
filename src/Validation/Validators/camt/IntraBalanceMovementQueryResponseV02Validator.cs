@@ -106,6 +106,13 @@ public partial class IntraBalanceMovementQueryResponseV02Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>IntraBalanceMovementQueryResponseV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraBalanceMovementQueryResponseV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraBalanceMovementQueryResponseV02Validator()
         : this(new DocumentIdentification51Validator(), new Pagination1Validator(), new MovementReport1Validator(), new IntraBalanceOrOperationalError11Choice_Validator()) { }

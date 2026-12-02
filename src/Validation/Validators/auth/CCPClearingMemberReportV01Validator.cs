@@ -26,6 +26,13 @@ public partial class CCPClearingMemberReportV01Validator : AbstractValidator<ICC
     /// <summary>The rules of the specification that are written by hand, in <c>CCPClearingMemberReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICCPClearingMemberReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CCPClearingMemberReportV01Validator()
         : this(new ClearingMember1Validator(), new SupplementaryData1Validator()) { }

@@ -30,6 +30,13 @@ public partial class VerificationInitiationV01Validator : AbstractValidator<IVer
     /// <summary>The rules of the specification that are written by hand, in <c>VerificationInitiationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IVerificationInitiationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public VerificationInitiationV01Validator()
         : this(new Header39Validator(), new VerificationInitiation1Validator(), new ContentInformationType20Validator()) { }

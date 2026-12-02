@@ -43,6 +43,13 @@ public partial class SecurityMaintenanceRequestV01Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>SecurityMaintenanceRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecurityMaintenanceRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecurityMaintenanceRequestV01Validator()
         : this(new MessageHeader1Validator(), new UpdateType36Choice_Validator(), new SecuritiesUpdateReason1Choice_Validator(), new SecurityIdentification39Validator(), new SupplementaryData1Validator()) { }

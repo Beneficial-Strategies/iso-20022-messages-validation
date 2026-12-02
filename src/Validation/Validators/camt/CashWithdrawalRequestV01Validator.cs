@@ -29,6 +29,13 @@ public partial class CashWithdrawalRequestV01Validator : AbstractValidator<ICash
     /// <summary>The rules of the specification that are written by hand, in <c>CashWithdrawalRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICashWithdrawalRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CashWithdrawalRequestV01Validator()
         : this(new GroupHeader133Validator(), new CashWithdrawalRequest1Validator(), new SupplementaryData1Validator()) { }

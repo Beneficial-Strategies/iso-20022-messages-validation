@@ -82,6 +82,13 @@ public partial class SecuritiesTransactionStatusQueryV08Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesTransactionStatusQueryV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesTransactionStatusQueryV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesTransactionStatusQueryV08Validator()
         : this(new DocumentNumber22Validator(), new PartyIdentification144Validator(), new SecuritiesAccount22Validator(), new BlockChainAddressWallet3Validator(), new SupplementaryData1Validator()) { }

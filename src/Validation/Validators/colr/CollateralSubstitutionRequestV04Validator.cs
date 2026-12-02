@@ -38,6 +38,13 @@ public partial class CollateralSubstitutionRequestV04Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>CollateralSubstitutionRequestV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICollateralSubstitutionRequestV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CollateralSubstitutionRequestV04Validator()
         : this(new Obligation4Validator(), new Agreement4Validator(), new CollateralSubstitution5Validator(), new CollateralSubstitution4Validator(), new SupplementaryData1Validator()) { }

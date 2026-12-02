@@ -29,6 +29,13 @@ public partial class AcceptorCancellationResponseV07Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>AcceptorCancellationResponseV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcceptorCancellationResponseV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcceptorCancellationResponseV07Validator()
         : this(new Header35Validator(), new AcceptorCancellationResponse7Validator(), new ContentInformationType16Validator()) { }

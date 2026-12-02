@@ -43,6 +43,13 @@ public partial class SubscriptionBulkOrderV05Validator : AbstractValidator<ISubs
     /// <summary>The rules of the specification that are written by hand, in <c>SubscriptionBulkOrderV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISubscriptionBulkOrderV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SubscriptionBulkOrderV05Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference11Validator(), new AdditionalReference10Validator(), new SubscriptionBulkOrder06Validator(), new CopyInformation5Validator(), new Extension1Validator()) { }

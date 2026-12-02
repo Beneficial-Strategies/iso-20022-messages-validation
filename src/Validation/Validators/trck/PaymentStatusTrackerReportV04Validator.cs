@@ -29,6 +29,13 @@ public partial class PaymentStatusTrackerReportV04Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>PaymentStatusTrackerReportV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPaymentStatusTrackerReportV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentStatusTrackerReportV04Validator()
         : this(new TrackerHeader5Validator(), new TrackerStatusAndTransaction21Validator(), new SupplementaryData1Validator()) { }

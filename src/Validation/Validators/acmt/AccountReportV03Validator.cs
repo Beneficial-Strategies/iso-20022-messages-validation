@@ -38,6 +38,13 @@ public partial class AccountReportV03Validator : AbstractValidator<IAccountRepor
     /// <summary>The rules of the specification that are written by hand, in <c>AccountReportV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountReportV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountReportV03Validator()
         : this(new References5Validator(), new OrganisationIdentification29Validator(), new BranchAndFinancialInstitutionIdentification6Validator(), new Organisation33Validator(), new AccountReport23Validator(), new PartyAndSignature3Validator(), new SupplementaryData1Validator()) { }

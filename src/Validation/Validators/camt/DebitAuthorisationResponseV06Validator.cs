@@ -38,6 +38,13 @@ public partial class DebitAuthorisationResponseV06Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>DebitAuthorisationResponseV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDebitAuthorisationResponseV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DebitAuthorisationResponseV06Validator()
         : this(new CaseAssignment6Validator(), new Case6Validator(), new DebitAuthorisationConfirmation2Validator(), new SupplementaryData1Validator()) { }

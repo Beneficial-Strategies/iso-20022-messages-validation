@@ -45,6 +45,13 @@ public partial class SecuritiesSettlementTransactionCounterpartyResponse002V04Va
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementTransactionCounterpartyResponse002V04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementTransactionCounterpartyResponse002V04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementTransactionCounterpartyResponse002V04Validator()
         : this(new TransactionIdentification7Validator(), new ResponseStatus8Choice_Validator(), new TransactionDetails157Validator(), new SupplementaryData1Validator()) { }

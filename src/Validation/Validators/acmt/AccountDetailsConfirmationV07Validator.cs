@@ -100,6 +100,13 @@ public partial class AccountDetailsConfirmationV07Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>AccountDetailsConfirmationV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountDetailsConfirmationV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountDetailsConfirmationV07Validator()
         : this(new MessageIdentification1Validator(), new InvestmentFundOrder4Validator(), new AdditionalReference6Validator(), new AccountManagementConfirmation4Validator(), new InvestmentAccount62Validator(), new AccountParties15Validator(), new Intermediary36Validator(), new ReferredAgent2Validator(), new NewIssueAllocation2Validator(), new InvestmentPlan14Validator(), new CashSettlement1Validator(), new DocumentToSend3Validator(), new AdditiononalInformation12Validator(), new MarketPracticeVersion1Validator(), new Extension1Validator()) { }

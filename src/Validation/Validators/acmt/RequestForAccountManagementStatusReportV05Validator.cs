@@ -30,6 +30,13 @@ public partial class RequestForAccountManagementStatusReportV05Validator : Abstr
     /// <summary>The rules of the specification that are written by hand, in <c>RequestForAccountManagementStatusReportV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRequestForAccountManagementStatusReportV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RequestForAccountManagementStatusReportV05Validator()
         : this(new MessageIdentification1Validator(), new AccountManagementMessageReference4Validator()) { }

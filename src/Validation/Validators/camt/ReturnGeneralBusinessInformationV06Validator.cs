@@ -41,6 +41,13 @@ public partial class ReturnGeneralBusinessInformationV06Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>ReturnGeneralBusinessInformationV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReturnGeneralBusinessInformationV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReturnGeneralBusinessInformationV06Validator()
         : this(new MessageHeader7Validator(), new GeneralBusinessOrError7Choice_Validator(), new SupplementaryData1Validator()) { }

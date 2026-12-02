@@ -166,6 +166,13 @@ public partial class CorporateActionInstructionStatusAdviceV15Validator : Abstra
     /// <summary>The rules of the specification that are written by hand, in <c>CorporateActionInstructionStatusAdviceV15Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICorporateActionInstructionStatusAdviceV15> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CorporateActionInstructionStatusAdviceV15Validator()
         : this(new DocumentIdentification9Validator(), new DocumentIdentification33Validator(), new CorporateActionGeneralInformation182Validator(), new InstructionProcessingStatus55Choice_Validator(), new CorporateActionOption238Validator(), new ProtectInstruction2Validator(), new CorporateActionNarrative10Validator(), new SupplementaryData1Validator()) { }

@@ -29,6 +29,13 @@ public partial class FinancialInstrumentReportingTradingVolumeCapResultReportV01
     /// <summary>The rules of the specification that are written by hand, in <c>FinancialInstrumentReportingTradingVolumeCapResultReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFinancialInstrumentReportingTradingVolumeCapResultReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInstrumentReportingTradingVolumeCapResultReportV01Validator()
         : this(new SecuritiesMarketReportHeader1Validator(), new VolumeCapResult1Validator(), new SupplementaryData1Validator()) { }

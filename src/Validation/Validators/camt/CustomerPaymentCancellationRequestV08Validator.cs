@@ -124,6 +124,13 @@ public partial class CustomerPaymentCancellationRequestV08Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>CustomerPaymentCancellationRequestV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICustomerPaymentCancellationRequestV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CustomerPaymentCancellationRequestV08Validator()
         : this(new CaseAssignment5Validator(), new Case5Validator(), new ControlData1Validator(), new UnderlyingTransaction24Validator(), new SupplementaryData1Validator()) { }

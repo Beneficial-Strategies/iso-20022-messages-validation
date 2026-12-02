@@ -32,6 +32,13 @@ public partial class NotificationToReceiveV08Validator : AbstractValidator<INoti
     /// <summary>The rules of the specification that are written by hand, in <c>NotificationToReceiveV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<INotificationToReceiveV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public NotificationToReceiveV08Validator()
         : this(new GroupHeader117Validator(), new AccountNotification23Validator(), new SupplementaryData1Validator()) { }

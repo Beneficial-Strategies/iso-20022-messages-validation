@@ -26,6 +26,13 @@ public partial class UndertakingAmendmentResponseNotificationV01Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>UndertakingAmendmentResponseNotificationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IUndertakingAmendmentResponseNotificationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public UndertakingAmendmentResponseNotificationV01Validator()
         : this(new Amendment9Validator(), new PartyAndSignature2Validator()) { }

@@ -29,6 +29,13 @@ public partial class StatusReportV15Validator : AbstractValidator<IStatusReportV
     /// <summary>The rules of the specification that are written by hand, in <c>StatusReportV15Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IStatusReportV15> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StatusReportV15Validator()
         : this(new TMSHeader1Validator(), new StatusReport15Validator(), new ContentInformationType38Validator()) { }

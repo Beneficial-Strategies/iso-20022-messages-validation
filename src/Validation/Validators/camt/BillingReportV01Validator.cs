@@ -39,6 +39,13 @@ public partial class BillingReportV01Validator : AbstractValidator<IBillingRepor
     /// <summary>The rules of the specification that are written by hand, in <c>BillingReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBillingReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BillingReportV01Validator()
         : this(new MessageHeader11Validator(), new BillingReportOrError6Choice_Validator(), new SupplementaryData1Validator()) { }

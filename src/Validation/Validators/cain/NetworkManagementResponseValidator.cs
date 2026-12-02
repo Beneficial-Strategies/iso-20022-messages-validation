@@ -29,6 +29,13 @@ public partial class NetworkManagementResponseValidator : AbstractValidator<INet
     /// <summary>The rules of the specification that are written by hand, in <c>NetworkManagementResponseValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<INetworkManagementResponse> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public NetworkManagementResponseValidator()
         : this(new Header17Validator(), new AcquirerNetworkManagementResponse1Validator(), new ContentInformationType15Validator()) { }

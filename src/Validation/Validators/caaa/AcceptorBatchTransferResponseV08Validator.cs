@@ -29,6 +29,13 @@ public partial class AcceptorBatchTransferResponseV08Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>AcceptorBatchTransferResponseV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcceptorBatchTransferResponseV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcceptorBatchTransferResponseV08Validator()
         : this(new Header56Validator(), new CardPaymentBatchTransferResponse7Validator(), new ContentInformationType24Validator()) { }

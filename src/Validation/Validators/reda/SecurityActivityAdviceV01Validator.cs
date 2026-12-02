@@ -33,6 +33,13 @@ public partial class SecurityActivityAdviceV01Validator : AbstractValidator<ISec
     /// <summary>The rules of the specification that are written by hand, in <c>SecurityActivityAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecurityActivityAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecurityActivityAdviceV01Validator()
         : this(new MessageHeader1Validator(), new Pagination1Validator(), new SecurityStatement3Validator(), new SupplementaryData1Validator()) { }

@@ -67,6 +67,13 @@ public partial class CorporateActionMovementReversalAdvice002V11Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>CorporateActionMovementReversalAdvice002V11Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICorporateActionMovementReversalAdvice002V11> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CorporateActionMovementReversalAdvice002V11Validator()
         : this(new DocumentIdentification37Validator(), new DocumentIdentification38Validator(), new CorporateActionEventReference4Validator(), new CorporateActionReversalReason4Validator(), new TransactionIdentification1Validator(), new CorporateActionGeneralInformation149Validator(), new AccountAndBalance40Validator(), new CorporateAction47Validator(), new CorporateActionOption175Validator(), new CorporateActionNarrative35Validator(), new PartyIdentification137Choice_Validator(), new SupplementaryData1Validator()) { }

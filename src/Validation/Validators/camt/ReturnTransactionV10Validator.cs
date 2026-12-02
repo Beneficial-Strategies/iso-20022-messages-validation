@@ -78,6 +78,13 @@ public partial class ReturnTransactionV10Validator : AbstractValidator<IReturnTr
     /// <summary>The rules of the specification that are written by hand, in <c>ReturnTransactionV10Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReturnTransactionV10> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReturnTransactionV10Validator()
         : this(new MessageHeader8Validator(), new TransactionReportOrError6Choice_Validator(), new SupplementaryData1Validator()) { }

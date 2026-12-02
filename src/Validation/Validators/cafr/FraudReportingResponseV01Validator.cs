@@ -29,6 +29,13 @@ public partial class FraudReportingResponseV01Validator : AbstractValidator<IFra
     /// <summary>The rules of the specification that are written by hand, in <c>FraudReportingResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFraudReportingResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FraudReportingResponseV01Validator()
         : this(new Header48Validator(), new FraudReportingResponse1Validator(), new ContentInformationType20Validator()) { }

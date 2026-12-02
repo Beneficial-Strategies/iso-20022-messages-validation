@@ -52,6 +52,13 @@ public partial class UnableToApplyV08Validator : AbstractValidator<IUnableToAppl
     /// <summary>The rules of the specification that are written by hand, in <c>UnableToApplyV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IUnableToApplyV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public UnableToApplyV08Validator()
         : this(new CaseAssignment5Validator(), new Case5Validator(), new UnderlyingTransaction6Choice_Validator(), new UnableToApplyJustification3Choice_Validator(), new SupplementaryData1Validator()) { }

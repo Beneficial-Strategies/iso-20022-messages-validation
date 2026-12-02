@@ -29,6 +29,13 @@ public partial class CollateralValueReportV02Validator : AbstractValidator<IColl
     /// <summary>The rules of the specification that are written by hand, in <c>CollateralValueReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICollateralValueReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CollateralValueReportV02Validator()
         : this(new MessageHeader3Validator(), new CollateralValueReportOrError7Choice_Validator(), new SupplementaryData1Validator()) { }

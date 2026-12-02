@@ -40,6 +40,13 @@ public partial class ForeignExchangeTradeConfirmationRequestV01Validator : Abstr
     /// <summary>The rules of the specification that are written by hand, in <c>ForeignExchangeTradeConfirmationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IForeignExchangeTradeConfirmationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ForeignExchangeTradeConfirmationRequestV01Validator()
         : this(new Header23Validator(), new MessageIdentification1Validator(), new Trade2Validator(), new Period4Validator(), new SupplementaryData1Validator()) { }

@@ -41,6 +41,13 @@ public partial class MandateInitiationRequestV08Validator : AbstractValidator<IM
     /// <summary>The rules of the specification that are written by hand, in <c>MandateInitiationRequestV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMandateInitiationRequestV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MandateInitiationRequestV08Validator()
         : this(new GroupHeader110Validator(), new Mandate23Validator(), new SupplementaryData1Validator()) { }

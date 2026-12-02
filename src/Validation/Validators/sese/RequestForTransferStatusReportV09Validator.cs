@@ -38,6 +38,13 @@ public partial class RequestForTransferStatusReportV09Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>RequestForTransferStatusReportV09Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRequestForTransferStatusReportV09> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RequestForTransferStatusReportV09Validator()
         : this(new MessageIdentification1Validator(), new MessageAndBusinessReference14Validator(), new MarketPracticeVersion1Validator(), new Extension1Validator()) { }

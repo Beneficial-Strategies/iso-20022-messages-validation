@@ -30,6 +30,13 @@ public partial class PartyRegistrationAndGuaranteeRequestV01Validator : Abstract
     /// <summary>The rules of the specification that are written by hand, in <c>PartyRegistrationAndGuaranteeRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPartyRegistrationAndGuaranteeRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PartyRegistrationAndGuaranteeRequestV01Validator()
         : this(new BusinessLetter1Validator(), new FinancingAgreementList1Validator(), new EncapsulatedBusinessMessage1Validator()) { }

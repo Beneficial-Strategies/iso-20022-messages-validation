@@ -39,6 +39,13 @@ public partial class AgentCAStandingInstructionRequestV01Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>AgentCAStandingInstructionRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAgentCAStandingInstructionRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AgentCAStandingInstructionRequestV01Validator()
         : this(new DocumentIdentification8Validator(), new CorporateActionStandingInstructionGeneralInformation1Validator(), new CorporateActionStandingInstruction1Validator(), new ContactPerson1Validator()) { }

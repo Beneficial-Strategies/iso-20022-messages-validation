@@ -36,6 +36,13 @@ public partial class AccountSwitchCancelExistingPaymentV01Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>AccountSwitchCancelExistingPaymentV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountSwitchCancelExistingPaymentV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountSwitchCancelExistingPaymentV01Validator()
         : this(new MessageIdentification1Validator(), new AccountSwitchDetails1Validator(), new CashAccount36Validator(), new PaymentInstruction24Validator(), new DirectDebitInstructionDetails1Validator(), new SupplementaryData1Validator()) { }

@@ -41,6 +41,13 @@ public partial class InvestigationResponseV02Validator : AbstractValidator<IInve
     /// <summary>The rules of the specification that are written by hand, in <c>InvestigationResponseV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInvestigationResponseV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InvestigationResponseV02Validator()
         : this(new InvestigationResponse9Validator(), new InvestigationRequest3Validator(), new SupplementaryData1Validator()) { }

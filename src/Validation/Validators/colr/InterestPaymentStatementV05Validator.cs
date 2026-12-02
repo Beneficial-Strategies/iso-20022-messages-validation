@@ -41,6 +41,13 @@ public partial class InterestPaymentStatementV05Validator : AbstractValidator<II
     /// <summary>The rules of the specification that are written by hand, in <c>InterestPaymentStatementV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInterestPaymentStatementV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InterestPaymentStatementV05Validator()
         : this(new Agreement4Validator(), new Obligation9Validator(), new Statement85Validator(), new Pagination1Validator(), new InterestStatement5Validator(), new SupplementaryData1Validator()) { }

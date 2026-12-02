@@ -32,6 +32,13 @@ public partial class IntraBalanceMovementCancellationQueryV01Validator : Abstrac
     /// <summary>The rules of the specification that are written by hand, in <c>IntraBalanceMovementCancellationQueryV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraBalanceMovementCancellationQueryV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraBalanceMovementCancellationQueryV01Validator()
         : this(new DocumentIdentification51Validator(), new IntraBalanceQueryDefinition7Validator(), new SupplementaryData1Validator()) { }

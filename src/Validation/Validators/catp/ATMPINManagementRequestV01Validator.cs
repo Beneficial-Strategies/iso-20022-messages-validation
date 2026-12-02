@@ -30,6 +30,13 @@ public partial class ATMPINManagementRequestV01Validator : AbstractValidator<IAT
     /// <summary>The rules of the specification that are written by hand, in <c>ATMPINManagementRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IATMPINManagementRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ATMPINManagementRequestV01Validator()
         : this(new Header20Validator(), new ContentInformationType10Validator(), new ATMPINManagementRequest1Validator(), new ContentInformationType15Validator()) { }

@@ -34,6 +34,13 @@ public partial class RequestToPayCreditorEnrolmentCancellationRequestV01Validato
     /// <summary>The rules of the specification that are written by hand, in <c>RequestToPayCreditorEnrolmentCancellationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRequestToPayCreditorEnrolmentCancellationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RequestToPayCreditorEnrolmentCancellationRequestV01Validator()
         : this(new EnrolmentHeader2Validator(), new CreditorEnrolmentCancellation2Validator(), new SupplementaryData1Validator()) { }

@@ -38,6 +38,13 @@ public partial class SecurityCSDLinkCreationRequestV01Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>SecurityCSDLinkCreationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecurityCSDLinkCreationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecurityCSDLinkCreationRequestV01Validator()
         : this(new MessageHeader1Validator(), new SecurityCSDLink12Validator(), new SupplementaryData1Validator()) { }

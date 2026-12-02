@@ -75,6 +75,13 @@ public partial class SecuritiesFinancingStatusAdviceV05Validator : AbstractValid
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesFinancingStatusAdviceV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesFinancingStatusAdviceV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesFinancingStatusAdviceV05Validator()
         : this(new TransactionIdentifications1Validator(), new ProcessingStatus38Choice_Validator(), new MatchingStatus20Choice_Validator(), new SettlementStatus10Choice_Validator(), new RepoCallRequestStatus5Choice_Validator(), new SecuritiesFinancingTransactionDetails24Validator(), new SupplementaryData1Validator()) { }

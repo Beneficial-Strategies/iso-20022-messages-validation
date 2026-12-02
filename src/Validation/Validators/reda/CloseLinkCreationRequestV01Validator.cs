@@ -31,6 +31,13 @@ public partial class CloseLinkCreationRequestV01Validator : AbstractValidator<IC
     /// <summary>The rules of the specification that are written by hand, in <c>CloseLinkCreationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICloseLinkCreationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CloseLinkCreationRequestV01Validator()
         : this(new MessageHeader1Validator(), new CloseLink5Validator(), new SupplementaryData1Validator()) { }

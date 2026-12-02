@@ -43,6 +43,13 @@ public partial class ReturnLimitV09Validator : AbstractValidator<IReturnLimitV09
     /// <summary>The rules of the specification that are written by hand, in <c>ReturnLimitV09Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReturnLimitV09> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReturnLimitV09Validator()
         : this(new MessageHeader7Validator(), new LimitReportOrError5Choice_Validator(), new SupplementaryData1Validator()) { }

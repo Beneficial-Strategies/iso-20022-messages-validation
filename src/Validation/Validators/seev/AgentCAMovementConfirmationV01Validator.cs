@@ -44,6 +44,13 @@ public partial class AgentCAMovementConfirmationV01Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>AgentCAMovementConfirmationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAgentCAMovementConfirmationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AgentCAMovementConfirmationV01Validator()
         : this(new DocumentIdentification8Validator(), new CorporateActionInformation1Validator(), new CorporateActionSecuritiesMovement1Validator(), new CashMovement3Validator()) { }

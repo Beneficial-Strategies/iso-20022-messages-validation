@@ -31,6 +31,13 @@ public partial class DTCCCANOEligibleBalanceSD1V09Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>DTCCCANOEligibleBalanceSD1V09Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDTCCCANOEligibleBalanceSD1V09> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DTCCCANOEligibleBalanceSD1V09Validator()
         : this(new CorporateActionGeneralInformationSD42Validator(), new FinancialInstrumentAttributesSD17Validator(), new AccountBalanceSD10Validator(), new AccountBalanceSD11Validator(), new AccountBalanceSD12Validator()) { }

@@ -67,6 +67,13 @@ public partial class SubscriptionOrderConfirmationV03Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>SubscriptionOrderConfirmationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISubscriptionOrderConfirmationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SubscriptionOrderConfirmationV03Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference3Validator(), new SubscriptionMultipleExecution3Validator(), new Intermediary9Validator(), new CopyInformation2Validator(), new Extension1Validator()) { }

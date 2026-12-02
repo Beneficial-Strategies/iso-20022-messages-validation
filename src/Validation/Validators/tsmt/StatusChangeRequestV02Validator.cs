@@ -38,6 +38,13 @@ public partial class StatusChangeRequestV02Validator : AbstractValidator<IStatus
     /// <summary>The rules of the specification that are written by hand, in <c>StatusChangeRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IStatusChangeRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StatusChangeRequestV02Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new TransactionStatus3Validator(), new Reason2Validator()) { }

@@ -26,6 +26,13 @@ public partial class DerivativesTradeRejectionStatisticalReportV01Validator : Ab
     /// <summary>The rules of the specification that are written by hand, in <c>DerivativesTradeRejectionStatisticalReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDerivativesTradeRejectionStatisticalReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DerivativesTradeRejectionStatisticalReportV01Validator()
         : this(new StatisticsPerCounterparty2Choice_Validator(), new SupplementaryData1Validator()) { }

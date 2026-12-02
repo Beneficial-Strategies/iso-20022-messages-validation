@@ -31,6 +31,13 @@ public partial class StatusReportRequestV03Validator : AbstractValidator<IStatus
     /// <summary>The rules of the specification that are written by hand, in <c>StatusReportRequestV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IStatusReportRequestV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StatusReportRequestV03Validator()
         : this(new MessageIdentification1Validator(), new BICIdentification1Validator()) { }

@@ -30,6 +30,13 @@ public partial class IntraPositionMovementQueryV01Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>IntraPositionMovementQueryV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraPositionMovementQueryV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraPositionMovementQueryV01Validator()
         : this(new IntraPositionQueryDefinition8Validator(), new SupplementaryData1Validator()) { }

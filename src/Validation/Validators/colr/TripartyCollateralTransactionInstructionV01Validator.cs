@@ -68,6 +68,13 @@ public partial class TripartyCollateralTransactionInstructionV01Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>TripartyCollateralTransactionInstructionV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITripartyCollateralTransactionInstructionV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TripartyCollateralTransactionInstructionV01Validator()
         : this(new TransactionIdentifications45Validator(), new Linkages58Validator(), new Pagination1Validator(), new CollateralParameters10Validator(), new CollateralParties10Validator(), new DealTransactionDetails5Validator(), new CollateralDate2Validator(), new SecuritiesMovement9Validator(), new CashMovement8Validator(), new OtherParties38Validator(), new SupplementaryData1Validator()) { }

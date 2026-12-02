@@ -49,6 +49,13 @@ public partial class AccountOpeningRequestV05Validator : AbstractValidator<IAcco
     /// <summary>The rules of the specification that are written by hand, in <c>AccountOpeningRequestV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountOpeningRequestV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountOpeningRequestV05Validator()
         : this(new References4Validator(), new OrganisationIdentification39Validator(), new CustomerAccount4Validator(), new AccountContract2Validator(), new ContractDocument1Validator(), new BranchAndFinancialInstitutionIdentification8Validator(), new Organisation42Validator(), new OperationMandate7Validator(), new Group6Validator(), new CashAccount40Validator(), new PartyAndSignature4Validator(), new SupplementaryData1Validator()) { }

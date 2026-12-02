@@ -84,6 +84,13 @@ public partial class PortfolioTransferNotification002V07Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>PortfolioTransferNotification002V07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPortfolioTransferNotification002V07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PortfolioTransferNotification002V07Validator()
         : this(new Pagination1Validator(), new Statement68Validator(), new PartyIdentification156Validator(), new SecuritiesAccount30Validator(), new BlockChainAddressWallet7Validator(), new SecuritiesTradeDetails139Validator()) { }

@@ -36,6 +36,13 @@ public partial class TripartyCollateralUnilateralRemovalRequestV01Validator : Ab
     /// <summary>The rules of the specification that are written by hand, in <c>TripartyCollateralUnilateralRemovalRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITripartyCollateralUnilateralRemovalRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TripartyCollateralUnilateralRemovalRequestV01Validator()
         : this(new Pagination1Validator(), new PartyIdentification232Validator(), new RequestDetails28Validator(), new SupplementaryData1Validator()) { }

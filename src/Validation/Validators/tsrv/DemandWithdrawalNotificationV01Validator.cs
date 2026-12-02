@@ -26,6 +26,13 @@ public partial class DemandWithdrawalNotificationV01Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>DemandWithdrawalNotificationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDemandWithdrawalNotificationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DemandWithdrawalNotificationV01Validator()
         : this(new UndertakingDemandWithdrawal1Validator(), new PartyAndSignature2Validator()) { }

@@ -138,6 +138,13 @@ public partial class ChargesPaymentNotificationV03Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>ChargesPaymentNotificationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IChargesPaymentNotificationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ChargesPaymentNotificationV03Validator()
         : this(new GroupHeader126Validator(), new Charges5Choice_Validator(), new SupplementaryData1Validator()) { }

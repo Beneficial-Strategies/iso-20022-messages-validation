@@ -40,6 +40,13 @@ public partial class StatusExtensionRequestRejectionV03Validator : AbstractValid
     /// <summary>The rules of the specification that are written by hand, in <c>StatusExtensionRequestRejectionV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IStatusExtensionRequestRejectionV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StatusExtensionRequestRejectionV03Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new TransactionStatus4Validator(), new Reason2Validator()) { }

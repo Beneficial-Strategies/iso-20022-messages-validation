@@ -45,6 +45,13 @@ public partial class IntraBalanceMovementModificationRequestStatusAdviceV02Valid
     /// <summary>The rules of the specification that are written by hand, in <c>IntraBalanceMovementModificationRequestStatusAdviceV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraBalanceMovementModificationRequestStatusAdviceV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraBalanceMovementModificationRequestStatusAdviceV02Validator()
         : this(new DocumentIdentification51Validator(), new CashAccount40Validator(), new SystemPartyIdentification8Validator(), new BranchAndFinancialInstitutionIdentification8Validator(), new RequestDetails22Validator(), new ProcessingStatus71Choice_Validator(), new IntraBalance5Validator(), new SupplementaryData1Validator()) { }

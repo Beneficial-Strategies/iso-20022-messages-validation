@@ -40,6 +40,13 @@ public partial class RegulatoryTransactionReportCancellationStatusV01Validator :
     /// <summary>The rules of the specification that are written by hand, in <c>RegulatoryTransactionReportCancellationStatusV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRegulatoryTransactionReportCancellationStatusV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RegulatoryTransactionReportCancellationStatusV01Validator()
         : this(new DocumentIdentification8Validator(), new PartyIdentification23Choice_Validator(), new ReportStatusAndReason2Validator(), new TradeTransactionStatusAndReason2Validator()) { }

@@ -41,6 +41,13 @@ public partial class MandateCopyRequestV01Validator : AbstractValidator<IMandate
     /// <summary>The rules of the specification that are written by hand, in <c>MandateCopyRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMandateCopyRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MandateCopyRequestV01Validator()
         : this(new GroupHeader47Validator(), new MandateCopy1Validator(), new SupplementaryData1Validator()) { }

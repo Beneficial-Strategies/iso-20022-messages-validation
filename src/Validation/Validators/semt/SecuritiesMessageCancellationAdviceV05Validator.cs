@@ -50,6 +50,13 @@ public partial class SecuritiesMessageCancellationAdviceV05Validator : AbstractV
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesMessageCancellationAdviceV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesMessageCancellationAdviceV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesMessageCancellationAdviceV05Validator()
         : this(new References43Choice_Validator(), new PartyIdentification98Validator(), new SecuritiesAccount24Validator(), new SupplementaryData1Validator()) { }

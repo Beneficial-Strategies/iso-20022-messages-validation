@@ -38,6 +38,13 @@ public partial class AgentCADeactivationInstructionV01Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>AgentCADeactivationInstructionV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAgentCADeactivationInstructionV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AgentCADeactivationInstructionV01Validator()
         : this(new DocumentIdentification8Validator(), new CorporateActionInformation1Validator(), new CorporateActionDeactivationInstruction1Validator()) { }

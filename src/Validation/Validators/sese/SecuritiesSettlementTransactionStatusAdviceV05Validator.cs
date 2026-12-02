@@ -128,6 +128,13 @@ public partial class SecuritiesSettlementTransactionStatusAdviceV05Validator : A
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementTransactionStatusAdviceV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementTransactionStatusAdviceV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementTransactionStatusAdviceV05Validator()
         : this(new TransactionIdentifications16Validator(), new ProcessingStatus37Choice_Validator(), new MatchingStatus19Choice_Validator(), new SettlementStatus7Choice_Validator(), new TransactionDetails61Validator(), new SupplementaryData1Validator()) { }

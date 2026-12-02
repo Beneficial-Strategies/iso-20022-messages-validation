@@ -29,6 +29,13 @@ public partial class InquiryResponseV01Validator : AbstractValidator<IInquiryRes
     /// <summary>The rules of the specification that are written by hand, in <c>InquiryResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInquiryResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InquiryResponseV01Validator()
         : this(new Header39Validator(), new InquiryResponse1Validator(), new ContentInformationType20Validator()) { }

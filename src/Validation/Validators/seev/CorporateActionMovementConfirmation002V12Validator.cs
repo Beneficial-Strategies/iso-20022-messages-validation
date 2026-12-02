@@ -103,6 +103,13 @@ public partial class CorporateActionMovementConfirmation002V12Validator : Abstra
     /// <summary>The rules of the specification that are written by hand, in <c>CorporateActionMovementConfirmation002V12Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICorporateActionMovementConfirmation002V12> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CorporateActionMovementConfirmation002V12Validator()
         : this(new Pagination1Validator(), new DocumentIdentification37Validator(), new DocumentIdentification17Validator(), new DocumentIdentification38Validator(), new CorporateActionEventReference4Validator(), new TransactionIdentification1Validator(), new CorporateActionGeneralInformation149Validator(), new AccountAndBalance45Validator(), new CorporateAction47Validator(), new CorporateActionOption189Validator(), new CorporateActionNarrative35Validator(), new PartyIdentification137Choice_Validator(), new SupplementaryData1Validator()) { }

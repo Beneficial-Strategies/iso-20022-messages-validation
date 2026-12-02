@@ -30,6 +30,13 @@ public partial class StatusReportV03Validator : AbstractValidator<BeneficialStra
     /// <summary>The rules of the specification that are written by hand, in <c>StatusReportV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<BeneficialStrategies.Iso20022.catm.IStatusReportV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StatusReportV03Validator()
         : this(new Header4Validator(), new StatusReport3Validator(), new ContentInformationType9Validator()) { }

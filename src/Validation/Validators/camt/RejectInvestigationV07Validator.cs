@@ -46,6 +46,13 @@ public partial class RejectInvestigationV07Validator : AbstractValidator<IReject
     /// <summary>The rules of the specification that are written by hand, in <c>RejectInvestigationV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRejectInvestigationV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RejectInvestigationV07Validator()
         : this(new CaseAssignment6Validator(), new Case6Validator(), new InvestigationRejectionJustification1Validator(), new SupplementaryData1Validator()) { }

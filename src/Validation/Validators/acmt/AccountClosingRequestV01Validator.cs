@@ -43,6 +43,13 @@ public partial class AccountClosingRequestV01Validator : AbstractValidator<IAcco
     /// <summary>The rules of the specification that are written by hand, in <c>AccountClosingRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountClosingRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountClosingRequestV01Validator()
         : this(new References4Validator(), new AccountForAction1Validator(), new BranchAndFinancialInstitutionIdentification4Validator(), new OrganisationIdentification6Validator(), new AccountContract4Validator(), new PartyAndSignature1Validator()) { }

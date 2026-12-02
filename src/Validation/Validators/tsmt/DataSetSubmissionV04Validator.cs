@@ -58,6 +58,13 @@ public partial class DataSetSubmissionV04Validator : AbstractValidator<IDataSetS
     /// <summary>The rules of the specification that are written by hand, in <c>DataSetSubmissionV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDataSetSubmissionV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DataSetSubmissionV04Validator()
         : this(new MessageIdentification1Validator(), new DataSetSubmissionReferences3Validator(), new SimpleIdentificationInformationValidator(), new InstructionType3Validator(), new BICIdentification1Validator(), new CommercialDataSet4Validator(), new TransportDataSet4Validator(), new InsuranceDataSet1Validator(), new CertificateDataSet2Validator(), new OtherCertificateDataSet1Validator()) { }

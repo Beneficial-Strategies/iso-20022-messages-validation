@@ -43,6 +43,13 @@ public partial class MeetingVoteExecutionConfirmationV02Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>MeetingVoteExecutionConfirmationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMeetingVoteExecutionConfirmationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MeetingVoteExecutionConfirmationV02Validator()
         : this(new MessageIdentification1Validator(), new MessageIdentificationValidator(), new MeetingReference3Validator(), new PartyIdentification9Choice_Validator(), new SecurityIdentification3Validator(), new DetailedInstructionStatus2Validator()) { }

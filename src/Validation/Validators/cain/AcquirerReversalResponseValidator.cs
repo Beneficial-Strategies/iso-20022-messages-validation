@@ -29,6 +29,13 @@ public partial class AcquirerReversalResponseValidator : AbstractValidator<IAcqu
     /// <summary>The rules of the specification that are written by hand, in <c>AcquirerReversalResponseValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcquirerReversalResponse> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcquirerReversalResponseValidator()
         : this(new Header18Validator(), new AcquirerReversalResponse1Validator(), new ContentInformationType15Validator()) { }

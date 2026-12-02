@@ -113,6 +113,13 @@ public partial class ReversalInitiationV05Validator : AbstractValidator<IReversa
     /// <summary>The rules of the specification that are written by hand, in <c>ReversalInitiationV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReversalInitiationV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReversalInitiationV05Validator()
         : this(new Header72Validator(), new TransactionCharacteristics5Validator(), new OriginatorData2Validator(), new AcquirerData1Validator(), new SenderData1Validator(), new CardData16Validator(), new AccountDetails4Validator(), new ReceiverData1Validator(), new IssuerData1Validator(), new DestinationData1Validator(), new ProgrammeMode7Validator(), new TransactionIdentification58Validator(), new DateTime2Validator(), new TransactionAmounts5Validator(), new AdditionalAmounts5Validator(), new Tax44Validator(), new OriginalDataElements6Validator(), new AcceptorData1Validator(), new TransactorData1Validator(), new Terminal10Validator(), new Context25Validator(), new CardAuthenticationData1Validator(), new PayerData1Validator(), new PayeeData1Validator(), new Token5Validator(), new CustomerDevice6Validator(), new Wallet4Validator(), new Cardholder23Validator(), new Verification8Validator(), new Instalment8Validator(), new RecurringPaymentData1Validator(), new AccountBalance4Validator(), new AdditionalService3Validator(), new FundingService4Validator(), new DepositDetails4Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new AdditionalFee4Validator(), new Reconciliation5Validator(), new ProcessingResult28Validator(), new BenefitSupportingData1Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator()) { }

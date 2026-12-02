@@ -27,6 +27,13 @@ public partial class SystemEventNotificationV01Validator : AbstractValidator<ISy
     /// <summary>The rules of the specification that are written by hand, in <c>SystemEventNotificationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISystemEventNotificationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SystemEventNotificationV01Validator()
         : this(new Event1Validator()) { }

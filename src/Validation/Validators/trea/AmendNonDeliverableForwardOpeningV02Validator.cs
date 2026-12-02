@@ -36,6 +36,13 @@ public partial class AmendNonDeliverableForwardOpeningV02Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>AmendNonDeliverableForwardOpeningV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAmendNonDeliverableForwardOpeningV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AmendNonDeliverableForwardOpeningV02Validator()
         : this(new TradeAgreement2Validator(), new TradePartyIdentification3Validator(), new AmountsAndValueDate1Validator(), new AgreedRate1Validator(), new NonDeliverableForwardValuationConditions2Validator()) { }

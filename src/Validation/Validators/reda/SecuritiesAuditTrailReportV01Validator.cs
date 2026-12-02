@@ -28,6 +28,13 @@ public partial class SecuritiesAuditTrailReportV01Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesAuditTrailReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesAuditTrailReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesAuditTrailReportV01Validator()
         : this(new MessageHeader12Validator(), new SecuritiesAuditTrailOrOperationalError4Choice_Validator(), new SupplementaryData1Validator()) { }

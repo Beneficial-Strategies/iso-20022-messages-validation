@@ -29,6 +29,13 @@ public partial class RemittanceAdviceV02Validator : AbstractValidator<IRemittanc
     /// <summary>The rules of the specification that are written by hand, in <c>RemittanceAdviceV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRemittanceAdviceV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RemittanceAdviceV02Validator()
         : this(new GroupHeader62Validator(), new RemittanceInformation12Validator(), new SupplementaryData1Validator()) { }

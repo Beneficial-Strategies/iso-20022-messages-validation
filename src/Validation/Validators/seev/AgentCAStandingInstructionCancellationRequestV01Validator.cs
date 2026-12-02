@@ -35,6 +35,13 @@ public partial class AgentCAStandingInstructionCancellationRequestV01Validator :
     /// <summary>The rules of the specification that are written by hand, in <c>AgentCAStandingInstructionCancellationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAgentCAStandingInstructionCancellationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AgentCAStandingInstructionCancellationRequestV01Validator()
         : this(new DocumentIdentification8Validator(), new CorporateActionStandingInstructionGeneralInformation1Validator(), new CorporateActionStandingInstruction1Validator()) { }

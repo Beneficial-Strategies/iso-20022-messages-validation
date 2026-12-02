@@ -33,6 +33,13 @@ public partial class TransferOutCancellationInstructionValidator : AbstractValid
     /// <summary>The rules of the specification that are written by hand, in <c>TransferOutCancellationInstructionValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITransferOutCancellationInstruction> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TransferOutCancellationInstructionValidator()
         : this(new AdditionalReference2Validator(), new TransferOut2Validator()) { }

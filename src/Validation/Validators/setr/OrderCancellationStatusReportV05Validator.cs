@@ -50,6 +50,13 @@ public partial class OrderCancellationStatusReportV05Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>OrderCancellationStatusReportV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IOrderCancellationStatusReportV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public OrderCancellationStatusReportV05Validator()
         : this(new MessageIdentification1Validator(), new References64Choice_Validator(), new Status42Choice_Validator(), new Extension1Validator()) { }

@@ -26,6 +26,13 @@ public partial class CCPCollateralReportV01Validator : AbstractValidator<ICCPCol
     /// <summary>The rules of the specification that are written by hand, in <c>CCPCollateralReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICCPCollateralReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CCPCollateralReportV01Validator()
         : this(new CollateralAccount4Validator(), new SupplementaryData1Validator()) { }

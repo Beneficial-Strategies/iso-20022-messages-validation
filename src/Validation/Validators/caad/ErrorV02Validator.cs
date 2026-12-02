@@ -29,6 +29,13 @@ public partial class ErrorV02Validator : AbstractValidator<IErrorV02>
     /// <summary>The rules of the specification that are written by hand, in <c>ErrorV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IErrorV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ErrorV02Validator()
         : this(new Header45Validator(), new Error1Validator(), new ContentInformationType20Validator()) { }

@@ -34,6 +34,13 @@ public partial class InvestmentFundReportRequestV03Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>InvestmentFundReportRequestV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInvestmentFundReportRequestV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InvestmentFundReportRequestV03Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference10Validator(), new FundParameters4Choice_Validator()) { }

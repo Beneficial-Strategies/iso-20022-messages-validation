@@ -26,6 +26,13 @@ public partial class FinancialInstrumentReportingStatusAdviceV01Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>FinancialInstrumentReportingStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFinancialInstrumentReportingStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInstrumentReportingStatusAdviceV01Validator()
         : this(new MessageReportHeader4Validator(), new SupplementaryData1Validator()) { }

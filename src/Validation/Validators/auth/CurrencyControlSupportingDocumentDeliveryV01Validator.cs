@@ -29,6 +29,13 @@ public partial class CurrencyControlSupportingDocumentDeliveryV01Validator : Abs
     /// <summary>The rules of the specification that are written by hand, in <c>CurrencyControlSupportingDocumentDeliveryV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICurrencyControlSupportingDocumentDeliveryV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CurrencyControlSupportingDocumentDeliveryV01Validator()
         : this(new CurrencyControlHeader3Validator(), new SupportingDocument1Validator(), new SupplementaryData1Validator()) { }

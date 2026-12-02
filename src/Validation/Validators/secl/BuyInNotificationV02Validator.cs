@@ -49,6 +49,13 @@ public partial class BuyInNotificationV02Validator : AbstractValidator<IBuyInNot
     /// <summary>The rules of the specification that are written by hand, in <c>BuyInNotificationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBuyInNotificationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BuyInNotificationV02Validator()
         : this(new PartyIdentification35Choice_Validator(), new BuyIn1Validator(), new SettlementObligation6Validator(), new SupplementaryData1Validator()) { }

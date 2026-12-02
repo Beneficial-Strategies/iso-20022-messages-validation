@@ -29,6 +29,13 @@ public partial class CalendarReportV02Validator : AbstractValidator<ICalendarRep
     /// <summary>The rules of the specification that are written by hand, in <c>CalendarReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICalendarReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CalendarReportV02Validator()
         : this(new MessageHeader11Validator(), new CalendarReportOrError1Choice_Validator(), new SupplementaryData1Validator()) { }

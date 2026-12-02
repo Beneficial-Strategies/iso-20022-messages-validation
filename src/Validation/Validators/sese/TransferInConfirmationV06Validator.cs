@@ -76,6 +76,13 @@ public partial class TransferInConfirmationV06Validator : AbstractValidator<ITra
     /// <summary>The rules of the specification that are written by hand, in <c>TransferInConfirmationV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITransferInConfirmationV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TransferInConfirmationV06Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference2Validator(), new Transfer29Validator(), new InvestmentAccount40Validator(), new DeliverInformation14Validator(), new MarketPracticeVersion1Validator(), new CopyInformation2Validator(), new Extension1Validator()) { }

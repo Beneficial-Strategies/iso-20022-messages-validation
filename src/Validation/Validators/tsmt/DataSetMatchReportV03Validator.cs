@@ -67,6 +67,13 @@ public partial class DataSetMatchReportV03Validator : AbstractValidator<IDataSet
     /// <summary>The rules of the specification that are written by hand, in <c>DataSetMatchReportV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDataSetMatchReportV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DataSetMatchReportV03Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new DocumentIdentification3Validator(), new TransactionStatus4Validator(), new DocumentIdentification5Validator(), new PartyIdentification26Validator(), new BICIdentification1Validator(), new DocumentIdentification10Validator(), new ReportType3Validator(), new MisMatchReport3Validator(), new PendingActivity2Validator()) { }

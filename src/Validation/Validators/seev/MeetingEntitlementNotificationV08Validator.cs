@@ -59,6 +59,13 @@ public partial class MeetingEntitlementNotificationV08Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>MeetingEntitlementNotificationV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMeetingEntitlementNotificationV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MeetingEntitlementNotificationV08Validator()
         : this(new MeetingReference10Validator(), new PartyIdentification129Choice_Validator(), new SecurityPosition14Validator(), new EligibilityDates1Validator(), new PartyIdentification232Choice_Validator(), new SupplementaryData1Validator()) { }

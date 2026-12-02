@@ -79,6 +79,13 @@ public partial class ForeignExchangeTradeStatusAndDetailsNotificationV03Validato
     /// <summary>The rules of the specification that are written by hand, in <c>ForeignExchangeTradeStatusAndDetailsNotificationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IForeignExchangeTradeStatusAndDetailsNotificationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ForeignExchangeTradeStatusAndDetailsNotificationV03Validator()
         : this(new TradeData9Validator(), new TradeAgreement12Validator(), new TradePartyIdentification6Validator(), new AmountsAndValueDate1Validator(), new AgreedRate1Validator(), new SettlementParties29Validator(), new GeneralInformation4Validator(), new SplitTradeDetails1Validator(), new RegulatoryReporting4Validator(), new SupplementaryData1Validator()) { }

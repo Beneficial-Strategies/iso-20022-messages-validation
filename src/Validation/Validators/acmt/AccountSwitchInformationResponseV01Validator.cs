@@ -38,6 +38,13 @@ public partial class AccountSwitchInformationResponseV01Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>AccountSwitchInformationResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountSwitchInformationResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountSwitchInformationResponseV01Validator()
         : this(new MessageIdentification1Validator(), new AccountSwitchDetails1Validator(), new CashAccount36Validator(), new PaymentInstruction24Validator(), new DirectDebitInstructionDetails1Validator(), new SupplementaryData1Validator()) { }

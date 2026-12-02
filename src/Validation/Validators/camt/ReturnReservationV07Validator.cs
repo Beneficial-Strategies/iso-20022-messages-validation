@@ -39,6 +39,13 @@ public partial class ReturnReservationV07Validator : AbstractValidator<IReturnRe
     /// <summary>The rules of the specification that are written by hand, in <c>ReturnReservationV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReturnReservationV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReturnReservationV07Validator()
         : this(new MessageHeader7Validator(), new ReservationOrError10Choice_Validator(), new SupplementaryData1Validator()) { }

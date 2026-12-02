@@ -71,6 +71,13 @@ public partial class IntraPositionMovementStatusAdviceV01Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>IntraPositionMovementStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraPositionMovementStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraPositionMovementStatusAdviceV01Validator()
         : this(new DocumentIdentification11Validator(), new TransactionIdentifications3Validator(), new IntraPositionProcessingStatus1Choice_Validator(), new SettlementStatus2Choice_Validator(), new IntraPositionDetails4Validator(), new PartyIdentification10Choice_Validator(), new Extension2Validator()) { }

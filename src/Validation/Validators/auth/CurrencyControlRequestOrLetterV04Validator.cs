@@ -29,6 +29,13 @@ public partial class CurrencyControlRequestOrLetterV04Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>CurrencyControlRequestOrLetterV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICurrencyControlRequestOrLetterV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CurrencyControlRequestOrLetterV04Validator()
         : this(new CurrencyControlHeader9Validator(), new SupportingDocumentRequestOrLetter4Validator(), new SupplementaryData1Validator()) { }

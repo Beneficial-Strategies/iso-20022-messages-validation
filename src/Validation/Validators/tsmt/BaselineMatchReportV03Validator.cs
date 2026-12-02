@@ -63,6 +63,13 @@ public partial class BaselineMatchReportV03Validator : AbstractValidator<IBaseli
     /// <summary>The rules of the specification that are written by hand, in <c>BaselineMatchReportV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBaselineMatchReportV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BaselineMatchReportV03Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new DocumentIdentification3Validator(), new TransactionStatus4Validator(), new DocumentIdentification5Validator(), new PartyIdentification26Validator(), new BICIdentification1Validator(), new Limit1Validator(), new DocumentIdentification4Validator(), new MisMatchReport3Validator(), new PendingActivity2Validator()) { }

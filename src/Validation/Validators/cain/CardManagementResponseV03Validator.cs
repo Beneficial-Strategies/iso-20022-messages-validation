@@ -90,6 +90,13 @@ public partial class CardManagementResponseV03Validator : AbstractValidator<ICar
     /// <summary>The rules of the specification that are written by hand, in <c>CardManagementResponseV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICardManagementResponseV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CardManagementResponseV03Validator()
         : this(new Header71Validator(), new TransactionCharacteristics2Validator(), new PartyIdentification286Validator(), new CardData12Validator(), new ProgrammeMode5Validator(), new TransactionIdentification57Validator(), new DateTime2Validator(), new TransactionAmounts4Validator(), new AdditionalAmounts4Validator(), new OriginalDataElements4Validator(), new PartyIdentification285Validator(), new Terminal8Validator(), new Context20Validator(), new Token2Validator(), new CustomerDevice5Validator(), new Wallet3Validator(), new Cardholder22Validator(), new Verification7Validator(), new RiskContext3Validator(), new AdditionalService2Validator(), new Jurisdiction2Validator(), new SettlementService6Validator(), new AdditionalFee3Validator(), new Reconciliation4Validator(), new ProcessingResult22Validator(), new AdditionalData2Validator(), new StrongCustomerAuthentication2Validator(), new ProtectedData2Validator(), new SupplementaryData1Validator(), new ContentInformationType41Validator()) { }

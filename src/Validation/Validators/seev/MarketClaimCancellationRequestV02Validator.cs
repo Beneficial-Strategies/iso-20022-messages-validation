@@ -38,6 +38,13 @@ public partial class MarketClaimCancellationRequestV02Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>MarketClaimCancellationRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMarketClaimCancellationRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MarketClaimCancellationRequestV02Validator()
         : this(new DocumentIdentification9Validator(), new References26Validator(), new CorporateActionGeneralInformation181Validator(), new AccountIdentification70Validator(), new SupplementaryData1Validator()) { }

@@ -109,6 +109,13 @@ public partial class VerificationInitiationV03Validator : AbstractValidator<IVer
     /// <summary>The rules of the specification that are written by hand, in <c>VerificationInitiationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IVerificationInitiationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public VerificationInitiationV03Validator()
         : this(new Header71Validator(), new TransactionCharacteristics1Validator(), new PartyIdentification286Validator(), new CardData11Validator(), new AccountDetails4Validator(), new ProgrammeMode4Validator(), new TransactionIdentification54Validator(), new DateTime2Validator(), new ExchangeRateInformation5Validator(), new TransactionAmounts4Validator(), new AdditionalAmounts4Validator(), new PartyIdentification288Validator(), new Terminal7Validator(), new PointOfInteractionComponent16Validator(), new Context23Validator(), new PartyIdentification287Validator(), new Token3Validator(), new CustomerDevice5Validator(), new Wallet3Validator(), new Cardholder22Validator(), new Verification6Validator(), new RiskContext3Validator(), new SpecialProgrammeQualification2Validator(), new Instalment6Validator(), new AdditionalService2Validator(), new FundingService3Validator(), new Jurisdiction2Validator(), new SettlementService5Validator(), new AdditionalFee3Validator(), new Reconciliation4Validator(), new ProcessingResult27Validator(), new AdditionalData2Validator(), new StrongCustomerAuthentication2Validator(), new ProtectedData2Validator(), new SupplementaryData1Validator(), new ContentInformationType41Validator(), new ISO8583ResponseCodeValidator()) { }

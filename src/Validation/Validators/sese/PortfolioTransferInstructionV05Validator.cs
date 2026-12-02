@@ -144,6 +144,13 @@ public partial class PortfolioTransferInstructionV05Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>PortfolioTransferInstructionV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPortfolioTransferInstructionV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PortfolioTransferInstructionV05Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference3Validator(), new IndividualPerson8Validator(), new Organisation4Validator(), new Account15Validator(), new Account16Validator(), new PartyIdentification2Choice_Validator(), new CashAccount29Validator(), new ISATransfer16Validator(), new MarketPracticeVersion1Validator(), new Extension1Validator()) { }

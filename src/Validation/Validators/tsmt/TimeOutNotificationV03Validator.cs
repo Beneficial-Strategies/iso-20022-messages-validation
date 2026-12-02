@@ -46,6 +46,13 @@ public partial class TimeOutNotificationV03Validator : AbstractValidator<ITimeOu
     /// <summary>The rules of the specification that are written by hand, in <c>TimeOutNotificationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITimeOutNotificationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TimeOutNotificationV03Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new DocumentIdentification3Validator(), new TransactionStatus4Validator(), new DocumentIdentification5Validator(), new TimeOutResult2Validator(), new PendingActivity2Validator()) { }

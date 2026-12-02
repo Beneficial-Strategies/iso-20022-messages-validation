@@ -25,6 +25,13 @@ public partial class DTCCCAPCSD1V03Validator : AbstractValidator<IDTCCCAPCSD1V03
     /// <summary>The rules of the specification that are written by hand, in <c>DTCCCAPCSD1V03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDTCCCAPCSD1V03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DTCCCAPCSD1V03Validator()
         : this(new CorporateActionGeneralInformationSD45Validator(), new FinancialInstrumentAttributesSD20Validator()) { }

@@ -32,6 +32,13 @@ public partial class RequestToPayDebtorActivationRequestV02Validator : AbstractV
     /// <summary>The rules of the specification that are written by hand, in <c>RequestToPayDebtorActivationRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRequestToPayDebtorActivationRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RequestToPayDebtorActivationRequestV02Validator()
         : this(new ActivationHeader3Validator(), new DebtorActivation5Validator(), new ElectronicInvoice1Validator(), new SupplementaryData1Validator()) { }

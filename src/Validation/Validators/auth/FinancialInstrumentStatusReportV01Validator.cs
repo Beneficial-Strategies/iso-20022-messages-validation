@@ -28,6 +28,13 @@ public partial class FinancialInstrumentStatusReportV01Validator : AbstractValid
     /// <summary>The rules of the specification that are written by hand, in <c>FinancialInstrumentStatusReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFinancialInstrumentStatusReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInstrumentStatusReportV01Validator()
         : this(new SecuritiesMarketReportHeader5Validator(), new InstrumentReport1Choice_Validator(), new SupplementaryData1Validator()) { }

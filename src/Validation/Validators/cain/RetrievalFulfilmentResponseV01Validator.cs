@@ -29,6 +29,13 @@ public partial class RetrievalFulfilmentResponseV01Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>RetrievalFulfilmentResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRetrievalFulfilmentResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RetrievalFulfilmentResponseV01Validator()
         : this(new Header48Validator(), new RetrievalFullfilmentResponse1Validator(), new ContentInformationType20Validator()) { }

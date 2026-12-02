@@ -37,6 +37,13 @@ public partial class MandateCancellationRequestV02Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>MandateCancellationRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMandateCancellationRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MandateCancellationRequestV02Validator()
         : this(new GroupHeader47Validator(), new MandateCancellation2Validator(), new SupplementaryData1Validator()) { }

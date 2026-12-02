@@ -103,6 +103,13 @@ public partial class ReversalResponseV05Validator : AbstractValidator<IReversalR
     /// <summary>The rules of the specification that are written by hand, in <c>ReversalResponseV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReversalResponseV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReversalResponseV05Validator()
         : this(new Header72Validator(), new TransactionCharacteristics5Validator(), new OriginatorData2Validator(), new AcquirerData1Validator(), new SenderData1Validator(), new CardData17Validator(), new AccountDetails4Validator(), new ReceiverData1Validator(), new IssuerData1Validator(), new DestinationData1Validator(), new ProgrammeMode6Validator(), new TransactionIdentification58Validator(), new DateTime2Validator(), new TransactionAmounts5Validator(), new Tax44Validator(), new AdditionalAmounts5Validator(), new OriginalDataElements6Validator(), new AcceptorData2Validator(), new TransactorData1Validator(), new Terminal12Validator(), new Context29Validator(), new CardAuthenticationData1Validator(), new PayerData1Validator(), new PayeeData1Validator(), new Token5Validator(), new Cardholder23Validator(), new Verification9Validator(), new Instalment8Validator(), new RecurringPaymentData1Validator(), new AdditionalService3Validator(), new FundingService4Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new AdditionalFee4Validator(), new Reconciliation5Validator(), new ProcessingResult29Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator()) { }

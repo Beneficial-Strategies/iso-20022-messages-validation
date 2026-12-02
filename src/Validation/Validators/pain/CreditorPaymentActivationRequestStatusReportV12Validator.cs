@@ -107,6 +107,13 @@ public partial class CreditorPaymentActivationRequestStatusReportV12Validator : 
     /// <summary>The rules of the specification that are written by hand, in <c>CreditorPaymentActivationRequestStatusReportV12Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICreditorPaymentActivationRequestStatusReportV12> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CreditorPaymentActivationRequestStatusReportV12Validator()
         : this(new GroupHeader111Validator(), new OriginalGroupInformation32Validator(), new OriginalPaymentInstruction52Validator(), new SupplementaryData1Validator()) { }

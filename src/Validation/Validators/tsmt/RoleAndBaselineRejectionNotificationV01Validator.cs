@@ -45,6 +45,13 @@ public partial class RoleAndBaselineRejectionNotificationV01Validator : Abstract
     /// <summary>The rules of the specification that are written by hand, in <c>RoleAndBaselineRejectionNotificationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRoleAndBaselineRejectionNotificationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RoleAndBaselineRejectionNotificationV01Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new DocumentIdentification3Validator(), new TransactionStatus4Validator(), new DocumentIdentification5Validator(), new BICIdentification1Validator(), new Reason2Validator(), new PendingActivity2Validator()) { }

@@ -32,6 +32,13 @@ public partial class PartyEventAdviceV01Validator : AbstractValidator<IPartyEven
     /// <summary>The rules of the specification that are written by hand, in <c>PartyEventAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPartyEventAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PartyEventAdviceV01Validator()
         : this(new BusinessLetter1Validator(), new EventDescription1Validator(), new EncapsulatedBusinessMessage1Validator()) { }

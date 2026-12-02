@@ -30,6 +30,13 @@ public partial class MaintenanceDelegationResponseV01Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>MaintenanceDelegationResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMaintenanceDelegationResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MaintenanceDelegationResponseV01Validator()
         : this(new Header16Validator(), new MaintenanceDelegationResponse1Validator(), new ContentInformationType12Validator()) { }

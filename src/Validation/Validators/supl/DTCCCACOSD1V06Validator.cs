@@ -37,6 +37,13 @@ public partial class DTCCCACOSD1V06Validator : AbstractValidator<IDTCCCACOSD1V06
     /// <summary>The rules of the specification that are written by hand, in <c>DTCCCACOSD1V06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDTCCCACOSD1V06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DTCCCACOSD1V06Validator()
         : this(new CorporateActionGeneralInformationSD32Validator(), new FinancialInstrumentAttributesSD17Validator(), new CorporateActionSD20Validator(), new AccountBalanceSD13Validator(), new CorporateActionConfirmationDetailsSD2Validator(), new CorporateActionConfirmationSecuritiesMovementDetailsSD6Validator(), new CorporateActionConfirmationCashMovementDetailsSD5Validator(), new OptionTransactionDetailsSD4Validator()) { }

@@ -31,6 +31,13 @@ public partial class CloseLinkDeletionRequestV01Validator : AbstractValidator<IC
     /// <summary>The rules of the specification that are written by hand, in <c>CloseLinkDeletionRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICloseLinkDeletionRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CloseLinkDeletionRequestV01Validator()
         : this(new MessageHeader1Validator(), new CloseLink5Validator(), new SupplementaryData1Validator()) { }

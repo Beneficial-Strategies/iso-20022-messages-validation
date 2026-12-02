@@ -46,6 +46,13 @@ public partial class ForeignExchangeTradeInstructionCancellationV03Validator : A
     /// <summary>The rules of the specification that are written by hand, in <c>ForeignExchangeTradeInstructionCancellationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IForeignExchangeTradeInstructionCancellationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ForeignExchangeTradeInstructionCancellationV03Validator()
         : this(new TradeAgreement11Validator(), new TradePartyIdentification6Validator(), new AgreedRate1Validator(), new SettlementParties29Validator(), new GeneralInformation4Validator(), new AmountsAndValueDate1Validator(), new RegulatoryReporting4Validator(), new SupplementaryData1Validator()) { }

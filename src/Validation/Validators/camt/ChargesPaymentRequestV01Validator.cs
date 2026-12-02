@@ -29,6 +29,13 @@ public partial class ChargesPaymentRequestV01Validator : AbstractValidator<IChar
     /// <summary>The rules of the specification that are written by hand, in <c>ChargesPaymentRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IChargesPaymentRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ChargesPaymentRequestV01Validator()
         : this(new GroupHeader102Validator(), new ChargesRecord5Validator(), new SupplementaryData1Validator()) { }

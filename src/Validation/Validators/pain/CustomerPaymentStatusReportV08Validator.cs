@@ -118,6 +118,13 @@ public partial class CustomerPaymentStatusReportV08Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>CustomerPaymentStatusReportV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICustomerPaymentStatusReportV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CustomerPaymentStatusReportV08Validator()
         : this(new GroupHeader52Validator(), new OriginalGroupHeader7Validator(), new OriginalPaymentInstruction23Validator(), new SupplementaryData1Validator()) { }

@@ -28,6 +28,13 @@ public partial class BusinessMessageEnvelopeV01Validator : AbstractValidator<IBu
     /// <summary>The rules of the specification that are written by hand, in <c>BusinessMessageEnvelopeV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBusinessMessageEnvelopeV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BusinessMessageEnvelopeV01Validator()
         : this(new Reference22Validator(), new SupplementaryData1Validator()) { }

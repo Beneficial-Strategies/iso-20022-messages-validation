@@ -51,6 +51,13 @@ public partial class CorporateActionMovementPreliminaryAdviceCancellationAdviceV
     /// <summary>The rules of the specification that are written by hand, in <c>CorporateActionMovementPreliminaryAdviceCancellationAdviceV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICorporateActionMovementPreliminaryAdviceCancellationAdviceV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CorporateActionMovementPreliminaryAdviceCancellationAdviceV08Validator()
         : this(new DocumentIdentification31Validator(), new CorporateActionGeneralInformation127Validator(), new AccountIdentification29Choice_Validator(), new CorporateAction45Validator(), new PartyIdentification71Choice_Validator(), new SupplementaryData1Validator()) { }

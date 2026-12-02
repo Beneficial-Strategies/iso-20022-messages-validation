@@ -52,6 +52,13 @@ public partial class GetTransactionV09Validator : AbstractValidator<IGetTransact
     /// <summary>The rules of the specification that are written by hand, in <c>GetTransactionV09Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IGetTransactionV09> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public GetTransactionV09Validator()
         : this(new MessageHeader9Validator(), new TransactionQuery6Validator(), new SupplementaryData1Validator()) { }

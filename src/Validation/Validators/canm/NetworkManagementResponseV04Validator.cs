@@ -48,6 +48,13 @@ public partial class NetworkManagementResponseV04Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>NetworkManagementResponseV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<INetworkManagementResponseV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public NetworkManagementResponseV04Validator()
         : this(new Header71Validator(), new ProgrammeMode5Validator(), new Jurisdiction2Validator(), new SettlementService6Validator(), new AdditionalFee3Validator(), new Reconciliation4Validator(), new AdditionalData2Validator(), new ProcessingResult23Validator(), new SupplementaryData1Validator(), new ContentInformationType41Validator(), new ISO8583MessageReasonCodeValidator(), new ISO8583ResponseCodeValidator()) { }

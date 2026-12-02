@@ -80,6 +80,13 @@ public partial class FileActionInitiationV03Validator : AbstractValidator<IFileA
     /// <summary>The rules of the specification that are written by hand, in <c>FileActionInitiationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFileActionInitiationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FileActionInitiationV03Validator()
         : this(new Header71Validator(), new PartyIdentification286Validator(), new CardData15Validator(), new ProgrammeMode5Validator(), new DataRecord1Choice_Validator(), new CorrectionIdentification1Validator(), new PartyIdentification284Validator(), new Terminal7Validator(), new PointOfInteractionComponent16Validator(), new PartyIdentification287Validator(), new Token2Validator(), new CustomerDevice5Validator(), new Wallet3Validator(), new Cardholder22Validator(), new Jurisdiction2Validator(), new SettlementService6Validator(), new AdditionalFee3Validator(), new Reconciliation4Validator(), new AdditionalData2Validator(), new ProtectedData2Validator(), new SupplementaryData1Validator(), new ContentInformationType41Validator(), new ISO8583MessageReasonCodeValidator(), new ISO8583ResponseCodeValidator()) { }

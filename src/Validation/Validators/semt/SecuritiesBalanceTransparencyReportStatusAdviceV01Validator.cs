@@ -42,6 +42,13 @@ public partial class SecuritiesBalanceTransparencyReportStatusAdviceV01Validator
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesBalanceTransparencyReportStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesBalanceTransparencyReportStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesBalanceTransparencyReportStatusAdviceV01Validator()
         : this(new MessageIdentification1Validator(), new PartyIdentification100Validator(), new StatementReference1Validator(), new ReportItemStatus1Choice_Validator(), new NumberOfItemsPerStatus1Validator(), new SupplementaryData1Validator()) { }

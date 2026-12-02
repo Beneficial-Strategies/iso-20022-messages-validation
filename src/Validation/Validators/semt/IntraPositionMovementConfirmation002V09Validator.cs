@@ -89,6 +89,13 @@ public partial class IntraPositionMovementConfirmation002V09Validator : Abstract
     /// <summary>The rules of the specification that are written by hand, in <c>IntraPositionMovementConfirmation002V09Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraPositionMovementConfirmation002V09> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraPositionMovementConfirmation002V09Validator()
         : this(new AdditionalParameters34Validator(), new PartyIdentification136Choice_Validator(), new SecuritiesAccount30Validator(), new BlockChainAddressWallet7Validator(), new SafekeepingPlaceFormat39Choice_Validator(), new SecurityIdentification20Validator(), new FinancialInstrumentAttributes119Validator(), new IntraPositionDetails61Validator(), new SupplementaryData1Validator()) { }

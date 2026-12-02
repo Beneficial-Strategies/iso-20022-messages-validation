@@ -28,6 +28,13 @@ public partial class LimitUtilisationJournalQueryV01Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>LimitUtilisationJournalQueryV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ILimitUtilisationJournalQueryV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public LimitUtilisationJournalQueryV01Validator()
         : this(new MessageHeader1Validator(), new LimitUtilisationJournalSearchCriteria2Validator(), new SupplementaryData1Validator()) { }

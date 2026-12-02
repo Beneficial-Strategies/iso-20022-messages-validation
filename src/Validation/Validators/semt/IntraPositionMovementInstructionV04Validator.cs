@@ -58,6 +58,13 @@ public partial class IntraPositionMovementInstructionV04Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>IntraPositionMovementInstructionV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraPositionMovementInstructionV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraPositionMovementInstructionV04Validator()
         : this(new Identification14Validator(), new NumberCount1Choice_Validator(), new Linkages36Validator(), new PartyIdentification92Choice_Validator(), new SecuritiesAccount24Validator(), new SafekeepingPlaceFormat10Choice_Validator(), new SecurityIdentification19Validator(), new FinancialInstrumentAttributes63Validator(), new IntraPositionDetails33Validator(), new SupplementaryData1Validator()) { }

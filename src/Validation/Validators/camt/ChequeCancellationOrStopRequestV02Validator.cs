@@ -29,6 +29,13 @@ public partial class ChequeCancellationOrStopRequestV02Validator : AbstractValid
     /// <summary>The rules of the specification that are written by hand, in <c>ChequeCancellationOrStopRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IChequeCancellationOrStopRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ChequeCancellationOrStopRequestV02Validator()
         : this(new GroupHeader103Validator(), new Cheque20Validator(), new SupplementaryData1Validator()) { }

@@ -37,6 +37,13 @@ public partial class CCPIncomeStatementAndCapitalAdequacyReportV02Validator : Ab
     /// <summary>The rules of the specification that are written by hand, in <c>CCPIncomeStatementAndCapitalAdequacyReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICCPIncomeStatementAndCapitalAdequacyReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CCPIncomeStatementAndCapitalAdequacyReportV02Validator()
         : this(new IncomeStatement2Validator(), new CapitalRequirement1Validator(), new HypotheticalCapitalMeasure1Validator(), new SupplementaryData1Validator()) { }

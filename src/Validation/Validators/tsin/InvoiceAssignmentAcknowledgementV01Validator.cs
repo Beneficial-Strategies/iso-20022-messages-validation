@@ -32,6 +32,13 @@ public partial class InvoiceAssignmentAcknowledgementV01Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>InvoiceAssignmentAcknowledgementV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInvoiceAssignmentAcknowledgementV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InvoiceAssignmentAcknowledgementV01Validator()
         : this(new BusinessLetter1Validator(), new FinancingItemList1Validator(), new EncapsulatedBusinessMessage1Validator()) { }

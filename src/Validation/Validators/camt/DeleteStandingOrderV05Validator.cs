@@ -29,6 +29,13 @@ public partial class DeleteStandingOrderV05Validator : AbstractValidator<IDelete
     /// <summary>The rules of the specification that are written by hand, in <c>DeleteStandingOrderV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDeleteStandingOrderV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DeleteStandingOrderV05Validator()
         : this(new MessageHeader1Validator(), new StandingOrderOrAll4Choice_Validator(), new SupplementaryData1Validator()) { }

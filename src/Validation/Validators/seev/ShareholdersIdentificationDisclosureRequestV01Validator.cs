@@ -40,6 +40,13 @@ public partial class ShareholdersIdentificationDisclosureRequestV01Validator : A
     /// <summary>The rules of the specification that are written by hand, in <c>ShareholdersIdentificationDisclosureRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IShareholdersIdentificationDisclosureRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ShareholdersIdentificationDisclosureRequestV01Validator()
         : this(new SecurityIdentification19Validator(), new DateFormat46Choice_Validator(), new RequestShareHeldDate1Choice_Validator(), new PartyIdentification214Validator(), new PartyIdentification129Choice_Validator(), new SupplementaryData1Validator()) { }

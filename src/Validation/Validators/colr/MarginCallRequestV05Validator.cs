@@ -52,6 +52,13 @@ public partial class MarginCallRequestV05Validator : AbstractValidator<IMarginCa
     /// <summary>The rules of the specification that are written by hand, in <c>MarginCallRequestV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMarginCallRequestV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MarginCallRequestV05Validator()
         : this(new Obligation9Validator(), new Agreement4Validator(), new MarginCallResult3Validator(), new MarginCall1Validator(), new MarginRequirement1Choice_Validator(), new ExpectedCollateral2Choice_Validator(), new MarginCall3Validator(), new SupplementaryData1Validator()) { }

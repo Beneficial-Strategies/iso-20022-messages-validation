@@ -37,6 +37,13 @@ public partial class GetReservationV08Validator : AbstractValidator<IGetReservat
     /// <summary>The rules of the specification that are written by hand, in <c>GetReservationV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IGetReservationV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public GetReservationV08Validator()
         : this(new MessageHeader9Validator(), new ReservationQuery6Validator(), new SupplementaryData1Validator()) { }

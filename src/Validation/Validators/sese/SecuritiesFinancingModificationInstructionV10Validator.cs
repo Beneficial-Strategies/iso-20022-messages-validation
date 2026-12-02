@@ -78,6 +78,13 @@ public partial class SecuritiesFinancingModificationInstructionV10Validator : Ab
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesFinancingModificationInstructionV10Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesFinancingModificationInstructionV10> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesFinancingModificationInstructionV10Validator()
         : this(new TransactionTypeAndAdditionalParameters23Validator(), new SecuritiesTradeDetails100Validator(), new SecurityIdentification19Validator(), new QuantityAndAccount119Validator(), new SecuritiesFinancingTransactionDetails58Validator(), new SettlementDetails226Validator(), new SettlementParties127Validator(), new AmountAndDirection49Validator(), new DigitalPaymentSettlement2Validator(), new SupplementaryData1Validator()) { }

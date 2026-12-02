@@ -76,6 +76,13 @@ public partial class OrderInstructionStatusReportV02Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>OrderInstructionStatusReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IOrderInstructionStatusReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public OrderInstructionStatusReportV02Validator()
         : this(new AdditionalReference3Validator(), new OrderStatusAndReason3Validator(), new IndividualOrderStatusAndReason1Validator()) { }

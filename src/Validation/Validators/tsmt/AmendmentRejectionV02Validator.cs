@@ -42,6 +42,13 @@ public partial class AmendmentRejectionV02Validator : AbstractValidator<IAmendme
     /// <summary>The rules of the specification that are written by hand, in <c>AmendmentRejectionV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAmendmentRejectionV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AmendmentRejectionV02Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new Count1Validator(), new RejectionReason1Choice_Validator()) { }

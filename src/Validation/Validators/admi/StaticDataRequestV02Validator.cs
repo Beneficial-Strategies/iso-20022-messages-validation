@@ -27,6 +27,13 @@ public partial class StaticDataRequestV02Validator : AbstractValidator<IStaticDa
     /// <summary>The rules of the specification that are written by hand, in <c>StaticDataRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IStaticDataRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StaticDataRequestV02Validator()
         : this(new RequestDetails3Validator(), new SupplementaryData1Validator()) { }

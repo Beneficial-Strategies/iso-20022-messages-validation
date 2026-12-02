@@ -24,6 +24,13 @@ public partial class MultipleForeignExchangeSD1V01Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>MultipleForeignExchangeSD1V01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMultipleForeignExchangeSD1V01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MultipleForeignExchangeSD1V01Validator()
         : this(new FXSupplementaryData1Validator()) { }

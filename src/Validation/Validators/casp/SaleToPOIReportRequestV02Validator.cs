@@ -29,6 +29,13 @@ public partial class SaleToPOIReportRequestV02Validator : AbstractValidator<ISal
     /// <summary>The rules of the specification that are written by hand, in <c>SaleToPOIReportRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISaleToPOIReportRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SaleToPOIReportRequestV02Validator()
         : this(new Header41Validator(), new ReportRequest3Validator(), new ContentInformationType21Validator()) { }

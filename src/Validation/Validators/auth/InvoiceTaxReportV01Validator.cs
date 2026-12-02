@@ -29,6 +29,13 @@ public partial class InvoiceTaxReportV01Validator : AbstractValidator<IInvoiceTa
     /// <summary>The rules of the specification that are written by hand, in <c>InvoiceTaxReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInvoiceTaxReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InvoiceTaxReportV01Validator()
         : this(new TaxReportHeader1Validator(), new TaxReport1Validator(), new SupplementaryData1Validator()) { }

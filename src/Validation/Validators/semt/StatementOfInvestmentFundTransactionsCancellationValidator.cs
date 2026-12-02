@@ -35,6 +35,13 @@ public partial class StatementOfInvestmentFundTransactionsCancellationValidator 
     /// <summary>The rules of the specification that are written by hand, in <c>StatementOfInvestmentFundTransactionsCancellationValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IStatementOfInvestmentFundTransactionsCancellation> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StatementOfInvestmentFundTransactionsCancellationValidator()
         : this(new AdditionalReference2Validator(), new PaginationValidator(), new StatementOfInvestmentFundTransactions1Validator()) { }

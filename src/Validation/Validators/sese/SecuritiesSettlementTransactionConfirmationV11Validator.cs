@@ -148,6 +148,13 @@ public partial class SecuritiesSettlementTransactionConfirmationV11Validator : A
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementTransactionConfirmationV11Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementTransactionConfirmationV11> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementTransactionConfirmationV11Validator()
         : this(new SettlementTypeAndIdentification27Validator(), new Linkages41Validator(), new AdditionalParameters29Validator(), new SecuritiesTradeDetails118Validator(), new SecurityIdentification19Validator(), new FinancialInstrumentAttributes111Validator(), new QuantityAndAccount96Validator(), new SettlementDetails203Validator(), new StandingSettlementInstruction18Validator(), new SettlementParties100Validator(), new CashParties36Validator(), new AmountAndDirection94Validator(), new OtherAmounts40Validator(), new OtherParties43Validator(), new RegistrationParameters6Validator(), new SupplementaryData1Validator()) { }

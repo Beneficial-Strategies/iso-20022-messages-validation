@@ -44,6 +44,13 @@ public partial class ReturnCurrencyExchangeRateV04Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>ReturnCurrencyExchangeRateV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReturnCurrencyExchangeRateV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReturnCurrencyExchangeRateV04Validator()
         : this(new MessageHeader7Validator(), new ExchangeRateReportOrError1Choice_Validator(), new SupplementaryData1Validator()) { }

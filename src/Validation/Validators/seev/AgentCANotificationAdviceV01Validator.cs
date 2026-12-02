@@ -68,6 +68,13 @@ public partial class AgentCANotificationAdviceV01Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>AgentCANotificationAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAgentCANotificationAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AgentCANotificationAdviceV01Validator()
         : this(new DocumentIdentification8Validator(), new LinkedCorporateAction1Validator(), new CorporateActionNotification1Validator(), new CorporateActionInformation2Validator(), new CorporateAction2Validator(), new CorporateActionOption1Validator(), new ContactPerson1Validator(), new CorporateActionNarrative2Validator()) { }

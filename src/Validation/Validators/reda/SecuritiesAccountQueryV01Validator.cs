@@ -30,6 +30,13 @@ public partial class SecuritiesAccountQueryV01Validator : AbstractValidator<ISec
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesAccountQueryV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesAccountQueryV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesAccountQueryV01Validator()
         : this(new MessageHeader2Validator(), new SecuritiesAccountSearchCriteria2Validator(), new SecuritiesAccountReturnCriteria1Validator(), new SupplementaryData1Validator()) { }

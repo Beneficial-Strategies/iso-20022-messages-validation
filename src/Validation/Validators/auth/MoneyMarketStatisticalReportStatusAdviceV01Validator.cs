@@ -28,6 +28,13 @@ public partial class MoneyMarketStatisticalReportStatusAdviceV01Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>MoneyMarketStatisticalReportStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMoneyMarketStatisticalReportStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MoneyMarketStatisticalReportStatusAdviceV01Validator()
         : this(new MoneyMarketStatusReportHeader1Validator(), new MoneyMarketTransactionStatus2Validator(), new SupplementaryData1Validator()) { }

@@ -26,6 +26,13 @@ public partial class DerivativesTradePositionSetReportV02Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>DerivativesTradePositionSetReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDerivativesTradePositionSetReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DerivativesTradePositionSetReportV02Validator()
         : this(new PositionSetAggregated2Choice_Validator(), new SupplementaryData1Validator()) { }

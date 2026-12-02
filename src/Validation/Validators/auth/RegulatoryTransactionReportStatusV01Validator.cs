@@ -40,6 +40,13 @@ public partial class RegulatoryTransactionReportStatusV01Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>RegulatoryTransactionReportStatusV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRegulatoryTransactionReportStatusV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RegulatoryTransactionReportStatusV01Validator()
         : this(new DocumentIdentification8Validator(), new PartyIdentification23Choice_Validator(), new ReportStatusAndReason1Validator(), new TradeTransactionStatusAndReason1Validator()) { }

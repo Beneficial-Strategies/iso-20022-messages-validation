@@ -29,6 +29,13 @@ public partial class CCPDailyCashFlowsReportV01Validator : AbstractValidator<ICC
     /// <summary>The rules of the specification that are written by hand, in <c>CCPDailyCashFlowsReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICCPDailyCashFlowsReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CCPDailyCashFlowsReportV01Validator()
         : this(new ConcentrationAgent1Validator(), new SettlementAgent1Validator(), new SupplementaryData1Validator()) { }

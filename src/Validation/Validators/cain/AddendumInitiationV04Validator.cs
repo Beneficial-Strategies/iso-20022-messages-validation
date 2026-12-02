@@ -67,6 +67,13 @@ public partial class AddendumInitiationV04Validator : AbstractValidator<IAddendu
     /// <summary>The rules of the specification that are written by hand, in <c>AddendumInitiationV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAddendumInitiationV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AddendumInitiationV04Validator()
         : this(new Header72Validator(), new OriginatorData2Validator(), new AcquirerData1Validator(), new SenderData1Validator(), new CardData14Validator(), new ReceiverData1Validator(), new IssuerData1Validator(), new DestinationData1Validator(), new ProgrammeMode6Validator(), new TransactionIdentification62Validator(), new Token5Validator(), new OriginalDataElements6Validator(), new AcceptorData1Validator(), new Customer4Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new AdditionalFee4Validator(), new Reconciliation5Validator(), new TransactionSpecificData1Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator()) { }

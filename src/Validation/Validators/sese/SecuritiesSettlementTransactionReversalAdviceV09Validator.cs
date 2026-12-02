@@ -140,6 +140,13 @@ public partial class SecuritiesSettlementTransactionReversalAdviceV09Validator :
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementTransactionReversalAdviceV09Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementTransactionReversalAdviceV09> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementTransactionReversalAdviceV09Validator()
         : this(new SettlementTypeAndIdentification19Validator(), new Identification14Validator(), new AdditionalParameters30Validator(), new SecuritiesTradeDetails118Validator(), new SecurityIdentification19Validator(), new FinancialInstrumentAttributes91Validator(), new QuantityAndAccount77Validator(), new SettlementDetails163Validator(), new StandingSettlementInstruction16Validator(), new SettlementParties76Validator(), new CashParties35Validator(), new AmountAndDirection94Validator(), new OtherAmounts40Validator(), new OtherParties33Validator(), new RegistrationParameters6Validator(), new SupplementaryData1Validator()) { }

@@ -130,6 +130,13 @@ public partial class PEPOrISAOrPortfolioTransferConfirmationV02Validator : Abstr
     /// <summary>The rules of the specification that are written by hand, in <c>PEPOrISAOrPortfolioTransferConfirmationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPEPOrISAOrPortfolioTransferConfirmationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PEPOrISAOrPortfolioTransferConfirmationV02Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference3Validator(), new IndividualPerson8Validator(), new Organisation4Validator(), new Account5Validator(), new Account6Validator(), new PartyIdentification2Choice_Validator(), new CashAccount11Validator(), new PEPISATransfer4Validator(), new Extension1Validator()) { }

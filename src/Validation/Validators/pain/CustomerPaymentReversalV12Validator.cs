@@ -91,6 +91,13 @@ public partial class CustomerPaymentReversalV12Validator : AbstractValidator<ICu
     /// <summary>The rules of the specification that are written by hand, in <c>CustomerPaymentReversalV12Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICustomerPaymentReversalV12> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CustomerPaymentReversalV12Validator()
         : this(new GroupHeader124Validator(), new OriginalGroupHeader20Validator(), new OriginalPaymentInstruction50Validator(), new SupplementaryData1Validator()) { }

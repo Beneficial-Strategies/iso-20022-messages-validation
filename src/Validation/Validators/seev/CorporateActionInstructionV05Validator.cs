@@ -111,6 +111,13 @@ public partial class CorporateActionInstructionV05Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>CorporateActionInstructionV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICorporateActionInstructionV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CorporateActionInstructionV05Validator()
         : this(new DocumentIdentification15Validator(), new DocumentIdentification13Validator(), new CorporateActionEventReference1Validator(), new CorporateActionGeneralInformation71Validator(), new AccountAndBalance17Validator(), new PartyIdentification56Validator(), new CorporateActionOption103Validator(), new CorporateActionNarrative21Validator(), new SupplementaryData1Validator()) { }

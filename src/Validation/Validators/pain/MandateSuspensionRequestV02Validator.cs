@@ -39,6 +39,13 @@ public partial class MandateSuspensionRequestV02Validator : AbstractValidator<IM
     /// <summary>The rules of the specification that are written by hand, in <c>MandateSuspensionRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMandateSuspensionRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MandateSuspensionRequestV02Validator()
         : this(new GroupHeader80Validator(), new MandateSuspension2Validator(), new SupplementaryData1Validator()) { }

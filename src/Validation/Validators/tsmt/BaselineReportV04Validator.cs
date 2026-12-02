@@ -67,6 +67,13 @@ public partial class BaselineReportV04Validator : AbstractValidator<IBaselineRep
     /// <summary>The rules of the specification that are written by hand, in <c>BaselineReportV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBaselineReportV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BaselineReportV04Validator()
         : this(new MessageIdentification1Validator(), new ReportType2Validator(), new SimpleIdentificationInformationValidator(), new DocumentIdentification6Validator(), new TransactionStatus4Validator(), new DocumentIdentification5Validator(), new PartyIdentification26Validator(), new BICIdentification1Validator(), new LineItem14Validator(), new PendingActivity2Validator()) { }

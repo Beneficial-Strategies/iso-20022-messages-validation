@@ -106,6 +106,13 @@ public partial class AdministrativeInitiationV03Validator : AbstractValidator<IA
     /// <summary>The rules of the specification that are written by hand, in <c>AdministrativeInitiationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAdministrativeInitiationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AdministrativeInitiationV03Validator()
         : this(new Header72Validator(), new LocalData17Validator(), new OriginatorData2Validator(), new AcquirerData1Validator(), new SenderData1Validator(), new CardData16Validator(), new ReceiverData1Validator(), new IssuerData1Validator(), new DestinationData1Validator(), new ProgrammeMode7Validator(), new TransactionIdentification61Validator(), new DateTime2Validator(), new CardExchangeRate1Validator(), new AcceptorData1Validator(), new TransactorData1Validator(), new Terminal10Validator(), new PointOfInteractionComponent16Validator(), new Context26Validator(), new CardAuthenticationData1Validator(), new PayerData1Validator(), new PayeeData1Validator(), new Token5Validator(), new CustomerDevice6Validator(), new Wallet4Validator(), new Cardholder23Validator(), new Customer4Validator(), new Verification8Validator(), new RiskContext4Validator(), new SpecialProgrammeQualification2Validator(), new Instalment8Validator(), new AdditionalService3Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new AdditionalFee4Validator(), new Reconciliation5Validator(), new ProcessingResult28Validator(), new OriginalTransaction4Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator(), new RecurringPaymentData1Validator(), new ISO8583MessageReasonCodeValidator()) { }

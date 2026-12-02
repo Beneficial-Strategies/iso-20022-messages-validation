@@ -49,6 +49,13 @@ public partial class AmendmentV04Validator : AbstractValidator<IAmendmentV04>
     /// <summary>The rules of the specification that are written by hand, in <c>AmendmentV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAmendmentV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AmendmentV04Validator()
         : this(new Header72Validator(), new OriginatorData2Validator(), new SenderData1Validator(), new ReceiverData1Validator(), new DestinationData1Validator(), new ProgrammeMode6Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new Reconciliation5Validator(), new TransactionIdentification59Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator()) { }

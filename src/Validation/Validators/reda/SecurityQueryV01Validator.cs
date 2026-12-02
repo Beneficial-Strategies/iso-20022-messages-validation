@@ -46,6 +46,13 @@ public partial class SecurityQueryV01Validator : AbstractValidator<ISecurityQuer
     /// <summary>The rules of the specification that are written by hand, in <c>SecurityQueryV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecurityQueryV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecurityQueryV01Validator()
         : this(new MessageHeader1Validator(), new GenericIdentification1Validator(), new SecuritiesSearchCriteria4Validator(), new SecuritiesReturnCriteria1Validator(), new SupplementaryData1Validator()) { }

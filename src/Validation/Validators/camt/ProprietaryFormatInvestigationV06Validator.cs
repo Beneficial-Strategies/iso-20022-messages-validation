@@ -37,6 +37,13 @@ public partial class ProprietaryFormatInvestigationV06Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>ProprietaryFormatInvestigationV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IProprietaryFormatInvestigationV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ProprietaryFormatInvestigationV06Validator()
         : this(new CaseAssignment6Validator(), new Case6Validator(), new ProprietaryData7Validator(), new SupplementaryData1Validator()) { }

@@ -29,6 +29,13 @@ public partial class SaleToPOIReconciliationRequestV04Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>SaleToPOIReconciliationRequestV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISaleToPOIReconciliationRequestV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SaleToPOIReconciliationRequestV04Validator()
         : this(new Header41Validator(), new ReconciliationRequest5Validator(), new ContentInformationType29Validator()) { }

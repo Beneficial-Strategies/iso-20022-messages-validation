@@ -32,6 +32,13 @@ public partial class NotificationToReceiveStatusReportV03Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>NotificationToReceiveStatusReportV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<INotificationToReceiveStatusReportV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public NotificationToReceiveStatusReportV03Validator()
         : this(new GroupHeader60Validator(), new OriginalNotification5Validator(), new SupplementaryData1Validator()) { }

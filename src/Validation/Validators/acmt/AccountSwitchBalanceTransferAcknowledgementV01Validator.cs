@@ -37,6 +37,13 @@ public partial class AccountSwitchBalanceTransferAcknowledgementV01Validator : A
     /// <summary>The rules of the specification that are written by hand, in <c>AccountSwitchBalanceTransferAcknowledgementV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountSwitchBalanceTransferAcknowledgementV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountSwitchBalanceTransferAcknowledgementV01Validator()
         : this(new MessageIdentification1Validator(), new AccountSwitchDetails1Validator(), new CashAccount36Validator(), new AmountAndDirection5Validator(), new BalanceTransfer1Validator(), new SupplementaryData1Validator()) { }

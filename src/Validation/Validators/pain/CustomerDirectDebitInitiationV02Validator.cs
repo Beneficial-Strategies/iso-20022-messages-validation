@@ -37,6 +37,13 @@ public partial class CustomerDirectDebitInitiationV02Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>CustomerDirectDebitInitiationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICustomerDirectDebitInitiationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CustomerDirectDebitInitiationV02Validator()
         : this(new GroupHeader39Validator(), new PaymentInstructionInformation4Validator()) { }

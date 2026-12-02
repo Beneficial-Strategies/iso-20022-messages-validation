@@ -36,6 +36,13 @@ public partial class AccountingStatementOfHoldingsCancellationV02Validator : Abs
     /// <summary>The rules of the specification that are written by hand, in <c>AccountingStatementOfHoldingsCancellationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountingStatementOfHoldingsCancellationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountingStatementOfHoldingsCancellationV02Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference2Validator(), new PaginationValidator(), new AccountingStatementOfHoldings2Validator()) { }

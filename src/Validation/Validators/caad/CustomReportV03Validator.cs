@@ -50,6 +50,13 @@ public partial class CustomReportV03Validator : AbstractValidator<ICustomReportV
     /// <summary>The rules of the specification that are written by hand, in <c>CustomReportV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICustomReportV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CustomReportV03Validator()
         : this(new Header72Validator(), new OriginatorData2Validator(), new SenderData1Validator(), new ReceiverData1Validator(), new DestinationData1Validator(), new ProgrammeMode6Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new Reconciliation5Validator(), new CorrectionIdentification1Validator(), new ReportData8Validator(), new ReportContent3Validator(), new ContentInformationType41Validator()) { }

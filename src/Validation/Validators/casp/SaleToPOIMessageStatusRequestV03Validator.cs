@@ -29,6 +29,13 @@ public partial class SaleToPOIMessageStatusRequestV03Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>SaleToPOIMessageStatusRequestV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISaleToPOIMessageStatusRequestV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SaleToPOIMessageStatusRequestV03Validator()
         : this(new Header41Validator(), new MessageStatusRequest4Validator(), new ContentInformationType25Validator()) { }

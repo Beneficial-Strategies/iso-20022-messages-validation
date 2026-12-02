@@ -44,6 +44,13 @@ public partial class SettlementObligationReportV03Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>SettlementObligationReportV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISettlementObligationReportV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SettlementObligationReportV03Validator()
         : this(new ReportParameters4Validator(), new PaginationValidator(), new PartyIdentification35Choice_Validator(), new SecuritiesAccount19Validator(), new Report5Validator(), new SettlementParties2Choice_Validator(), new SupplementaryData1Validator()) { }
