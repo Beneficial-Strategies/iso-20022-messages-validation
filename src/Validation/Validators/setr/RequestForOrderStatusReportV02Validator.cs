@@ -33,6 +33,13 @@ public partial class RequestForOrderStatusReportV02Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>RequestForOrderStatusReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRequestForOrderStatusReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RequestForOrderStatusReportV02Validator()
         : this(new MessageAndBusinessReference2Validator()) { }

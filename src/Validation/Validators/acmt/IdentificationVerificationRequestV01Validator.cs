@@ -31,6 +31,13 @@ public partial class IdentificationVerificationRequestV01Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>IdentificationVerificationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIdentificationVerificationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IdentificationVerificationRequestV01Validator()
         : this(new IdentificationAssignment1Validator(), new IdentificationVerification1Validator()) { }

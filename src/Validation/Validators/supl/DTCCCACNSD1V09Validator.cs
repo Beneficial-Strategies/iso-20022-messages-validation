@@ -31,6 +31,13 @@ public partial class DTCCCACNSD1V09Validator : AbstractValidator<IDTCCCACNSD1V09
     /// <summary>The rules of the specification that are written by hand, in <c>DTCCCACNSD1V09Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDTCCCACNSD1V09> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DTCCCACNSD1V09Validator()
         : this(new Pagination1Validator(), new CorporateActionNotificationSD10Validator(), new CorporateActionGeneralInformationSD40Validator(), new CorporateActionCancellationSD3Validator(), new CorporateActionCancellationSD4Validator()) { }

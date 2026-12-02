@@ -57,6 +57,13 @@ public partial class FullPushThroughReportV05Validator : AbstractValidator<IFull
     /// <summary>The rules of the specification that are written by hand, in <c>FullPushThroughReportV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFullPushThroughReportV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FullPushThroughReportV05Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new DocumentIdentification3Validator(), new TransactionStatus4Validator(), new DocumentIdentification5Validator(), new ReportType1Validator(), new Baseline5Validator(), new ContactIdentification1Validator(), new ContactIdentification3Validator(), new PendingActivity2Validator()) { }

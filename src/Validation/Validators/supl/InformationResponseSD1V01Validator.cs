@@ -29,6 +29,13 @@ public partial class InformationResponseSD1V01Validator : AbstractValidator<IInf
     /// <summary>The rules of the specification that are written by hand, in <c>InformationResponseSD1V01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInformationResponseSD1V01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InformationResponseSD1V01Validator()
         : this(new BranchAndFinancialInstitutionIdentification4Validator(), new AccountAndParties2Validator()) { }

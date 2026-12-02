@@ -30,6 +30,13 @@ public partial class ReconciliationInitiationV02Validator : AbstractValidator<IR
     /// <summary>The rules of the specification that are written by hand, in <c>ReconciliationInitiationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReconciliationInitiationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReconciliationInitiationV02Validator()
         : this(new Header39Validator(), new ReconciliationInitiation1Validator(), new ContentInformationType20Validator()) { }

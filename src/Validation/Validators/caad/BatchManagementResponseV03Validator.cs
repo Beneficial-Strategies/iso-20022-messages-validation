@@ -54,6 +54,13 @@ public partial class BatchManagementResponseV03Validator : AbstractValidator<IBa
     /// <summary>The rules of the specification that are written by hand, in <c>BatchManagementResponseV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBatchManagementResponseV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BatchManagementResponseV03Validator()
         : this(new Header71Validator(), new PartyIdentification286Validator(), new ProgrammeMode5Validator(), new CorrectionIdentification1Validator(), new Jurisdiction2Validator(), new SettlementService6Validator(), new AdditionalFee3Validator(), new Reconciliation4Validator(), new ProcessingResult23Validator(), new AdditionalData2Validator(), new ProtectedData2Validator(), new SupplementaryData1Validator(), new ContentInformationType41Validator(), new ISO8583ResponseCodeValidator()) { }

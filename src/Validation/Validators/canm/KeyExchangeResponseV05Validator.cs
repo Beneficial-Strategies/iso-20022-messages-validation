@@ -51,6 +51,13 @@ public partial class KeyExchangeResponseV05Validator : AbstractValidator<IKeyExc
     /// <summary>The rules of the specification that are written by hand, in <c>KeyExchangeResponseV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IKeyExchangeResponseV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public KeyExchangeResponseV05Validator()
         : this(new Header72Validator(), new SenderData1Validator(), new ProgrammeMode6Validator(), new KeyExchangeData1Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new AdditionalFee4Validator(), new Reconciliation5Validator(), new ProcessingResult30Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator(), new ISO8583MessageReasonCodeValidator(), new ISO8583ResponseCodeValidator()) { }

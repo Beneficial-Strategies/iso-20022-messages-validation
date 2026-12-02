@@ -44,6 +44,13 @@ public partial class GetAccountV08Validator : AbstractValidator<IGetAccountV08>
     /// <summary>The rules of the specification that are written by hand, in <c>GetAccountV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IGetAccountV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public GetAccountV08Validator()
         : this(new MessageHeader9Validator(), new AccountQuery4Validator(), new SupplementaryData1Validator()) { }

@@ -45,6 +45,13 @@ public partial class AccountExcludedMandateMaintenanceAmendmentRequestV04Validat
     /// <summary>The rules of the specification that are written by hand, in <c>AccountExcludedMandateMaintenanceAmendmentRequestV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountExcludedMandateMaintenanceAmendmentRequestV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountExcludedMandateMaintenanceAmendmentRequestV04Validator()
         : this(new References4Validator(), new OrganisationIdentification39Validator(), new AccountContract2Validator(), new ContractDocument1Validator(), new CustomerAccountModification1Validator(), new BranchAndFinancialInstitutionIdentification8Validator(), new OrganisationModification3Validator(), new PartyAndSignature4Validator(), new SupplementaryData1Validator()) { }

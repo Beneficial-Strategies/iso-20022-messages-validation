@@ -32,6 +32,13 @@ public partial class ATMDepositCompletionAdviceV02Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>ATMDepositCompletionAdviceV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IATMDepositCompletionAdviceV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ATMDepositCompletionAdviceV02Validator()
         : this(new Header32Validator(), new ContentInformationType10Validator(), new ATMDepositCompletionAdvice2Validator(), new ContentInformationType15Validator()) { }

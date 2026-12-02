@@ -98,6 +98,13 @@ public partial class InquiryResponseV03Validator : AbstractValidator<IInquiryRes
     /// <summary>The rules of the specification that are written by hand, in <c>InquiryResponseV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInquiryResponseV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InquiryResponseV03Validator()
         : this(new Header71Validator(), new TransactionCharacteristics2Validator(), new PartyIdentification286Validator(), new CardData12Validator(), new AccountDetails4Validator(), new ProgrammeMode5Validator(), new TransactionIdentification54Validator(), new TransactionAmounts4Validator(), new DateTime2Validator(), new AdditionalAmounts4Validator(), new PartyIdentification285Validator(), new Terminal8Validator(), new Context20Validator(), new Wallet3Validator(), new Token2Validator(), new Cardholder22Validator(), new Verification7Validator(), new RiskContext3Validator(), new SpecialProgrammeQualification2Validator(), new Instalment6Validator(), new AdditionalService2Validator(), new AccountBalance3Validator(), new AccountStatementData3Validator(), new Jurisdiction2Validator(), new SettlementService6Validator(), new AdditionalFee3Validator(), new Reconciliation4Validator(), new ProcessingResult22Validator(), new AdditionalData2Validator(), new StrongCustomerAuthentication2Validator(), new ProtectedData2Validator(), new SupplementaryData1Validator(), new ContentInformationType41Validator(), new ISO8583ResponseCodeValidator()) { }

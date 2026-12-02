@@ -33,6 +33,13 @@ public partial class RequestToPayDebtorActivationStatusReportV01Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>RequestToPayDebtorActivationStatusReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRequestToPayDebtorActivationStatusReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RequestToPayDebtorActivationStatusReportV01Validator()
         : this(new ActivationHeader2Validator(), new ActivationStatus2Validator(), new SupplementaryData1Validator()) { }

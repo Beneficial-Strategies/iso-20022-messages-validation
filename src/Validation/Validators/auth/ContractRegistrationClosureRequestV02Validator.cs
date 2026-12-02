@@ -29,6 +29,13 @@ public partial class ContractRegistrationClosureRequestV02Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>ContractRegistrationClosureRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IContractRegistrationClosureRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ContractRegistrationClosureRequestV02Validator()
         : this(new CurrencyControlHeader4Validator(), new RegisteredContract6Validator(), new SupplementaryData1Validator()) { }

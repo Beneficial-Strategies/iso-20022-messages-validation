@@ -55,6 +55,13 @@ public partial class RedemptionOrderCancellationRequestV03Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>RedemptionOrderCancellationRequestV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRedemptionOrderCancellationRequestV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RedemptionOrderCancellationRequestV03Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference3Validator(), new InvestmentFundOrder1Validator(), new RedemptionMultipleOrderInstruction2Validator(), new CopyInformation2Validator()) { }

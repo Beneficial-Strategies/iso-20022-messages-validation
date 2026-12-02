@@ -46,6 +46,13 @@ public partial class SecuritiesTransactionCancellationRequestStatusAdvice002V07V
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesTransactionCancellationRequestStatusAdvice002V07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesTransactionCancellationRequestStatusAdvice002V07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesTransactionCancellationRequestStatusAdvice002V07Validator()
         : this(new TransactionIdentifications50Validator(), new ProcessingStatus96Choice_Validator(), new TransactionDetails162Validator(), new SupplementaryData1Validator()) { }

@@ -33,6 +33,13 @@ public partial class RequestToPayDebtorActivationAmendmentRequestV01Validator : 
     /// <summary>The rules of the specification that are written by hand, in <c>RequestToPayDebtorActivationAmendmentRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRequestToPayDebtorActivationAmendmentRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RequestToPayDebtorActivationAmendmentRequestV01Validator()
         : this(new ActivationHeader2Validator(), new DebtorActivationAmendment3Validator(), new SupplementaryData1Validator()) { }

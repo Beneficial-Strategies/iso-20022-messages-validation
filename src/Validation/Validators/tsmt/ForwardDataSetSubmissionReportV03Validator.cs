@@ -53,6 +53,13 @@ public partial class ForwardDataSetSubmissionReportV03Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>ForwardDataSetSubmissionReportV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IForwardDataSetSubmissionReportV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ForwardDataSetSubmissionReportV03Validator()
         : this(new MessageIdentification1Validator(), new DataSetSubmissionReferences4Validator(), new SimpleIdentificationInformationValidator(), new BICIdentification1Validator(), new CommercialDataSet3Validator(), new TransportDataSet3Validator(), new InsuranceDataSet1Validator(), new CertificateDataSet1Validator(), new OtherCertificateDataSet1Validator(), new PendingActivity2Validator()) { }

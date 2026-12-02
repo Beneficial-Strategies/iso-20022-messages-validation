@@ -29,6 +29,13 @@ public partial class AcceptorConfigurationUpdateV14Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>AcceptorConfigurationUpdateV14Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcceptorConfigurationUpdateV14> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcceptorConfigurationUpdateV14Validator()
         : this(new TMSHeader1Validator(), new AcceptorConfiguration14Validator(), new ContentInformationType38Validator()) { }

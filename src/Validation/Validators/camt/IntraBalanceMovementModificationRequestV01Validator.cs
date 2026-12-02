@@ -42,6 +42,13 @@ public partial class IntraBalanceMovementModificationRequestV01Validator : Abstr
     /// <summary>The rules of the specification that are written by hand, in <c>IntraBalanceMovementModificationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraBalanceMovementModificationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraBalanceMovementModificationRequestV01Validator()
         : this(new DocumentIdentification51Validator(), new CashAccount38Validator(), new SystemPartyIdentification8Validator(), new BranchAndFinancialInstitutionIdentification6Validator(), new RequestDetails22Validator(), new IntraBalance5Validator(), new SupplementaryData1Validator()) { }

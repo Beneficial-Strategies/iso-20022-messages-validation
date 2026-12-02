@@ -29,6 +29,13 @@ public partial class AccountSwitchTechnicalRejectionV01Validator : AbstractValid
     /// <summary>The rules of the specification that are written by hand, in <c>AccountSwitchTechnicalRejectionV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountSwitchTechnicalRejectionV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountSwitchTechnicalRejectionV01Validator()
         : this(new MessageIdentification1Validator(), new AccountSwitchDetails1Validator(), new SupplementaryData1Validator()) { }

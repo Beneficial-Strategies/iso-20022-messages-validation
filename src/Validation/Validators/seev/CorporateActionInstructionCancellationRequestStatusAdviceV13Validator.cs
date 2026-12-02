@@ -68,6 +68,13 @@ public partial class CorporateActionInstructionCancellationRequestStatusAdviceV1
     /// <summary>The rules of the specification that are written by hand, in <c>CorporateActionInstructionCancellationRequestStatusAdviceV13Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICorporateActionInstructionCancellationRequestStatusAdviceV13> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CorporateActionInstructionCancellationRequestStatusAdviceV13Validator()
         : this(new DocumentIdentification9Validator(), new DocumentIdentification33Validator(), new CorporateActionGeneralInformation154Validator(), new InstructionCancellationRequestStatus15Choice_Validator(), new CorporateActionOption197Validator(), new ProtectInstruction4Validator(), new CorporateActionNarrative10Validator(), new SupplementaryData1Validator()) { }

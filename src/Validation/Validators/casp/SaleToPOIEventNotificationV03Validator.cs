@@ -29,6 +29,13 @@ public partial class SaleToPOIEventNotificationV03Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>SaleToPOIEventNotificationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISaleToPOIEventNotificationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SaleToPOIEventNotificationV03Validator()
         : this(new Header41Validator(), new SystemEventNotification4Validator(), new ContentInformationType25Validator()) { }

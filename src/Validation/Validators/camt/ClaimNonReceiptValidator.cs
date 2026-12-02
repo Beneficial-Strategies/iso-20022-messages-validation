@@ -38,6 +38,13 @@ public partial class ClaimNonReceiptValidator : AbstractValidator<IClaimNonRecei
     /// <summary>The rules of the specification that are written by hand, in <c>ClaimNonReceiptValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IClaimNonReceipt> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ClaimNonReceiptValidator()
         : this(new CaseAssignmentValidator(), new CaseValidator(), new PaymentInstructionExtractValidator(), new MissingCoverValidator()) { }

@@ -34,6 +34,13 @@ public partial class SecuritiesAccountPositionQueryV01Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesAccountPositionQueryV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesAccountPositionQueryV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesAccountPositionQueryV01Validator()
         : this(new Statement89Validator(), new PositionSearchCriteria4Validator(), new SupplementaryData1Validator()) { }

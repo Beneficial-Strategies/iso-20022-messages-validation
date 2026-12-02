@@ -32,6 +32,13 @@ public partial class PartyStatusAdviceV01Validator : AbstractValidator<IPartySta
     /// <summary>The rules of the specification that are written by hand, in <c>PartyStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPartyStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PartyStatusAdviceV01Validator()
         : this(new MessageHeader12Validator(), new PartyStatus2Validator(), new SupplementaryData1Validator()) { }

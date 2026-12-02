@@ -30,6 +30,13 @@ public partial class RetrievalFulfilmentInitiationV01Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>RetrievalFulfilmentInitiationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRetrievalFulfilmentInitiationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RetrievalFulfilmentInitiationV01Validator()
         : this(new Header48Validator(), new RetrievalFulfilmentInitiation1Validator(), new ContentInformationType20Validator()) { }

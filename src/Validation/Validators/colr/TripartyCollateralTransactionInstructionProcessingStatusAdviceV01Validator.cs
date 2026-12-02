@@ -95,6 +95,13 @@ public partial class TripartyCollateralTransactionInstructionProcessingStatusAdv
     /// <summary>The rules of the specification that are written by hand, in <c>TripartyCollateralTransactionInstructionProcessingStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITripartyCollateralTransactionInstructionProcessingStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TripartyCollateralTransactionInstructionProcessingStatusAdviceV01Validator()
         : this(new TransactionIdentifications46Validator(), new Pagination1Validator(), new ProcessingStatus82Choice_Validator(), new MatchingStatus33Choice_Validator(), new CancellationStatus30Choice_Validator(), new CollateralParameters12Validator(), new CollateralParties8Validator(), new DealTransactionDetails7Validator(), new CollateralDate2Validator(), new SecuritiesMovement8Validator(), new CashMovement7Validator(), new SupplementaryData1Validator()) { }

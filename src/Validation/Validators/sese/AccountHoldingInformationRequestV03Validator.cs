@@ -121,6 +121,13 @@ public partial class AccountHoldingInformationRequestV03Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>AccountHoldingInformationRequestV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountHoldingInformationRequestV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountHoldingInformationRequestV03Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference3Validator(), new IndividualPerson8Validator(), new Organisation4Validator(), new Account15Validator(), new Account16Validator(), new PartyIdentification2Choice_Validator(), new ISATransfer15Validator(), new MarketPracticeVersion1Validator(), new Extension1Validator()) { }

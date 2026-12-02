@@ -39,6 +39,13 @@ public partial class CollateralSubstitutionConfirmationV03Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>CollateralSubstitutionConfirmationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICollateralSubstitutionConfirmationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CollateralSubstitutionConfirmationV03Validator()
         : this(new Obligation3Validator(), new Agreement2Validator(), new CollateralConfirmation1Validator(), new SupplementaryData1Validator()) { }

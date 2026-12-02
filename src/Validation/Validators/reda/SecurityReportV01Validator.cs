@@ -40,6 +40,13 @@ public partial class SecurityReportV01Validator : AbstractValidator<ISecurityRep
     /// <summary>The rules of the specification that are written by hand, in <c>SecurityReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecurityReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecurityReportV01Validator()
         : this(new MessageHeader12Validator(), new Pagination1Validator(), new SecurityOrOperationalError4Choice_Validator(), new SupplementaryData1Validator()) { }

@@ -31,6 +31,13 @@ public partial class InvoicePaymentReconciliationAdviceV01Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>InvoicePaymentReconciliationAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInvoicePaymentReconciliationAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InvoicePaymentReconciliationAdviceV01Validator()
         : this(new BusinessLetter1Validator(), new ReconciliationList1Validator(), new EncapsulatedBusinessMessage1Validator()) { }

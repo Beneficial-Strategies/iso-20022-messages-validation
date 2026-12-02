@@ -45,6 +45,13 @@ public partial class RequestToCancelPaymentValidator : AbstractValidator<IReques
     /// <summary>The rules of the specification that are written by hand, in <c>RequestToCancelPaymentValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRequestToCancelPayment> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RequestToCancelPaymentValidator()
         : this(new CaseAssignmentValidator(), new CaseValidator(), new PaymentInstructionExtractValidator(), new DebitAuthorisationDetailsValidator()) { }

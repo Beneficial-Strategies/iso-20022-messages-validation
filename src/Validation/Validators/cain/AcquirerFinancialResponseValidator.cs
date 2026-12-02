@@ -29,6 +29,13 @@ public partial class AcquirerFinancialResponseValidator : AbstractValidator<IAcq
     /// <summary>The rules of the specification that are written by hand, in <c>AcquirerFinancialResponseValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcquirerFinancialResponse> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcquirerFinancialResponseValidator()
         : this(new Header17Validator(), new AcquirerFinancialResponse1Validator(), new ContentInformationType15Validator()) { }

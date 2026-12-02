@@ -72,6 +72,13 @@ public partial class MeetingResultDisseminationV10Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>MeetingResultDisseminationV10Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMeetingResultDisseminationV10> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MeetingResultDisseminationV10Validator()
         : this(new Pagination1Validator(), new MeetingReference10Validator(), new SecurityPosition22Validator(), new Vote20Validator(), new Participation6Validator(), new CommunicationAddress11Validator(), new SupplementaryData1Validator()) { }

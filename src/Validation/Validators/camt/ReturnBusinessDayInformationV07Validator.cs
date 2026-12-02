@@ -42,6 +42,13 @@ public partial class ReturnBusinessDayInformationV07Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>ReturnBusinessDayInformationV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReturnBusinessDayInformationV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReturnBusinessDayInformationV07Validator()
         : this(new MessageHeader7Validator(), new BusinessDayReportOrError9Choice_Validator(), new SupplementaryData1Validator()) { }

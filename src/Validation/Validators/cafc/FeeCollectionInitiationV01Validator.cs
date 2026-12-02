@@ -29,6 +29,13 @@ public partial class FeeCollectionInitiationV01Validator : AbstractValidator<IFe
     /// <summary>The rules of the specification that are written by hand, in <c>FeeCollectionInitiationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFeeCollectionInitiationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FeeCollectionInitiationV01Validator()
         : this(new Header48Validator(), new FeeCollectionInitiation1Validator(), new ContentInformationType20Validator()) { }

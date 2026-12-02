@@ -26,6 +26,13 @@ public partial class CCPBackTestingResultReportV01Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>CCPBackTestingResultReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICCPBackTestingResultReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CCPBackTestingResultReportV01Validator()
         : this(new MonthlyResult1Validator(), new SupplementaryData1Validator()) { }

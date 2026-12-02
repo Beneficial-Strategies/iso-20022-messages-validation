@@ -32,6 +32,13 @@ public partial class BuyInResponseV03Validator : AbstractValidator<IBuyInRespons
     /// <summary>The rules of the specification that are written by hand, in <c>BuyInResponseV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBuyInResponseV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BuyInResponseV03Validator()
         : this(new BuyIn3Validator(), new SettlementObligation7Validator(), new SupplementaryData1Validator()) { }

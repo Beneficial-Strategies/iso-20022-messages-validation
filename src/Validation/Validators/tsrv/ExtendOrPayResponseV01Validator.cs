@@ -26,6 +26,13 @@ public partial class ExtendOrPayResponseV01Validator : AbstractValidator<IExtend
     /// <summary>The rules of the specification that are written by hand, in <c>ExtendOrPayResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IExtendOrPayResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ExtendOrPayResponseV01Validator()
         : this(new ExtendOrPayQuery2Validator(), new PartyAndSignature2Validator()) { }

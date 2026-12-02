@@ -41,6 +41,13 @@ public partial class ReversalOfTransferInConfirmationV05Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>ReversalOfTransferInConfirmationV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReversalOfTransferInConfirmationV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReversalOfTransferInConfirmationV05Validator()
         : this(new MessageIdentification1Validator(), new References15Validator(), new Reversal4Choice_Validator(), new MarketPracticeVersion1Validator(), new CopyInformation2Validator()) { }

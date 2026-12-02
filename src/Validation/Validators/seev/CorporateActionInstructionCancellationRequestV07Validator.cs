@@ -49,6 +49,13 @@ public partial class CorporateActionInstructionCancellationRequestV07Validator :
     /// <summary>The rules of the specification that are written by hand, in <c>CorporateActionInstructionCancellationRequestV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICorporateActionInstructionCancellationRequestV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CorporateActionInstructionCancellationRequestV07Validator()
         : this(new DocumentIdentification31Validator(), new CorporateActionGeneralInformation110Validator(), new AccountIdentification31Validator(), new CorporateActionOption120Validator(), new SupplementaryData1Validator()) { }

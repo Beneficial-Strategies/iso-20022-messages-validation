@@ -40,6 +40,13 @@ public partial class FinancialInvoiceV01Validator : AbstractValidator<IFinancial
     /// <summary>The rules of the specification that are written by hand, in <c>FinancialInvoiceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFinancialInvoiceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInvoiceV01Validator()
         : this(new InvoiceHeader1Validator(), new TradeAgreement6Validator(), new TradeDelivery1Validator(), new TradeSettlement1Validator(), new LineItem10Validator()) { }

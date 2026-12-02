@@ -29,6 +29,13 @@ public partial class NetworkManagementInitiationV02Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>NetworkManagementInitiationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<INetworkManagementInitiationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public NetworkManagementInitiationV02Validator()
         : this(new Header43Validator(), new NetworkManagementInitiation1Validator(), new ContentInformationType20Validator()) { }

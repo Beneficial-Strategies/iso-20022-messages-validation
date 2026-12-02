@@ -27,6 +27,13 @@ public partial class ATMRejectV02Validator : AbstractValidator<IATMRejectV02>
     /// <summary>The rules of the specification that are written by hand, in <c>ATMRejectV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IATMRejectV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ATMRejectV02Validator()
         : this(new Header33Validator(), new ATMReject2Validator()) { }

@@ -66,6 +66,13 @@ public partial class AddendumInitiationV03Validator : AbstractValidator<IAddendu
     /// <summary>The rules of the specification that are written by hand, in <c>AddendumInitiationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAddendumInitiationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AddendumInitiationV03Validator()
         : this(new Header71Validator(), new PartyIdentification286Validator(), new CardData14Validator(), new ProgrammeMode5Validator(), new TransactionIdentification53Validator(), new Token2Validator(), new OriginalDataElements3Validator(), new PartyIdentification288Validator(), new Customer4Validator(), new Jurisdiction2Validator(), new SettlementService6Validator(), new AdditionalFee3Validator(), new Reconciliation4Validator(), new AdditionalData2Validator(), new AddendumData6Validator(), new ProtectedData2Validator(), new SupplementaryData1Validator(), new ContentInformationType41Validator()) { }

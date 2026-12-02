@@ -48,6 +48,13 @@ public partial class IntraBalanceMovementCancellationRequestStatusAdviceV01Valid
     /// <summary>The rules of the specification that are written by hand, in <c>IntraBalanceMovementCancellationRequestStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraBalanceMovementCancellationRequestStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraBalanceMovementCancellationRequestStatusAdviceV01Validator()
         : this(new DocumentIdentification51Validator(), new Identification14Validator(), new References14Validator(), new ProcessingStatus69Choice_Validator(), new CashAccount38Validator(), new SystemPartyIdentification8Validator(), new BranchAndFinancialInstitutionIdentification6Validator(), new IntraBalance5Validator(), new SupplementaryData1Validator()) { }

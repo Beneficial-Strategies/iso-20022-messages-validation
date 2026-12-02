@@ -66,6 +66,13 @@ public partial class AccountModificationInstructionV02Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>AccountModificationInstructionV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountModificationInstructionV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountModificationInstructionV02Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference3Validator(), new InvestmentAccountModificationDetailsValidator(), new InvestmentAccountSelection2Validator(), new InvestmentAccount28Validator(), new AccountParties4Validator(), new ModificationScope7Validator(), new ReferredAgent1Validator(), new ModificationScope9Validator(), new ModificationScope8Validator(), new InvestmentFundCashSettlementInformation4Validator(), new ModificationScope10Validator(), new Extension1Validator()) { }

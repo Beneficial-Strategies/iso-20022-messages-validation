@@ -102,6 +102,13 @@ public partial class FIToFIPaymentStatusRequestV06Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>FIToFIPaymentStatusRequestV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFIToFIPaymentStatusRequestV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FIToFIPaymentStatusRequestV06Validator()
         : this(new GroupHeader109Validator(), new OriginalGroupInformation27Validator(), new PaymentTransaction158Validator(), new SupplementaryData1Validator()) { }

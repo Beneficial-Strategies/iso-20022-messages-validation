@@ -37,6 +37,13 @@ public partial class DuplicateV04Validator : AbstractValidator<IDuplicateV04>
     /// <summary>The rules of the specification that are written by hand, in <c>DuplicateV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDuplicateV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DuplicateV04Validator()
         : this(new CaseAssignment3Validator(), new Case3Validator(), new ProprietaryData4Validator(), new SupplementaryData1Validator()) { }

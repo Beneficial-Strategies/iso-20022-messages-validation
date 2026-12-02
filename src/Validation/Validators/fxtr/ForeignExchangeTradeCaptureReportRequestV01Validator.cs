@@ -68,6 +68,13 @@ public partial class ForeignExchangeTradeCaptureReportRequestV01Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>ForeignExchangeTradeCaptureReportRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IForeignExchangeTradeCaptureReportRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ForeignExchangeTradeCaptureReportRequestV01Validator()
         : this(new MessageIdentification1Validator(), new Period4Validator(), new SupplementaryData1Validator()) { }

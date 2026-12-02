@@ -30,6 +30,13 @@ public partial class ATMDiagnosticResponseV01Validator : AbstractValidator<IATMD
     /// <summary>The rules of the specification that are written by hand, in <c>ATMDiagnosticResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IATMDiagnosticResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ATMDiagnosticResponseV01Validator()
         : this(new Header20Validator(), new ContentInformationType10Validator(), new ATMDiagnosticResponse1Validator(), new ContentInformationType15Validator()) { }

@@ -64,6 +64,13 @@ public partial class TransferCancellationStatusReportV04Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>TransferCancellationStatusReportV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITransferCancellationStatusReportV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TransferCancellationStatusReportV04Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference2Validator(), new References40Choice_Validator(), new CancellationStatusAndReason2Validator(), new MarketPracticeVersion1Validator(), new Extension1Validator()) { }

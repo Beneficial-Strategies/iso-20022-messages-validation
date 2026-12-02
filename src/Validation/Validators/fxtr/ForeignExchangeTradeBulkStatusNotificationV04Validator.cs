@@ -36,6 +36,13 @@ public partial class ForeignExchangeTradeBulkStatusNotificationV04Validator : Ab
     /// <summary>The rules of the specification that are written by hand, in <c>ForeignExchangeTradeBulkStatusNotificationV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IForeignExchangeTradeBulkStatusNotificationV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ForeignExchangeTradeBulkStatusNotificationV04Validator()
         : this(new TradeData12Validator(), new TradeData11Validator(), new PaginationValidator(), new SupplementaryData1Validator()) { }

@@ -31,6 +31,13 @@ public partial class PartyRegistrationAndGuaranteeNotificationV01Validator : Abs
     /// <summary>The rules of the specification that are written by hand, in <c>PartyRegistrationAndGuaranteeNotificationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPartyRegistrationAndGuaranteeNotificationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PartyRegistrationAndGuaranteeNotificationV01Validator()
         : this(new BusinessLetter1Validator(), new FinancingAgreementList1Validator(), new EncapsulatedBusinessMessage1Validator()) { }

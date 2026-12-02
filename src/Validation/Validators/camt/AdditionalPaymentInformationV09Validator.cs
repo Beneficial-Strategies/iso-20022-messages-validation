@@ -44,6 +44,13 @@ public partial class AdditionalPaymentInformationV09Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>AdditionalPaymentInformationV09Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAdditionalPaymentInformationV09> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AdditionalPaymentInformationV09Validator()
         : this(new CaseAssignment5Validator(), new Case5Validator(), new UnderlyingTransaction5Choice_Validator(), new PaymentComplementaryInformation8Validator(), new SupplementaryData1Validator()) { }

@@ -41,6 +41,13 @@ public partial class SecuritiesEndOfProcessReportV02Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesEndOfProcessReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesEndOfProcessReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesEndOfProcessReportV02Validator()
         : this(new Pagination1Validator(), new Report6Validator(), new ConfirmationParties7Validator(), new PartyIdentificationAndAccount220Validator(), new SupplementaryData1Validator()) { }

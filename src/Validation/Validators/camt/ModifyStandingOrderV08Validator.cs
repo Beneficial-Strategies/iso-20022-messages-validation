@@ -46,6 +46,13 @@ public partial class ModifyStandingOrderV08Validator : AbstractValidator<IModify
     /// <summary>The rules of the specification that are written by hand, in <c>ModifyStandingOrderV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IModifyStandingOrderV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ModifyStandingOrderV08Validator()
         : this(new MessageHeader1Validator(), new StandingOrderIdentification8Validator(), new StandingOrder10Validator(), new SupplementaryData1Validator()) { }

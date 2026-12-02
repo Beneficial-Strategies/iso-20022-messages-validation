@@ -33,6 +33,13 @@ public partial class BankServicesBillingStatementV01Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>BankServicesBillingStatementV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBankServicesBillingStatementV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BankServicesBillingStatementV01Validator()
         : this(new ReportHeader3Validator(), new StatementGroup1Validator()) { }

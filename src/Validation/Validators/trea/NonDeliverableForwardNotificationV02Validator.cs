@@ -33,6 +33,13 @@ public partial class NonDeliverableForwardNotificationV02Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>NonDeliverableForwardNotificationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<INonDeliverableForwardNotificationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public NonDeliverableForwardNotificationV02Validator()
         : this(new TradePartyIdentification3Validator(), new OpeningData2Validator(), new ClosingData2Validator(), new TradeStatus1Validator(), new SettlementData2Validator()) { }

@@ -48,6 +48,13 @@ public partial class BaselineReSubmissionV03Validator : AbstractValidator<IBasel
     /// <summary>The rules of the specification that are written by hand, in <c>BaselineReSubmissionV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBaselineReSubmissionV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BaselineReSubmissionV03Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new Baseline3Validator(), new ContactIdentification1Validator(), new ContactIdentification3Validator()) { }

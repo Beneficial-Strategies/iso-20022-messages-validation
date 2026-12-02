@@ -28,6 +28,13 @@ public partial class CollateralValueQueryV02Validator : AbstractValidator<IColla
     /// <summary>The rules of the specification that are written by hand, in <c>CollateralValueQueryV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICollateralValueQueryV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CollateralValueQueryV02Validator()
         : this(new MessageHeader3Validator(), new CollateralValueCriteriaDefinition4Choice_Validator(), new SupplementaryData1Validator()) { }

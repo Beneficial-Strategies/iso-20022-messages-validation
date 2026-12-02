@@ -46,6 +46,13 @@ public partial class SecuritiesStatusOrStatementQueryStatusAdviceV04Validator : 
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesStatusOrStatementQueryStatusAdviceV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesStatusOrStatementQueryStatusAdviceV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesStatusOrStatementQueryStatusAdviceV04Validator()
         : this(new DocumentIdentification30Validator(), new PartyIdentification98Validator(), new SecuritiesAccount19Validator(), new StatusOrStatement7Choice_Validator(), new ProcessingStatus55Choice_Validator(), new SupplementaryData1Validator()) { }

@@ -38,6 +38,13 @@ public partial class GetCurrencyExchangeRateV04Validator : AbstractValidator<IGe
     /// <summary>The rules of the specification that are written by hand, in <c>GetCurrencyExchangeRateV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IGetCurrencyExchangeRateV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public GetCurrencyExchangeRateV04Validator()
         : this(new MessageHeader1Validator(), new CurrencyQueryDefinition3Validator(), new SupplementaryData1Validator()) { }

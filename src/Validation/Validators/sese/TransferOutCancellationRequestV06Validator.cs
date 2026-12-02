@@ -39,6 +39,13 @@ public partial class TransferOutCancellationRequestV06Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>TransferOutCancellationRequestV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITransferOutCancellationRequestV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TransferOutCancellationRequestV06Validator()
         : this(new MessageIdentification1Validator(), new References15Validator(), new Cancellation8Choice_Validator(), new MarketPracticeVersion1Validator(), new CopyInformation2Validator()) { }

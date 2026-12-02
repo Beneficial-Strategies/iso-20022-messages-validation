@@ -40,6 +40,13 @@ public partial class NetPositionV03Validator : AbstractValidator<INetPositionV03
     /// <summary>The rules of the specification that are written by hand, in <c>NetPositionV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<INetPositionV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public NetPositionV03Validator()
         : this(new ReportParameters1Validator(), new PaginationValidator(), new PartyIdentification35Choice_Validator(), new NetPosition3Validator(), new SupplementaryData1Validator()) { }

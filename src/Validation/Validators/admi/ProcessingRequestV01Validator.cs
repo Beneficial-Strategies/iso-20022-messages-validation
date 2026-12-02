@@ -25,6 +25,13 @@ public partial class ProcessingRequestV01Validator : AbstractValidator<IProcessi
     /// <summary>The rules of the specification that are written by hand, in <c>ProcessingRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IProcessingRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ProcessingRequestV01Validator()
         : this(new RequestDetails19Validator()) { }

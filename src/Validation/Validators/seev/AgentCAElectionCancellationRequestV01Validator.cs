@@ -35,6 +35,13 @@ public partial class AgentCAElectionCancellationRequestV01Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>AgentCAElectionCancellationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAgentCAElectionCancellationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AgentCAElectionCancellationRequestV01Validator()
         : this(new DocumentIdentification8Validator(), new CorporateActionInformation1Validator(), new CorporateActionElection3Validator()) { }

@@ -54,6 +54,13 @@ public partial class AgentCAElectionAdviceV01Validator : AbstractValidator<IAgen
     /// <summary>The rules of the specification that are written by hand, in <c>AgentCAElectionAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAgentCAElectionAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AgentCAElectionAdviceV01Validator()
         : this(new DocumentIdentification8Validator(), new ElectionAdviceFunction1Validator(), new CorporateActionInformation1Validator(), new CorporateActionElection3Validator(), new CorporateActionAdditionalInformation1Validator(), new ContactPerson1Validator()) { }

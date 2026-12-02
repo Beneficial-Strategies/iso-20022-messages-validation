@@ -23,6 +23,13 @@ public partial class DTCCCAISSD1V03Validator : AbstractValidator<IDTCCCAISSD1V03
     /// <summary>The rules of the specification that are written by hand, in <c>DTCCCAISSD1V03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDTCCCAISSD1V03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DTCCCAISSD1V03Validator()
         : this(new ReorganisationInstructionSD6Validator()) { }

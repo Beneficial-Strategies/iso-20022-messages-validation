@@ -34,6 +34,13 @@ public partial class UndertakingIssuanceAdviceV01Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>UndertakingIssuanceAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IUndertakingIssuanceAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public UndertakingIssuanceAdviceV01Validator()
         : this(new PartyIdentification43Validator(), new DateAndDateTimeChoice_Validator(), new UndertakingAdvice1Validator(), new PartyAndSignature2Validator()) { }

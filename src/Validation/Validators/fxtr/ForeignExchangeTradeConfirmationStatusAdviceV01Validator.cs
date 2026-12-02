@@ -44,6 +44,13 @@ public partial class ForeignExchangeTradeConfirmationStatusAdviceV01Validator : 
     /// <summary>The rules of the specification that are written by hand, in <c>ForeignExchangeTradeConfirmationStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IForeignExchangeTradeConfirmationStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ForeignExchangeTradeConfirmationStatusAdviceV01Validator()
         : this(new Header23Validator(), new MessageIdentification1Validator(), new TradePartyIdentification7Validator(), new Trade2Validator(), new Confirmation1Validator(), new AdditionalReferencesValidator(), new SupplementaryData1Validator()) { }

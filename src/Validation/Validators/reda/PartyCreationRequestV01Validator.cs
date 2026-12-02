@@ -32,6 +32,13 @@ public partial class PartyCreationRequestV01Validator : AbstractValidator<IParty
     /// <summary>The rules of the specification that are written by hand, in <c>PartyCreationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPartyCreationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PartyCreationRequestV01Validator()
         : this(new MessageHeader1Validator(), new SystemParty4Validator(), new SupplementaryData1Validator()) { }

@@ -41,6 +41,13 @@ public partial class GetStandingOrderV04Validator : AbstractValidator<IGetStandi
     /// <summary>The rules of the specification that are written by hand, in <c>GetStandingOrderV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IGetStandingOrderV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public GetStandingOrderV04Validator()
         : this(new MessageHeader4Validator(), new StandingOrderQuery4Validator(), new SupplementaryData1Validator()) { }

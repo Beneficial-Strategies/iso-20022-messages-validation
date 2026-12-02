@@ -26,6 +26,13 @@ public partial class FinancialInstrumentReportingCountryCodeReportV01Validator :
     /// <summary>The rules of the specification that are written by hand, in <c>FinancialInstrumentReportingCountryCodeReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFinancialInstrumentReportingCountryCodeReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInstrumentReportingCountryCodeReportV01Validator()
         : this(new SecuritiesCountryIdentification2Validator(), new SupplementaryData1Validator()) { }

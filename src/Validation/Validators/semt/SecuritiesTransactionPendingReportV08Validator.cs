@@ -52,6 +52,13 @@ public partial class SecuritiesTransactionPendingReportV08Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesTransactionPendingReportV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesTransactionPendingReportV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesTransactionPendingReportV08Validator()
         : this(new PaginationValidator(), new Statement41Validator(), new PartyIdentification98Validator(), new SecuritiesAccount24Validator(), new StatusAndReason32Validator(), new Transaction53Validator()) { }

@@ -29,6 +29,13 @@ public partial class AcceptorAuthorisationRequestV07Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>AcceptorAuthorisationRequestV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcceptorAuthorisationRequestV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcceptorAuthorisationRequestV07Validator()
         : this(new Header35Validator(), new AcceptorAuthorisationRequest7Validator(), new ContentInformationType16Validator()) { }

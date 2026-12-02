@@ -59,6 +59,13 @@ public partial class PriceReportV05Validator : AbstractValidator<IPriceReportV05
     /// <summary>The rules of the specification that are written by hand, in <c>PriceReportV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPriceReportV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PriceReportV05Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference10Validator(), new Pagination1Validator(), new PriceValuation5Validator(), new Extension1Validator()) { }

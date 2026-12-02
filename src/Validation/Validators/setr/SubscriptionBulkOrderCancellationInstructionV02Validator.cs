@@ -39,6 +39,13 @@ public partial class SubscriptionBulkOrderCancellationInstructionV02Validator : 
     /// <summary>The rules of the specification that are written by hand, in <c>SubscriptionBulkOrderCancellationInstructionV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISubscriptionBulkOrderCancellationInstructionV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SubscriptionBulkOrderCancellationInstructionV02Validator()
         : this(new AdditionalReference3Validator(), new SubscriptionBulkOrderInstruction1Validator()) { }

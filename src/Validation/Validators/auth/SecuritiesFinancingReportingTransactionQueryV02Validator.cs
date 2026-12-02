@@ -29,6 +29,13 @@ public partial class SecuritiesFinancingReportingTransactionQueryV02Validator : 
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesFinancingReportingTransactionQueryV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesFinancingReportingTransactionQueryV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesFinancingReportingTransactionQueryV02Validator()
         : this(new PartyIdentification121Choice_Validator(), new TradeReportQuery13Choice_Validator(), new SupplementaryData1Validator()) { }

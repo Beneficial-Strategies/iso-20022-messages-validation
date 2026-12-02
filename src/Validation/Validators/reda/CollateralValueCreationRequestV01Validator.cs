@@ -34,6 +34,13 @@ public partial class CollateralValueCreationRequestV01Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>CollateralValueCreationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICollateralValueCreationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CollateralValueCreationRequestV01Validator()
         : this(new MessageHeader1Validator(), new CollateralValue5Validator(), new SystemPartyIdentification2Choice_Validator(), new SupplementaryData1Validator()) { }

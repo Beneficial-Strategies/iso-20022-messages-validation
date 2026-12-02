@@ -45,6 +45,13 @@ public partial class StatusExtensionRejectionNotificationV03Validator : Abstract
     /// <summary>The rules of the specification that are written by hand, in <c>StatusExtensionRejectionNotificationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IStatusExtensionRejectionNotificationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StatusExtensionRejectionNotificationV03Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new DocumentIdentification3Validator(), new TransactionStatus4Validator(), new DocumentIdentification5Validator(), new Reason2Validator(), new PendingActivity2Validator()) { }

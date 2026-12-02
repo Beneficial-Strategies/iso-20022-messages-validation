@@ -26,6 +26,13 @@ public partial class SecuritiesFinancingReportingPositionSetReportV01Validator :
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesFinancingReportingPositionSetReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesFinancingReportingPositionSetReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesFinancingReportingPositionSetReportV01Validator()
         : this(new PositionSetReport3Choice_Validator(), new SupplementaryData1Validator()) { }

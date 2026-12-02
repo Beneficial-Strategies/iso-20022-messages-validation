@@ -89,6 +89,13 @@ public partial class CorporateActionInstructionStatementReportV01Validator : Abs
     /// <summary>The rules of the specification that are written by hand, in <c>CorporateActionInstructionStatementReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICorporateActionInstructionStatementReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CorporateActionInstructionStatementReportV01Validator()
         : this(new DocumentIdentification11Validator(), new PaginationValidator(), new Statement12Validator(), new AccountIdentification6Validator(), new PartyIdentification10Choice_Validator(), new Extension2Validator()) { }

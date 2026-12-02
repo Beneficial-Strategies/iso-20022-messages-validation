@@ -39,6 +39,13 @@ public partial class ReturnStandingOrderV06Validator : AbstractValidator<IReturn
     /// <summary>The rules of the specification that are written by hand, in <c>ReturnStandingOrderV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReturnStandingOrderV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReturnStandingOrderV06Validator()
         : this(new MessageHeader6Validator(), new StandingOrderOrError9Choice_Validator(), new SupplementaryData1Validator()) { }

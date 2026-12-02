@@ -49,6 +49,13 @@ public partial class SecuritiesStatementQueryV06Validator : AbstractValidator<IS
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesStatementQueryV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesStatementQueryV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesStatementQueryV06Validator()
         : this(new DocumentNumber13Validator(), new Statement42Validator(), new PartyIdentification98Validator(), new SecuritiesAccount24Validator(), new AdditionalQueryParameters11Validator(), new SupplementaryData1Validator()) { }

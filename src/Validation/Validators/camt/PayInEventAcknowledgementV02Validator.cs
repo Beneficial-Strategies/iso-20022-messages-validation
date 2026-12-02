@@ -27,6 +27,13 @@ public partial class PayInEventAcknowledgementV02Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>PayInEventAcknowledgementV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPayInEventAcknowledgementV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PayInEventAcknowledgementV02Validator()
         : this(new AcknowledgementDetails1Choice_Validator(), new SupplementaryData1Validator()) { }

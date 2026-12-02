@@ -43,6 +43,13 @@ public partial class CancelTransactionV11Validator : AbstractValidator<ICancelTr
     /// <summary>The rules of the specification that are written by hand, in <c>CancelTransactionV11Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICancelTransactionV11> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CancelTransactionV11Validator()
         : this(new MessageHeader9Validator(), new PaymentIdentification8Choice_Validator(), new CashAccount40Validator(), new PaymentCancellationReason6Validator(), new SupplementaryData1Validator()) { }

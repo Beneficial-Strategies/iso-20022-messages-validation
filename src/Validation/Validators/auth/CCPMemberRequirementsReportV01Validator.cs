@@ -34,6 +34,13 @@ public partial class CCPMemberRequirementsReportV01Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>CCPMemberRequirementsReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICCPMemberRequirementsReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CCPMemberRequirementsReportV01Validator()
         : this(new IntraDayRequirement1Validator(), new IntraDayMarginCall1Validator(), new EndOfDayRequirement2Validator(), new DefaultFundRequirement1Validator(), new SupplementaryData1Validator()) { }

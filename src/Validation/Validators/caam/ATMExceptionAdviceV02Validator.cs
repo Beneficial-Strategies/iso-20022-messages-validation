@@ -30,6 +30,13 @@ public partial class ATMExceptionAdviceV02Validator : AbstractValidator<IATMExce
     /// <summary>The rules of the specification that are written by hand, in <c>ATMExceptionAdviceV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IATMExceptionAdviceV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ATMExceptionAdviceV02Validator()
         : this(new Header32Validator(), new ContentInformationType10Validator(), new ATMExceptionAdvice2Validator(), new ContentInformationType15Validator()) { }

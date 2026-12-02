@@ -31,6 +31,13 @@ public partial class DeleteReservationV07Validator : AbstractValidator<IDeleteRe
     /// <summary>The rules of the specification that are written by hand, in <c>DeleteReservationV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDeleteReservationV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DeleteReservationV07Validator()
         : this(new MessageHeader1Validator(), new ReservationIdentification4Validator(), new SupplementaryData1Validator()) { }

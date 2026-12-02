@@ -101,6 +101,13 @@ public partial class FIToFIPaymentCancellationRequestV11Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>FIToFIPaymentCancellationRequestV11Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFIToFIPaymentCancellationRequestV11> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FIToFIPaymentCancellationRequestV11Validator()
         : this(new CaseAssignment6Validator(), new Case6Validator(), new ControlData1Validator(), new UnderlyingTransaction34Validator(), new SupplementaryData1Validator()) { }

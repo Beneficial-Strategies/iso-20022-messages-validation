@@ -50,6 +50,13 @@ public partial class SecuritiesSettlementTransactionModificationRequest002V04Val
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementTransactionModificationRequest002V04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementTransactionModificationRequest002V04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementTransactionModificationRequest002V04Validator()
         : this(new TransactionDetails85Validator(), new UpdateType22Choice_Validator()) { }

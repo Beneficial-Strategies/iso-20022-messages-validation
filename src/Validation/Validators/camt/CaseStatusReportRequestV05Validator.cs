@@ -41,6 +41,13 @@ public partial class CaseStatusReportRequestV05Validator : AbstractValidator<ICa
     /// <summary>The rules of the specification that are written by hand, in <c>CaseStatusReportRequestV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICaseStatusReportRequestV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CaseStatusReportRequestV05Validator()
         : this(new ReportHeader7Validator(), new Case6Validator(), new SupplementaryData1Validator()) { }

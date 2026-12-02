@@ -54,6 +54,13 @@ public partial class ReconciliationResponseV04Validator : AbstractValidator<IRec
     /// <summary>The rules of the specification that are written by hand, in <c>ReconciliationResponseV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReconciliationResponseV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReconciliationResponseV04Validator()
         : this(new Header71Validator(), new PartyIdentification286Validator(), new ProgrammeMode5Validator(), new TransactionTotals14Validator(), new Jurisdiction2Validator(), new SettlementService6Validator(), new AdditionalFee3Validator(), new Reconciliation4Validator(), new AdditionalData2Validator(), new ProcessingResult23Validator(), new ProtectedData2Validator(), new SupplementaryData1Validator(), new ContentInformationType41Validator(), new ISO8583ResponseCodeValidator()) { }

@@ -44,6 +44,13 @@ public partial class TripartyCollateralAllegementNotificationCancellationAdviceV
     /// <summary>The rules of the specification that are written by hand, in <c>TripartyCollateralAllegementNotificationCancellationAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITripartyCollateralAllegementNotificationCancellationAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TripartyCollateralAllegementNotificationCancellationAdviceV01Validator()
         : this(new TransactionIdentifications44Validator(), new CollateralTransactionType1Choice_Validator(), new ExposureType23Choice_Validator(), new GenericIdentification1Validator(), new CollateralParties8Validator(), new AmountAndDirection49Validator(), new DateAndDateTime2Choice_Validator(), new SupplementaryData1Validator()) { }

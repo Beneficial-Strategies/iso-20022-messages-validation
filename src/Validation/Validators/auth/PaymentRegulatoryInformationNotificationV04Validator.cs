@@ -30,6 +30,13 @@ public partial class PaymentRegulatoryInformationNotificationV04Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>PaymentRegulatoryInformationNotificationV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPaymentRegulatoryInformationNotificationV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentRegulatoryInformationNotificationV04Validator()
         : this(new CurrencyControlHeader9Validator(), new RegulatoryReportingNotification4Validator(), new SupplementaryData1Validator()) { }

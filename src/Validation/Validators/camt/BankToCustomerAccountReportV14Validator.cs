@@ -51,6 +51,13 @@ public partial class BankToCustomerAccountReportV14Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>BankToCustomerAccountReportV14Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBankToCustomerAccountReportV14> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BankToCustomerAccountReportV14Validator()
         : this(new GroupHeader116Validator(), new AccountReport38Validator(), new SupplementaryData1Validator()) { }

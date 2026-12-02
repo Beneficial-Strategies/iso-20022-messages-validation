@@ -29,6 +29,13 @@ public partial class CertificateManagementResponseV04Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>CertificateManagementResponseV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICertificateManagementResponseV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CertificateManagementResponseV04Validator()
         : this(new TMSHeader1Validator(), new CertificateManagementResponse2Validator(), new ContentInformationType25Validator()) { }

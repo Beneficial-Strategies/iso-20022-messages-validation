@@ -32,6 +32,13 @@ public partial class ForeignExchangeOptionNotificationV02Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>ForeignExchangeOptionNotificationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IForeignExchangeOptionNotificationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ForeignExchangeOptionNotificationV02Validator()
         : this(new TradePartyIdentification4Validator(), new OptionData2Validator(), new TradeStatus1Validator(), new SettlementData2Validator()) { }

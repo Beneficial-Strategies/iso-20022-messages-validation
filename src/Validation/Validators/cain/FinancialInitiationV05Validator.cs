@@ -134,6 +134,13 @@ public partial class FinancialInitiationV05Validator : AbstractValidator<IFinanc
     /// <summary>The rules of the specification that are written by hand, in <c>FinancialInitiationV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFinancialInitiationV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInitiationV05Validator()
         : this(new Header72Validator(), new TransactionCharacteristics5Validator(), new OriginatorData2Validator(), new AcquirerData1Validator(), new SenderData1Validator(), new CardData16Validator(), new AccountDetails4Validator(), new ReceiverData1Validator(), new IssuerData1Validator(), new DestinationData1Validator(), new ProgrammeMode7Validator(), new TransactionIdentification59Validator(), new DateTime2Validator(), new CardExchangeRate1Validator(), new TransactionAmounts5Validator(), new AdditionalAmounts5Validator(), new Tax44Validator(), new OriginalDataElements6Validator(), new AcceptorData1Validator(), new TransactorData1Validator(), new Terminal10Validator(), new PointOfInteractionComponent16Validator(), new Context26Validator(), new CardAuthenticationData1Validator(), new PayerData1Validator(), new PayeeData1Validator(), new Token5Validator(), new CustomerDevice6Validator(), new Wallet4Validator(), new Cardholder23Validator(), new Customer4Validator(), new Verification8Validator(), new RiskContext4Validator(), new Instalment8Validator(), new RecurringPaymentData1Validator(), new AccountBalance4Validator(), new AdditionalService3Validator(), new FundingService4Validator(), new DepositDetails4Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new AdditionalFee4Validator(), new Reconciliation5Validator(), new DisputeData5Validator(), new DisputeDocumentation2Validator(), new ProcessingResult28Validator(), new OriginalTransaction4Validator(), new BenefitSupportingData1Validator(), new PromotionData1Validator(), new TransactionSpecificData1Validator(), new StrongCustomerAuthentication2Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator()) { }

@@ -42,6 +42,13 @@ public partial class MandateAmendmentRequestV07Validator : AbstractValidator<IMa
     /// <summary>The rules of the specification that are written by hand, in <c>MandateAmendmentRequestV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMandateAmendmentRequestV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MandateAmendmentRequestV07Validator()
         : this(new GroupHeader80Validator(), new MandateAmendment7Validator(), new SupplementaryData1Validator()) { }

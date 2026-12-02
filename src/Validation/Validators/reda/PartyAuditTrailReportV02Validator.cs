@@ -28,6 +28,13 @@ public partial class PartyAuditTrailReportV02Validator : AbstractValidator<IPart
     /// <summary>The rules of the specification that are written by hand, in <c>PartyAuditTrailReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPartyAuditTrailReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PartyAuditTrailReportV02Validator()
         : this(new MessageHeader12Validator(), new PartyAuditTrailOrError3Choice_Validator(), new SupplementaryData1Validator()) { }

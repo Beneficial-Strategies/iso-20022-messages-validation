@@ -25,6 +25,13 @@ public partial class InformationRequestStatusChangeNotificationV01Validator : Ab
     /// <summary>The rules of the specification that are written by hand, in <c>InformationRequestStatusChangeNotificationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInformationRequestStatusChangeNotificationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InformationRequestStatusChangeNotificationV01Validator()
         : this(new SupplementaryData1Validator()) { }

@@ -95,6 +95,13 @@ public partial class ReversalInitiationV04Validator : AbstractValidator<IReversa
     /// <summary>The rules of the specification that are written by hand, in <c>ReversalInitiationV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReversalInitiationV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReversalInitiationV04Validator()
         : this(new Header71Validator(), new TransactionCharacteristics1Validator(), new PartyIdentification286Validator(), new CardData13Validator(), new AccountDetails4Validator(), new ProgrammeMode4Validator(), new TransactionIdentification57Validator(), new DateTime2Validator(), new TransactionAmounts3Validator(), new AdditionalAmounts4Validator(), new OriginalDataElements3Validator(), new PartyIdentification288Validator(), new Terminal8Validator(), new Context21Validator(), new PartyIdentification287Validator(), new Token2Validator(), new Wallet3Validator(), new SpecialProgrammeQualification2Validator(), new AccountBalance3Validator(), new AdditionalService2Validator(), new FundingService3Validator(), new DepositDetails3Validator(), new Jurisdiction2Validator(), new SettlementService5Validator(), new AdditionalFee3Validator(), new Reconciliation4Validator(), new ProcessingResult27Validator(), new AdditionalData2Validator(), new ProtectedData2Validator(), new SupplementaryData1Validator(), new ContentInformationType41Validator()) { }

@@ -35,6 +35,13 @@ public partial class IdentificationModificationAdviceV01Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>IdentificationModificationAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIdentificationModificationAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IdentificationModificationAdviceV01Validator()
         : this(new IdentificationAssignment1Validator(), new OriginalTransactionReference14Validator(), new IdentificationModification1Validator()) { }

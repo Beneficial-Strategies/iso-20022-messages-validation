@@ -35,6 +35,13 @@ public partial class InvoiceFinancingCancellationRequestV01Validator : AbstractV
     /// <summary>The rules of the specification that are written by hand, in <c>InvoiceFinancingCancellationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInvoiceFinancingCancellationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InvoiceFinancingCancellationRequestV01Validator()
         : this(new MessageIdentification1Validator(), new CancellationRequestInformation1Validator()) { }

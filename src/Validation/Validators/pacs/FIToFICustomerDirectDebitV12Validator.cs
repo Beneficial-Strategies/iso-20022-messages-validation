@@ -165,6 +165,13 @@ public partial class FIToFICustomerDirectDebitV12Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>FIToFICustomerDirectDebitV12Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFIToFICustomerDirectDebitV12> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FIToFICustomerDirectDebitV12Validator()
         : this(new GroupHeader125Validator(), new DirectDebitTransactionInformation35Validator(), new SupplementaryData1Validator()) { }

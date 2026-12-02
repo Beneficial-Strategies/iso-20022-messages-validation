@@ -29,6 +29,13 @@ public partial class SaleToPOIDeviceResponseV01Validator : AbstractValidator<ISa
     /// <summary>The rules of the specification that are written by hand, in <c>SaleToPOIDeviceResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISaleToPOIDeviceResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SaleToPOIDeviceResponseV01Validator()
         : this(new Header37Validator(), new DeviceResponse2Validator(), new ContentInformationType18Validator()) { }

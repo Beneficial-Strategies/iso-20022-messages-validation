@@ -108,6 +108,13 @@ public partial class IntraBalanceMovementModificationReportV02Validator : Abstra
     /// <summary>The rules of the specification that are written by hand, in <c>IntraBalanceMovementModificationReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraBalanceMovementModificationReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraBalanceMovementModificationReportV02Validator()
         : this(new DocumentIdentification51Validator(), new Pagination1Validator(), new IntraBalanceReport5Validator(), new IntraBalanceOrOperationalError12Choice_Validator(), new SupplementaryData1Validator()) { }

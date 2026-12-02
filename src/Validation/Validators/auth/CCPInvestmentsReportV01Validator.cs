@@ -26,6 +26,13 @@ public partial class CCPInvestmentsReportV01Validator : AbstractValidator<ICCPIn
     /// <summary>The rules of the specification that are written by hand, in <c>CCPInvestmentsReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICCPInvestmentsReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CCPInvestmentsReportV01Validator()
         : this(new Investment1Choice_Validator(), new SupplementaryData1Validator()) { }

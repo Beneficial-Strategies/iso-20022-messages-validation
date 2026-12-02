@@ -54,6 +54,13 @@ public partial class BankToCustomerDebitCreditNotificationV07Validator : Abstrac
     /// <summary>The rules of the specification that are written by hand, in <c>BankToCustomerDebitCreditNotificationV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBankToCustomerDebitCreditNotificationV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BankToCustomerDebitCreditNotificationV07Validator()
         : this(new GroupHeader73Validator(), new AccountNotification15Validator(), new SupplementaryData1Validator()) { }

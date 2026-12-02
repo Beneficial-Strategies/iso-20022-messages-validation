@@ -39,6 +39,13 @@ public partial class MarketClaimCancellationRequestStatusAdviceV02Validator : Ab
     /// <summary>The rules of the specification that are written by hand, in <c>MarketClaimCancellationRequestStatusAdviceV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMarketClaimCancellationRequestStatusAdviceV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MarketClaimCancellationRequestStatusAdviceV02Validator()
         : this(new DocumentIdentification9Validator(), new References26Validator(), new CorporateActionGeneralInformation157Validator(), new MarketClaimCancellationRequestStatus1Choice_Validator(), new CorporateActionOption217Validator(), new SupplementaryData1Validator()) { }

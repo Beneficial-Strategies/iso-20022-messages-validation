@@ -42,6 +42,13 @@ public partial class IntraBalanceMovementConfirmationV02Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>IntraBalanceMovementConfirmationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraBalanceMovementConfirmationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraBalanceMovementConfirmationV02Validator()
         : this(new DocumentIdentification51Validator(), new AdditionalParameters16Validator(), new CashAccount40Validator(), new SystemPartyIdentification8Validator(), new BranchAndFinancialInstitutionIdentification8Validator(), new IntraBalance6Validator(), new SupplementaryData1Validator()) { }

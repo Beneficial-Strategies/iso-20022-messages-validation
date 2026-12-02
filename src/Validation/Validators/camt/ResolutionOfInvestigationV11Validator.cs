@@ -165,6 +165,13 @@ public partial class ResolutionOfInvestigationV11Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>ResolutionOfInvestigationV11Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IResolutionOfInvestigationV11> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ResolutionOfInvestigationV11Validator()
         : this(new CaseAssignment5Validator(), new Case5Validator(), new InvestigationStatus5Choice_Validator(), new UnderlyingTransaction29Validator(), new PaymentTransaction132Validator(), new ClaimNonReceipt2Choice_Validator(), new StatementResolutionEntry4Validator(), new CorrectiveTransaction5Choice_Validator(), new ResolutionData3Validator(), new SupplementaryData1Validator()) { }

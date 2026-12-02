@@ -49,6 +49,13 @@ public partial class ForeignExchangeTradeInstructionAmendmentV05Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>ForeignExchangeTradeInstructionAmendmentV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IForeignExchangeTradeInstructionAmendmentV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ForeignExchangeTradeInstructionAmendmentV05Validator()
         : this(new TradeAgreement15Validator(), new TradePartyIdentification8Validator(), new AmountsAndValueDate6Validator(), new AgreedRate3Validator(), new NonDeliverableForwardConditions1Validator(), new SettlementParties120Validator(), new GeneralInformation8Validator(), new RegulatoryReporting7Validator(), new SupplementaryData1Validator()) { }

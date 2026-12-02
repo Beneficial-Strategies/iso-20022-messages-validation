@@ -30,6 +30,13 @@ public partial class ATMTransferResponseV01Validator : AbstractValidator<IATMTra
     /// <summary>The rules of the specification that are written by hand, in <c>ATMTransferResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IATMTransferResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ATMTransferResponseV01Validator()
         : this(new Header31Validator(), new ContentInformationType10Validator(), new ATMTransferResponse1Validator(), new ContentInformationType15Validator()) { }

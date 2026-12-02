@@ -51,6 +51,19 @@ public static class IsoValidationContextExtensions
     }
 
     /// <summary>
+    /// Applies <see cref="IsoValidationContext.UpdateContextForMessage"/> to the message being validated: the state it returns is the one the validation of this message (and of
+    /// everything below it) reads. The validator of every message calls it first, from <c>PreValidate</c>; a validator that an application writes for a message of its own calls it
+    /// the same way. It does nothing when the instance is not a message.
+    /// </summary>
+    /// <typeparam name="T">The type of the object being validated.</typeparam>
+    /// <param name="context">The context of the validation.</param>
+    public static void ApplyMessageContext<T>(this ValidationContext<T> context)
+    {
+        if (context.InstanceToValidate is IOuterRecord message)
+            context.SetIsoScope(iso => iso.UpdateContextForMessage(iso, message) ?? iso);
+    }
+
+    /// <summary>
     /// Validates <paramref name="child"/> with <paramref name="validator"/> as a child of the validation in progress, as a rule's own
     /// <c>SetValidator</c> does: the rules of the child read the same <see cref="IsoValidationContext"/> and see the same containers
     /// (<c>ParentContext</c>), and <b>the failures of the child become failures of the validation in progress</b>. A rule written by hand that validates

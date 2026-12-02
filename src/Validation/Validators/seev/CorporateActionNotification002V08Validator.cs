@@ -338,6 +338,13 @@ public partial class CorporateActionNotification002V08Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>CorporateActionNotification002V08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICorporateActionNotification002V08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CorporateActionNotification002V08Validator()
         : this(new Pagination1Validator(), new CorporateActionNotification6Validator(), new DocumentIdentification37Validator(), new DocumentIdentification17Validator(), new DocumentIdentification38Validator(), new CorporateActionEventReference4Validator(), new CorporateActionGeneralInformation134Validator(), new AccountIdentification36Choice_Validator(), new FinancialInstrumentAttributes94Validator(), new CorporateAction51Validator(), new CorporateActionOption150Validator(), new CorporateActionNarrative41Validator(), new PartyIdentification104Choice_Validator(), new SupplementaryData1Validator()) { }

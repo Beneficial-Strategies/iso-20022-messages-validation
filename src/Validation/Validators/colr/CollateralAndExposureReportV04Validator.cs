@@ -42,6 +42,13 @@ public partial class CollateralAndExposureReportV04Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>CollateralAndExposureReportV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICollateralAndExposureReportV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CollateralAndExposureReportV04Validator()
         : this(new ReportParameters6Validator(), new Pagination1Validator(), new Obligation6Validator(), new Agreement4Validator(), new Collateral43Validator(), new SupplementaryData1Validator()) { }

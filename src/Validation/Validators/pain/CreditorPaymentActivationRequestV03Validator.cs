@@ -33,6 +33,13 @@ public partial class CreditorPaymentActivationRequestV03Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>CreditorPaymentActivationRequestV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICreditorPaymentActivationRequestV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CreditorPaymentActivationRequestV03Validator()
         : this(new GroupHeader45Validator(), new PaymentInstruction11Validator(), new SupplementaryData1Validator()) { }

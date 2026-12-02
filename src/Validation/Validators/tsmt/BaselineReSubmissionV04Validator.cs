@@ -47,6 +47,13 @@ public partial class BaselineReSubmissionV04Validator : AbstractValidator<IBasel
     /// <summary>The rules of the specification that are written by hand, in <c>BaselineReSubmissionV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBaselineReSubmissionV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BaselineReSubmissionV04Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new Baseline4Validator(), new ContactIdentification1Validator(), new BankContactPerson1Choice_Validator(), new ContactIdentification3Validator()) { }

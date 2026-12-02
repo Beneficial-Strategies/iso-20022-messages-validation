@@ -29,6 +29,13 @@ public partial class FileActionResponseV01Validator : AbstractValidator<IFileAct
     /// <summary>The rules of the specification that are written by hand, in <c>FileActionResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFileActionResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FileActionResponseV01Validator()
         : this(new Header39Validator(), new FileActionResponse1Validator(), new ContentInformationType20Validator()) { }

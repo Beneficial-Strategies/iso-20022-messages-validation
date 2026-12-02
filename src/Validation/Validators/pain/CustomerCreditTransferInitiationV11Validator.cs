@@ -46,6 +46,13 @@ public partial class CustomerCreditTransferInitiationV11Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>CustomerCreditTransferInitiationV11Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICustomerCreditTransferInitiationV11> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CustomerCreditTransferInitiationV11Validator()
         : this(new GroupHeader95Validator(), new PaymentInstruction40Validator(), new SupplementaryData1Validator()) { }

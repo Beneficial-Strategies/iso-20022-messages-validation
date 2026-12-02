@@ -72,6 +72,13 @@ public partial class SecuritiesSettlementTransactionAllegementReport002V06Valida
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementTransactionAllegementReport002V06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementTransactionAllegementReport002V06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementTransactionAllegementReport002V06Validator()
         : this(new PaginationValidator(), new Statement53Validator(), new PartyIdentification119Validator(), new SecuritiesAccount27Validator(), new SecuritiesTradeDetails69Validator()) { }

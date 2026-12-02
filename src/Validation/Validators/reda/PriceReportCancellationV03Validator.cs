@@ -38,6 +38,13 @@ public partial class PriceReportCancellationV03Validator : AbstractValidator<IPr
     /// <summary>The rules of the specification that are written by hand, in <c>PriceReportCancellationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPriceReportCancellationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PriceReportCancellationV03Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference3Validator(), new PaginationValidator(), new PriceReport2Validator()) { }

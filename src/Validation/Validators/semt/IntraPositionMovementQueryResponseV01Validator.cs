@@ -114,6 +114,13 @@ public partial class IntraPositionMovementQueryResponseV01Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>IntraPositionMovementQueryResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraPositionMovementQueryResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraPositionMovementQueryResponseV01Validator()
         : this(new Pagination1Validator(), new IntraPositionReport4Validator(), new IntraPositionMovements6Validator()) { }

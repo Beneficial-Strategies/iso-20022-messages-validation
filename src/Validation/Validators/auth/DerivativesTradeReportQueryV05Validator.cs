@@ -29,6 +29,13 @@ public partial class DerivativesTradeReportQueryV05Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>DerivativesTradeReportQueryV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDerivativesTradeReportQueryV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DerivativesTradeReportQueryV05Validator()
         : this(new PartyIdentification121Choice_Validator(), new TradeReportQuery18Choice_Validator(), new SupplementaryData1Validator()) { }

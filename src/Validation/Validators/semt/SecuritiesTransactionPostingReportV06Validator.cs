@@ -97,6 +97,13 @@ public partial class SecuritiesTransactionPostingReportV06Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesTransactionPostingReportV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesTransactionPostingReportV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesTransactionPostingReportV06Validator()
         : this(new PaginationValidator(), new Statement44Validator(), new PartyIdentification98Validator(), new SecuritiesAccount24Validator(), new FinancialInstrumentDetails20Validator(), new SubAccountIdentification44Validator()) { }

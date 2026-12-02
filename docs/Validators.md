@@ -103,6 +103,23 @@ when it is read. The record is not sealed, on purpose: derive from it for the st
 `docs/RegisteringValidators.md`), a caller can supply another for one call (`new ValidationContext<T>(x).UseIsoContext(iso)`), and a container can change
 it for what is below it. Without any of these the default applies: the coexistence rules are not checked.
 
+**What depends on the message.** The state for one message can be made from the message itself: the validator of every message starts by calling
+`IsoValidationContext.UpdateContextForMessage(state, message)` and uses the state it returns for that message. It is the place for whatever depends on who sent it and to whom: the
+agreements between the two (is the coexistence in force with this counterparty, which free-text values are reported), a window of settlement, the code values agreed, a function
+that looks something up. It may change anything, and it is the application's own: the package does not look at what it does.
+
+```C#
+services.ConfigureIsoValidationContext(iso => iso
+    .WithMessageUpdater((state, message) => agreements.For(Counterparty(message)).Apply(state))       // each one gets what the one before returned
+    .WithMessageUpdater((state, message) => message is IFIToFICustomerCreditTransferV08 ? state.WithCoexistence(false) : state));
+```
+
+* `WithMessageUpdater` **adds** to the updaters already set, in the order of the calls; a `null` result is "no change". The message is an `IOuterRecord`: cast it to the message type that
+  matters. Whatever the caller put in the state of the call (a derived record with the sender and receiver that the transport knows) is what the first updater receives.
+* It is **synchronous** (`PreValidate` cannot wait), so a lookup that waits holds the thread, also in `ValidateAsync`: keep what it reads cached, or resolve it before the call and
+  hand it over as the state of the call. It may run for several validations at the same time and must be safe for that. If it throws, the validation ends with that exception.
+* A validator that you write for a message of your own calls `context.ApplyMessageContext()` first, from `PreValidate`; the validators of components and choices do not call it.
+
 **How a rule reads it.** The state travels in FluentValidation's per-call context, so no validator takes a new parameter. A rule written by hand asks for
 it with `ctx.Iso()`:
 

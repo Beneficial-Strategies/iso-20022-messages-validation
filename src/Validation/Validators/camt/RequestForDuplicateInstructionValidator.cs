@@ -35,6 +35,13 @@ public partial class RequestForDuplicateInstructionValidator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>RequestForDuplicateInstructionValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRequestForDuplicateInstruction> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RequestForDuplicateInstructionValidator()
         : this(new CaseAssignmentValidator(), new CaseValidator()) { }

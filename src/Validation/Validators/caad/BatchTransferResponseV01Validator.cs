@@ -29,6 +29,13 @@ public partial class BatchTransferResponseV01Validator : AbstractValidator<IBatc
     /// <summary>The rules of the specification that are written by hand, in <c>BatchTransferResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBatchTransferResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BatchTransferResponseV01Validator()
         : this(new Header39Validator(), new BatchTransferResponse1Validator(), new ContentInformationType20Validator()) { }

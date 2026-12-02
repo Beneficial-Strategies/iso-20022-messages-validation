@@ -29,6 +29,13 @@ public partial class KeyExchangeInitiationV02Validator : AbstractValidator<IKeyE
     /// <summary>The rules of the specification that are written by hand, in <c>KeyExchangeInitiationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IKeyExchangeInitiationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public KeyExchangeInitiationV02Validator()
         : this(new Header44Validator(), new KeyExchangeInitiation1Validator(), new ContentInformationType20Validator()) { }

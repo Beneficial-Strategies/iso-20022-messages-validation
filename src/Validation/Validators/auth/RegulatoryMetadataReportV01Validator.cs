@@ -30,6 +30,13 @@ public partial class RegulatoryMetadataReportV01Validator : AbstractValidator<IR
     /// <summary>The rules of the specification that are written by hand, in <c>RegulatoryMetadataReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRegulatoryMetadataReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RegulatoryMetadataReportV01Validator()
         : this(new MetadataReport5Validator(), new SupplementaryData1Validator()) { }

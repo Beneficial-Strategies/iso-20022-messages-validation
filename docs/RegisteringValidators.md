@@ -96,6 +96,9 @@ services.AddIso20022MessageValidators(["pain.001.001.13"]);
 * To use a state of your own (a record derived from `IsoValidationContext`), register it yourself: `services.AddSingleton<IsoValidationContext>(new CompanyState())`. The last one
   registered is the one the container hands out, and it replaces what `ConfigureIsoValidationContext` made.
 * A caller can supply another state for one call, which wins over the registered one: `validator.Validate(new ValidationContext<T>(message).UseIsoContext(iso))`.
+* **What depends on the sender and the receiver** is set the same way, with `iso.WithMessageUpdater((state, message) => ...)`: it runs at the start of each message, can look the
+  agreements of this counterparty up (cache them: it is synchronous), and returns the state that message is validated with. Several can be added; they run in the order of the calls
+  (`docs/Validators.md`).
 * The message validators you name start from the registered state. The validators registered by `AddIso20022Validators()` (the components, on their own) do not:
   validate a component with the state of the call, or the default.
 

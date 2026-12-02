@@ -41,6 +41,13 @@ public partial class GetBusinessDayInformationV05Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>GetBusinessDayInformationV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IGetBusinessDayInformationV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public GetBusinessDayInformationV05Validator()
         : this(new MessageHeader9Validator(), new BusinessDayQuery2Validator(), new SupplementaryData1Validator()) { }

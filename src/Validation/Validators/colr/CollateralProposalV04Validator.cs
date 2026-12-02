@@ -36,6 +36,13 @@ public partial class CollateralProposalV04Validator : AbstractValidator<ICollate
     /// <summary>The rules of the specification that are written by hand, in <c>CollateralProposalV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICollateralProposalV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CollateralProposalV04Validator()
         : this(new Obligation4Validator(), new Agreement4Validator(), new Proposal4Validator(), new SupplementaryData1Validator()) { }

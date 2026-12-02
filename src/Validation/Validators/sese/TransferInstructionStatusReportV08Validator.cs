@@ -73,6 +73,13 @@ public partial class TransferInstructionStatusReportV08Validator : AbstractValid
     /// <summary>The rules of the specification that are written by hand, in <c>TransferInstructionStatusReportV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITransferInstructionStatusReportV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TransferInstructionStatusReportV08Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference10Validator(), new References64Choice_Validator(), new TransferStatusAndReason7Validator(), new MarketPracticeVersion1Validator(), new Extension1Validator()) { }

@@ -102,6 +102,13 @@ public partial class AccountHoldingInformationV03Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>AccountHoldingInformationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountHoldingInformationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountHoldingInformationV03Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference3Validator(), new IndividualPerson8Validator(), new Organisation4Validator(), new Account5Validator(), new Account6Validator(), new PartyIdentification2Choice_Validator(), new ISATransfer6Validator(), new Extension1Validator()) { }

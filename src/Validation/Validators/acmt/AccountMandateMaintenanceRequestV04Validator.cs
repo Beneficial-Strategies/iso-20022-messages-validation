@@ -53,6 +53,13 @@ public partial class AccountMandateMaintenanceRequestV04Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>AccountMandateMaintenanceRequestV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountMandateMaintenanceRequestV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountMandateMaintenanceRequestV04Validator()
         : this(new References4Validator(), new OrganisationIdentification39Validator(), new AccountContract2Validator(), new ContractDocument1Validator(), new AccountForAction1Validator(), new BranchAndFinancialInstitutionIdentification8Validator(), new Organisation44Validator(), new OperationMandate6Validator(), new Group5Validator(), new AdditionalInformation5Validator(), new PartyAndSignature4Validator(), new SupplementaryData1Validator()) { }

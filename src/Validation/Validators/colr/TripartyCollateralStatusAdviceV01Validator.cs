@@ -95,6 +95,13 @@ public partial class TripartyCollateralStatusAdviceV01Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>TripartyCollateralStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITripartyCollateralStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TripartyCollateralStatusAdviceV01Validator()
         : this(new TransactionIdentifications46Validator(), new Pagination1Validator(), new AllocationStatus1Choice_Validator(), new SettlementStatus27Choice_Validator(), new CollateralStatus3Choice_Validator(), new CollateralParameters13Validator(), new CollateralParties8Validator(), new DealTransactionDetails7Validator(), new CollateralDate2Validator(), new SecuritiesMovement8Validator(), new CashMovement7Validator(), new SupplementaryData1Validator()) { }

@@ -28,6 +28,13 @@ public partial class StaticDataReportV01Validator : AbstractValidator<IStaticDat
     /// <summary>The rules of the specification that are written by hand, in <c>StaticDataReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IStaticDataReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StaticDataReportV01Validator()
         : this(new MessageIdentificationValidator(), new RequestDetails5Validator()) { }

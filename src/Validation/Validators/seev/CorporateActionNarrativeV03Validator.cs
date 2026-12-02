@@ -63,6 +63,13 @@ public partial class CorporateActionNarrativeV03Validator : AbstractValidator<IC
     /// <summary>The rules of the specification that are written by hand, in <c>CorporateActionNarrativeV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICorporateActionNarrativeV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CorporateActionNarrativeV03Validator()
         : this(new AccountIdentification14Choice_Validator(), new SecurityIdentification14Validator(), new CorporateActionGeneralInformation40Validator(), new UpdatedAdditionalInformation2Validator(), new SupplementaryData1Validator()) { }

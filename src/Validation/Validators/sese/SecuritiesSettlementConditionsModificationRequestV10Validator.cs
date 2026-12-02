@@ -90,6 +90,13 @@ public partial class SecuritiesSettlementConditionsModificationRequestV10Validat
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementConditionsModificationRequestV10Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementConditionsModificationRequestV10> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementConditionsModificationRequestV10Validator()
         : this(new PartyIdentification144Validator(), new SecuritiesAccount19Validator(), new BlockChainAddressWallet3Validator(), new RequestDetails31Validator(), new AdditionalInformation26Validator(), new SupplementaryData1Validator()) { }

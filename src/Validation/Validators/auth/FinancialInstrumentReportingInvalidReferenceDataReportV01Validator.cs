@@ -29,6 +29,13 @@ public partial class FinancialInstrumentReportingInvalidReferenceDataReportV01Va
     /// <summary>The rules of the specification that are written by hand, in <c>FinancialInstrumentReportingInvalidReferenceDataReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFinancialInstrumentReportingInvalidReferenceDataReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInstrumentReportingInvalidReferenceDataReportV01Validator()
         : this(new Period4Choice_Validator(), new SecuritiesInvalidReferenceDataReport3Validator(), new SupplementaryData1Validator()) { }

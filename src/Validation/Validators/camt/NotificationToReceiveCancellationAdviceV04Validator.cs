@@ -32,6 +32,13 @@ public partial class NotificationToReceiveCancellationAdviceV04Validator : Abstr
     /// <summary>The rules of the specification that are written by hand, in <c>NotificationToReceiveCancellationAdviceV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<INotificationToReceiveCancellationAdviceV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public NotificationToReceiveCancellationAdviceV04Validator()
         : this(new GroupHeader59Validator(), new OriginalNotification8Validator(), new SupplementaryData1Validator()) { }

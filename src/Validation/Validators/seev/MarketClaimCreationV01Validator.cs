@@ -45,6 +45,13 @@ public partial class MarketClaimCreationV01Validator : AbstractValidator<IMarket
     /// <summary>The rules of the specification that are written by hand, in <c>MarketClaimCreationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMarketClaimCreationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MarketClaimCreationV01Validator()
         : this(new References25Validator(), new CorporateActionGeneralInformation157Validator(), new RelatedSettlementInstruction1Validator(), new AccountIdentification46Validator(), new CorporateAction59Validator(), new CorporateActionOption185Validator(), new SettlementParties75Validator(), new SupplementaryData1Validator()) { }

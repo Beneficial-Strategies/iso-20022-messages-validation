@@ -34,6 +34,13 @@ public partial class AccountSwitchRequestRedirectionV02Validator : AbstractValid
     /// <summary>The rules of the specification that are written by hand, in <c>AccountSwitchRequestRedirectionV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountSwitchRequestRedirectionV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountSwitchRequestRedirectionV02Validator()
         : this(new MessageIdentification1Validator(), new AccountSwitchDetails1Validator(), new CashAccount39Validator(), new SupplementaryData1Validator()) { }

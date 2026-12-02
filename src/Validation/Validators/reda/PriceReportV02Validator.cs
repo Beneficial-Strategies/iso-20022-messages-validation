@@ -38,6 +38,13 @@ public partial class PriceReportV02Validator : AbstractValidator<IPriceReportV02
     /// <summary>The rules of the specification that are written by hand, in <c>PriceReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPriceReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PriceReportV02Validator()
         : this(new AdditionalReference3Validator(), new PriceValuation2Validator(), new Extension1Validator()) { }

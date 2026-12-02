@@ -70,6 +70,13 @@ public partial class FraudReportingInitiationV03Validator : AbstractValidator<IF
     /// <summary>The rules of the specification that are written by hand, in <c>FraudReportingInitiationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFraudReportingInitiationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FraudReportingInitiationV03Validator()
         : this(new Header71Validator(), new ReportedFraud4Validator(), new PartyIdentification286Validator(), new CardData15Validator(), new FraudulentTransactionData3Validator(), new ProgrammeMode5Validator(), new CardNotReceivedDetails3Validator(), new CardholderName3Validator(), new AdditionalInformation22Validator(), new LocalData16Validator(), new Token2Validator(), new Cardholder22Validator(), new Jurisdiction2Validator(), new SettlementService6Validator(), new AdditionalFee3Validator(), new Reconciliation4Validator(), new AdditionalData2Validator(), new ProtectedData2Validator(), new SupplementaryData1Validator(), new ContentInformationType41Validator()) { }

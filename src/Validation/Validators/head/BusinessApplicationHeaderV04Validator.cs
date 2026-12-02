@@ -57,6 +57,13 @@ public partial class BusinessApplicationHeaderV04Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>BusinessApplicationHeaderV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBusinessApplicationHeaderV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BusinessApplicationHeaderV04Validator()
         : this(new Party51Choice_Validator(), new ImplementationSpecification1Validator(), new BusinessApplicationHeader8Validator(), new UnicodeChartsCodeValidator(), new BusinessMessagePriorityCodeValidator()) { }

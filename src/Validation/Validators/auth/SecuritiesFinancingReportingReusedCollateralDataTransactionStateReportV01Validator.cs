@@ -26,6 +26,13 @@ public partial class SecuritiesFinancingReportingReusedCollateralDataTransaction
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesFinancingReportingReusedCollateralDataTransactionStateReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesFinancingReportingReusedCollateralDataTransactionStateReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesFinancingReportingReusedCollateralDataTransactionStateReportV01Validator()
         : this(new TradeData12Choice_Validator(), new SupplementaryData1Validator()) { }

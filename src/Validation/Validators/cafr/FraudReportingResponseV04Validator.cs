@@ -62,6 +62,13 @@ public partial class FraudReportingResponseV04Validator : AbstractValidator<IFra
     /// <summary>The rules of the specification that are written by hand, in <c>FraudReportingResponseV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFraudReportingResponseV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FraudReportingResponseV04Validator()
         : this(new Header72Validator(), new OriginatorData2Validator(), new AcquirerData1Validator(), new SenderData1Validator(), new CardData17Validator(), new ReceiverData1Validator(), new IssuerData1Validator(), new DestinationData1Validator(), new ProgrammeMode6Validator(), new Token5Validator(), new Cardholder23Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new AdditionalFee4Validator(), new Reconciliation5Validator(), new ProcessingResult30Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator(), new ISO8583ResponseCodeValidator()) { }

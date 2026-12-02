@@ -99,6 +99,13 @@ public partial class AccountOpeningInstructionV06Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>AccountOpeningInstructionV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountOpeningInstructionV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountOpeningInstructionV06Validator()
         : this(new MessageIdentification1Validator(), new InvestmentFundOrder4Validator(), new AdditionalReference6Validator(), new InvestmentAccountOpening2Validator(), new InvestmentAccount49Validator(), new AccountParties13Validator(), new Intermediary36Validator(), new ReferredAgent2Validator(), new NewIssueAllocation2Validator(), new InvestmentPlan12Validator(), new CashSettlement1Validator(), new DocumentToSend3Validator(), new AccountRestrictions1Validator(), new MarketPracticeVersion1Validator(), new Extension1Validator()) { }

@@ -31,6 +31,13 @@ public partial class SecuritiesAccountDeletionRequestV01Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesAccountDeletionRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesAccountDeletionRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesAccountDeletionRequestV01Validator()
         : this(new MessageHeader1Validator(), new SecuritiesAccount19Validator(), new SupplementaryData1Validator()) { }

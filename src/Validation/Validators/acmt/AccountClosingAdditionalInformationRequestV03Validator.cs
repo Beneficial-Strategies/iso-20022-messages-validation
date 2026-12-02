@@ -40,6 +40,13 @@ public partial class AccountClosingAdditionalInformationRequestV03Validator : Ab
     /// <summary>The rules of the specification that are written by hand, in <c>AccountClosingAdditionalInformationRequestV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountClosingAdditionalInformationRequestV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountClosingAdditionalInformationRequestV03Validator()
         : this(new References3Validator(), new OrganisationIdentification29Validator(), new AccountForAction1Validator(), new BranchAndFinancialInstitutionIdentification6Validator(), new PartyAndSignature3Validator(), new SupplementaryData1Validator()) { }

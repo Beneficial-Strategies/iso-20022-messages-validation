@@ -49,6 +49,13 @@ public partial class BuyInRegulatoryAdviceV02Validator : AbstractValidator<IBuyI
     /// <summary>The rules of the specification that are written by hand, in <c>BuyInRegulatoryAdviceV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBuyInRegulatoryAdviceV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BuyInRegulatoryAdviceV02Validator()
         : this(new PartyIdentification144Validator(), new SecuritiesAccount19Validator(), new BuyInAdviceDetails2Validator(), new SupplementaryData1Validator()) { }

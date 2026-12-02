@@ -177,6 +177,13 @@ public partial class FIToFICustomerCreditTransferV04Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>FIToFICustomerCreditTransferV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFIToFICustomerCreditTransferV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FIToFICustomerCreditTransferV04Validator()
         : this(new GroupHeader49Validator(), new CreditTransferTransaction7Validator(), new SupplementaryData1Validator()) { }

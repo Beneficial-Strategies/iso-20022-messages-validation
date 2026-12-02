@@ -82,6 +82,13 @@ public partial class FeeCollectionResponseV04Validator : AbstractValidator<IFeeC
     /// <summary>The rules of the specification that are written by hand, in <c>FeeCollectionResponseV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFeeCollectionResponseV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FeeCollectionResponseV04Validator()
         : this(new Header72Validator(), new TransactionCharacteristics7Validator(), new OriginatorData2Validator(), new AcquirerData1Validator(), new SenderData1Validator(), new CardData14Validator(), new ReceiverData1Validator(), new IssuerData1Validator(), new DestinationData1Validator(), new ProgrammeMode6Validator(), new TransactionIdentification58Validator(), new DateTime2Validator(), new AcceptorData2Validator(), new TransactorData1Validator(), new Context29Validator(), new TransactionAmounts5Validator(), new AdditionalAmounts5Validator(), new OriginalDataElements6Validator(), new FeeCollectionReference3Validator(), new Token5Validator(), new SpecialProgrammeQualification2Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new AdditionalFee4Validator(), new Reconciliation5Validator(), new ProcessingResult30Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator()) { }

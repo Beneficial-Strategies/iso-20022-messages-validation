@@ -155,6 +155,13 @@ public partial class SecuritiesSettlementTransactionGenerationNotificationV09Val
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementTransactionGenerationNotificationV09Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementTransactionGenerationNotificationV09> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementTransactionGenerationNotificationV09Validator()
         : this(new SettlementTypeAndIdentification19Validator(), new NumberCount1Choice_Validator(), new Linkages54Validator(), new SecuritiesTradeDetails93Validator(), new SecurityIdentification19Validator(), new FinancialInstrumentAttributes91Validator(), new QuantityAndAccount79Validator(), new SettlementDetails167Validator(), new SettlementParties76Validator(), new CashParties36Validator(), new AmountAndDirection94Validator(), new OtherAmounts39Validator(), new OtherParties33Validator(), new RegistrationParameters6Validator(), new GeneratedReason5Validator(), new StatusAndReason28Validator(), new SupplementaryData1Validator()) { }

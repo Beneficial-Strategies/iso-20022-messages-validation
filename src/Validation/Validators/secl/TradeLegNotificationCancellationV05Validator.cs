@@ -58,6 +58,13 @@ public partial class TradeLegNotificationCancellationV05Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>TradeLegNotificationCancellationV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITradeLegNotificationCancellationV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TradeLegNotificationCancellationV05Validator()
         : this(new PartyIdentification253Choice_Validator(), new SecuritiesAccount18Validator(), new SecuritiesAccount19Validator(), new PartyIdentificationAndAccount227Validator(), new Clearing8Validator(), new TradeLeg14Validator(), new Settlement2Validator(), new CancellationReason36Choice_Validator(), new SupplementaryData1Validator()) { }

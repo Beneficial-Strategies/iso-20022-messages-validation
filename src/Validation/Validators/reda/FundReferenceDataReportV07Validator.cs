@@ -38,6 +38,13 @@ public partial class FundReferenceDataReportV07Validator : AbstractValidator<IFu
     /// <summary>The rules of the specification that are written by hand, in <c>FundReferenceDataReportV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFundReferenceDataReportV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FundReferenceDataReportV07Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference10Validator(), new FundReferenceDataReport5Validator()) { }

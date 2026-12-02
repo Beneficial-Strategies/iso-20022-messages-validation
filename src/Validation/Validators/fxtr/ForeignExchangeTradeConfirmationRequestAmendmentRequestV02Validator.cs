@@ -42,6 +42,13 @@ public partial class ForeignExchangeTradeConfirmationRequestAmendmentRequestV02V
     /// <summary>The rules of the specification that are written by hand, in <c>ForeignExchangeTradeConfirmationRequestAmendmentRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IForeignExchangeTradeConfirmationRequestAmendmentRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ForeignExchangeTradeConfirmationRequestAmendmentRequestV02Validator()
         : this(new Header23Validator(), new MessageIdentification1Validator(), new TradePartyIdentification9Validator(), new Trade9Validator(), new Period12Validator(), new SupplementaryData1Validator()) { }

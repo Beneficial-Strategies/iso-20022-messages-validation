@@ -48,6 +48,13 @@ public partial class SpecialNotificationV01Validator : AbstractValidator<ISpecia
     /// <summary>The rules of the specification that are written by hand, in <c>SpecialNotificationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISpecialNotificationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SpecialNotificationV01Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new DocumentIdentification3Validator(), new TransactionStatus4Validator(), new DocumentIdentification5Validator(), new BICIdentification1Validator(), new Notification1Validator(), new PendingActivity2Validator()) { }

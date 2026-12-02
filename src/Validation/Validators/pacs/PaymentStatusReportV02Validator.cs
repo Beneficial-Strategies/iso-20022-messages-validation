@@ -234,6 +234,13 @@ public partial class PaymentStatusReportV02Validator : AbstractValidator<Benefic
     /// <summary>The rules of the specification that are written by hand, in <c>PaymentStatusReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<BeneficialStrategies.Iso20022.pacs.IPaymentStatusReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentStatusReportV02Validator()
         : this(new GroupHeader5Validator(), new OriginalGroupInformation1Validator(), new PaymentTransactionInformation1Validator()) { }

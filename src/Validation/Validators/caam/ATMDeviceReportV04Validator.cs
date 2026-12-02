@@ -33,6 +33,13 @@ public partial class ATMDeviceReportV04Validator : AbstractValidator<IATMDeviceR
     /// <summary>The rules of the specification that are written by hand, in <c>ATMDeviceReportV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IATMDeviceReportV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ATMDeviceReportV04Validator()
         : this(new Header31Validator(), new ContentInformationType10Validator(), new ATMDeviceReport4Validator(), new ContentInformationType13Validator()) { }

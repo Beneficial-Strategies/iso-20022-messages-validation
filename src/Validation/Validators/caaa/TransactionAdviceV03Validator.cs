@@ -29,6 +29,13 @@ public partial class TransactionAdviceV03Validator : AbstractValidator<ITransact
     /// <summary>The rules of the specification that are written by hand, in <c>TransactionAdviceV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITransactionAdviceV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TransactionAdviceV03Validator()
         : this(new Header59Validator(), new AcceptorCompletionAdvice11Validator(), new ContentInformationType31Validator()) { }

@@ -54,6 +54,13 @@ public partial class TripartyCollateralAllegementNotificationV01Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>TripartyCollateralAllegementNotificationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITripartyCollateralAllegementNotificationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TripartyCollateralAllegementNotificationV01Validator()
         : this(new TransactionIdentifications44Validator(), new Pagination1Validator(), new CollateralParameters11Validator(), new CollateralParties8Validator(), new DealTransactionDetails6Validator(), new CollateralDate2Validator(), new SecuritiesMovement7Validator(), new CashMovement5Validator(), new SupplementaryData1Validator()) { }

@@ -29,6 +29,13 @@ public partial class AcquirerAuthorisationInitiationValidator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>AcquirerAuthorisationInitiationValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcquirerAuthorisationInitiation> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcquirerAuthorisationInitiationValidator()
         : this(new Header17Validator(), new AcquirerAuthorisationInitiation1Validator(), new ContentInformationType15Validator()) { }

@@ -48,6 +48,13 @@ public partial class MarginReportV02Validator : AbstractValidator<IMarginReportV
     /// <summary>The rules of the specification that are written by hand, in <c>MarginReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMarginReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MarginReportV02Validator()
         : this(new ReportParameters3Validator(), new PaginationValidator(), new PartyIdentification35Choice_Validator(), new MarginCalculation1Validator(), new MarginReport2Validator(), new SupplementaryData1Validator()) { }

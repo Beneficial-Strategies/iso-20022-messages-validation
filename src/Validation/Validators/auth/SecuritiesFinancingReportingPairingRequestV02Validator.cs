@@ -26,6 +26,13 @@ public partial class SecuritiesFinancingReportingPairingRequestV02Validator : Ab
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesFinancingReportingPairingRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesFinancingReportingPairingRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesFinancingReportingPairingRequestV02Validator()
         : this(new TradeTransactionIdentification15Validator(), new SupplementaryData1Validator()) { }

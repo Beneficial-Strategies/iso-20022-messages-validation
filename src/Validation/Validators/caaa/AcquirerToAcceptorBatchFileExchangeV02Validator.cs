@@ -31,6 +31,13 @@ public partial class AcquirerToAcceptorBatchFileExchangeV02Validator : AbstractV
     /// <summary>The rules of the specification that are written by hand, in <c>AcquirerToAcceptorBatchFileExchangeV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcquirerToAcceptorBatchFileExchangeV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcquirerToAcceptorBatchFileExchangeV02Validator()
         : this(new Header56Validator(), new AcquirerToAcceptorFileBody2Validator(), new ResponseType11Validator(), new ContentInformationType38Validator()) { }

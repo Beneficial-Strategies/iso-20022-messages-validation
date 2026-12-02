@@ -40,6 +40,13 @@ public partial class SubscriptionOrderCancellationRequestV04Validator : Abstract
     /// <summary>The rules of the specification that are written by hand, in <c>SubscriptionOrderCancellationRequestV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISubscriptionOrderCancellationRequestV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SubscriptionOrderCancellationRequestV04Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference9Validator(), new AdditionalReference8Validator(), new InvestmentFundOrder9Validator(), new CopyInformation4Validator()) { }

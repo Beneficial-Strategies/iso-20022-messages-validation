@@ -49,6 +49,13 @@ public partial class StatusChangeRequestNotificationV03Validator : AbstractValid
     /// <summary>The rules of the specification that are written by hand, in <c>StatusChangeRequestNotificationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IStatusChangeRequestNotificationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StatusChangeRequestNotificationV03Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new DocumentIdentification3Validator(), new TransactionStatus4Validator(), new DocumentIdentification5Validator(), new TransactionStatus3Validator(), new Reason2Validator(), new BICIdentification1Validator(), new PendingActivity2Validator()) { }

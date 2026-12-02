@@ -42,6 +42,13 @@ public partial class CancelCaseAssignmentV04Validator : AbstractValidator<ICance
     /// <summary>The rules of the specification that are written by hand, in <c>CancelCaseAssignmentV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICancelCaseAssignmentV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CancelCaseAssignmentV04Validator()
         : this(new CaseAssignment5Validator(), new Case5Validator(), new SupplementaryData1Validator()) { }

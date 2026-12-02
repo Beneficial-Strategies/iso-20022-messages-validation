@@ -64,6 +64,13 @@ public partial class SecuritiesTradeConfirmationStatusAdviceV01Validator : Abstr
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesTradeConfirmationStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesTradeConfirmationStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesTradeConfirmationStatusAdviceV01Validator()
         : this(new TransactiontIdentification4Validator(), new Linkages18Validator(), new AffirmationStatus6Choice_Validator(), new ProcessingStatus17Choice_Validator(), new MatchingStatus9Choice_Validator(), new ReplacementProcessingStatus7Choice_Validator(), new CancellationProcessingStatus6Choice_Validator(), new Order16Validator(), new ConfirmationParties4Validator(), new SettlementParties23Validator(), new SupplementaryData1Validator()) { }

@@ -50,6 +50,13 @@ public partial class BatchTransferInitiationV04Validator : AbstractValidator<IBa
     /// <summary>The rules of the specification that are written by hand, in <c>BatchTransferInitiationV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBatchTransferInitiationV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BatchTransferInitiationV04Validator()
         : this(new Header72Validator(), new OriginatorData2Validator(), new DestinationData1Validator(), new ProgrammeMode6Validator(), new ClearingBatchData4Validator(), new ClearingControlTotals3Validator(), new Record4Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new Reconciliation5Validator(), new ProcessingResult32Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator(), new ISO8583ResponseCodeValidator()) { }

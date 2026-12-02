@@ -41,6 +41,13 @@ public partial class SecuritiesSettlementTransactionAuditTrailReport002V04Valida
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementTransactionAuditTrailReport002V04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementTransactionAuditTrailReport002V04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementTransactionAuditTrailReport002V04Validator()
         : this(new Pagination1Validator(), new Identification16Validator(), new TransactionIdentifications34Validator(), new SecuritiesAccount37Validator(), new PartyIdentification156Validator(), new StatusTrail9Validator()) { }

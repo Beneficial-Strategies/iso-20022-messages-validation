@@ -42,6 +42,13 @@ public partial class MeetingInstructionCancellationRequestV02Validator : Abstrac
     /// <summary>The rules of the specification that are written by hand, in <c>MeetingInstructionCancellationRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMeetingInstructionCancellationRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MeetingInstructionCancellationRequestV02Validator()
         : this(new MessageIdentification1Validator(), new MessageIdentificationValidator(), new MeetingReference3Validator(), new PartyIdentification9Choice_Validator(), new SecurityIdentification3Validator(), new SafekeepingAccount3Validator()) { }

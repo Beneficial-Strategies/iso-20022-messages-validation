@@ -29,6 +29,13 @@ public partial class OrderBookReportV01Validator : AbstractValidator<IOrderBookR
     /// <summary>The rules of the specification that are written by hand, in <c>OrderBookReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IOrderBookReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public OrderBookReportV01Validator()
         : this(new SecuritiesMarketReportHeader3Validator(), new OrderReport2Choice_Validator(), new SupplementaryData1Validator()) { }

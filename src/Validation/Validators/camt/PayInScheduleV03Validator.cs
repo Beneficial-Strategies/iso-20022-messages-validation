@@ -35,6 +35,13 @@ public partial class PayInScheduleV03Validator : AbstractValidator<IPayInSchedul
     /// <summary>The rules of the specification that are written by hand, in <c>PayInScheduleV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPayInScheduleV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PayInScheduleV03Validator()
         : this(new PartyIdentification73Choice_Validator(), new ReportData4Validator(), new BalanceStatus2Validator(), new PayInScheduleItems1Validator(), new PayInFactors1Validator(), new SupplementaryData1Validator()) { }

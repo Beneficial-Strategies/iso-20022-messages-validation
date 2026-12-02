@@ -110,6 +110,13 @@ public partial class SecuritiesTransactionCancellationRequestV08Validator : Abst
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesTransactionCancellationRequestV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesTransactionCancellationRequestV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesTransactionCancellationRequestV08Validator()
         : this(new References45Choice_Validator(), new PartyIdentification144Validator(), new SecuritiesAccount19Validator(), new BlockChainAddressWallet3Validator(), new TransactionDetails172Validator(), new CancellationReason23Validator(), new FXCancellation3Choice_Validator(), new SupplementaryData1Validator()) { }

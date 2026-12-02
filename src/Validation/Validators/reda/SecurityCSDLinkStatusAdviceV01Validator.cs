@@ -40,6 +40,13 @@ public partial class SecurityCSDLinkStatusAdviceV01Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>SecurityCSDLinkStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecurityCSDLinkStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecurityCSDLinkStatusAdviceV01Validator()
         : this(new MessageHeader12Validator(), new CSDLinkStatus1Validator(), new SecurityCSDLink9Validator(), new SupplementaryData1Validator()) { }

@@ -29,6 +29,13 @@ public partial class SaleToPOIAdministrativeRequestV04Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>SaleToPOIAdministrativeRequestV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISaleToPOIAdministrativeRequestV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SaleToPOIAdministrativeRequestV04Validator()
         : this(new Header41Validator(), new AdministrativeRequest5Validator(), new ContentInformationType29Validator()) { }

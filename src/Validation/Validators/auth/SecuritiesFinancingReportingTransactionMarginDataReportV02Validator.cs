@@ -26,6 +26,13 @@ public partial class SecuritiesFinancingReportingTransactionMarginDataReportV02V
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesFinancingReportingTransactionMarginDataReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesFinancingReportingTransactionMarginDataReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesFinancingReportingTransactionMarginDataReportV02Validator()
         : this(new TradeData39Choice_Validator(), new SupplementaryData1Validator()) { }

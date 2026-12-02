@@ -50,6 +50,13 @@ public partial class SecuritiesSettlementTransactionModificationRequestStatusAdv
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementTransactionModificationRequestStatusAdviceV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementTransactionModificationRequestStatusAdviceV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementTransactionModificationRequestStatusAdviceV03Validator()
         : this(new Identification1Validator(), new PartyIdentification36Choice_Validator(), new SecuritiesAccount13Validator(), new TransactionIdentifications25Validator(), new ModificationProcessingStatus4Choice_Validator(), new TransactionDetails45Validator(), new SupplementaryData1Validator()) { }

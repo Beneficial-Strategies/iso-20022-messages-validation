@@ -31,6 +31,13 @@ public partial class ActivityReportSetUpRequestV02Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>ActivityReportSetUpRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IActivityReportSetUpRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ActivityReportSetUpRequestV02Validator()
         : this(new MessageIdentification1Validator(), new UTCOffset1Validator()) { }

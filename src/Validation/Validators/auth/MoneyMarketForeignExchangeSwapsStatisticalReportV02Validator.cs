@@ -29,6 +29,13 @@ public partial class MoneyMarketForeignExchangeSwapsStatisticalReportV02Validato
     /// <summary>The rules of the specification that are written by hand, in <c>MoneyMarketForeignExchangeSwapsStatisticalReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMoneyMarketForeignExchangeSwapsStatisticalReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MoneyMarketForeignExchangeSwapsStatisticalReportV02Validator()
         : this(new MoneyMarketReportHeader1Validator(), new ForeignExchangeSwap3Choice_Validator(), new SupplementaryData1Validator()) { }

@@ -30,6 +30,13 @@ public partial class LimitUtilisationJournalReportV01Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>LimitUtilisationJournalReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ILimitUtilisationJournalReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public LimitUtilisationJournalReportV01Validator()
         : this(new MessageHeader12Validator(), new Pagination1Validator(), new LimitJournalReportOrError7Choice_Validator(), new SupplementaryData1Validator()) { }

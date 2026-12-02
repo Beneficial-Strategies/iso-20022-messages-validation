@@ -29,6 +29,13 @@ public partial class StatusReportV08Validator : AbstractValidator<IStatusReportV
     /// <summary>The rules of the specification that are written by hand, in <c>StatusReportV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IStatusReportV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public StatusReportV08Validator()
         : this(new Header27Validator(), new StatusReport8Validator(), new ContentInformationType18Validator()) { }

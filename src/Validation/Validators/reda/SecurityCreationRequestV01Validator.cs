@@ -38,6 +38,13 @@ public partial class SecurityCreationRequestV01Validator : AbstractValidator<ISe
     /// <summary>The rules of the specification that are written by hand, in <c>SecurityCreationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecurityCreationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecurityCreationRequestV01Validator()
         : this(new MessageHeader1Validator(), new SecurityAttributes10Validator(), new SupplementaryData1Validator()) { }

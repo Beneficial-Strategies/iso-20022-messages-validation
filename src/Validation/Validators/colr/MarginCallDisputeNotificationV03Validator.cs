@@ -34,6 +34,13 @@ public partial class MarginCallDisputeNotificationV03Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>MarginCallDisputeNotificationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMarginCallDisputeNotificationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MarginCallDisputeNotificationV03Validator()
         : this(new Obligation3Validator(), new DisputeNotification1Choice_Validator(), new SupplementaryData1Validator()) { }

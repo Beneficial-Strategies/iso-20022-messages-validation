@@ -48,6 +48,13 @@ public partial class ReturnAccountV08Validator : AbstractValidator<IReturnAccoun
     /// <summary>The rules of the specification that are written by hand, in <c>ReturnAccountV08Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReturnAccountV08> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReturnAccountV08Validator()
         : this(new MessageHeader7Validator(), new AccountOrOperationalError4Choice_Validator(), new SupplementaryData1Validator()) { }

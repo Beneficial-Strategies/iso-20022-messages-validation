@@ -72,6 +72,13 @@ public partial class MeetingNotificationV05Validator : AbstractValidator<IMeetin
     /// <summary>The rules of the specification that are written by hand, in <c>MeetingNotificationV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMeetingNotificationV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MeetingNotificationV05Validator()
         : this(new AmendInformation1Validator(), new NotificationStatus2Validator(), new MeetingNotice4Validator(), new Meeting4Validator(), new IssuerInformation2Validator(), new IssuerAgent2Validator(), new SecurityPosition8Validator(), new Resolution3Validator(), new VoteParameters4Validator(), new EntitlementAssessment3Validator(), new PowerOfAttorneyRequirements3Validator(), new CorporateEventNarrative2Validator(), new SupplementaryData1Validator()) { }

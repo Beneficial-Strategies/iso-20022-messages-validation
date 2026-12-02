@@ -39,6 +39,13 @@ public partial class MandateAcceptanceReportV04Validator : AbstractValidator<IMa
     /// <summary>The rules of the specification that are written by hand, in <c>MandateAcceptanceReportV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMandateAcceptanceReportV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MandateAcceptanceReportV04Validator()
         : this(new GroupHeader47Validator(), new MandateAcceptance4Validator(), new SupplementaryData1Validator()) { }

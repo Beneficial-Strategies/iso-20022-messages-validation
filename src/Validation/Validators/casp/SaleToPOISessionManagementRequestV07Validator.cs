@@ -29,6 +29,13 @@ public partial class SaleToPOISessionManagementRequestV07Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>SaleToPOISessionManagementRequestV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISaleToPOISessionManagementRequestV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SaleToPOISessionManagementRequestV07Validator()
         : this(new Header41Validator(), new SessionManagementRequest8Validator(), new ContentInformationType38Validator()) { }

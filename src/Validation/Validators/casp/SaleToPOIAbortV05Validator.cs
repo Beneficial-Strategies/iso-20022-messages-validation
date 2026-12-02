@@ -29,6 +29,13 @@ public partial class SaleToPOIAbortV05Validator : AbstractValidator<ISaleToPOIAb
     /// <summary>The rules of the specification that are written by hand, in <c>SaleToPOIAbortV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISaleToPOIAbortV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SaleToPOIAbortV05Validator()
         : this(new Header41Validator(), new SystemAbort6Validator(), new ContentInformationType33Validator()) { }

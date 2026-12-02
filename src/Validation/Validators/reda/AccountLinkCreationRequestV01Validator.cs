@@ -38,6 +38,13 @@ public partial class AccountLinkCreationRequestV01Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>AccountLinkCreationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountLinkCreationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountLinkCreationRequestV01Validator()
         : this(new MessageHeader1Validator(), new AccountLink7Validator(), new SupplementaryData1Validator()) { }

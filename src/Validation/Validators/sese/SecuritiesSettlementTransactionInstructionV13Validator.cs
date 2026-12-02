@@ -224,6 +224,13 @@ public partial class SecuritiesSettlementTransactionInstructionV13Validator : Ab
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementTransactionInstructionV13Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementTransactionInstructionV13> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementTransactionInstructionV13Validator()
         : this(new SettlementTypeAndAdditionalParameters23Validator(), new NumberCount2Choice_Validator(), new Linkages79Validator(), new SecuritiesTradeDetails149Validator(), new SecurityIdentification19Validator(), new FinancialInstrumentAttributes111Validator(), new QuantityAndAccount117Validator(), new SettlementDetails220Validator(), new StandingSettlementInstruction20Validator(), new SettlementParties126Validator(), new CashParties41Validator(), new AmountAndDirection94Validator(), new OtherAmounts45Validator(), new DigitalPaymentSettlement1Validator(), new OtherParties43Validator(), new RegistrationParameters6Validator(), new SupplementaryData1Validator()) { }

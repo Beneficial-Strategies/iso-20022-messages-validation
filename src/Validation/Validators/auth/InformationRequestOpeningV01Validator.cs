@@ -37,6 +37,13 @@ public partial class InformationRequestOpeningV01Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>InformationRequestOpeningV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInformationRequestOpeningV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InformationRequestOpeningV01Validator()
         : this(new LegalMandate1Validator(), new DueDate1Validator(), new DateOrDateTimePeriodChoice_Validator(), new SearchCriteria1Choice_Validator(), new SupplementaryData1Validator()) { }

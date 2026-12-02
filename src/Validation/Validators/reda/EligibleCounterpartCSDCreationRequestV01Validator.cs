@@ -31,6 +31,13 @@ public partial class EligibleCounterpartCSDCreationRequestV01Validator : Abstrac
     /// <summary>The rules of the specification that are written by hand, in <c>EligibleCounterpartCSDCreationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IEligibleCounterpartCSDCreationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public EligibleCounterpartCSDCreationRequestV01Validator()
         : this(new MessageHeader1Validator(), new EligibleCounterpart3Validator(), new SupplementaryData1Validator()) { }

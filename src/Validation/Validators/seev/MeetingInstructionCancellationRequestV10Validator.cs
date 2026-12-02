@@ -41,6 +41,13 @@ public partial class MeetingInstructionCancellationRequestV10Validator : Abstrac
     /// <summary>The rules of the specification that are written by hand, in <c>MeetingInstructionCancellationRequestV10Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMeetingInstructionCancellationRequestV10> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MeetingInstructionCancellationRequestV10Validator()
         : this(new MeetingReference10Validator(), new SecurityIdentification19Validator(), new CancelInstruction5Validator(), new SupplementaryData1Validator()) { }

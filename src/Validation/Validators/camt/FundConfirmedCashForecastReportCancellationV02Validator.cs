@@ -37,6 +37,13 @@ public partial class FundConfirmedCashForecastReportCancellationV02Validator : A
     /// <summary>The rules of the specification that are written by hand, in <c>FundConfirmedCashForecastReportCancellationV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFundConfirmedCashForecastReportCancellationV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FundConfirmedCashForecastReportCancellationV02Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference3Validator(), new PaginationValidator(), new FundConfirmedCashForecastReport2Validator()) { }

@@ -29,6 +29,13 @@ public partial class AcceptorCurrencyConversionAdviceV03Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>AcceptorCurrencyConversionAdviceV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcceptorCurrencyConversionAdviceV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcceptorCurrencyConversionAdviceV03Validator()
         : this(new Header36Validator(), new AcceptorCurrencyConversionAdvice3Validator(), new ContentInformationType16Validator()) { }

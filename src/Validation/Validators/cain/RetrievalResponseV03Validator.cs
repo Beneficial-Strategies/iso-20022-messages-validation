@@ -82,6 +82,13 @@ public partial class RetrievalResponseV03Validator : AbstractValidator<IRetrieva
     /// <summary>The rules of the specification that are written by hand, in <c>RetrievalResponseV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRetrievalResponseV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RetrievalResponseV03Validator()
         : this(new Header71Validator(), new TransactionCharacteristics3Validator(), new PartyIdentification286Validator(), new CardData13Validator(), new ProgrammeMode5Validator(), new TransactionIdentification54Validator(), new DateTime2Validator(), new PartyIdentification285Validator(), new Terminal8Validator(), new Context24Validator(), new PartyIdentification287Validator(), new Token2Validator(), new Wallet3Validator(), new SpecialProgrammeQualification2Validator(), new Jurisdiction2Validator(), new SettlementService6Validator(), new AdditionalFee3Validator(), new Reconciliation4Validator(), new DisputeData4Validator(), new RetrievalFulfilmentInstructions3Validator(), new ProcessingResult23Validator(), new AdditionalData2Validator(), new ProtectedData2Validator(), new SupplementaryData1Validator(), new ContentInformationType41Validator(), new ISO8583ResponseCodeValidator()) { }

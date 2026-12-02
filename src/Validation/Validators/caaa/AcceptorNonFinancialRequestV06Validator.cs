@@ -29,6 +29,13 @@ public partial class AcceptorNonFinancialRequestV06Validator : AbstractValidator
     /// <summary>The rules of the specification that are written by hand, in <c>AcceptorNonFinancialRequestV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcceptorNonFinancialRequestV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcceptorNonFinancialRequestV06Validator()
         : this(new Header70Validator(), new NonFinancialRequestComponent6Validator(), new ContentInformationType37Validator()) { }

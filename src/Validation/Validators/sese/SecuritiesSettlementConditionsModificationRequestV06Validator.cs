@@ -54,6 +54,13 @@ public partial class SecuritiesSettlementConditionsModificationRequestV06Validat
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementConditionsModificationRequestV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementConditionsModificationRequestV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementConditionsModificationRequestV06Validator()
         : this(new PartyIdentification98Validator(), new SecuritiesAccount19Validator(), new RequestDetails15Validator(), new AdditionalInformation11Validator(), new SupplementaryData1Validator()) { }

@@ -138,6 +138,13 @@ public partial class SecuritiesBalanceAccountingReportV03Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesBalanceAccountingReportV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesBalanceAccountingReportV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesBalanceAccountingReportV03Validator()
         : this(new DocumentIdentification11Validator(), new PaginationValidator(), new Statement20Validator(), new PartyIdentification13Choice_Validator(), new PartyIdentification10Choice_Validator(), new SecuritiesAccount11Validator(), new Intermediary2Validator(), new AggregateBalanceInformation8Validator(), new SubAccountIdentification10Validator(), new TotalValueInPageAndStatement2Validator()) { }

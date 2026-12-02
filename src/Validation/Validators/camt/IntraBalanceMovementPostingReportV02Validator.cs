@@ -71,6 +71,13 @@ public partial class IntraBalanceMovementPostingReportV02Validator : AbstractVal
     /// <summary>The rules of the specification that are written by hand, in <c>IntraBalanceMovementPostingReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraBalanceMovementPostingReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraBalanceMovementPostingReportV02Validator()
         : this(new DocumentIdentification51Validator(), new Pagination1Validator(), new IntraBalanceReport6Validator(), new CashAccount40Validator(), new SystemPartyIdentification8Validator(), new BranchAndFinancialInstitutionIdentification8Validator(), new IntraBalancePosting5Validator()) { }

@@ -77,6 +77,13 @@ public partial class SecuritiesSettlementTransactionAuditTrailReportV05Validator
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesSettlementTransactionAuditTrailReportV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesSettlementTransactionAuditTrailReportV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesSettlementTransactionAuditTrailReportV05Validator()
         : this(new Pagination1Validator(), new TransactionIdentifications29Validator(), new SecuritiesAccount22Validator(), new BlockChainAddressWallet3Validator(), new PartyIdentification144Validator(), new StatusTrail10Validator()) { }

@@ -46,6 +46,13 @@ public partial class IntraPositionMovementPostingReportV07Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>IntraPositionMovementPostingReportV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IIntraPositionMovementPostingReportV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public IntraPositionMovementPostingReportV07Validator()
         : this(new Pagination1Validator(), new Statement60Validator(), new PartyIdentification92Choice_Validator(), new SecuritiesAccount19Validator(), new FinancialInstrumentDetails29Validator()) { }

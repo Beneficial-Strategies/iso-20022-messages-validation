@@ -51,6 +51,13 @@ public partial class ResolutionOfInvestigationValidator : AbstractValidator<IRes
     /// <summary>The rules of the specification that are written by hand, in <c>ResolutionOfInvestigationValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IResolutionOfInvestigation> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ResolutionOfInvestigationValidator()
         : this(new CaseAssignmentValidator(), new CaseValidator(), new InvestigationStatusChoice_Validator(), new PaymentInstructionExtractValidator()) { }

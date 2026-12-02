@@ -26,6 +26,13 @@ public partial class UndertakingAmendmentResponseV01Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>UndertakingAmendmentResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IUndertakingAmendmentResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public UndertakingAmendmentResponseV01Validator()
         : this(new Amendment7Validator(), new PartyAndSignature2Validator()) { }

@@ -48,6 +48,13 @@ public partial class BaselineAmendmentRequestV03Validator : AbstractValidator<IB
     /// <summary>The rules of the specification that are written by hand, in <c>BaselineAmendmentRequestV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBaselineAmendmentRequestV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BaselineAmendmentRequestV03Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new Baseline3Validator(), new ContactIdentification1Validator(), new ContactIdentification3Validator()) { }

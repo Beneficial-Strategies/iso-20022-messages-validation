@@ -29,6 +29,13 @@ public partial class AcceptorTransactionLogReportRequestV05Validator : AbstractV
     /// <summary>The rules of the specification that are written by hand, in <c>AcceptorTransactionLogReportRequestV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcceptorTransactionLogReportRequestV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcceptorTransactionLogReportRequestV05Validator()
         : this(new Header70Validator(), new ReportRequest8Validator(), new ContentInformationType37Validator()) { }

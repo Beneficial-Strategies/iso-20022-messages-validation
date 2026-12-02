@@ -40,6 +40,13 @@ public partial class CollateralManagementCancellationRequestV05Validator : Abstr
     /// <summary>The rules of the specification that are written by hand, in <c>CollateralManagementCancellationRequestV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICollateralManagementCancellationRequestV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CollateralManagementCancellationRequestV05Validator()
         : this(new Reference3Choice_Validator(), new Obligation7Validator(), new CollateralCancellationReason1Validator(), new SupplementaryData1Validator()) { }

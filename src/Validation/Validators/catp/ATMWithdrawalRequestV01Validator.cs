@@ -30,6 +30,13 @@ public partial class ATMWithdrawalRequestV01Validator : AbstractValidator<IATMWi
     /// <summary>The rules of the specification that are written by hand, in <c>ATMWithdrawalRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IATMWithdrawalRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ATMWithdrawalRequestV01Validator()
         : this(new Header20Validator(), new ContentInformationType10Validator(), new ATMWithdrawalRequest1Validator(), new ContentInformationType15Validator()) { }

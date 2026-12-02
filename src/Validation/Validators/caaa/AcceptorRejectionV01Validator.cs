@@ -30,6 +30,13 @@ public partial class AcceptorRejectionV01Validator : AbstractValidator<IAcceptor
     /// <summary>The rules of the specification that are written by hand, in <c>AcceptorRejectionV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcceptorRejectionV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcceptorRejectionV01Validator()
         : this(new Header1Validator(), new AcceptorRejection1Validator()) { }

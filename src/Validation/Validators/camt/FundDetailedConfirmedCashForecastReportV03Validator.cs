@@ -44,6 +44,13 @@ public partial class FundDetailedConfirmedCashForecastReportV03Validator : Abstr
     /// <summary>The rules of the specification that are written by hand, in <c>FundDetailedConfirmedCashForecastReportV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFundDetailedConfirmedCashForecastReportV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FundDetailedConfirmedCashForecastReportV03Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference3Validator(), new PaginationValidator(), new FundCashForecast4Validator(), new NetCashForecast3Validator(), new Extension1Validator()) { }

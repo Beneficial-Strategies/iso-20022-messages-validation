@@ -36,6 +36,13 @@ public partial class CreateStandingOrderV03Validator : AbstractValidator<ICreate
     /// <summary>The rules of the specification that are written by hand, in <c>CreateStandingOrderV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICreateStandingOrderV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CreateStandingOrderV03Validator()
         : this(new MessageHeader1Validator(), new StandingOrderIdentification8Validator(), new StandingOrder10Validator(), new SupplementaryData1Validator()) { }

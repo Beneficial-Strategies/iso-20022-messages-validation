@@ -30,6 +30,13 @@ public partial class ATMWithdrawalCompletionAcknowledgementV01Validator : Abstra
     /// <summary>The rules of the specification that are written by hand, in <c>ATMWithdrawalCompletionAcknowledgementV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IATMWithdrawalCompletionAcknowledgementV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ATMWithdrawalCompletionAcknowledgementV01Validator()
         : this(new Header21Validator(), new ContentInformationType10Validator(), new ATMWithdrawalCompletionAcknowledgement1Validator(), new ContentInformationType15Validator()) { }

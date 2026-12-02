@@ -30,6 +30,13 @@ public partial class HostToATMRequestV01Validator : AbstractValidator<IHostToATM
     /// <summary>The rules of the specification that are written by hand, in <c>HostToATMRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IHostToATMRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public HostToATMRequestV01Validator()
         : this(new Header20Validator(), new ContentInformationType10Validator(), new HostToATMRequest1Validator(), new ContentInformationType15Validator()) { }

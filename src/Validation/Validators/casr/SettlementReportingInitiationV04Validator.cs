@@ -62,6 +62,13 @@ public partial class SettlementReportingInitiationV04Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>SettlementReportingInitiationV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISettlementReportingInitiationV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SettlementReportingInitiationV04Validator()
         : this(new Header72Validator(), new SettlementInstitutionData1Validator(), new OriginatorData2Validator(), new SenderData1Validator(), new ReceiverData1Validator(), new DestinationData1Validator(), new FinancialInstitutionData1Validator(), new ProgrammeMode6Validator(), new SettlementCategoryTotal3Validator(), new Amount17Validator(), new Jurisdiction2Validator(), new SettlementService7Validator(), new AdditionalFee4Validator(), new Reconciliation5Validator(), new EncryptedData2Validator(), new ContentInformationType41Validator(), new ISO8583MessageReasonCodeValidator()) { }

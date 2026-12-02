@@ -30,6 +30,13 @@ public partial class ATMReconciliationAcknowledgementV01Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>ATMReconciliationAcknowledgementV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IATMReconciliationAcknowledgementV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ATMReconciliationAcknowledgementV01Validator()
         : this(new Header21Validator(), new ContentInformationType10Validator(), new ATMReconciliationAcknowledgement1Validator(), new ContentInformationType15Validator()) { }

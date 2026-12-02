@@ -34,6 +34,13 @@ public partial class ShareholderIdentificationDisclosureResponseStatusAdviceV01V
     /// <summary>The rules of the specification that are written by hand, in <c>ShareholderIdentificationDisclosureResponseStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IShareholderIdentificationDisclosureResponseStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ShareholderIdentificationDisclosureResponseStatusAdviceV01Validator()
         : this(new DisclosureRequestIdentification1Validator(), new PartyIdentification215Validator(), new ResponseProcessingStatus1Choice_Validator(), new SupplementaryData1Validator()) { }

@@ -29,6 +29,13 @@ public partial class ChargeBackResponseV01Validator : AbstractValidator<IChargeB
     /// <summary>The rules of the specification that are written by hand, in <c>ChargeBackResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IChargeBackResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ChargeBackResponseV01Validator()
         : this(new Header40Validator(), new ChargeBackResponse1Validator(), new ContentInformationType20Validator()) { }

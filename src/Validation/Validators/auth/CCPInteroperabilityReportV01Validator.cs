@@ -26,6 +26,13 @@ public partial class CCPInteroperabilityReportV01Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>CCPInteroperabilityReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICCPInteroperabilityReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CCPInteroperabilityReportV01Validator()
         : this(new InteroperabilityCCP1Validator(), new SupplementaryData1Validator()) { }

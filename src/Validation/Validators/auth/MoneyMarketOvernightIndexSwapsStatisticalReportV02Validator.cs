@@ -29,6 +29,13 @@ public partial class MoneyMarketOvernightIndexSwapsStatisticalReportV02Validator
     /// <summary>The rules of the specification that are written by hand, in <c>MoneyMarketOvernightIndexSwapsStatisticalReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMoneyMarketOvernightIndexSwapsStatisticalReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MoneyMarketOvernightIndexSwapsStatisticalReportV02Validator()
         : this(new MoneyMarketReportHeader1Validator(), new OvernightIndexSwap4Choice_Validator(), new SupplementaryData1Validator()) { }

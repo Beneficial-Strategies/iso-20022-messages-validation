@@ -26,6 +26,13 @@ public partial class CCPMemberObligationsReportV01Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>CCPMemberObligationsReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICCPMemberObligationsReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CCPMemberObligationsReportV01Validator()
         : this(new SettlementAccount1Validator(), new SupplementaryData1Validator()) { }

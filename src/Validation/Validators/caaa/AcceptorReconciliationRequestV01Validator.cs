@@ -34,6 +34,13 @@ public partial class AcceptorReconciliationRequestV01Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>AcceptorReconciliationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcceptorReconciliationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcceptorReconciliationRequestV01Validator()
         : this(new Header1Validator(), new AcceptorReconciliationRequest1Validator(), new ContentInformationType3Validator()) { }

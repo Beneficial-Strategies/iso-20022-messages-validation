@@ -29,6 +29,13 @@ public partial class ReconciliationInitiationValidator : AbstractValidator<IReco
     /// <summary>The rules of the specification that are written by hand, in <c>ReconciliationInitiationValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IReconciliationInitiation> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ReconciliationInitiationValidator()
         : this(new Header17Validator(), new AcquirerReconciliationInitiation1Validator(), new ContentInformationType15Validator()) { }

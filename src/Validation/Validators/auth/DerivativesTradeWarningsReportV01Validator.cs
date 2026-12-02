@@ -26,6 +26,13 @@ public partial class DerivativesTradeWarningsReportV01Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>DerivativesTradeWarningsReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDerivativesTradeWarningsReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DerivativesTradeWarningsReportV01Validator()
         : this(new StatisticsPerCounterparty16Choice_Validator(), new SupplementaryData1Validator()) { }

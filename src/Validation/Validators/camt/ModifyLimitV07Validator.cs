@@ -40,6 +40,13 @@ public partial class ModifyLimitV07Validator : AbstractValidator<IModifyLimitV07
     /// <summary>The rules of the specification that are written by hand, in <c>ModifyLimitV07Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IModifyLimitV07> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ModifyLimitV07Validator()
         : this(new MessageHeader1Validator(), new LimitStructure3Validator(), new SupplementaryData1Validator()) { }

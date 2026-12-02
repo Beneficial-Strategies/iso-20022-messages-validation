@@ -60,6 +60,13 @@ public partial class RedemptionOrderV03Validator : AbstractValidator<IRedemption
     /// <summary>The rules of the specification that are written by hand, in <c>RedemptionOrderV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRedemptionOrderV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RedemptionOrderV03Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference3Validator(), new RedemptionMultipleOrder4Validator(), new Intermediary8Validator(), new CopyInformation2Validator(), new Extension1Validator()) { }

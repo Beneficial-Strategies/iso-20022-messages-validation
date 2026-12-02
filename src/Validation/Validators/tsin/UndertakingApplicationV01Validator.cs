@@ -27,6 +27,13 @@ public partial class UndertakingApplicationV01Validator : AbstractValidator<IUnd
     /// <summary>The rules of the specification that are written by hand, in <c>UndertakingApplicationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IUndertakingApplicationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public UndertakingApplicationV01Validator()
         : this(new Undertaking1Validator(), new PartyAndSignature2Validator()) { }

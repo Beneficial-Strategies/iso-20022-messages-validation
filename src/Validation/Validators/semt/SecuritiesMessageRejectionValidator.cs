@@ -34,6 +34,13 @@ public partial class SecuritiesMessageRejectionValidator : AbstractValidator<ISe
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesMessageRejectionValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesMessageRejection> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesMessageRejectionValidator()
         : this(new AdditionalReference2Validator(), new RejectionReason1Validator()) { }

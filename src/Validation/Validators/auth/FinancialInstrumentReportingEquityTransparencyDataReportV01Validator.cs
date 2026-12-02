@@ -29,6 +29,13 @@ public partial class FinancialInstrumentReportingEquityTransparencyDataReportV01
     /// <summary>The rules of the specification that are written by hand, in <c>FinancialInstrumentReportingEquityTransparencyDataReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IFinancialInstrumentReportingEquityTransparencyDataReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public FinancialInstrumentReportingEquityTransparencyDataReportV01Validator()
         : this(new SecuritiesMarketReportHeader1Validator(), new TransparencyDataReport11Validator(), new SupplementaryData1Validator()) { }

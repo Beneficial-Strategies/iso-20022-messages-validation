@@ -54,6 +54,13 @@ public partial class InvoiceFinancingRequestStatusV01Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>InvoiceFinancingRequestStatusV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInvoiceFinancingRequestStatusV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InvoiceFinancingRequestStatusV01Validator()
         : this(new MessageIdentification1Validator(), new OriginalRequestInformation1Validator(), new FinancingInformationAndStatus1Validator()) { }

@@ -42,6 +42,13 @@ public partial class AccountClosingAmendmentRequestV04Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>AccountClosingAmendmentRequestV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountClosingAmendmentRequestV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountClosingAmendmentRequestV04Validator()
         : this(new References4Validator(), new OrganisationIdentification39Validator(), new AccountForAction1Validator(), new BranchAndFinancialInstitutionIdentification8Validator(), new AccountContract4Validator(), new PartyAndSignature4Validator(), new SupplementaryData1Validator()) { }

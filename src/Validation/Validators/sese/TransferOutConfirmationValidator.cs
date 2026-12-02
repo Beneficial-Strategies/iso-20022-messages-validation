@@ -44,6 +44,13 @@ public partial class TransferOutConfirmationValidator : AbstractValidator<ITrans
     /// <summary>The rules of the specification that are written by hand, in <c>TransferOutConfirmationValidator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITransferOutConfirmation> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TransferOutConfirmationValidator()
         : this(new AdditionalReference2Validator(), new Transfer2Validator(), new FinancialInstrument3Validator(), new InvestmentAccount10Validator(), new ReceiveInformation2Validator(), new Extension1Validator()) { }

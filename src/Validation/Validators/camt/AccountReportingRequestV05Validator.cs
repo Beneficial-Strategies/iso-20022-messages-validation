@@ -30,6 +30,13 @@ public partial class AccountReportingRequestV05Validator : AbstractValidator<IAc
     /// <summary>The rules of the specification that are written by hand, in <c>AccountReportingRequestV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountReportingRequestV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountReportingRequestV05Validator()
         : this(new GroupHeader77Validator(), new ReportingRequest5Validator(), new SupplementaryData1Validator()) { }

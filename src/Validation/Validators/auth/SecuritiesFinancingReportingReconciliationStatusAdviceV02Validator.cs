@@ -26,6 +26,13 @@ public partial class SecuritiesFinancingReportingReconciliationStatusAdviceV02Va
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesFinancingReportingReconciliationStatusAdviceV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesFinancingReportingReconciliationStatusAdviceV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesFinancingReportingReconciliationStatusAdviceV02Validator()
         : this(new TradeData34Choice_Validator(), new SupplementaryData1Validator()) { }

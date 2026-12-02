@@ -33,6 +33,13 @@ public partial class RequestToPayCreditorEnrolmentStatusReportV02Validator : Abs
     /// <summary>The rules of the specification that are written by hand, in <c>RequestToPayCreditorEnrolmentStatusReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRequestToPayCreditorEnrolmentStatusReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RequestToPayCreditorEnrolmentStatusReportV02Validator()
         : this(new EnrolmentHeader3Validator(), new EnrolmentStatus3Validator(), new SupplementaryData1Validator()) { }

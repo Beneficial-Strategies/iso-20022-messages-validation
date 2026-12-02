@@ -49,6 +49,13 @@ public partial class AccountMandateMaintenanceAmendmentRequestV03Validator : Abs
     /// <summary>The rules of the specification that are written by hand, in <c>AccountMandateMaintenanceAmendmentRequestV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountMandateMaintenanceAmendmentRequestV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountMandateMaintenanceAmendmentRequestV03Validator()
         : this(new References4Validator(), new OrganisationIdentification29Validator(), new AccountContract2Validator(), new ContractDocument1Validator(), new AccountForAction1Validator(), new BranchAndFinancialInstitutionIdentification6Validator(), new OperationMandate5Validator(), new Group3Validator(), new PartyAndSignature3Validator(), new SupplementaryData1Validator()) { }

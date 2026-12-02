@@ -40,6 +40,13 @@ public partial class BuyerProtectionInstructionV01Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>BuyerProtectionInstructionV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBuyerProtectionInstructionV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BuyerProtectionInstructionV01Validator()
         : this(new CorporateActionGeneralInformation195Validator(), new RelatedSettlementInstruction3Validator(), new SecuritiesAccountIdentification1Choice_Validator(), new CorporateActionElection4Validator(), new SupplementaryData1Validator()) { }

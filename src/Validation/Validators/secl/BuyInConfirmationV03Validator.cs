@@ -35,6 +35,13 @@ public partial class BuyInConfirmationV03Validator : AbstractValidator<IBuyInCon
     /// <summary>The rules of the specification that are written by hand, in <c>BuyInConfirmationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBuyInConfirmationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BuyInConfirmationV03Validator()
         : this(new PartyIdentification35Choice_Validator(), new BuyIn2Validator(), new SettlementObligation7Validator(), new SupplementaryData1Validator()) { }

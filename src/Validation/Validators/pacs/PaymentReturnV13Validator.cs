@@ -258,6 +258,13 @@ public partial class PaymentReturnV13Validator : AbstractValidator<IPaymentRetur
     /// <summary>The rules of the specification that are written by hand, in <c>PaymentReturnV13Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPaymentReturnV13> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentReturnV13Validator()
         : this(new GroupHeader123Validator(), new OriginalGroupHeader19Validator(), new PaymentTransaction159Validator(), new SupplementaryData1Validator()) { }

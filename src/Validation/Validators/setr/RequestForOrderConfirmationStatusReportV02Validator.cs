@@ -45,6 +45,13 @@ public partial class RequestForOrderConfirmationStatusReportV02Validator : Abstr
     /// <summary>The rules of the specification that are written by hand, in <c>RequestForOrderConfirmationStatusReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IRequestForOrderConfirmationStatusReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public RequestForOrderConfirmationStatusReportV02Validator()
         : this(new MessageIdentification1Validator(), new MessageAndBusinessReference10Validator(), new Extension1Validator()) { }

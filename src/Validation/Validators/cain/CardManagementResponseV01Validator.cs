@@ -29,6 +29,13 @@ public partial class CardManagementResponseV01Validator : AbstractValidator<ICar
     /// <summary>The rules of the specification that are written by hand, in <c>CardManagementResponseV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICardManagementResponseV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CardManagementResponseV01Validator()
         : this(new Header39Validator(), new CardManagementResponse1Validator(), new ContentInformationType20Validator()) { }

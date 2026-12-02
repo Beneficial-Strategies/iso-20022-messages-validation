@@ -30,6 +30,13 @@ public partial class AcceptorDiagnosticRequestV04Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>AcceptorDiagnosticRequestV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcceptorDiagnosticRequestV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcceptorDiagnosticRequestV04Validator()
         : this(new Header10Validator(), new AcceptorDiagnosticRequest4Validator(), new ContentInformationType11Validator()) { }

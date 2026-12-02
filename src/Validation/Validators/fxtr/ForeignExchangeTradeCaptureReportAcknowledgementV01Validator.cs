@@ -32,6 +32,13 @@ public partial class ForeignExchangeTradeCaptureReportAcknowledgementV01Validato
     /// <summary>The rules of the specification that are written by hand, in <c>ForeignExchangeTradeCaptureReportAcknowledgementV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IForeignExchangeTradeCaptureReportAcknowledgementV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ForeignExchangeTradeCaptureReportAcknowledgementV01Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReferencesValidator(), new SupplementaryData1Validator()) { }

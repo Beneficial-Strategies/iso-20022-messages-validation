@@ -59,6 +59,13 @@ public partial class TransferInInstructionV04Validator : AbstractValidator<ITran
     /// <summary>The rules of the specification that are written by hand, in <c>TransferInInstructionV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ITransferInInstructionV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public TransferInInstructionV04Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference2Validator(), new Transfer21Validator(), new InvestmentAccount22Validator(), new DeliverInformation9Validator(), new CopyInformation2Validator(), new Extension1Validator()) { }

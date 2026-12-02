@@ -122,6 +122,13 @@ public partial class PaymentCancellationRequestV01Validator : AbstractValidator<
     /// <summary>The rules of the specification that are written by hand, in <c>PaymentCancellationRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<BeneficialStrategies.Iso20022.pain.IPaymentCancellationRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PaymentCancellationRequestV01Validator()
         : this(new GroupHeader7Validator(), new OriginalGroupInformation4Validator(), new PaymentTransactionInformation3Validator()) { }

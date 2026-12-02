@@ -33,6 +33,13 @@ public partial class InvoiceAssignmentStatusV01Validator : AbstractValidator<IIn
     /// <summary>The rules of the specification that are written by hand, in <c>InvoiceAssignmentStatusV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInvoiceAssignmentStatusV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InvoiceAssignmentStatusV01Validator()
         : this(new BusinessLetter1Validator(), new FinancingItemList1Validator(), new EncapsulatedBusinessMessage1Validator()) { }

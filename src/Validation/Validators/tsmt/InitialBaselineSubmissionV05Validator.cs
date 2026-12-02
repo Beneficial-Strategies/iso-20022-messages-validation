@@ -48,6 +48,13 @@ public partial class InitialBaselineSubmissionV05Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>InitialBaselineSubmissionV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IInitialBaselineSubmissionV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public InitialBaselineSubmissionV05Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new InstructionType1Validator(), new Baseline5Validator(), new ContactIdentification1Validator(), new BankContactPerson1Choice_Validator(), new ContactIdentification3Validator()) { }

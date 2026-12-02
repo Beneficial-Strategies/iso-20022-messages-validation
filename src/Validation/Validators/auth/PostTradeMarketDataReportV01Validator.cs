@@ -28,6 +28,13 @@ public partial class PostTradeMarketDataReportV01Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>PostTradeMarketDataReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPostTradeMarketDataReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PostTradeMarketDataReportV01Validator()
         : this(new SecuritiesMarketReportHeader5Validator(), new PostTradeReport1Choice_Validator(), new SupplementaryData1Validator()) { }

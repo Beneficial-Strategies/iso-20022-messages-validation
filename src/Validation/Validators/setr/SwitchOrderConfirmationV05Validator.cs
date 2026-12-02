@@ -45,6 +45,13 @@ public partial class SwitchOrderConfirmationV05Validator : AbstractValidator<ISw
     /// <summary>The rules of the specification that are written by hand, in <c>SwitchOrderConfirmationV05Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISwitchOrderConfirmationV05> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SwitchOrderConfirmationV05Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference11Validator(), new AdditionalReference10Validator(), new SwitchExecution8Validator(), new CopyInformation5Validator(), new Extension1Validator()) { }

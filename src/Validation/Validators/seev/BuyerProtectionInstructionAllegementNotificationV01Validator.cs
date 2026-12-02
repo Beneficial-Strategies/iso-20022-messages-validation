@@ -41,6 +41,13 @@ public partial class BuyerProtectionInstructionAllegementNotificationV01Validato
     /// <summary>The rules of the specification that are written by hand, in <c>BuyerProtectionInstructionAllegementNotificationV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IBuyerProtectionInstructionAllegementNotificationV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public BuyerProtectionInstructionAllegementNotificationV01Validator()
         : this(new CorporateActionGeneralInformation195Validator(), new RelatedSettlementInstruction3Validator(), new SecuritiesAccountIdentification1Choice_Validator(), new CorporateActionElection4Validator(), new SupplementaryData1Validator()) { }

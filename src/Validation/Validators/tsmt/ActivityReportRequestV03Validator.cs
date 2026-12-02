@@ -35,6 +35,13 @@ public partial class ActivityReportRequestV03Validator : AbstractValidator<IActi
     /// <summary>The rules of the specification that are written by hand, in <c>ActivityReportRequestV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IActivityReportRequestV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ActivityReportRequestV03Validator()
         : this(new MessageIdentification1Validator(), new BICIdentification1Validator(), new DateTimePeriodDetails1Validator()) { }

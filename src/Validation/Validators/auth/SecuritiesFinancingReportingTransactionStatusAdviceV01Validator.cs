@@ -26,6 +26,13 @@ public partial class SecuritiesFinancingReportingTransactionStatusAdviceV01Valid
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesFinancingReportingTransactionStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesFinancingReportingTransactionStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesFinancingReportingTransactionStatusAdviceV01Validator()
         : this(new TradeData11Choice_Validator(), new SupplementaryData1Validator()) { }

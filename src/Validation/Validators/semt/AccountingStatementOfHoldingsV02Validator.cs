@@ -69,6 +69,13 @@ public partial class AccountingStatementOfHoldingsV02Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>AccountingStatementOfHoldingsV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountingStatementOfHoldingsV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountingStatementOfHoldingsV02Validator()
         : this(new MessageIdentification1Validator(), new AdditionalReference2Validator(), new PaginationValidator(), new Statement6Validator(), new SafekeepingAccount2Validator(), new AggregateBalanceInformation3Validator(), new SubAccountIdentification3Validator(), new TotalValueInPageAndStatementValidator(), new Extension1Validator()) { }

@@ -30,6 +30,13 @@ public partial class ManagementPlanReplacementV03Validator : AbstractValidator<I
     /// <summary>The rules of the specification that are written by hand, in <c>ManagementPlanReplacementV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IManagementPlanReplacementV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ManagementPlanReplacementV03Validator()
         : this(new Header4Validator(), new ManagementPlan3Validator(), new ContentInformationType9Validator()) { }

@@ -54,6 +54,13 @@ public partial class AmendmentRejectionNotificationV03Validator : AbstractValida
     /// <summary>The rules of the specification that are written by hand, in <c>AmendmentRejectionNotificationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAmendmentRejectionNotificationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AmendmentRejectionNotificationV03Validator()
         : this(new MessageIdentification1Validator(), new SimpleIdentificationInformationValidator(), new DocumentIdentification3Validator(), new TransactionStatus4Validator(), new DocumentIdentification5Validator(), new Count1Validator(), new BICIdentification1Validator(), new RejectionReason1Choice_Validator(), new PendingActivity2Validator()) { }

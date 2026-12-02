@@ -26,6 +26,13 @@ public partial class CCPLiquidityStressTestingResultReportV01Validator : Abstrac
     /// <summary>The rules of the specification that are written by hand, in <c>CCPLiquidityStressTestingResultReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ICCPLiquidityStressTestingResultReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public CCPLiquidityStressTestingResultReportV01Validator()
         : this(new LiquidityStressTestResult1Validator(), new SupplementaryData1Validator()) { }

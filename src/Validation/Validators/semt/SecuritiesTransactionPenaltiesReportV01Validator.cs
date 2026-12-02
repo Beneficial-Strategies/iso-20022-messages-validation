@@ -39,6 +39,13 @@ public partial class SecuritiesTransactionPenaltiesReportV01Validator : Abstract
     /// <summary>The rules of the specification that are written by hand, in <c>SecuritiesTransactionPenaltiesReportV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISecuritiesTransactionPenaltiesReportV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SecuritiesTransactionPenaltiesReportV01Validator()
         : this(new Pagination1Validator(), new PenaltyReport1Validator(), new SecuritiesAccount19Validator(), new PartyIdentification136Validator(), new Penalty4Validator(), new SupplementaryData1Validator()) { }

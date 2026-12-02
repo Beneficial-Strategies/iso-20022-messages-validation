@@ -29,6 +29,13 @@ public partial class AcceptorTransactionLogReportResponseV06Validator : Abstract
     /// <summary>The rules of the specification that are written by hand, in <c>AcceptorTransactionLogReportResponseV06Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAcceptorTransactionLogReportResponseV06> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AcceptorTransactionLogReportResponseV06Validator()
         : this(new Header70Validator(), new ReportResponse9Validator(), new ContentInformationType37Validator()) { }

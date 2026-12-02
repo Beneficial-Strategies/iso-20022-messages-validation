@@ -42,6 +42,13 @@ public partial class SwitchOrderCancellationInstructionV02Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>SwitchOrderCancellationInstructionV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<ISwitchOrderCancellationInstructionV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public SwitchOrderCancellationInstructionV02Validator()
         : this(new AdditionalReference3Validator(), new SwitchOrderInstruction1Validator()) { }

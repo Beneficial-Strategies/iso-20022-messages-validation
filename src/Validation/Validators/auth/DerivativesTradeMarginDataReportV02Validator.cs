@@ -29,6 +29,13 @@ public partial class DerivativesTradeMarginDataReportV02Validator : AbstractVali
     /// <summary>The rules of the specification that are written by hand, in <c>DerivativesTradeMarginDataReportV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IDerivativesTradeMarginDataReportV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public DerivativesTradeMarginDataReportV02Validator()
         : this(new TradeReportHeader4Validator(), new TradeData61Choice_Validator(), new SupplementaryData1Validator()) { }

@@ -29,6 +29,13 @@ public partial class MaintenanceDelegationRequestV12Validator : AbstractValidato
     /// <summary>The rules of the specification that are written by hand, in <c>MaintenanceDelegationRequestV12Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMaintenanceDelegationRequestV12> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MaintenanceDelegationRequestV12Validator()
         : this(new TMSHeader1Validator(), new MaintenanceDelegationRequest12Validator(), new ContentInformationType38Validator()) { }

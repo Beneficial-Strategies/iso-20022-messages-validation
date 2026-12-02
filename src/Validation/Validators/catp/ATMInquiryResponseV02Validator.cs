@@ -30,6 +30,13 @@ public partial class ATMInquiryResponseV02Validator : AbstractValidator<IATMInqu
     /// <summary>The rules of the specification that are written by hand, in <c>ATMInquiryResponseV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IATMInquiryResponseV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ATMInquiryResponseV02Validator()
         : this(new Header31Validator(), new ContentInformationType10Validator(), new ATMInquiryResponse2Validator(), new ContentInformationType15Validator()) { }

@@ -29,6 +29,13 @@ public partial class ContractRegistrationStatementRequestV02Validator : Abstract
     /// <summary>The rules of the specification that are written by hand, in <c>ContractRegistrationStatementRequestV02Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IContractRegistrationStatementRequestV02> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ContractRegistrationStatementRequestV02Validator()
         : this(new CurrencyControlHeader4Validator(), new ContractRegistrationStatementRequest2Validator(), new SupplementaryData1Validator()) { }

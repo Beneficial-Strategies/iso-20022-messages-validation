@@ -32,6 +32,13 @@ public partial class PartyDeletionRequestV01Validator : AbstractValidator<IParty
     /// <summary>The rules of the specification that are written by hand, in <c>PartyDeletionRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IPartyDeletionRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public PartyDeletionRequestV01Validator()
         : this(new MessageHeader1Validator(), new SystemPartyIdentification8Validator(), new SupplementaryData1Validator()) { }

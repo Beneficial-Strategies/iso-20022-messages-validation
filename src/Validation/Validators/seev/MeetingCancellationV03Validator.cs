@@ -55,6 +55,13 @@ public partial class MeetingCancellationV03Validator : AbstractValidator<IMeetin
     /// <summary>The rules of the specification that are written by hand, in <c>MeetingCancellationV03Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IMeetingCancellationV03> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public MeetingCancellationV03Validator()
         : this(new MessageIdentification1Validator(), new AmendInformation1Validator(), new MeetingReference5Validator(), new PartyIdentification9Choice_Validator(), new SecurityPosition6Validator(), new MeetingCancellationReason2Validator()) { }

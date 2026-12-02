@@ -30,6 +30,13 @@ public partial class ATMKeyDownloadRequestV01Validator : AbstractValidator<IATMK
     /// <summary>The rules of the specification that are written by hand, in <c>ATMKeyDownloadRequestV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IATMKeyDownloadRequestV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public ATMKeyDownloadRequestV01Validator()
         : this(new Header20Validator(), new ContentInformationType10Validator(), new ATMKeyDownloadRequest1Validator(), new ContentInformationType13Validator()) { }

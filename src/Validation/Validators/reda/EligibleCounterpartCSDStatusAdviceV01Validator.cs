@@ -30,6 +30,13 @@ public partial class EligibleCounterpartCSDStatusAdviceV01Validator : AbstractVa
     /// <summary>The rules of the specification that are written by hand, in <c>EligibleCounterpartCSDStatusAdviceV01Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IEligibleCounterpartCSDStatusAdviceV01> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public EligibleCounterpartCSDStatusAdviceV01Validator()
         : this(new MessageHeader12Validator(), new CollateralStatusReason1Validator(), new SupplementaryData1Validator()) { }

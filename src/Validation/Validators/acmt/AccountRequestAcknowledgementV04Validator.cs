@@ -37,6 +37,13 @@ public partial class AccountRequestAcknowledgementV04Validator : AbstractValidat
     /// <summary>The rules of the specification that are written by hand, in <c>AccountRequestAcknowledgementV04Validator.Rules.cs</c>.</summary>
     partial void AddHandWrittenRules();
 
+    /// <inheritdoc/>
+    protected override bool PreValidate(ValidationContext<IAccountRequestAcknowledgementV04> context, FluentValidation.Results.ValidationResult result)
+    {
+        context.ApplyMessageContext();
+        return base.PreValidate(context, result);
+    }
+
     /// <summary>Validates with the default validator of each member.</summary>
     public AccountRequestAcknowledgementV04Validator()
         : this(new References5Validator(), new OrganisationIdentification39Validator(), new AccountForAction1Validator(), new BranchAndFinancialInstitutionIdentification8Validator(), new PartyAndSignature4Validator(), new SupplementaryData1Validator()) { }
