@@ -1,7 +1,12 @@
 {
  "rule": "InvestorCapacityRule",
  "text": "If InvestorCapacity is present then the use of the codes needs to be bi-laterally agreed.",
- "reading": "",
- "known_issue": "the use of the codes is to be bilaterally agreed: the agreement is not in the message data (usage guidance)",
- "rules": []
+ "reading": "when InvestorCapacity is in use, the caller says whether its use was agreed (a failure when it says not)",
+ "rules": [],
+ "check": "AgreementChecks.UsedElementsAreAgreed",
+ "context": true,
+ "rule_name": true,
+ "args": [
+  "InvestorCapacity"
+ ]
 }

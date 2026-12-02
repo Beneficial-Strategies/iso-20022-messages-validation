@@ -101,3 +101,24 @@ public record MisplacedValueRuleSettings : RuleSettings, IMisplacedValueReportin
     /// <inheritdoc/>
     public Func<MisplacedValueCandidate, bool> ReportMisplacedValue { get; init; } = static _ => true;
 }
+
+/// <summary>
+/// Implemented by any rule that says the use of an element "must be agreed" between the parties ("if InvestorCapacity is used, then the use of the codes needs to be bilaterally agreed").
+/// Whether anything was agreed is not in the message, so it is the caller who tells.
+/// </summary>
+public interface IAgreementChangesRuleBehavior
+{
+    /// <summary>
+    /// Says whether the use of an element was agreed. It is asked once for each element of the message that the rule finds in use, with the rule, the type that holds the element and the
+    /// element (<see cref="AgreementCandidate"/>), and a <see langword="false"/> is a failure that names the element. The default is that every use was agreed, so that a rule of this kind
+    /// fails only where the caller says an agreement does not exist (a counterparty without one: set it in the updater of the message, <see cref="IsoValidationContext.UpdateContextForMessage"/>).
+    /// </summary>
+    Func<AgreementCandidate, bool> IsAgreed { get; init; }
+}
+
+/// <summary>The settings of a rule that says the use of an element must be agreed between the parties.</summary>
+public record AgreementRuleSettings : RuleSettings, IAgreementChangesRuleBehavior
+{
+    /// <inheritdoc/>
+    public Func<AgreementCandidate, bool> IsAgreed { get; init; } = static _ => true;
+}

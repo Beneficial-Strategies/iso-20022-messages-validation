@@ -1,5 +1,12 @@
 {
  "rule": "OtherProcessingRule",
  "text": "If OtherProcessing is used, then its usage must be pre-agreed between the sender and the receiver.",
- "known_issue": "pre-agreement between the sender and the receiver is not in the message data"
+ "reading": "when OtherProcessing is in use, the caller says whether its use was agreed (a failure when it says not)",
+ "rules": [],
+ "check": "AgreementChecks.UsedElementsAreAgreed",
+ "context": true,
+ "rule_name": true,
+ "args": [
+  "OtherProcessing"
+ ]
 }

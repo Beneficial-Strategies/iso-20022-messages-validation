@@ -106,10 +106,10 @@ name, so a failure tells you which member to change. A rule with nothing to cont
 * **The interfaces that the settings implement say what else the rule reads**, in plain properties where a value is enough and a `Func<>` only where the rule calls it again and again with different
   inputs. `ISeverityChangesRuleBehavior` (every rule with settings: the `Severity`); `ICoexistenceWith15022ChangesRuleBehavior` adds `bool Iso15022CoexistenceEnabled` (off by default);
   `IOccurrenceKeyChangesRuleBehavior` adds the occurrence key, `Func<OccurrenceCandidate, object?>` (below); `IMisplacedValueReportingChangesRuleBehavior` adds
-  `Func<MisplacedValueCandidate, bool> ReportMisplacedValue`. Commonality is by interface, not by class: several rules share a record today (`CoexistenceRuleSettings`, `OccurrenceRuleSettings`,
-  `MisplacedValueRuleSettings`) and any of them can have a record of its own tomorrow, implementing the same interfaces. What changes with the sender, or with the clock, is not a delegate: the updater of
+  `Func<MisplacedValueCandidate, bool> ReportMisplacedValue`; `IAgreementChangesRuleBehavior` adds `Func<AgreementCandidate, bool> IsAgreed`, asked for each element in use of a rule that says its use "must be agreed" (default: agreed). Commonality is by interface, not by class: several rules share a record today (`CoexistenceRuleSettings`, `OccurrenceRuleSettings`,
+  `MisplacedValueRuleSettings`, `AgreementRuleSettings`) and any of them can have a record of its own tomorrow, implementing the same interfaces. What changes with the sender, or with the clock, is not a delegate: the updater of
   each message (below) makes the state for that message, and sets the bool for the senders that need it (a partner with an older system).
-* **Many rules at once, by capability.** `iso.WithCoexistence(true)` sets the switch of every rule whose settings implement the coexistence interface; `WithOccurrenceKey`, `WithMisplacedValueFilter` and
+* **Many rules at once, by capability.** `iso.WithCoexistence(true)` sets the switch of every rule whose settings implement the coexistence interface; `WithOccurrenceKey`, `WithMisplacedValueFilter`, `WithAgreement` and
   `SetAllSeverity(RuleSeverity.None)` do the same for theirs. They are generated, one `with` on the concrete settings of each rule, so a rule cannot be missed or mistyped (a test compares what each
   sweeps with the members that implement the interface). `WithRules(name => name.StartsWith("Coexistence"), change)` changes those whose name it accepts, for what the generated methods do not cover.
   Nothing is limited to these: every member can be set, in one `with` if you like, and `iso.Rule("Name")` finds one by its name.

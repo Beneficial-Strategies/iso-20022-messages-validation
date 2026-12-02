@@ -38,8 +38,16 @@ public partial class RequestDetails22Validator : AbstractValidator<IRequestDetai
                 Fail("Linkage", "one of these must hold: Linkage is present or Priority is present or OtherProcessing is present or PartialSettlementIndicator is present or ClearingChannel is present");
         });
 
-        // OtherProcessingRule: a known issue (docs/KnownRuleChallenges.md), not checked: pre-agreement between the sender and the receiver is not in the message data
-        //   If OtherProcessing is used, then its usage must be pre-agreed between the sender and the receiver.
+        // ── OtherProcessingRule ── when OtherProcessing is in use, the caller says whether its use was agreed (a failure when it says not)
+        // If OtherProcessing is used, then its usage must be pre-agreed between the sender and the receiver.
+        // (the rule is read from the prose (translations/OtherProcessingRule.7fecbedf.json), and checked by AgreementChecks.UsedElementsAreAgreed, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            var rule = ctx.Iso().OtherProcessingRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in AgreementChecks.UsedElementsAreAgreed(x, rule, "OtherProcessingRule", "OtherProcessing"))
+                ctx.Report("OtherProcessingRule", "RequestDetails22: If OtherProcessing is used, then its usage must be pre-agreed between the sender and the receiver. (OtherProcessingRule).", finding.Property, finding.Detail);
+        });
 
         AddHandWrittenRules();
     }

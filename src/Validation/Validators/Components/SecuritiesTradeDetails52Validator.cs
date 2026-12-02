@@ -69,8 +69,16 @@ public partial class SecuritiesTradeDetails52Validator : AbstractValidator<ISecu
                 ctx.Report("AdditionalDetailsRule", "SecuritiesTradeDetails52: Unless bilaterally agreed between the Sender and Receiver, If FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
-        // InvestorCapacityRule: a known issue (docs/KnownRuleChallenges.md), not checked: the use of the codes of InvestorCapacity must be bilaterally agreed: an agreement is not in the message data (usage guidance)
-        //   If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed.
+        // ── InvestorCapacityRule ── when InvestorCapacity is in use, the caller says whether its use was agreed (a failure when it says not)
+        // If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed.
+        // (the rule is read from the prose (translations/InvestorCapacityRule.f0664dc9.json), and checked by AgreementChecks.UsedElementsAreAgreed, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            var rule = ctx.Iso().InvestorCapacityRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in AgreementChecks.UsedElementsAreAgreed(x, rule, "InvestorCapacityRule", "InvestorCapacity"))
+                ctx.Report("InvestorCapacityRule", "SecuritiesTradeDetails52: If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed. (InvestorCapacityRule).", finding.Property, finding.Detail);
+        });
 
         // TradeDateGuideline: a guideline of the specification, not a rule to check:
         //   In addition to the settlement date (ISO 20022 mandatory), trade date is one of the 10 common elements recommended by SMPG for equities and fixed income settlement instructions. For more details, see the relevant market practice document on www.smpg.info.

@@ -68,8 +68,16 @@ public partial class SecuritiesTradeDetails1Validator : AbstractValidator<ISecur
                 ctx.Report("AdditionalDetailsRule", "SecuritiesTradeDetails1: Unless bilaterally agreed between the Sender and Receiver, If FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
-        // InvestorCapacityRule: a known issue (docs/KnownRuleChallenges.md), not checked: the use of the codes of InvestorCapacity must be bilaterally agreed: an agreement is not in the message data (usage guidance)
-        //   If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed.
+        // ── InvestorCapacityRule ── when InvestorCapacity is in use, the caller says whether its use was agreed (a failure when it says not)
+        // If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed.
+        // (the rule is read from the prose (translations/InvestorCapacityRule.f0664dc9.json), and checked by AgreementChecks.UsedElementsAreAgreed, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            var rule = ctx.Iso().InvestorCapacityRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in AgreementChecks.UsedElementsAreAgreed(x, rule, "InvestorCapacityRule", "InvestorCapacity"))
+                ctx.Report("InvestorCapacityRule", "SecuritiesTradeDetails1: If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed. (InvestorCapacityRule).", finding.Property, finding.Detail);
+        });
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
         // During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
