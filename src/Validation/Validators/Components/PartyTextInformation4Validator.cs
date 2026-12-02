@@ -14,8 +14,14 @@ public partial class PartyTextInformation4Validator : AbstractValidator<IPartyTe
     /// <summary>Validates the type.</summary>
     public PartyTextInformation4Validator()
     {
-        // AdditionalDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-        //   Unless bilaterally agreed between the Sender and Receiver, if DeclarationlDetails and/or PartyContactDetails are present, then they must not contain information that can be provided in a structured field.
+        // ── AdditionalDetailsRule ── a value in DeclarationDetails or PartyContactDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs; the text writes DeclarationlDetails, a misspelling that the maintainer ruled is DeclarationDetails
+        // Unless bilaterally agreed between the Sender and Receiver, if DeclarationlDetails and/or PartyContactDetails are present, then they must not contain information that can be provided in a structured field.
+        // (the rule is read from the prose (translations/AdditionalDetailsRule.9638b31a.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "DeclarationDetails", "PartyContactDetails"))
+                ctx.Report("AdditionalDetailsRule", "PartyTextInformation4: Unless bilaterally agreed between the Sender and Receiver, if DeclarationlDetails and/or PartyContactDetails are present, then they must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         AddHandWrittenRules();
     }

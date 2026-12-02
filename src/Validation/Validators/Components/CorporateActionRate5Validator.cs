@@ -77,7 +77,7 @@ public partial class CorporateActionRate5Validator : AbstractValidator<ICorporat
         // (the rule is read from the prose (translations/TaxRelatedRateRule.10a317e2.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.TaxRelatedRate ?? []).Select((i3, n) => ("TaxRelatedRate[" + n + "].RateType.Code", (object?)(new object?[] { (i3?.RateType as BeneficialStrategies.Iso20022.Choices.RateType11Choice.ICode) }.FirstOrDefault())))))
+            foreach (var repeat in RuleOps.Repeated((x?.TaxRelatedRate ?? []).Select((i3, n) => ("TaxRelatedRate[" + n + "].RateType.Code", (object?)(new object?[] { (i3?.RateType as BeneficialStrategies.Iso20022.Choices.RateType11Choice.ICode) }.FirstOrDefault()))), ctx.Iso(), "TaxRelatedRateRule", "TaxRelatedRate"))
                 ctx.Report("TaxRelatedRateRule", "CorporateActionRate5: If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 564 NVR C9). (TaxRelatedRateRule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 

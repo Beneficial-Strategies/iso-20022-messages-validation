@@ -28,10 +28,10 @@ and every component and choice they reach: **21,850 types**. The rest of the sta
 |---|---:|
 | **Rules of the specification** (guidelines excluded) | **15,369** |
 | Implemented, from the specification's expression | 7,408 |
-| Implemented, read from the specification's prose (`translations/`) | 3,753 |
+| Implemented, read from the specification's prose (`translations/`) | 3,968 |
 | Implemented, written by hand (`<Type>Validator.Rules.cs`) | 2 |
-| **Implemented** | **11,163 (72.6%)** |
-| Not checkable on the message: the known issues of this file | 4,206 (27.4%) |
+| **Implemented** | **11,378 (74.0%)** |
+| Not checkable on the message: the known issues of this file | 3,991 (26.0%) |
 | Still to do | 0 |
 | | |
 | Guidelines, credited to the UI layer | 1,771 |
@@ -44,11 +44,11 @@ script says 50.6% are implemented so far.
 ## The sentence for the release
 
 > Of the **15,369** rules specified in the standard for payments, cash management, ATM, card, collateral, trade services, securities clearing, reference data, foreign exchange, account management, authorities and administration (acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv), **5,870** cannot easily be implemented because of
-> interpretive or derivative challenges. This represents **27.4%** of the rules. The type system enforces a further 48,705 members
+> interpretive or derivative challenges. This represents **26.0%** of the rules. The type system enforces a further 48,705 members
 > (the formats, lengths and code sets of the standard), and 1,771 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
 
-The 4,206 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
+The 3,991 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
 
 ## The rule for a known issue
 
@@ -60,7 +60,7 @@ this file, and as a comment in the validator.
 A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 118 of the 120 distinct readings, 3,139 cases, run against the generated validators, none differs), and
 when it is doubtful moved here and relaxed, not kept as an error.
 
-## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (4,206)
+## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (3,991)
 
 | Rule | Where | Why it cannot be checked |
 |---|---:|---|
@@ -77,6 +77,7 @@ reported to the maintainers.
 | What | Count | State |
 |---|---:|---|
 | The expression compares a value with a **phrase** that describes the rule (`Branch of DebtorAgent`, in `ChargesAccountAgentRule`) | 28 | open: a rule about two agents (see below) |
+| A text names an element with a **spelling that the maintainer ruled is the type's** (`Nett`/`Net`, `Additionnal`/`Additional`, `Additionalnformation`, `DeclarationlDetails`, `StatusReaon`, `Requester`/`Requestor`, `Adminstrator`, `Usedfor`/`UsedFor`) | 51 read so far | read as the type's element, where every type that carries the text has it; where the corrected name is another word (`SubBalance` for `Holding`), or not every type has it, it stays a known issue |
 | An expression names a member with a **misspelling** (`ReversedInterbankSttlementAmount`, `ReturnedInterbankSttlementAmount`) | 27 | read as the real member, by an explicit list in the generator |
 | The `expression` field is **text or blank**, not a rule definition | 34 | open: read from the text |
 | The text or expression names an **element the type does not have** (the text is copied from another version: `Cancellation(*)` in a type that has `Modification`) | 25 | open: settled type by type |
@@ -103,6 +104,12 @@ Rules whose satisfaction cannot (or cannot completely) be measured on the messag
   no check digit and every uppercase word of 8 or 11 letters has its shape, so a BIC is taken only where it is the whole text; the others are found among words. 20 of the 34 texts are read
   (456 types); 14 are not: 7 name a member with a spelling defect (`SubBalanceAdditionnalDetails`, `DeclarionDetails`, `Additionalnformation`) and 7 add an exemption ("advised differently in
   the element definition") that the message does not carry.
+* **"Only a single occurrence of A or B may be present"** in a collection that repeats (`SecondLevelTax2Rule`, `NetDividendRate2Rule`, `GrossDividendRate3Rule`, ... 15 texts, 164 types, and the 16 read before). The text
+  does not say what makes an occurrence the same as another. **Read as the plainest meaning, and configurable**: by default at most one item of the collection is one of the named
+  alternatives (the other alternatives repeat freely, as the sibling rule "if repeated, the rate types must all be different" requires); the caller can say what counts as the same occurrence
+  (`IsoValidationContext.OccurrenceKey`, which returns a key whose own equality decides, asked with the rule, the collection and the item), and so can change it for one counterparty
+  (`UpdateContextForMessage`). The same key serves "all different" rules, where the default key is the text of the value. A text whose alternatives are named with a typo that is not one of the
+  ruled spellings (`GrossGrossDistributionRate`) stays a known issue, and so do the two texts about the legs of a switch.
 * **A branch of the same agent.** `ChargesAccountAgentRule` (26 types): the charges account agent "must contain a branch of the
   debtor (creditor) agent". Measurable when both agents carry the same kind of identifier (BIC, clearing member, LEI) and partly
   when not. **Done in part**: an error only when both carry the same kind of identifier and the institutions differ (a BIC by its first eight characters; an LEI; a clearing member of the same system); silent otherwise.

@@ -1,7 +1,20 @@
 {
  "rule": "WithholdingTaxRate2Rule",
  "text": "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7).",
- "reading": "",
- "known_issue": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of WithholdingTaxRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
- "rules": []
+ "reading": "at most one item of WithholdingTaxRate is Amount or Rate or NotSpecifiedRate (the other alternatives of the choice are not limited)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "AtMostOne",
+      "/WithholdingTaxRate[*]/Amount",
+      "/WithholdingTaxRate[*]/Rate,/WithholdingTaxRate[*]/NotSpecifiedRate"
+     ]
+    ]
+   }
+  }
+ ],
+ "lenient_variants": true
 }

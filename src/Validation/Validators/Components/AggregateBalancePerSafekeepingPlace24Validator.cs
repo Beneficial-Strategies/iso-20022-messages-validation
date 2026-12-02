@@ -47,8 +47,14 @@ public partial class AggregateBalancePerSafekeepingPlace24Validator : AbstractVa
         // AggregateBalanceGuideline: a guideline of the specification, not a rule to check:
         //   If AvailableQuantity and NotAvailableQuantity are both present, then the AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity.
 
-        // HoldingAdditionalDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: The text names HoldingAdditionnalDetails, a misspelling of the member HoldingAdditionalDetails (a specification defect, no reading is guessed); the rule also depends on a bilateral agreement and on the meaning of the free text
-        //   Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.
+        // ── HoldingAdditionalDetailsRule ── a value in HoldingAdditionalDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs; the text writes HoldingAdditionnalDetails, a misspelling that the maintainer ruled is HoldingAdditionalDetails
+        // Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.
+        // (the rule is read from the prose (translations/HoldingAdditionalDetailsRule.b33d3f0d.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "HoldingAdditionalDetails"))
+                ctx.Report("HoldingAdditionalDetailsRule", "AggregateBalancePerSafekeepingPlace24: Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field. (HoldingAdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // ── CoexistenceAmountRule ── every amount of the message is at most 15 characters, the decimal point included (while the coexistence is on)
         // During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.

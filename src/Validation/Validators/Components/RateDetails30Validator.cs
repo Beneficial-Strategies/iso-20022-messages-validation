@@ -42,7 +42,7 @@ public partial class RateDetails30Validator : AbstractValidator<IRateDetails30>
         // (the rule is read from the prose (translations/GrossDividendRate2Rule.388c8079.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat24Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType49Choice.ICode) }.FirstOrDefault())))))
+            foreach (var repeat in RuleOps.Repeated((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat24Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType49Choice.ICode) }.FirstOrDefault()))), ctx.Iso(), "GrossDividendRate2Rule", "GrossDividendRate"))
                 ctx.Report("GrossDividendRate2Rule", "RateDetails30: If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C4 ). (GrossDividendRate2Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
@@ -51,7 +51,7 @@ public partial class RateDetails30Validator : AbstractValidator<IRateDetails30>
         // (the rule is read from the prose (translations/NetDividendRate1Rule.8089d318.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat26Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType50Choice.ICode) }.FirstOrDefault())))))
+            foreach (var repeat in RuleOps.Repeated((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat26Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType50Choice.ICode) }.FirstOrDefault()))), ctx.Iso(), "NetDividendRate1Rule", "NetDividendRate"))
                 ctx.Report("NetDividendRate1Rule", "RateDetails30: If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 566 NVR C4 ). (NetDividendRate1Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
@@ -60,12 +60,18 @@ public partial class RateDetails30Validator : AbstractValidator<IRateDetails30>
         // (the rule is read from the prose (translations/TaxCreditRate1Rule.f47b79da.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.TaxCreditRate ?? []).Select((i4, n) => ("TaxCreditRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat9Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType48Choice.ICode) }.FirstOrDefault())))))
+            foreach (var repeat in RuleOps.Repeated((x?.TaxCreditRate ?? []).Select((i4, n) => ("TaxCreditRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat9Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType48Choice.ICode) }.FirstOrDefault()))), ctx.Iso(), "TaxCreditRate1Rule", "TaxCreditRate"))
                 ctx.Report("TaxCreditRate1Rule", "RateDetails30: If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C4 ). (TaxCreditRate1Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
-        // GrossDividendRate3Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of GrossDividendRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on
-        //   Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3).
+        // ── GrossDividendRate3Rule ── at most one of GrossDividendRate[*].Amount /GrossDividendRate[*]/AmountAndRateStatus is there
+        // Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3).
+        // (the rule is read from the prose (translations/GrossDividendRate3Rule.32ce5291.json); each occurrence after the first names its row and the first one)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var extra in RuleOps.Surplus((x?.GrossDividendRate ?? []).Select((i3, n) => ("GrossDividendRate[" + n + "].Amount", (object?)(new object?[] { (i3 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat24Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].AmountAndRateStatus", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat24Choice.IAmountAndRateStatus) }.FirstOrDefault()), n))), ctx.Iso(), "GrossDividendRate3Rule", "GrossDividendRate"))
+                ctx.Report("GrossDividendRate3Rule", "RateDetails30: Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3). (GrossDividendRate3Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
+        });
 
         // NetDividendRate2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names only NetDividendRate/Amount, yet says 'both elements may not be present together': the second element is not named, a defect of the specification's text, and which element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.
         //   Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3).
@@ -75,7 +81,7 @@ public partial class RateDetails30Validator : AbstractValidator<IRateDetails30>
         // (the rule is read from the prose (translations/TaxCreditRate2Rule.44ad6caa.json); each occurrence after the first names its row and the first one)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var extra in RuleOps.Surplus((x?.TaxCreditRate ?? []).Select((i3, n) => ("TaxCreditRate[" + n + "].Rate", (object?)(new object?[] { (i3 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat9Choice.IRate) }.FirstOrDefault()), n)).Concat((x?.TaxCreditRate ?? []).Select((i4, n) => ("TaxCreditRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat9Choice.IAmount) }.FirstOrDefault()), n)))))
+            foreach (var extra in RuleOps.Surplus((x?.TaxCreditRate ?? []).Select((i3, n) => ("TaxCreditRate[" + n + "].Rate", (object?)(new object?[] { (i3 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat9Choice.IRate) }.FirstOrDefault()), n)).Concat((x?.TaxCreditRate ?? []).Select((i4, n) => ("TaxCreditRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat9Choice.IAmount) }.FirstOrDefault()), n))), ctx.Iso(), "TaxCreditRate2Rule", "TaxCreditRate"))
                 ctx.Report("TaxCreditRate2Rule", "RateDetails30: Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount may be present, both elements may not be present together. (MT 566 NVR C3). (TaxCreditRate2Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 

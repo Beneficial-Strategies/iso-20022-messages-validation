@@ -24,8 +24,14 @@ public partial class SubBalanceInformation23Validator : AbstractValidator<ISubBa
         RuleFor(x => x.Quantity).SetValidator(subBalanceQuantity9ChoiceValidator!);
         RuleForEach(x => x.AdditionalBalanceBreakdownDetails).SetValidator(additionalBalanceInformation23Validator!);
 
-        // SubBalanceAdditionalDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-        //   Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field.
+        // ── SubBalanceAdditionalDetailsRule ── a value in SubBalanceAdditionalDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs; the text writes SubBalanceAdditionnalDetails, a misspelling that the maintainer ruled is SubBalanceAdditionalDetails
+        // Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field.
+        // (the rule is read from the prose (translations/SubBalanceAdditionalDetailsRule.fc7bca42.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "SubBalanceAdditionalDetails"))
+                ctx.Report("SubBalanceAdditionalDetailsRule", "SubBalanceInformation23: Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field. (SubBalanceAdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // ── AvailableWithNoStatusRule ── if SubBalanceType.Code equals AvailableWithNoAdditionalStatus: Quantity.QuantityAndAvailability is absent
         // If Subbalance type is AvailableWithNoStatus, then QuantityAndAvailability cannot be used.

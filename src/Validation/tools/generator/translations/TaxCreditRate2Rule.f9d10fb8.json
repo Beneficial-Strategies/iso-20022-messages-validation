@@ -1,7 +1,20 @@
 {
  "rule": "TaxCreditRate2Rule",
  "text": "Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present and any one of the three previous elements may not be present together. (MT 564 NVR C8).",
- "reading": "",
- "known_issue": "the elements named are alternatives of one choice, so the type already allows one of them in an occurrence; what 'a single occurrence' limits in a collection that is 0..n (the items of TaxCreditRate, or only those of the named alternatives) is not said: no meaning is guessed, to be ruled on",
- "rules": []
+ "reading": "at most one item of TaxCreditRate is Rate or Amount or NotSpecifiedRate (the other alternatives of the choice are not limited)",
+ "rules": [
+  {
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "AtMostOne",
+      "/TaxCreditRate[*]/Rate",
+      "/TaxCreditRate[*]/Amount,/TaxCreditRate[*]/NotSpecifiedRate"
+     ]
+    ]
+   }
+  }
+ ],
+ "lenient_variants": true
 }

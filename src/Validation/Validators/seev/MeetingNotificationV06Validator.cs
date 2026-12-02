@@ -82,7 +82,7 @@ public partial class MeetingNotificationV06Validator : AbstractValidator<IMeetin
         // (the rule is read from the prose (translations/AgentRole1Rule.22ce5962.json); each occurrence after the first names its row and the first one)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var extra in RuleOps.Surplus((x?.IssuerAgent ?? []).Select((i2, n) => ("IssuerAgent[" + n + "].Role", (object?)((i2?.Role == AgentRole1Code.PrincipalAgent) ? "yes" : null), n))))
+            foreach (var extra in RuleOps.Surplus((x?.IssuerAgent ?? []).Select((i2, n) => ("IssuerAgent[" + n + "].Role", (object?)((i2?.Role == AgentRole1Code.PrincipalAgent) ? "yes" : null), n)), ctx.Iso(), "AgentRole1Rule", "IssuerAgent"))
                 ctx.Report("AgentRole1Rule", "MeetingNotificationV06: IssuerAgent/Role PRIN (Principal Agent) can only be present in a single occurrence of Issuer Agent. (AgentRole1Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 

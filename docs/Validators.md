@@ -120,6 +120,11 @@ services.ConfigureIsoValidationContext(iso => iso
   hand it over as the state of the call. It may run for several validations at the same time and must be safe for that. If it throws, the validation ends with that exception.
 * A validator that you write for a message of your own calls `context.ApplyMessageContext()` first, from `PreValidate`; the validators of components and choices do not call it.
 
+**What counts as the same occurrence.** A few texts count or compare the items of a collection and do not say when two items are the same ("only a single occurrence of A or B", "the rate types must all
+be different"). `IsoValidationContext.OccurrenceKey` is a `Func<OccurrenceCandidate, object?>` that the rule asks for each item, with the rule, the collection, the item and whether the item is counted
+as an occurrence or compared as a value; two items whose keys are equal (the key's own `Equals`: a record or a tuple gives it by value) are the same. The default is the plain reading, every item an
+occurrence of its own and a value the same as its text; a caller (or the updater of a message) changes it: `iso.WithOccurrenceKey(c => c.Rule == "SecondLevelTax2Rule" ? c.Item.GetType() : new object())`.
+
 **How a rule reads it.** The state travels in FluentValidation's per-call context, so no validator takes a new parameter. A rule written by hand asks for
 it with `ctx.Iso()`:
 
