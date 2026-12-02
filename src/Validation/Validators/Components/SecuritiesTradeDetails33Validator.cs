@@ -57,8 +57,14 @@ public partial class SecuritiesTradeDetails33Validator : AbstractValidator<ISecu
         // TradeDateTimeUTCRule: a known issue (docs/KnownRuleChallenges.md), not checked: that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
         //   If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.
 
-        // AdditionalDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-        //   Unless bilaterally agreed between the Sender and Receiver, If FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.
+        // ── AdditionalDetailsRule ── a value in FXAdditionalDetails or SettlementInstructionProcessingAdditionalDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
+        // Unless bilaterally agreed between the Sender and Receiver, If FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.
+        // (the rule is read from the prose (translations/AdditionalDetailsRule.718540f6.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "FXAdditionalDetails", "SettlementInstructionProcessingAdditionalDetails"))
+                ctx.Report("AdditionalDetailsRule", "SecuritiesTradeDetails33: Unless bilaterally agreed between the Sender and Receiver, If FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // InvestorCapacityRule: a known issue (docs/KnownRuleChallenges.md), not checked: the use of the codes of InvestorCapacity must be bilaterally agreed: an agreement is not in the message data (usage guidance)
         //   If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed.

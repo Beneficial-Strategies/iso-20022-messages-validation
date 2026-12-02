@@ -2,7 +2,7 @@
 
 # Rules of the specification that no validator checks
 
-4,662 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
+4,206 rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:
 a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
 `<Type>Validator.Rules.cs` next to the validator.
@@ -39,14 +39,6 @@ Not checked because a recommendation: points to market practice documents of the
 
 Types: `CorporateActionGeneralInformation100`, `CorporateActionGeneralInformation102`, `CorporateActionGeneralInformation103`, `CorporateActionGeneralInformation104`, `CorporateActionGeneralInformation105`, `CorporateActionGeneralInformation106`, `CorporateActionGeneralInformation107`, `CorporateActionGeneralInformation108`, `CorporateActionGeneralInformation109`, `CorporateActionGeneralInformation110`, `CorporateActionGeneralInformation111`, `CorporateActionGeneralInformation112`, `CorporateActionGeneralInformation113`, `CorporateActionGeneralInformation114`, `CorporateActionGeneralInformation115`, `CorporateActionGeneralInformation117`, `CorporateActionGeneralInformation118`, `CorporateActionGeneralInformation120`, `CorporateActionGeneralInformation121`, `CorporateActionGeneralInformation123`, `CorporateActionGeneralInformation124`, `CorporateActionGeneralInformation126`, `CorporateActionGeneralInformation127`, `CorporateActionGeneralInformation128`, `CorporateActionGeneralInformation129`, `CorporateActionGeneralInformation130`, `CorporateActionGeneralInformation131`, `CorporateActionGeneralInformation132`, `CorporateActionGeneralInformation135`, `CorporateActionGeneralInformation137`, `CorporateActionGeneralInformation138`, `CorporateActionGeneralInformation139`, `CorporateActionGeneralInformation140`, `CorporateActionGeneralInformation141`, `CorporateActionGeneralInformation142`, `CorporateActionGeneralInformation143`, `CorporateActionGeneralInformation144`, `CorporateActionGeneralInformation146`, `CorporateActionGeneralInformation148`, `CorporateActionGeneralInformation149`, `CorporateActionGeneralInformation150`, `CorporateActionGeneralInformation151`, `CorporateActionGeneralInformation154`, `CorporateActionGeneralInformation155`, `CorporateActionGeneralInformation156`, `CorporateActionGeneralInformation158`, `CorporateActionGeneralInformation159`, `CorporateActionGeneralInformation161`, `CorporateActionGeneralInformation162`, `CorporateActionGeneralInformation163`, `CorporateActionGeneralInformation164`, `CorporateActionGeneralInformation166`, `CorporateActionGeneralInformation167`, `CorporateActionGeneralInformation168`, `CorporateActionGeneralInformation174`, `CorporateActionGeneralInformation177`, `CorporateActionGeneralInformation178`, `CorporateActionGeneralInformation179`, `CorporateActionGeneralInformation180`, `CorporateActionGeneralInformation182`, `CorporateActionGeneralInformation183`, `CorporateActionGeneralInformation184`, `CorporateActionGeneralInformation185`, `CorporateActionGeneralInformation186`, `CorporateActionGeneralInformation187`, `CorporateActionGeneralInformation188`, `CorporateActionGeneralInformation189`, `CorporateActionGeneralInformation190`, `CorporateActionGeneralInformation191`, `CorporateActionGeneralInformation192`, `CorporateActionGeneralInformation193`, `CorporateActionGeneralInformation197`, `CorporateActionGeneralInformation33`, `CorporateActionGeneralInformation34`, `CorporateActionGeneralInformation35`, `CorporateActionGeneralInformation36`, `CorporateActionGeneralInformation37`, `CorporateActionGeneralInformation38`, `CorporateActionGeneralInformation39`, `CorporateActionGeneralInformation40`, `CorporateActionGeneralInformation49`, `CorporateActionGeneralInformation50`, `CorporateActionGeneralInformation51`, `CorporateActionGeneralInformation52`, `CorporateActionGeneralInformation53`, `CorporateActionGeneralInformation54`, `CorporateActionGeneralInformation55`, `CorporateActionGeneralInformation56`, `CorporateActionGeneralInformation69`, `CorporateActionGeneralInformation70`, `CorporateActionGeneralInformation71`, `CorporateActionGeneralInformation79`, `CorporateActionGeneralInformation84`, `CorporateActionGeneralInformation85`, `CorporateActionGeneralInformation86`, `CorporateActionGeneralInformation87`, `CorporateActionGeneralInformation88`, `CorporateActionGeneralInformation89`, `CorporateActionGeneralInformation90`, `CorporateActionGeneralInformation91`, `CorporateActionGeneralInformation92`, `CorporateActionGeneralInformation93`, `CorporateActionGeneralInformation94`, `CorporateActionGeneralInformation97`, `CorporateActionGeneralInformation98`, `CorporateActionGeneralInformation99`
 
-## AdditionalReasonInforrmationRule (100)
-
-> The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
-
-Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
-
-Types: `AcceptedStatusReason1`, `AcceptedStatusReason10`, `AcceptedStatusReason14`, `AcceptedStatusReason3`, `AcceptedStatusReason9`, `CancelledStatusReason11`, `CancelledStatusReason12`, `CancelledStatusReason13`, `CancelledStatusReason14`, `CancelledStatusReason17`, `CancelledStatusReason4`, `CancelledStatusReason6`, `CancelledStatusReason8`, `CorporateActionReversalReason1`, `CorporateActionReversalReason10`, `CorporateActionReversalReason3`, `CorporateActionReversalReason4`, `CorporateActionReversalReason5`, `CorporateActionReversalReason6`, `CorporateActionReversalReason7`, `CorporateActionReversalReason8`, `CorporateActionReversalReason9`, `PendingCancellationStatusReason1`, `PendingCancellationStatusReason11`, `PendingCancellationStatusReason12`, `PendingCancellationStatusReason13`, `PendingCancellationStatusReason16`, `PendingCancellationStatusReason17`, `PendingCancellationStatusReason3`, `PendingCancellationStatusReason5`, `PendingCancellationStatusReason6`, `PendingCancellationStatusReason7`, `PendingCancellationStatusReason8`, `PendingCancellationStatusReason9`, `PendingStatusReason1`, `PendingStatusReason10`, `PendingStatusReason11`, `PendingStatusReason12`, `PendingStatusReason13`, `PendingStatusReason15`, `PendingStatusReason17`, `PendingStatusReason18`, `PendingStatusReason19`, `PendingStatusReason2`, `PendingStatusReason20`, `PendingStatusReason21`, `PendingStatusReason22`, `PendingStatusReason23`, `PendingStatusReason24`, `PendingStatusReason25`, `PendingStatusReason27`, `PendingStatusReason28`, `PendingStatusReason29`, `PendingStatusReason30`, `PendingStatusReason31`, `PendingStatusReason32`, `PendingStatusReason33`, `PendingStatusReason35`, `PendingStatusReason36`, `PendingStatusReason5`, `PendingStatusReason7`, `PendingStatusReason9`, `ProprietaryReason1`, `ProprietaryReason4`, `ProprietaryReason5`, `RejectedStatusReason10`, `RejectedStatusReason13`, `RejectedStatusReason14`, `RejectedStatusReason17`, `RejectedStatusReason18`, `RejectedStatusReason19`, `RejectedStatusReason20`, `RejectedStatusReason21`, `RejectedStatusReason22`, `RejectedStatusReason23`, `RejectedStatusReason24`, `RejectedStatusReason25`, `RejectedStatusReason26`, `RejectedStatusReason29`, `RejectedStatusReason30`, `RejectedStatusReason31`, `RejectedStatusReason32`, `RejectedStatusReason33`, `RejectedStatusReason35`, `RejectedStatusReason36`, `RejectedStatusReason37`, `RejectedStatusReason38`, `RejectedStatusReason39`, `RejectedStatusReason40`, `RejectedStatusReason41`, `RejectedStatusReason43`, `RejectedStatusReason44`, `RejectedStatusReason45`, `RejectedStatusReason52`, `RejectedStatusReason53`, `RejectedStatusReason61`, `RejectedStatusReason64`, `RejectedStatusReason8`, `StatusAndReason10`, `StatusAndReason46`
-
 ## CashClearingSystemRule (99)
 
 > The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks.
@@ -70,14 +62,6 @@ Types: `CashOption100`, `CashOption104`, `CashOption105`, `CashOption107`, `Cash
 Not checked because the lists of income type codes are in an external document of the SMPG (ETYP-ITYP Exemption & Income Type Codes), which is not in the data
 
 Types: `CashOption100`, `CashOption104`, `CashOption105`, `CashOption107`, `CashOption108`, `CashOption110`, `CashOption111`, `CashOption113`, `CashOption115`, `CashOption116`, `CashOption117`, `CashOption118`, `CashOption56`, `CashOption57`, `CashOption58`, `CashOption60`, `CashOption61`, `CashOption63`, `CashOption64`, `CashOption65`, `CashOption66`, `CashOption67`, `CashOption68`, `CashOption69`, `CashOption70`, `CashOption71`, `CashOption72`, `CashOption73`, `CashOption74`, `CashOption75`, `CashOption77`, `CashOption78`, `CashOption79`, `CashOption80`, `CashOption81`, `CashOption82`, `CashOption83`, `CashOption84`, `CashOption85`, `CashOption87`, `CashOption88`, `CashOption90`, `CashOption93`, `CashOption95`, `CashOption96`, `CashOption97`, `CashOption98`, `SecuritiesOption101`, `SecuritiesOption102`, `SecuritiesOption103`, `SecuritiesOption104`, `SecuritiesOption105`, `SecuritiesOption107`, `SecuritiesOption110`, `SecuritiesOption112`, `SecuritiesOption113`, `SecuritiesOption114`, `SecuritiesOption115`, `SecuritiesOption116`, `SecuritiesOption117`, `SecuritiesOption120`, `SecuritiesOption121`, `SecuritiesOption122`, `SecuritiesOption64`, `SecuritiesOption65`, `SecuritiesOption67`, `SecuritiesOption68`, `SecuritiesOption70`, `SecuritiesOption71`, `SecuritiesOption74`, `SecuritiesOption75`, `SecuritiesOption77`, `SecuritiesOption78`, `SecuritiesOption85`, `SecuritiesOption87`, `SecuritiesOption92`, `SecuritiesOption93`, `SecuritiesOption95`, `SecuritiesOption96`, `SecuritiesOption98`
-
-## DenominationRule (73)
-
-> Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field.
-
-Not checked because whether DenominationChoice holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `QuantityAndAccount1`, `QuantityAndAccount100`, `QuantityAndAccount101`, `QuantityAndAccount104`, `QuantityAndAccount106`, `QuantityAndAccount107`, `QuantityAndAccount108`, `QuantityAndAccount111`, `QuantityAndAccount112`, `QuantityAndAccount113`, `QuantityAndAccount114`, `QuantityAndAccount115`, `QuantityAndAccount116`, `QuantityAndAccount117`, `QuantityAndAccount118`, `QuantityAndAccount13`, `QuantityAndAccount14`, `QuantityAndAccount15`, `QuantityAndAccount17`, `QuantityAndAccount2`, `QuantityAndAccount25`, `QuantityAndAccount26`, `QuantityAndAccount27`, `QuantityAndAccount28`, `QuantityAndAccount29`, `QuantityAndAccount3`, `QuantityAndAccount30`, `QuantityAndAccount39`, `QuantityAndAccount41`, `QuantityAndAccount42`, `QuantityAndAccount43`, `QuantityAndAccount44`, `QuantityAndAccount45`, `QuantityAndAccount47`, `QuantityAndAccount49`, `QuantityAndAccount50`, `QuantityAndAccount51`, `QuantityAndAccount54`, `QuantityAndAccount55`, `QuantityAndAccount56`, `QuantityAndAccount57`, `QuantityAndAccount58`, `QuantityAndAccount59`, `QuantityAndAccount60`, `QuantityAndAccount63`, `QuantityAndAccount64`, `QuantityAndAccount65`, `QuantityAndAccount66`, `QuantityAndAccount67`, `QuantityAndAccount68`, `QuantityAndAccount69`, `QuantityAndAccount70`, `QuantityAndAccount71`, `QuantityAndAccount72`, `QuantityAndAccount75`, `QuantityAndAccount76`, `QuantityAndAccount77`, `QuantityAndAccount79`, `QuantityAndAccount8`, `QuantityAndAccount81`, `QuantityAndAccount82`, `QuantityAndAccount83`, `QuantityAndAccount84`, `QuantityAndAccount86`, `QuantityAndAccount88`, `QuantityAndAccount89`, `QuantityAndAccount90`, `QuantityAndAccount93`, `QuantityAndAccount94`, `QuantityAndAccount95`, `QuantityAndAccount96`, `QuantityAndAccount98`, `QuantityAndAccount99`
 
 ## InvestorCapacityRule (70)
 
@@ -191,14 +175,6 @@ Not checked because the elements named are alternatives of one choice, so the ty
 
 Types: `CorporateActionRate100`, `CorporateActionRate101`, `CorporateActionRate102`, `CorporateActionRate103`, `CorporateActionRate104`, `CorporateActionRate106`, `CorporateActionRate107`, `CorporateActionRate108`, `CorporateActionRate109`, `CorporateActionRate111`, `CorporateActionRate119`, `CorporateActionRate120`, `CorporateActionRate124`, `CorporateActionRate126`, `CorporateActionRate131`, `CorporateActionRate133`, `CorporateActionRate136`, `CorporateActionRate138`, `CorporateActionRate139`, `CorporateActionRate140`, `CorporateActionRate141`, `CorporateActionRate86`, `CorporateActionRate87`, `CorporateActionRate88`, `CorporateActionRate92`, `CorporateActionRate94`, `CorporateActionRate97`, `CorporateActionRate98`, `CorporateActionRate99`, `Rate36`, `Rate38`, `Rate42`, `Rate43`, `Rate44`, `Rate46`, `Rate47`, `Rate48`, `Rate49`, `Rate50`, `RateDetails31`, `RateDetails34`
 
-## AdditionalDetailsRule (40)
-
-> Unless bilaterally agreed between the Sender and Receiver, If FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.
-
-Not checked because whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `SecuritiesTradeDetails1`, `SecuritiesTradeDetails107`, `SecuritiesTradeDetails130`, `SecuritiesTradeDetails2`, `SecuritiesTradeDetails25`, `SecuritiesTradeDetails26`, `SecuritiesTradeDetails3`, `SecuritiesTradeDetails31`, `SecuritiesTradeDetails32`, `SecuritiesTradeDetails33`, `SecuritiesTradeDetails34`, `SecuritiesTradeDetails37`, `SecuritiesTradeDetails38`, `SecuritiesTradeDetails50`, `SecuritiesTradeDetails51`, `SecuritiesTradeDetails52`, `SecuritiesTradeDetails53`, `SecuritiesTradeDetails55`, `SecuritiesTradeDetails56`, `SecuritiesTradeDetails58`, `SecuritiesTradeDetails59`, `SecuritiesTradeDetails6`, `SecuritiesTradeDetails62`, `SecuritiesTradeDetails63`, `SecuritiesTradeDetails65`, `SecuritiesTradeDetails66`, `SecuritiesTradeDetails70`, `SecuritiesTradeDetails73`, `SecuritiesTradeDetails74`, `SecuritiesTradeDetails76`, `SecuritiesTradeDetails77`, `SecuritiesTradeDetails78`, `SecuritiesTradeDetails79`, `SecuritiesTradeDetails82`, `SecuritiesTradeDetails83`, `SecuritiesTradeDetails86`, `SecuritiesTradeDetails87`, `SecuritiesTradeDetails88`, `SecuritiesTradeDetails89`, `SecuritiesTradeDetails90`
-
 ## CashClearingSystemRule (39)
 
 > The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSDs and central banks.
@@ -223,14 +199,6 @@ Not checked because describes which combinations of SecuritiesMovementType and S
 
 Types: `SecuritiesTradeDetails105`, `SecuritiesTradeDetails122`, `SecuritiesTradeDetails127`, `SecuritiesTradeDetails137`, `SecuritiesTradeDetails140`, `SecuritiesTradeDetails141`, `SecuritiesTradeDetails152`, `SecuritiesTradeDetails95`, `TransactionDetails113`, `TransactionDetails114`, `TransactionDetails115`, `TransactionDetails121`, `TransactionDetails123`, `TransactionDetails124`, `TransactionDetails128`, `TransactionDetails129`, `TransactionDetails130`, `TransactionDetails131`, `TransactionDetails132`, `TransactionDetails133`, `TransactionDetails134`, `TransactionDetails142`, `TransactionDetails144`, `TransactionDetails145`, `TransactionDetails147`, `TransactionDetails148`, `TransactionDetails154`, `TransactionDetails161`, `TransactionDetails164`, `TransactionDetails165`, `TransactionDetails166`, `TransactionDetails169`, `TransactionDetails170`, `TransactionDetails177`, `TransactionDetails184`, `TransactionDetails185`, `TransactionDetails186`
 
-## AdditionalDetailsRule (36)
-
-> Unless bilaterally agreed between the Sender and Receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `IntraPositionDetails1`, `IntraPositionDetails11`, `IntraPositionDetails12`, `IntraPositionDetails2`, `IntraPositionDetails21`, `IntraPositionDetails22`, `IntraPositionDetails27`, `IntraPositionDetails33`, `IntraPositionDetails34`, `IntraPositionDetails35`, `IntraPositionDetails36`, `IntraPositionDetails41`, `IntraPositionDetails43`, `IntraPositionDetails46`, `IntraPositionDetails47`, `IntraPositionDetails55`, `IntraPositionDetails56`, `IntraPositionDetails58`, `IntraPositionDetails62`, `IntraPositionMovementDetails1`, `IntraPositionMovementDetails11`, `IntraPositionMovementDetails12`, `IntraPositionMovementDetails13`, `IntraPositionMovementDetails14`, `IntraPositionMovementDetails15`, `IntraPositionMovementDetails16`, `IntraPositionMovementDetails17`, `IntraPositionMovementDetails18`, `IntraPositionMovementDetails19`, `IntraPositionMovementDetails20`, `IntraPositionMovementDetails21`, `IntraPositionMovementDetails5`, `IntraPositionMovementDetails7`, `IntraPositionMovementDetails9`, `SecuritiesTradeDetails12`, `SecuritiesTradeDetails5`
-
 ## HoldingAdditionalDetailsRule (36)
 
 > Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.
@@ -254,14 +222,6 @@ Types: `CorporateActionMovementConfirmation002V09`, `CorporateActionMovementConf
 Not checked because usage guidance: who may use the element (global custodians that let their clients specify where securities are held) is not in the message data
 
 Types: `AccountAndBalance1`, `AccountAndBalance10`, `AccountAndBalance11`, `AccountAndBalance15`, `AccountAndBalance16`, `AccountAndBalance17`, `AccountAndBalance2`, `AccountAndBalance21`, `AccountAndBalance22`, `AccountAndBalance25`, `AccountAndBalance26`, `AccountAndBalance3`, `AccountAndBalance33`, `AccountAndBalance34`, `AccountAndBalance35`, `AccountAndBalance37`, `AccountAndBalance38`, `AccountAndBalance39`, `AccountAndBalance9`, `AccountIdentification15`, `AccountIdentification16`, `AccountIdentification17`, `AccountIdentification18`, `AccountIdentification23`, `AccountIdentification25`, `AccountIdentification6`, `AccountIdentification7`, `AccountIdentification8`, `AccountIdentification9`, `CorporateActionOption22`, `CorporateActionOption26`, `CorporateActionOption41`, `CorporateActionOption9`
-
-## AdditionalDetailsRule (32)
-
-> Unless bilaterally agreed between the sender and receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `SecuritiesTradeDetails101`, `SecuritiesTradeDetails102`, `SecuritiesTradeDetails106`, `SecuritiesTradeDetails108`, `SecuritiesTradeDetails109`, `SecuritiesTradeDetails110`, `SecuritiesTradeDetails115`, `SecuritiesTradeDetails117`, `SecuritiesTradeDetails118`, `SecuritiesTradeDetails119`, `SecuritiesTradeDetails120`, `SecuritiesTradeDetails121`, `SecuritiesTradeDetails124`, `SecuritiesTradeDetails128`, `SecuritiesTradeDetails131`, `SecuritiesTradeDetails132`, `SecuritiesTradeDetails133`, `SecuritiesTradeDetails142`, `SecuritiesTradeDetails143`, `SecuritiesTradeDetails145`, `SecuritiesTradeDetails146`, `SecuritiesTradeDetails147`, `SecuritiesTradeDetails149`, `SecuritiesTradeDetails150`, `SecuritiesTradeDetails153`, `SecuritiesTradeDetails91`, `SecuritiesTradeDetails92`, `SecuritiesTradeDetails93`, `SecuritiesTradeDetails96`, `SecuritiesTradeDetails97`, `SecuritiesTradeDetails98`, `SecuritiesTradeDetails99`
 
 ## InvestorCountryCodeRule (30)
 
@@ -295,14 +255,6 @@ Not checked because whether the free text holds information that a structured fi
 
 Types: `AdditionalBalanceBreakdown1`, `AdditionalBalanceInformation11`, `AdditionalBalanceInformation14`, `AdditionalBalanceInformation15`, `AdditionalBalanceInformation16`, `AdditionalBalanceInformation17`, `AdditionalBalanceInformation18`, `AdditionalBalanceInformation19`, `AdditionalBalanceInformation20`, `AdditionalBalanceInformation22`, `AdditionalBalanceInformation23`, `AdditionalBalanceInformation24`, `AdditionalBalanceInformation5`, `AdditionalBalanceInformation6`, `AdditionalBalanceInformation9`, `SubBalanceInformation11`, `SubBalanceInformation14`, `SubBalanceInformation15`, `SubBalanceInformation16`, `SubBalanceInformation17`, `SubBalanceInformation18`, `SubBalanceInformation19`, `SubBalanceInformation20`, `SubBalanceInformation22`, `SubBalanceInformation23`, `SubBalanceInformation24`, `SubBalanceInformation5`, `SubBalanceInformation6`, `SubBalanceInformation9`
 
-## AdditionalDetailsRule (25)
-
-> Unless bilaterally agreed between the Sender and Receiver, if TransactionAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `TransactionDetails103`, `TransactionDetails104`, `TransactionDetails111`, `TransactionDetails112`, `TransactionDetails24`, `TransactionDetails25`, `TransactionDetails26`, `TransactionDetails37`, `TransactionDetails39`, `TransactionDetails56`, `TransactionDetails57`, `TransactionDetails6`, `TransactionDetails62`, `TransactionDetails63`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails75`, `TransactionDetails78`, `TransactionDetails8`, `TransactionDetails90`, `TransactionDetails91`, `TransactionDetails95`, `TransactionDetails96`, `TransactionDetails98`, `TransactionDetails99`
-
 ## AdditionalInformationRule (25)
 
 > The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.
@@ -311,14 +263,6 @@ Not checked because whether the free text holds information that a structured fi
 
 Types: `CorporateActionNarrative27`, `CorporateActionNarrative28`, `CorporateActionNarrative29`, `CorporateActionNarrative36`, `CorporateActionNarrative37`, `CorporateActionNarrative41`, `CorporateActionNarrative42`, `CorporateActionNarrative43`, `CorporateActionNarrative45`, `CorporateActionNarrative46`, `CorporateActionNarrative48`, `CorporateActionNarrative49`, `CorporateActionNarrative51`, `CorporateActionNarrative52`, `CorporateActionNarrative53`, `CorporateActionNarrative55`, `CorporateActionNarrative56`, `CorporateActionNarrative57`, `CorporateActionNarrative59`, `CorporateActionNarrative60`, `CorporateActionNarrative61`, `CorporateActionNarrative62`, `CorporateActionNarrative64`, `CorporateActionNarrative65`, `CorporateActionNarrative66`
 
-## AdditionalInformationRule (25)
-
-> All elements in the AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `CorporateActionInstructionStatusAdvice002V07`, `CorporateActionInstructionStatusAdvice002V08`, `CorporateActionInstructionStatusAdvice002V09`, `CorporateActionInstructionStatusAdvice002V10`, `CorporateActionInstructionStatusAdvice002V11`, `CorporateActionInstructionStatusAdvice002V12`, `CorporateActionInstructionStatusAdvice002V13`, `CorporateActionInstructionStatusAdvice002V14`, `CorporateActionInstructionStatusAdvice002V15`, `CorporateActionInstructionStatusAdviceV01`, `CorporateActionInstructionStatusAdviceV02`, `CorporateActionInstructionStatusAdviceV03`, `CorporateActionInstructionStatusAdviceV04`, `CorporateActionInstructionStatusAdviceV05`, `CorporateActionInstructionStatusAdviceV06`, `CorporateActionInstructionStatusAdviceV07`, `CorporateActionInstructionStatusAdviceV08`, `CorporateActionInstructionStatusAdviceV09`, `CorporateActionInstructionStatusAdviceV10`, `CorporateActionInstructionStatusAdviceV11`, `CorporateActionInstructionStatusAdviceV12`, `CorporateActionInstructionStatusAdviceV13`, `CorporateActionInstructionStatusAdviceV14`, `CorporateActionInstructionStatusAdviceV15`, `CorporateActionInstructionStatusAdviceV16`
-
 ## ScripOrDividendReinvestment2Rule (25)
 
 > If CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/NotionalDividendPayableAmount or CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/NotionalTaxAmount is present, then CorporateActionGeneralInformation/EventType/Code value must be DVSC (ScripDividend).
@@ -326,14 +270,6 @@ Types: `CorporateActionInstructionStatusAdvice002V07`, `CorporateActionInstructi
 Not checked because the text names CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/NotionalDividendPayableAmount and NotionalTaxAmount, but CashOption45 has no AmountDetails (its amount is PostingAmount): a defect of the specification's text for this type, and which elements it means is not guessed (to be ruled on)
 
 Types: `CorporateActionMovementConfirmation002V07`, `CorporateActionMovementConfirmation002V08`, `CorporateActionMovementConfirmation002V09`, `CorporateActionMovementConfirmation002V10`, `CorporateActionMovementConfirmation002V11`, `CorporateActionMovementConfirmation002V12`, `CorporateActionMovementConfirmation002V13`, `CorporateActionMovementConfirmation002V14`, `CorporateActionMovementConfirmation002V15`, `CorporateActionMovementConfirmation002V16`, `CorporateActionMovementConfirmationV07`, `CorporateActionMovementConfirmationV08`, `CorporateActionMovementConfirmationV09`, `CorporateActionMovementConfirmationV10`, `CorporateActionMovementConfirmationV11`, `CorporateActionMovementConfirmationV12`, `CorporateActionMovementConfirmationV13`, `CorporateActionMovementConfirmationV14`, `CorporateActionMovementConfirmationV15`, `CorporateActionMovementConfirmationV16`, `CorporateActionMovementConfirmationV17`, `CorporateActionMovementReversalAdvice002V07`, `CorporateActionMovementReversalAdvice002V08`, `CorporateActionMovementReversalAdviceV07`, `CorporateActionMovementReversalAdviceV08`
-
-## AdditionalInformationRule (24)
-
-> All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `CorporateActionInstructionCancellationRequestStatusAdvice002V06`, `CorporateActionInstructionCancellationRequestStatusAdvice002V07`, `CorporateActionInstructionCancellationRequestStatusAdvice002V08`, `CorporateActionInstructionCancellationRequestStatusAdvice002V09`, `CorporateActionInstructionCancellationRequestStatusAdvice002V10`, `CorporateActionInstructionCancellationRequestStatusAdvice002V11`, `CorporateActionInstructionCancellationRequestStatusAdvice002V12`, `CorporateActionInstructionCancellationRequestStatusAdvice002V13`, `CorporateActionInstructionCancellationRequestStatusAdvice002V14`, `CorporateActionInstructionCancellationRequestStatusAdviceV01`, `CorporateActionInstructionCancellationRequestStatusAdviceV02`, `CorporateActionInstructionCancellationRequestStatusAdviceV03`, `CorporateActionInstructionCancellationRequestStatusAdviceV04`, `CorporateActionInstructionCancellationRequestStatusAdviceV05`, `CorporateActionInstructionCancellationRequestStatusAdviceV06`, `CorporateActionInstructionCancellationRequestStatusAdviceV07`, `CorporateActionInstructionCancellationRequestStatusAdviceV08`, `CorporateActionInstructionCancellationRequestStatusAdviceV09`, `CorporateActionInstructionCancellationRequestStatusAdviceV10`, `CorporateActionInstructionCancellationRequestStatusAdviceV11`, `CorporateActionInstructionCancellationRequestStatusAdviceV12`, `CorporateActionInstructionCancellationRequestStatusAdviceV13`, `CorporateActionInstructionCancellationRequestStatusAdviceV14`, `CorporateActionInstructionCancellationRequestStatusAdviceV15`
 
 ## NoAccountOwnerTransactionIdentificationRule (24)
 
@@ -366,22 +302,6 @@ Types: `TransactionDetails100`, `TransactionDetails104`, `TransactionDetails105`
 Not checked because describes which combinations of SecuritiesMovementType and SecuritiesTransactionType codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks
 
 Types: `TransactionDetails100`, `TransactionDetails104`, `TransactionDetails105`, `TransactionDetails110`, `TransactionDetails111`, `TransactionDetails22`, `TransactionDetails26`, `TransactionDetails36`, `TransactionDetails39`, `TransactionDetails5`, `TransactionDetails53`, `TransactionDetails56`, `TransactionDetails61`, `TransactionDetails62`, `TransactionDetails69`, `TransactionDetails7`, `TransactionDetails70`, `TransactionDetails75`, `TransactionDetails79`, `TransactionDetails87`, `TransactionDetails90`, `TransactionDetails96`, `TransactionDetails97`, `TransactionDetails99`
-
-## AdditionalDetailsRule (23)
-
-> Unless bilaterally agreed between the Sender and Receiver, if FinancialInstrumentAttributeAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `FinancialInstrumentAttributes111`, `FinancialInstrumentAttributes112`, `FinancialInstrumentAttributes119`, `FinancialInstrumentAttributes122`, `FinancialInstrumentAttributes124`, `FinancialInstrumentAttributes138`, `FinancialInstrumentAttributes15`, `FinancialInstrumentAttributes20`, `FinancialInstrumentAttributes21`, `FinancialInstrumentAttributes31`, `FinancialInstrumentAttributes35`, `FinancialInstrumentAttributes36`, `FinancialInstrumentAttributes4`, `FinancialInstrumentAttributes44`, `FinancialInstrumentAttributes63`, `FinancialInstrumentAttributes64`, `FinancialInstrumentAttributes75`, `FinancialInstrumentAttributes78`, `FinancialInstrumentAttributes8`, `FinancialInstrumentAttributes91`, `FinancialInstrumentAttributes92`, `FinancialInstrumentAttributes95`, `FinancialInstrumentAttributes97`
-
-## AdditionalDetailsRule (22)
-
-> Unless bilaterally agreed between the sender and receiver, if TransactionAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `TransactionDetails114`, `TransactionDetails115`, `TransactionDetails123`, `TransactionDetails124`, `TransactionDetails128`, `TransactionDetails129`, `TransactionDetails130`, `TransactionDetails131`, `TransactionDetails132`, `TransactionDetails133`, `TransactionDetails144`, `TransactionDetails145`, `TransactionDetails147`, `TransactionDetails154`, `TransactionDetails164`, `TransactionDetails165`, `TransactionDetails169`, `TransactionDetails170`, `TransactionDetails184`, `TransactionDetails185`, `TransactionDetails186`, `TransactionDetails187`
 
 ## CorporateActionEventIdentificationRule (22)
 
@@ -478,14 +398,6 @@ Types: `Linkages1`, `Linkages17`, `Linkages37`, `Linkages38`, `Linkages43`, `Lin
 Not checked because usage guidance: the SettlementInstruction is for the plain vanilla settlement of the opening and closing leg of securities financing; what is plain vanilla is a matter of meaning
 
 Types: `SecuritiesSettlementTransactionInstruction002V06`, `SecuritiesSettlementTransactionInstruction002V07`, `SecuritiesSettlementTransactionInstruction002V08`, `SecuritiesSettlementTransactionInstruction002V09`, `SecuritiesSettlementTransactionInstruction002V10`, `SecuritiesSettlementTransactionInstruction002V11`, `SecuritiesSettlementTransactionInstructionV01`, `SecuritiesSettlementTransactionInstructionV02`, `SecuritiesSettlementTransactionInstructionV03`, `SecuritiesSettlementTransactionInstructionV04`, `SecuritiesSettlementTransactionInstructionV05`, `SecuritiesSettlementTransactionInstructionV06`, `SecuritiesSettlementTransactionInstructionV07`, `SecuritiesSettlementTransactionInstructionV08`, `SecuritiesSettlementTransactionInstructionV09`, `SecuritiesSettlementTransactionInstructionV10`, `SecuritiesSettlementTransactionInstructionV11`, `SecuritiesSettlementTransactionInstructionV12`, `SecuritiesSettlementTransactionInstructionV13`
-
-## AdditionalReasonInforrmationRule (18)
-
-> AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
-
-Not checked because whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `PendingStatusReason16`, `PendingStatusReason26`, `PendingStatusReason34`, `RejectedStatusReason27`, `RejectedStatusReason28`, `RejectedStatusReason34`, `RejectedStatusReason42`, `RejectedStatusReason54`, `RejectedStatusReason56`, `RejectedStatusReason57`, `RejectedStatusReason58`, `RejectedStatusReason59`, `RejectedStatusReason60`, `RejectedStatusReason62`, `RejectedStatusReason63`, `RejectedStatusReason65`, `ReturnedStatusReason1`, `ReturnedStatusReason2`
 
 ## GrossDividendRate3Rule (18)
 
@@ -1071,14 +983,6 @@ Not checked because describes which combinations of SecuritiesMovementType and S
 
 Types: `SecuritiesSettlementTransactionAllegementNotification002V05`, `SecuritiesSettlementTransactionAllegementNotification002V06`, `SecuritiesSettlementTransactionAllegementNotification002V07`, `SecuritiesSettlementTransactionAllegementNotificationV01`, `SecuritiesSettlementTransactionAllegementNotificationV02`, `SecuritiesSettlementTransactionAllegementNotificationV03`, `SecuritiesSettlementTransactionAllegementNotificationV04`, `SecuritiesSettlementTransactionAllegementNotificationV05`, `SecuritiesSettlementTransactionAllegementNotificationV06`, `SecuritiesSettlementTransactionAllegementNotificationV07`
 
-## AdditionalDetailsRule (9)
-
-> Unless bilaterally agreed between the Sender and Receiver, If SettlementInstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
-
-Not checked because depends on the meaning of the free text (whether it holds information that can be provided in a structured field) and on a bilateral agreement between Sender and Receiver: not checkable on the message.
-
-Types: `SecuritiesFinancingTransactionDetails17`, `SecuritiesFinancingTransactionDetails2`, `SecuritiesFinancingTransactionDetails21`, `SecuritiesFinancingTransactionDetails24`, `SecuritiesFinancingTransactionDetails26`, `SecuritiesFinancingTransactionDetails33`, `SecuritiesFinancingTransactionDetails35`, `SecuritiesFinancingTransactionDetails36`, `SecuritiesFinancingTransactionDetails8`
-
 ## DesignationRule (9)
 
 > If ProductTransfer\Portfolio\ISA is present, then TransferorAccount\Designation is not allowed. If ProductTransfer\Portfolio\Portfolio is present, then TransferorAccount\Designation is allowed.
@@ -1142,14 +1046,6 @@ Types: `RedemptionMultipleOrderV02`, `RedemptionOrderV03`, `RedemptionOrderV04`,
 Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise (bilaterally, or as the element definition advises), is not in the message data (usage guidance: bilaterally agreed)
 
 Types: `CorporateActionNarrative26`, `CorporateActionNarrative39`, `CorporateActionNarrative44`, `CorporateActionNarrative47`, `CorporateActionNarrative50`, `CorporateActionNarrative54`, `CorporateActionNarrative58`, `CorporateActionNarrative63`
-
-## AdditionalReasonInformationRule (8)
-
-> The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
-
-Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
-
-Types: `AcceptedStatusReason11`, `AcceptedStatusReason4`, `AcceptedStatusReason7`, `AcceptedStatusReason8`, `PendingProcessingStatusReason1`, `ProprietaryStatusAndReason5`, `ReceivedStatusReason1`, `RejectedStatusReason12`
 
 ## AffectedAndUnaffectedBalanceRule (8)
 
@@ -1327,14 +1223,6 @@ Not checked because describes which combinations of the movement type and the tr
 
 Types: `SecuritiesSettlementTransactionConfirmation002V09`, `SecuritiesSettlementTransactionConfirmation002V10`, `SecuritiesSettlementTransactionConfirmation002V11`, `SecuritiesSettlementTransactionConfirmationV09`, `SecuritiesSettlementTransactionConfirmationV10`, `SecuritiesSettlementTransactionConfirmationV11`, `SecuritiesSettlementTransactionConfirmationV12`, `SecuritiesSettlementTransactionConfirmationV13`
 
-## AdditionalDetailsRule (7)
-
-> Unless bilaterally agreed between the sender and receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `IntraPositionDetails52`, `IntraPositionDetails53`, `IntraPositionDetails59`, `IntraPositionDetails61`, `IntraPositionDetails65`, `SecuritiesTradeDetails100`, `SecuritiesTradeDetails103`
-
 ## BeneficialOwnerBreakdownRequestUGRule (7)
 
 > If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23).
@@ -1406,14 +1294,6 @@ Types: `SecuritiesSettlementTransactionStatusAdviceV08`, `SecuritiesSettlementTr
 Not checked because checkable (TotalUnitsNumber equals the sum of the UnitsNumber of the UnitsDetails items, when there are any), but the reading vocabulary has no sum over the value of a variant of a choice (Units of each UnitsDetails and TotalUnitsNumber are choices of Unit1Choice): a follow-up of the area work.
 
 Types: `Transfer28`, `Transfer29`, `Transfer31`, `Transfer33`, `Transfer35`, `Transfer37`, `Transfer38`
-
-## AdditionalDetailsRule (6)
-
-> Unless bilaterally agreed between the sender and receiver, if SettlementInstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
-
-Not checked because whether free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `SecuritiesFinancingTransactionDetails44`, `SecuritiesFinancingTransactionDetails49`, `SecuritiesFinancingTransactionDetails52`, `SecuritiesFinancingTransactionDetails53`, `SecuritiesFinancingTransactionDetails57`, `SecuritiesFinancingTransactionDetails59`
 
 ## AdditionalInformationRule (6)
 
@@ -2177,35 +2057,11 @@ Types: `SwitchOrderV02`, `SwitchOrderV03`
 
 ## AdditionalDetailsRule (2)
 
-> Unless bilaterally agreed between the Sender and Receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.
-
-Not checked because depends on the meaning of the free text (whether it holds information that can be provided in a structured field) and on a bilateral agreement between Sender and Receiver: not checkable on the message.
-
-Types: `SecuritiesTradeDetails67`, `SecuritiesTradeDetails75`
-
-## AdditionalDetailsRule (2)
-
 > Unless bilaterally agreed between the Sender and Receiver, if DeclarationlDetails and/or PartyContactDetails are present, then they must not contain information that can be provided in a structured field.
 
 Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
 
 Types: `PartyTextInformation2`, `PartyTextInformation4`
-
-## AdditionalDetailsRule (2)
-
-> Unless bilaterally agreed between the sender and receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured element.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `SecuritiesTradeDetails116`, `SecuritiesTradeDetails125`
-
-## AdditionalReasonInforrmationRule (2)
-
-> AdditionalReasonInformation must not contain information that can be provided in a structured field unless bilaterally agreed.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `PendingCancellationStatusReason10`, `PendingCancellationStatusReason14`
 
 ## AddressRule (2)
 
@@ -2798,22 +2654,6 @@ Types: `SwitchOrderCancellationInstructionV02`
 Not checked because usage guidance on when the indicator is used (to say that a report is blank on purpose); the reason for sending a blank report is not in the message data
 
 Types: `Statement78`
-
-## AdditionaInformationRule (1)
-
-> The AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
-
-Not checked because whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-
-Types: `CancelledStatusReason16`
-
-## AdditionalDetailsRule (1)
-
-> Unless bilaterally agreed between the sender and the receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
-
-Not checked because whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
-
-Types: `IntraBalance5`
 
 ## AdditionalInforrmationRule (1)
 

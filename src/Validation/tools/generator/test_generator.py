@@ -429,6 +429,16 @@ class TranslationTests(unittest.TestCase):
         e = g.section("x", "IA", ("AND", [("SameInAll", "/Coll[*]/X", None)]))
         self.assertEqual(e, "RuleOps.AllSame((x?.Coll ?? []).Select(i1 => i1?.X))")
 
+    def test_a_check_that_reads_the_context_and_warns_is_written_with_both(self):
+        # a named check with "context", "related" and "severity" passes ctx.Iso(), ends the detail with the related property, and reports a warning
+        translation = {"rule": "ProseRule", "text": self.PROSE, "reading": "r", "check": "MisplacedValueChecks.AdditionalTextsHoldAStructuredValue",
+                       "context": True, "related": True, "severity": "Warning", "args": ["Name"], "rules": []}
+        report, code = self.emit(translation)
+        self.assertEqual(report["pending"], [])
+        self.assertIn('MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "Name")', code)
+        self.assertIn("ctx.Path(finding.Related)", code)
+        self.assertIn("FluentValidation.Severity.Warning", code)
+
     def test_all_different_over_the_items_of_a_collection(self):
         g = gv.Gen(FakeModel())
         e = g.section("x", "IA", ("AND", [("AllDifferent", "/Coll[*]/X", None)]))
@@ -481,8 +491,9 @@ class TranslationFilesTests(unittest.TestCase):
             if t.get("rules") or t.get("check"):
                 self.assertTrue(t.get("reading"), f)
             if t.get("check"):
-                checks = open(os.path.join(gv.REPO_ROOT, "src", "Validation", "Context", "CoexistenceChecks.cs"), encoding="utf-8").read()
-                self.assertIn(f" {t['check']}(", checks, f)  # the check a reading names exists
+                context_dir = os.path.join(gv.REPO_ROOT, "src", "Validation", "Context")
+                checks = "".join(open(os.path.join(context_dir, c), encoding="utf-8").read() for c in os.listdir(context_dir) if c.endswith("Checks.cs"))
+                self.assertIn(f" {t['check'].split('.')[-1]}(", checks, f)  # the check a reading names exists
 
     def test_each_reading_uses_only_the_rule_types_the_generator_knows(self):
         known = {"Presence", "Absence", "EqualToValue", "DifferentFromValue", "EqualToNode", "DifferentFromNode", "WithInList",

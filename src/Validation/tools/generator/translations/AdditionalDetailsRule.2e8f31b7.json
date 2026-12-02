@@ -1,7 +1,13 @@
 {
  "rule": "AdditionalDetailsRule",
  "text": "Unless bilaterally agreed between the Sender and Receiver, if TransactionAdditionalDetails is present, then it must not contain information that can be provided in a structured field.",
- "reading": "",
+ "reading": "a value in TransactionAdditionalDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs",
  "rules": [],
- "known_issue": "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)"
+ "check": "MisplacedValueChecks.AdditionalTextsHoldAStructuredValue",
+ "context": true,
+ "related": true,
+ "severity": "Warning",
+ "args": [
+  "TransactionAdditionalDetails"
+ ]
 }

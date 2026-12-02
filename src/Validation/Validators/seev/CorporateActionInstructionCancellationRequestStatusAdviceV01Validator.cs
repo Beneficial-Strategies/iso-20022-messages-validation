@@ -47,8 +47,14 @@ public partial class CorporateActionInstructionCancellationRequestStatusAdviceV0
         RuleFor(x => x.MessageRecipient).SetValidator(partyIdentification10ChoiceValidator!);
         RuleForEach(x => x.Extension).SetValidator(extension2Validator!);
 
-        // AdditionalInformationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-        //   All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed.
+        // ── AdditionalInformationRule ── a value in AdditionalInformation that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
+        // All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed.
+        // (the rule is read from the prose (translations/AdditionalInformationRule.d464b912.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "AdditionalInformation"))
+                ctx.Report("AdditionalInformationRule", "CorporateActionInstructionCancellationRequestStatusAdviceV01: All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalInformationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // ── CoexistenceCharacterSetXRule ── during the coexistence with ISO 15022, every text field of the message uses only characters of the ISO 15022 character set X (the set the text means: it lists no digits and no space; ruling on issue 94)
         // During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.

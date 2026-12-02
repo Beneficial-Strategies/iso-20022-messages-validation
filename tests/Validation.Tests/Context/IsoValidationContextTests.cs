@@ -230,4 +230,12 @@ public class IsoValidationContextTests
 
         Assert.Equal(2, errors.Count); // on for the caller, so on for both
     }
+
+    [Fact]
+    public void TheStateStaysExtensible_ItIsNotSealed()
+    {
+        // an application derives from the state for what only its own rules read; sealing it would take that away
+        Assert.False(typeof(IsoValidationContext).IsSealed);
+        Assert.False(typeof(MisplacedValueCandidate).IsSealed);
+    }
 }

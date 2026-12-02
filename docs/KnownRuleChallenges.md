@@ -28,10 +28,10 @@ and every component and choice they reach: **21,850 types**. The rest of the sta
 |---|---:|
 | **Rules of the specification** (guidelines excluded) | **15,369** |
 | Implemented, from the specification's expression | 7,408 |
-| Implemented, read from the specification's prose (`translations/`) | 3,297 |
+| Implemented, read from the specification's prose (`translations/`) | 3,753 |
 | Implemented, written by hand (`<Type>Validator.Rules.cs`) | 2 |
-| **Implemented** | **10,707 (69.7%)** |
-| Not checkable on the message: the known issues of this file | 4,662 (30.3%) |
+| **Implemented** | **11,163 (72.6%)** |
+| Not checkable on the message: the known issues of this file | 4,206 (27.4%) |
 | Still to do | 0 |
 | | |
 | Guidelines, credited to the UI layer | 1,771 |
@@ -44,11 +44,11 @@ script says 50.6% are implemented so far.
 ## The sentence for the release
 
 > Of the **15,369** rules specified in the standard for payments, cash management, ATM, card, collateral, trade services, securities clearing, reference data, foreign exchange, account management, authorities and administration (acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv), **5,870** cannot easily be implemented because of
-> interpretive or derivative challenges. This represents **30.3%** of the rules. The type system enforces a further 48,705 members
+> interpretive or derivative challenges. This represents **27.4%** of the rules. The type system enforces a further 48,705 members
 > (the formats, lengths and code sets of the standard), and 1,771 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
 
-The 4,662 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
+The 4,206 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
 
 ## The rule for a known issue
 
@@ -60,7 +60,7 @@ this file, and as a comment in the validator.
 A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 118 of the 120 distinct readings, 3,139 cases, run against the generated validators, none differs), and
 when it is doubtful moved here and relaxed, not kept as an error.
 
-## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (4,662)
+## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (4,206)
 
 | Rule | Where | Why it cannot be checked |
 |---|---:|---|
@@ -95,9 +95,14 @@ reported to the maintainers.
 Rules whose satisfaction cannot (or cannot completely) be measured on the message.
 
 * **Bilateral agreement.** "Unless bilaterally agreed between the Sender and Receiver, ... must not contain information that can be
-  provided in a structured field" (`HoldingAdditionalDetailsRule`, `AdditionalInformationRule`, 24 + 6 + 1 types, and more in the
-  unread texts). Whether anything was agreed is outside the message; whether the free text "could be provided in a structured
-  field" is a judgment about meaning. Known issue, relaxed.
+  provided in a structured field" (`AdditionalDetailsRule`, `AdditionalReasonInformationRule`, `DenominationRule`, `AdditionalInformationRule`: 34 texts). Whether anything was agreed is
+  outside the message, and whether a free text "could be provided in a structured field" is a judgment about meaning. **Done in part, as a warning**: where the free text holds a value
+  that looks like the value of a field next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID; the siblings, the members of sibling components and the variants of sibling choices), the
+  validator warns, saying where in the text the value is and which field it belongs in, and never what it is (issue #102). The caller says what is reported
+  (`IsoValidationContext.ReportMisplacedValue`, which is asked for each match with its type, place and target; on by default), which is also how "bilaterally agreed" is expressed. A BIC has
+  no check digit and every uppercase word of 8 or 11 letters has its shape, so a BIC is taken only where it is the whole text; the others are found among words. 20 of the 34 texts are read
+  (456 types); 14 are not: 7 name a member with a spelling defect (`SubBalanceAdditionnalDetails`, `DeclarionDetails`, `Additionalnformation`) and 7 add an exemption ("advised differently in
+  the element definition") that the message does not carry.
 * **A branch of the same agent.** `ChargesAccountAgentRule` (26 types): the charges account agent "must contain a branch of the
   debtor (creditor) agent". Measurable when both agents carry the same kind of identifier (BIC, clearing member, LEI) and partly
   when not. **Done in part**: an error only when both carry the same kind of identifier and the institutions differ (a BIC by its first eight characters; an LEI; a clearing member of the same system); silent otherwise.

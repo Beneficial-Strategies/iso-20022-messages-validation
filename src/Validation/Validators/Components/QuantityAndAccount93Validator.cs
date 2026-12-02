@@ -24,8 +24,14 @@ public partial class QuantityAndAccount93Validator : AbstractValidator<IQuantity
         RuleFor(x => x.SafekeepingPlace).SetValidator(safeKeepingPlace4Validator!);
         RuleForEach(x => x.QuantityBreakdown).SetValidator(quantityBreakdown48Validator!);
 
-        // DenominationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether DenominationChoice holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-        //   Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field.
+        // ── DenominationRule ── a value in DenominationChoice_ that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
+        // Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field.
+        // (the rule is read from the prose (translations/DenominationRule.ed052cba.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "DenominationChoice_"))
+                ctx.Report("DenominationRule", "QuantityAndAccount93: Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field. (DenominationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // SafekeepingPlaceGuideline: a guideline of the specification, not a rule to check:
         //   When used (see usage rule SafekeepingPlaceRule), unless special arrangements exist between the account servicer and the account owner, it is recommended to use the place of safekeeping field following the market practice described below: • SafekeepingPlaceType/SharesHeldAtNCSD: a NCSD's BIC will be used for domestic and NCSD to NCSD settlement instructions. • SafekeepingPlaceType/SharesHeldAtICSD: an ICSD's BIC will be used for ICSD internal, ICSD/local and ICSD to ICSD settlement instructions. • SafekeepingPlaceType/SharesHeldAtLoaclCustodian: applicable, for instance, when the account servicer is a global custodian and provides the account owner with a position reporting at global custodian's agents' level. When instructing, the fund manager would therefore mention, as a place of safekeeping, the BIC of the global custodian's agent on the market. Absence of SafekeepingPlace means that: • The SafekeepingPlace information is kept by the account servicer (SLA, account structure, ETC.) and should not be provided by the account owner. • The SafekeepingPlace is the counterparty's Depository. The transaction is therefore domestic (to an NCSD) or internal to an ICSD. For more details, see the relevant market practice document on www.smpg.info.

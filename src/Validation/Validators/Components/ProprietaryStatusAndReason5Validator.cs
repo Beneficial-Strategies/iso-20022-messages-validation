@@ -22,8 +22,14 @@ public partial class ProprietaryStatusAndReason5Validator : AbstractValidator<IP
         RuleFor(x => x.Reason).NotNull().WithMessage("ProprietaryStatusAndReason5.Reason is required (1..1)."); 
         RuleFor(x => x.Reason).SetValidator(proprietaryReason1ChoiceValidator!);
 
-        // AdditionalReasonInformationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
-        //   The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+        // ── AdditionalReasonInformationRule ── a value in AdditionalReasonInformation that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
+        // The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+        // (the rule is read from the prose (translations/AdditionalReasonInformationRule.4d9502bb.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "AdditionalReasonInformation"))
+                ctx.Report("AdditionalReasonInformationRule", "ProprietaryStatusAndReason5: The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalReasonInformationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         AddHandWrittenRules();
     }

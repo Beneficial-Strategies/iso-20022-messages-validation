@@ -51,20 +51,12 @@ public class IsoValidationContextTestingTests
         Assert.Equal(refused, _sut.ValidateWith(Party(text), iso => iso.WithCoexistence(coexistence)).Errors.Any(IsTheCoexistenceRule));
 
     [Fact]
-    public void TheDateOfProcessing_IsFixedForARule()
-    {
-        var iso = IsoValidationContext.Default.WithProcessingDate(new DateTime(2026, 1, 31, 17, 45, 0));
-
-        Assert.Equal(new DateTime(2026, 1, 31), iso.CurrentProcessingDate());
-    }
-
-    [Fact]
     public void TheConveniences_KeepTheTypeOfADerivedState()
     {
         IsoValidationContext company = new CompanyState();
 
         Assert.IsType<CompanyState>(company.WithCoexistence(true));
-        Assert.IsType<CompanyState>(company.WithProcessingDate(new DateTime(2026, 1, 31)));
+        Assert.IsType<CompanyState>(company.WithMisplacedValueFilter(_ => false));
     }
 
     // ── What a container passes down, seen by a probe where the child would be ───────────────────────────────────────────

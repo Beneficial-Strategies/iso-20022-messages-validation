@@ -1,7 +1,14 @@
 {
  "rule": "AdditionalDetailsRule",
  "text": "Unless bilaterally agreed between the Sender and Receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.",
- "reading": "",
+ "reading": "a value in FXAdditionalDetails or SettlementInstructionProcessingAdditionalDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs",
  "rules": [],
- "known_issue": "Depends on the meaning of the free text (whether it holds information that can be provided in a structured field) and on a bilateral agreement between Sender and Receiver: not checkable on the message."
+ "check": "MisplacedValueChecks.AdditionalTextsHoldAStructuredValue",
+ "context": true,
+ "related": true,
+ "severity": "Warning",
+ "args": [
+  "FXAdditionalDetails",
+  "SettlementInstructionProcessingAdditionalDetails"
+ ]
 }

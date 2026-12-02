@@ -1,5 +1,13 @@
 {
  "rule": "AdditionalReasonInformationRule",
  "text": "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.",
- "known_issue": "whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data"
+ "reading": "a value in AdditionalReasonInformation that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs",
+ "check": "MisplacedValueChecks.AdditionalTextsHoldAStructuredValue",
+ "context": true,
+ "related": true,
+ "severity": "Warning",
+ "args": [
+  "AdditionalReasonInformation"
+ ],
+ "rules": []
 }

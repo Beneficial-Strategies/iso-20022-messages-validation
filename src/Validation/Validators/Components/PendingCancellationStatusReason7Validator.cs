@@ -19,8 +19,14 @@ public partial class PendingCancellationStatusReason7Validator : AbstractValidat
         RuleFor(x => x.ReasonCode).NotNull().WithMessage("PendingCancellationStatusReason7.ReasonCode is required (1..1)."); 
         RuleFor(x => x.ReasonCode).SetValidator(pendingCancellationReason5ChoiceValidator!);
 
-        // AdditionalReasonInforrmationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
-        //   The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+        // ── AdditionalReasonInforrmationRule ── a value in AdditionalReasonInformation that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
+        // The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+        // (the rule is read from the prose (translations/AdditionalReasonInforrmationRule.4d9502bb.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "AdditionalReasonInformation"))
+                ctx.Report("AdditionalReasonInforrmationRule", "PendingCancellationStatusReason7: The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalReasonInforrmationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // AccountServicerDeadlineMissedGuideline: a guideline of the specification, not a rule to check:
         //   When ReasonCode/Code is ADEA (Account Servicer Deadline Missed), the instruction is assumed to be processed “on a best effort basis” by the account servicer.
