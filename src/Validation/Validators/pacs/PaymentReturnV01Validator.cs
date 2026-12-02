@@ -152,11 +152,16 @@ public partial class PaymentReturnV01Validator : AbstractValidator<IPaymentRetur
         // ── TotalReturnedInterbankSettlementAmount1Rule ── if GroupHeader.TotalReturnedInterbankSettlementAmount is present: GroupHeader.TotalReturnedInterbankSettlementAmount.@Currency is one value in all items (with /TransactionInformation[*]/ReturnedInterbankSettlementAmount/@Currency)
         // If GroupHeader/TotalReturnedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReturnedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReturnedInterbankSettlementAmount. .
         // (the rule is read from the prose (translations/TotalReturnedInterbankSettlementAmount1Rule.0b87e227.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.TotalReturnedInterbankSettlementAmount is not null) || (RuleOps.AllSame(new object?[] { x?.GroupHeader?.TotalReturnedInterbankSettlementAmount?.Currency }.Concat((x?.TransactionInformation ?? []).Select(i1 => i1?.ReturnedInterbankSettlementAmount).Select(v => (object?)v?.Currency)))))
-            .WithName("TotalReturnedInterbankSettlementAmount1Rule")
-            .WithErrorCode("TotalReturnedInterbankSettlementAmount1Rule")
-            .WithMessage("PaymentReturnV01: If GroupHeader/TotalReturnedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReturnedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReturnedInterbankSettlementAmount. . (TotalReturnedInterbankSettlementAmount1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalReturnedInterbankSettlementAmount1Rule", "PaymentReturnV01: If GroupHeader/TotalReturnedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReturnedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReturnedInterbankSettlementAmount. . (TotalReturnedInterbankSettlementAmount1Rule).", property, expected);
+            if (x?.GroupHeader?.TotalReturnedInterbankSettlementAmount is not null)
+            {
+                if (!(RuleOps.AllSame(new object?[] { x?.GroupHeader?.TotalReturnedInterbankSettlementAmount?.Currency }.Concat((x?.TransactionInformation ?? []).Select(i2 => i2?.ReturnedInterbankSettlementAmount).Select(v => (object?)v?.Currency)))))
+                    Fail("GroupHeader.TotalReturnedInterbankSettlementAmount.Currency", "GroupHeader.TotalReturnedInterbankSettlementAmount.@Currency is one value in all items (with /TransactionInformation[*]/ReturnedInterbankSettlementAmount/@Currency)");
+            }
+        });
 
         // ── TotalReturnedInterbankSettlementAmount2Rule ── if GroupHeader.TotalReturnedInterbankSettlementAmount is present: GroupHeader.TotalReturnedInterbankSettlementAmount equals sum of TransactionInformation/ReturnedInterbankSettlementAmount
         // GroupHeader/TotalReturnedInterbankSettlementAmount must equal the sum of all occurrences of TransactionInformation/ReturnedInterbankSettlementAmount when present.

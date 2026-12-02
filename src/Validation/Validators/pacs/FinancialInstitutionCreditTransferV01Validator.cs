@@ -69,11 +69,16 @@ public partial class FinancialInstitutionCreditTransferV01Validator : AbstractVa
         // ── TotalInterbankSettlementAmount1Rule ── if GroupHeader.TotalInterbankSettlementAmount is present: GroupHeader.TotalInterbankSettlementAmount.@Currency is one value in all items (with /CreditTransferTransactionInformation[*]/InterbankSettlementAmount/@Currency)
         // If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount. .
         // (the rule is read from the prose (translations/TotalInterbankSettlementAmount1Rule.5479b89e.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.TotalInterbankSettlementAmount is not null) || (RuleOps.AllSame(new object?[] { x?.GroupHeader?.TotalInterbankSettlementAmount?.Currency }.Concat((x?.CreditTransferTransactionInformation ?? []).Select(i1 => i1?.InterbankSettlementAmount).Select(v => (object?)v?.Currency)))))
-            .WithName("TotalInterbankSettlementAmount1Rule")
-            .WithErrorCode("TotalInterbankSettlementAmount1Rule")
-            .WithMessage("FinancialInstitutionCreditTransferV01: If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount. . (TotalInterbankSettlementAmount1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalInterbankSettlementAmount1Rule", "FinancialInstitutionCreditTransferV01: If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount. . (TotalInterbankSettlementAmount1Rule).", property, expected);
+            if (x?.GroupHeader?.TotalInterbankSettlementAmount is not null)
+            {
+                if (!(RuleOps.AllSame(new object?[] { x?.GroupHeader?.TotalInterbankSettlementAmount?.Currency }.Concat((x?.CreditTransferTransactionInformation ?? []).Select(i2 => i2?.InterbankSettlementAmount).Select(v => (object?)v?.Currency)))))
+                    Fail("GroupHeader.TotalInterbankSettlementAmount.Currency", "GroupHeader.TotalInterbankSettlementAmount.@Currency is one value in all items (with /CreditTransferTransactionInformation[*]/InterbankSettlementAmount/@Currency)");
+            }
+        });
 
         // ── TotalInterbankSettlementAmount2Rule ── if GroupHeader.TotalInterbankSettlementAmount is present: GroupHeader.TotalInterbankSettlementAmount equals sum of CreditTransferTransactionInformation/InterbankSettlementAmount
         // If GroupHeader/TotalInterbankSettlementAmount is present, then it must equal to the sum of all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount.

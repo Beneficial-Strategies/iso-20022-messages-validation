@@ -32,29 +32,47 @@ public partial class ValuationStatistics4Validator : AbstractValidator<IValuatio
         // ── CurrencyPriceChangeRule ── PriceChange.Amount.@Currency is one value in all items (with /Currency)
         // Currency in PriceChange/Amount must be the same as Currency.
         // (the rule is read from the prose (translations/CurrencyPriceChangeRule.262f9745.json))
-        RuleFor(x => x)
-            .Must(x => RuleOps.AllSame(new object?[] { x?.PriceChange?.Amount?.Currency }.Concat(new object?[] { x?.Currency })))
-            .WithName("CurrencyPriceChangeRule")
-            .WithErrorCode("CurrencyPriceChangeRule")
-            .WithMessage("ValuationStatistics4: Currency in PriceChange/Amount must be the same as Currency. (CurrencyPriceChangeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CurrencyPriceChangeRule", "ValuationStatistics4: Currency in PriceChange/Amount must be the same as Currency. (CurrencyPriceChangeRule).", property, expected);
+            if (!(RuleOps.AllSame(new object?[] { x?.PriceChange?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))))
+                Fail("PriceChange.Amount.Currency", "PriceChange.Amount.@Currency is one value in all items (with /Currency)");
+        });
 
         // ── CurrencyPredefinedPeriodsRule ── ByPredefinedTimePeriods.HighestPriceValue12Months.Amount.@Currency is one value in all items (with /Currency) and ByPredefinedTimePeriods.LowestPriceValue12Months.Amount.@Currency is one value in all items (with /Currency) and ByPredefinedTimePeriods.OneYearPriceChange.Amount.@Currency is one value in all items (with /Currency) and ByPredefinedTimePeriods.ThreeYearPriceChange.Amount.@Currency is one value in all items (with /Currency) and ByPredefinedTimePeriods.FiveYearPriceChange.Amount.@Currency is one value in all items (with /Currency)
         // Currency in ByPredefinedTimePeriods/HighestPriceValue12Months/Amount, ByPredefinedTimePeriods/LowestPriceValue12Months/Amount, ByPredefinedTimePeriods/OneYearPriceChange/Amount, ByPredefinedTimePeriods/ThreeYearPriceChange/Amount and ByPredefinedTimePeriods/FiveYearPriceChange/Amount must be the same as Currency.
         // (the rule is read from the prose (translations/CurrencyPredefinedPeriodsRule.47576eff.json))
-        RuleFor(x => x)
-            .Must(x => (RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.LowestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.OneYearPriceChange?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.ThreeYearPriceChange?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.FiveYearPriceChange?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))))
-            .WithName("CurrencyPredefinedPeriodsRule")
-            .WithErrorCode("CurrencyPredefinedPeriodsRule")
-            .WithMessage("ValuationStatistics4: Currency in ByPredefinedTimePeriods/HighestPriceValue12Months/Amount, ByPredefinedTimePeriods/LowestPriceValue12Months/Amount, ByPredefinedTimePeriods/OneYearPriceChange/Amount, ByPredefinedTimePeriods/ThreeYearPriceChange/Amount and ByPredefinedTimePeriods/FiveYearPriceChange/Amount must be the same as Currency. (CurrencyPredefinedPeriodsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CurrencyPredefinedPeriodsRule", "ValuationStatistics4: Currency in ByPredefinedTimePeriods/HighestPriceValue12Months/Amount, ByPredefinedTimePeriods/LowestPriceValue12Months/Amount, ByPredefinedTimePeriods/OneYearPriceChange/Amount, ByPredefinedTimePeriods/ThreeYearPriceChange/Amount and ByPredefinedTimePeriods/FiveYearPriceChange/Amount must be the same as Currency. (CurrencyPredefinedPeriodsRule).", property, expected);
+            if (!(RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))))
+                Fail("ByPredefinedTimePeriods.HighestPriceValue12Months.Amount.Currency", "ByPredefinedTimePeriods.HighestPriceValue12Months.Amount.@Currency is one value in all items (with /Currency)");
+            if (!(RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.LowestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))))
+                Fail("ByPredefinedTimePeriods.LowestPriceValue12Months.Amount.Currency", "ByPredefinedTimePeriods.LowestPriceValue12Months.Amount.@Currency is one value in all items (with /Currency)");
+            if (!(RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.OneYearPriceChange?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))))
+                Fail("ByPredefinedTimePeriods.OneYearPriceChange.Amount.Currency", "ByPredefinedTimePeriods.OneYearPriceChange.Amount.@Currency is one value in all items (with /Currency)");
+            if (!(RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.ThreeYearPriceChange?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))))
+                Fail("ByPredefinedTimePeriods.ThreeYearPriceChange.Amount.Currency", "ByPredefinedTimePeriods.ThreeYearPriceChange.Amount.@Currency is one value in all items (with /Currency)");
+            if (!(RuleOps.AllSame(new object?[] { x?.ByPredefinedTimePeriods?.FiveYearPriceChange?.Amount?.Currency }.Concat(new object?[] { x?.Currency }))))
+                Fail("ByPredefinedTimePeriods.FiveYearPriceChange.Amount.Currency", "ByPredefinedTimePeriods.FiveYearPriceChange.Amount.@Currency is one value in all items (with /Currency)");
+        });
 
         // ── CurrencyUserDefinedPeriodsRule ── ByUserDefinedTimePeriod[*].HighestPriceValue.Amount.@Currency is one value in all items (with /Currency) and ByUserDefinedTimePeriod[*].LowestPriceValue.Amount.@Currency is one value in all items (with /Currency) and ByUserDefinedTimePeriod[*].PriceChange.Amount.@Currency is one value in all items (with /Currency)
         // Currency in ByUserDefinedTimePeriod/HighestPriceValue/Amount, ByUserDefinedTimePeriod/LowestPriceValue/Amount and ByUserDefinedTimePeriod/PriceChange/Amount must be the same as Currency.
         // (the rule is read from the prose (translations/CurrencyUserDefinedPeriodsRule.1b0a1e74.json))
-        RuleFor(x => x)
-            .Must(x => (RuleOps.AllSame((x?.ByUserDefinedTimePeriod ?? []).Select(i1 => i1?.HighestPriceValue).Select(i2 => i2?.Amount).Select(v => (object?)v?.Currency).Concat(new object?[] { x?.Currency }))) && (RuleOps.AllSame((x?.ByUserDefinedTimePeriod ?? []).Select(i3 => i3?.LowestPriceValue).Select(i4 => i4?.Amount).Select(v => (object?)v?.Currency).Concat(new object?[] { x?.Currency }))) && (RuleOps.AllSame((x?.ByUserDefinedTimePeriod ?? []).Select(i5 => i5?.PriceChange).Select(i6 => i6?.Amount).Select(v => (object?)v?.Currency).Concat(new object?[] { x?.Currency }))))
-            .WithName("CurrencyUserDefinedPeriodsRule")
-            .WithErrorCode("CurrencyUserDefinedPeriodsRule")
-            .WithMessage("ValuationStatistics4: Currency in ByUserDefinedTimePeriod/HighestPriceValue/Amount, ByUserDefinedTimePeriod/LowestPriceValue/Amount and ByUserDefinedTimePeriod/PriceChange/Amount must be the same as Currency. (CurrencyUserDefinedPeriodsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CurrencyUserDefinedPeriodsRule", "ValuationStatistics4: Currency in ByUserDefinedTimePeriod/HighestPriceValue/Amount, ByUserDefinedTimePeriod/LowestPriceValue/Amount and ByUserDefinedTimePeriod/PriceChange/Amount must be the same as Currency. (CurrencyUserDefinedPeriodsRule).", property, expected);
+            foreach (var different in RuleOps.Differing(new (string, object?, int)[] { ("Currency", new object?[] { x?.Currency }.FirstOrDefault(), -1) }.Concat((x?.ByUserDefinedTimePeriod ?? []).Select((i1, n) => ("ByUserDefinedTimePeriod[" + n + "].HighestPriceValue.Amount.Currency", (object?)(new object?[] { i1?.HighestPriceValue?.Amount?.Currency }.FirstOrDefault()), n)))))
+                Fail(different.Property, "must be the same as " + ctx.Path(different.First));
+            foreach (var different in RuleOps.Differing(new (string, object?, int)[] { ("Currency", new object?[] { x?.Currency }.FirstOrDefault(), -1) }.Concat((x?.ByUserDefinedTimePeriod ?? []).Select((i2, n) => ("ByUserDefinedTimePeriod[" + n + "].LowestPriceValue.Amount.Currency", (object?)(new object?[] { i2?.LowestPriceValue?.Amount?.Currency }.FirstOrDefault()), n)))))
+                Fail(different.Property, "must be the same as " + ctx.Path(different.First));
+            foreach (var different in RuleOps.Differing(new (string, object?, int)[] { ("Currency", new object?[] { x?.Currency }.FirstOrDefault(), -1) }.Concat((x?.ByUserDefinedTimePeriod ?? []).Select((i3, n) => ("ByUserDefinedTimePeriod[" + n + "].PriceChange.Amount.Currency", (object?)(new object?[] { i3?.PriceChange?.Amount?.Currency }.FirstOrDefault()), n)))))
+                Fail(different.Property, "must be the same as " + ctx.Path(different.First));
+        });
 
         AddHandWrittenRules();
     }

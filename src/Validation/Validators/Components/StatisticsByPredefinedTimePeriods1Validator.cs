@@ -26,11 +26,19 @@ public partial class StatisticsByPredefinedTimePeriods1Validator : AbstractValid
         // ── StatisticsCurrency1Rule ── HighestPriceValue12Months.Amount.@Currency is one value in all items (with /LowestPriceValue12Months/Amount/@Currency) and HighestPriceValue12Months.Amount.@Currency is one value in all items (with /OneYearPriceChange/Amount/@Currency) and HighestPriceValue12Months.Amount.@Currency is one value in all items (with /ThreeYearPriceChange/Amount/@Currency) and HighestPriceValue12Months.Amount.@Currency is one value in all items (with /FiveYearPriceChange/Amount/@Currency)
         // If present, Currency in HighestPriceValue12Months, LowestPriceValue12Months, OneYearPriceChange, ThreeYearPriceChange and FiveYearPriceChange must be the same.
         // (the rule is read from the prose (translations/StatisticsCurrency1Rule.962f6e04.json))
-        RuleFor(x => x)
-            .Must(x => (RuleOps.AllSame(new object?[] { x?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.LowestPriceValue12Months?.Amount?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.OneYearPriceChange?.Amount?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.ThreeYearPriceChange?.Amount?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.FiveYearPriceChange?.Amount?.Currency }))))
-            .WithName("StatisticsCurrency1Rule")
-            .WithErrorCode("StatisticsCurrency1Rule")
-            .WithMessage("StatisticsByPredefinedTimePeriods1: If present, Currency in HighestPriceValue12Months, LowestPriceValue12Months, OneYearPriceChange, ThreeYearPriceChange and FiveYearPriceChange must be the same. (StatisticsCurrency1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatisticsCurrency1Rule", "StatisticsByPredefinedTimePeriods1: If present, Currency in HighestPriceValue12Months, LowestPriceValue12Months, OneYearPriceChange, ThreeYearPriceChange and FiveYearPriceChange must be the same. (StatisticsCurrency1Rule).", property, expected);
+            if (!(RuleOps.AllSame(new object?[] { x?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.LowestPriceValue12Months?.Amount?.Currency }))))
+                Fail("HighestPriceValue12Months.Amount.Currency", "HighestPriceValue12Months.Amount.@Currency is one value in all items (with /LowestPriceValue12Months/Amount/@Currency)");
+            if (!(RuleOps.AllSame(new object?[] { x?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.OneYearPriceChange?.Amount?.Currency }))))
+                Fail("HighestPriceValue12Months.Amount.Currency", "HighestPriceValue12Months.Amount.@Currency is one value in all items (with /OneYearPriceChange/Amount/@Currency)");
+            if (!(RuleOps.AllSame(new object?[] { x?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.ThreeYearPriceChange?.Amount?.Currency }))))
+                Fail("HighestPriceValue12Months.Amount.Currency", "HighestPriceValue12Months.Amount.@Currency is one value in all items (with /ThreeYearPriceChange/Amount/@Currency)");
+            if (!(RuleOps.AllSame(new object?[] { x?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.FiveYearPriceChange?.Amount?.Currency }))))
+                Fail("HighestPriceValue12Months.Amount.Currency", "HighestPriceValue12Months.Amount.@Currency is one value in all items (with /FiveYearPriceChange/Amount/@Currency)");
+        });
 
         AddHandWrittenRules();
     }

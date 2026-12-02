@@ -68,11 +68,21 @@ public partial class FinancialInstitutionCreditTransferV06Validator : AbstractVa
 
         // ── TotalInterbankSettlementAmountRule ── if GroupHeader.TotalInterbankSettlementAmount is present: CreditTransferTransactionInformation[*].InterbankSettlementAmount.@Currency equals /GroupHeader/TotalInterbankSettlementAmount/@Currency
         // If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount.
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.TotalInterbankSettlementAmount is not null) || ((x?.CreditTransferTransactionInformation ?? []).All(i1 => i1?.InterbankSettlementAmount?.Currency == x?.GroupHeader?.TotalInterbankSettlementAmount?.Currency)))
-            .WithName("TotalInterbankSettlementAmountRule")
-            .WithErrorCode("TotalInterbankSettlementAmountRule")
-            .WithMessage("FinancialInstitutionCreditTransferV06: If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount. (TotalInterbankSettlementAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalInterbankSettlementAmountRule", "FinancialInstitutionCreditTransferV06: If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount. (TotalInterbankSettlementAmountRule).", property, expected);
+            if (x?.GroupHeader?.TotalInterbankSettlementAmount is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CreditTransferTransactionInformation ?? [])
+                {
+                    if (!(i1?.InterbankSettlementAmount?.Currency == x?.GroupHeader?.TotalInterbankSettlementAmount?.Currency))
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].InterbankSettlementAmount.Currency", "must equal GroupHeader.TotalInterbankSettlementAmount.Currency");
+                    r2++;
+                }
+            }
+        });
 
         // ── TotalInterbankSettlementAmountAndSumRule ── if GroupHeader.TotalInterbankSettlementAmount is present: GroupHeader.TotalInterbankSettlementAmount equals sum of /CreditTransferTransactionInformation/InterbankSettlementAmount
         // If GroupHeader/TotalInterbankSettlementAmount is present, then it must equal the sum of all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount.

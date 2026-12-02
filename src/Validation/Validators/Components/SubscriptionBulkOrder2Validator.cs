@@ -34,11 +34,16 @@ public partial class SubscriptionBulkOrder2Validator : AbstractValidator<ISubscr
         // ── SettlementCurrency2Rule ── if BulkCashSettlementDetails is present: IndividualOrderDetails[*].NetAmount.@Currency is one value in all items (with /IndividualOrderDetails[*]/GrossAmount/@Currency)
         // If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualOrderDetails.
         // (the rule is read from the prose (translations/SettlementCurrency2Rule.7884751e.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.BulkCashSettlementDetails is not null) || (RuleOps.AllSame((x?.IndividualOrderDetails ?? []).Select(i1 => i1?.NetAmount).Select(v => (object?)v?.Currency).Concat((x?.IndividualOrderDetails ?? []).Select(i2 => i2?.GrossAmount).Select(v => (object?)v?.Currency)))))
-            .WithName("SettlementCurrency2Rule")
-            .WithErrorCode("SettlementCurrency2Rule")
-            .WithMessage("SubscriptionBulkOrder2: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrency2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementCurrency2Rule", "SubscriptionBulkOrder2: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrency2Rule).", property, expected);
+            if (x?.BulkCashSettlementDetails is not null)
+            {
+                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].GrossAmount.Currency", (object?)(new object?[] { i1?.GrossAmount?.Currency }.FirstOrDefault()), n)).Concat((x?.IndividualOrderDetails ?? []).Select((i2, n) => ("IndividualOrderDetails[" + n + "].NetAmount.Currency", (object?)(new object?[] { i2?.NetAmount?.Currency }.FirstOrDefault()), n)))))
+                    Fail(different.Property, "must be the same as " + ctx.Path(different.First));
+            }
+        });
 
         // ── BulkCashSettlementDetails3Rule ── if IndividualOrderDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.

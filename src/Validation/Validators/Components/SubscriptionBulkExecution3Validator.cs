@@ -92,7 +92,7 @@ public partial class SubscriptionBulkExecution3Validator : AbstractValidator<ISu
                 ctx.Report("RequestedSettlementCurrencyRule", "SubscriptionBulkExecution3: If RequestedSettlementCurrency is present, it must be the same Currency as in all occurrences of IndividualExecutionDetails/SettlementAmount. (RequestedSettlementCurrencyRule).", property, expected);
             if (x?.RequestedSettlementCurrency is not null)
             {
-                if (!(RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat((x?.IndividualExecutionDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency)))))
+                if (!(RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat((x?.IndividualExecutionDetails ?? []).Select(i2 => i2?.SettlementAmount).Select(v => (object?)v?.Currency)))))
                     Fail("RequestedSettlementCurrency", "RequestedSettlementCurrency is one value in all items (with /IndividualExecutionDetails[*]/SettlementAmount/@Currency)");
             }
         });

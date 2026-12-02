@@ -151,11 +151,16 @@ public partial class FIToFIPaymentReversalV01Validator : AbstractValidator<IFITo
         // ── TotalReversedInterbankSettlementAmount1Rule ── if GroupHeader.TotalReversedInterbankSettlementAmount is present: GroupHeader.TotalReversedInterbankSettlementAmount.@Currency is one value in all items (with /TransactionInformation[*]/ReversedInterbankSettlementAmount/@Currency)
         // If GroupHeader/TotalReversedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReversedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReversedInterbankSettlementAmount.
         // (the rule is read from the prose (translations/TotalReversedInterbankSettlementAmount1Rule.25fab615.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.TotalReversedInterbankSettlementAmount is not null) || (RuleOps.AllSame(new object?[] { x?.GroupHeader?.TotalReversedInterbankSettlementAmount?.Currency }.Concat((x?.TransactionInformation ?? []).Select(i1 => i1?.ReversedInterbankSettlementAmount).Select(v => (object?)v?.Currency)))))
-            .WithName("TotalReversedInterbankSettlementAmount1Rule")
-            .WithErrorCode("TotalReversedInterbankSettlementAmount1Rule")
-            .WithMessage("FIToFIPaymentReversalV01: If GroupHeader/TotalReversedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReversedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReversedInterbankSettlementAmount. (TotalReversedInterbankSettlementAmount1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalReversedInterbankSettlementAmount1Rule", "FIToFIPaymentReversalV01: If GroupHeader/TotalReversedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReversedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReversedInterbankSettlementAmount. (TotalReversedInterbankSettlementAmount1Rule).", property, expected);
+            if (x?.GroupHeader?.TotalReversedInterbankSettlementAmount is not null)
+            {
+                if (!(RuleOps.AllSame(new object?[] { x?.GroupHeader?.TotalReversedInterbankSettlementAmount?.Currency }.Concat((x?.TransactionInformation ?? []).Select(i2 => i2?.ReversedInterbankSettlementAmount).Select(v => (object?)v?.Currency)))))
+                    Fail("GroupHeader.TotalReversedInterbankSettlementAmount.Currency", "GroupHeader.TotalReversedInterbankSettlementAmount.@Currency is one value in all items (with /TransactionInformation[*]/ReversedInterbankSettlementAmount/@Currency)");
+            }
+        });
 
         // ── TotalReversedInterbankSettlementAmount2Rule ── if GroupHeader.TotalReversedInterbankSettlementAmount is present: GroupHeader.TotalReversedInterbankSettlementAmount equals sum of TransactionInformation/ReversedInterbankSettlementAmount
         // GroupHeader/TotalReversedInterbankSettlementAmount must equal the sum of all individual TransactionInformation/ReversedInterbankSettlementAmount when present.

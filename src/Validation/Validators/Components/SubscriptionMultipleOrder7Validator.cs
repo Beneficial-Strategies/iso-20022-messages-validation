@@ -50,11 +50,16 @@ public partial class SubscriptionMultipleOrder7Validator : AbstractValidator<ISu
         // ── SettlementCurrencyRule ── if BulkCashSettlementDetails is present: IndividualOrderDetails[*].SettlementAmount.@Currency is one value in all items (with )
         // If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails.
         // (the rule is read from the prose (translations/SettlementCurrencyRule.0f3c4ee6.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.BulkCashSettlementDetails is not null) || (RuleOps.AllSame((x?.IndividualOrderDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency))))
-            .WithName("SettlementCurrencyRule")
-            .WithErrorCode("SettlementCurrencyRule")
-            .WithMessage("SubscriptionMultipleOrder7: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrencyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementCurrencyRule", "SubscriptionMultipleOrder7: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrencyRule).", property, expected);
+            if (x?.BulkCashSettlementDetails is not null)
+            {
+                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n))))
+                    Fail(different.Property, "must be the same as " + ctx.Path(different.First));
+            }
+        });
 
         // ── OrderOriginatorEligibility3Rule ── if InvestmentAccountDetails.OrderOriginatorEligibility is present: IndividualOrderDetails[*].RelatedPartyDetails[*].OrderOriginatorEligibility is absent
         // Either one or more occurrences of IndividualOrderDetails/RelatedPartyDetails/OrderOriginatorEligibility or InvestmentAccountDetails/OrderOriginatorEligibility may be present, but not both.
@@ -83,11 +88,16 @@ public partial class SubscriptionMultipleOrder7Validator : AbstractValidator<ISu
         // ── TotalSettlementCurrencyRule ── if TotalSettlementAmount is present: IndividualOrderDetails[*].SettlementAmount.@Currency is one value in all items (with )
         // If TotalSettlementAmount is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails.
         // (the rule is read from the prose (translations/TotalSettlementCurrencyRule.d07a6cb0.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.TotalSettlementAmount is not null) || (RuleOps.AllSame((x?.IndividualOrderDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency))))
-            .WithName("TotalSettlementCurrencyRule")
-            .WithErrorCode("TotalSettlementCurrencyRule")
-            .WithMessage("SubscriptionMultipleOrder7: If TotalSettlementAmount is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (TotalSettlementCurrencyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalSettlementCurrencyRule", "SubscriptionMultipleOrder7: If TotalSettlementAmount is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (TotalSettlementCurrencyRule).", property, expected);
+            if (x?.TotalSettlementAmount is not null)
+            {
+                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n))))
+                    Fail(different.Property, "must be the same as " + ctx.Path(different.First));
+            }
+        });
 
         AddHandWrittenRules();
     }

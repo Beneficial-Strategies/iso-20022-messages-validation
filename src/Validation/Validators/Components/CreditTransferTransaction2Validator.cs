@@ -122,11 +122,21 @@ public partial class CreditTransferTransaction2Validator : AbstractValidator<ICr
 
         // ── ChargesAmountRule ── if ChargesInformation[1] is present and ChargesInformation[*].Amount is present: ChargesInformation[*].Amount.@Currency equals /InterbankSettlementAmount/@Currency
         // If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount.
-        RuleFor(x => x)
-            .Must(x => !((x?.ChargesInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.ChargesInformation ?? []).All(i3 => i3?.Amount is not null)) && ((x?.ChargesInformation ?? []).Any(i4 => i4?.Amount is not null)))) || ((x?.ChargesInformation ?? []).All(i1 => i1?.Amount?.Currency == x?.InterbankSettlementAmount?.Currency)))
-            .WithName("ChargesAmountRule")
-            .WithErrorCode("ChargesAmountRule")
-            .WithMessage("CreditTransferTransaction2: If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount. (ChargesAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAmountRule", "CreditTransferTransaction2: If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount. (ChargesAmountRule).", property, expected);
+            if ((x?.ChargesInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.ChargesInformation ?? []).All(i2 => i2?.Amount is not null)) && ((x?.ChargesInformation ?? []).Any(i3 => i3?.Amount is not null))))
+            {
+                var r2 = 0;
+                foreach (var i4 in x?.ChargesInformation ?? [])
+                {
+                    if (!(i4?.Amount?.Currency == x?.InterbankSettlementAmount?.Currency))
+                        Fail("ChargesInformation[" + r2 + "].Amount.Currency", "must equal InterbankSettlementAmount.Currency");
+                    r2++;
+                }
+            }
+        });
 
         // ── ChargeBearerAndChargesInformationRule ── if ChargeBearer equals BorneByCreditor: ChargesInformation[1] is present
         // If ChargeBearer contains DEBT, then ChargesInformation may be present to communicate charges that have been added for (the) InstructedAgent(s). If ChargeBearer contains CRED, then at least one occurrence of ChargesInformation must be present to communicate charges that have been deducted from the InstructedAmount by (the) InstructingAgent(s). If ChargeBearer contains SHAR or SLEV, then ChargesInformation is optional.

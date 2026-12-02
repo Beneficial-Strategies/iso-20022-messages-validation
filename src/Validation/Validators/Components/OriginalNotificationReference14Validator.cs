@@ -109,19 +109,39 @@ public partial class OriginalNotificationReference14Validator : AbstractValidato
 
         // ── TotalAmountAndAmount1Rule ── if TotalAmount is present: OriginalItem[*].Amount.@Currency equals /TotalAmount/@Currency
         // If TotalAmount is present, then all occurrences of OriginalItem/Amount must have the same currency as the currency of TotalAmount.
-        RuleFor(x => x)
-            .Must(x => !(x?.TotalAmount is not null) || ((x?.OriginalItem ?? []).All(i1 => i1?.Amount?.Currency == x?.TotalAmount?.Currency)))
-            .WithName("TotalAmountAndAmount1Rule")
-            .WithErrorCode("TotalAmountAndAmount1Rule")
-            .WithMessage("OriginalNotificationReference14: If TotalAmount is present, then all occurrences of OriginalItem/Amount must have the same currency as the currency of TotalAmount. (TotalAmountAndAmount1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalAmountAndAmount1Rule", "OriginalNotificationReference14: If TotalAmount is present, then all occurrences of OriginalItem/Amount must have the same currency as the currency of TotalAmount. (TotalAmountAndAmount1Rule).", property, expected);
+            if (x?.TotalAmount is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.OriginalItem ?? [])
+                {
+                    if (!(i1?.Amount?.Currency == x?.TotalAmount?.Currency))
+                        Fail("OriginalItem[" + r2 + "].Amount.Currency", "must equal TotalAmount.Currency");
+                    r2++;
+                }
+            }
+        });
 
         // ── AccountAndCurrencyRule ── if Account is present: OriginalItem[*].Amount.@Currency equals /OriginalItem[1]/Amount/@Currency
         // If Account is present, then all occurrences of OriginalItem/Amount must have the same currency.
-        RuleFor(x => x)
-            .Must(x => !(x?.Account is not null) || ((x?.OriginalItem ?? []).All(i1 => i1?.Amount?.Currency == x?.OriginalItem?.Skip(0).FirstOrDefault()?.Amount?.Currency)))
-            .WithName("AccountAndCurrencyRule")
-            .WithErrorCode("AccountAndCurrencyRule")
-            .WithMessage("OriginalNotificationReference14: If Account is present, then all occurrences of OriginalItem/Amount must have the same currency. (AccountAndCurrencyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountAndCurrencyRule", "OriginalNotificationReference14: If Account is present, then all occurrences of OriginalItem/Amount must have the same currency. (AccountAndCurrencyRule).", property, expected);
+            if (x?.Account is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.OriginalItem ?? [])
+                {
+                    if (!(i1?.Amount?.Currency == x?.OriginalItem?.Skip(0).FirstOrDefault()?.Amount?.Currency))
+                        Fail("OriginalItem[" + r2 + "].Amount.Currency", "must equal OriginalItem[0].Amount.Currency");
+                    r2++;
+                }
+            }
+        });
 
         // ── TotalAmountAndAmount2Rule ── if TotalAmount is present: TotalAmount equals sum of OriginalItem/Amount
         // If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount.

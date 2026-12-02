@@ -172,11 +172,21 @@ public partial class FIToFIPaymentReversalV07Validator : AbstractValidator<IFITo
 
         // ── TotalReversedInterbankSettlementAmountRule ── if GroupHeader.TotalReversedInterbankSettlementAmount is present and TransactionInformation[1] is present and TransactionInformation[*].ReversedInterbankSettlementAmount is present: TransactionInformation[*].ReversedInterbankSettlementAmount.@Currency equals /GroupHeader/TotalReversedInterbankSettlementAmount/@Currency
         // If GroupHeader/TotalReversedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReversedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReversedInterbankSettlementAmount.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.TotalReversedInterbankSettlementAmount is not null) && (x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.TransactionInformation ?? []).All(i3 => i3?.ReversedInterbankSettlementAmount is not null)) && ((x?.TransactionInformation ?? []).Any(i4 => i4?.ReversedInterbankSettlementAmount is not null)))) || ((x?.TransactionInformation ?? []).All(i1 => i1?.ReversedInterbankSettlementAmount?.Currency == x?.GroupHeader?.TotalReversedInterbankSettlementAmount?.Currency)))
-            .WithName("TotalReversedInterbankSettlementAmountRule")
-            .WithErrorCode("TotalReversedInterbankSettlementAmountRule")
-            .WithMessage("FIToFIPaymentReversalV07: If GroupHeader/TotalReversedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReversedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReversedInterbankSettlementAmount. (TotalReversedInterbankSettlementAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalReversedInterbankSettlementAmountRule", "FIToFIPaymentReversalV07: If GroupHeader/TotalReversedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReversedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReversedInterbankSettlementAmount. (TotalReversedInterbankSettlementAmountRule).", property, expected);
+            if ((x?.GroupHeader?.TotalReversedInterbankSettlementAmount is not null) && (x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.TransactionInformation ?? []).All(i2 => i2?.ReversedInterbankSettlementAmount is not null)) && ((x?.TransactionInformation ?? []).Any(i3 => i3?.ReversedInterbankSettlementAmount is not null))))
+            {
+                var r2 = 0;
+                foreach (var i4 in x?.TransactionInformation ?? [])
+                {
+                    if (!(i4?.ReversedInterbankSettlementAmount?.Currency == x?.GroupHeader?.TotalReversedInterbankSettlementAmount?.Currency))
+                        Fail("TransactionInformation[" + r2 + "].ReversedInterbankSettlementAmount.Currency", "must equal GroupHeader.TotalReversedInterbankSettlementAmount.Currency");
+                    r2++;
+                }
+            }
+        });
 
         // ── TotalReversedInterbankSettlementAmountAndSumRule ── if GroupHeader.TotalReversedInterbankSettlementAmount is present: GroupHeader.TotalReversedInterbankSettlementAmount equals sum of TransactionInformation/ReversedInterbankSttlementAmount
         // GroupHeader/TotalReversedInterbankSettlementAmount must equal the sum of all individual TransactionInformation/ReversedInterbankSettlementAmount when present.

@@ -64,7 +64,7 @@ public partial class CorporateActionMovementConfirmation002V08Validator : Abstra
         {
             void Fail(string property, string expected) =>
                 ctx.Report("ScripOrDividendReinvestment1Rule", "CorporateActionMovementConfirmation002V08: If CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/CashAmountCarriedForward or CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/CashAmountBroughtForward is present, then CorporateActionGeneralInformation/EventType/Code value must be either DVSC (ScripDividend) or DRIP (DividendReinvestment). (ScripOrDividendReinvestment1Rule).", property, expected);
-            if (((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i1 => i1?.AmountDetails?.CashAmountCarriedForward is not null)) || ((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i2 => i2?.AmountDetails?.CashAmountBroughtForward is not null)))
+            if (((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i3 => i3?.AmountDetails?.CashAmountCarriedForward is not null)) || ((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i4 => i4?.AmountDetails?.CashAmountBroughtForward is not null)))
             {
                 if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType62Choice.ICode)?.Value == CorporateActionEventType21Code.ScripDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType62Choice.ICode)?.Value == CorporateActionEventType21Code.DividendReinvestment)))
                     Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals DVSC or CorporateActionGeneralInformation.EventType.Code equals DRIP");
@@ -81,7 +81,7 @@ public partial class CorporateActionMovementConfirmation002V08Validator : Abstra
         {
             void Fail(string property, string expected) =>
                 ctx.Report("ScripOrDividendReinvestment3Rule", "CorporateActionMovementConfirmation002V08: If CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainDate or CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainSettlementDate is present, then CorporateActionGeneralInformation/EventType/Code value must be DRIP (DividendReinvestment). (ScripOrDividendReinvestment3Rule).", property, expected);
-            if (((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i1 => i1?.TaxVoucherDetails?.BargainDate is not null)) || ((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i2 => i2?.TaxVoucherDetails?.BargainSettlementDate is not null)))
+            if (((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i3 => i3?.TaxVoucherDetails?.BargainDate is not null)) || ((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i4 => i4?.TaxVoucherDetails?.BargainSettlementDate is not null)))
             {
                 if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType62Choice.ICode)?.Value == CorporateActionEventType21Code.DividendReinvestment))
                     Fail("CorporateActionGeneralInformation.EventType.Code", "must equal DRIP");
