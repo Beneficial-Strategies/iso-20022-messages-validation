@@ -45,8 +45,10 @@ public partial class CorporateActionInstructionCancellationRequestStatusAdviceV1
         // (the rule is read from the prose (translations/AdditionalInformationRule.d464b912.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "AdditionalInformation"))
-                ctx.Report("AdditionalInformationRule", "CorporateActionInstructionCancellationRequestStatusAdviceV11: All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalInformationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+            var rule = ctx.Iso().AdditionalInformationRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "AdditionalInformation"))
+                ctx.Report("AdditionalInformationRule", "CorporateActionInstructionCancellationRequestStatusAdviceV11: All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalInformationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
         // ── BeneficialOwnerBreakdownRequestRule ── if CorporateActionInstruction.OptionType.Code equals BeneficialOwnerBreakdownRequest: CorporateActionGeneralInformation.EventType.Code equals WithholdingTaxReliefCertification

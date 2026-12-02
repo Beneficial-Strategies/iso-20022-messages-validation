@@ -52,11 +52,13 @@ public partial class SubscriptionMultipleOrder7Validator : AbstractValidator<ISu
         // (the rule is read from the prose (translations/SettlementCurrencyRule.0f3c4ee6.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().SettlementCurrencyRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("SettlementCurrencyRule", "SubscriptionMultipleOrder7: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrencyRule).", property, expected);
             if (x?.BulkCashSettlementDetails is not null)
             {
-                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n)), ctx.Iso(), "SettlementCurrencyRule", "IndividualOrderDetails"))
+                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n)), rule.OccurrenceKey, "SettlementCurrencyRule", "IndividualOrderDetails"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });
@@ -90,11 +92,13 @@ public partial class SubscriptionMultipleOrder7Validator : AbstractValidator<ISu
         // (the rule is read from the prose (translations/TotalSettlementCurrencyRule.d07a6cb0.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().TotalSettlementCurrencyRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("TotalSettlementCurrencyRule", "SubscriptionMultipleOrder7: If TotalSettlementAmount is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (TotalSettlementCurrencyRule).", property, expected);
             if (x?.TotalSettlementAmount is not null)
             {
-                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n)), ctx.Iso(), "TotalSettlementCurrencyRule", "IndividualOrderDetails"))
+                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n)), rule.OccurrenceKey, "TotalSettlementCurrencyRule", "IndividualOrderDetails"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });

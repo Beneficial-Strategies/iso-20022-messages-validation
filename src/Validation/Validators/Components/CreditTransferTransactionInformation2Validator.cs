@@ -156,11 +156,13 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
         // (the rule is read from the prose (translations/ChargesAmountRule.074d9650.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().ChargesAmountRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("ChargesAmountRule", "CreditTransferTransactionInformation2: If ChargesInformation/ChargesAmount is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount. (ChargesAmountRule).", property, expected);
             if ((x?.ChargesInformation ?? []).Any(i1 => i1?.ChargesAmount is not null))
             {
-                foreach (var different in RuleOps.Differing(new (string, object?, int)[] { ("InterbankSettlementAmount.Currency", new object?[] { x?.InterbankSettlementAmount?.Currency }.FirstOrDefault(), -1) }.Concat((x?.ChargesInformation ?? []).Select((i2, n) => ("ChargesInformation[" + n + "].ChargesAmount.Currency", (object?)(new object?[] { i2?.ChargesAmount?.Currency }.FirstOrDefault()), n))), ctx.Iso(), "ChargesAmountRule", "ChargesInformation"))
+                foreach (var different in RuleOps.Differing(new (string, object?, int)[] { ("InterbankSettlementAmount.Currency", new object?[] { x?.InterbankSettlementAmount?.Currency }.FirstOrDefault(), -1) }.Concat((x?.ChargesInformation ?? []).Select((i2, n) => ("ChargesInformation[" + n + "].ChargesAmount.Currency", (object?)(new object?[] { i2?.ChargesAmount?.Currency }.FirstOrDefault()), n))), rule.OccurrenceKey, "ChargesAmountRule", "ChargesInformation"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });

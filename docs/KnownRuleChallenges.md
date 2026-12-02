@@ -100,14 +100,14 @@ Rules whose satisfaction cannot (or cannot completely) be measured on the messag
   outside the message, and whether a free text "could be provided in a structured field" is a judgment about meaning. **Done in part, as a warning**: where the free text holds a value
   that looks like the value of a field next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID; the siblings, the members of sibling components and the variants of sibling choices), the
   validator warns, saying where in the text the value is and which field it belongs in, and never what it is (issue #102). The caller says what is reported
-  (`IsoValidationContext.ReportMisplacedValue`, which is asked for each match with its type, place and target; on by default), which is also how "bilaterally agreed" is expressed. A BIC has
+  (`ReportMisplacedValue` of the rule, which is asked for each match with its type, place and target; on by default), which is also how "bilaterally agreed" is expressed. A BIC has
   no check digit and every uppercase word of 8 or 11 letters has its shape, so a BIC is taken only where it is the whole text; the others are found among words. 20 of the 34 texts are read
   (456 types); 14 are not: 7 name a member with a spelling defect (`SubBalanceAdditionnalDetails`, `DeclarionDetails`, `Additionalnformation`) and 7 add an exemption ("advised differently in
   the element definition") that the message does not carry.
 * **"Only a single occurrence of A or B may be present"** in a collection that repeats (`SecondLevelTax2Rule`, `NetDividendRate2Rule`, `GrossDividendRate3Rule`, ... 15 texts, 164 types, and the 16 read before). The text
   does not say what makes an occurrence the same as another. **Read as the plainest meaning, and configurable**: by default at most one item of the collection is one of the named
   alternatives (the other alternatives repeat freely, as the sibling rule "if repeated, the rate types must all be different" requires); the caller can say what counts as the same occurrence
-  (`IsoValidationContext.OccurrenceKey`, which returns a key whose own equality decides, asked with the rule, the collection and the item), and so can change it for one counterparty
+  (`OccurrenceKey` of the rule, which returns a key whose own equality decides, asked with the rule, the collection and the item), and so can change it for one counterparty
   (`UpdateContextForMessage`). The same key serves "all different" rules, where the default key is the text of the value. A text whose alternatives are named with a typo that is not one of the
   ruled spellings (`GrossGrossDistributionRate`) stays a known issue, and so do the two texts about the legs of a switch.
 * **A branch of the same agent.** `ChargesAccountAgentRule` (26 types): the charges account agent "must contain a branch of the
@@ -121,7 +121,7 @@ Rules whose satisfaction cannot (or cannot completely) be measured on the messag
 * **ISO 15022 coexistence.** "During ISO 15022 - 20022 coexistence, Amount length must not be greater than 15" and the character-set
   rules: measurable, but they apply only to messages in a coexistence with the older standard, which the message does not say, and whether and
   until when an organization communicates in both is its own decision: the package presumes no date. They read the state of the validation
-  (`IsoValidationContext.Iso15022CoexistenceEnabled`, off by default; see `docs/Validators.md`) and are checked when the application turns it on.
+  (`Iso15022CoexistenceEnabled`, a `bool` on the member of each such rule, off by default and set for a sender by the updater of the message; see `docs/Validators.md`) and are checked when the application turns it on.
   Written so far: `CoexistenceCharacterSetXRule` on the 196 messages that carry it (every text field of the message uses only the characters of the ISO 15022
   character set X; the text lists no digits and no space and has braces that the set does not, so we apply the set it means, on the maintainer's ruling,
   issue #94, and the code says so); `CoexistenceIdentificationRule` on the 383 types that carry it (the transaction and document identifications and references are

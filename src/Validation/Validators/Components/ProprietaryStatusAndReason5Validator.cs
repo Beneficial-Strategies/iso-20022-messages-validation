@@ -27,8 +27,10 @@ public partial class ProprietaryStatusAndReason5Validator : AbstractValidator<IP
         // (the rule is read from the prose (translations/AdditionalReasonInformationRule.4d9502bb.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "AdditionalReasonInformation"))
-                ctx.Report("AdditionalReasonInformationRule", "ProprietaryStatusAndReason5: The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalReasonInformationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+            var rule = ctx.Iso().AdditionalReasonInformationRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "AdditionalReasonInformation"))
+                ctx.Report("AdditionalReasonInformationRule", "ProprietaryStatusAndReason5: The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalReasonInformationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
         AddHandWrittenRules();

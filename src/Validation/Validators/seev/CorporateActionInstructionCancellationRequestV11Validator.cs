@@ -44,12 +44,12 @@ public partial class CorporateActionInstructionCancellationRequestV11Validator :
         // CorporateActionEventIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the instruction was unsolicited (not preceded by a CorporateActionNotification) is a relation to another message and is not in the message data, so the condition cannot be evaluated
         //   If the CorporateActionInstruction message was unsolicited (that is, this instruction has not been preceded by a CorporateActionNotification), then, CorporateActionGeneralInformation/CorporateActionEventIdentification must be NONREF.
 
-        // ── BeneficialOwnerBreakdownRequestRule  ── if CorporateActionInstruction.OptionType.Code equals BeneficialOwnerBreakdownRequest: CorporateActionGeneralInformation.EventType.Code equals WithholdingTaxReliefCertification
+        // ── BeneficialOwnerBreakdownRequestRule ── if CorporateActionInstruction.OptionType.Code equals BeneficialOwnerBreakdownRequest: CorporateActionGeneralInformation.EventType.Code equals WithholdingTaxReliefCertification
         // If CorporateActionInstruction/OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT565 NVR C8)
         RuleFor(x => x).Custom((x, ctx) =>
         {
             void Fail(string property, string expected) =>
-                ctx.Report("BeneficialOwnerBreakdownRequestRule ", "CorporateActionInstructionCancellationRequestV11: If CorporateActionInstruction/OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT565 NVR C8) (BeneficialOwnerBreakdownRequestRule ).", property, expected);
+                ctx.Report("BeneficialOwnerBreakdownRequestRule", "CorporateActionInstructionCancellationRequestV11: If CorporateActionInstruction/OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT565 NVR C8) (BeneficialOwnerBreakdownRequestRule).", property, expected);
             if ((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption40Choice.ICode)?.Value == CorporateActionOption16Code.BeneficialOwnerBreakdownRequest)
             {
                 if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType102Choice.ICode)?.Value == CorporateActionEventType34Code.WithholdingTaxReliefCertification))

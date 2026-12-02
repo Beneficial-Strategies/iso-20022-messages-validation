@@ -39,7 +39,9 @@ public partial class CorporateActionRate76Validator : AbstractValidator<ICorpora
         // (the rule is read from the prose (translations/GrossDividendRate2Rule.5ac2b318.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat25Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType51Choice.ICode) }.FirstOrDefault()))), ctx.Iso(), "GrossDividendRate2Rule", "GrossDividendRate"))
+            var rule = ctx.Iso().GrossDividendRate2Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var repeat in RuleOps.Repeated((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat25Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType51Choice.ICode) }.FirstOrDefault()))), rule.OccurrenceKey, "GrossDividendRate2Rule", "GrossDividendRate"))
                 ctx.Report("GrossDividendRate2Rule", "CorporateActionRate76: If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8). (GrossDividendRate2Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
@@ -48,7 +50,9 @@ public partial class CorporateActionRate76Validator : AbstractValidator<ICorpora
         // (the rule is read from the prose (translations/GrossDividendRate3Rule.3746ec02.json); each occurrence after the first names its row and the first one)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var extra in RuleOps.Surplus((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat25Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.GrossDividendRate ?? []).Select((i5, n) => ("GrossDividendRate[" + n + "].AmountAndRateStatus", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat25Choice.IAmountAndRateStatus) }.FirstOrDefault()), n))).Concat((x?.GrossDividendRate ?? []).Select((i6, n) => ("GrossDividendRate[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat25Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), ctx.Iso(), "GrossDividendRate3Rule", "GrossDividendRate"))
+            var rule = ctx.Iso().GrossDividendRate3Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var extra in RuleOps.Surplus((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat25Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.GrossDividendRate ?? []).Select((i5, n) => ("GrossDividendRate[" + n + "].AmountAndRateStatus", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat25Choice.IAmountAndRateStatus) }.FirstOrDefault()), n))).Concat((x?.GrossDividendRate ?? []).Select((i6, n) => ("GrossDividendRate[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat25Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), rule.OccurrenceKey, "GrossDividendRate3Rule", "GrossDividendRate"))
                 ctx.Report("GrossDividendRate3Rule", "CorporateActionRate76: Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7). (GrossDividendRate3Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 
@@ -57,7 +61,9 @@ public partial class CorporateActionRate76Validator : AbstractValidator<ICorpora
         // (the rule is read from the prose (translations/NetDividendRate1Rule.d957bc83.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat27Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType44Choice.ICode) }.FirstOrDefault()))), ctx.Iso(), "NetDividendRate1Rule", "NetDividendRate"))
+            var rule = ctx.Iso().NetDividendRate1Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var repeat in RuleOps.Repeated((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat27Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType44Choice.ICode) }.FirstOrDefault()))), rule.OccurrenceKey, "NetDividendRate1Rule", "NetDividendRate"))
                 ctx.Report("NetDividendRate1Rule", "CorporateActionRate76: NetDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 564 NVR C8). (NetDividendRate1Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
@@ -66,7 +72,9 @@ public partial class CorporateActionRate76Validator : AbstractValidator<ICorpora
         // (the rule is read from the prose (translations/NetDividendRate2Rule.db087e60.json); each occurrence after the first names its row and the first one)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var extra in RuleOps.Surplus((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat27Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.NetDividendRate ?? []).Select((i5, n) => ("NetDividendRate[" + n + "].AmountAndRateStatus", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat27Choice.IAmountAndRateStatus) }.FirstOrDefault()), n))).Concat((x?.NetDividendRate ?? []).Select((i6, n) => ("NetDividendRate[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat27Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), ctx.Iso(), "NetDividendRate2Rule", "NetDividendRate"))
+            var rule = ctx.Iso().NetDividendRate2Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var extra in RuleOps.Surplus((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat27Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.NetDividendRate ?? []).Select((i5, n) => ("NetDividendRate[" + n + "].AmountAndRateStatus", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat27Choice.IAmountAndRateStatus) }.FirstOrDefault()), n))).Concat((x?.NetDividendRate ?? []).Select((i6, n) => ("NetDividendRate[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat27Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), rule.OccurrenceKey, "NetDividendRate2Rule", "NetDividendRate"))
                 ctx.Report("NetDividendRate2Rule", "CorporateActionRate76: Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7). (NetDividendRate2Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 
@@ -74,6 +82,8 @@ public partial class CorporateActionRate76Validator : AbstractValidator<ICorpora
         // If at least one occurrence of SecondLevelTax is present, then at least one occurrence of WithholdingTaxRate must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().SecondLevelTax1Rule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("SecondLevelTax1Rule", "CorporateActionRate76: If at least one occurrence of SecondLevelTax is present, then at least one occurrence of WithholdingTaxRate must be present. (SecondLevelTax1Rule).", property, expected);
             if (((x?.SecondLevelTax ?? []).All(i1 => i1 is not null)) && ((x?.SecondLevelTax?.Any() ?? false)))

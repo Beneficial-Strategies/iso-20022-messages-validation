@@ -7,7 +7,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation;
 
 public class IsoValidationContextTests
 {
-    private static readonly IsoValidationContext CoexistenceOn = new() { Iso15022CoexistenceEnabled = () => true };
+    private static readonly IsoValidationContext CoexistenceOn = IsoValidationContext.Default.WithCoexistence(true);
 
     private static IAlternatePartyIdentification2 Party(string alternateIdentification) =>
         IsoDataFactory.With(IsoSample.Minimal<IAlternatePartyIdentification2>(), b => b
@@ -46,18 +46,6 @@ public class IsoValidationContextTests
     }
 
     [Fact]
-    public void TheDelegateIsReadWhenTheRuleIsEvaluated()
-    {
-        var on = false;
-        var iso = new IsoValidationContext { Iso15022CoexistenceEnabled = () => on };
-        var party = Party("a//b");
-
-        Assert.False(IsRefusedByTheCoexistenceRule(Validate(party, iso)));
-        on = true;
-        Assert.True(IsRefusedByTheCoexistenceRule(Validate(party, iso)));
-    }
-
-    [Fact]
     public void ANullIdentification_IsNotRefused()
     {
         var sut = new SafekeepingPlaceTypeAndText2Validator();
@@ -88,7 +76,7 @@ public class IsoValidationContextTests
 
         protected override bool PreValidate(ValidationContext<IChannel> context, FluentValidation.Results.ValidationResult result)
         {
-            if (context.InstanceToValidate.LegacyChannel) ((IValidationContext)context).SetIsoScope(iso => iso with { Iso15022CoexistenceEnabled = () => true });
+            if (context.InstanceToValidate.LegacyChannel) ((IValidationContext)context).SetIsoScope(iso => iso.WithCoexistence(true));
             return true;
         }
     }
@@ -215,7 +203,7 @@ public class IsoValidationContextTests
 
         protected override bool PreValidate(ValidationContext<IChannel> context, FluentValidation.Results.ValidationResult result)
         {
-            if (context.InstanceToValidate.LegacyChannel) ((IValidationContext)context).SetIsoScope(iso => iso with { Iso15022CoexistenceEnabled = () => true });
+            if (context.InstanceToValidate.LegacyChannel) ((IValidationContext)context).SetIsoScope(iso => iso.WithCoexistence(true));
             return true;
         }
     }

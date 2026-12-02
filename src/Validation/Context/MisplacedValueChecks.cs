@@ -34,9 +34,9 @@ internal static class MisplacedValueChecks
     /// The values found in the free texts of <paramref name="container"/> named in <paramref name="additionalMembers"/> (a text, a list of texts, or a component that holds texts)
     /// that look like the value of a sibling: a member of the same object whose type is one of the distinctive identifiers, a member of a sibling component, or the value of a variant of a sibling choice. A value is a token of the text (the text is split at
     /// spaces and punctuation) that the pattern of the sibling's type matches whole, and, where the type checks its check digits, that its constructor accepts. A finding says where
-    /// in the text the value is (the characters), what it looks like and which sibling it belongs in; <paramref name="context"/> decides whether it is reported.
+    /// in the text the value is (the characters), what it looks like and which sibling it belongs in; the <paramref name="settings"/> of the rule decide whether it is reported.
     /// </summary>
-    internal static IEnumerable<CoexistenceChecks.TextFieldFinding> AdditionalTextsHoldAStructuredValue(object? container, IsoValidationContext context, params string[] additionalMembers)
+    internal static IEnumerable<CoexistenceChecks.TextFieldFinding> AdditionalTextsHoldAStructuredValue(object? container, IMisplacedValueReportingChangesRuleBehavior settings, params string[] additionalMembers)
     {
         if (container is null) yield break;
         var members = CoexistenceChecks.MembersOf(container.GetType());
@@ -65,7 +65,7 @@ internal static class MisplacedValueChecks
                         // taken only where it is the whole text. The identifiers with a check digit (IBAN, LEI, ISIN) and the UUID are found among words.
                         if (IsBic(type) && tokens.Count != 1) continue;
                         if (reported.Contains(target) || !LooksLike(type, token)) continue;
-                        if (!context.ReportMisplacedValue(new MisplacedValueCandidate(type.Name, member.Name, target))) continue;
+                        if (!settings.ReportMisplacedValue(new MisplacedValueCandidate(type.Name, member.Name, target))) continue;
                         reported.Add(target);
                         yield return new CoexistenceChecks.TextFieldFinding(
                             property, "characters " + (start + 1) + "-" + (start + length) + " seem to be a " + type.Name + "; the value belongs in ", target);

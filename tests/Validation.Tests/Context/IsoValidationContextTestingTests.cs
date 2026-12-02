@@ -25,7 +25,7 @@ public class IsoValidationContextTestingTests
     public void ValidateWith_AStateGivenAsAChangeOfTheDefault()
     {
         Assert.NotEmpty(_sut.ValidateWith(Party("a//b"), iso => iso.WithCoexistence(true)).Errors.Where(IsTheCoexistenceRule));
-        Assert.NotEmpty(_sut.ValidateWith(Party("a//b"), iso => iso with { Iso15022CoexistenceEnabled = () => true }).Errors.Where(IsTheCoexistenceRule));
+        Assert.NotEmpty(_sut.ValidateWith(Party("a//b"), iso => iso.WithCoexistence(true)).Errors.Where(IsTheCoexistenceRule));
     }
 
     [Fact]

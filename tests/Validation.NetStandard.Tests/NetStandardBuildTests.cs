@@ -70,7 +70,7 @@ public class NetStandardBuildTests
     public void TheStateOfTheValidation_IsReadByARuleOfAnOwnClass()
     {
         var sut = new SafekeepingPlaceTypeAndText2Validator();
-        var coexistenceOn = new IsoValidationContext { Iso15022CoexistenceEnabled = () => true };
+        var coexistenceOn = new IsoValidationContext().WithCoexistence(true);
 
         bool Refused(IsoValidationContext? iso)
         {

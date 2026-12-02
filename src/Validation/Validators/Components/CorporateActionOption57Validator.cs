@@ -69,7 +69,9 @@ public partial class CorporateActionOption57Validator : AbstractValidator<ICorpo
         // (the rule is read from the prose (translations/CoexistenceQuantityRule.e6a0e775.json), and checked by CoexistenceChecks.QuantitiesAreShort, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceQuantityRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.QuantitiesAreShort(x, 15))
                 ctx.Report("CoexistenceQuantityRule", "CorporateActionOption57: During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. (CoexistenceQuantityRule).", finding.Property, finding.Detail);
         });
@@ -79,7 +81,9 @@ public partial class CorporateActionOption57Validator : AbstractValidator<ICorpo
         // (the rule is read from the prose (translations/CoexistenceAmountRule.9a7f5345.json), and checked by CoexistenceChecks.AmountsAreShort, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceAmountRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.AmountsAreShort(x, 15))
                 ctx.Report("CoexistenceAmountRule", "CorporateActionOption57: During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point. (CoexistenceAmountRule).", finding.Property, finding.Detail);
         });

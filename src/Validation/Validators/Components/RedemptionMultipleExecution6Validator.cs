@@ -50,11 +50,13 @@ public partial class RedemptionMultipleExecution6Validator : AbstractValidator<I
         // (the rule is read from the prose (translations/SettlementCurrencyRule.d5444833.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().SettlementCurrencyRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("SettlementCurrencyRule", "RedemptionMultipleExecution6: If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualExecutionDetails. (SettlementCurrencyRule).", property, expected);
             if (x?.BulkCashSettlementDetails is not null)
             {
-                foreach (var different in RuleOps.Differing((x?.IndividualExecutionDetails ?? []).Select((i1, n) => ("IndividualExecutionDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n)), ctx.Iso(), "SettlementCurrencyRule", "IndividualExecutionDetails"))
+                foreach (var different in RuleOps.Differing((x?.IndividualExecutionDetails ?? []).Select((i1, n) => ("IndividualExecutionDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n)), rule.OccurrenceKey, "SettlementCurrencyRule", "IndividualExecutionDetails"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });
@@ -88,11 +90,13 @@ public partial class RedemptionMultipleExecution6Validator : AbstractValidator<I
         // (the rule is read from the prose (translations/TotalSettlementCurrencyRule.fca3c813.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().TotalSettlementCurrencyRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("TotalSettlementCurrencyRule", "RedemptionMultipleExecution6: If TotalSettlementAmount is present, then Currency in IndividualExecutionDetails/SettlementAmount, must be the same in all occurrences of IndividualExecutionDetails. (TotalSettlementCurrencyRule).", property, expected);
             if (x?.TotalSettlementAmount is not null)
             {
-                foreach (var different in RuleOps.Differing((x?.IndividualExecutionDetails ?? []).Select((i1, n) => ("IndividualExecutionDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n)), ctx.Iso(), "TotalSettlementCurrencyRule", "IndividualExecutionDetails"))
+                foreach (var different in RuleOps.Differing((x?.IndividualExecutionDetails ?? []).Select((i1, n) => ("IndividualExecutionDetails[" + n + "].SettlementAmount.Currency", (object?)(new object?[] { i1?.SettlementAmount?.Currency }.FirstOrDefault()), n)), rule.OccurrenceKey, "TotalSettlementCurrencyRule", "IndividualExecutionDetails"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });

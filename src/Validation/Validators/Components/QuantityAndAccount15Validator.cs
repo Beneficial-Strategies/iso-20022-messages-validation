@@ -41,8 +41,10 @@ public partial class QuantityAndAccount15Validator : AbstractValidator<IQuantity
         // (the rule is read from the prose (translations/DenominationRule.ed052cba.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "DenominationChoice_"))
-                ctx.Report("DenominationRule", "QuantityAndAccount15: Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field. (DenominationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+            var rule = ctx.Iso().DenominationRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "DenominationChoice_"))
+                ctx.Report("DenominationRule", "QuantityAndAccount15: Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field. (DenominationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
         // SafekeepingPlaceRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: who may use the SafekeepingPlace functionality (global custodians that let clients choose where securities are held) is not in the message data
@@ -53,7 +55,9 @@ public partial class QuantityAndAccount15Validator : AbstractValidator<IQuantity
         // (the rule is read from the prose (translations/CoexistenceQuantityRule.e6a0e775.json), and checked by CoexistenceChecks.QuantitiesAreShort, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceQuantityRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.QuantitiesAreShort(x, 15))
                 ctx.Report("CoexistenceQuantityRule", "QuantityAndAccount15: During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. (CoexistenceQuantityRule).", finding.Property, finding.Detail);
         });
@@ -63,7 +67,9 @@ public partial class QuantityAndAccount15Validator : AbstractValidator<IQuantity
         // (the rule is read from the prose (translations/CoexistenceAmountRule.9a7f5345.json), and checked by CoexistenceChecks.AmountsAreShort, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceAmountRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.AmountsAreShort(x, 15))
                 ctx.Report("CoexistenceAmountRule", "QuantityAndAccount15: During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point. (CoexistenceAmountRule).", finding.Property, finding.Detail);
         });

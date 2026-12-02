@@ -139,7 +139,9 @@ public partial class SecuritiesSettlementTransactionConfirmationV04Validator : A
         // (the rule is read from the prose (translations/CoexistenceAmountRule.9a7f5345.json), and checked by CoexistenceChecks.AmountsAreShort, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceAmountRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.AmountsAreShort(x, 15))
                 ctx.Report("CoexistenceAmountRule", "SecuritiesSettlementTransactionConfirmationV04: During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point. (CoexistenceAmountRule).", finding.Property, finding.Detail);
         });
@@ -149,7 +151,9 @@ public partial class SecuritiesSettlementTransactionConfirmationV04Validator : A
         // (the rule is read from the prose (translations/CoexistenceCharacterSetXRule.792b2c94.json), and checked by CoexistenceChecks.AllTextFieldsInCharacterSetX, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceCharacterSetXRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x))
                 ctx.Report("CoexistenceCharacterSetXRule", "SecuritiesSettlementTransactionConfirmationV04: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule).", finding.Property, finding.Detail);
         });
@@ -162,7 +166,9 @@ public partial class SecuritiesSettlementTransactionConfirmationV04Validator : A
         // (the rule is read from the prose (translations/CoexistenceIdentificationRule.3ea2c265.json), and checked by CoexistenceChecks.ReferenceFieldsAreValid, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceIdentificationRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
                 ctx.Report("CoexistenceIdentificationRule", "SecuritiesSettlementTransactionConfirmationV04: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });

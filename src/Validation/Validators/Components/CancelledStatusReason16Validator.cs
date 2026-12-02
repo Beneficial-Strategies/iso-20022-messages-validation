@@ -23,8 +23,10 @@ public partial class CancelledStatusReason16Validator : AbstractValidator<ICance
         // (the rule is read from the prose (translations/AdditionaInformationRule.3aac196c.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "AdditionalInformation"))
-                ctx.Report("AdditionaInformationRule", "CancelledStatusReason16: The AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionaInformationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+            var rule = ctx.Iso().AdditionaInformationRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "AdditionalInformation"))
+                ctx.Report("AdditionaInformationRule", "CancelledStatusReason16: The AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionaInformationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
         // ── CancelledElementRule ── Reason is present or AdditionalInformation is present

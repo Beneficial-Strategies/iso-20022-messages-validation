@@ -3,39 +3,33 @@
 namespace BeneficialStrategies.Iso20022.Messages.Validation;
 
 /// <summary>
-/// The state that the rules of the specification read at run time and that is not in the message itself: whether the period of coexistence
-/// with ISO 15022 is in force, which misplaced values are reported, and whatever the application wants to derive from the message (<see cref="UpdateContextForMessage"/>). Every property is a delegate, so a value can be fixed once for a whole validation or
-/// computed each time it is read, and a rule asks for the state it needs without knowing which container supplied it.
+/// The state that the rules of the specification read at run time and that is not in the message itself. <b>There is one member for each rule that has something to control, named exactly
+/// as the rule is in the specification</b> (<c>iso.CoexistenceCharacterSetXRule</c>), and it is the only place that rule reads: the <c>ErrorCode</c> of a failure is the name of the member
+/// that controls it. The interfaces that its settings implement say what can be set: <see cref="ISeverityChangesRuleBehavior"/> (the severity: error, warning, or
+/// <see cref="RuleSeverity.None"/>, which turns the rule off) and, for the rules that read them, whether the coexistence with ISO 15022 is in force, what makes two occurrences the same,
+/// which misplaced values are reported. A rule that has nothing to control has no member. The generated <c>SetAllSeverity</c>, <c>WithCoexistence</c>, <c>WithOccurrenceKey</c>, <c>WithMisplacedValueFilter</c> (one for each capability a rule's settings implement) and <see cref="WithRules"/>
+/// change many rules at once, and one rule can be changed by its own member. The members are in the generated file <c>IsoValidationContext.RuleMembers.cs</c>. Besides the
+/// rules, <see cref="UpdateContextForMessage"/> lets the application make the state for each message from the message.
 /// </summary>
 /// <remarks>
 /// <b>It is not sealed, and must stay that way.</b> The package cannot know every state a rule may need; an application derives from this record for the state that only its own
-/// rules read (<c>record CompanyState : IsoValidationContext { ... }</c>), and the conveniences (<see cref="WithCoexistence"/> and the others) keep the derived type through <c>with</c>.
+/// rules read (<c>record CompanyState : IsoValidationContext { ... }</c>), and the conveniences (the generated <c>WithCoexistence</c> and the others) keep the derived type through <c>with</c>.
 /// A test (<c>IsoValidationContextTests.TheStateStaysExtensible</c>) fails if it is sealed.
 /// <para>
-/// It is immutable: a container of the message that needs another value makes a copy with <c>with</c> (copying delegates copies references, so it
-/// is cheap) and sets it as the scope of its own validation (<see cref="IsoValidationContextExtensions.SetIsoScope"/>). The rules of the
+/// It is immutable: a container of the message that needs another value makes a copy with <c>with</c> (a copy is one allocation of the size of the members) and sets it as the scope of its own validation (<see cref="IsoValidationContextExtensions.SetIsoScope"/>). The rules of the
 /// children read the nearest scope (<see cref="IsoValidationContextExtensions.Iso"/>). The caller supplies the root state for a call with
 /// <see cref="IsoValidationContextExtensions.UseIsoContext{T}"/>; without it, <see cref="Default"/> applies.
 /// </para>
 /// </remarks>
-public record IsoValidationContext
+public partial record IsoValidationContext
 {
     /// <summary>The state when the caller supplies none: the period of coexistence is not in force, and every misplaced value is reported.</summary>
     public static IsoValidationContext Default { get; } = new();
 
-    /// <summary>
-    /// Whether the rules that apply only during the coexistence of ISO 15022 and ISO 20022 are checked (the lengths of fields, the characters allowed).
-    /// Whether and until when an organization communicates in the two standards is its own decision, so there is no default date: the rules are checked
-    /// when this returns <see langword="true"/>.
-    /// </summary>
-    public Func<bool> Iso15022CoexistenceEnabled { get; init; } = static () => false;
-
-    /// <summary>
-    /// Whether a value found in an <c>Additional…</c> free text that looks like a value with a field of its own (a BIC, an IBAN, an LEI, an ISIN) is reported. It is asked once for each
-    /// match, with what the match is and where it belongs (<see cref="MisplacedValueCandidate"/>), so a caller can turn off one type of value, one place, or all (the rules say
-    /// "unless bilaterally agreed", which only the caller knows). The default reports every match. A match is reported as a warning: the check is a heuristic.
-    /// </summary>
-    public Func<MisplacedValueCandidate, bool> ReportMisplacedValue { get; init; } = static _ => true;
+    /// <summary>The settings of the rule of the specification named <paramref name="name"/> (its <c>ErrorCode</c>), as the member of that name has them.</summary>
+    /// <exception cref="ArgumentException">The rule has no settings: there is no member of that name.</exception>
+    public RuleSettings Rule(string name) =>
+        SettingsOf(name) ?? throw new ArgumentException($"The rule '{name}' has no settings: no member of the state has that name.", nameof(name));
 
     /// <summary>
     /// Called once at the start of the validation of each message, before any rule, with the state as it stands (the caller's, the one registered, or <see cref="Default"/>) and the
@@ -70,29 +64,10 @@ public record IsoValidationContext
         };
     }
 
-    /// <summary>A copy in which the coexistence of ISO 15022 and ISO 20022 is (or is not) in force.</summary>
-    public IsoValidationContext WithCoexistence(bool enabled) => this with { Iso15022CoexistenceEnabled = () => enabled };
-
-    /// <summary>
-    /// Says when two items of a collection are <b>the same</b> for the rules that count or compare occurrences ("only a single occurrence of either A or B may be present", "the rate
-    /// types must all be different"). It is asked for each item the rule looks at, with the rule, the collection and the item (<see cref="OccurrenceCandidate"/>), and returns a key: two items
-    /// with equal keys (the key's own <see cref="object.Equals(object?)"/>, which a record or a tuple gives by value) are one occurrence. A text of the specification does not
-    /// say what makes an occurrence the same as another, so the caller may. The default reads the text as it is most plainly said: for a rule of a single occurrence
-    /// (<see cref="OccurrenceKind.Occurrence"/>) every item is an occurrence of its own, so at most one item may be of the named alternatives; for a rule of different values
-    /// (<see cref="OccurrenceKind.Value"/>) the key is the text of the value.
-    /// </summary>
-    public Func<OccurrenceCandidate, object?> OccurrenceKey { get; init; } = static candidate => candidate.Kind == OccurrenceKind.Value ? RuleOps.Key(candidate.Item) : new object();
-
-    /// <summary>A copy in which <paramref name="key"/> says when two items are the same occurrence (see <see cref="OccurrenceKey"/>).</summary>
-    public IsoValidationContext WithOccurrenceKey(Func<OccurrenceCandidate, object?> key) => this with { OccurrenceKey = key ?? throw new ArgumentNullException(nameof(key)) };
-
-    /// <summary>A copy that reports a misplaced value only where <paramref name="report"/> says so.</summary>
-    public IsoValidationContext WithMisplacedValueFilter(Func<MisplacedValueCandidate, bool> report) => this with { ReportMisplacedValue = report };
-
 }
 
 /// <summary>
-/// A value in an <c>Additional…</c> free text that looks like a value with a field of its own, as <see cref="IsoValidationContext.ReportMisplacedValue"/> is asked about it.
+/// A value in an <c>Additional…</c> free text that looks like a value with a field of its own, as <see cref="MisplacedValueRuleSettings.ReportMisplacedValue"/> is asked about it.
 /// It carries no text of the message. Like the context, it is not sealed.
 /// </summary>
 /// <param name="SimpleType">The name of the type the value looks like (<c>BICFIIdentifier</c>, <c>IBAN2007Identifier</c>, <c>LEIIdentifier</c>, ...).</param>
@@ -100,7 +75,7 @@ public record IsoValidationContext
 /// <param name="TargetProperty">The member next to it where the value belongs (<c>Destination</c>).</param>
 public record MisplacedValueCandidate(string SimpleType, string AdditionalProperty, string TargetProperty);
 
-/// <summary>What <see cref="IsoValidationContext.OccurrenceKey"/> is asked for.</summary>
+/// <summary>What <see cref="OccurrenceRuleSettings.OccurrenceKey"/> is asked for.</summary>
 public enum OccurrenceKind
 {
     /// <summary>An item that a rule counts as an occurrence ("a single occurrence of A or B"): the key says which occurrence it is.</summary>
@@ -110,7 +85,7 @@ public enum OccurrenceKind
     Value,
 }
 
-/// <summary>An item of a collection that a rule counts or compares, as <see cref="IsoValidationContext.OccurrenceKey"/> is asked about it. Like the context, it is not sealed.</summary>
+/// <summary>An item of a collection that a rule counts or compares, as <see cref="OccurrenceRuleSettings.OccurrenceKey"/> is asked about it. Like the context, it is not sealed.</summary>
 /// <param name="Rule">The name of the rule.</param>
 /// <param name="Collection">The member of the collection (<c>WithholdingTaxRate</c>).</param>
 /// <param name="Kind">Whether the item is counted as an occurrence or compared as a value.</param>

@@ -49,7 +49,9 @@ public partial class Rate36Validator : AbstractValidator<IRate36>
         // (the rule is read from the prose (translations/NetDividendRate1Rule.05106724.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat39Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType79Choice.ICode) }.FirstOrDefault()))), ctx.Iso(), "NetDividendRate1Rule", "NetDividendRate"))
+            var rule = ctx.Iso().NetDividendRate1Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var repeat in RuleOps.Repeated((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat39Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType79Choice.ICode) }.FirstOrDefault()))), rule.OccurrenceKey, "NetDividendRate1Rule", "NetDividendRate"))
                 ctx.Report("NetDividendRate1Rule", "Rate36: If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 564 NVR C8). (NetDividendRate1Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
@@ -58,7 +60,9 @@ public partial class Rate36Validator : AbstractValidator<IRate36>
         // (the rule is read from the prose (translations/GrossDividendRate2Rule.5ac2b318.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat38Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType78Choice.ICode) }.FirstOrDefault()))), ctx.Iso(), "GrossDividendRate2Rule", "GrossDividendRate"))
+            var rule = ctx.Iso().GrossDividendRate2Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var repeat in RuleOps.Repeated((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat38Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType78Choice.ICode) }.FirstOrDefault()))), rule.OccurrenceKey, "GrossDividendRate2Rule", "GrossDividendRate"))
                 ctx.Report("GrossDividendRate2Rule", "Rate36: If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8). (GrossDividendRate2Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
@@ -67,7 +71,9 @@ public partial class Rate36Validator : AbstractValidator<IRate36>
         // (the rule is read from the prose (translations/GrossDividendRate3Rule.98e3ba3b.json); each occurrence after the first names its row and the first one)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var extra in RuleOps.Surplus((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat38Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.GrossDividendRate ?? []).Select((i5, n) => ("GrossDividendRate[" + n + "].AmountAndRateStatus", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat38Choice.IAmountAndRateStatus) }.FirstOrDefault()), n))).Concat((x?.GrossDividendRate ?? []).Select((i6, n) => ("GrossDividendRate[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat38Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), ctx.Iso(), "GrossDividendRate3Rule", "GrossDividendRate"))
+            var rule = ctx.Iso().GrossDividendRate3Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var extra in RuleOps.Surplus((x?.GrossDividendRate ?? []).Select((i4, n) => ("GrossDividendRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat38Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.GrossDividendRate ?? []).Select((i5, n) => ("GrossDividendRate[" + n + "].AmountAndRateStatus", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat38Choice.IAmountAndRateStatus) }.FirstOrDefault()), n))).Concat((x?.GrossDividendRate ?? []).Select((i6, n) => ("GrossDividendRate[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat38Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), rule.OccurrenceKey, "GrossDividendRate3Rule", "GrossDividendRate"))
                 ctx.Report("GrossDividendRate3Rule", "Rate36: Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7). (GrossDividendRate3Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 
@@ -76,7 +82,9 @@ public partial class Rate36Validator : AbstractValidator<IRate36>
         // (the rule is read from the prose (translations/NetDividendRate2Rule.103b5254.json); each occurrence after the first names its row and the first one)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var extra in RuleOps.Surplus((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat39Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.NetDividendRate ?? []).Select((i5, n) => ("NetDividendRate[" + n + "].AmountAndRateStatus", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat39Choice.IAmountAndRateStatus) }.FirstOrDefault()), n))).Concat((x?.NetDividendRate ?? []).Select((i6, n) => ("NetDividendRate[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat39Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), ctx.Iso(), "NetDividendRate2Rule", "NetDividendRate"))
+            var rule = ctx.Iso().NetDividendRate2Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var extra in RuleOps.Surplus((x?.NetDividendRate ?? []).Select((i4, n) => ("NetDividendRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat39Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.NetDividendRate ?? []).Select((i5, n) => ("NetDividendRate[" + n + "].AmountAndRateStatus", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat39Choice.IAmountAndRateStatus) }.FirstOrDefault()), n))).Concat((x?.NetDividendRate ?? []).Select((i6, n) => ("NetDividendRate[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat39Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), rule.OccurrenceKey, "NetDividendRate2Rule", "NetDividendRate"))
                 ctx.Report("NetDividendRate2Rule", "Rate36: Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of these elements may be present. (MT 564 NVR C7). (NetDividendRate2Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 
@@ -98,7 +106,9 @@ public partial class Rate36Validator : AbstractValidator<IRate36>
         // (the rule is read from the prose (translations/SecondLevelTax1Rule.4d68dbd3.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.SecondLevelTax ?? []).Select((i4, n) => ("SecondLevelTax[" + n + "].RateTypeAndRate.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.IRateTypeAndRate)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType42Choice.ICode) }.FirstOrDefault()))), ctx.Iso(), "SecondLevelTax1Rule", "SecondLevelTax"))
+            var rule = ctx.Iso().SecondLevelTax1Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var repeat in RuleOps.Repeated((x?.SecondLevelTax ?? []).Select((i4, n) => ("SecondLevelTax[" + n + "].RateTypeAndRate.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.IRateTypeAndRate)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType42Choice.ICode) }.FirstOrDefault()))), rule.OccurrenceKey, "SecondLevelTax1Rule", "SecondLevelTax"))
                 ctx.Report("SecondLevelTax1Rule", "Rate36: If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 564 NVR C8). (SecondLevelTax1Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
@@ -107,7 +117,9 @@ public partial class Rate36Validator : AbstractValidator<IRate36>
         // (the rule is read from the prose (translations/SecondLevelTax2Rule.a2604868.json); each occurrence after the first names its row and the first one)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var extra in RuleOps.Surplus((x?.SecondLevelTax ?? []).Select((i4, n) => ("SecondLevelTax[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.SecondLevelTax ?? []).Select((i5, n) => ("SecondLevelTax[" + n + "].Rate", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.IRate) }.FirstOrDefault()), n))).Concat((x?.SecondLevelTax ?? []).Select((i6, n) => ("SecondLevelTax[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), ctx.Iso(), "SecondLevelTax2Rule", "SecondLevelTax"))
+            var rule = ctx.Iso().SecondLevelTax2Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var extra in RuleOps.Surplus((x?.SecondLevelTax ?? []).Select((i4, n) => ("SecondLevelTax[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.SecondLevelTax ?? []).Select((i5, n) => ("SecondLevelTax[" + n + "].Rate", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.IRate) }.FirstOrDefault()), n))).Concat((x?.SecondLevelTax ?? []).Select((i6, n) => ("SecondLevelTax[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), rule.OccurrenceKey, "SecondLevelTax2Rule", "SecondLevelTax"))
                 ctx.Report("SecondLevelTax2Rule", "Rate36: Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7). (SecondLevelTax2Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 
@@ -116,7 +128,9 @@ public partial class Rate36Validator : AbstractValidator<IRate36>
         // (the rule is read from the prose (translations/WithholdingTaxRate1Rule.308aa06d.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.WithholdingTaxRate ?? []).Select((i4, n) => ("WithholdingTaxRate[" + n + "].RateTypeAndRate.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.IRateTypeAndRate)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType42Choice.ICode) }.FirstOrDefault()))), ctx.Iso(), "WithholdingTaxRate1Rule", "WithholdingTaxRate"))
+            var rule = ctx.Iso().WithholdingTaxRate1Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var repeat in RuleOps.Repeated((x?.WithholdingTaxRate ?? []).Select((i4, n) => ("WithholdingTaxRate[" + n + "].RateTypeAndRate.RateType.Code", (object?)(new object?[] { ((i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.IRateTypeAndRate)?.RateType as BeneficialStrategies.Iso20022.Choices.RateType42Choice.ICode) }.FirstOrDefault()))), rule.OccurrenceKey, "WithholdingTaxRate1Rule", "WithholdingTaxRate"))
                 ctx.Report("WithholdingTaxRate1Rule", "Rate36: If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 564 NVR C8). (WithholdingTaxRate1Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
@@ -125,7 +139,9 @@ public partial class Rate36Validator : AbstractValidator<IRate36>
         // (the rule is read from the prose (translations/WithholdingTaxRate2Rule.95f2aacc.json); each occurrence after the first names its row and the first one)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var extra in RuleOps.Surplus((x?.WithholdingTaxRate ?? []).Select((i4, n) => ("WithholdingTaxRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.WithholdingTaxRate ?? []).Select((i5, n) => ("WithholdingTaxRate[" + n + "].Rate", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.IRate) }.FirstOrDefault()), n))).Concat((x?.WithholdingTaxRate ?? []).Select((i6, n) => ("WithholdingTaxRate[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), ctx.Iso(), "WithholdingTaxRate2Rule", "WithholdingTaxRate"))
+            var rule = ctx.Iso().WithholdingTaxRate2Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var extra in RuleOps.Surplus((x?.WithholdingTaxRate ?? []).Select((i4, n) => ("WithholdingTaxRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.WithholdingTaxRate ?? []).Select((i5, n) => ("WithholdingTaxRate[" + n + "].Rate", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.IRate) }.FirstOrDefault()), n))).Concat((x?.WithholdingTaxRate ?? []).Select((i6, n) => ("WithholdingTaxRate[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat41Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), rule.OccurrenceKey, "WithholdingTaxRate2Rule", "WithholdingTaxRate"))
                 ctx.Report("WithholdingTaxRate2Rule", "Rate36: Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7). (WithholdingTaxRate2Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 
@@ -134,7 +150,9 @@ public partial class Rate36Validator : AbstractValidator<IRate36>
         // (the rule is read from the prose (translations/DeemedRate1Rule.5b636f06.json); each repeat names its row and the row it repeats)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var repeat in RuleOps.Repeated((x?.DeemedRate ?? []).Select((i7, n) => ("DeemedRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i7 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat51Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.DeemedRateType1Choice.ICode) }.FirstOrDefault()))).Concat((x?.DeemedRate ?? []).Select((i8, n) => ("DeemedRate[" + n + "].RateTypeAndRate.RateType.Code", (object?)(new object?[] { ((i8 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat51Choice.IRateTypeAndRate)?.RateType as BeneficialStrategies.Iso20022.Choices.DeemedRateType1Choice.ICode) }.FirstOrDefault())))), ctx.Iso(), "DeemedRate1Rule", "DeemedRate"))
+            var rule = ctx.Iso().DeemedRate1Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var repeat in RuleOps.Repeated((x?.DeemedRate ?? []).Select((i7, n) => ("DeemedRate[" + n + "].RateTypeAndAmountAndRateStatus.RateType.Code", (object?)(new object?[] { ((i7 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat51Choice.IRateTypeAndAmountAndRateStatus)?.RateType as BeneficialStrategies.Iso20022.Choices.DeemedRateType1Choice.ICode) }.FirstOrDefault()))).Concat((x?.DeemedRate ?? []).Select((i8, n) => ("DeemedRate[" + n + "].RateTypeAndRate.RateType.Code", (object?)(new object?[] { ((i8 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat51Choice.IRateTypeAndRate)?.RateType as BeneficialStrategies.Iso20022.Choices.DeemedRateType1Choice.ICode) }.FirstOrDefault())))), rule.OccurrenceKey, "DeemedRate1Rule", "DeemedRate"))
                 ctx.Report("DeemedRate1Rule", "Rate36: If DeemedRate is repeated, then DeemedRate/RateTypeAndAmountAndRateStatus/RateType/Code values and DeemedRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of DeemedRate. (MT 564 NVR C8). (DeemedRate1Rule).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));
         });
 
@@ -143,7 +161,9 @@ public partial class Rate36Validator : AbstractValidator<IRate36>
         // (the rule is read from the prose (translations/DeemedRate2Rule.3e4a464d.json); each occurrence after the first names its row and the first one)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var extra in RuleOps.Surplus((x?.DeemedRate ?? []).Select((i4, n) => ("DeemedRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat51Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.DeemedRate ?? []).Select((i5, n) => ("DeemedRate[" + n + "].Rate", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat51Choice.IRate) }.FirstOrDefault()), n))).Concat((x?.DeemedRate ?? []).Select((i6, n) => ("DeemedRate[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat51Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), ctx.Iso(), "DeemedRate2Rule", "DeemedRate"))
+            var rule = ctx.Iso().DeemedRate2Rule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var extra in RuleOps.Surplus((x?.DeemedRate ?? []).Select((i4, n) => ("DeemedRate[" + n + "].Amount", (object?)(new object?[] { (i4 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat51Choice.IAmount) }.FirstOrDefault()), n)).Concat((x?.DeemedRate ?? []).Select((i5, n) => ("DeemedRate[" + n + "].Rate", (object?)(new object?[] { (i5 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat51Choice.IRate) }.FirstOrDefault()), n))).Concat((x?.DeemedRate ?? []).Select((i6, n) => ("DeemedRate[" + n + "].NotSpecifiedRate", (object?)(new object?[] { (i6 as BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat51Choice.INotSpecifiedRate) }.FirstOrDefault()), n))), rule.OccurrenceKey, "DeemedRate2Rule", "DeemedRate"))
                 ctx.Report("DeemedRate2Rule", "Rate36: Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate or DeemedRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7). (DeemedRate2Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 

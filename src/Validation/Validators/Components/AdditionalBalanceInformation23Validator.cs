@@ -27,8 +27,10 @@ public partial class AdditionalBalanceInformation23Validator : AbstractValidator
         // (the rule is read from the prose (translations/SubBalanceAdditionalDetailsRule.fc7bca42.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "SubBalanceAdditionalDetails"))
-                ctx.Report("SubBalanceAdditionalDetailsRule", "AdditionalBalanceInformation23: Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field. (SubBalanceAdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+            var rule = ctx.Iso().SubBalanceAdditionalDetailsRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "SubBalanceAdditionalDetails"))
+                ctx.Report("SubBalanceAdditionalDetailsRule", "AdditionalBalanceInformation23: Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field. (SubBalanceAdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
         // ── EligibleForCollateralPurposesRule ── if SubBalanceType.Code equals EligibleForCollateralPurposes: Quantity.QuantityAndAvailability is absent

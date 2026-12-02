@@ -41,8 +41,10 @@ public partial class IntraPositionDetails35Validator : AbstractValidator<IIntraP
         // (the rule is read from the prose (translations/AdditionalDetailsRule.a87e8106.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "InstructionProcessingAdditionalDetails"))
-                ctx.Report("AdditionalDetailsRule", "IntraPositionDetails35: Unless bilaterally agreed between the Sender and Receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+            var rule = ctx.Iso().AdditionalDetailsRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "InstructionProcessingAdditionalDetails"))
+                ctx.Report("AdditionalDetailsRule", "IntraPositionDetails35: Unless bilaterally agreed between the Sender and Receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
         // ── BalanceFromToRule ── if BalanceFrom.Type.Code is present and BalanceTo.Type.Code is present: BalanceFrom.Type.Code differs from /BalanceTo/Type/Code

@@ -24,8 +24,10 @@ public partial class RejectedStatusReason25Validator : AbstractValidator<IReject
         // (the rule is read from the prose (translations/AdditionalReasonInforrmationRule.4d9502bb.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "AdditionalReasonInformation"))
-                ctx.Report("AdditionalReasonInforrmationRule", "RejectedStatusReason25: The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalReasonInforrmationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+            var rule = ctx.Iso().AdditionalReasonInforrmationRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "AdditionalReasonInformation"))
+                ctx.Report("AdditionalReasonInforrmationRule", "RejectedStatusReason25: The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalReasonInforrmationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
         AddHandWrittenRules();

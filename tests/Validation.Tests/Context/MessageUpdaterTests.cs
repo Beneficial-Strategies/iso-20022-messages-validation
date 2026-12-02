@@ -59,7 +59,7 @@ public class MessageUpdaterTests
     {
         var state = IsoValidationContext.Default.WithMessageUpdater((_, _) => null).WithMessageUpdater((iso, _) => iso.WithCoexistence(true));
 
-        Assert.True(state.UpdateContextForMessage(IsoValidationContext.Default, From("ACME")).Iso15022CoexistenceEnabled());
+        Assert.True(state.UpdateContextForMessage(IsoValidationContext.Default, From("ACME")).CoexistenceCharacterSetXRule.Iso15022CoexistenceEnabled);
     }
 
     [Fact]
@@ -116,6 +116,19 @@ public class MessageUpdaterTests
         Assert.True(RefusedBy("ACME"));
         Assert.True(RefusedBy("BANK"));
         Assert.False(RefusedBy("OTHR"));
+    }
+
+    [Fact]
+    public void WhatChangesWithTheClock_IsDecidedByTheUpdaterOfEachMessage_AtTheTimeOfThatMessage()
+    {
+        // a plain bool is fixed in the state; what changes over time (a partner moves to the new standard at a given date) is read by the updater, once for each message
+        var movesAt = new DateTime(2027, 1, 1);
+        var now = new DateTime(2026, 12, 31);
+        var state = IsoValidationContext.Default.WithMessageUpdater((iso, _) => iso.WithCoexistence(now < movesAt));
+
+        Assert.True(Refused(state, "ACME"));    // before the date the coexistence is in force with this partner
+        now = new DateTime(2027, 1, 2);
+        Assert.False(Refused(state, "ACME"));   // after it, it is not: the next message is validated with what the updater makes of it then
     }
 
     private sealed record Trail : IsoValidationContext

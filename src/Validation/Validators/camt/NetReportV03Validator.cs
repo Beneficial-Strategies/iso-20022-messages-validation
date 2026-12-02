@@ -33,11 +33,13 @@ public partial class NetReportV03Validator : AbstractValidator<INetReportV03>
         // (the rule is read from the prose (translations/CounterpartyIdentificationRule.5397697b.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().CounterpartyIdentificationRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("CounterpartyIdentificationRule", "NetReportV03: NetServiceCounterpartyIdentification must only be used at this level if all of the underlying obligations are with a single counterparty. (CounterpartyIdentificationRule).", property, expected);
             if (x?.NetServiceCounterpartyIdentification is not null)
             {
-                foreach (var different in RuleOps.Differing((x?.NetObligation ?? []).Select((i1, n) => ("NetObligation[" + n + "].CounterpartyNettingIdentification", (object?)(new object?[] { i1?.CounterpartyNettingIdentification }.FirstOrDefault()), n)), ctx.Iso(), "CounterpartyIdentificationRule", "NetObligation"))
+                foreach (var different in RuleOps.Differing((x?.NetObligation ?? []).Select((i1, n) => ("NetObligation[" + n + "].CounterpartyNettingIdentification", (object?)(new object?[] { i1?.CounterpartyNettingIdentification }.FirstOrDefault()), n)), rule.OccurrenceKey, "CounterpartyIdentificationRule", "NetObligation"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });

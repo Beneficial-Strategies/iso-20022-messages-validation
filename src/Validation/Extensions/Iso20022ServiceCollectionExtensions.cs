@@ -272,7 +272,7 @@ public static class Iso20022ServiceCollectionExtensions
     /// <summary>A message record is accepted for a root as well as its interface; the validators are those of the interface.</summary>
     /// <summary>
     /// Changes the state that every validation starts from (see <see cref="IsoValidationContext"/>), for the whole application: for example
-    /// <c>services.ConfigureIsoValidationContext(iso =&gt; iso with { Iso15022CoexistenceEnabled = () =&gt; true })</c>. It can be called any number of times,
+    /// <c>services.ConfigureIsoValidationContext(iso =&gt; iso.WithCoexistence(true))</c>. It can be called any number of times,
     /// before or after the validators are registered; the changes are applied in the order of the calls, starting from <see cref="IsoValidationContext.Default"/>.
     /// A caller can still supply another state for one call (<see cref="IsoValidationContextExtensions.UseIsoContext{T}"/>), and a container
     /// that needs other values below it sets them for its own validation.

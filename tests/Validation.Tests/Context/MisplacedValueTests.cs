@@ -54,11 +54,11 @@ public class MisplacedValueTests(Xunit.Abstractions.ITestOutputHelper output)
     }
 
     // The identifiers with a check digit are found among words: an IBAN, an LEI, an ISIN. PartyIdentificationAndAccount171 has an LEI next to a free text (AdditionalInformation).
-    private static IEnumerable<CoexistenceChecks.TextFieldFinding> Findings(string narrative, IsoValidationContext? state = null)
+    private static IEnumerable<CoexistenceChecks.TextFieldFinding> Findings(string narrative, MisplacedValueRuleSettings? settings = null)
     {
         var party = IsoDataFactory.With(IsoSample.Minimal<IPartyIdentificationAndAccount171>(), b => b
             .Set(x => x.AdditionalInformation).To(IsoDataFactory.With(IsoSample.Minimal<IPartyTextInformation2>(), t => t.Set(x => x.DeclarationDetails).To(new Max350Text(narrative)))));
-        return MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(party, state ?? IsoValidationContext.Default, "AdditionalInformation").ToList();
+        return MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(party, settings ?? IsoValidationContext.Default.AdditionalDetailsRule, "AdditionalInformation").ToList();
     }
 
     [Fact]
