@@ -36,8 +36,10 @@ public partial class IntraBalance5Validator : AbstractValidator<IIntraBalance5>
         // (the rule is read from the prose (translations/AdditionalDetailsRule.69085df5.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "InstructionProcessingAdditionalDetails"))
-                ctx.Report("AdditionalDetailsRule", "IntraBalance5: Unless bilaterally agreed between the sender and the receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+            var rule = ctx.Iso().AdditionalDetailsRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "InstructionProcessingAdditionalDetails"))
+                ctx.Report("AdditionalDetailsRule", "IntraBalance5: Unless bilaterally agreed between the sender and the receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
         // ── BalanceFromToRule ── if BalanceFrom is present and BalanceTo is present: BalanceFrom.Type.Code differs from /BalanceTo/Type/Code or BalanceFrom.Type.Proprietary.Identification differs from /BalanceTo/Type/Proprietary/Identification or BalanceFrom.Type.Proprietary.Issuer differs from /BalanceTo/Type/Proprietary/Issuer or BalanceFrom.Type.Proprietary.SchemeName differs from /BalanceTo/Type/Proprietary/SchemeName

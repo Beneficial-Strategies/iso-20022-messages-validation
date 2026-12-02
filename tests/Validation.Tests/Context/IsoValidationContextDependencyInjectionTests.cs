@@ -29,8 +29,8 @@ public class IsoValidationContextDependencyInjectionTests
     private static bool Refused(FluentValidation.Results.ValidationResult result) =>
         result.Errors.Any(e => e.ErrorMessage.Contains("(Coexistence35to30TextFieldRule)"));
 
-    private static readonly IsoValidationContext On = new() { Iso15022CoexistenceEnabled = () => true };
-    private static readonly IsoValidationContext Off = new() { Iso15022CoexistenceEnabled = () => false };
+    private static readonly IsoValidationContext On = IsoValidationContext.Default.WithCoexistence(true);
+    private static readonly IsoValidationContext Off = IsoValidationContext.Default.WithCoexistence(false);
 
     [Fact]
     public void WithoutARegisteredState_TheDefaultApplies()
@@ -90,8 +90,8 @@ public class IsoValidationContextDependencyInjectionTests
         foreach (var before in new[] { true, false })
         {
             using var provider = before
-                ? Provider(before: s => s.ConfigureIsoValidationContext(iso => iso with { Iso15022CoexistenceEnabled = () => true }))
-                : Provider(after: s => s.ConfigureIsoValidationContext(iso => iso with { Iso15022CoexistenceEnabled = () => true }));
+                ? Provider(before: s => s.ConfigureIsoValidationContext(iso => iso.WithCoexistence(true)))
+                : Provider(after: s => s.ConfigureIsoValidationContext(iso => iso.WithCoexistence(true)));
             using var scope = provider.CreateScope();
 
             Assert.True(Refused(scope.ServiceProvider.GetRequiredService<IValidator<ICounterparty3Choice>>().Validate(BuyerWithAlternateIdentification("a//b"))));
@@ -102,17 +102,17 @@ public class IsoValidationContextDependencyInjectionTests
     public void TheChangesAreAppliedInTheOrderOfTheCalls()
     {
         using var provider = Provider(before: s => s
-            .ConfigureIsoValidationContext(iso => iso with { Iso15022CoexistenceEnabled = () => true })
-            .ConfigureIsoValidationContext(iso => iso with { Iso15022CoexistenceEnabled = () => !iso.Iso15022CoexistenceEnabled() }));
+            .ConfigureIsoValidationContext(iso => iso.WithCoexistence(true))
+            .ConfigureIsoValidationContext(iso => iso.WithCoexistence(!iso.Coexistence35to30TextFieldRule.Iso15022CoexistenceEnabled)));
         using var scope = provider.CreateScope();
 
         Assert.False(Refused(scope.ServiceProvider.GetRequiredService<IValidator<ICounterparty3Choice>>().Validate(BuyerWithAlternateIdentification("a//b"))));
-        Assert.False(scope.ServiceProvider.GetRequiredService<IsoValidationContext>().Iso15022CoexistenceEnabled());
+        Assert.False(scope.ServiceProvider.GetRequiredService<IsoValidationContext>().Coexistence35to30TextFieldRule.Iso15022CoexistenceEnabled);
     }
 
     // The state of one organization: the record is not sealed, so it can carry what only that organization's rules read.
     private sealed record CompanyState : IsoValidationContext
     {
-        public CompanyState() => Iso15022CoexistenceEnabled = () => true;
+        public CompanyState() => Coexistence35to30TextFieldRule = new CoexistenceRuleSettings { Iso15022CoexistenceEnabled = true };
     }
 }

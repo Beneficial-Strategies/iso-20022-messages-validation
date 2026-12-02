@@ -59,8 +59,10 @@ public partial class SecuritiesTradeDetails25Validator : AbstractValidator<ISecu
         // (the rule is read from the prose (translations/AdditionalDetailsRule.718540f6.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "FXAdditionalDetails", "SettlementInstructionProcessingAdditionalDetails"))
-                ctx.Report("AdditionalDetailsRule", "SecuritiesTradeDetails25: Unless bilaterally agreed between the Sender and Receiver, If FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+            var rule = ctx.Iso().AdditionalDetailsRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "FXAdditionalDetails", "SettlementInstructionProcessingAdditionalDetails"))
+                ctx.Report("AdditionalDetailsRule", "SecuritiesTradeDetails25: Unless bilaterally agreed between the Sender and Receiver, If FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
         // InvestorCapacityRule: a known issue (docs/KnownRuleChallenges.md), not checked: the use of the codes of InvestorCapacity must be bilaterally agreed: an agreement is not in the message data (usage guidance)
@@ -71,7 +73,9 @@ public partial class SecuritiesTradeDetails25Validator : AbstractValidator<ISecu
         // (the rule is read from the prose (translations/CoexistenceIdentificationRule.3ea2c265.json), and checked by CoexistenceChecks.ReferenceFieldsAreValid, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceIdentificationRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
                 ctx.Report("CoexistenceIdentificationRule", "SecuritiesTradeDetails25: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });

@@ -7,7 +7,7 @@ using System.Text;
 
 namespace BeneficialStrategies.Iso20022.Messages.Validation;
 
-/// <summary>The checks of the rules that apply during the coexistence of ISO 15022 and ISO 20022; they are applied only when <see cref="IsoValidationContext.Iso15022CoexistenceEnabled"/> says so.</summary>
+/// <summary>The checks of the rules that apply during the coexistence of ISO 15022 and ISO 20022; they are applied only when <see cref="CoexistenceRuleSettings.Iso15022CoexistenceEnabled"/> of the rule says so.</summary>
 internal static class CoexistenceChecks
 {
     /// <summary>A text field of ISO 15022: at most <paramref name="maxLength"/> characters, and it does not start or end with a slash or contain two consecutive slashes.</summary>

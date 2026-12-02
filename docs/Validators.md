@@ -95,9 +95,30 @@ the repository, so CI cannot regenerate and compare; the manifest is what it can
 ## The state of the validation
 
 Some rules depend on something that is not in the message: whether the period of coexistence with ISO 15022 is in force, which values found in a free text are reported, a
-register. Whether it is in force is a decision of each organization, and the package presumes nothing: the state is a record, `IsoValidationContext`,
-whose properties are delegates (`Func<bool> Iso15022CoexistenceEnabled`, `Func<MisplacedValueCandidate, bool> ReportMisplacedValue`), so a value can be fixed once or computed
-when it is read. The record is not sealed, on purpose: derive from it for the state that only your rules read (a test fails if it is sealed).
+register. Whether it is in force is a decision of each organization, and the package presumes nothing: the state is a record, `IsoValidationContext`, and the caller makes it.
+
+**One member for each rule that has something to control, named as the rule is.** The record has a member for every rule that has a context concern, with the name that the rule has
+in the specification (`iso.CoexistenceCharacterSetXRule`), and a rule reads all of its state from the member of its own name and from nothing else. The `ErrorCode` of a failure is that
+name, so a failure tells you which member to change. A rule with nothing to control has no member and reads nothing. A test fails if a rule reads another's member, or a member has no rule.
+
+* **Every member has a `Severity`**: `Error` (the default), `Warning`, or `None`, which turns the rule off. `iso with { CoexistenceCharacterSetXRule = iso.CoexistenceCharacterSetXRule with { Severity = RuleSeverity.None } }`.
+  A rule that checks a heuristic (an identifier in a free text) is a `Warning` by default.
+* **The interfaces that the settings implement say what else the rule reads**, in plain properties where a value is enough and a `Func<>` only where the rule calls it again and again with different
+  inputs. `ISeverityChangesRuleBehavior` (every rule with settings: the `Severity`); `ICoexistenceWith15022ChangesRuleBehavior` adds `bool Iso15022CoexistenceEnabled` (off by default);
+  `IOccurrenceKeyChangesRuleBehavior` adds the occurrence key, `Func<OccurrenceCandidate, object?>` (below); `IMisplacedValueReportingChangesRuleBehavior` adds
+  `Func<MisplacedValueCandidate, bool> ReportMisplacedValue`. Commonality is by interface, not by class: several rules share a record today (`CoexistenceRuleSettings`, `OccurrenceRuleSettings`,
+  `MisplacedValueRuleSettings`) and any of them can have a record of its own tomorrow, implementing the same interfaces. What changes with the sender, or with the clock, is not a delegate: the updater of
+  each message (below) makes the state for that message, and sets the bool for the senders that need it (a partner with an older system).
+* **Many rules at once, by capability.** `iso.WithCoexistence(true)` sets the switch of every rule whose settings implement the coexistence interface; `WithOccurrenceKey`, `WithMisplacedValueFilter` and
+  `SetAllSeverity(RuleSeverity.None)` do the same for theirs. They are generated, one `with` on the concrete settings of each rule, so a rule cannot be missed or mistyped (a test compares what each
+  sweeps with the members that implement the interface). `WithRules(name => name.StartsWith("Coexistence"), change)` changes those whose name it accepts, for what the generated methods do not cover.
+  Nothing is limited to these: every member can be set, in one `with` if you like, and `iso.Rule("Name")` finds one by its name.
+* **The cost is small and does not depend on how much you change**: a copy of the state (made for each message by the updater) is one allocation of about 350 bytes, and a `with` that sets
+  ten members is the same copy. Nothing is kept between validations: a state is a value, changed by making another; the updater of one message cannot affect another.
+* **A name that is not an identifier.** The specification names one rule with a sentence ("Securities lending and Transaction Amount") and one with a trailing space; they are
+  `SecuritiesLendingAndTransactionAmount` and the name without the space.
+
+The record is not sealed, on purpose: derive from it for the state that only your rules read (a test fails if it is sealed).
 
 **Where it comes from.** The application sets it at start-up (`services.ConfigureIsoValidationContext(iso => iso.WithCoexistence(true))`, see
 `docs/RegisteringValidators.md`), a caller can supply another for one call (`new ValidationContext<T>(x).UseIsoContext(iso)`), and a container can change
@@ -121,18 +142,18 @@ services.ConfigureIsoValidationContext(iso => iso
 * A validator that you write for a message of your own calls `context.ApplyMessageContext()` first, from `PreValidate`; the validators of components and choices do not call it.
 
 **What counts as the same occurrence.** A few texts count or compare the items of a collection and do not say when two items are the same ("only a single occurrence of A or B", "the rate types must all
-be different"). `IsoValidationContext.OccurrenceKey` is a `Func<OccurrenceCandidate, object?>` that the rule asks for each item, with the rule, the collection, the item and whether the item is counted
+be different"). `OccurrenceKey` (of `OccurrenceRuleSettings`, on every rule that counts or compares occurrences; `iso.WithOccurrenceKey(key)` sets it on all of them) is a `Func<OccurrenceCandidate, object?>` that the rule asks for each item, with the rule, the collection, the item and whether the item is counted
 as an occurrence or compared as a value; two items whose keys are equal (the key's own `Equals`: a record or a tuple gives it by value) are the same. The default is the plain reading, every item an
 occurrence of its own and a value the same as its text; a caller (or the updater of a message) changes it: `iso.WithOccurrenceKey(c => c.Rule == "SecondLevelTax2Rule" ? c.Item.GetType() : new object())`.
 
 **How a rule reads it.** The state travels in FluentValidation's per-call context, so no validator takes a new parameter. A rule written by hand asks for
-it with `ctx.Iso()`:
+it from the member of its own name, `ctx.Iso().<RuleName>`:
 
 ```C#
 partial void AddHandWrittenRules()
 {
     RuleFor(x => x)
-        .Must((_, x, ctx) => !ctx.Iso().Iso15022CoexistenceEnabled() || CoexistenceChecks.IsValidTextField(x.AlternateIdentification.Value, 30))
+        .Must((_, x, ctx) => !ctx.Iso().Coexistence35to30TextFieldRule.Iso15022CoexistenceEnabled || CoexistenceChecks.IsValidTextField(x.AlternateIdentification.Value, 30))
         .WithName("Coexistence35to30TextFieldRule")
         .WithMessage("...");
 }

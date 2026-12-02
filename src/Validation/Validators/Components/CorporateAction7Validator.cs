@@ -63,7 +63,9 @@ public partial class CorporateAction7Validator : AbstractValidator<ICorporateAct
         // (the rule is read from the prose (translations/CoexistenceQuantityRule.e6a0e775.json), and checked by CoexistenceChecks.QuantitiesAreShort, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceQuantityRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.QuantitiesAreShort(x, 15))
                 ctx.Report("CoexistenceQuantityRule", "CorporateAction7: During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. (CoexistenceQuantityRule).", finding.Property, finding.Detail);
         });

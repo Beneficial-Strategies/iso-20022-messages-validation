@@ -12,9 +12,10 @@ internal static class RuleOps
     internal static string Path<T>(this ValidationContext<T> ctx, string property) => ctx.PropertyChain.BuildPropertyPath(property);
 
     /// <summary>A failure of a rule at a property: <paramref name="rule"/> (the text of the rule and its name), the whole path of the property, and what is wrong there. The rule is the error code.</summary>
-    internal static void Report<T>(this ValidationContext<T> ctx, string code, string rule, string property, string detail, FluentValidation.Severity severity = FluentValidation.Severity.Error)
+    internal static void Report<T>(this ValidationContext<T> ctx, string code, string rule, string property, string detail)
     {
         var path = ctx.Path(property);
+        var severity = ctx.Iso().SettingsOf(code)?.Severity == RuleSeverity.Warning ? FluentValidation.Severity.Warning : FluentValidation.Severity.Error;  // the setting of the rule of that name, if it has any
         ctx.AddFailure(new FluentValidation.Results.ValidationFailure(path, rule + " " + path + ": " + detail + ".") { ErrorCode = code, Severity = severity });
     }
 
@@ -62,14 +63,14 @@ internal static class RuleOps
     /// The rows whose value repeats that of an earlier row: where it is, the row it repeats, and the value when it is a code (a code is not private; any other value is not
     /// named). An absent value is not a repeat.
     /// </summary>
-    internal static IEnumerable<(string Property, string Of, string? Code)> Repeated(IEnumerable<(string Property, object? Value)> rows, IsoValidationContext iso, string rule, string collection)
+    internal static IEnumerable<(string Property, string Of, string? Code)> Repeated(IEnumerable<(string Property, object? Value)> rows, Func<OccurrenceCandidate, object?> occurrenceKey, string rule, string collection)
     {
         var first = new Dictionary<object, string>();
         foreach (var (property, value) in rows)
         {
             if (value is null) continue;
             var held = value.GetType().GetProperty("Value")?.GetValue(value) ?? value;
-            var key = iso.OccurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Value, value)) ?? string.Empty;
+            var key = occurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Value, value)) ?? string.Empty;
             if (first.TryGetValue(key, out var of)) yield return (property, of, held is Enum ? held.ToString() : null);
             else first[key] = property;
         }
@@ -88,13 +89,13 @@ internal static class RuleOps
     }
 
     /// <summary>The rows whose value is not the one of the first row that has one (the lowest <c>Row</c>; what is the same value is the key of the state): where each is, and where that first row is.</summary>
-    internal static IEnumerable<(string Property, string First)> Differing(IEnumerable<(string Property, object? Value, int Row)> rows, IsoValidationContext iso, string rule, string collection)
+    internal static IEnumerable<(string Property, string First)> Differing(IEnumerable<(string Property, object? Value, int Row)> rows, Func<OccurrenceCandidate, object?> occurrenceKey, string rule, string collection)
     {
         string? first = null;
         object? firstKey = null;
         foreach (var (property, value, _) in rows.Where(r => r.Value is not null).OrderBy(r => r.Row))
         {
-            var key = iso.OccurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Value, value!)) ?? string.Empty;
+            var key = occurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Value, value!)) ?? string.Empty;
             if (first is null)
             {
                 first = property;
@@ -111,13 +112,13 @@ internal static class RuleOps
     /// The occurrences after the first (in the order of the items) that are not the same occurrence as the first (the key of the state says what is the same; by default every item is
     /// its own): where each is, and where the first is.
     /// </summary>
-    internal static IEnumerable<(string Property, string First)> Surplus(IEnumerable<(string Property, object? Value, int Row)> rows, IsoValidationContext iso, string rule, string collection)
+    internal static IEnumerable<(string Property, string First)> Surplus(IEnumerable<(string Property, object? Value, int Row)> rows, Func<OccurrenceCandidate, object?> occurrenceKey, string rule, string collection)
     {
         string? first = null;
         object? firstKey = null;
         foreach (var (property, value, _) in rows.Where(r => r.Value is not null).OrderBy(r => r.Row))
         {
-            var key = iso.OccurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Occurrence, value!));
+            var key = occurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Occurrence, value!));
             if (first is null)
             {
                 first = property;

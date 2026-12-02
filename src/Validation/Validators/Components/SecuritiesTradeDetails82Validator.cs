@@ -51,8 +51,10 @@ public partial class SecuritiesTradeDetails82Validator : AbstractValidator<ISecu
         // (the rule is read from the prose (translations/AdditionalDetailsRule.718540f6.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "FXAdditionalDetails", "SettlementInstructionProcessingAdditionalDetails"))
-                ctx.Report("AdditionalDetailsRule", "SecuritiesTradeDetails82: Unless bilaterally agreed between the Sender and Receiver, If FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+            var rule = ctx.Iso().AdditionalDetailsRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "FXAdditionalDetails", "SettlementInstructionProcessingAdditionalDetails"))
+                ctx.Report("AdditionalDetailsRule", "SecuritiesTradeDetails82: Unless bilaterally agreed between the Sender and Receiver, If FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
         // CurrencyToBuyOrSellRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance in prose (not to be used when standing instructions have been established, what the elements imply, what the normal base currency is, timing of the forex deal, a bilateral agreement); standing instructions and agreements are outside the message

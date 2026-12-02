@@ -126,6 +126,8 @@ public partial class CreditTransferTransaction7Validator : AbstractValidator<ICr
         // If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().ChargesAmountRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("ChargesAmountRule", "CreditTransferTransaction7: If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount. (ChargesAmountRule).", property, expected);
             if ((x?.ChargesInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.ChargesInformation ?? []).All(i2 => i2?.Amount is not null)) && ((x?.ChargesInformation ?? []).Any(i3 => i3?.Amount is not null))))

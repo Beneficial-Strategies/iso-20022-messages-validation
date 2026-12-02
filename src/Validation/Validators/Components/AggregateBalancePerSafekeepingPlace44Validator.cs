@@ -53,8 +53,10 @@ public partial class AggregateBalancePerSafekeepingPlace44Validator : AbstractVa
         // (the rule is read from the prose (translations/HoldingAdditionalDetailsRule.b33d3f0d.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "HoldingAdditionalDetails"))
-                ctx.Report("HoldingAdditionalDetailsRule", "AggregateBalancePerSafekeepingPlace44: Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field. (HoldingAdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+            var rule = ctx.Iso().HoldingAdditionalDetailsRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "HoldingAdditionalDetails"))
+                ctx.Report("HoldingAdditionalDetailsRule", "AggregateBalancePerSafekeepingPlace44: Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field. (HoldingAdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
         AddHandWrittenRules();

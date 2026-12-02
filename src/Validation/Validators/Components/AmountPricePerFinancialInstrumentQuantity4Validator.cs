@@ -26,7 +26,9 @@ public partial class AmountPricePerFinancialInstrumentQuantity4Validator : Abstr
         // (the rule is read from the prose (translations/CoexistenceQuantityRule.e130faba.json), and checked by CoexistenceChecks.QuantitiesAreShort, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceQuantityRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.QuantitiesAreShort(x, 15))
                 ctx.Report("CoexistenceQuantityRule", "AmountPricePerFinancialInstrumentQuantity4: During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. In this message subset, a restricted data type was implemented to comply with this coexistence rule. (CoexistenceQuantityRule).", finding.Property, finding.Detail);
         });

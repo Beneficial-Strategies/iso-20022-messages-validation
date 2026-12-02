@@ -14,7 +14,7 @@ public sealed class IsoStateProbe<T> : AbstractValidator<T>
     public IReadOnlyList<IsoValidationContext> Seen => _seen;
 
     /// <summary>Whether the coexistence was in force at each object, in the order they were validated.</summary>
-    public IEnumerable<bool> Coexistence => _seen.Select(iso => iso.Iso15022CoexistenceEnabled());
+    public IEnumerable<bool> Coexistence => _seen.Select(iso => iso.CoexistenceCharacterSetXRule.Iso15022CoexistenceEnabled);
 
     /// <summary>Makes the probe.</summary>
     public IsoStateProbe() => RuleFor(x => x).Custom((_, ctx) => _seen.Add(((IValidationContext)ctx).Iso()));

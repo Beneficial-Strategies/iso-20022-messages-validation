@@ -79,7 +79,7 @@ public class RuleOpsTests
         Assert.False(RuleOps.AtMostOne(rows));
         Assert.True(RuleOps.AtMostOne(rows.Take(1)));
         Assert.True(RuleOps.AtMostOne(new (string, object?, int)[] { }));
-        Assert.Equal(new[] { ("B[2].Amount", "B[0].Rate"), ("B[3].Amount", "B[0].Rate") }, RuleOps.Surplus(rows, IsoValidationContext.Default, "R", "B"));
+        Assert.Equal(new[] { ("B[2].Amount", "B[0].Rate"), ("B[3].Amount", "B[0].Rate") }, RuleOps.Surplus(rows, IsoValidationContext.Default.SecondLevelTax2Rule.OccurrenceKey, "R", "B"));
     }
 
     [Fact]
@@ -96,8 +96,8 @@ public class RuleOpsTests
     {
         var rows = new (string Property, object? Value, int Row)[] { ("A[0].Currency", "EUR", 0), ("A[1].Currency", "USD", 1), ("A[2].Currency", null, 2), ("A[3].Currency", "eur", 3) };
 
-        Assert.Equal(new[] { ("A[1].Currency", "A[0].Currency"), ("A[3].Currency", "A[0].Currency") }, RuleOps.Differing(rows, IsoValidationContext.Default, "R", "A"));   // by default the text decides
-        var ignoringCase = IsoValidationContext.Default.WithOccurrenceKey(c => c.Kind == OccurrenceKind.Value ? c.Item.ToString()!.ToUpperInvariant() : new object());
+        Assert.Equal(new[] { ("A[1].Currency", "A[0].Currency"), ("A[3].Currency", "A[0].Currency") }, RuleOps.Differing(rows, IsoValidationContext.Default.SecondLevelTax2Rule.OccurrenceKey, "R", "A"));   // by default the text decides
+        Func<OccurrenceCandidate, object?> ignoringCase = c => c.Kind == OccurrenceKind.Value ? c.Item.ToString()!.ToUpperInvariant() : new object();
         Assert.Equal(new[] { ("A[1].Currency", "A[0].Currency") }, RuleOps.Differing(rows, ignoringCase, "R", "A"));                                                     // the caller's key decides
     }
 }

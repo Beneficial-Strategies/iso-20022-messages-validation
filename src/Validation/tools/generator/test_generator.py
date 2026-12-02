@@ -312,6 +312,34 @@ class HandWrittenRuleTests(unittest.TestCase):
         self.assertIn("context.ApplyMessageContext();", message)
         self.assertNotIn("PreValidate", component)
 
+    def test_a_rule_with_a_record_of_its_own_is_swept_by_the_interfaces_it_implements(self):
+        # commonality among rules is by interface: a rule may have settings of its own, declared in rule-types.json, and a sweep still reaches it through the interface it implements
+        with tempfile.TemporaryDirectory() as d:
+            own = os.path.join(d, "rule-types.json")
+            with open(own, "w") as fh:
+                json.dump({"OwnRule": {"type": "OwnRuleSettings", "interfaces": [gv.SEVERITY, "ICoexistenceWith15022ChangesRuleBehavior"]}}, fh)
+            old = dict(gv.RULE_KINDS)
+            gv.RULE_KINDS.clear()
+            gv.RULE_KINDS.update({"SharedRule": "coexistence", "CountRule": "occurrence"})
+            files = {}
+            try:
+                gv.write_rule_settings(d, {}, lambda folder, name, code: files.update({name: code}), own_file=own)
+            finally:
+                gv.RULE_KINDS.clear()
+                gv.RULE_KINDS.update(old)
+        code = files["IsoValidationContext.RuleMembers"]
+        self.assertIn("public OwnRuleSettings OwnRule { get; init; } = new();", code)
+        self.assertIn("OwnRule = OwnRule with { Iso15022CoexistenceEnabled = enabled },", code)     # swept by the coexistence interface, with a with on its own type
+        self.assertIn("SharedRule = SharedRule with { Iso15022CoexistenceEnabled = enabled },", code)
+        self.assertNotIn("CountRule = CountRule with { Iso15022CoexistenceEnabled", code)           # not a rule that implements it
+        self.assertIn("CountRule = CountRule with { OccurrenceKey = key },", code)
+        self.assertIn("OwnRule = OwnRule with { Severity = severity },", code)                      # and every rule has the severity
+
+    def test_the_name_of_a_rule_is_always_an_identifier(self):
+        self.assertEqual(gv.rule_identifier("BeneficialOwnerBreakdownRequestRule "), "BeneficialOwnerBreakdownRequestRule")
+        self.assertEqual(gv.rule_identifier("Securities lending and Transaction Amount"), "SecuritiesLendingAndTransactionAmount")
+        self.assertEqual(gv.rule_identifier("ChargesAccountAgentRule"), "ChargesAccountAgentRule")
+
     def test_a_guideline_is_a_comment_and_is_not_pending(self):
         with tempfile.TemporaryDirectory() as d:
             report, code = self.emit(d)
@@ -381,7 +409,8 @@ class TranslationTests(unittest.TestCase):
         report, code = self.emit(translation)
         self.assertEqual(report["pending"], [])
         self.assertEqual(report["translated_rules"], ["E.ProseRule"])
-        self.assertIn("if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;", code)  # only when the state of the validation says so
+        self.assertIn("var rule = ctx.Iso().ProseRule;", code)               # the rule reads its own member of the state, and only that
+        self.assertIn("if (!rule.Iso15022CoexistenceEnabled) return;", code)  # only when the state of the validation says so
         self.assertIn('CoexistenceChecks.AllTextFieldsInCharacterSetX(x, "A/B")', code)
         self.assertIn('ctx.Report("ProseRule"', code)  # the rule is the error code, and the path is made whole
         self.assertIn("finding.Property", code)  # the failure is on the property that holds the offending value
@@ -452,9 +481,10 @@ class TranslationTests(unittest.TestCase):
                        "context": True, "related": True, "severity": "Warning", "args": ["Name"], "rules": []}
         report, code = self.emit(translation)
         self.assertEqual(report["pending"], [])
-        self.assertIn('MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "Name")', code)
+        self.assertIn('MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "Name")', code)   # the settings of the rule, which hold the filter
         self.assertIn("ctx.Path(finding.Related)", code)
-        self.assertIn("FluentValidation.Severity.Warning", code)
+        self.assertIn("var rule = ctx.Iso().ProseRule;", code)                  # the rule reads its own member of the state, and only that
+        self.assertIn("if (rule.Severity == RuleSeverity.None) return;", code)   # and is turned off by its severity
 
     def test_all_different_over_the_items_of_a_collection(self):
         g = gv.Gen(FakeModel())

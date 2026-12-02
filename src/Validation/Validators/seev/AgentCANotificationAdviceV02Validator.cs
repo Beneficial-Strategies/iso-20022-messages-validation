@@ -45,12 +45,12 @@ public partial class AgentCANotificationAdviceV02Validator : AbstractValidator<I
         RuleForEach(x => x.CorporateActionOptionDetails).SetValidator(corporateActionOption235Validator!);
         RuleFor(x => x.AdditionalInformation).SetValidator(corporateActionNarrative2Validator!);
 
-        // ── BeneficialOwnerBreakdownRequestRule  ── if CorporateActionOptionDetails[*].OptionType.Code equals BeneficialOwnerBreakdownRequest: CorporateActionGeneralInformation.EventType.Code.PlainCorporateEventType equals WithholdingTaxReliefCertification
+        // ── BeneficialOwnerBreakdownRequestRule ── if CorporateActionOptionDetails[*].OptionType.Code equals BeneficialOwnerBreakdownRequest: CorporateActionGeneralInformation.EventType.Code.PlainCorporateEventType equals WithholdingTaxReliefCertification
         // If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code/PlainCorporateEventType value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23).
         RuleFor(x => x).Custom((x, ctx) =>
         {
             void Fail(string property, string expected) =>
-                ctx.Report("BeneficialOwnerBreakdownRequestRule ", "AgentCANotificationAdviceV02: If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code/PlainCorporateEventType value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23). (BeneficialOwnerBreakdownRequestRule ).", property, expected);
+                ctx.Report("BeneficialOwnerBreakdownRequestRule", "AgentCANotificationAdviceV02: If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code/PlainCorporateEventType value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23). (BeneficialOwnerBreakdownRequestRule).", property, expected);
             if ((x?.CorporateActionOptionDetails ?? []).All(i1 => (i1?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.BeneficialOwnerBreakdownRequest))
             {
                 if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType106Choice.ICode) as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType105Choice.IPlainCorporateEventType)?.Value == CorporateActionEventType35Code.WithholdingTaxReliefCertification))

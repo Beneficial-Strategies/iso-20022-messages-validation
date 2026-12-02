@@ -64,8 +64,10 @@ public partial class SecuritiesTradeDetails67Validator : AbstractValidator<ISecu
         // (the rule is read from the prose (translations/AdditionalDetailsRule.c5349746.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "FXAdditionalDetails", "SettlementInstructionProcessingAdditionalDetails"))
-                ctx.Report("AdditionalDetailsRule", "SecuritiesTradeDetails67: Unless bilaterally agreed between the Sender and Receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+            var rule = ctx.Iso().AdditionalDetailsRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "FXAdditionalDetails", "SettlementInstructionProcessingAdditionalDetails"))
+                ctx.Report("AdditionalDetailsRule", "SecuritiesTradeDetails67: Unless bilaterally agreed between the Sender and Receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
         // InvestorCapacityRule: a known issue (docs/KnownRuleChallenges.md), not checked: the use of the codes is to be bilaterally agreed: the agreement is not in the message data (usage guidance)

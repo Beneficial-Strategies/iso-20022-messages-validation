@@ -36,11 +36,13 @@ public partial class RedemptionBulkOrder2Validator : AbstractValidator<IRedempti
         // (the rule is read from the prose (translations/SettlementCurrency2Rule.7884751e.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().SettlementCurrency2Rule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("SettlementCurrency2Rule", "RedemptionBulkOrder2: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrency2Rule).", property, expected);
             if (x?.BulkCashSettlementDetails is not null)
             {
-                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].GrossAmount.Currency", (object?)(new object?[] { i1?.GrossAmount?.Currency }.FirstOrDefault()), n)).Concat((x?.IndividualOrderDetails ?? []).Select((i2, n) => ("IndividualOrderDetails[" + n + "].NetAmount.Currency", (object?)(new object?[] { i2?.NetAmount?.Currency }.FirstOrDefault()), n))), ctx.Iso(), "SettlementCurrency2Rule", "IndividualOrderDetails"))
+                foreach (var different in RuleOps.Differing((x?.IndividualOrderDetails ?? []).Select((i1, n) => ("IndividualOrderDetails[" + n + "].GrossAmount.Currency", (object?)(new object?[] { i1?.GrossAmount?.Currency }.FirstOrDefault()), n)).Concat((x?.IndividualOrderDetails ?? []).Select((i2, n) => ("IndividualOrderDetails[" + n + "].NetAmount.Currency", (object?)(new object?[] { i2?.NetAmount?.Currency }.FirstOrDefault()), n))), rule.OccurrenceKey, "SettlementCurrency2Rule", "IndividualOrderDetails"))
                     Fail(different.Property, "must be the same as " + ctx.Path(different.First));
             }
         });

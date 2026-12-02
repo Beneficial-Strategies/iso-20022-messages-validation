@@ -69,7 +69,7 @@ does not have, so the rule never applies). A file with `known_issue` is a rule t
 * A rule that is the same on many types and walks the whole object is a **named check**: the file has `"check": "<method of CoexistenceChecks>"`, optionally
   `"state": "<delegate of IsoValidationContext that must say so>"` and `"except": [paths the check leaves out]`, and the generator emits a rule that runs the
   check when the state says so and names each field it refuses (`CoexistenceCharacterSetXRule` is the example). It is counted as read from the prose.
-* A named check may also take the state of the validation (`"context": true`: it is given `ctx.Iso()`, as `MisplacedValueChecks` is, which asks `IsoValidationContext.ReportMisplacedValue`), name a property its detail ends with (`"related": true`: the failure says where a value belongs), and report as a warning (`"severity": "Warning"`, for a heuristic). `"check"` names a method of `CoexistenceChecks`, or `Class.Method` for another class of `Context/`.
+* A named check may also take the state of the validation (`"context": true`: it is given the settings of the rule, `rule`, as `MisplacedValueChecks` is, which asks `ReportMisplacedValue` of them), name a property its detail ends with (`"related": true`: the failure says where a value belongs), and report as a warning (`"severity": "Warning"`, for a heuristic). `"check"` names a method of `CoexistenceChecks`, or `Class.Method` for another class of `Context/`.
 * **A new rule in prose** (a snapshot added a type, or changed a text) is pending. `generate_validators.py ... --scaffold DIR` writes
   one stub per such rule into `DIR`, already named as the generator looks for it: the exact text, the first type that has it (and
   `also_in`), that type's members with their cardinalities, and an empty `rules`. To settle it: write `reading` and `rules` (or
@@ -198,3 +198,13 @@ python3 -m unittest -q test_generator
 the generator does with each: generated from the specification's expression, read from its prose, a known issue, or still to do. It
 also counts the members that the types check by themselves. `--list prose` lists the rules still in prose, one text per line.
 The reading of the results is in `docs/KnownRuleChallenges.md`.
+
+## The state of the validation: one member for each rule that has something to control
+
+A rule that reads a setting (`AtMostOne`, `AllDifferent`, `SameInAll` read the occurrence key; a named check with `"state": "Iso15022CoexistenceEnabled"` reads the coexistence switch; one with
+`"context": true` reads the misplaced-value filter; a rule written by hand reads what it names) reads it from the member of `IsoValidationContext` that has the name of the rule, and nothing else.
+The generator writes a lambda of such a rule starting with `var rule = ctx.Iso().<RuleName>;` and returning when `rule.Severity` is `None`, and its failures carry that severity (`RuleOps.Report`).
+The settings a rule reads decide the record of the member and the interfaces it implements (`RULE_SETTINGS` in the generator: `CoexistenceRuleSettings`, `OccurrenceRuleSettings`, `MisplacedValueRuleSettings`); a rule that reads two kinds, or has a record of its own, declares it in `tools/generator/rule-types.json` (`{"RuleName": {"type": "RuleNameSettings", "interfaces": ["ISeverityChangesRuleBehavior", ...]}}`) and writes the record. A rule that reads nothing has no member and reads nothing from
+the state. A rule name that two readings give different kinds, with no declaration there, fails the run. The members, `SettingsOf`, `WithRules` and one method for each capability interface (`SetAllSeverity`, `WithCoexistence`, `WithOccurrenceKey`, `WithMisplacedValueFilter`, each a `with` on the concrete settings of every rule that implements it) are written to
+`Validators/Support/IsoValidationContext.RuleMembers.cs`, and the names to `Validators/rule-settings.json`, which a run of a few areas adds to and never shortens. The name of a rule is an identifier
+(`rule_identifier`: the trailing space of one rule is dropped, the sentence that names another becomes `SecuritiesLendingAndTransactionAmount`).

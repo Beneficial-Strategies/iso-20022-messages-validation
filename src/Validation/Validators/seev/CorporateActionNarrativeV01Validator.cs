@@ -48,7 +48,9 @@ public partial class CorporateActionNarrativeV01Validator : AbstractValidator<IC
         // (the rule is read from the prose (translations/CoexistenceCharacterSetXRule.d6871c93.json), and checked by CoexistenceChecks.AllTextFieldsInCharacterSetX, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceCharacterSetXRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x, "AdditionalInformation/AdditionalInformation"))
                 ctx.Report("CoexistenceCharacterSetXRule", "CorporateActionNarrativeV01: During ISO 15022 – 20022 coexistence, characters used in all text fields (except AdditionalInformation/AdditionalInformation) must correspond to ISO 15022 character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule).", finding.Property, finding.Detail);
         });
@@ -58,7 +60,9 @@ public partial class CorporateActionNarrativeV01Validator : AbstractValidator<IC
         // (the rule is read from the prose (translations/CoexistenceIdentificationRule.3ea2c265.json), and checked by CoexistenceChecks.ReferenceFieldsAreValid, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceIdentificationRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
                 ctx.Report("CoexistenceIdentificationRule", "CorporateActionNarrativeV01: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });

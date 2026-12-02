@@ -1,0 +1,103 @@
+// Copyright 2026 Jeff Ward, Beneficial Strategies. Usage subject to license of enclosing library.
+
+namespace BeneficialStrategies.Iso20022.Messages.Validation;
+
+/// <summary>What a rule does when its condition is not met, set for one rule by its name (<see cref="RuleSettings.Severity"/>).</summary>
+public enum RuleSeverity
+{
+    /// <summary>The failure is an error: the validation is not valid.</summary>
+    Error = 0,
+
+    /// <summary>The failure is a warning (<c>ValidationFailure.Severity</c> is <c>Warning</c>); FluentValidation still lists it among the failures.</summary>
+    Warning = 1,
+
+    /// <summary>The rule is not checked: it is turned off.</summary>
+    None = 2,
+}
+
+/// <summary>
+/// Implemented by every rule that has settings: whether a failure of the rule is an error or a warning, or the rule is not checked at all. The common base <see cref="RuleSettings"/>
+/// implements it, so far; a rule that needs another implementation is free to have it.
+/// </summary>
+public interface ISeverityChangesRuleBehavior
+{
+    /// <summary>Whether a failure of the rule is an error or a warning, or the rule is not checked at all (<see cref="RuleSeverity.None"/>).</summary>
+    RuleSeverity Severity { get; init; }
+}
+
+/// <summary>
+/// What the caller controls of a rule of the specification that has something to control. <see cref="IsoValidationContext"/> has a member for each such rule, named as the rule is in the
+/// specification (<c>iso.CoexistenceCharacterSetXRule</c>), and the rule reads all of its state from that member and from nothing else; the name is the <c>ErrorCode</c> of its failures. What
+/// a rule reads is told by the interfaces its settings implement (<see cref="ISeverityChangesRuleBehavior"/> and the others below), not by the class: rules may share a record today and have
+/// records of their own tomorrow. A rule with nothing to control has no member.
+/// </summary>
+public record RuleSettings : ISeverityChangesRuleBehavior
+{
+    /// <inheritdoc/>
+    public RuleSeverity Severity { get; init; } = RuleSeverity.Error;
+}
+
+/// <summary>
+/// Implemented by any rule that can behave differently when coexistence with ISO 15022 is required.
+/// </summary>
+public interface ICoexistenceWith15022ChangesRuleBehavior
+{
+    /// <summary>
+    /// Whether the rule is checked: whether the period of coexistence is in force. Whether and until when an organization communicates in the two standards is its own decision, so there is no
+    /// default date, and the rule is not checked unless this is <see langword="true"/>. It differs from one counterparty to another (a partner with an older system), so the updater of each
+    /// message (<see cref="IsoValidationContext.UpdateContextForMessage"/>) is where to set it for the senders that need it.
+    /// </summary>
+    bool Iso15022CoexistenceEnabled { get; init; }
+}
+
+
+/// <summary>The settings of a rule that applies only during the coexistence of ISO 15022 and ISO 20022 (the lengths of fields, the characters allowed).</summary>
+public record CoexistenceRuleSettings : RuleSettings, ICoexistenceWith15022ChangesRuleBehavior
+{
+    /// <inheritdoc/>
+    public bool Iso15022CoexistenceEnabled { get; init; }
+}
+
+/// <summary>Implemented by any rule that counts or compares the items of a collection ("only a single occurrence of A or B", "the values must all be different").</summary>
+public interface IOccurrenceKeyChangesRuleBehavior
+{
+    /// <summary>
+    /// Says when two items of the collection are <b>the same</b>. It is asked for each item the rule looks at, with the rule, the collection and the item
+    /// (<see cref="OccurrenceCandidate"/>), and returns a key: two items with equal keys (the key's own <see cref="object.Equals(object?)"/>, which a record or a tuple gives by
+    /// value) are one occurrence. The text of the specification does not say what makes an occurrence the same as another, so the caller may. The default reads it as plainly
+    /// as it is said: for a rule of a single occurrence (<see cref="OccurrenceKind.Occurrence"/>) every item is an occurrence of its own, so at most one item may be of the named
+    /// alternatives; for a rule of different values (<see cref="OccurrenceKind.Value"/>) the key is the text of the value.
+    /// </summary>
+    Func<OccurrenceCandidate, object?> OccurrenceKey { get; init; }
+}
+
+/// <summary>The settings of a rule that counts or compares the items of a collection.</summary>
+public record OccurrenceRuleSettings : RuleSettings, IOccurrenceKeyChangesRuleBehavior
+{
+    /// <inheritdoc/>
+    public Func<OccurrenceCandidate, object?> OccurrenceKey { get; init; } = static candidate => candidate.Kind == OccurrenceKind.Value ? RuleOps.Key(candidate.Item) : new object();
+}
+
+/// <summary>
+/// Implemented by any rule that says an <c>Additional…</c> free text must not hold information that has a field of its own. The check is a heuristic, so a rule of this kind is a warning
+/// by default (the settings that implement it set <see cref="ISeverityChangesRuleBehavior.Severity"/> so).
+/// </summary>
+public interface IMisplacedValueReportingChangesRuleBehavior
+{
+    /// <summary>
+    /// Whether a value found in the free text that looks like a value with a field of its own (a BIC, an IBAN, an LEI, an ISIN) is reported. It is asked once for each match, with what
+    /// the match is and where it belongs (<see cref="MisplacedValueCandidate"/>), so a caller can turn off one type of value or one place (the rules say "unless bilaterally agreed",
+    /// which only the caller knows). The default reports every match.
+    /// </summary>
+    Func<MisplacedValueCandidate, bool> ReportMisplacedValue { get; init; }
+}
+
+/// <summary>The settings of a rule that says an <c>Additional…</c> free text must not hold information that has a field of its own: a warning by default.</summary>
+public record MisplacedValueRuleSettings : RuleSettings, IMisplacedValueReportingChangesRuleBehavior
+{
+    /// <summary>The default severity of a match is <see cref="RuleSeverity.Warning"/>.</summary>
+    public MisplacedValueRuleSettings() => Severity = RuleSeverity.Warning;
+
+    /// <inheritdoc/>
+    public Func<MisplacedValueCandidate, bool> ReportMisplacedValue { get; init; } = static _ => true;
+}

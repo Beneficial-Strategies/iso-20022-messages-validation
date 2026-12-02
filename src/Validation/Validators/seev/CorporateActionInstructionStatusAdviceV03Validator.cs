@@ -47,8 +47,10 @@ public partial class CorporateActionInstructionStatusAdviceV03Validator : Abstra
         // (the rule is read from the prose (translations/AdditionalInformationRule.09ad6f2a.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "AdditionalInformation"))
-                ctx.Report("AdditionalInformationRule", "CorporateActionInstructionStatusAdviceV03: All elements in the AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalInformationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+            var rule = ctx.Iso().AdditionalInformationRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, rule, "AdditionalInformation"))
+                ctx.Report("AdditionalInformationRule", "CorporateActionInstructionStatusAdviceV03: All elements in the AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalInformationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
         // ── CoexistenceCharacterSetXRule ── during the coexistence with ISO 15022, every text field of the message uses only characters of the ISO 15022 character set X (the set the text means: it lists no digits and no space; ruling on issue 94)
@@ -56,7 +58,9 @@ public partial class CorporateActionInstructionStatusAdviceV03Validator : Abstra
         // (the rule is read from the prose (translations/CoexistenceCharacterSetXRule.792b2c94.json), and checked by CoexistenceChecks.AllTextFieldsInCharacterSetX, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceCharacterSetXRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x))
                 ctx.Report("CoexistenceCharacterSetXRule", "CorporateActionInstructionStatusAdviceV03: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule).", finding.Property, finding.Detail);
         });
@@ -66,7 +70,9 @@ public partial class CorporateActionInstructionStatusAdviceV03Validator : Abstra
         // (the rule is read from the prose (translations/CoexistenceIdentificationRule.3ea2c265.json), and checked by CoexistenceChecks.ReferenceFieldsAreValid, which names each field it refuses)
         RuleFor(x => x).Custom((x, ctx) =>
         {
-            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            var rule = ctx.Iso().CoexistenceIdentificationRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            if (!rule.Iso15022CoexistenceEnabled) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
                 ctx.Report("CoexistenceIdentificationRule", "CorporateActionInstructionStatusAdviceV03: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });

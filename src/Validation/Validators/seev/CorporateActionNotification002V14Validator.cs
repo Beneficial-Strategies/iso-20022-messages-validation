@@ -560,12 +560,12 @@ public partial class CorporateActionNotification002V14Validator : AbstractValida
             }
         });
 
-        // ── BeneficialOwnerBreakdownRequestRule  ── if CorporateActionOptionDetails[*].OptionType.Code equals BeneficialOwnerBreakdownRequest: CorporateActionGeneralInformation.EventType.Code equals WithholdingTaxReliefCertification
+        // ── BeneficialOwnerBreakdownRequestRule ── if CorporateActionOptionDetails[*].OptionType.Code equals BeneficialOwnerBreakdownRequest: CorporateActionGeneralInformation.EventType.Code equals WithholdingTaxReliefCertification
         // If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23).
         RuleFor(x => x).Custom((x, ctx) =>
         {
             void Fail(string property, string expected) =>
-                ctx.Report("BeneficialOwnerBreakdownRequestRule ", "CorporateActionNotification002V14: If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23). (BeneficialOwnerBreakdownRequestRule ).", property, expected);
+                ctx.Report("BeneficialOwnerBreakdownRequestRule", "CorporateActionNotification002V14: If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23). (BeneficialOwnerBreakdownRequestRule).", property, expected);
             if ((x?.CorporateActionOptionDetails ?? []).All(i1 => (i1?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption46Choice.ICode)?.Value == CorporateActionOption15Code.BeneficialOwnerBreakdownRequest))
             {
                 if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType89Choice.ICode)?.Value == CorporateActionEventType31Code.WithholdingTaxReliefCertification))

@@ -170,6 +170,73 @@ class Unsupported(Exception):
 
 # Misspellings in the specification's own expressions (the member of the model is spelled correctly). Each is a mistake of the
 # data, not a different element; the list is the whole of what the data has, found by generating every expression.
+RULE_KINDS = {}      # the rules of this run by name, and the settings each reads: "rule" (a severity only), "coexistence", "occurrence", "misplaced"
+RULE_CONFLICTS = []  # a name that two readings give different kinds: the settings of a rule must be of one type
+RESERVED_MEMBERS = {"Default", "Rule", "SettingsOf", "WithRules", "SetAllSeverity", "WithCoexistence", "WithOccurrenceKey", "WithMisplacedValueFilter",
+                    "WithMessageUpdater", "UpdateContextForMessage", "EqualityContract", "Equals", "GetHashCode", "ToString", "GetType", "Deconstruct", "MemberwiseClone"}
+SEVERITY = "ISeverityChangesRuleBehavior"
+# the settings a rule of each kind has: the record, and the interfaces it implements (what a rule reads is told by its interfaces, not by its class: a rule may have a record of its own, declared in
+# rule-types.json, and be swept by the same methods)
+RULE_SETTINGS = {
+    "rule": ("RuleSettings", [SEVERITY]),
+    "coexistence": ("CoexistenceRuleSettings", [SEVERITY, "ICoexistenceWith15022ChangesRuleBehavior"]),
+    "occurrence": ("OccurrenceRuleSettings", [SEVERITY, "IOccurrenceKeyChangesRuleBehavior"]),
+    "misplaced": ("MisplacedValueRuleSettings", [SEVERITY, "IMisplacedValueReportingChangesRuleBehavior"]),
+}
+RULE_SETTINGS_TYPES = {k: v[0] for k, v in RULE_SETTINGS.items()}
+# one method of IsoValidationContext for each capability: (name, parameter, interface, assignment, what it does)
+SWEEPS = [
+    ("SetAllSeverity", "RuleSeverity severity", SEVERITY, "Severity = severity",
+     "every rule that has settings has <paramref name=\"severity\"/>: <see cref=\"RuleSeverity.None\"/> turns them all off, <see cref=\"RuleSeverity.Warning\"/> makes every failure a warning"),
+    ("WithCoexistence", "bool enabled", "ICoexistenceWith15022ChangesRuleBehavior", "Iso15022CoexistenceEnabled = enabled",
+     "the coexistence of ISO 15022 and ISO 20022 is (or is not) in force for every rule that implements <see cref=\"ICoexistenceWith15022ChangesRuleBehavior\"/>"),
+    ("WithOccurrenceKey", "Func<OccurrenceCandidate, object?> key", "IOccurrenceKeyChangesRuleBehavior", "OccurrenceKey = key",
+     "<paramref name=\"key\"/> says when two items are the same occurrence, for every rule that implements <see cref=\"IOccurrenceKeyChangesRuleBehavior\"/>"),
+    ("WithMisplacedValueFilter", "Func<MisplacedValueCandidate, bool> report", "IMisplacedValueReportingChangesRuleBehavior", "ReportMisplacedValue = report",
+     "a misplaced value is reported only where <paramref name=\"report\"/> says so, for every rule that implements <see cref=\"IMisplacedValueReportingChangesRuleBehavior\"/>"),
+]
+
+
+def rule_identifier(name):
+    """The name of a rule of the specification as an identifier. The specification has one with a trailing space ("BeneficialOwnerBreakdownRequestRule ") and one that is a sentence
+    ("Securities lending and Transaction Amount"): the space is dropped, and each word of a sentence starts with a capital letter (SecuritiesLendingAndTransactionAmount)."""
+    n = name.strip()
+    return n if n.isidentifier() else "".join(w[:1].upper() + w[1:] for w in re.split(r"\W+", n) if w)
+
+
+def inject_rule_settings(lines):
+    """Every rule of the specification reads all of its state from the member of the state of the validation that has its name (ctx.Iso().<Rule>): the rule is turned off by its severity,
+    and says there what else it reads. The lines of a rule that is a lambda get the first two lines."""
+    out, i = [], 0
+    while i < len(lines):
+        out.append(lines[i])
+        if lines[i] == "RuleFor(x => x).Custom((x, ctx) =>" and i + 1 < len(lines) and lines[i + 1] == "{":
+            out.append("{")
+            j, m = i + 2, None
+            while j < len(lines) and lines[j] != "});":
+                m = m or re.search(r'ctx\.Report\("(\w+)"', lines[j])
+                j += 1
+            if m is None:
+                raise SystemExit("a rule that is a lambda has no failure of its own to name: " + " | ".join(l.strip()[:150] for l in lines[i:i + 6]))
+            note_kind(m.group(1), "rule")
+            if RULE_KINDS[m.group(1)] != "rule":  # a rule with something to control reads the member of its name; a rule with nothing reads nothing
+                out.append(f"    var rule = ctx.Iso().{m.group(1)};")
+                out.append("    if (rule.Severity == RuleSeverity.None) return;")
+            i += 2
+            continue
+        i += 1
+    return out
+
+
+def note_kind(cname, kind):
+    """a rule reads the settings of a kind (see RULE_KINDS); a rule that reads none beyond the severity is "rule", and gives way to any other"""
+    old = RULE_KINDS.get(cname)
+    if old is None or old == "rule":
+        RULE_KINDS[cname] = kind
+    elif kind not in ("rule", old):
+        RULE_CONFLICTS.append((cname, old, kind))
+
+
 NAME_FIELDS = True  # a generated rule names the field of each test that fails (issue 100); False writes the plain Must
 SPEC_TYPOS = {
     "ReversedInterbankSttlementAmount": "ReversedInterbankSettlementAmount",
@@ -716,6 +783,7 @@ def emit_type(g, e, report):
         nonlocal needs_hand
         needs_hand = True
         if f'WithName("{cname}")' in hand_text:
+            note_kind(cname, "coexistence" if "Iso15022CoexistenceEnabled" in hand_text else "rule")  # a rule written by hand reads its own member too
             report.setdefault("hand_rules", []).append(f"{name}.{cname}")
             rule_lines.append(f"// {cname}: implemented by hand in {name}Validator.Rules.cs ({why}).")
         else:
@@ -892,7 +960,8 @@ def emit_type(g, e, report):
                         rows = None
                     if rows:
                         collection = l.strip("/").split("[")[0].split("/")[0]
-                        body.append(f'{pad}foreach (var different in RuleOps.Differing({".Concat(".join(rows[:1] + [q + ")" for q in rows[1:]])}, ctx.Iso(), "{cname}", "{collection}"))')
+                        body.append(f'{pad}foreach (var different in RuleOps.Differing({".Concat(".join(rows[:1] + [q + ")" for q in rows[1:]])}, rule.OccurrenceKey, "{cname}", "{collection}"))')
+                        note_kind(cname, "occurrence")
                         body.append(f'{pad}    Fail({prefix}different.Property, "must be the same as " + ctx.Path({prefix}different.First));')
                         continue
                 prop = property_of(path)
@@ -961,7 +1030,7 @@ def emit_type(g, e, report):
 
     for c in consts:
         g.lenient_codes = g.lenient_variants = g.vacuous_ok = False  # the flags of a reading hold for that rule only
-        cname = c["name"]
+        cname = rule_identifier(c["name"])  # the name of a rule is an identifier: the ErrorCode, and the member of the state of the validation
         prose = c["text"]
         tr = translation_of(c["translation"])
         ex = c["expression"]
@@ -1007,12 +1076,13 @@ def emit_type(g, e, report):
             rule_lines.append(f"// (the rule is read from the prose (translations/{tr['file']}), and checked by {check_cs}, which names each field it refuses)")
             rule_lines.append("RuleFor(x => x).Custom((x, ctx) =>")
             rule_lines.append("{")
+            note_kind(cname, "coexistence" if state == "Iso15022CoexistenceEnabled" else "misplaced" if tr.get("context") and "MisplacedValueChecks" in tr["check"] else "rule")
             if state:
-                rule_lines.append(f"    if (!ctx.Iso().{state}()) return;")
+                rule_lines.append(f"    if (!rule.{state}) return;")
             # "context": the check reads the state of the validation (it is given ctx.Iso()); "related": a finding names a property its detail ends with; "severity": Warning for a heuristic
-            ctx_arg = ", ctx.Iso()" if tr.get("context") else ""
+            ctx_arg = ", rule" if tr.get("context") else ""
             detail = "finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related))" if tr.get("related") else "finding.Detail"
-            sev = f", FluentValidation.Severity.{tr['severity']}" if tr.get("severity") else ""
+            sev = ""  # the severity is the setting of the rule (a heuristic is a warning by default, as the settings of its kind say)
             rule_lines.append(f"    foreach (var finding in {check_cs}(x{ctx_arg}{args}))")
             rule_lines.append(f'        ctx.Report("{cname}", "{name}: {cs_str(prose)} ({cname}).", finding.Property, {detail}{sev});')
             rule_lines.append("});")
@@ -1082,7 +1152,8 @@ def emit_type(g, e, report):
             rule_lines.append("RuleFor(x => x).Custom((x, ctx) =>")
             rule_lines.append("{")
             collection = left.strip("/").split("[")[0].split("/")[0]
-            rule_lines.append(f'    foreach (var extra in RuleOps.Surplus({many}, ctx.Iso(), "{cname}", "{collection}"))')
+            rule_lines.append(f'    foreach (var extra in RuleOps.Surplus({many}, rule.OccurrenceKey, "{cname}", "{collection}"))')
+            note_kind(cname, "occurrence")
             rule_lines.append(f'        ctx.Report("{cname}", "{name}: {cs_str(prose)} ({cname}).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));')
             rule_lines.append("});")
             rule_lines.append("")
@@ -1119,7 +1190,8 @@ def emit_type(g, e, report):
             rule_lines.append("RuleFor(x => x).Custom((x, ctx) =>")
             rule_lines.append("{")
             collection = left.strip("/").split("[")[0].split("/")[0]
-            rule_lines.append(f'    foreach (var repeat in RuleOps.Repeated({rows}, ctx.Iso(), "{cname}", "{collection}"))')
+            rule_lines.append(f'    foreach (var repeat in RuleOps.Repeated({rows}, rule.OccurrenceKey, "{cname}", "{collection}"))')
+            note_kind(cname, "occurrence")
             rule_lines.append(f'        ctx.Report("{cname}", "{name}: {cs_str(prose)} ({cname}).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));')
             rule_lines.append("});")
             rule_lines.append("")
@@ -1136,12 +1208,15 @@ def emit_type(g, e, report):
             rule_lines.extend(named)
             rule_lines.append("")
             continue
+        note_kind(cname, "rule")
         rule_lines.append("RuleFor(x => x)")
         rule_lines.append(f"    .Must(x => {expr})")
         rule_lines.append(f'    .WithName("{cname}")')
         rule_lines.append(f'    .WithErrorCode("{cname}")')
         rule_lines.append(f'    .WithMessage("{name}: {cs_str(prose)} ({cname}).");')
         rule_lines.append("")
+
+    rule_lines = inject_rule_settings(rule_lines)
 
     # class
     cls = f"{name}Validator"
@@ -1296,9 +1371,10 @@ internal static class RuleOps
     internal static string Path<T>(this ValidationContext<T> ctx, string property) => ctx.PropertyChain.BuildPropertyPath(property);
 
     /// <summary>A failure of a rule at a property: <paramref name="rule"/> (the text of the rule and its name), the whole path of the property, and what is wrong there. The rule is the error code.</summary>
-    internal static void Report<T>(this ValidationContext<T> ctx, string code, string rule, string property, string detail, FluentValidation.Severity severity = FluentValidation.Severity.Error)
+    internal static void Report<T>(this ValidationContext<T> ctx, string code, string rule, string property, string detail)
     {
         var path = ctx.Path(property);
+        var severity = ctx.Iso().SettingsOf(code)?.Severity == RuleSeverity.Warning ? FluentValidation.Severity.Warning : FluentValidation.Severity.Error;  // the setting of the rule of that name, if it has any
         ctx.AddFailure(new FluentValidation.Results.ValidationFailure(path, rule + " " + path + ": " + detail + ".") { ErrorCode = code, Severity = severity });
     }
 
@@ -1346,14 +1422,14 @@ internal static class RuleOps
     /// The rows whose value repeats that of an earlier row: where it is, the row it repeats, and the value when it is a code (a code is not private; any other value is not
     /// named). An absent value is not a repeat.
     /// </summary>
-    internal static IEnumerable<(string Property, string Of, string? Code)> Repeated(IEnumerable<(string Property, object? Value)> rows, IsoValidationContext iso, string rule, string collection)
+    internal static IEnumerable<(string Property, string Of, string? Code)> Repeated(IEnumerable<(string Property, object? Value)> rows, Func<OccurrenceCandidate, object?> occurrenceKey, string rule, string collection)
     {
         var first = new Dictionary<object, string>();
         foreach (var (property, value) in rows)
         {
             if (value is null) continue;
             var held = value.GetType().GetProperty("Value")?.GetValue(value) ?? value;
-            var key = iso.OccurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Value, value)) ?? string.Empty;
+            var key = occurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Value, value)) ?? string.Empty;
             if (first.TryGetValue(key, out var of)) yield return (property, of, held is Enum ? held.ToString() : null);
             else first[key] = property;
         }
@@ -1372,13 +1448,13 @@ internal static class RuleOps
     }
 
     /// <summary>The rows whose value is not the one of the first row that has one (the lowest <c>Row</c>; what is the same value is the key of the state): where each is, and where that first row is.</summary>
-    internal static IEnumerable<(string Property, string First)> Differing(IEnumerable<(string Property, object? Value, int Row)> rows, IsoValidationContext iso, string rule, string collection)
+    internal static IEnumerable<(string Property, string First)> Differing(IEnumerable<(string Property, object? Value, int Row)> rows, Func<OccurrenceCandidate, object?> occurrenceKey, string rule, string collection)
     {
         string? first = null;
         object? firstKey = null;
         foreach (var (property, value, _) in rows.Where(r => r.Value is not null).OrderBy(r => r.Row))
         {
-            var key = iso.OccurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Value, value!)) ?? string.Empty;
+            var key = occurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Value, value!)) ?? string.Empty;
             if (first is null)
             {
                 first = property;
@@ -1395,13 +1471,13 @@ internal static class RuleOps
     /// The occurrences after the first (in the order of the items) that are not the same occurrence as the first (the key of the state says what is the same; by default every item is
     /// its own): where each is, and where the first is.
     /// </summary>
-    internal static IEnumerable<(string Property, string First)> Surplus(IEnumerable<(string Property, object? Value, int Row)> rows, IsoValidationContext iso, string rule, string collection)
+    internal static IEnumerable<(string Property, string First)> Surplus(IEnumerable<(string Property, object? Value, int Row)> rows, Func<OccurrenceCandidate, object?> occurrenceKey, string rule, string collection)
     {
         string? first = null;
         object? firstKey = null;
         foreach (var (property, value, _) in rows.Where(r => r.Value is not null).OrderBy(r => r.Row))
         {
-            var key = iso.OccurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Occurrence, value!));
+            var key = occurrenceKey(new OccurrenceCandidate(rule, collection, OccurrenceKind.Occurrence, value!));
             if (first is null)
             {
                 first = property;
@@ -1579,6 +1655,8 @@ def main():
         roots = [find_type(model.idx, t) for t in args.type]
     g = Gen(model)
     report = {k: [] for k in ("no_interface", "mismatch", "prose_only", "guidelines", "unsupported", "pending", "known_issues", "generated_rules", "translated_rules", "generated_types", "reused_hand_validators", "hand_rules")}
+    RULE_KINDS.clear()
+    RULE_CONFLICTS.clear()
     seen, st = set(roots), list(roots)
     order = []
     while st:
@@ -1661,6 +1739,8 @@ def main():
         written["known-issues.json"] = hashlib.sha256(jtext.encode("utf-8")).hexdigest()
         written["known-issues.md"] = hashlib.sha256(mtext.encode("utf-8")).hexdigest()
     if PACKAGE:
+        write_rule_settings(outdir, written, write)
+    if PACKAGE:
         # the manifest of the generated files: a test checks that none was edited by hand (a later batch adds its files to it)
         mf = os.path.join(outdir, "generated-files.json")
         known = json.load(open(mf, encoding="utf-8"))["files"] if os.path.exists(mf) else {}
@@ -1672,6 +1752,63 @@ def main():
     os.makedirs(report_dir, exist_ok=True)
     json.dump(report, open(os.path.join(report_dir, "report.json"), "w"), indent=1)
     print({k: len(v) for k, v in report.items()})
+
+
+CSHARP_KEYWORDS = {"abstract", "as", "base", "bool", "break", "byte", "case", "catch", "char", "checked", "class", "const", "continue", "decimal", "default", "delegate", "do", "double", "else",
+                   "enum", "event", "explicit", "extern", "false", "finally", "fixed", "float", "for", "foreach", "goto", "if", "implicit", "in", "int", "interface", "internal", "is", "lock",
+                   "long", "namespace", "new", "null", "object", "operator", "out", "override", "params", "private", "protected", "public", "readonly", "ref", "return", "sbyte", "sealed",
+                   "short", "sizeof", "stackalloc", "static", "string", "struct", "switch", "this", "throw", "true", "try", "typeof", "uint", "ulong", "unchecked", "unsafe", "ushort", "using",
+                   "virtual", "void", "volatile", "while"}
+
+
+def write_rule_settings(outdir, written, write, own_file=None):
+    """One member of IsoValidationContext for each rule of the specification that has something to control (a setting beyond the severity, which such a rule has too), named as the rule is
+    (rule-settings.json keeps the names across batches, so a run of a few areas does not drop the members of the others). A rule with nothing to control has no member and reads nothing.
+    The record of a rule and the interfaces it implements are those of its kind, or what rule-types.json says for it (a rule that reads two kinds, or has a record of its own). One method of the
+    state for each capability sets it on every member whose settings implement the interface: a `with` on the concrete type of each, so that none can be missed or mistyped."""
+    rf = os.path.join(outdir, "rule-settings.json")
+    own_file = own_file or os.path.join(HERE, "rule-types.json")
+    own = json.load(open(own_file, encoding="utf-8")) if os.path.exists(own_file) else {}
+    merged = {n: k for n, k in (json.load(open(rf, encoding="utf-8")) if os.path.exists(rf) else {}).items() if k != "rule"}
+    for cname, kind in RULE_KINDS.items():
+        if kind == "rule":
+            continue
+        old = merged.get(cname)
+        if old not in (None, kind) and cname not in own:
+            RULE_CONFLICTS.append((cname, old, kind))
+        merged[cname] = kind
+    for cname in own:
+        merged.setdefault(cname, "own")
+    bad = [n for n in merged if not n.isidentifier() or n in CSHARP_KEYWORDS or n in RESERVED_MEMBERS]
+    if RULE_CONFLICTS or bad:
+        raise SystemExit(f"rule names that cannot be members of the state of the validation: {bad}; rules read as two kinds of settings (declare a record for them in tools/generator/rule-types.json): {RULE_CONFLICTS}")
+    merged = dict(sorted(merged.items()))
+    jtext = json.dumps(merged, indent=1) + "\n"
+    open(rf, "w", encoding="utf-8", newline="\n").write(jtext)
+    written["rule-settings.json"] = hashlib.sha256(jtext.encode("utf-8")).hexdigest()
+    names = list(merged)
+    settings = {n: ((own[n]["type"], own[n]["interfaces"]) if n in own else RULE_SETTINGS[merged[n]]) for n in names}
+    lines = [COPYRIGHT, "// Generated by tools/generator/generate_validators.py. One member of IsoValidationContext for each rule of the specification that has something to control, named as the rule is:",
+             "// the rule reads all of its state from it, and the ErrorCode of its failures is its name.", "", f"namespace {PKG_NS};", "", "public partial record IsoValidationContext", "{"]
+    for n in names:
+        t = settings[n][0]
+        lines += [f"    /// <summary>The settings of <c>{n}</c>, the rule of that name of the specification (<see cref=\"{t}\"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>",
+                  f"    public {t} {n} {{ get; init; }} = new();", ""]
+    lines += ["    /// <summary>The settings of the rule named <paramref name=\"name\"/>, or <see langword=\"null\"/> when it has none.</summary>",
+              "    internal RuleSettings? SettingsOf(string name) => name switch", "    {"]
+    lines += [f'        "{n}" => {n},' for n in names] + ["        _ => null,", "    };", ""]
+    for method, parameter, interface, assignment, what in SWEEPS:
+        swept = [n for n in names if interface in settings[n][1]]
+        lines += [f"    /// <summary>A copy in which {what}: {len(swept)} rules of the specification.</summary>", f"    public IsoValidationContext {method}({parameter})", "    {"]
+        if "Func<" in parameter:
+            arg = parameter.split()[-1]
+            lines.append(f"        if ({arg} is null) throw new ArgumentNullException(nameof({arg}));")
+        lines += ["        return this with", "        {"] + [f"            {n} = {n} with {{ {assignment} }}," for n in swept] + ["        };", "    }", ""]
+    lines += ["    /// <summary>A copy in which <paramref name=\"change\"/> is applied to the settings of every rule whose name <paramref name=\"include\"/> accepts (<c>name =&gt; name.StartsWith(\"Coexistence\")</c>); <paramref name=\"change\"/> returns the kind of settings it was given (<c>settings with { ... }</c>, or a pattern match on the type that it wants).</summary>",
+              "    public IsoValidationContext WithRules(Func<string, bool> include, Func<RuleSettings, RuleSettings> change)", "    {"]
+    lines += [f'        var c{i} = include("{n}") ? ({settings[n][0]})change({n}) : {n};' for i, n in enumerate(names)]
+    lines += ["        return this with { " + ", ".join(f"{n} = c{i}" for i, n in enumerate(names)) + " };", "    }", "}"]
+    write("Support", "IsoValidationContext.RuleMembers", "\n".join(lines) + "\n")
 
 
 def known_issues_markdown(issues):
