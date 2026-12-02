@@ -10,6 +10,8 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    # a run takes about 50 minutes; a job that hangs (a runner that died) fails sooner than GitHub's own limit
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -58,8 +60,12 @@ jobs:
 
       # One .NET 10 SDK builds every target framework; the SDK fetches the reference packs of the older ones.
       # TreatWarningsAsErrors is set in Directory.Build.props, so this step is also the zero-warnings gate.
+      # The build compiles about 22,000 files for three target frameworks. It runs on two nodes, and the memory of the runner is logged every 30 seconds,
+      # so that a build that dies (twice, silently, on the pull request that added most of the generated rules) leaves a trace.
       - name: Build (every target framework, zero warnings)
-        run: dotnet build -c Release
+        run: |
+          ( while true; do echo "memory: $(free -m | awk '/Mem:/ {print "used " $3 " MB, available " $7 " MB of " $2 " MB"}')"; sleep 30; done ) &
+          dotnet build -c Release -m:2 -v:m
 
       # The integration branch (feature/full-coverage) is tested on net10.0 only: the work there does not depend on the framework, and a full
       # run takes most of an hour. Everything that reaches main is tested on every framework (here net8.0 and net10.0, and net48 below).
