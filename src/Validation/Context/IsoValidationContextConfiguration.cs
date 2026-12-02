@@ -3,4 +3,4 @@
 namespace BeneficialStrategies.Iso20022.Messages.Validation;
 
 /// <summary>One change of the state that every validation starts from, registered by <c>ConfigureIsoValidationContext</c>.</summary>
-internal sealed record IsoValidationContextConfiguration(Func<IsoValidationContext, IsoValidationContext> Apply);
+internal sealed record IsoValidationContextConfiguration(Func<IServiceProvider, IsoValidationContext, IsoValidationContext> Apply);

@@ -1,5 +1,7 @@
 // Copyright 2026 Jeff Ward, Beneficial Strategies. Usage subject to license of enclosing library.
 
+using FluentValidation;
+
 namespace BeneficialStrategies.Iso20022.Messages.Validation;
 
 /// <summary>
@@ -21,7 +23,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation;
 /// <see cref="IsoValidationContextExtensions.UseIsoContext{T}"/>; without it, <see cref="Default"/> applies.
 /// </para>
 /// </remarks>
-public partial record IsoValidationContext
+public partial record IsoValidationContext : ICustomValidationsChangesRuleBehavior, ICustomPropertiesChangesRuleBehavior
 {
     /// <summary>The state when the caller supplies none: the period of coexistence is not in force, and every misplaced value is reported.</summary>
     public static IsoValidationContext Default { get; } = new();
@@ -62,6 +64,54 @@ public partial record IsoValidationContext
                 return update(first, message) ?? first;
             },
         };
+    }
+
+    /// <inheritdoc/>
+    public IEnumerable<IValidator> CustomValidations { get; init; } = [];
+
+    /// <inheritdoc/>
+    public IReadOnlyDictionary<string, object?> CustomProperties { get; init; } = NoProperties.Value;
+
+    // in a class of its own so that it is made when first read, whatever order the static members of the state are initialised in (Default makes an instance)
+    private static class NoProperties
+    {
+        internal static readonly IReadOnlyDictionary<string, object?> Value = new Dictionary<string, object?>(0, StringComparer.Ordinal);
+    }
+
+    /// <summary>
+    /// A copy of the state with the property <paramref name="name"/> set to <paramref name="value"/> (a property of the same name is replaced), for the updater of the message to return. The state
+    /// is never changed, so what one message's updater sets is not seen by another message: the copy is made for that message and read by its rules and custom validations only. Put what the
+    /// custom validations of the message need to branch on: a value of your own type (a record is best, for it is immutable too) that they read with <see cref="GetCustomProperty{T}"/>.
+    /// </summary>
+    public IsoValidationContext SetCustomProperty<T>(string name, T value)
+    {
+        if (string.IsNullOrEmpty(name)) throw new ArgumentException("A custom property has a name.", nameof(name));
+        var copy = new Dictionary<string, object?>(CustomProperties.Count + 1, StringComparer.Ordinal);
+        foreach (var property in CustomProperties) copy[property.Key] = property.Value;
+        copy[name] = value;
+        return this with { CustomProperties = copy };
+    }
+
+    /// <inheritdoc/>
+    public T? GetCustomProperty<T>(string name) => TryGetCustomProperty<T>(name, out var value) ? value : default;
+
+    /// <inheritdoc/>
+    public bool TryGetCustomProperty<T>(string name, out T? value)
+    {
+        if (name is not null && CustomProperties.TryGetValue(name, out var stored) && stored is T typed)
+        {
+            value = typed;
+            return true;
+        }
+        value = default;
+        return false;
+    }
+
+    /// <summary>A copy that also runs <paramref name="validators"/> for each message (<see cref="ICustomValidationsChangesRuleBehavior.CustomValidations"/>), after those that were added before.</summary>
+    public IsoValidationContext WithCustomValidations(params IValidator[] validators)
+    {
+        if (validators is null) throw new ArgumentNullException(nameof(validators));
+        return this with { CustomValidations = CustomValidations.Concat(validators).ToArray() };
     }
 
 }

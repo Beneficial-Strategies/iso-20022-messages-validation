@@ -113,6 +113,12 @@ name, so a failure tells you which member to change. A rule with nothing to cont
   `SetAllSeverity(RuleSeverity.None)` do the same for theirs. They are generated, one `with` on the concrete settings of each rule, so a rule cannot be missed or mistyped (a test compares what each
   sweeps with the members that implement the interface). `WithRules(name => name.StartsWith("Coexistence"), change)` changes those whose name it accepts, for what the generated methods do not cover.
   Nothing is limited to these: every member can be set, in one `with` if you like, and `iso.Rule("Name")` finds one by its name.
+* **Validations of your own.** `iso.WithCustomValidations(new XyzIdentifierIsCurrent())` adds validators written as any `AbstractValidator<T>` is, for requirements that are peculiar to you and not in the
+  specification ("the value specified for XyzIdentifier has expired"). They are `CustomValidations` of `ICustomValidationsChangesRuleBehavior`, which the state implements (default: none). Each runs once for each message, on
+  the message, and only if it can validate the message's type; its failures are the failures of the validation, with its own codes, messages and severities. It must be synchronous. As the state is per message
+  (`UpdateContextForMessage`), the validations of one counterparty can be added for that counterparty's messages only.
+  The updater can also attach state of its own: `iso.SetCustomProperty("partner", new Partner(...))` returns the copy to return from the updater, and a custom validation or a rule written by hand reads it with
+  `ctx.Iso().GetCustomProperty<Partner>("partner")` (`TryGetCustomProperty` tells absent from default; `ICustomPropertiesChangesRuleBehavior`). Set a record of your own type: it is immutable, as the state is.
 * **The cost is small and does not depend on how much you change**: a copy of the state (made for each message by the updater) is one allocation of about 350 bytes, and a `with` that sets
   ten members is the same copy. Nothing is kept between validations: a state is a value, changed by making another; the updater of one message cannot affect another.
 * **A name that is not an identifier.** The specification names one rule with a sentence ("Securities lending and Transaction Amount") and one with a trailing space; they are
