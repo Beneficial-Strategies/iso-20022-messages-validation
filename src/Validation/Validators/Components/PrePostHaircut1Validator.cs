@@ -19,10 +19,13 @@ public partial class PrePostHaircut1Validator : AbstractValidator<IPrePostHaircu
 
         // ── PrePostHaircutPresence ── PreHaircut is present or PostHaircut is present
         // At least one of the haircut must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.PreHaircut is not null) || (x?.PostHaircut is not null))
-            .WithName("PrePostHaircutPresence")
-            .WithMessage("PrePostHaircut1: At least one of the haircut must be present. (PrePostHaircutPresence).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PrePostHaircutPresence", "PrePostHaircut1: At least one of the haircut must be present. (PrePostHaircutPresence).", property, expected);
+            if (!((x?.PreHaircut is not null) || (x?.PostHaircut is not null)))
+                Fail("PreHaircut", "one of these must hold: PreHaircut is present or PostHaircut is present");
+        });
 
         AddHandWrittenRules();
     }

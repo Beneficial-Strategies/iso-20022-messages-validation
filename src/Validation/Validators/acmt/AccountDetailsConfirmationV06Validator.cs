@@ -62,17 +62,34 @@ public partial class AccountDetailsConfirmationV06Validator : AbstractValidator<
         // ── InvestmentAccountRule ── if ConfirmationDetails.ConfirmationType equals ACCO: InvestmentAccount is present
         // If ConfirmationDetails/ConfirmationType is ACCO (AccountOpening), then InvestmentAccount must be present.
         // (the rule is read from the prose (translations/InvestmentAccountRule.990874fa.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ConfirmationDetails?.ConfirmationType == AccountManagementType2Code.AccountOpening) || (x?.InvestmentAccount is not null))
-            .WithName("InvestmentAccountRule")
-            .WithMessage("AccountDetailsConfirmationV06: If ConfirmationDetails/ConfirmationType is ACCO (AccountOpening), then InvestmentAccount must be present. (InvestmentAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InvestmentAccountRule", "AccountDetailsConfirmationV06: If ConfirmationDetails/ConfirmationType is ACCO (AccountOpening), then InvestmentAccount must be present. (InvestmentAccountRule).", property, expected);
+            if (x?.ConfirmationDetails?.ConfirmationType == AccountManagementType2Code.AccountOpening)
+            {
+                if (!(x?.InvestmentAccount is not null))
+                    Fail("InvestmentAccount", "must be present");
+            }
+        });
 
         // ── Unit1Rule ── if SavingsInvestmentPlan[*] is present: SavingsInvestmentPlan[*].Quantity.Unit is absent
         // If SavingsInvestmentPlan is present, then SavingsInvestmentPlan/Quantity/Unit is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(((x?.SavingsInvestmentPlan ?? []).All(i2 => i2 is not null)) && ((x?.SavingsInvestmentPlan?.Any() ?? false))) || ((x?.SavingsInvestmentPlan ?? []).All(i1 => !((i1?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IUnit) is not null))))
-            .WithName("Unit1Rule")
-            .WithMessage("AccountDetailsConfirmationV06: If SavingsInvestmentPlan is present, then SavingsInvestmentPlan/Quantity/Unit is not allowed. (Unit1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Unit1Rule", "AccountDetailsConfirmationV06: If SavingsInvestmentPlan is present, then SavingsInvestmentPlan/Quantity/Unit is not allowed. (Unit1Rule).", property, expected);
+            if (((x?.SavingsInvestmentPlan ?? []).All(i1 => i1 is not null)) && ((x?.SavingsInvestmentPlan?.Any() ?? false)))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.SavingsInvestmentPlan ?? [])
+                {
+                    if (!(!((i2?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IUnit) is not null)))
+                        Fail("SavingsInvestmentPlan[" + r2 + "].Quantity.Unit", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

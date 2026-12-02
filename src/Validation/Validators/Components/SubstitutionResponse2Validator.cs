@@ -22,17 +22,33 @@ public partial class SubstitutionResponse2Validator : AbstractValidator<ISubstit
 
         // ── CollateralSubstitutionAcceptancePresenceRule ── if ResponseType equals Accepted: CollateralSubstitutionAcceptanceDetails is present and CollateralSubstitutionRejectionDetails is absent
         // If Response Type equals Accepted then CollateralSubstitutionAcceptanceDetails must be present and CollateralSubstitutionRejectionDetails must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.ResponseType == Status4Code.Accepted) || ((x?.CollateralSubstitutionAcceptanceDetails is not null) && (!(x?.CollateralSubstitutionRejectionDetails is not null))))
-            .WithName("CollateralSubstitutionAcceptancePresenceRule")
-            .WithMessage("SubstitutionResponse2: If Response Type equals Accepted then CollateralSubstitutionAcceptanceDetails must be present and CollateralSubstitutionRejectionDetails must be absent. (CollateralSubstitutionAcceptancePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CollateralSubstitutionAcceptancePresenceRule", "SubstitutionResponse2: If Response Type equals Accepted then CollateralSubstitutionAcceptanceDetails must be present and CollateralSubstitutionRejectionDetails must be absent. (CollateralSubstitutionAcceptancePresenceRule).", property, expected);
+            if (x?.ResponseType == Status4Code.Accepted)
+            {
+                if (!(x?.CollateralSubstitutionAcceptanceDetails is not null))
+                    Fail("CollateralSubstitutionAcceptanceDetails", "must be present");
+                if (!(!(x?.CollateralSubstitutionRejectionDetails is not null)))
+                    Fail("CollateralSubstitutionRejectionDetails", "must not be present");
+            }
+        });
 
         // ── CollateralSubstitutionRejectionPresenceRule ── if ResponseType equals Rejected: CollateralSubstitutionRejectionDetails is present and CollateralSubstitutionAcceptanceDetails is absent
         // If Response Type equals Rejected then CollateralSubstitutionRejectionDetails must be present and CollateralSubstitutionAcceptanceDetails must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.ResponseType == Status4Code.Rejected) || ((x?.CollateralSubstitutionRejectionDetails is not null) && (!(x?.CollateralSubstitutionAcceptanceDetails is not null))))
-            .WithName("CollateralSubstitutionRejectionPresenceRule")
-            .WithMessage("SubstitutionResponse2: If Response Type equals Rejected then CollateralSubstitutionRejectionDetails must be present and CollateralSubstitutionAcceptanceDetails must be absent. (CollateralSubstitutionRejectionPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CollateralSubstitutionRejectionPresenceRule", "SubstitutionResponse2: If Response Type equals Rejected then CollateralSubstitutionRejectionDetails must be present and CollateralSubstitutionAcceptanceDetails must be absent. (CollateralSubstitutionRejectionPresenceRule).", property, expected);
+            if (x?.ResponseType == Status4Code.Rejected)
+            {
+                if (!(x?.CollateralSubstitutionRejectionDetails is not null))
+                    Fail("CollateralSubstitutionRejectionDetails", "must be present");
+                if (!(!(x?.CollateralSubstitutionAcceptanceDetails is not null)))
+                    Fail("CollateralSubstitutionAcceptanceDetails", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

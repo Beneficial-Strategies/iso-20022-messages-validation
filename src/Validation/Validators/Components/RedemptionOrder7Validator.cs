@@ -60,18 +60,40 @@ public partial class RedemptionOrder7Validator : AbstractValidator<IRedemptionOr
         // ── PhysicalDeliveryDetailsRule ── if PhysicalDeliveryIndicator equals false: PhysicalDeliveryDetails is absent; and if PhysicalDeliveryIndicator equals true: PhysicalDeliveryDetails is present
         // If PhysicalDeliveryIndicator is "false" or "0" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is "true" or "1" (Yes), then PhysicalDeliveryDetails must be present.
         // (the rule is read from the prose (translations/PhysicalDeliveryDetailsRule.196cd76f.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false")) || (!(x?.PhysicalDeliveryDetails is not null))) && (!(RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true")) || (x?.PhysicalDeliveryDetails is not null)))
-            .WithName("PhysicalDeliveryDetailsRule")
-            .WithMessage("RedemptionOrder7: If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present. (PhysicalDeliveryDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PhysicalDeliveryDetailsRule", "RedemptionOrder7: If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present. (PhysicalDeliveryDetailsRule).", property, expected);
+            if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false"))
+            {
+                if (!(!(x?.PhysicalDeliveryDetails is not null)))
+                    Fail("PhysicalDeliveryDetails", "must not be present");
+            }
+            if (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true"))
+            {
+                if (!(x?.PhysicalDeliveryDetails is not null))
+                    Fail("PhysicalDeliveryDetails", "must be present");
+            }
+        });
 
         // ── OrderOriginatorEligibility3Rule ── if InvestmentAccountDetails.OrderOriginatorEligibility is present: RelatedPartyDetails[*].OrderOriginatorEligibility is absent
         // Either InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of RelatedPartiesDetails/OrderOriginatorEligibility) may be present, but not both.
         // (the rule is read from the prose (translations/OrderOriginatorEligibility3Rule.4881b18e.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null) || ((x?.RelatedPartyDetails ?? []).All(i1 => !(i1?.OrderOriginatorEligibility is not null))))
-            .WithName("OrderOriginatorEligibility3Rule")
-            .WithMessage("RedemptionOrder7: Either InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of RelatedPartiesDetails/OrderOriginatorEligibility) may be present, but not both. (OrderOriginatorEligibility3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OrderOriginatorEligibility3Rule", "RedemptionOrder7: Either InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of RelatedPartiesDetails/OrderOriginatorEligibility) may be present, but not both. (OrderOriginatorEligibility3Rule).", property, expected);
+            if (x?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.RelatedPartyDetails ?? [])
+                {
+                    if (!(!(i1?.OrderOriginatorEligibility is not null)))
+                        Fail("RelatedPartyDetails[" + r2 + "].OrderOriginatorEligibility", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

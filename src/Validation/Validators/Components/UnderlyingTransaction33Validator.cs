@@ -23,38 +23,83 @@ public partial class UnderlyingTransaction33Validator : AbstractValidator<IUnder
         // ── GroupCancellationAndNumberOfTransactionsRule ── if OriginalGroupInformationAndCancellation.GroupCancellation equals false: OriginalGroupInformationAndCancellation.NumberOfTransactions equals number occurrences /OriginalPaymentInformationAndCancellation[*]/TransactionInformation[*]
         // If OriginalGroupInformationAndCancellation/GroupCancellation is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation.
         // (the rule is read from the prose (translations/GroupCancellationAndNumberOfTransactionsRule.375675ce.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.OriginalGroupInformationAndCancellation?.GroupCancellation, "false")) || (RuleOps.Number(x?.OriginalGroupInformationAndCancellation?.NumberOfTransactions) == (x?.OriginalPaymentInformationAndCancellation ?? []).SelectMany(i1 => i1?.TransactionInformation ?? []).Count(v => (object?)v is not null)))
-            .WithName("GroupCancellationAndNumberOfTransactionsRule")
-            .WithMessage("UnderlyingTransaction33: If OriginalGroupInformationAndCancellation/GroupCancellation is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation. (GroupCancellationAndNumberOfTransactionsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupCancellationAndNumberOfTransactionsRule", "UnderlyingTransaction33: If OriginalGroupInformationAndCancellation/GroupCancellation is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation. (GroupCancellationAndNumberOfTransactionsRule).", property, expected);
+            if (RuleOps.IsText(x?.OriginalGroupInformationAndCancellation?.GroupCancellation, "false"))
+            {
+                if (!(RuleOps.Number(x?.OriginalGroupInformationAndCancellation?.NumberOfTransactions) == (x?.OriginalPaymentInformationAndCancellation ?? []).SelectMany(i1 => i1?.TransactionInformation ?? []).Count(v => (object?)v is not null)))
+                    Fail("OriginalGroupInformationAndCancellation.NumberOfTransactions", "must equal the number of occurrences of OriginalPaymentInformationAndCancellation[*].TransactionInformation[*]");
+            }
+        });
 
         // ── GroupCancellationTrueAndPaymentInformationRule ── if OriginalGroupInformationAndCancellation.GroupCancellation is present and OriginalGroupInformationAndCancellation.GroupCancellation equals true: OriginalPaymentInformationAndCancellation[*] is absent
         // If OriginalGroupInformationAndCancellation/GroupCancellation is true, then OriginalPaymentInformationAndCancellation is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndCancellation?.GroupCancellation is not null) && (RuleOps.IsText(x?.OriginalGroupInformationAndCancellation?.GroupCancellation, "true"))) || ((x?.OriginalPaymentInformationAndCancellation ?? []).All(i1 => !(i1 is not null))))
-            .WithName("GroupCancellationTrueAndPaymentInformationRule")
-            .WithMessage("UnderlyingTransaction33: If OriginalGroupInformationAndCancellation/GroupCancellation is true, then OriginalPaymentInformationAndCancellation is not allowed. (GroupCancellationTrueAndPaymentInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupCancellationTrueAndPaymentInformationRule", "UnderlyingTransaction33: If OriginalGroupInformationAndCancellation/GroupCancellation is true, then OriginalPaymentInformationAndCancellation is not allowed. (GroupCancellationTrueAndPaymentInformationRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndCancellation?.GroupCancellation is not null) && (RuleOps.IsText(x?.OriginalGroupInformationAndCancellation?.GroupCancellation, "true")))
+            {
+                if (!((x?.OriginalPaymentInformationAndCancellation ?? []).All(i1 => !(i1 is not null))))
+                    Fail("OriginalPaymentInformationAndCancellation[*]", "must not be present");
+            }
+        });
 
         // ── GroupCancellationFalseAndPaymentInformationRule ── if OriginalGroupInformationAndCancellation.GroupCancellation is present and OriginalGroupInformationAndCancellation.GroupCancellation equals false: OriginalPaymentInformationAndCancellation[1] is present
         // If OriginalGroupInformationAndCancellation/GroupCancellation is false, then OriginalPaymentInformationAndCancellation must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndCancellation?.GroupCancellation is not null) && (RuleOps.IsText(x?.OriginalGroupInformationAndCancellation?.GroupCancellation, "false"))) || (x?.OriginalPaymentInformationAndCancellation?.Skip(0).FirstOrDefault() is not null))
-            .WithName("GroupCancellationFalseAndPaymentInformationRule")
-            .WithMessage("UnderlyingTransaction33: If OriginalGroupInformationAndCancellation/GroupCancellation is false, then OriginalPaymentInformationAndCancellation must be present. (GroupCancellationFalseAndPaymentInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupCancellationFalseAndPaymentInformationRule", "UnderlyingTransaction33: If OriginalGroupInformationAndCancellation/GroupCancellation is false, then OriginalPaymentInformationAndCancellation must be present. (GroupCancellationFalseAndPaymentInformationRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndCancellation?.GroupCancellation is not null) && (RuleOps.IsText(x?.OriginalGroupInformationAndCancellation?.GroupCancellation, "false")))
+            {
+                if (!(x?.OriginalPaymentInformationAndCancellation?.Skip(0).FirstOrDefault() is not null))
+                    Fail("OriginalPaymentInformationAndCancellation[0]", "must be present");
+            }
+        });
 
         // ── GroupOrPaymentInformationCaseRule ── if OriginalGroupInformationAndCancellation is present and OriginalGroupInformationAndCancellation.Case is present and OriginalPaymentInformationAndCancellation[1] is present: OriginalPaymentInformationAndCancellation[*].Case is absent
         // Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndCancellation is not null) && (x?.OriginalGroupInformationAndCancellation?.Case is not null) && (x?.OriginalPaymentInformationAndCancellation?.Skip(0).FirstOrDefault() is not null)) || ((x?.OriginalPaymentInformationAndCancellation ?? []).All(i1 => !(i1?.Case is not null))))
-            .WithName("GroupOrPaymentInformationCaseRule")
-            .WithMessage("UnderlyingTransaction33: Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level. (GroupOrPaymentInformationCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupOrPaymentInformationCaseRule", "UnderlyingTransaction33: Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level. (GroupOrPaymentInformationCaseRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndCancellation is not null) && (x?.OriginalGroupInformationAndCancellation?.Case is not null) && (x?.OriginalPaymentInformationAndCancellation?.Skip(0).FirstOrDefault() is not null))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.OriginalPaymentInformationAndCancellation ?? [])
+                {
+                    if (!(!(i2?.Case is not null)))
+                        Fail("OriginalPaymentInformationAndCancellation[" + r2 + "].Case", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupOrTransactionCaseRule ── if OriginalGroupInformationAndCancellation is present and OriginalGroupInformationAndCancellation.Case is present and OriginalPaymentInformationAndCancellation[1] is present and OriginalPaymentInformationAndCancellation[*].TransactionInformation[1] is present: OriginalPaymentInformationAndCancellation[*].TransactionInformation[*].Case is absent
         // Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndCancellation is not null) && (x?.OriginalGroupInformationAndCancellation?.Case is not null) && (x?.OriginalPaymentInformationAndCancellation?.Skip(0).FirstOrDefault() is not null) && (((x?.OriginalPaymentInformationAndCancellation ?? []).All(i4 => i4?.TransactionInformation?.Skip(0).FirstOrDefault() is not null)) && ((x?.OriginalPaymentInformationAndCancellation ?? []).Any(i6 => i6?.TransactionInformation?.Skip(0).FirstOrDefault() is not null)))) || ((x?.OriginalPaymentInformationAndCancellation ?? []).All(i1 => (i1?.TransactionInformation ?? []).All(i2 => !(i2?.Case is not null)))))
-            .WithName("GroupOrTransactionCaseRule")
-            .WithMessage("UnderlyingTransaction33: Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level. (GroupOrTransactionCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupOrTransactionCaseRule", "UnderlyingTransaction33: Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level. (GroupOrTransactionCaseRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndCancellation is not null) && (x?.OriginalGroupInformationAndCancellation?.Case is not null) && (x?.OriginalPaymentInformationAndCancellation?.Skip(0).FirstOrDefault() is not null) && (((x?.OriginalPaymentInformationAndCancellation ?? []).All(i2 => i2?.TransactionInformation?.Skip(0).FirstOrDefault() is not null)) && ((x?.OriginalPaymentInformationAndCancellation ?? []).Any(i4 => i4?.TransactionInformation?.Skip(0).FirstOrDefault() is not null))))
+            {
+                var r2 = 0;
+                foreach (var i6 in x?.OriginalPaymentInformationAndCancellation ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i7 in i6?.TransactionInformation ?? [])
+                    {
+                        if (!(!(i7?.Case is not null)))
+                            Fail("OriginalPaymentInformationAndCancellation[" + r2 + "].TransactionInformation[" + r3 + "].Case", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

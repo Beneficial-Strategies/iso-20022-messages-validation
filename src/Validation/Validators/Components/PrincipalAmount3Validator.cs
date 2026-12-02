@@ -19,10 +19,13 @@ public partial class PrincipalAmount3Validator : AbstractValidator<IPrincipalAmo
 
         // ── OneElementPresentRule ── ValueDateAmount is present or MaturityDateAmount is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ValueDateAmount is not null) || (x?.MaturityDateAmount is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("PrincipalAmount3: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "PrincipalAmount3: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ValueDateAmount is not null) || (x?.MaturityDateAmount is not null)))
+                Fail("ValueDateAmount", "one of these must hold: ValueDateAmount is present or MaturityDateAmount is present");
+        });
 
         AddHandWrittenRules();
     }

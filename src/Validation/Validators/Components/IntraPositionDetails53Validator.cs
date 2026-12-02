@@ -41,10 +41,16 @@ public partial class IntraPositionDetails53Validator : AbstractValidator<IIntraP
 
         // ── BalanceFromToRule ── if BalanceFrom.Type.Code is present and BalanceTo.Type.Code is present: BalanceFrom.Type.Code differs from /BalanceTo/Type/Code
         // The BalanceFrom/Type must be different from the BalanceTo/Type.
-        RuleFor(x => x)
-            .Must(x => !(((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode) is not null) && ((x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode) is not null)) || ((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode)?.Value != (x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode)?.Value))
-            .WithName("BalanceFromToRule")
-            .WithMessage("IntraPositionDetails53: The BalanceFrom/Type must be different from the BalanceTo/Type. (BalanceFromToRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceFromToRule", "IntraPositionDetails53: The BalanceFrom/Type must be different from the BalanceTo/Type. (BalanceFromToRule).", property, expected);
+            if (((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode) is not null) && ((x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode) is not null))
+            {
+                if (!((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode)?.Value != (x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType8Choice.ICode)?.Value))
+                    Fail("BalanceFrom.Type.Code", "must differ from BalanceTo.Type.Code");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -28,10 +28,16 @@ public partial class CollateralSubstitution3Validator : AbstractValidator<IColla
 
         // ── SubstitutionRequestSequenceRule ── if CollateralSubstitutionSequence equals Updated: LinkedReferences is present
         // If CollateralSubstitutionRequestSequence equals "Updated" (UPDD) then LinkedReferences must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.CollateralSubstitutionSequence == CollateralSubstitutionSequence1Code.Updated) || (x?.LinkedReferences is not null))
-            .WithName("SubstitutionRequestSequenceRule")
-            .WithMessage("CollateralSubstitution3: If CollateralSubstitutionRequestSequence equals \"Updated\" (UPDD) then LinkedReferences must be present. (SubstitutionRequestSequenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SubstitutionRequestSequenceRule", "CollateralSubstitution3: If CollateralSubstitutionRequestSequence equals \"Updated\" (UPDD) then LinkedReferences must be present. (SubstitutionRequestSequenceRule).", property, expected);
+            if (x?.CollateralSubstitutionSequence == CollateralSubstitutionSequence1Code.Updated)
+            {
+                if (!(x?.LinkedReferences is not null))
+                    Fail("LinkedReferences", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

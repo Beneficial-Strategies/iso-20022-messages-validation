@@ -29,10 +29,13 @@ public partial class TotalFeesAndTaxes40Validator : AbstractValidator<ITotalFees
         // ── TransactionOverheadElementRule ── TotalOverheadApplied is present or TotalFees is present or TotalTaxes is present or CommercialAgreementReference is present or IndividualFee is present or IndividualTax is present
         // One of the elements (TotalOverheadApplied, TotalFees, TotalTaxes, CommercialAgreementReference, IndividualFee, IndividualTax) must be present.
         // (the rule is read from the prose (translations/TransactionOverheadElementRule.199ec8a0.json))
-        RuleFor(x => x)
-            .Must(x => (x?.TotalOverheadApplied is not null) || (x?.TotalFees is not null) || (x?.TotalTaxes is not null) || (x?.CommercialAgreementReference is not null) || ((x?.IndividualFee?.Any() ?? false)) || ((x?.IndividualTax?.Any() ?? false)))
-            .WithName("TransactionOverheadElementRule")
-            .WithMessage("TotalFeesAndTaxes40: One of the elements (TotalOverheadApplied, TotalFees, TotalTaxes, CommercialAgreementReference, IndividualFee, IndividualTax) must be present. (TransactionOverheadElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionOverheadElementRule", "TotalFeesAndTaxes40: One of the elements (TotalOverheadApplied, TotalFees, TotalTaxes, CommercialAgreementReference, IndividualFee, IndividualTax) must be present. (TransactionOverheadElementRule).", property, expected);
+            if (!((x?.TotalOverheadApplied is not null) || (x?.TotalFees is not null) || (x?.TotalTaxes is not null) || (x?.CommercialAgreementReference is not null) || ((x?.IndividualFee?.Any() ?? false)) || ((x?.IndividualTax?.Any() ?? false))))
+                Fail("TotalOverheadApplied", "one of these must hold: TotalOverheadApplied is present or TotalFees is present or TotalTaxes is present or CommercialAgreementReference is present or IndividualFee is present or IndividualTax is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -51,31 +51,55 @@ public partial class SecuritiesSettlementTransactionStatusAdviceV01Validator : A
 
         // ── ProcessingStatusPresenceRule ── if MatchingStatus is absent and SettlementStatus is absent and InferredMatchingStatus is absent: ProcessingStatus is present
         // If InferredMatchingStatus, MatchingStatus and SettlementStatus are absent, then ProcessingStatus must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.MatchingStatus is not null)) && (!(x?.SettlementStatus is not null)) && (!(x?.InferredMatchingStatus is not null))) || (x?.ProcessingStatus is not null))
-            .WithName("ProcessingStatusPresenceRule")
-            .WithMessage("SecuritiesSettlementTransactionStatusAdviceV01: If InferredMatchingStatus, MatchingStatus and SettlementStatus are absent, then ProcessingStatus must be present. (ProcessingStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ProcessingStatusPresenceRule", "SecuritiesSettlementTransactionStatusAdviceV01: If InferredMatchingStatus, MatchingStatus and SettlementStatus are absent, then ProcessingStatus must be present. (ProcessingStatusPresenceRule).", property, expected);
+            if ((!(x?.MatchingStatus is not null)) && (!(x?.SettlementStatus is not null)) && (!(x?.InferredMatchingStatus is not null)))
+            {
+                if (!(x?.ProcessingStatus is not null))
+                    Fail("ProcessingStatus", "must be present");
+            }
+        });
 
         // ── MatchingStatusPresenceRule ── if ProcessingStatus is absent and SettlementStatus is absent and InferredMatchingStatus is absent: MatchingStatus is present
         // If ProcessingStatus, InferredMatchingStatus and SettlementStatus are absent, then MatchingStatus must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.ProcessingStatus is not null)) && (!(x?.SettlementStatus is not null)) && (!(x?.InferredMatchingStatus is not null))) || (x?.MatchingStatus is not null))
-            .WithName("MatchingStatusPresenceRule")
-            .WithMessage("SecuritiesSettlementTransactionStatusAdviceV01: If ProcessingStatus, InferredMatchingStatus and SettlementStatus are absent, then MatchingStatus must be present. (MatchingStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MatchingStatusPresenceRule", "SecuritiesSettlementTransactionStatusAdviceV01: If ProcessingStatus, InferredMatchingStatus and SettlementStatus are absent, then MatchingStatus must be present. (MatchingStatusPresenceRule).", property, expected);
+            if ((!(x?.ProcessingStatus is not null)) && (!(x?.SettlementStatus is not null)) && (!(x?.InferredMatchingStatus is not null)))
+            {
+                if (!(x?.MatchingStatus is not null))
+                    Fail("MatchingStatus", "must be present");
+            }
+        });
 
         // ── SettlementStatusPresenceRule ── if ProcessingStatus is absent and MatchingStatus is absent and InferredMatchingStatus is absent: SettlementStatus is present
         // If ProcessingStatus, InferredMatchingStatus and MatchingStatus are absent, then SettlementStatus must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.ProcessingStatus is not null)) && (!(x?.MatchingStatus is not null)) && (!(x?.InferredMatchingStatus is not null))) || (x?.SettlementStatus is not null))
-            .WithName("SettlementStatusPresenceRule")
-            .WithMessage("SecuritiesSettlementTransactionStatusAdviceV01: If ProcessingStatus, InferredMatchingStatus and MatchingStatus are absent, then SettlementStatus must be present. (SettlementStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementStatusPresenceRule", "SecuritiesSettlementTransactionStatusAdviceV01: If ProcessingStatus, InferredMatchingStatus and MatchingStatus are absent, then SettlementStatus must be present. (SettlementStatusPresenceRule).", property, expected);
+            if ((!(x?.ProcessingStatus is not null)) && (!(x?.MatchingStatus is not null)) && (!(x?.InferredMatchingStatus is not null)))
+            {
+                if (!(x?.SettlementStatus is not null))
+                    Fail("SettlementStatus", "must be present");
+            }
+        });
 
         // ── InferredMatchingStatusStatusPresenceRule ── if ProcessingStatus is absent and MatchingStatus is absent and SettlementStatus is absent: InferredMatchingStatus is present
         // If ProcessingStatus, MatchingStatus and SettlementStatus are absent, the InferredMatchingStatus must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.ProcessingStatus is not null)) && (!(x?.MatchingStatus is not null)) && (!(x?.SettlementStatus is not null))) || (x?.InferredMatchingStatus is not null))
-            .WithName("InferredMatchingStatusStatusPresenceRule")
-            .WithMessage("SecuritiesSettlementTransactionStatusAdviceV01: If ProcessingStatus, MatchingStatus and SettlementStatus are absent, the InferredMatchingStatus must be present. (InferredMatchingStatusStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InferredMatchingStatusStatusPresenceRule", "SecuritiesSettlementTransactionStatusAdviceV01: If ProcessingStatus, MatchingStatus and SettlementStatus are absent, the InferredMatchingStatus must be present. (InferredMatchingStatusStatusPresenceRule).", property, expected);
+            if ((!(x?.ProcessingStatus is not null)) && (!(x?.MatchingStatus is not null)) && (!(x?.SettlementStatus is not null)))
+            {
+                if (!(x?.InferredMatchingStatus is not null))
+                    Fail("InferredMatchingStatus", "must be present");
+            }
+        });
 
         // ── CoexistenceCharacterSetXRule ── during the coexistence with ISO 15022, every text field of the message uses only characters of the ISO 15022 character set X (the set the text means: it lists no digits and no space; ruling on issue 94)
         // During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
@@ -84,7 +108,7 @@ public partial class SecuritiesSettlementTransactionStatusAdviceV01Validator : A
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesSettlementTransactionStatusAdviceV01: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceCharacterSetXRule" });
+                ctx.Report("CoexistenceCharacterSetXRule", "SecuritiesSettlementTransactionStatusAdviceV01: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule).", finding.Property, finding.Detail);
         });
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
@@ -94,7 +118,7 @@ public partial class SecuritiesSettlementTransactionStatusAdviceV01Validator : A
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesSettlementTransactionStatusAdviceV01: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "SecuritiesSettlementTransactionStatusAdviceV01: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         // SettlementStatusAndMatchedRule: a known issue (docs/KnownRuleChallenges.md), not checked: describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data

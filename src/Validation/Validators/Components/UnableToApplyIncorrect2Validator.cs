@@ -21,10 +21,16 @@ public partial class UnableToApplyIncorrect2Validator : AbstractValidator<IUnabl
 
         // ── AdditionalIncorrectInformationRule ── if Type.Code is in ValidationRuleNarrative1Code: AdditionalIncorrectInformation is present
         // If Code is equal to NARR (Narrative), then AdditionalIncorrectInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.InList((x?.Type as BeneficialStrategies.Iso20022.Choices.IncorrectData1Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code)) || (x?.AdditionalIncorrectInformation is not null))
-            .WithName("AdditionalIncorrectInformationRule")
-            .WithMessage("UnableToApplyIncorrect2: If Code is equal to NARR (Narrative), then AdditionalIncorrectInformation must be present. (AdditionalIncorrectInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdditionalIncorrectInformationRule", "UnableToApplyIncorrect2: If Code is equal to NARR (Narrative), then AdditionalIncorrectInformation must be present. (AdditionalIncorrectInformationRule).", property, expected);
+            if (RuleOps.InList((x?.Type as BeneficialStrategies.Iso20022.Choices.IncorrectData1Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code))
+            {
+                if (!(x?.AdditionalIncorrectInformation is not null))
+                    Fail("AdditionalIncorrectInformation", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

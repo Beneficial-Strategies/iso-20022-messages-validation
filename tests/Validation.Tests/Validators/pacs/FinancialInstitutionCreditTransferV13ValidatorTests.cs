@@ -51,7 +51,7 @@ public class FinancialInstitutionCreditTransferV13ValidatorTests
             .Set(x => x.CreditTransferTransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
                 .Set(x2 => x2.InstructedAgent).To(ValidAgent("BOFAUS3NXXX")))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "InstructedAgentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "InstructedAgentRule");
     }
 
     [Fact]
@@ -63,7 +63,7 @@ public class FinancialInstitutionCreditTransferV13ValidatorTests
             .Set(x => x.CreditTransferTransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
                 .Set(x2 => x2.InstructingAgent).To(ValidAgent("BOFAUS3NXXX")))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "InstructingAgentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "InstructingAgentRule");
     }
 
     // ── TotalInterbankSettlementAmountRule / AndSumRule ──────────────────────────
@@ -75,7 +75,7 @@ public class FinancialInstitutionCreditTransferV13ValidatorTests
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
                 .Set(x2 => x2.TotalInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "USD", Amount = 100m }))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalInterbankSettlementAmountRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TotalInterbankSettlementAmountRule");
     }
 
     [Fact]
@@ -85,7 +85,7 @@ public class FinancialInstitutionCreditTransferV13ValidatorTests
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
                 .Set(x2 => x2.TotalInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 999m }))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalInterbankSettlementAmountAndSumRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TotalInterbankSettlementAmountAndSumRule");
     }
 
     [Fact]
@@ -109,7 +109,7 @@ public class FinancialInstitutionCreditTransferV13ValidatorTests
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
                 .Set(x2 => x2.InterbankSettlementDate).To(new DateOnly(2026, 1, 1)))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupHeaderInterbankSettlementDateRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupHeaderInterbankSettlementDateRule");
     }
 
     [Fact]
@@ -119,7 +119,7 @@ public class FinancialInstitutionCreditTransferV13ValidatorTests
             .Set(x => x.CreditTransferTransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
                 .Set(x2 => x2.InterbankSettlementDate).To(null))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TransactionInterbankSettlementDateRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TransactionInterbankSettlementDateRule");
     }
 
     // ── PaymentTypeInformationRule ────────────────────────────────────────────────
@@ -133,7 +133,7 @@ public class FinancialInstitutionCreditTransferV13ValidatorTests
             .Set(x => x.CreditTransferTransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
                 .Set(x2 => x2.PaymentTypeInformation).To(IsoDataFactory.Make<IPaymentTypeInformation28>()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "PaymentTypeInformationRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "PaymentTypeInformationRule");
     }
 
     // ── GroupHeaderExpiryDateTimeRule ─────────────────────────────────────────────
@@ -147,7 +147,7 @@ public class FinancialInstitutionCreditTransferV13ValidatorTests
             .Set(x => x.CreditTransferTransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
                 .Set(x2 => x2.ExpiryDateTime).To(new DateTime(2026, 2, 1)))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupHeaderExpiryDateTimeRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupHeaderExpiryDateTimeRule");
     }
 
     [Fact]

@@ -28,10 +28,13 @@ public partial class CorrespondenceNotification1Validator : AbstractValidator<IC
 
         // ── NotificationNarrativeOrEnclosedFilePresenceRule ── NotificationNarrative[*] is present or EnclosedFile[*] is present
         // NotificationNarrative must be present or EnclosedFile must be present. Both may be present.
-        RuleFor(x => x)
-            .Must(x => (((x?.NotificationNarrative ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.NotificationNarrative?.Any() ?? false))) || (((x?.EnclosedFile ?? []).All(i2 => i2 is not null)) && ((x?.EnclosedFile?.Any() ?? false))))
-            .WithName("NotificationNarrativeOrEnclosedFilePresenceRule")
-            .WithMessage("CorrespondenceNotification1: NotificationNarrative must be present or EnclosedFile must be present. Both may be present. (NotificationNarrativeOrEnclosedFilePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NotificationNarrativeOrEnclosedFilePresenceRule", "CorrespondenceNotification1: NotificationNarrative must be present or EnclosedFile must be present. Both may be present. (NotificationNarrativeOrEnclosedFilePresenceRule).", property, expected);
+            if (!((((x?.NotificationNarrative ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.NotificationNarrative?.Any() ?? false))) || (((x?.EnclosedFile ?? []).All(i2 => i2 is not null)) && ((x?.EnclosedFile?.Any() ?? false)))))
+                Fail("NotificationNarrative[*]", "one of these must hold: NotificationNarrative[*] is present or EnclosedFile[*] is present");
+        });
 
         AddHandWrittenRules();
     }

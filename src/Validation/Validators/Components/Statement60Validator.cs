@@ -29,10 +29,16 @@ public partial class Statement60Validator : AbstractValidator<IStatement60>
         // ── ReportNumberRule ── if ReportNumber.Long is present: UpdateType.Code equals DELT
         // If Long number (Exact5NumericTest) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002.
         // (the rule is read from the prose (translations/ReportNumberRule.6abb443a.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.ReportNumber as BeneficialStrategies.Iso20022.Choices.Number3Choice.ILong) is not null) || ((x?.UpdateType as BeneficialStrategies.Iso20022.Choices.UpdateType15Choice.ICode)?.Value == StatementUpdateType1Code.Delta))
-            .WithName("ReportNumberRule")
-            .WithMessage("Statement60: If Long number (Exact5NumericTest) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002. (ReportNumberRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReportNumberRule", "Statement60: If Long number (Exact5NumericTest) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002. (ReportNumberRule).", property, expected);
+            if ((x?.ReportNumber as BeneficialStrategies.Iso20022.Choices.Number3Choice.ILong) is not null)
+            {
+                if (!((x?.UpdateType as BeneficialStrategies.Iso20022.Choices.UpdateType15Choice.ICode)?.Value == StatementUpdateType1Code.Delta))
+                    Fail("UpdateType.Code", "must equal DELT");
+            }
+        });
 
         AddHandWrittenRules();
     }

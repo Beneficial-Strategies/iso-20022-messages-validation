@@ -40,10 +40,16 @@ public partial class UnitPrice24Validator : AbstractValidator<IUnitPrice24>
         // ── CalculationBasisRule ── if PriceType.Code differs from NAUP: CalculationBasis is absent
         // If Type is not NonAdjustedUnpublished, then CalculationBasis is not allowed. If Type is NonAdjustedUnpublished, then CalculationBasis may be present.
         // (the rule is read from the prose (translations/CalculationBasisRule.34d79917.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.PriceType as BeneficialStrategies.Iso20022.Choices.PriceType6Choice.ICode)?.Value != TypeOfPrice9Code.NonAdjustedUnpublished) || (!(x?.CalculationBasis is not null)))
-            .WithName("CalculationBasisRule")
-            .WithMessage("UnitPrice24: If Type is not NonAdjustedUnpublished, then CalculationBasis is not allowed. If Type is NonAdjustedUnpublished, then CalculationBasis may be present. (CalculationBasisRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CalculationBasisRule", "UnitPrice24: If Type is not NonAdjustedUnpublished, then CalculationBasis is not allowed. If Type is NonAdjustedUnpublished, then CalculationBasis may be present. (CalculationBasisRule).", property, expected);
+            if ((x?.PriceType as BeneficialStrategies.Iso20022.Choices.PriceType6Choice.ICode)?.Value != TypeOfPrice9Code.NonAdjustedUnpublished)
+            {
+                if (!(!(x?.CalculationBasis is not null)))
+                    Fail("CalculationBasis", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

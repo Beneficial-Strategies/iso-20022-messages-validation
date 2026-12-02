@@ -16,10 +16,16 @@ public partial class OtherCollateralResponse3Validator : AbstractValidator<IOthe
     {
         // ── ProposalRejectionRule ── if ResponseType equals Rejected: RejectionReason is present or RejectionInformation is present
         // If ResponseType equals "Rejected" then RejectionReason must be present or RejectionInformation must be present. Both RejectionReason and RejectionInformation may be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.ResponseType == Status4Code.Rejected) || ((x?.RejectionReason is not null) || (x?.RejectionInformation is not null)))
-            .WithName("ProposalRejectionRule")
-            .WithMessage("OtherCollateralResponse3: If ResponseType equals \"Rejected\" then RejectionReason must be present or RejectionInformation must be present. Both RejectionReason and RejectionInformation may be present. (ProposalRejectionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ProposalRejectionRule", "OtherCollateralResponse3: If ResponseType equals \"Rejected\" then RejectionReason must be present or RejectionInformation must be present. Both RejectionReason and RejectionInformation may be present. (ProposalRejectionRule).", property, expected);
+            if (x?.ResponseType == Status4Code.Rejected)
+            {
+                if (!((x?.RejectionReason is not null) || (x?.RejectionInformation is not null)))
+                    Fail("RejectionReason", "one of these must hold: RejectionReason is present or RejectionInformation is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

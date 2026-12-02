@@ -42,45 +42,81 @@ public partial class PaymentSearch10Validator : AbstractValidator<IPaymentSearch
 
         // ── SettlementAmountCurrencyRule ── if InterbankSettlementAmount[*].CurrencyAndAmountRange is present: InterbankSettlementAmountCurrency[*] is absent
         // If at least one occurrence of InterbankSettlementAmount/CurrencyAndAmountRange is present, then no occurrence of InterbankSettlementAmountCurrency is allowed. If InterbankSettlementAmount/CurrencyAndAmountRange is not present, then any occurrence of InterbankSettlementAmountCurrency is optional.
-        RuleFor(x => x)
-            .Must(x => !(((x?.InterbankSettlementAmount ?? []).All(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.ICurrencyAndAmountRange) is not null)) && ((x?.InterbankSettlementAmount ?? []).Any(i3 => (i3 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.ICurrencyAndAmountRange) is not null))) || ((x?.InterbankSettlementAmountCurrency ?? []).All(i1 => !(RuleOps.Has(i1)))))
-            .WithName("SettlementAmountCurrencyRule")
-            .WithMessage("PaymentSearch10: If at least one occurrence of InterbankSettlementAmount/CurrencyAndAmountRange is present, then no occurrence of InterbankSettlementAmountCurrency is allowed. If InterbankSettlementAmount/CurrencyAndAmountRange is not present, then any occurrence of InterbankSettlementAmountCurrency is optional. (SettlementAmountCurrencyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementAmountCurrencyRule", "PaymentSearch10: If at least one occurrence of InterbankSettlementAmount/CurrencyAndAmountRange is present, then no occurrence of InterbankSettlementAmountCurrency is allowed. If InterbankSettlementAmount/CurrencyAndAmountRange is not present, then any occurrence of InterbankSettlementAmountCurrency is optional. (SettlementAmountCurrencyRule).", property, expected);
+            if (((x?.InterbankSettlementAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.ICurrencyAndAmountRange) is not null)) && ((x?.InterbankSettlementAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.ICurrencyAndAmountRange) is not null)))
+            {
+                if (!((x?.InterbankSettlementAmountCurrency ?? []).All(i3 => !(RuleOps.Has(i3)))))
+                    Fail("InterbankSettlementAmountCurrency[*]", "must not be present");
+            }
+        });
 
         // ── InstructedAmountCurrencyRule ── if InstructedAmount[*].CurrencyAndAmountRange.Currency is present: InstructedAmountCurrency[*] is absent
         // If at least one occurrence of InstructedAmount/CurrencyAndAmountRange is present, then no occurrence of InstructedAmountCurrency is allowed. If InstructedAmount/CurrencyAndAmountRange is not present, then any occurrence of InstructedAmountCurrency is optional.
-        RuleFor(x => x)
-            .Must(x => !(((x?.InstructedAmount ?? []).All(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.Currency is not null)) && ((x?.InstructedAmount ?? []).Any(i3 => (i3 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.Currency is not null))) || ((x?.InstructedAmountCurrency ?? []).All(i1 => !(RuleOps.Has(i1)))))
-            .WithName("InstructedAmountCurrencyRule")
-            .WithMessage("PaymentSearch10: If at least one occurrence of InstructedAmount/CurrencyAndAmountRange is present, then no occurrence of InstructedAmountCurrency is allowed. If InstructedAmount/CurrencyAndAmountRange is not present, then any occurrence of InstructedAmountCurrency is optional. (InstructedAmountCurrencyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedAmountCurrencyRule", "PaymentSearch10: If at least one occurrence of InstructedAmount/CurrencyAndAmountRange is present, then no occurrence of InstructedAmountCurrency is allowed. If InstructedAmount/CurrencyAndAmountRange is not present, then any occurrence of InstructedAmountCurrency is optional. (InstructedAmountCurrencyRule).", property, expected);
+            if (((x?.InstructedAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.Currency is not null)) && ((x?.InstructedAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.Currency is not null)))
+            {
+                if (!((x?.InstructedAmountCurrency ?? []).All(i3 => !(RuleOps.Has(i3)))))
+                    Fail("InstructedAmountCurrency[*]", "must not be present");
+            }
+        });
 
         // ── InstructedAmountCreditDebitIndicator1Rule ── if InstructedAmount[*].CurrencyAndAmountRange.CreditDebitIndicator is present: CreditDebitIndicator is absent
         // If at least one occurrence of InstructedAmount/CurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If InstructedAmount/CurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional.
-        RuleFor(x => x)
-            .Must(x => !(((x?.InstructedAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.InstructedAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null))) || (!(x?.CreditDebitIndicator is not null)))
-            .WithName("InstructedAmountCreditDebitIndicator1Rule")
-            .WithMessage("PaymentSearch10: If at least one occurrence of InstructedAmount/CurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If InstructedAmount/CurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. (InstructedAmountCreditDebitIndicator1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedAmountCreditDebitIndicator1Rule", "PaymentSearch10: If at least one occurrence of InstructedAmount/CurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If InstructedAmount/CurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. (InstructedAmountCreditDebitIndicator1Rule).", property, expected);
+            if (((x?.InstructedAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.InstructedAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)))
+            {
+                if (!(!(x?.CreditDebitIndicator is not null)))
+                    Fail("CreditDebitIndicator", "must not be present");
+            }
+        });
 
         // ── InstructedAmountCreditDebitIndicator2Rule ── if InstructedAmount[*].ImpliedCurrencyAndAmountRange.CreditDebitIndicator is present: CreditDebitIndicator is absent
         // If at least one occurrence of InstructedAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If InstructedAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional.
-        RuleFor(x => x)
-            .Must(x => !(((x?.InstructedAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.InstructedAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null))) || (!(x?.CreditDebitIndicator is not null)))
-            .WithName("InstructedAmountCreditDebitIndicator2Rule")
-            .WithMessage("PaymentSearch10: If at least one occurrence of InstructedAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If InstructedAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. (InstructedAmountCreditDebitIndicator2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedAmountCreditDebitIndicator2Rule", "PaymentSearch10: If at least one occurrence of InstructedAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If InstructedAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. (InstructedAmountCreditDebitIndicator2Rule).", property, expected);
+            if (((x?.InstructedAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.InstructedAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)))
+            {
+                if (!(!(x?.CreditDebitIndicator is not null)))
+                    Fail("CreditDebitIndicator", "must not be present");
+            }
+        });
 
         // ── SettlementAmountCreditDebitIndicator1Rule ── if InterbankSettlementAmount[*].CurrencyAndAmountRange.CreditDebitIndicator is present: CreditDebitIndicator is absent
         // If at least one occurrence of InterbankSettlementAmount/CurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If InterbankSettlementAmount/CurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional.
-        RuleFor(x => x)
-            .Must(x => !(((x?.InterbankSettlementAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.InterbankSettlementAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null))) || (!(x?.CreditDebitIndicator is not null)))
-            .WithName("SettlementAmountCreditDebitIndicator1Rule")
-            .WithMessage("PaymentSearch10: If at least one occurrence of InterbankSettlementAmount/CurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If InterbankSettlementAmount/CurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. (SettlementAmountCreditDebitIndicator1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementAmountCreditDebitIndicator1Rule", "PaymentSearch10: If at least one occurrence of InterbankSettlementAmount/CurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If InterbankSettlementAmount/CurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. (SettlementAmountCreditDebitIndicator1Rule).", property, expected);
+            if (((x?.InterbankSettlementAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.InterbankSettlementAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)))
+            {
+                if (!(!(x?.CreditDebitIndicator is not null)))
+                    Fail("CreditDebitIndicator", "must not be present");
+            }
+        });
 
         // ── SettlementAmountCreditDebitIndicator2Rule ── if InterbankSettlementAmount[*].ImpliedCurrencyAndAmountRange.CreditDebitIndicator is present: CreditDebitIndicator is absent
         // If at least one occurrence of InterbankSettlementAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If InterbankSettlementAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional.
-        RuleFor(x => x)
-            .Must(x => !(((x?.InterbankSettlementAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.InterbankSettlementAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null))) || (!(x?.CreditDebitIndicator is not null)))
-            .WithName("SettlementAmountCreditDebitIndicator2Rule")
-            .WithMessage("PaymentSearch10: If at least one occurrence of InterbankSettlementAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If InterbankSettlementAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. (SettlementAmountCreditDebitIndicator2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementAmountCreditDebitIndicator2Rule", "PaymentSearch10: If at least one occurrence of InterbankSettlementAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If InterbankSettlementAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. (SettlementAmountCreditDebitIndicator2Rule).", property, expected);
+            if (((x?.InterbankSettlementAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.InterbankSettlementAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveAmountRange3Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)))
+            {
+                if (!(!(x?.CreditDebitIndicator is not null)))
+                    Fail("CreditDebitIndicator", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

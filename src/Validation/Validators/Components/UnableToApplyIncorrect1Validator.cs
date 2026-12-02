@@ -16,10 +16,16 @@ public partial class UnableToApplyIncorrect1Validator : AbstractValidator<IUnabl
     {
         // ── AdditionalIncorrectInformationRule ── if Code equals Narrative: AdditionalIncorrectInformation is present
         // If Code is equal to NARR (Narrative), then AdditionalIncorrectInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Code == UnableToApplyIncorrectInformation4Code.Narrative) || (x?.AdditionalIncorrectInformation is not null))
-            .WithName("AdditionalIncorrectInformationRule")
-            .WithMessage("UnableToApplyIncorrect1: If Code is equal to NARR (Narrative), then AdditionalIncorrectInformation must be present. (AdditionalIncorrectInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdditionalIncorrectInformationRule", "UnableToApplyIncorrect1: If Code is equal to NARR (Narrative), then AdditionalIncorrectInformation must be present. (AdditionalIncorrectInformationRule).", property, expected);
+            if (x?.Code == UnableToApplyIncorrectInformation4Code.Narrative)
+            {
+                if (!(x?.AdditionalIncorrectInformation is not null))
+                    Fail("AdditionalIncorrectInformation", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

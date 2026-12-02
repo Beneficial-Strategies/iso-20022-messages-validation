@@ -24,10 +24,16 @@ public partial class PaymentReturnReason2Validator : AbstractValidator<IPaymentR
 
         // ── ReturnReasonRule ── if Reason.Code is in ValidationRuleNarrative1Code and Reason is present and Reason.Code is present: AdditionalInformation[*] is present
         // If Reason/Code is equal to NARR, then AdditionalInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.InList((x?.Reason as BeneficialStrategies.Iso20022.Choices.ReturnReason5Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code)) && (x?.Reason is not null) && ((x?.Reason as BeneficialStrategies.Iso20022.Choices.ReturnReason5Choice.ICode) is not null)) || (((x?.AdditionalInformation ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.AdditionalInformation?.Any() ?? false))))
-            .WithName("ReturnReasonRule")
-            .WithMessage("PaymentReturnReason2: If Reason/Code is equal to NARR, then AdditionalInformation must be present. (ReturnReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReturnReasonRule", "PaymentReturnReason2: If Reason/Code is equal to NARR, then AdditionalInformation must be present. (ReturnReasonRule).", property, expected);
+            if ((RuleOps.InList((x?.Reason as BeneficialStrategies.Iso20022.Choices.ReturnReason5Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code)) && (x?.Reason is not null) && ((x?.Reason as BeneficialStrategies.Iso20022.Choices.ReturnReason5Choice.ICode) is not null))
+            {
+                if (!(((x?.AdditionalInformation ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.AdditionalInformation?.Any() ?? false))))
+                    Fail("AdditionalInformation[*]", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

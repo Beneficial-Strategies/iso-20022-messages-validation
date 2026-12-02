@@ -51,10 +51,16 @@ public partial class CorporateActionInstructionV03Validator : AbstractValidator<
         // ── InstructionCancellationRequestIdentificationRule ── if ChangeInstructionIndicator equals true: InstructionCancellationRequestIdentification is present
         // If Identification/ChangeInstructionIndicator is YES (True), then InstructionCancellationRequestIdentification must be present.
         // (the rule is read from the prose (translations/InstructionCancellationRequestIdentificationRule.05b04642.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ChangeInstructionIndicator, "true")) || (x?.InstructionCancellationRequestIdentification is not null))
-            .WithName("InstructionCancellationRequestIdentificationRule")
-            .WithMessage("CorporateActionInstructionV03: If Identification/ChangeInstructionIndicator is YES (True), then InstructionCancellationRequestIdentification must be present. (InstructionCancellationRequestIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructionCancellationRequestIdentificationRule", "CorporateActionInstructionV03: If Identification/ChangeInstructionIndicator is YES (True), then InstructionCancellationRequestIdentification must be present. (InstructionCancellationRequestIdentificationRule).", property, expected);
+            if (RuleOps.IsText(x?.ChangeInstructionIndicator, "true"))
+            {
+                if (!(x?.InstructionCancellationRequestIdentification is not null))
+                    Fail("InstructionCancellationRequestIdentification", "must be present");
+            }
+        });
 
         // CorporateActionEventIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the message was solicited by the receiver (preceded by a CorporateActionNotification) is not in the message data (no element says it), so the condition cannot be evaluated
         //   If the CorporateActionInstruction message is unsolicited (that is, this instruction has not been preceded by an CorporateActionNotification), then, CorporateActionGeneralInformation/CorporateActionEventIdentification must be NONREF.
@@ -72,7 +78,7 @@ public partial class CorporateActionInstructionV03Validator : AbstractValidator<
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "CorporateActionInstructionV03: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceCharacterSetXRule" });
+                ctx.Report("CoexistenceCharacterSetXRule", "CorporateActionInstructionV03: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule).", finding.Property, finding.Detail);
         });
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
@@ -82,16 +88,22 @@ public partial class CorporateActionInstructionV03Validator : AbstractValidator<
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "CorporateActionInstructionV03: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "CorporateActionInstructionV03: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         // ── OptionTypeRule ── if CorporateActionInstruction.OptionType.Code equals TAXI: BeneficialOwnerDetails is present
         // If CorporateActionInstruction/OptionType/Code value is TAXI, then at least one occurrence of BeneficialOwnerDetails must be present.
         // (the rule is read from the prose (translations/OptionTypeRule.daaa295a.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption12Choice.ICode)?.Value == CorporateActionOption9Code.TaxInstruction) || ((x?.BeneficialOwnerDetails?.Any() ?? false)))
-            .WithName("OptionTypeRule")
-            .WithMessage("CorporateActionInstructionV03: If CorporateActionInstruction/OptionType/Code value is TAXI, then at least one occurrence of BeneficialOwnerDetails must be present. (OptionTypeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OptionTypeRule", "CorporateActionInstructionV03: If CorporateActionInstruction/OptionType/Code value is TAXI, then at least one occurrence of BeneficialOwnerDetails must be present. (OptionTypeRule).", property, expected);
+            if ((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption12Choice.ICode)?.Value == CorporateActionOption9Code.TaxInstruction)
+            {
+                if (!((x?.BeneficialOwnerDetails?.Any() ?? false)))
+                    Fail("BeneficialOwnerDetails", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

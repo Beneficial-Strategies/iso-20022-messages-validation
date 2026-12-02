@@ -55,14 +55,14 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.Item).To([IsoDataFactory.With(MinimalItem(), b2 => b2
             .Set(x2 => x2.Debtor).To(ValidDebtor()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "DebtorRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "DebtorRule");
     }
 
     [Fact]
     public void DebtorOnly_DoesNotViolate_DebtorRule()
     {
         var result = _sut.Validate(ValidMessage());
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "DebtorRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "DebtorRule");
     }
 
     // ── DebtorAgentRule ───────────────────────────────────────────────────────
@@ -75,7 +75,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.Item).To([IsoDataFactory.With(MinimalItem(), b2 => b2
                 .Set(x2 => x2.DebtorAgent).To(ValidAgent()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "DebtorAgentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "DebtorAgentRule");
     }
 
     [Fact]
@@ -84,7 +84,7 @@ public class AccountNotification4ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.DebtorAgent).To(ValidAgent()));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "DebtorAgentRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "DebtorAgentRule");
     }
 
     // ── IntermediaryAgentRule ────────────────────────────────────────────────
@@ -98,7 +98,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.Item).To([IsoDataFactory.With(MinimalItem(), b2 => b2
                 .Set(x2 => x2.IntermediaryAgent).To(ValidAgent()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "IntermediaryAgentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "IntermediaryAgentRule");
     }
 
     [Fact]
@@ -108,7 +108,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.DebtorAgent).To(ValidAgent())
             .Set(x => x.IntermediaryAgent).To(ValidAgent()));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "IntermediaryAgentRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "IntermediaryAgentRule");
     }
 
     // ── MandatoryDebtorRule: Debtor must be present or Item/Debtor must be present ──
@@ -119,7 +119,7 @@ public class AccountNotification4ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.Debtor).To(null));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "MandatoryDebtorRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "MandatoryDebtorRule");
     }
 
     [Fact]
@@ -130,7 +130,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.Item).To([IsoDataFactory.With(MinimalItem(), b2 => b2
             .Set(x2 => x2.Debtor).To(ValidDebtor()))]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "MandatoryDebtorRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "MandatoryDebtorRule");
     }
 
     // ── IntermediaryAgentAndDebtorAgentRule ──────────────────────────────────
@@ -141,7 +141,7 @@ public class AccountNotification4ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.IntermediaryAgent).To(ValidAgent()));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "IntermediaryAgentAndDebtorAgentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "IntermediaryAgentAndDebtorAgentRule");
     }
 
     [Fact]
@@ -151,7 +151,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.IntermediaryAgent).To(ValidAgent())
             .Set(x => x.DebtorAgent).To(ValidAgent()));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "IntermediaryAgentAndDebtorAgentRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "IntermediaryAgentAndDebtorAgentRule");
     }
 
     // ── TotalAmountAndAmount1Rule: currency must match TotalAmount ──────────
@@ -163,7 +163,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.TotalAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "EUR", Amount = 100m })
             .Set(x => x.Item).To([MinimalItem(currency: "USD", amount: 100m)]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalAmountAndAmount1Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TotalAmountAndAmount1Rule");
     }
 
     [Fact]
@@ -173,7 +173,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.TotalAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 100m })
             .Set(x => x.Item).To([MinimalItem(currency: "USD", amount: 100m)]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "TotalAmountAndAmount1Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "TotalAmountAndAmount1Rule");
     }
 
     // ── AccountAndCurrencyRule: all Item/Amount share the same currency ─────
@@ -185,7 +185,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.Account).To(ValidAccount())
             .Set(x => x.Item).To([MinimalItem(currency: "USD"), MinimalItem(currency: "EUR")]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "AccountAndCurrencyRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "AccountAndCurrencyRule");
     }
 
     [Fact]
@@ -195,7 +195,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.Account).To(ValidAccount())
             .Set(x => x.Item).To([MinimalItem(currency: "USD"), MinimalItem(currency: "USD")]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "AccountAndCurrencyRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "AccountAndCurrencyRule");
     }
 
     // ── TotalAmountAndAmount2Rule: TotalAmount must equal sum of Item/Amount ─
@@ -207,7 +207,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.TotalAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 999m })
             .Set(x => x.Item).To([MinimalItem(amount: 100m)]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalAmountAndAmount2Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TotalAmountAndAmount2Rule");
     }
 
     [Fact]
@@ -217,7 +217,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.TotalAmount).To(new ActiveOrHistoricCurrencyAndAmount { Currency = "USD", Amount = 100m })
             .Set(x => x.Item).To([MinimalItem(amount: 100m)]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "TotalAmountAndAmount2Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "TotalAmountAndAmount2Rule");
     }
 
     // ── AccountRule ───────────────────────────────────────────────────────────
@@ -230,7 +230,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.Item).To([IsoDataFactory.With(MinimalItem(), b2 => b2
                 .Set(x2 => x2.Account).To(ValidAccount()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "AccountRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "AccountRule");
     }
 
     [Fact]
@@ -239,7 +239,7 @@ public class AccountNotification4ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.Account).To(ValidAccount()));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "AccountRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "AccountRule");
     }
 
     // ── AccountOwnerRule ─────────────────────────────────────────────────────
@@ -252,7 +252,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.Item).To([IsoDataFactory.With(MinimalItem(), b2 => b2
                 .Set(x2 => x2.AccountOwner).To(ValidDebtor()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "AccountOwnerRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "AccountOwnerRule");
     }
 
     [Fact]
@@ -261,7 +261,7 @@ public class AccountNotification4ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.AccountOwner).To(ValidDebtor()));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "AccountOwnerRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "AccountOwnerRule");
     }
 
     // ── AccountServicerRule ──────────────────────────────────────────────────
@@ -274,7 +274,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.Item).To([IsoDataFactory.With(MinimalItem(), b2 => b2
                 .Set(x2 => x2.AccountServicer).To(ValidAgent()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "AccountServicerRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "AccountServicerRule");
     }
 
     [Fact]
@@ -283,7 +283,7 @@ public class AccountNotification4ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.AccountServicer).To(ValidAgent()));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "AccountServicerRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "AccountServicerRule");
     }
 
     // ── ExpectedValueDateRule ────────────────────────────────────────────────
@@ -297,7 +297,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.Item).To([IsoDataFactory.With(MinimalItem(), b2 => b2
                 .Set(x2 => x2.ExpectedValueDate).To(date))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ExpectedValueDateRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ExpectedValueDateRule");
     }
 
     [Fact]
@@ -306,7 +306,7 @@ public class AccountNotification4ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.ExpectedValueDate).To(new DateOnly(2026, 8, 13)));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ExpectedValueDateRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ExpectedValueDateRule");
     }
 
     // ── RelatedAccountRule ───────────────────────────────────────────────────
@@ -319,7 +319,7 @@ public class AccountNotification4ValidatorTests
             .Set(x => x.Item).To([IsoDataFactory.With(MinimalItem(), b2 => b2
                 .Set(x2 => x2.RelatedAccount).To(ValidAccount("PARENT-001")))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "RelatedAccountRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "RelatedAccountRule");
     }
 
     [Fact]
@@ -328,6 +328,6 @@ public class AccountNotification4ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.RelatedAccount).To(ValidAccount("PARENT-001")));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "RelatedAccountRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "RelatedAccountRule");
     }
 }

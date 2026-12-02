@@ -35,10 +35,16 @@ public partial class InterestAmount1Validator : AbstractValidator<IInterestAmoun
 
         // ── InterestRequestSequenceRule ── if InterestRequestSequence equals Updated: ReferenceDetails is present
         // If InterestRequestSequence equals updated, then ReferenceDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.InterestRequestSequence == InterestRequestSequence1Code.Updated) || (x?.ReferenceDetails is not null))
-            .WithName("InterestRequestSequenceRule")
-            .WithMessage("InterestAmount1: If InterestRequestSequence equals updated, then ReferenceDetails must be present. (InterestRequestSequenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InterestRequestSequenceRule", "InterestAmount1: If InterestRequestSequence equals updated, then ReferenceDetails must be present. (InterestRequestSequenceRule).", property, expected);
+            if (x?.InterestRequestSequence == InterestRequestSequence1Code.Updated)
+            {
+                if (!(x?.ReferenceDetails is not null))
+                    Fail("ReferenceDetails", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

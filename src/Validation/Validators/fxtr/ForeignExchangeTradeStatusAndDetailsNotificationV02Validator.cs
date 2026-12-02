@@ -49,17 +49,29 @@ public partial class ForeignExchangeTradeStatusAndDetailsNotificationV02Validato
 
         // ── SplitTradeFalsePresenceRule ── if TradeInformation.SplitTradeIndicator equals false: SplitTradeInformation[*] is absent
         // If TradeInformation\SplitTradeIndicator is NO (‘false’ or 0), the SplitTradeInformation is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.TradeInformation?.SplitTradeIndicator, "false")) || ((x?.SplitTradeInformation ?? []).All(i1 => !(i1 is not null))))
-            .WithName("SplitTradeFalsePresenceRule")
-            .WithMessage("ForeignExchangeTradeStatusAndDetailsNotificationV02: If TradeInformation\\SplitTradeIndicator is NO (‘false’ or 0), the SplitTradeInformation is not allowed. (SplitTradeFalsePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SplitTradeFalsePresenceRule", "ForeignExchangeTradeStatusAndDetailsNotificationV02: If TradeInformation\\SplitTradeIndicator is NO (‘false’ or 0), the SplitTradeInformation is not allowed. (SplitTradeFalsePresenceRule).", property, expected);
+            if (RuleOps.IsText(x?.TradeInformation?.SplitTradeIndicator, "false"))
+            {
+                if (!((x?.SplitTradeInformation ?? []).All(i1 => !(i1 is not null))))
+                    Fail("SplitTradeInformation[*]", "must not be present");
+            }
+        });
 
         // ── SplitTradeTruePresenceRule ── if TradeInformation.SplitTradeIndicator equals true: SplitTradeInformation[*] is present
         // If TradeInformation\SplitTradeIndicator is YES (‘true’ or 1), the SplitTradeInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.TradeInformation?.SplitTradeIndicator, "true")) || (((x?.SplitTradeInformation ?? []).All(i1 => i1 is not null)) && ((x?.SplitTradeInformation?.Any() ?? false))))
-            .WithName("SplitTradeTruePresenceRule")
-            .WithMessage("ForeignExchangeTradeStatusAndDetailsNotificationV02: If TradeInformation\\SplitTradeIndicator is YES (‘true’ or 1), the SplitTradeInformation must be present. (SplitTradeTruePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SplitTradeTruePresenceRule", "ForeignExchangeTradeStatusAndDetailsNotificationV02: If TradeInformation\\SplitTradeIndicator is YES (‘true’ or 1), the SplitTradeInformation must be present. (SplitTradeTruePresenceRule).", property, expected);
+            if (RuleOps.IsText(x?.TradeInformation?.SplitTradeIndicator, "true"))
+            {
+                if (!(((x?.SplitTradeInformation ?? []).All(i1 => i1 is not null)) && ((x?.SplitTradeInformation?.Any() ?? false))))
+                    Fail("SplitTradeInformation[*]", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

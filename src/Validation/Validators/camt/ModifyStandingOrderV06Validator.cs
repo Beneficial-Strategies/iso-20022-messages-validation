@@ -44,10 +44,13 @@ public partial class ModifyStandingOrderV06Validator : AbstractValidator<IModify
         // ── ModifyStandingOrderRules ── NewStandingOrderValueSet.Amount is present or NewStandingOrderValueSet.DebtorAccount is present or NewStandingOrderValueSet.CreditorAccount is present or NewStandingOrderValueSet.ValidityPeriod is present or NewStandingOrderValueSet.Frequency is present
         // The NewStandingOrderValueSet can consist on an Amount, a DebitAccount, a CreditAccount, a ValidityPeriod or a Periodicity. At a minimum, one of these elements must be present.
         // (the rule is read from the prose (translations/ModifyStandingOrderRules.31925f45.json))
-        RuleFor(x => x)
-            .Must(x => (x?.NewStandingOrderValueSet?.Amount is not null) || (x?.NewStandingOrderValueSet?.DebtorAccount is not null) || (x?.NewStandingOrderValueSet?.CreditorAccount is not null) || (x?.NewStandingOrderValueSet?.ValidityPeriod is not null) || (x?.NewStandingOrderValueSet?.Frequency is not null))
-            .WithName("ModifyStandingOrderRules")
-            .WithMessage("ModifyStandingOrderV06: The NewStandingOrderValueSet can consist on an Amount, a DebitAccount, a CreditAccount, a ValidityPeriod or a Periodicity. At a minimum, one of these elements must be present. (ModifyStandingOrderRules).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ModifyStandingOrderRules", "ModifyStandingOrderV06: The NewStandingOrderValueSet can consist on an Amount, a DebitAccount, a CreditAccount, a ValidityPeriod or a Periodicity. At a minimum, one of these elements must be present. (ModifyStandingOrderRules).", property, expected);
+            if (!((x?.NewStandingOrderValueSet?.Amount is not null) || (x?.NewStandingOrderValueSet?.DebtorAccount is not null) || (x?.NewStandingOrderValueSet?.CreditorAccount is not null) || (x?.NewStandingOrderValueSet?.ValidityPeriod is not null) || (x?.NewStandingOrderValueSet?.Frequency is not null)))
+                Fail("NewStandingOrderValueSet.Amount", "one of these must hold: NewStandingOrderValueSet.Amount is present or NewStandingOrderValueSet.DebtorAccount is present or NewStandingOrderValueSet.CreditorAccount is present or NewStandingOrderValueSet.ValidityPeriod is present or NewStandingOrderValueSet.Frequency is present");
+        });
 
         AddHandWrittenRules();
     }

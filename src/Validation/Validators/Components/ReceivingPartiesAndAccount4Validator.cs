@@ -30,10 +30,16 @@ public partial class ReceivingPartiesAndAccount4Validator : AbstractValidator<IR
         // ── ReceiversCustodianDetailsRule ── if ReceiversIntermediaryDetails is present: ReceiversCustodianDetails is present
         // If ReceiversIntermediaryDetails is present, then ReceiversCustodianDetails must also be present.
         // (the rule is read from the prose (translations/ReceiversCustodianDetailsRule.9952ff47.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ReceiversIntermediaryDetails is not null) || (x?.ReceiversCustodianDetails is not null))
-            .WithName("ReceiversCustodianDetailsRule")
-            .WithMessage("ReceivingPartiesAndAccount4: If ReceiversIntermediaryDetails is present, then ReceiversCustodianDetails must also be present. (ReceiversCustodianDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceiversCustodianDetailsRule", "ReceivingPartiesAndAccount4: If ReceiversIntermediaryDetails is present, then ReceiversCustodianDetails must also be present. (ReceiversCustodianDetailsRule).", property, expected);
+            if (x?.ReceiversIntermediaryDetails is not null)
+            {
+                if (!(x?.ReceiversCustodianDetails is not null))
+                    Fail("ReceiversCustodianDetails", "must be present");
+            }
+        });
 
         // SettlementPlaceRule: a known issue (docs/KnownRuleChallenges.md), not checked: The text names PlaceOfSettlementDetails/AccountIdentification, which the type does not have (PlaceOfSettlementDetails is a party identification without AccountIdentification): a defect of the specification; no reading is guessed.
         //   PlaceOfSettlementDetails/AccountIdentification is not allowed.

@@ -65,52 +65,131 @@ public partial class AccountModificationInstructionV05Validator : AbstractValida
 
         // ── DividendPercentage1Rule ── ModifiedCashSettlement[*].RedemptionPaymentInstrument.DividendPercentage is absent
         // ModifiedCashSettlement/RedemptionPaymentInstrument/DividendPercentage is not allowed.
-        RuleFor(x => x)
-            .Must(x => (x?.ModifiedCashSettlement ?? []).All(i1 => !(i1?.RedemptionPaymentInstrument?.DividendPercentage is not null)))
-            .WithName("DividendPercentage1Rule")
-            .WithMessage("AccountModificationInstructionV05: ModifiedCashSettlement/RedemptionPaymentInstrument/DividendPercentage is not allowed. (DividendPercentage1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DividendPercentage1Rule", "AccountModificationInstructionV05: ModifiedCashSettlement/RedemptionPaymentInstrument/DividendPercentage is not allowed. (DividendPercentage1Rule).", property, expected);
+            var r2 = 0;
+            foreach (var i1 in x?.ModifiedCashSettlement ?? [])
+            {
+                if (!(!(i1?.RedemptionPaymentInstrument?.DividendPercentage is not null)))
+                    Fail("ModifiedCashSettlement[" + r2 + "].RedemptionPaymentInstrument.DividendPercentage", "must not be present");
+                r2++;
+            }
+        });
 
         // ── DividendPercentage2Rule ── ModifiedSavingsInvestmentPlan[*].InvestmentPlan.ModifiedCashSettlement[*].RedemptionPaymentInstrument.DividendPercentage is absent
         // ModifiedSavingsInvestmentPlan/InvestmentPlan/ModifiedCashSettlement/RedemptionPaymentInstrument/DividendPercentage is not allowed.
-        RuleFor(x => x)
-            .Must(x => (x?.ModifiedSavingsInvestmentPlan ?? []).All(i1 => (i1?.InvestmentPlan?.ModifiedCashSettlement ?? []).All(i2 => !(i2?.RedemptionPaymentInstrument?.DividendPercentage is not null))))
-            .WithName("DividendPercentage2Rule")
-            .WithMessage("AccountModificationInstructionV05: ModifiedSavingsInvestmentPlan/InvestmentPlan/ModifiedCashSettlement/RedemptionPaymentInstrument/DividendPercentage is not allowed. (DividendPercentage2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DividendPercentage2Rule", "AccountModificationInstructionV05: ModifiedSavingsInvestmentPlan/InvestmentPlan/ModifiedCashSettlement/RedemptionPaymentInstrument/DividendPercentage is not allowed. (DividendPercentage2Rule).", property, expected);
+            var r2 = 0;
+            foreach (var i1 in x?.ModifiedSavingsInvestmentPlan ?? [])
+            {
+                var r3 = 0;
+                foreach (var i2 in i1?.InvestmentPlan?.ModifiedCashSettlement ?? [])
+                {
+                    if (!(!(i2?.RedemptionPaymentInstrument?.DividendPercentage is not null)))
+                        Fail("ModifiedSavingsInvestmentPlan[" + r2 + "].InvestmentPlan.ModifiedCashSettlement[" + r3 + "].RedemptionPaymentInstrument.DividendPercentage", "must not be present");
+                    r3++;
+                }
+                r2++;
+            }
+        });
 
         // ── DividendPercentage3Rule ── ModifiedWithdrawalInvestmentPlan[*].InvestmentPlan.ModifiedCashSettlement[*].RedemptionPaymentInstrument.DividendPercentage is absent
         // ModifiedWithdrawalInvestmentPlan/InvestmentPlan/ModifiedCashSettlement/RedemptionPaymentInstrument/DividendPercentage is not allowed.
-        RuleFor(x => x)
-            .Must(x => (x?.ModifiedWithdrawalInvestmentPlan ?? []).All(i1 => (i1?.InvestmentPlan?.ModifiedCashSettlement ?? []).All(i2 => !(i2?.RedemptionPaymentInstrument?.DividendPercentage is not null))))
-            .WithName("DividendPercentage3Rule")
-            .WithMessage("AccountModificationInstructionV05: ModifiedWithdrawalInvestmentPlan/InvestmentPlan/ModifiedCashSettlement/RedemptionPaymentInstrument/DividendPercentage is not allowed. (DividendPercentage3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DividendPercentage3Rule", "AccountModificationInstructionV05: ModifiedWithdrawalInvestmentPlan/InvestmentPlan/ModifiedCashSettlement/RedemptionPaymentInstrument/DividendPercentage is not allowed. (DividendPercentage3Rule).", property, expected);
+            var r2 = 0;
+            foreach (var i1 in x?.ModifiedWithdrawalInvestmentPlan ?? [])
+            {
+                var r3 = 0;
+                foreach (var i2 in i1?.InvestmentPlan?.ModifiedCashSettlement ?? [])
+                {
+                    if (!(!(i2?.RedemptionPaymentInstrument?.DividendPercentage is not null)))
+                        Fail("ModifiedWithdrawalInvestmentPlan[" + r2 + "].InvestmentPlan.ModifiedCashSettlement[" + r3 + "].RedemptionPaymentInstrument.DividendPercentage", "must not be present");
+                    r3++;
+                }
+                r2++;
+            }
+        });
 
         // ── DividendPercentage4Rule ── ModifiedCashSettlement[*].InterestPaymentInstrument.DividendPercentage is absent
         // ModifiedCashSettlement/InterestPaymentInstrument/DividendPercentage is not allowed.
-        RuleFor(x => x)
-            .Must(x => (x?.ModifiedCashSettlement ?? []).All(i1 => !(i1?.InterestPaymentInstrument?.DividendPercentage is not null)))
-            .WithName("DividendPercentage4Rule")
-            .WithMessage("AccountModificationInstructionV05: ModifiedCashSettlement/InterestPaymentInstrument/DividendPercentage is not allowed. (DividendPercentage4Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DividendPercentage4Rule", "AccountModificationInstructionV05: ModifiedCashSettlement/InterestPaymentInstrument/DividendPercentage is not allowed. (DividendPercentage4Rule).", property, expected);
+            var r2 = 0;
+            foreach (var i1 in x?.ModifiedCashSettlement ?? [])
+            {
+                if (!(!(i1?.InterestPaymentInstrument?.DividendPercentage is not null)))
+                    Fail("ModifiedCashSettlement[" + r2 + "].InterestPaymentInstrument.DividendPercentage", "must not be present");
+                r2++;
+            }
+        });
 
         // ── DividendPercentage5Rule ── ModifiedSavingsInvestmentPlan[*].InvestmentPlan.ModifiedCashSettlement[*].InterestPaymentInstrument.DividendPercentage is absent
         // ModifiedSavingsInvestmentPlan/InvestmentPlan/ModifiedCashSettlement/InterestPaymentInstrument/DividendPercentage is not allowed.
-        RuleFor(x => x)
-            .Must(x => (x?.ModifiedSavingsInvestmentPlan ?? []).All(i1 => (i1?.InvestmentPlan?.ModifiedCashSettlement ?? []).All(i2 => !(i2?.InterestPaymentInstrument?.DividendPercentage is not null))))
-            .WithName("DividendPercentage5Rule")
-            .WithMessage("AccountModificationInstructionV05: ModifiedSavingsInvestmentPlan/InvestmentPlan/ModifiedCashSettlement/InterestPaymentInstrument/DividendPercentage is not allowed. (DividendPercentage5Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DividendPercentage5Rule", "AccountModificationInstructionV05: ModifiedSavingsInvestmentPlan/InvestmentPlan/ModifiedCashSettlement/InterestPaymentInstrument/DividendPercentage is not allowed. (DividendPercentage5Rule).", property, expected);
+            var r2 = 0;
+            foreach (var i1 in x?.ModifiedSavingsInvestmentPlan ?? [])
+            {
+                var r3 = 0;
+                foreach (var i2 in i1?.InvestmentPlan?.ModifiedCashSettlement ?? [])
+                {
+                    if (!(!(i2?.InterestPaymentInstrument?.DividendPercentage is not null)))
+                        Fail("ModifiedSavingsInvestmentPlan[" + r2 + "].InvestmentPlan.ModifiedCashSettlement[" + r3 + "].InterestPaymentInstrument.DividendPercentage", "must not be present");
+                    r3++;
+                }
+                r2++;
+            }
+        });
 
         // ── DividendPercentage6Rule ── ModifiedWithdrawalInvestmentPlan[*].InvestmentPlan.ModifiedCashSettlement[*].InterestPaymentInstrument.DividendPercentage is absent
         // ModifiedWithdrawalInvestmentPlan/InvestmentPlan/ModifiedCashSettlement/InterestPaymentInstrument/DividendPercentage is not allowed.
-        RuleFor(x => x)
-            .Must(x => (x?.ModifiedWithdrawalInvestmentPlan ?? []).All(i1 => (i1?.InvestmentPlan?.ModifiedCashSettlement ?? []).All(i2 => !(i2?.InterestPaymentInstrument?.DividendPercentage is not null))))
-            .WithName("DividendPercentage6Rule")
-            .WithMessage("AccountModificationInstructionV05: ModifiedWithdrawalInvestmentPlan/InvestmentPlan/ModifiedCashSettlement/InterestPaymentInstrument/DividendPercentage is not allowed. (DividendPercentage6Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DividendPercentage6Rule", "AccountModificationInstructionV05: ModifiedWithdrawalInvestmentPlan/InvestmentPlan/ModifiedCashSettlement/InterestPaymentInstrument/DividendPercentage is not allowed. (DividendPercentage6Rule).", property, expected);
+            var r2 = 0;
+            foreach (var i1 in x?.ModifiedWithdrawalInvestmentPlan ?? [])
+            {
+                var r3 = 0;
+                foreach (var i2 in i1?.InvestmentPlan?.ModifiedCashSettlement ?? [])
+                {
+                    if (!(!(i2?.InterestPaymentInstrument?.DividendPercentage is not null)))
+                        Fail("ModifiedWithdrawalInvestmentPlan[" + r2 + "].InvestmentPlan.ModifiedCashSettlement[" + r3 + "].InterestPaymentInstrument.DividendPercentage", "must not be present");
+                    r3++;
+                }
+                r2++;
+            }
+        });
 
         // ── Unit1Rule ── if ModifiedSavingsInvestmentPlan[*] is present: ModifiedSavingsInvestmentPlan[*].InvestmentPlan.Quantity.Unit is absent
         // If ModifiedSavingsInvestmentPlan is present, then ModifiedSavingsInvestmentPlan/InvestmentPlan/Quantity/Unit is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(((x?.ModifiedSavingsInvestmentPlan ?? []).All(i2 => i2 is not null)) && ((x?.ModifiedSavingsInvestmentPlan?.Any() ?? false))) || ((x?.ModifiedSavingsInvestmentPlan ?? []).All(i1 => !((i1?.InvestmentPlan?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IUnit) is not null))))
-            .WithName("Unit1Rule")
-            .WithMessage("AccountModificationInstructionV05: If ModifiedSavingsInvestmentPlan is present, then ModifiedSavingsInvestmentPlan/InvestmentPlan/Quantity/Unit is not allowed. (Unit1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Unit1Rule", "AccountModificationInstructionV05: If ModifiedSavingsInvestmentPlan is present, then ModifiedSavingsInvestmentPlan/InvestmentPlan/Quantity/Unit is not allowed. (Unit1Rule).", property, expected);
+            if (((x?.ModifiedSavingsInvestmentPlan ?? []).All(i1 => i1 is not null)) && ((x?.ModifiedSavingsInvestmentPlan?.Any() ?? false)))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.ModifiedSavingsInvestmentPlan ?? [])
+                {
+                    if (!(!((i2?.InvestmentPlan?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IUnit) is not null)))
+                        Fail("ModifiedSavingsInvestmentPlan[" + r2 + "].InvestmentPlan.Quantity.Unit", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

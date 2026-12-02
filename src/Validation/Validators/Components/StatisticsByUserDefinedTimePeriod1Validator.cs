@@ -30,6 +30,7 @@ public partial class StatisticsByUserDefinedTimePeriod1Validator : AbstractValid
         RuleFor(x => x)
             .Must(x => (RuleOps.AllSame(new object?[] { x?.HighestPriceValue?.Amount?.Currency }.Concat(new object?[] { x?.LowestPriceValue?.Amount?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.HighestPriceValue?.Amount?.Currency }.Concat(new object?[] { x?.PriceChange?.Amount?.Currency }))))
             .WithName("StatisticsCurrency2Rule")
+            .WithErrorCode("StatisticsCurrency2Rule")
             .WithMessage("StatisticsByUserDefinedTimePeriod1: If present, Currency in HighestPriceValue, LowestPriceValue and PriceChange must be the same. (StatisticsCurrency2Rule).");
 
         AddHandWrittenRules();

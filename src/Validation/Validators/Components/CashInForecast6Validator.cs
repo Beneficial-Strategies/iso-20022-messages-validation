@@ -24,10 +24,16 @@ public partial class CashInForecast6Validator : AbstractValidator<ICashInForecas
 
         // ── AdditionalBalanceRule ── if AdditionalBalance is present: AdditionalBalance.TotalUnitsFromUnitOrders is present or AdditionalBalance.TotalUnitsFromCashOrders is present or AdditionalBalance.TotalCashFromUnitOrders is present or AdditionalBalance.TotalCashFromCashOrders is present
         // If AdditionalBalance is present, then at least one or more elements in the list (AdditionalBalance/TotalUnitsFromUnitOrders, AdditionalBalance/TotalUnitsFromCashOrders, AdditionalBalance/TotalCashFromUnitOrders, AdditionalBalance/TotalCashFromCashOrders) must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.AdditionalBalance is not null) || ((x?.AdditionalBalance?.TotalUnitsFromUnitOrders is not null) || (x?.AdditionalBalance?.TotalUnitsFromCashOrders is not null) || (x?.AdditionalBalance?.TotalCashFromUnitOrders is not null) || (x?.AdditionalBalance?.TotalCashFromCashOrders is not null)))
-            .WithName("AdditionalBalanceRule")
-            .WithMessage("CashInForecast6: If AdditionalBalance is present, then at least one or more elements in the list (AdditionalBalance/TotalUnitsFromUnitOrders, AdditionalBalance/TotalUnitsFromCashOrders, AdditionalBalance/TotalCashFromUnitOrders, AdditionalBalance/TotalCashFromCashOrders) must be present. (AdditionalBalanceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdditionalBalanceRule", "CashInForecast6: If AdditionalBalance is present, then at least one or more elements in the list (AdditionalBalance/TotalUnitsFromUnitOrders, AdditionalBalance/TotalUnitsFromCashOrders, AdditionalBalance/TotalCashFromUnitOrders, AdditionalBalance/TotalCashFromCashOrders) must be present. (AdditionalBalanceRule).", property, expected);
+            if (x?.AdditionalBalance is not null)
+            {
+                if (!((x?.AdditionalBalance?.TotalUnitsFromUnitOrders is not null) || (x?.AdditionalBalance?.TotalUnitsFromCashOrders is not null) || (x?.AdditionalBalance?.TotalCashFromUnitOrders is not null) || (x?.AdditionalBalance?.TotalCashFromCashOrders is not null)))
+                    Fail("AdditionalBalance.TotalUnitsFromUnitOrders", "one of these must hold: AdditionalBalance.TotalUnitsFromUnitOrders is present or AdditionalBalance.TotalUnitsFromCashOrders is present or AdditionalBalance.TotalCashFromUnitOrders is present or AdditionalBalance.TotalCashFromCashOrders is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

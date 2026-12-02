@@ -36,10 +36,16 @@ public partial class PriceValuation2Validator : AbstractValidator<IPriceValuatio
         // ── PriceDetailsRule ── if SuspendedIndicator equals false: PriceDetails is present
         // If SuspendedIndicator is "false" or "0" (No), then PriceDetails must be present. If SuspendedIndicator is "true" or "1" (Yes), then PriceDetails is optional.
         // (the rule is read from the prose (translations/PriceDetailsRule.8cbb73c3.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.SuspendedIndicator, "false")) || ((x?.PriceDetails?.Any() ?? false)))
-            .WithName("PriceDetailsRule")
-            .WithMessage("PriceValuation2: If SuspendedIndicator is \"false\" or \"0\" (No), then PriceDetails must be present. If SuspendedIndicator is \"true\" or \"1\" (Yes), then PriceDetails is optional. (PriceDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PriceDetailsRule", "PriceValuation2: If SuspendedIndicator is \"false\" or \"0\" (No), then PriceDetails must be present. If SuspendedIndicator is \"true\" or \"1\" (Yes), then PriceDetails is optional. (PriceDetailsRule).", property, expected);
+            if (RuleOps.IsText(x?.SuspendedIndicator, "false"))
+            {
+                if (!((x?.PriceDetails?.Any() ?? false)))
+                    Fail("PriceDetails", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

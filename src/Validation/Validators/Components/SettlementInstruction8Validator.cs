@@ -22,17 +22,31 @@ public partial class SettlementInstruction8Validator : AbstractValidator<ISettle
 
         // ── SettlementMethodAgentRule ── if SettlementMethod equals InstructingAgent or SettlementMethod equals InstructedAgent: ClearingSystem is absent
         // If SettlementMethod is equal to INDA or INGA, then ClearingSystem is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.SettlementMethod == SettlementMethod2Code.InstructingAgent) || (x?.SettlementMethod == SettlementMethod2Code.InstructedAgent)) || (!(x?.ClearingSystem is not null)))
-            .WithName("SettlementMethodAgentRule")
-            .WithMessage("SettlementInstruction8: If SettlementMethod is equal to INDA or INGA, then ClearingSystem is not allowed. (SettlementMethodAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementMethodAgentRule", "SettlementInstruction8: If SettlementMethod is equal to INDA or INGA, then ClearingSystem is not allowed. (SettlementMethodAgentRule).", property, expected);
+            if ((x?.SettlementMethod == SettlementMethod2Code.InstructingAgent) || (x?.SettlementMethod == SettlementMethod2Code.InstructedAgent))
+            {
+                if (!(!(x?.ClearingSystem is not null)))
+                    Fail("ClearingSystem", "must not be present");
+            }
+        });
 
         // ── SettlementMethodClearingRule ── if SettlementMethod equals ClearingSystem: SettlementAccount is absent and ClearingSystem is present
         // If SettlementMethod is equal to CLRG, then ClearingSystem must be present and SettlementAccount is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.SettlementMethod == SettlementMethod2Code.ClearingSystem) || ((!(x?.SettlementAccount is not null)) && (x?.ClearingSystem is not null)))
-            .WithName("SettlementMethodClearingRule")
-            .WithMessage("SettlementInstruction8: If SettlementMethod is equal to CLRG, then ClearingSystem must be present and SettlementAccount is not allowed. (SettlementMethodClearingRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementMethodClearingRule", "SettlementInstruction8: If SettlementMethod is equal to CLRG, then ClearingSystem must be present and SettlementAccount is not allowed. (SettlementMethodClearingRule).", property, expected);
+            if (x?.SettlementMethod == SettlementMethod2Code.ClearingSystem)
+            {
+                if (!(!(x?.SettlementAccount is not null)))
+                    Fail("SettlementAccount", "must not be present");
+                if (!(x?.ClearingSystem is not null))
+                    Fail("ClearingSystem", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

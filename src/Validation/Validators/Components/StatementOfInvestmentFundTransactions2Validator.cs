@@ -30,10 +30,23 @@ public partial class StatementOfInvestmentFundTransactions2Validator : AbstractV
         // ── TransactionOnAccountOrSubAccountDetailsRule ── if StatementGeneralDetails.ActivityIndicator equals true: TransactionOnAccount is present or SubAccountDetails is present; and if StatementGeneralDetails.ActivityIndicator equals false: TransactionOnAccount is absent and SubAccountDetails is absent
         // If StatementGeneralDetails/ActivityIndicator is "true" or "1" (Yes), then either TransactionOnAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is "false" or "0" (No), then TransactionOnAccount and SubAccountDetails are not allowed.
         // (the rule is read from the prose (translations/TransactionOnAccountOrSubAccountDetailsRule.a0e9714a.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")) || (((x?.TransactionOnAccount?.Any() ?? false)) || (x?.SubAccountDetails is not null))) && (!(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false")) || (((x?.TransactionOnAccount ?? []).All(i1 => !(i1 is not null))) && (!(x?.SubAccountDetails is not null)))))
-            .WithName("TransactionOnAccountOrSubAccountDetailsRule")
-            .WithMessage("StatementOfInvestmentFundTransactions2: If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either TransactionOnAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnAccount and SubAccountDetails are not allowed. (TransactionOnAccountOrSubAccountDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionOnAccountOrSubAccountDetailsRule", "StatementOfInvestmentFundTransactions2: If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either TransactionOnAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnAccount and SubAccountDetails are not allowed. (TransactionOnAccountOrSubAccountDetailsRule).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!(((x?.TransactionOnAccount?.Any() ?? false)) || (x?.SubAccountDetails is not null)))
+                    Fail("TransactionOnAccount", "one of these must hold: TransactionOnAccount is present or SubAccountDetails is present");
+            }
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.TransactionOnAccount ?? []).All(i1 => !(i1 is not null))))
+                    Fail("TransactionOnAccount", "must not be present");
+                if (!(!(x?.SubAccountDetails is not null)))
+                    Fail("SubAccountDetails", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

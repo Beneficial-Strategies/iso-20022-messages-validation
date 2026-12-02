@@ -21,7 +21,7 @@ public partial class AdditionalParameters18Validator : AbstractValidator<IAdditi
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "AdditionalParameters18: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "AdditionalParameters18: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         // PartialSettlementGuideline: a guideline of the specification, not a rule to check:

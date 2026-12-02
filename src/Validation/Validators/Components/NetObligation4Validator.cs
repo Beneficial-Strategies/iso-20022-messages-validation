@@ -40,10 +40,18 @@ public partial class NetObligation4Validator : AbstractValidator<INetObligation4
 
         // ── SplitIndicatorRule ── if SplitIndicator equals true: TotalNumberOfSplits is present and SplitObligationData[*] is present
         // If SplitIndicator is true, then TotalNumberOfSplits and SplitObligationData must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.SplitIndicator, "true")) || ((x?.TotalNumberOfSplits is not null) && (((x?.SplitObligationData ?? []).All(i1 => i1 is not null)) && ((x?.SplitObligationData?.Any() ?? false)))))
-            .WithName("SplitIndicatorRule")
-            .WithMessage("NetObligation4: If SplitIndicator is true, then TotalNumberOfSplits and SplitObligationData must be present. (SplitIndicatorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SplitIndicatorRule", "NetObligation4: If SplitIndicator is true, then TotalNumberOfSplits and SplitObligationData must be present. (SplitIndicatorRule).", property, expected);
+            if (RuleOps.IsText(x?.SplitIndicator, "true"))
+            {
+                if (!(x?.TotalNumberOfSplits is not null))
+                    Fail("TotalNumberOfSplits", "must be present");
+                if (!(((x?.SplitObligationData ?? []).All(i1 => i1 is not null)) && ((x?.SplitObligationData?.Any() ?? false))))
+                    Fail("SplitObligationData[*]", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

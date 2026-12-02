@@ -24,10 +24,16 @@ public partial class StructuredLongPostalAddress1Validator : AbstractValidator<I
         // ── StreetNameAndOrPostOfficeBoxRule ── if StreetName is absent: PostOfficeBox is present
         // If StreetName is not present, then PostOfficeBox is mandatory. If StreetName is present, then PostOfficeBox is optional.
         // (the rule is read from the prose (translations/StreetNameAndOrPostOfficeBoxRule.8bdcb025.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.StreetName is not null)) || (x?.PostOfficeBox is not null))
-            .WithName("StreetNameAndOrPostOfficeBoxRule")
-            .WithMessage("StructuredLongPostalAddress1: If StreetName is not present, then PostOfficeBox is mandatory. If StreetName is present, then PostOfficeBox is optional. (StreetNameAndOrPostOfficeBoxRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StreetNameAndOrPostOfficeBoxRule", "StructuredLongPostalAddress1: If StreetName is not present, then PostOfficeBox is mandatory. If StreetName is present, then PostOfficeBox is optional. (StreetNameAndOrPostOfficeBoxRule).", property, expected);
+            if (!(x?.StreetName is not null))
+            {
+                if (!(x?.PostOfficeBox is not null))
+                    Fail("PostOfficeBox", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -37,26 +37,65 @@ public partial class SubscriptionBulkExecution3Validator : AbstractValidator<ISu
         // ── BulkCashSettlementDetails4Rule ── if IndividualExecutionDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.
         // (the rule is read from the prose (translations/BulkCashSettlementDetails4Rule.8419dae1.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null)) || (!(x?.BulkCashSettlementDetails is not null)))
-            .WithName("BulkCashSettlementDetails4Rule")
-            .WithMessage("SubscriptionBulkExecution3: Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails4Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BulkCashSettlementDetails4Rule", "SubscriptionBulkExecution3: Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails4Rule).", property, expected);
+            if ((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
+            {
+                if (!(!(x?.BulkCashSettlementDetails is not null)))
+                    Fail("BulkCashSettlementDetails", "must not be present");
+            }
+        });
 
         // ── CashSettlementDateRule ── if CashSettlementDate is absent: IndividualExecutionDetails is present and IndividualExecutionDetails[*].CashSettlementDate is present; and if CashSettlementDate is present: IndividualExecutionDetails[*].CashSettlementDate is absent
         // Either CashSettlementDate is present or all occurrences of IndividualExecutionDetails/CashSettlementDate are present, but not both.
         // (the rule is read from the prose (translations/CashSettlementDateRule.5864d0d1.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.CashSettlementDate is not null)) || (((x?.IndividualExecutionDetails?.Any() ?? false)) && (((x?.IndividualExecutionDetails ?? []).All(i1 => i1?.CashSettlementDate is not null)) && ((x?.IndividualExecutionDetails ?? []).Any(i2 => i2?.CashSettlementDate is not null))))) && (!(x?.CashSettlementDate is not null) || ((x?.IndividualExecutionDetails ?? []).All(i3 => !(i3?.CashSettlementDate is not null)))))
-            .WithName("CashSettlementDateRule")
-            .WithMessage("SubscriptionBulkExecution3: Either CashSettlementDate is present or all occurrences of IndividualExecutionDetails/CashSettlementDate are present, but not both. (CashSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CashSettlementDateRule", "SubscriptionBulkExecution3: Either CashSettlementDate is present or all occurrences of IndividualExecutionDetails/CashSettlementDate are present, but not both. (CashSettlementDateRule).", property, expected);
+            if (!(x?.CashSettlementDate is not null))
+            {
+                if (!((x?.IndividualExecutionDetails?.Any() ?? false)))
+                    Fail("IndividualExecutionDetails", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.IndividualExecutionDetails ?? [])
+                {
+                    found1++;
+                    if (!(i1?.CashSettlementDate is not null))
+                        Fail("IndividualExecutionDetails[" + r2 + "].CashSettlementDate", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("IndividualExecutionDetails", "must have at least one occurrence with CashSettlementDate");
+            }
+            if (x?.CashSettlementDate is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.IndividualExecutionDetails ?? [])
+                {
+                    if (!(!(i2?.CashSettlementDate is not null)))
+                        Fail("IndividualExecutionDetails[" + r4 + "].CashSettlementDate", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // ── RequestedSettlementCurrencyRule ── if RequestedSettlementCurrency is present: RequestedSettlementCurrency is one value in all items (with /IndividualExecutionDetails[*]/SettlementAmount/@Currency)
         // If RequestedSettlementCurrency is present, it must be the same Currency as in all occurrences of IndividualExecutionDetails/SettlementAmount.
         // (the rule is read from the prose (translations/RequestedSettlementCurrencyRule.cdc045a5.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.RequestedSettlementCurrency is not null) || (RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat((x?.IndividualExecutionDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency)))))
-            .WithName("RequestedSettlementCurrencyRule")
-            .WithMessage("SubscriptionBulkExecution3: If RequestedSettlementCurrency is present, it must be the same Currency as in all occurrences of IndividualExecutionDetails/SettlementAmount. (RequestedSettlementCurrencyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestedSettlementCurrencyRule", "SubscriptionBulkExecution3: If RequestedSettlementCurrency is present, it must be the same Currency as in all occurrences of IndividualExecutionDetails/SettlementAmount. (RequestedSettlementCurrencyRule).", property, expected);
+            if (x?.RequestedSettlementCurrency is not null)
+            {
+                if (!(RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat((x?.IndividualExecutionDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency)))))
+                    Fail("RequestedSettlementCurrency", "RequestedSettlementCurrency is one value in all items (with /IndividualExecutionDetails[*]/SettlementAmount/@Currency)");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -29,10 +29,16 @@ public partial class DeliveringPartiesAndAccount1Validator : AbstractValidator<I
         // ── DeliverersCustodianDetailsRule ── if DeliverersIntermediaryDetails is present: DeliverersCustodianDetails is present
         // If DeliverersIntermediaryDetails is present, then one occurrence of DeliverersCustodianDetails must be present.
         // (the rule is read from the prose (translations/DeliverersCustodianDetailsRule.25673ee2.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.DeliverersIntermediaryDetails is not null) || (x?.DeliverersCustodianDetails is not null))
-            .WithName("DeliverersCustodianDetailsRule")
-            .WithMessage("DeliveringPartiesAndAccount1: If DeliverersIntermediaryDetails is present, then one occurrence of DeliverersCustodianDetails must be present. (DeliverersCustodianDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliverersCustodianDetailsRule", "DeliveringPartiesAndAccount1: If DeliverersIntermediaryDetails is present, then one occurrence of DeliverersCustodianDetails must be present. (DeliverersCustodianDetailsRule).", property, expected);
+            if (x?.DeliverersIntermediaryDetails is not null)
+            {
+                if (!(x?.DeliverersCustodianDetails is not null))
+                    Fail("DeliverersCustodianDetails", "must be present");
+            }
+        });
 
         // SettlementPlaceRule: a known issue (docs/KnownRuleChallenges.md), not checked: The text names PlaceOfSettlementDetails/AccountIdentification, which the type does not have (PlaceOfSettlementDetails is a party identification without AccountIdentification): a defect of the specification; no reading is guessed.
         //   PlaceOfSettlementDetails/AccountIdentification is not allowed.

@@ -24,10 +24,13 @@ public partial class CancelledStatusReason16Validator : AbstractValidator<ICance
         // ── CancelledElementRule ── Reason is present or AdditionalInformation is present
         // Either Reason or AdditionalInformation must be present. Both may be present.
         // (the rule is read from the prose (translations/CancelledElementRule.3ffab4c0.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Reason is not null) || (x?.AdditionalInformation is not null))
-            .WithName("CancelledElementRule")
-            .WithMessage("CancelledStatusReason16: Either Reason or AdditionalInformation must be present. Both may be present. (CancelledElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CancelledElementRule", "CancelledStatusReason16: Either Reason or AdditionalInformation must be present. Both may be present. (CancelledElementRule).", property, expected);
+            if (!((x?.Reason is not null) || (x?.AdditionalInformation is not null)))
+                Fail("Reason", "one of these must hold: Reason is present or AdditionalInformation is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -36,18 +36,52 @@ public partial class AccountParties9Validator : AbstractValidator<IAccountPartie
         // ── BeneficiaryRule ── if PrincipalAccountParty.CustodianForMinor is present: Beneficiary is present
         // If PrincipalAccountParty/CustodianForMinor is present, then at least one occurrence of Beneficiary must be present.
         // (the rule is read from the prose (translations/BeneficiaryRule.5d099fc2.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.PrincipalAccountParty as BeneficialStrategies.Iso20022.Choices.AccountParties4Choice.ICustodianForMinor) is not null) || ((x?.Beneficiary?.Any() ?? false)))
-            .WithName("BeneficiaryRule")
-            .WithMessage("AccountParties9: If PrincipalAccountParty/CustodianForMinor is present, then at least one occurrence of Beneficiary must be present. (BeneficiaryRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BeneficiaryRule", "AccountParties9: If PrincipalAccountParty/CustodianForMinor is present, then at least one occurrence of Beneficiary must be present. (BeneficiaryRule).", property, expected);
+            if ((x?.PrincipalAccountParty as BeneficialStrategies.Iso20022.Choices.AccountParties4Choice.ICustodianForMinor) is not null)
+            {
+                if (!((x?.Beneficiary?.Any() ?? false)))
+                    Fail("Beneficiary", "must be present");
+            }
+        });
 
         // ── RegistrationAddressIndicator2Rule ── if SecondaryOwner is present: SecondaryOwner[*].Party.Organisation.PostalAddress[*].RegistrationAddressIndicator equals false and SecondaryOwner[*].Party.IndividualPerson.PostalAddress[*].RegistrationAddressIndicator equals false
         // If SecondaryOwner is present, then all occurrences of SecondaryOwner/Party/Organisation/PostalAddress/RegistrationAddressIndicator must be "false" or "0" (No), or, all occurrences of SecondaryOwner/Party/IndividualPerson/PostalAddress/RegistrationAddressIndicator must be "false" or "0" (No).
         // (the rule is read from the prose (translations/RegistrationAddressIndicator2Rule.9b2aa881.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.SecondaryOwner?.Any() ?? false)) || (((x?.SecondaryOwner ?? []).All(i1 => ((i1?.Party as BeneficialStrategies.Iso20022.Choices.Party16Choice.IOrganisation)?.PostalAddress ?? []).All(i2 => RuleOps.IsText(i2?.RegistrationAddressIndicator, "false")))) && ((x?.SecondaryOwner ?? []).All(i3 => ((i3?.Party as BeneficialStrategies.Iso20022.Choices.Party16Choice.IIndividualPerson)?.PostalAddress ?? []).All(i4 => RuleOps.IsText(i4?.RegistrationAddressIndicator, "false"))))))
-            .WithName("RegistrationAddressIndicator2Rule")
-            .WithMessage("AccountParties9: If SecondaryOwner is present, then all occurrences of SecondaryOwner/Party/Organisation/PostalAddress/RegistrationAddressIndicator must be \"false\" or \"0\" (No), or, all occurrences of SecondaryOwner/Party/IndividualPerson/PostalAddress/RegistrationAddressIndicator must be \"false\" or \"0\" (No). (RegistrationAddressIndicator2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RegistrationAddressIndicator2Rule", "AccountParties9: If SecondaryOwner is present, then all occurrences of SecondaryOwner/Party/Organisation/PostalAddress/RegistrationAddressIndicator must be \"false\" or \"0\" (No), or, all occurrences of SecondaryOwner/Party/IndividualPerson/PostalAddress/RegistrationAddressIndicator must be \"false\" or \"0\" (No). (RegistrationAddressIndicator2Rule).", property, expected);
+            if ((x?.SecondaryOwner?.Any() ?? false))
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.SecondaryOwner ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i2 in (i1?.Party as BeneficialStrategies.Iso20022.Choices.Party16Choice.IOrganisation)?.PostalAddress ?? [])
+                    {
+                        if (!(RuleOps.IsText(i2?.RegistrationAddressIndicator, "false")))
+                            Fail("SecondaryOwner[" + r2 + "].Party.Organisation.PostalAddress[" + r3 + "].RegistrationAddressIndicator", "must equal false");
+                        r3++;
+                    }
+                    r2++;
+                }
+                var r5 = 0;
+                foreach (var i3 in x?.SecondaryOwner ?? [])
+                {
+                    var r6 = 0;
+                    foreach (var i4 in (i3?.Party as BeneficialStrategies.Iso20022.Choices.Party16Choice.IIndividualPerson)?.PostalAddress ?? [])
+                    {
+                        if (!(RuleOps.IsText(i4?.RegistrationAddressIndicator, "false")))
+                            Fail("SecondaryOwner[" + r5 + "].Party.IndividualPerson.PostalAddress[" + r6 + "].RegistrationAddressIndicator", "must equal false");
+                        r6++;
+                    }
+                    r5++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

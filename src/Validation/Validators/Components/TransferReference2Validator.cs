@@ -17,10 +17,13 @@ public partial class TransferReference2Validator : AbstractValidator<ITransferRe
         // ── ReferenceRule ── TransferReference is present or TransferConfirmationReference is present
         // At least TransferReference or TransferConfirmationReference must be present.
         // (the rule is read from the prose (translations/ReferenceRule.d73a64c4.json))
-        RuleFor(x => x)
-            .Must(x => (x?.TransferReference is not null) || (x?.TransferConfirmationReference is not null))
-            .WithName("ReferenceRule")
-            .WithMessage("TransferReference2: At least TransferReference or TransferConfirmationReference must be present. (ReferenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReferenceRule", "TransferReference2: At least TransferReference or TransferConfirmationReference must be present. (ReferenceRule).", property, expected);
+            if (!((x?.TransferReference is not null) || (x?.TransferConfirmationReference is not null)))
+                Fail("TransferReference", "one of these must hold: TransferReference is present or TransferConfirmationReference is present");
+        });
 
         AddHandWrittenRules();
     }

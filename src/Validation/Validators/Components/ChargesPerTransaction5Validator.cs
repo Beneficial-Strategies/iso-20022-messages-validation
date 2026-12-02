@@ -27,17 +27,43 @@ public partial class ChargesPerTransaction5Validator : AbstractValidator<ICharge
 
         // ── ChargesAccountTransactionOrRecord2Rule ── if Record[*].ChargesAccount is present or Record[*].ChargesAccountOwner is present: ChargesAccount is absent and ChargesAccountOwner is absent
         // When Record/ChargesAccount is present or Record/ChargesAccountOwner is present then ChargesAccount must be absent and ChargesAccountOwner must be absent.
-        RuleFor(x => x)
-            .Must(x => !((((x?.Record ?? []).All(i1 => i1?.ChargesAccount is not null)) && ((x?.Record ?? []).Any(i2 => i2?.ChargesAccount is not null))) || (((x?.Record ?? []).All(i3 => i3?.ChargesAccountOwner is not null)) && ((x?.Record ?? []).Any(i4 => i4?.ChargesAccountOwner is not null)))) || ((!(x?.ChargesAccount is not null)) && (!(x?.ChargesAccountOwner is not null))))
-            .WithName("ChargesAccountTransactionOrRecord2Rule")
-            .WithMessage("ChargesPerTransaction5: When Record/ChargesAccount is present or Record/ChargesAccountOwner is present then ChargesAccount must be absent and ChargesAccountOwner must be absent. (ChargesAccountTransactionOrRecord2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAccountTransactionOrRecord2Rule", "ChargesPerTransaction5: When Record/ChargesAccount is present or Record/ChargesAccountOwner is present then ChargesAccount must be absent and ChargesAccountOwner must be absent. (ChargesAccountTransactionOrRecord2Rule).", property, expected);
+            if ((((x?.Record ?? []).All(i1 => i1?.ChargesAccount is not null)) && ((x?.Record ?? []).Any(i2 => i2?.ChargesAccount is not null))) || (((x?.Record ?? []).All(i3 => i3?.ChargesAccountOwner is not null)) && ((x?.Record ?? []).Any(i4 => i4?.ChargesAccountOwner is not null))))
+            {
+                if (!(!(x?.ChargesAccount is not null)))
+                    Fail("ChargesAccount", "must not be present");
+                if (!(!(x?.ChargesAccountOwner is not null)))
+                    Fail("ChargesAccountOwner", "must not be present");
+            }
+        });
 
         // ── ChargesAccountTransactionOrRecord1Rule ── if ChargesAccount is present or ChargesAccountOwner is present: Record[*].ChargesAccount is absent and Record[*].ChargesAccountOwner is absent
         // When ChargesAccount is present or ChargesAccountOwner is present then Record/ChargesAccount must be absent and Record/ChargesAccountOwner must be absent.
-        RuleFor(x => x)
-            .Must(x => !((x?.ChargesAccount is not null) || (x?.ChargesAccountOwner is not null)) || (((x?.Record ?? []).All(i1 => !(i1?.ChargesAccount is not null))) && ((x?.Record ?? []).All(i2 => !(i2?.ChargesAccountOwner is not null)))))
-            .WithName("ChargesAccountTransactionOrRecord1Rule")
-            .WithMessage("ChargesPerTransaction5: When ChargesAccount is present or ChargesAccountOwner is present then Record/ChargesAccount must be absent and Record/ChargesAccountOwner must be absent. (ChargesAccountTransactionOrRecord1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAccountTransactionOrRecord1Rule", "ChargesPerTransaction5: When ChargesAccount is present or ChargesAccountOwner is present then Record/ChargesAccount must be absent and Record/ChargesAccountOwner must be absent. (ChargesAccountTransactionOrRecord1Rule).", property, expected);
+            if ((x?.ChargesAccount is not null) || (x?.ChargesAccountOwner is not null))
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.Record ?? [])
+                {
+                    if (!(!(i1?.ChargesAccount is not null)))
+                        Fail("Record[" + r2 + "].ChargesAccount", "must not be present");
+                    r2++;
+                }
+                var r4 = 0;
+                foreach (var i2 in x?.Record ?? [])
+                {
+                    if (!(!(i2?.ChargesAccountOwner is not null)))
+                        Fail("Record[" + r4 + "].ChargesAccountOwner", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

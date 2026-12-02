@@ -25,10 +25,13 @@ public partial class SyndicatedLoan2Validator : AbstractValidator<ISyndicatedLoa
 
         // ── AmountOrShareRule ── Share is present or Amount is present
         // Amount must be present or Share must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Share is not null) || (x?.Amount is not null))
-            .WithName("AmountOrShareRule")
-            .WithMessage("SyndicatedLoan2: Amount must be present or Share must be present. (AmountOrShareRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AmountOrShareRule", "SyndicatedLoan2: Amount must be present or Share must be present. (AmountOrShareRule).", property, expected);
+            if (!((x?.Share is not null) || (x?.Amount is not null)))
+                Fail("Share", "one of these must hold: Share is present or Amount is present");
+        });
 
         AddHandWrittenRules();
     }

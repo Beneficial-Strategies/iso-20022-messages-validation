@@ -23,10 +23,13 @@ public partial class EnergySpecificAttribute9Validator : AbstractValidator<IEner
 
         // ── OneElementPresentRule ── DeliveryPointOrZone[*] is present or InterConnectionPoint is present or LoadType is present or DeliveryAttribute[*] is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (((x?.DeliveryPointOrZone ?? []).All(i1 => i1 is not null)) && ((x?.DeliveryPointOrZone?.Any() ?? false))) || (x?.InterConnectionPoint is not null) || (x?.LoadType is not null) || (((x?.DeliveryAttribute ?? []).All(i2 => i2 is not null)) && ((x?.DeliveryAttribute?.Any() ?? false))))
-            .WithName("OneElementPresentRule")
-            .WithMessage("EnergySpecificAttribute9: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "EnergySpecificAttribute9: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((((x?.DeliveryPointOrZone ?? []).All(i1 => i1 is not null)) && ((x?.DeliveryPointOrZone?.Any() ?? false))) || (x?.InterConnectionPoint is not null) || (x?.LoadType is not null) || (((x?.DeliveryAttribute ?? []).All(i2 => i2 is not null)) && ((x?.DeliveryAttribute?.Any() ?? false)))))
+                Fail("DeliveryPointOrZone[*]", "one of these must hold: DeliveryPointOrZone[*] is present or InterConnectionPoint is present or LoadType is present or DeliveryAttribute[*] is present");
+        });
 
         AddHandWrittenRules();
     }

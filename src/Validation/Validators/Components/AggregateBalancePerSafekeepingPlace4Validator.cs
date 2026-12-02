@@ -38,10 +38,21 @@ public partial class AggregateBalancePerSafekeepingPlace4Validator : AbstractVal
         // ── AccruedInterestAmountSignRule ── if AccruedInterestAmount is present: AccruedInterestAmountSign is present; and if AccruedInterestAmount is absent: AccruedInterestAmountSign is absent
         // If AccruedInterestAmount is present, then AccruedInterestAmountSign must be present. If AccruedInterestAmount is not present, then AccruedInterestAmountSign may not be present.
         // (the rule is read from the prose (translations/AccruedInterestAmountSignRule.1e950da1.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.AccruedInterestAmount is not null) || (x?.AccruedInterestAmountSign is not null)) && (!(!(x?.AccruedInterestAmount is not null)) || (!(x?.AccruedInterestAmountSign is not null))))
-            .WithName("AccruedInterestAmountSignRule")
-            .WithMessage("AggregateBalancePerSafekeepingPlace4: If AccruedInterestAmount is present, then AccruedInterestAmountSign must be present. If AccruedInterestAmount is not present, then AccruedInterestAmountSign may not be present. (AccruedInterestAmountSignRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccruedInterestAmountSignRule", "AggregateBalancePerSafekeepingPlace4: If AccruedInterestAmount is present, then AccruedInterestAmountSign must be present. If AccruedInterestAmount is not present, then AccruedInterestAmountSign may not be present. (AccruedInterestAmountSignRule).", property, expected);
+            if (x?.AccruedInterestAmount is not null)
+            {
+                if (!(x?.AccruedInterestAmountSign is not null))
+                    Fail("AccruedInterestAmountSign", "must be present");
+            }
+            if (!(x?.AccruedInterestAmount is not null))
+            {
+                if (!(!(x?.AccruedInterestAmountSign is not null)))
+                    Fail("AccruedInterestAmountSign", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

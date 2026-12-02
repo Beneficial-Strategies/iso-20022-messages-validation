@@ -170,10 +170,22 @@ class Unsupported(Exception):
 
 # Misspellings in the specification's own expressions (the member of the model is spelled correctly). Each is a mistake of the
 # data, not a different element; the list is the whole of what the data has, found by generating every expression.
+NAME_FIELDS = True  # a generated rule names the field of each test that fails (issue 100); False writes the plain Must
 SPEC_TYPOS = {
     "ReversedInterbankSttlementAmount": "ReversedInterbankSettlementAmount",
     "ReturnedInterbankSttlementAmount": "ReturnedInterbankSettlementAmount",
 }
+
+
+def property_of(path):
+    """a path of a rule (/Debtor/Name, /Items[*]/Amount, /Items[1]/Amount) as FluentValidation names the property: Debtor.Name, Items[*].Amount, Items[0].Amount
+    (the specification counts from 1)"""
+    out = []
+    for name, idx in segs(path):
+        if name.startswith("@"):
+            raise Unsupported(f"attribute {name}")
+        out.append(name + ("" if idx is None else "[*]" if idx == "*" else f"[{int(idx) - 1}]"))
+    return ".".join(out)
 
 
 def segs(path):
@@ -757,6 +769,156 @@ def emit_type(g, e, report):
                 out.append(f"{pre if kind != 'SimpleRule' else ''}{g.english(must)}")
         return "; and ".join(out)
 
+    def expected_of(typ, l, r_):
+        """what a test expects of its field, in words that name no value of the message"""
+        if typ == "Presence":
+            return "must be present"
+        if typ == "Absence":
+            return "must not be present"
+        m_agg = re.match(r"^(sum of|number (?:of )?occurrences (?:of )?) ?(/?[\w/\[\]\*@]+)$", r_ or "", re.I)
+        if typ in ("EqualToValue", "DifferentFromValue") and m_agg:
+            what = "the sum of " if m_agg.group(1).lower().startswith("sum") else "the number of occurrences of "
+            return ("must equal " if typ == "EqualToValue" else "must not equal ") + what + property_of(m_agg.group(2))
+        if typ == "EqualToValue" and not re.match(r"^(sum of|number)", r_ or "", re.I):
+            return f'must equal {r_}'
+        if typ == "DifferentFromValue" and not re.match(r"^(sum of|number)", r_ or "", re.I):
+            return f'must not equal {r_}'
+        if typ == "EqualToNode":
+            return f"must equal {property_of(r_)}"
+        if typ == "DifferentFromNode":
+            return f"must differ from {property_of(r_)}"
+        if typ in ("WithInList", "NotWithInList"):
+            return ("must be one of " if typ == "WithInList" else "must not be one of ") + r_
+        return g.english(("AND", [(typ, l, r_)]))
+
+    ROWWISE = ("Presence", "Absence", "EqualToValue", "DifferentFromValue", "WithInList", "NotWithInList")
+
+    def row_loops(body, counter, v, vt, t, l, r_, what, prefix, pad):
+        """Writes (to body) one loop for each collection of the path, so that a failing test is named by its rows: Underlying[0].TransactionInformation[2].Case.
+        Returns False, writing nothing, when the path is not a chain of single elements and collections marked [*] with something after the last [*]."""
+        ss = segs(l)
+        last = max(i for i, (_n, ix) in enumerate(ss) if ix == "*")
+        if last + 1 >= len(ss):
+            return False
+        cur, ctype = v, vt
+        for n_, ix in ss:
+            ct, _, coll = g.member(cur, ctype, n_)
+            if (ix == "*") != bool(coll):
+                return False
+            cur, ctype = g.access(cur, ctype, n_, ct), ct
+        rest_path = "/" + "/".join(n_ + ("" if ix is None else "[*]" if ix == "*" else f"[{ix}]") for n_, ix in ss[last + 1:])
+        counter[0] += 1
+        found = f"found{counter[0]}"
+        if t == "Presence":
+            body.append(f"{pad}var {found} = 0;")  # the rows are counted to tell "no row has it" from "there is no row"
+        cur, ctype, indent, rvs, parts, lit = v, vt, pad, [], [], ""
+        for n_, ix in ss[:last + 1]:
+            ct, _, _c = g.member(cur, ctype, n_)
+            acc = g.access(cur, ctype, n_, ct)
+            if ix == "*":
+                counter[0] += 1
+                rv, item = f"r{counter[0]}", g.var()
+                body.append(f"{indent}var {rv} = 0;")
+                body.append(f"{indent}foreach (var {item} in {acc} ?? [])")
+                body.append(f"{indent}{{")
+                indent += "    "
+                parts += [f'"{lit}{n_}["', rv]
+                lit = "]."
+                rvs.append(rv)
+                cur, ctype = item, ct
+            else:
+                lit += n_ + "."
+                cur, ctype = acc, ct
+        test = g.boolean(cur, ctype, t, rest_path, r_)
+        label = " + ".join(parts) + f' + "{lit}{property_of(rest_path)}"'
+        if t == "Presence":
+            body.append(f"{indent}{found}++;")
+        body.append(f"{indent}if (!({test}))")
+        body.append(f'{indent}    Fail({prefix}{label}, "{cs_str(what)}");')
+        for rv in reversed(rvs):
+            indent = indent[:-4]
+            body.append(f"{indent}    {rv}++;")
+            body.append(f"{indent}}}")
+        if t == "Presence":
+            body.append(f"{pad}if ({found} == 0)")
+            body.append(f'{pad}    Fail({prefix}"{property_of("/" + "/".join(n_ for n_, _ix in ss[:last + 1]))}", "must have at least one occurrence with {cs_str(property_of(rest_path))}");')
+        return True
+
+    def named_rule(rules, cname, prose):
+        """The rule as C# that names the field of each test that fails (as FluentValidation names a property; a row of a collection by its index), or
+        None when a part of it is not one this can name (the rule is then the plain Must). The tests of the consequence are made one at a time: a failing
+        one is a failure with its property and what it expects. A test about each item of a collection names the failing rows. The text never carries
+        a value of the message."""
+        g.uid = 0
+        body = []
+        counter = [0]
+
+        def tests(v, vt, sec, prefix, indent):
+            conn, brs = sec
+            pad = " " * indent
+            if conn == "OR" and len(brs) > 1:
+                test = g.section(v, vt, sec)
+                body.append(f"{pad}if (!({test}))")
+                body.append(f'{pad}    Fail({prefix}"{property_of(brs[0][1])}", "one of these must hold: {cs_str(g.english(sec))}");')
+                return
+            for br in brs:
+                t, l, r_ = br
+                path = re.sub(r"^substring\((.+?),\s*\d+,\s*\d+\)$", r"\1", l)
+                what = expected_of(t, l, r_)
+                if t in ROWWISE and "[*]" in path and path == l and row_loops(body, counter, v, vt, t, l, r_, what, prefix, pad):
+                    continue
+                prop = property_of(path)
+                test = g.section(v, vt, ("AND", [br]))
+                body.append(f"{pad}if (!({test}))")
+                body.append(f'{pad}    Fail({prefix}"{prop}", "{cs_str(what)}");')
+
+        for k, r in enumerate(rules):
+            kind, must, cond = r[:3]
+            each, each_cond = (r[3], r[4]) if len(r) > 3 else (None, None)
+            if g.vacuous_ok and cond is not None:
+                try:
+                    g.section("x", itype, cond)
+                except Unsupported as u:
+                    if "has no member" in str(u):
+                        continue
+                    raise
+            depth = 2
+            if cond is not None and kind != "SimpleRule":
+                body.append(f"    if ({g.section('x', itype, cond)})")
+                body.append("    {")
+                depth = 2
+            else:
+                depth = 1
+            if each:
+                (name_, idx_), = segs(each)
+                ct, _, is_coll = g.member("x", itype, name_)
+                if not is_coll:
+                    raise Unsupported(f"{name_} is not a collection of this type")
+                v = g.var()
+                row = f"row{k}"
+                pad = " " * (depth * 4)
+                body.append(f"{pad}var {row} = 0;")
+                body.append(f"{pad}foreach (var {v} in x?.{name_} ?? [])")
+                body.append(f"{pad}{{")
+                body.append(f'{pad}    var {row}Name = "{name_}[" + {row}++ + "].";')
+                if each_cond is not None:
+                    body.append(f"{pad}    if ({g.section(v, ct, each_cond)})")
+                    body.append(f"{pad}    {{")
+                    tests(v, ct, must, f"{row}Name + ", depth * 4 + 8)
+                    body.append(f"{pad}    }}")
+                else:
+                    tests(v, ct, must, f"{row}Name + ", depth * 4 + 4)
+                body.append(f"{pad}}}")
+            else:
+                tests("x", itype, must, "", depth * 4)
+            if cond is not None and kind != "SimpleRule":
+                body.append("    }")
+        if not body:
+            return None
+        out = ["RuleFor(x => x).Custom((x, ctx) =>", "{", "    void Fail(string property, string expected) =>",
+               f'        ctx.Report("{cname}", "{name}: {cs_str(prose)} ({cname}).", property, expected);']
+        return out + body + ["});"]
+
     for c in consts:
         cname = c["name"]
         prose = c["text"]
@@ -806,7 +968,7 @@ def emit_type(g, e, report):
             if state:
                 rule_lines.append(f"    if (!ctx.Iso().{state}()) return;")
             rule_lines.append(f"    foreach (var finding in CoexistenceChecks.{tr['check']}(x{args}))")
-            rule_lines.append(f'        ctx.AddFailure(new ValidationFailure(finding.Property, "{name}: {cs_str(prose)} ({cname}). " + finding.Property + ": " + finding.Detail + ".") {{ ErrorCode = "{cname}" }});')
+            rule_lines.append(f'        ctx.Report("{cname}", "{name}: {cs_str(prose)} ({cname}).", finding.Property, finding.Detail);')
             rule_lines.append("});")
             rule_lines.append("")
             continue
@@ -871,7 +1033,7 @@ def emit_type(g, e, report):
             rule_lines.append("RuleFor(x => x).Custom((x, ctx) =>")
             rule_lines.append("{")
             rule_lines.append(f"    foreach (var extra in RuleOps.Surplus({many}))")
-            rule_lines.append(f'        ctx.AddFailure(new ValidationFailure(extra.Property, "{name}: {cs_str(prose)} ({cname}). " + extra.Property + ": more than one occurrence; the first is " + extra.First + ".") {{ ErrorCode = "{cname}" }});')
+            rule_lines.append(f'        ctx.Report("{cname}", "{name}: {cs_str(prose)} ({cname}).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));')
             rule_lines.append("});")
             rule_lines.append("")
             continue
@@ -888,7 +1050,7 @@ def emit_type(g, e, report):
                 rule_lines.append("RuleFor(x => x).Custom((x, ctx) =>")
                 rule_lines.append("{")
                 rule_lines.append(f"    foreach (var sum in RuleOps.SumOver({sum_rows}, {int(right)}))")
-                rule_lines.append(f'        ctx.AddFailure(new ValidationFailure("{coll}", "{name}: {cs_str(prose)} ({cname}). {coll}: the sum of {member} over its " + sum.Rows + " occurrences is " + sum.Total.ToString(System.Globalization.CultureInfo.InvariantCulture) + ", more than {int(right)}.") {{ ErrorCode = "{cname}" }});')
+                rule_lines.append(f'        ctx.Report("{cname}", "{name}: {cs_str(prose)} ({cname}).", "{coll}", "the sum of {member} over its " + sum.Rows + " occurrences is " + sum.Total.ToString(System.Globalization.CultureInfo.InvariantCulture) + ", more than {int(right)}");')
                 rule_lines.append("});")
                 rule_lines.append("")
                 continue
@@ -907,7 +1069,7 @@ def emit_type(g, e, report):
             rule_lines.append("RuleFor(x => x).Custom((x, ctx) =>")
             rule_lines.append("{")
             rule_lines.append(f"    foreach (var repeat in RuleOps.Repeated({rows}))")
-            rule_lines.append(f'        ctx.AddFailure(new ValidationFailure(repeat.Property, "{name}: {cs_str(prose)} ({cname}). " + repeat.Property + ": the same value as " + repeat.Of + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")") + ".") {{ ErrorCode = "{cname}" }});')
+            rule_lines.append(f'        ctx.Report("{cname}", "{name}: {cs_str(prose)} ({cname}).", repeat.Property, "the same value as " + ctx.Path(repeat.Of) + (repeat.Code is null ? string.Empty : " (" + repeat.Code + ")"));')
             rule_lines.append("});")
             rule_lines.append("")
             continue
@@ -915,9 +1077,18 @@ def emit_type(g, e, report):
         rule_lines.append(f"// {prose}")
         if not source.startswith("the spec"):
             rule_lines.append(f"// (the rule is {source})")
+        try:
+            named = named_rule(rules, cname, prose) if NAME_FIELDS else None
+        except Unsupported:
+            named = None
+        if named:
+            rule_lines.extend(named)
+            rule_lines.append("")
+            continue
         rule_lines.append("RuleFor(x => x)")
         rule_lines.append(f"    .Must(x => {expr})")
         rule_lines.append(f'    .WithName("{cname}")')
+        rule_lines.append(f'    .WithErrorCode("{cname}")')
         rule_lines.append(f'    .WithMessage("{name}: {cs_str(prose)} ({cname}).");')
         rule_lines.append("")
 
@@ -1058,6 +1229,19 @@ namespace Gen;
 
 internal static class RuleOps
 {
+    /// <summary>
+    /// The path of a property of the object being validated, whole: a validator of a component runs below the property of its parent
+    /// (<c>ChargesAccount</c>) and below the item of a collection (<c>Record[0]</c>), and FluentValidation does not add that to a failure that a rule adds itself.
+    /// </summary>
+    internal static string Path<T>(this ValidationContext<T> ctx, string property) => ctx.PropertyChain.BuildPropertyPath(property);
+
+    /// <summary>A failure of a rule at a property: <paramref name="rule"/> (the text of the rule and its name), the whole path of the property, and what is wrong there. The rule is the error code.</summary>
+    internal static void Report<T>(this ValidationContext<T> ctx, string code, string rule, string property, string detail)
+    {
+        var path = ctx.Path(property);
+        ctx.AddFailure(new FluentValidation.Results.ValidationFailure(path, rule + " " + path + ": " + detail + ".") { ErrorCode = code });
+    }
+
     /// <summary>The value as a number: an amount (its Amount), numeric text, or a number.</summary>
     internal static decimal? Number(object? v) => v switch
     {

@@ -28,10 +28,16 @@ public partial class TradeQueryCriteria13Validator : AbstractValidator<ITradeQue
 
         // ── TimeCriteriaReportingDateTimeRule ── if TradeLifeCycleHistory equals false: TimeCriteria.ReportingDateTime is absent
         // If TradeLifeCycleHistory equals false, then TimeCriteria/ReportingDateTime must be absent.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.TradeLifeCycleHistory, "false")) || (!(x?.TimeCriteria?.ReportingDateTime is not null)))
-            .WithName("TimeCriteriaReportingDateTimeRule")
-            .WithMessage("TradeQueryCriteria13: If TradeLifeCycleHistory equals false, then TimeCriteria/ReportingDateTime must be absent. (TimeCriteriaReportingDateTimeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TimeCriteriaReportingDateTimeRule", "TradeQueryCriteria13: If TradeLifeCycleHistory equals false, then TimeCriteria/ReportingDateTime must be absent. (TimeCriteriaReportingDateTimeRule).", property, expected);
+            if (RuleOps.IsText(x?.TradeLifeCycleHistory, "false"))
+            {
+                if (!(!(x?.TimeCriteria?.ReportingDateTime is not null)))
+                    Fail("TimeCriteria.ReportingDateTime", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

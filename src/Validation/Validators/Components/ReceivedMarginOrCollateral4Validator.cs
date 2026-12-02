@@ -20,10 +20,13 @@ public partial class ReceivedMarginOrCollateral4Validator : AbstractValidator<IR
 
         // ── OneElementPresentRule ── InitialMarginReceived is present or VariationMarginReceived is present or ExcessCollateralReceived is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.InitialMarginReceived is not null) || (x?.VariationMarginReceived is not null) || (x?.ExcessCollateralReceived is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("ReceivedMarginOrCollateral4: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "ReceivedMarginOrCollateral4: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.InitialMarginReceived is not null) || (x?.VariationMarginReceived is not null) || (x?.ExcessCollateralReceived is not null)))
+                Fail("InitialMarginReceived", "one of these must hold: InitialMarginReceived is present or VariationMarginReceived is present or ExcessCollateralReceived is present");
+        });
 
         AddHandWrittenRules();
     }

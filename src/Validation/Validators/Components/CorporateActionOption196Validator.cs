@@ -48,38 +48,65 @@ public partial class CorporateActionOption196Validator : AbstractValidator<ICorp
 
         // ── StatusQuantityOrStatusCashAmount1Rule ── if StatusQuantity is present: StatusCashAmount is absent
         // If StatusQuantity is present, then StatusCashAmount is not allowed. (MT 567 C5).
-        RuleFor(x => x)
-            .Must(x => !(x?.StatusQuantity is not null) || (!(x?.StatusCashAmount is not null)))
-            .WithName("StatusQuantityOrStatusCashAmount1Rule")
-            .WithMessage("CorporateActionOption196: If StatusQuantity is present, then StatusCashAmount is not allowed. (MT 567 C5). (StatusQuantityOrStatusCashAmount1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusQuantityOrStatusCashAmount1Rule", "CorporateActionOption196: If StatusQuantity is present, then StatusCashAmount is not allowed. (MT 567 C5). (StatusQuantityOrStatusCashAmount1Rule).", property, expected);
+            if (x?.StatusQuantity is not null)
+            {
+                if (!(!(x?.StatusCashAmount is not null)))
+                    Fail("StatusCashAmount", "must not be present");
+            }
+        });
 
         // ── StatusQuantityOrStatusCashAmount2Rule ── if StatusCashAmount is present: StatusQuantity is absent
         // If StatusCashAmount is present, then StatusQuantity is not allowed. (MT 567 C5).
-        RuleFor(x => x)
-            .Must(x => !(x?.StatusCashAmount is not null) || (!(x?.StatusQuantity is not null)))
-            .WithName("StatusQuantityOrStatusCashAmount2Rule")
-            .WithMessage("CorporateActionOption196: If StatusCashAmount is present, then StatusQuantity is not allowed. (MT 567 C5). (StatusQuantityOrStatusCashAmount2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusQuantityOrStatusCashAmount2Rule", "CorporateActionOption196: If StatusCashAmount is present, then StatusQuantity is not allowed. (MT 567 C5). (StatusQuantityOrStatusCashAmount2Rule).", property, expected);
+            if (x?.StatusCashAmount is not null)
+            {
+                if (!(!(x?.StatusQuantity is not null)))
+                    Fail("StatusQuantity", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress1Rule ── if SafekeepingAccount is present: BlockChainAddressOrWallet is absent
         // If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.SafekeepingAccount is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress1Rule")
-            .WithMessage("CorporateActionOption196: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress1Rule", "CorporateActionOption196: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).", property, expected);
+            if (x?.SafekeepingAccount is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: SafekeepingAccount is absent
         // If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.SafekeepingAccount is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress2Rule")
-            .WithMessage("CorporateActionOption196: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress2Rule", "CorporateActionOption196: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.SafekeepingAccount is not null)))
+                    Fail("SafekeepingAccount", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress3Rule ── SafekeepingAccount is present or BlockChainAddressOrWallet is present
         // Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.
-        RuleFor(x => x)
-            .Must(x => (x?.SafekeepingAccount is not null) || (x?.BlockChainAddressOrWallet is not null))
-            .WithName("SafekeepingAccountOrBlockChainAddress3Rule")
-            .WithMessage("CorporateActionOption196: Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both. (SafekeepingAccountOrBlockChainAddress3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress3Rule", "CorporateActionOption196: Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both. (SafekeepingAccountOrBlockChainAddress3Rule).", property, expected);
+            if (!((x?.SafekeepingAccount is not null) || (x?.BlockChainAddressOrWallet is not null)))
+                Fail("SafekeepingAccount", "one of these must hold: SafekeepingAccount is present or BlockChainAddressOrWallet is present");
+        });
 
         AddHandWrittenRules();
     }

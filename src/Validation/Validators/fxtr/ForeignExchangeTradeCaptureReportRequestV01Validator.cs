@@ -32,18 +32,35 @@ public partial class ForeignExchangeTradeCaptureReportRequestV01Validator : Abst
         // ── QueryPeriodandTradeIdentificationRule1 ── if QueryPeriod is present: QueryTradeIdentification is absent
         // Either QueryTradeIdentification or QueryPeriod may be present, but not both.
         // (the rule is read from the prose (translations/QueryPeriodandTradeIdentificationRule1.37c49dd0.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.QueryPeriod is not null) || (!(x?.QueryTradeIdentification is not null)))
-            .WithName("QueryPeriodandTradeIdentificationRule1")
-            .WithMessage("ForeignExchangeTradeCaptureReportRequestV01: Either QueryTradeIdentification or QueryPeriod may be present, but not both. (QueryPeriodandTradeIdentificationRule1).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("QueryPeriodandTradeIdentificationRule1", "ForeignExchangeTradeCaptureReportRequestV01: Either QueryTradeIdentification or QueryPeriod may be present, but not both. (QueryPeriodandTradeIdentificationRule1).", property, expected);
+            if (x?.QueryPeriod is not null)
+            {
+                if (!(!(x?.QueryTradeIdentification is not null)))
+                    Fail("QueryTradeIdentification", "must not be present");
+            }
+        });
 
         // ── QueryPeriodandTradeIdentificationRule2 ── if QueryByPeriod equals false: QueryTradeIdentification is present; and if QueryByPeriod equals true: QueryPeriod is present
         // If QueryByPeriod is "false" or "0" (No), then QueryTradeIdentification must be present. If QueryByPeriod is "true" or "1" (Yes), then QueryPeriod must be present.
         // (the rule is read from the prose (translations/QueryPeriodandTradeIdentificationRule2.7ca06636.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.QueryByPeriod, "false")) || (x?.QueryTradeIdentification is not null)) && (!(RuleOps.IsText(x?.QueryByPeriod, "true")) || (x?.QueryPeriod is not null)))
-            .WithName("QueryPeriodandTradeIdentificationRule2")
-            .WithMessage("ForeignExchangeTradeCaptureReportRequestV01: If QueryByPeriod is \"false\" or \"0\" (No), then QueryTradeIdentification must be present. If QueryByPeriod is \"true\" or \"1\" (Yes), then QueryPeriod must be present. (QueryPeriodandTradeIdentificationRule2).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("QueryPeriodandTradeIdentificationRule2", "ForeignExchangeTradeCaptureReportRequestV01: If QueryByPeriod is \"false\" or \"0\" (No), then QueryTradeIdentification must be present. If QueryByPeriod is \"true\" or \"1\" (Yes), then QueryPeriod must be present. (QueryPeriodandTradeIdentificationRule2).", property, expected);
+            if (RuleOps.IsText(x?.QueryByPeriod, "false"))
+            {
+                if (!(x?.QueryTradeIdentification is not null))
+                    Fail("QueryTradeIdentification", "must be present");
+            }
+            if (RuleOps.IsText(x?.QueryByPeriod, "true"))
+            {
+                if (!(x?.QueryPeriod is not null))
+                    Fail("QueryPeriod", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

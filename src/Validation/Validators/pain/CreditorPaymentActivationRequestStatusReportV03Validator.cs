@@ -32,15 +32,32 @@ public partial class CreditorPaymentActivationRequestStatusReportV03Validator : 
         RuleFor(x => x)
             .Must(x => !((x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.AcceptedTechnicalValidation) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.AcceptedCustomerProfile) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.AcceptedSettlementInProcess) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.AcceptedSettlementCompleted) || (false) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.AcceptedWithChange)) || ((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => (i1?.TransactionInformationAndStatus ?? []).All(i2 => i2?.TransactionStatus != TransactionIndividualStatus3Code.Rejected))))
             .WithName("GroupAndTransactionStatus1Rule")
+            .WithErrorCode("GroupAndTransactionStatus1Rule")
             .WithMessage("CreditorPaymentActivationRequestStatusReportV03: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC, ACCP, ACSP or ACSC, ACCR or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (GroupAndTransactionStatus1Rule).");
 
         // ── GroupAndTransactionStatus2Rule ── if OriginalGroupInformationAndStatus.GroupStatus equals PDNG: OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus[*].TransactionStatus differs from RJCT
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT.
         // (the rule is read from the prose (translations/GroupAndTransactionStatus2Rule.551b65af.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.Pending) || ((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => (i1?.TransactionInformationAndStatus ?? []).All(i2 => i2?.TransactionStatus != TransactionIndividualStatus3Code.Rejected))))
-            .WithName("GroupAndTransactionStatus2Rule")
-            .WithMessage("CreditorPaymentActivationRequestStatusReportV03: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (GroupAndTransactionStatus2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupAndTransactionStatus2Rule", "CreditorPaymentActivationRequestStatusReportV03: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (GroupAndTransactionStatus2Rule).", property, expected);
+            if (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.Pending)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.OriginalPaymentInformationAndStatus ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i2 in i1?.TransactionInformationAndStatus ?? [])
+                    {
+                        if (!(i2?.TransactionStatus != TransactionIndividualStatus3Code.Rejected))
+                            Fail("OriginalPaymentInformationAndStatus[" + r2 + "].TransactionInformationAndStatus[" + r3 + "].TransactionStatus", "must not equal RJCT");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupAndTransactionStatus3Rule ── if OriginalGroupInformationAndStatus.GroupStatus equals RJCT: OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus[*].TransactionStatus differs from ACTC and OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus[*].TransactionStatus differs from ACCP and OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus[*].TransactionStatus differs from ACSP and OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus[*].TransactionStatus differs from ACSC and OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus[*].TransactionStatus differs from ACCR and OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus[*].TransactionStatus differs from ACWC and OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus[*].TransactionStatus differs from PDNG
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus must be different from ACTC, ACCP, ACSP, ACSC, ACCR, ACWC or PDNG.
@@ -48,15 +65,22 @@ public partial class CreditorPaymentActivationRequestStatusReportV03Validator : 
         RuleFor(x => x)
             .Must(x => !(x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.Rejected) || (((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => (i1?.TransactionInformationAndStatus ?? []).All(i2 => i2?.TransactionStatus != TransactionIndividualStatus3Code.AcceptedTechnicalValidation))) && ((x?.OriginalPaymentInformationAndStatus ?? []).All(i3 => (i3?.TransactionInformationAndStatus ?? []).All(i4 => i4?.TransactionStatus != TransactionIndividualStatus3Code.AcceptedCustomerProfile))) && ((x?.OriginalPaymentInformationAndStatus ?? []).All(i5 => (i5?.TransactionInformationAndStatus ?? []).All(i6 => i6?.TransactionStatus != TransactionIndividualStatus3Code.AcceptedSettlementInProcess))) && ((x?.OriginalPaymentInformationAndStatus ?? []).All(i7 => (i7?.TransactionInformationAndStatus ?? []).All(i8 => i8?.TransactionStatus != TransactionIndividualStatus3Code.AcceptedSettlementCompleted))) && ((x?.OriginalPaymentInformationAndStatus ?? []).All(i9 => (i9?.TransactionInformationAndStatus ?? []).All(i10 => true))) && ((x?.OriginalPaymentInformationAndStatus ?? []).All(i11 => (i11?.TransactionInformationAndStatus ?? []).All(i12 => i12?.TransactionStatus != TransactionIndividualStatus3Code.AcceptedWithChange))) && ((x?.OriginalPaymentInformationAndStatus ?? []).All(i13 => (i13?.TransactionInformationAndStatus ?? []).All(i14 => i14?.TransactionStatus != TransactionIndividualStatus3Code.Pending)))))
             .WithName("GroupAndTransactionStatus3Rule")
+            .WithErrorCode("GroupAndTransactionStatus3Rule")
             .WithMessage("CreditorPaymentActivationRequestStatusReportV03: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus must be different from ACTC, ACCP, ACSP, ACSC, ACCR, ACWC or PDNG. (GroupAndTransactionStatus3Rule).");
 
         // ── GroupAndTransactionStatus4Rule ── if OriginalGroupInformationAndStatus.GroupStatus equals RCVD: OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus is absent
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed.
         // (the rule is read from the prose (translations/GroupAndTransactionStatus4Rule.a332f208.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.Received) || ((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => (i1?.TransactionInformationAndStatus ?? []).All(i2 => !(i2 is not null)))))
-            .WithName("GroupAndTransactionStatus4Rule")
-            .WithMessage("CreditorPaymentActivationRequestStatusReportV03: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed. (GroupAndTransactionStatus4Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupAndTransactionStatus4Rule", "CreditorPaymentActivationRequestStatusReportV03: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed. (GroupAndTransactionStatus4Rule).", property, expected);
+            if (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus3Code.Received)
+            {
+                if (!((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => (i1?.TransactionInformationAndStatus ?? []).All(i2 => !(i2 is not null)))))
+                    Fail("OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus", "must not be present");
+            }
+        });
 
         // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
         //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.

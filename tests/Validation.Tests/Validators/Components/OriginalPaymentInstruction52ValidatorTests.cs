@@ -42,7 +42,7 @@ public class OriginalPaymentInstruction52ValidatorTests
             ]));
 
     private bool Broken(IOriginalPaymentInstruction52 msg, string rule) =>
-        _sut.TestValidate(msg).Errors.Any(e => e.ErrorMessage.EndsWith($"({rule})."));
+        _sut.TestValidate(msg).Errors.Any(e => e.ErrorCode == rule);
 
     [Fact]
     public void Accepted_TransactionRejected_BreaksPaymentInformationStatusAcceptedRule() =>

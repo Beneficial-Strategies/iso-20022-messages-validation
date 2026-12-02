@@ -53,39 +53,69 @@ public partial class PortfolioTransferConfirmationV10Validator : AbstractValidat
 
         // ── Investor1Rule ── if PrimaryIndividualInvestor is absent: SecondaryIndividualInvestor is absent
         // If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.PrimaryIndividualInvestor is not null)) || (!(x?.SecondaryIndividualInvestor is not null)))
-            .WithName("Investor1Rule")
-            .WithMessage("PortfolioTransferConfirmationV10: If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present. (Investor1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Investor1Rule", "PortfolioTransferConfirmationV10: If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present. (Investor1Rule).", property, expected);
+            if (!(x?.PrimaryIndividualInvestor is not null))
+            {
+                if (!(!(x?.SecondaryIndividualInvestor is not null)))
+                    Fail("SecondaryIndividualInvestor", "must not be present");
+            }
+        });
 
         // ── Corporate1Rule ── if PrimaryCorporateInvestor is absent: SecondaryCorporateInvestor is absent
         // If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.PrimaryCorporateInvestor is not null)) || (!(x?.SecondaryCorporateInvestor is not null)))
-            .WithName("Corporate1Rule")
-            .WithMessage("PortfolioTransferConfirmationV10: If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present. (Corporate1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Corporate1Rule", "PortfolioTransferConfirmationV10: If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present. (Corporate1Rule).", property, expected);
+            if (!(x?.PrimaryCorporateInvestor is not null))
+            {
+                if (!(!(x?.SecondaryCorporateInvestor is not null)))
+                    Fail("SecondaryCorporateInvestor", "must not be present");
+            }
+        });
 
         // ── NomineeAccountServicerRule ── if NomineeAccount.Servicer is present: NomineeAccount.Servicer differs from /TransferorAccount/Servicer
         // NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer.
         // (the rule is read from the prose (translations/NomineeAccountServicerRule.be277fa4.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.NomineeAccount?.Servicer is not null) || (x?.NomineeAccount?.Servicer != x?.TransferorAccount?.Servicer))
-            .WithName("NomineeAccountServicerRule")
-            .WithMessage("PortfolioTransferConfirmationV10: NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer. (NomineeAccountServicerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NomineeAccountServicerRule", "PortfolioTransferConfirmationV10: NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer. (NomineeAccountServicerRule).", property, expected);
+            if (x?.NomineeAccount?.Servicer is not null)
+            {
+                if (!(x?.NomineeAccount?.Servicer != x?.TransferorAccount?.Servicer))
+                    Fail("NomineeAccount.Servicer", "must differ from TransferorAccount.Servicer");
+            }
+        });
 
         // ── Investor2Rule ── if PrimaryIndividualInvestor is absent: OtherIndividualInvestor[*] is absent
         // If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.PrimaryIndividualInvestor is not null)) || ((x?.OtherIndividualInvestor ?? []).All(i1 => !(i1 is not null))))
-            .WithName("Investor2Rule")
-            .WithMessage("PortfolioTransferConfirmationV10: If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present. (Investor2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Investor2Rule", "PortfolioTransferConfirmationV10: If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present. (Investor2Rule).", property, expected);
+            if (!(x?.PrimaryIndividualInvestor is not null))
+            {
+                if (!((x?.OtherIndividualInvestor ?? []).All(i1 => !(i1 is not null))))
+                    Fail("OtherIndividualInvestor[*]", "must not be present");
+            }
+        });
 
         // ── Corporate2Rule ── if PrimaryCorporateInvestor is absent: OtherCorporateInvestor[*] is absent
         // If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.PrimaryCorporateInvestor is not null)) || ((x?.OtherCorporateInvestor ?? []).All(i1 => !(i1 is not null))))
-            .WithName("Corporate2Rule")
-            .WithMessage("PortfolioTransferConfirmationV10: If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present. (Corporate2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Corporate2Rule", "PortfolioTransferConfirmationV10: If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present. (Corporate2Rule).", property, expected);
+            if (!(x?.PrimaryCorporateInvestor is not null))
+            {
+                if (!((x?.OtherCorporateInvestor ?? []).All(i1 => !(i1 is not null))))
+                    Fail("OtherCorporateInvestor[*]", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

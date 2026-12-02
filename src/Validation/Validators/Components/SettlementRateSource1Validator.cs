@@ -22,10 +22,32 @@ public partial class SettlementRateSource1Validator : AbstractValidator<ISettlem
         // ── TimeCountryLocationRule ── if Time is present: CountryCode is present and LocationCode is present; and if CountryCode is present: Time is present and LocationCode is present; and if LocationCode is present: Time is present and CountryCode is present
         // Time, Country and Location must be present together or not present at all.
         // (the rule is read from the prose (translations/TimeCountryLocationRule.4c779cba.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.Time is not null) || ((x?.CountryCode is not null) && (x?.LocationCode is not null))) && (!(x?.CountryCode is not null) || ((x?.Time is not null) && (x?.LocationCode is not null))) && (!(x?.LocationCode is not null) || ((x?.Time is not null) && (x?.CountryCode is not null))))
-            .WithName("TimeCountryLocationRule")
-            .WithMessage("SettlementRateSource1: Time, Country and Location must be present together or not present at all. (TimeCountryLocationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TimeCountryLocationRule", "SettlementRateSource1: Time, Country and Location must be present together or not present at all. (TimeCountryLocationRule).", property, expected);
+            if (x?.Time is not null)
+            {
+                if (!(x?.CountryCode is not null))
+                    Fail("CountryCode", "must be present");
+                if (!(x?.LocationCode is not null))
+                    Fail("LocationCode", "must be present");
+            }
+            if (x?.CountryCode is not null)
+            {
+                if (!(x?.Time is not null))
+                    Fail("Time", "must be present");
+                if (!(x?.LocationCode is not null))
+                    Fail("LocationCode", "must be present");
+            }
+            if (x?.LocationCode is not null)
+            {
+                if (!(x?.Time is not null))
+                    Fail("Time", "must be present");
+                if (!(x?.CountryCode is not null))
+                    Fail("CountryCode", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -30,10 +30,37 @@ public partial class IntraBalanceCancellation7Validator : AbstractValidator<IInt
         // ── CashAccountRule ── if CashAccount is absent: Cancellation is present and Cancellation[*].CashAccount is present; and if CashAccount is present: Cancellation[*].CashAccount is absent
         // CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both.
         // (the rule is read from the prose (translations/CashAccountRule.9e7edaff.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.CashAccount is not null)) || (((x?.Cancellation?.Any() ?? false)) && (((x?.Cancellation ?? []).All(i1 => i1?.CashAccount is not null)) && ((x?.Cancellation ?? []).Any(i2 => i2?.CashAccount is not null))))) && (!(x?.CashAccount is not null) || ((x?.Cancellation ?? []).All(i3 => !(i3?.CashAccount is not null)))))
-            .WithName("CashAccountRule")
-            .WithMessage("IntraBalanceCancellation7: CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both. (CashAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CashAccountRule", "IntraBalanceCancellation7: CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both. (CashAccountRule).", property, expected);
+            if (!(x?.CashAccount is not null))
+            {
+                if (!((x?.Cancellation?.Any() ?? false)))
+                    Fail("Cancellation", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Cancellation ?? [])
+                {
+                    found1++;
+                    if (!(i1?.CashAccount is not null))
+                        Fail("Cancellation[" + r2 + "].CashAccount", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Cancellation", "must have at least one occurrence with CashAccount");
+            }
+            if (x?.CashAccount is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Cancellation ?? [])
+                {
+                    if (!(!(i2?.CashAccount is not null)))
+                        Fail("Cancellation[" + r4 + "].CashAccount", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // CashAccountOwnerRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both.
@@ -41,10 +68,37 @@ public partial class IntraBalanceCancellation7Validator : AbstractValidator<IInt
         // ── ProcessingStatusRule ── if ProcessingStatus is absent: Cancellation is present and Cancellation[*].ProcessingStatus is present; and if ProcessingStatus is present: Cancellation[*].ProcessingStatus is absent
         // ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both.
         // (the rule is read from the prose (translations/ProcessingStatusRule.452acd38.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.ProcessingStatus is not null)) || (((x?.Cancellation?.Any() ?? false)) && (((x?.Cancellation ?? []).All(i1 => i1?.ProcessingStatus is not null)) && ((x?.Cancellation ?? []).Any(i2 => i2?.ProcessingStatus is not null))))) && (!(x?.ProcessingStatus is not null) || ((x?.Cancellation ?? []).All(i3 => !(i3?.ProcessingStatus is not null)))))
-            .WithName("ProcessingStatusRule")
-            .WithMessage("IntraBalanceCancellation7: ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both. (ProcessingStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ProcessingStatusRule", "IntraBalanceCancellation7: ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both. (ProcessingStatusRule).", property, expected);
+            if (!(x?.ProcessingStatus is not null))
+            {
+                if (!((x?.Cancellation?.Any() ?? false)))
+                    Fail("Cancellation", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Cancellation ?? [])
+                {
+                    found1++;
+                    if (!(i1?.ProcessingStatus is not null))
+                        Fail("Cancellation[" + r2 + "].ProcessingStatus", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Cancellation", "must have at least one occurrence with ProcessingStatus");
+            }
+            if (x?.ProcessingStatus is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Cancellation ?? [])
+                {
+                    if (!(!(i2?.ProcessingStatus is not null)))
+                        Fail("Cancellation[" + r4 + "].ProcessingStatus", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // CashAccountServicerRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both.

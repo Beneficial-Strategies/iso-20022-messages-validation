@@ -20,24 +20,42 @@ public partial class CollateralDate2Validator : AbstractValidator<ICollateralDat
 
         // ── RequestedExecutionDatePresenceRule ── if RequestedExecutionDate is absent: TradeDate is present or SettlementDate is present
         // If requested execution date is not present then trade date or settlement date must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.RequestedExecutionDate is not null)) || ((x?.TradeDate is not null) || (x?.SettlementDate is not null)))
-            .WithName("RequestedExecutionDatePresenceRule")
-            .WithMessage("CollateralDate2: If requested execution date is not present then trade date or settlement date must be present. (RequestedExecutionDatePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestedExecutionDatePresenceRule", "CollateralDate2: If requested execution date is not present then trade date or settlement date must be present. (RequestedExecutionDatePresenceRule).", property, expected);
+            if (!(x?.RequestedExecutionDate is not null))
+            {
+                if (!((x?.TradeDate is not null) || (x?.SettlementDate is not null)))
+                    Fail("TradeDate", "one of these must hold: TradeDate is present or SettlementDate is present");
+            }
+        });
 
         // ── TradeDatePresenceRule ── if TradeDate is absent: RequestedExecutionDate is present or SettlementDate is present
         // If trade date is not present than requested execution date or settlement date must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.TradeDate is not null)) || ((x?.RequestedExecutionDate is not null) || (x?.SettlementDate is not null)))
-            .WithName("TradeDatePresenceRule")
-            .WithMessage("CollateralDate2: If trade date is not present than requested execution date or settlement date must be present. (TradeDatePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TradeDatePresenceRule", "CollateralDate2: If trade date is not present than requested execution date or settlement date must be present. (TradeDatePresenceRule).", property, expected);
+            if (!(x?.TradeDate is not null))
+            {
+                if (!((x?.RequestedExecutionDate is not null) || (x?.SettlementDate is not null)))
+                    Fail("RequestedExecutionDate", "one of these must hold: RequestedExecutionDate is present or SettlementDate is present");
+            }
+        });
 
         // ── SettlementDatePresenceRule ── if SettlementDate is absent: TradeDate is present or RequestedExecutionDate is present
         // If settlement date is not present than trade date or requested execution date must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.SettlementDate is not null)) || ((x?.TradeDate is not null) || (x?.RequestedExecutionDate is not null)))
-            .WithName("SettlementDatePresenceRule")
-            .WithMessage("CollateralDate2: If settlement date is not present than trade date or requested execution date must be present. (SettlementDatePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementDatePresenceRule", "CollateralDate2: If settlement date is not present than trade date or requested execution date must be present. (SettlementDatePresenceRule).", property, expected);
+            if (!(x?.SettlementDate is not null))
+            {
+                if (!((x?.TradeDate is not null) || (x?.RequestedExecutionDate is not null)))
+                    Fail("TradeDate", "one of these must hold: TradeDate is present or RequestedExecutionDate is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -20,10 +20,13 @@ public partial class PriceMetrics3Validator : AbstractValidator<IPriceMetrics3>
 
         // ── OneElementPresentRule ── Rates is present or LendingFee is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Rates is not null) || (x?.LendingFee is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("PriceMetrics3: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "PriceMetrics3: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Rates is not null) || (x?.LendingFee is not null)))
+                Fail("Rates", "one of these must hold: Rates is present or LendingFee is present");
+        });
 
         AddHandWrittenRules();
     }

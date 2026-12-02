@@ -37,7 +37,7 @@ public class SettlementInstruction15ValidatorTests
         });
 
     private bool Broken(ISettlementInstruction15 msg, string rule) =>
-        _sut.TestValidate(msg).Errors.Any(e => e.ErrorMessage.EndsWith($"({rule})."));
+        _sut.TestValidate(msg).Errors.Any(e => e.ErrorCode == rule);
 
     [Fact]
     public void Cover_WithBothAgentsTheirAccountsAndAThirdAgent_NoValidationErrors()

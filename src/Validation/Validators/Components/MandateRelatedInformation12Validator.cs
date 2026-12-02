@@ -24,17 +24,29 @@ public partial class MandateRelatedInformation12Validator : AbstractValidator<IM
 
         // ── AmendmentIndicatorTrueRule ── if AmendmentIndicator equals true: AmendmentInformationDetails is present
         // If AmendmentIndicator is true, then AmendmentInformationDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.AmendmentIndicator, "true")) || (x?.AmendmentInformationDetails is not null))
-            .WithName("AmendmentIndicatorTrueRule")
-            .WithMessage("MandateRelatedInformation12: If AmendmentIndicator is true, then AmendmentInformationDetails must be present. (AmendmentIndicatorTrueRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AmendmentIndicatorTrueRule", "MandateRelatedInformation12: If AmendmentIndicator is true, then AmendmentInformationDetails must be present. (AmendmentIndicatorTrueRule).", property, expected);
+            if (RuleOps.IsText(x?.AmendmentIndicator, "true"))
+            {
+                if (!(x?.AmendmentInformationDetails is not null))
+                    Fail("AmendmentInformationDetails", "must be present");
+            }
+        });
 
         // ── AmendmentIndicatorFalseRule ── if AmendmentIndicator equals false: AmendmentInformationDetails is absent
         // If AmendmentIndicator is false, then AmendmentInformationDetails is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.AmendmentIndicator, "false")) || (!(x?.AmendmentInformationDetails is not null)))
-            .WithName("AmendmentIndicatorFalseRule")
-            .WithMessage("MandateRelatedInformation12: If AmendmentIndicator is false, then AmendmentInformationDetails is not allowed. (AmendmentIndicatorFalseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AmendmentIndicatorFalseRule", "MandateRelatedInformation12: If AmendmentIndicator is false, then AmendmentInformationDetails is not allowed. (AmendmentIndicatorFalseRule).", property, expected);
+            if (RuleOps.IsText(x?.AmendmentIndicator, "false"))
+            {
+                if (!(!(x?.AmendmentInformationDetails is not null)))
+                    Fail("AmendmentInformationDetails", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

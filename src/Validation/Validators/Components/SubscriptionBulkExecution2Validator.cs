@@ -37,10 +37,16 @@ public partial class SubscriptionBulkExecution2Validator : AbstractValidator<ISu
         // ── BulkCashSettlementDetails4Rule ── if IndividualExecutionDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.
         // (the rule is read from the prose (translations/BulkCashSettlementDetails4Rule.8419dae1.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null)) || (!(x?.BulkCashSettlementDetails is not null)))
-            .WithName("BulkCashSettlementDetails4Rule")
-            .WithMessage("SubscriptionBulkExecution2: Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails4Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BulkCashSettlementDetails4Rule", "SubscriptionBulkExecution2: Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails4Rule).", property, expected);
+            if ((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
+            {
+                if (!(!(x?.BulkCashSettlementDetails is not null)))
+                    Fail("BulkCashSettlementDetails", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

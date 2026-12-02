@@ -61,10 +61,16 @@ public partial class Baseline3Validator : AbstractValidator<IBaseline3>
         // ── TransShipmentRule ── if TransportDataSetRequired is present: Goods.TransShipment is present
         // If TransportDataSetRequired is present, then Goods/TransShipment is mandatory. If TransportDataSetRequired is absent, then Goods/TransShipment is optional.
         // (the rule is read from the prose (translations/TransShipmentRule.0abf0c4b.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.TransportDataSetRequired is not null) || (x?.Goods?.TransShipment is not null))
-            .WithName("TransShipmentRule")
-            .WithMessage("Baseline3: If TransportDataSetRequired is present, then Goods/TransShipment is mandatory. If TransportDataSetRequired is absent, then Goods/TransShipment is optional. (TransShipmentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransShipmentRule", "Baseline3: If TransportDataSetRequired is present, then Goods/TransShipment is mandatory. If TransportDataSetRequired is absent, then Goods/TransShipment is optional. (TransShipmentRule).", property, expected);
+            if (x?.TransportDataSetRequired is not null)
+            {
+                if (!(x?.Goods?.TransShipment is not null))
+                    Fail("Goods.TransShipment", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -22,10 +22,13 @@ public partial class PositionSetCollateralTotal2Validator : AbstractValidator<IP
 
         // ── OneElementPresentRule ── NumberOfReports is present or PostedMarginOrCollateral is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.NumberOfReports is not null) || (x?.PostedMarginOrCollateral is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("PositionSetCollateralTotal2: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "PositionSetCollateralTotal2: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.NumberOfReports is not null) || (x?.PostedMarginOrCollateral is not null)))
+                Fail("NumberOfReports", "one of these must hold: NumberOfReports is present or PostedMarginOrCollateral is present");
+        });
 
         AddHandWrittenRules();
     }

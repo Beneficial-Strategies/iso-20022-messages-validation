@@ -26,45 +26,111 @@ public partial class ChargesPaymentNotificationV03Validator : AbstractValidator<
 
         // ── ChargesAccountHeaderOrSingle2Rule ── if Charges.Single.ChargesAccount is present or Charges.Single.ChargesAccountOwner is present: GroupHeader.ChargesAccount is absent and GroupHeader.ChargesAccountOwner is absent
         // When Charges/Single/ChargesAccount is present or Charges/Single/ChargesAccountOwner is present then GroupHeader/ChargesAccount must be absent and GroupHeader/ChargesAccountOwner must be absent.
-        RuleFor(x => x)
-            .Must(x => !(((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.ISingle)?.Value?.ChargesAccount is not null) || ((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.ISingle)?.Value?.ChargesAccountOwner is not null)) || ((!(x?.GroupHeader?.ChargesAccount is not null)) && (!(x?.GroupHeader?.ChargesAccountOwner is not null))))
-            .WithName("ChargesAccountHeaderOrSingle2Rule")
-            .WithMessage("ChargesPaymentNotificationV03: When Charges/Single/ChargesAccount is present or Charges/Single/ChargesAccountOwner is present then GroupHeader/ChargesAccount must be absent and GroupHeader/ChargesAccountOwner must be absent. (ChargesAccountHeaderOrSingle2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAccountHeaderOrSingle2Rule", "ChargesPaymentNotificationV03: When Charges/Single/ChargesAccount is present or Charges/Single/ChargesAccountOwner is present then GroupHeader/ChargesAccount must be absent and GroupHeader/ChargesAccountOwner must be absent. (ChargesAccountHeaderOrSingle2Rule).", property, expected);
+            if (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.ISingle)?.Value?.ChargesAccount is not null) || ((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.ISingle)?.Value?.ChargesAccountOwner is not null))
+            {
+                if (!(!(x?.GroupHeader?.ChargesAccount is not null)))
+                    Fail("GroupHeader.ChargesAccount", "must not be present");
+                if (!(!(x?.GroupHeader?.ChargesAccountOwner is not null)))
+                    Fail("GroupHeader.ChargesAccountOwner", "must not be present");
+            }
+        });
 
         // ── ChargesAccountHeaderOrSingle1Rule ── if GroupHeader.ChargesAccount is present or GroupHeader.ChargesAccountOwner is present: Charges.Single.ChargesAccount is absent and Charges.Single.ChargesAccountOwner is absent
         // When GroupHeader/ChargesAccount is present or GroupHeader/ChargesAccountOwner is present then Charges/Single/ChargesAccount must be absent and Charges/Single/ChargesAccountOwner must be absent.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.ChargesAccount is not null) || (x?.GroupHeader?.ChargesAccountOwner is not null)) || ((!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.ISingle)?.Value?.ChargesAccount is not null)) && (!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.ISingle)?.Value?.ChargesAccountOwner is not null))))
-            .WithName("ChargesAccountHeaderOrSingle1Rule")
-            .WithMessage("ChargesPaymentNotificationV03: When GroupHeader/ChargesAccount is present or GroupHeader/ChargesAccountOwner is present then Charges/Single/ChargesAccount must be absent and Charges/Single/ChargesAccountOwner must be absent. (ChargesAccountHeaderOrSingle1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAccountHeaderOrSingle1Rule", "ChargesPaymentNotificationV03: When GroupHeader/ChargesAccount is present or GroupHeader/ChargesAccountOwner is present then Charges/Single/ChargesAccount must be absent and Charges/Single/ChargesAccountOwner must be absent. (ChargesAccountHeaderOrSingle1Rule).", property, expected);
+            if ((x?.GroupHeader?.ChargesAccount is not null) || (x?.GroupHeader?.ChargesAccountOwner is not null))
+            {
+                if (!(!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.ISingle)?.Value?.ChargesAccount is not null)))
+                    Fail("Charges.Single.ChargesAccount", "must not be present");
+                if (!(!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.ISingle)?.Value?.ChargesAccountOwner is not null)))
+                    Fail("Charges.Single.ChargesAccountOwner", "must not be present");
+            }
+        });
 
         // ── ChargesAccountHeaderOrTransaction2Rule ── if Charges.PerTransaction.ChargesAccount is present or Charges.PerTransaction.ChargesAccountOwner is present or Charges.PerTransaction.Record[*].ChargesAccount is present or Charges.PerTransaction.Record[*].ChargesAccountOwner is present: GroupHeader.ChargesAccount is absent and GroupHeader.ChargesAccountOwner is absent
         // When Charges/PerTransaction/ChargesAccount is present or Charges/PerTransaction/ChargesAccountOwner is present or Charges/PerTransaction/Record/ChargesAccount is present or Charges/PerTransaction/Record/ChargesAccountOwner then GroupHeader/ChargesAccount must be absent and GroupHeader/ChargesAccountOwner must be absent.
-        RuleFor(x => x)
-            .Must(x => !(((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.ChargesAccount is not null) || ((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.ChargesAccountOwner is not null) || ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.Record ?? []).All(i1 => i1?.ChargesAccount is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.Record ?? []).Any(i2 => i2?.ChargesAccount is not null))) || ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.Record ?? []).All(i3 => i3?.ChargesAccountOwner is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.Record ?? []).Any(i4 => i4?.ChargesAccountOwner is not null)))) || ((!(x?.GroupHeader?.ChargesAccount is not null)) && (!(x?.GroupHeader?.ChargesAccountOwner is not null))))
-            .WithName("ChargesAccountHeaderOrTransaction2Rule")
-            .WithMessage("ChargesPaymentNotificationV03: When Charges/PerTransaction/ChargesAccount is present or Charges/PerTransaction/ChargesAccountOwner is present or Charges/PerTransaction/Record/ChargesAccount is present or Charges/PerTransaction/Record/ChargesAccountOwner then GroupHeader/ChargesAccount must be absent and GroupHeader/ChargesAccountOwner must be absent. (ChargesAccountHeaderOrTransaction2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAccountHeaderOrTransaction2Rule", "ChargesPaymentNotificationV03: When Charges/PerTransaction/ChargesAccount is present or Charges/PerTransaction/ChargesAccountOwner is present or Charges/PerTransaction/Record/ChargesAccount is present or Charges/PerTransaction/Record/ChargesAccountOwner then GroupHeader/ChargesAccount must be absent and GroupHeader/ChargesAccountOwner must be absent. (ChargesAccountHeaderOrTransaction2Rule).", property, expected);
+            if (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.ChargesAccount is not null) || ((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.ChargesAccountOwner is not null) || ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.Record ?? []).All(i1 => i1?.ChargesAccount is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.Record ?? []).Any(i2 => i2?.ChargesAccount is not null))) || ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.Record ?? []).All(i3 => i3?.ChargesAccountOwner is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.Record ?? []).Any(i4 => i4?.ChargesAccountOwner is not null))))
+            {
+                if (!(!(x?.GroupHeader?.ChargesAccount is not null)))
+                    Fail("GroupHeader.ChargesAccount", "must not be present");
+                if (!(!(x?.GroupHeader?.ChargesAccountOwner is not null)))
+                    Fail("GroupHeader.ChargesAccountOwner", "must not be present");
+            }
+        });
 
         // ── ChargesAccountHeaderOrTransaction1Rule ── if GroupHeader.ChargesAccount is present or GroupHeader.ChargesAccountOwner is present: Charges.PerTransaction.ChargesAccount is absent and Charges.PerTransaction.ChargesAccountOwner is absent and Charges.PerTransaction.Record[*].ChargesAccount is absent and Charges.PerTransaction.Record[*].ChargesAccountOwner is absent
         // When GroupHeader/ChargesAccount is present or GroupHeader/ChargesAccountOwner is present then Charges/PerTransaction/ChargesAccount must be absent and Charges/PerTransaction/ChargesAccountOwner must be absent and Charges/PerTransaction/Record/ChargesAccount must be absent and Charges/PerTransaction/Record/ChargesAccountOwner must be absent.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.ChargesAccount is not null) || (x?.GroupHeader?.ChargesAccountOwner is not null)) || ((!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.ChargesAccount is not null)) && (!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.ChargesAccountOwner is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.Record ?? []).All(i1 => !(i1?.ChargesAccount is not null))) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.Record ?? []).All(i2 => !(i2?.ChargesAccountOwner is not null)))))
-            .WithName("ChargesAccountHeaderOrTransaction1Rule")
-            .WithMessage("ChargesPaymentNotificationV03: When GroupHeader/ChargesAccount is present or GroupHeader/ChargesAccountOwner is present then Charges/PerTransaction/ChargesAccount must be absent and Charges/PerTransaction/ChargesAccountOwner must be absent and Charges/PerTransaction/Record/ChargesAccount must be absent and Charges/PerTransaction/Record/ChargesAccountOwner must be absent. (ChargesAccountHeaderOrTransaction1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAccountHeaderOrTransaction1Rule", "ChargesPaymentNotificationV03: When GroupHeader/ChargesAccount is present or GroupHeader/ChargesAccountOwner is present then Charges/PerTransaction/ChargesAccount must be absent and Charges/PerTransaction/ChargesAccountOwner must be absent and Charges/PerTransaction/Record/ChargesAccount must be absent and Charges/PerTransaction/Record/ChargesAccountOwner must be absent. (ChargesAccountHeaderOrTransaction1Rule).", property, expected);
+            if ((x?.GroupHeader?.ChargesAccount is not null) || (x?.GroupHeader?.ChargesAccountOwner is not null))
+            {
+                if (!(!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.ChargesAccount is not null)))
+                    Fail("Charges.PerTransaction.ChargesAccount", "must not be present");
+                if (!(!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.ChargesAccountOwner is not null)))
+                    Fail("Charges.PerTransaction.ChargesAccountOwner", "must not be present");
+                var r2 = 0;
+                foreach (var i1 in (x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.Record ?? [])
+                {
+                    if (!(!(i1?.ChargesAccount is not null)))
+                        Fail("Charges.PerTransaction.Record[" + r2 + "].ChargesAccount", "must not be present");
+                    r2++;
+                }
+                var r4 = 0;
+                foreach (var i2 in (x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerTransaction)?.Value?.Record ?? [])
+                {
+                    if (!(!(i2?.ChargesAccountOwner is not null)))
+                        Fail("Charges.PerTransaction.Record[" + r4 + "].ChargesAccountOwner", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // ── ChargesAccountHeaderOrType2Rule ── if Charges.PerType[*].ChargesAccount is present or Charges.PerType[*].ChargesAccountOwner is present or Charges.PerType[*].Record[*].ChargesAccount is present or Charges.PerType[*].Record[*].ChargesAccountOwner is present: GroupHeader.ChargesAccount is absent and GroupHeader.ChargesAccountOwner is absent
         // When Charges/PerType/ChargesAccount is present or Charges/PerType/ChargesAccountOwner is present or Charges/PerType/Record/ChargesAccount is present or Charges/PerType/Record/ChargesAccountOwner then GroupHeader/ChargesAccount must be absent and GroupHeader/ChargesAccountOwner must be absent.
-        RuleFor(x => x)
-            .Must(x => !((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.ChargesAccount is not null) && ((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.ChargesAccount is not null)) || (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.ChargesAccountOwner is not null) && ((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.ChargesAccountOwner is not null)) || ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.Record ?? []).All(i1 => i1?.ChargesAccount is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.Record ?? []).Any(i2 => i2?.ChargesAccount is not null))) || ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.Record ?? []).All(i3 => i3?.ChargesAccountOwner is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.Record ?? []).Any(i4 => i4?.ChargesAccountOwner is not null)))) || ((!(x?.GroupHeader?.ChargesAccount is not null)) && (!(x?.GroupHeader?.ChargesAccountOwner is not null))))
-            .WithName("ChargesAccountHeaderOrType2Rule")
-            .WithMessage("ChargesPaymentNotificationV03: When Charges/PerType/ChargesAccount is present or Charges/PerType/ChargesAccountOwner is present or Charges/PerType/Record/ChargesAccount is present or Charges/PerType/Record/ChargesAccountOwner then GroupHeader/ChargesAccount must be absent and GroupHeader/ChargesAccountOwner must be absent. (ChargesAccountHeaderOrType2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAccountHeaderOrType2Rule", "ChargesPaymentNotificationV03: When Charges/PerType/ChargesAccount is present or Charges/PerType/ChargesAccountOwner is present or Charges/PerType/Record/ChargesAccount is present or Charges/PerType/Record/ChargesAccountOwner then GroupHeader/ChargesAccount must be absent and GroupHeader/ChargesAccountOwner must be absent. (ChargesAccountHeaderOrType2Rule).", property, expected);
+            if ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.ChargesAccount is not null) && ((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.ChargesAccount is not null)) || (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.ChargesAccountOwner is not null) && ((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.ChargesAccountOwner is not null)) || ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.Record ?? []).All(i1 => i1?.ChargesAccount is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.Record ?? []).Any(i2 => i2?.ChargesAccount is not null))) || ((((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.Record ?? []).All(i3 => i3?.ChargesAccountOwner is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.Record ?? []).Any(i4 => i4?.ChargesAccountOwner is not null))))
+            {
+                if (!(!(x?.GroupHeader?.ChargesAccount is not null)))
+                    Fail("GroupHeader.ChargesAccount", "must not be present");
+                if (!(!(x?.GroupHeader?.ChargesAccountOwner is not null)))
+                    Fail("GroupHeader.ChargesAccountOwner", "must not be present");
+            }
+        });
 
         // ── ChargesAccountHeaderOrType1Rule ── if GroupHeader.ChargesAccount is present or GroupHeader.ChargesAccountOwner is present: Charges.PerType[*].ChargesAccount is absent and Charges.PerType[*].ChargesAccountOwner is absent and Charges.PerType[*].Record[*].ChargesAccount is absent and Charges.PerType[*].Record[*].ChargesAccountOwner is absent
         // When GroupHeader/ChargesAccount is present or GroupHeader/ChargesAccountOwner is present then Charges/PerType/ChargesAccount must be absent and Charges/PerType/ChargesAccountOwner must be absent and Charges/PerType/Record/ChargesAccount must be absent and Charges/PerType/Record/ChargesAccountOwner must be absent.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.ChargesAccount is not null) || (x?.GroupHeader?.ChargesAccountOwner is not null)) || ((!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.ChargesAccount is not null)) && (!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.ChargesAccountOwner is not null)) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.Record ?? []).All(i1 => !(i1?.ChargesAccount is not null))) && (((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.Record ?? []).All(i2 => !(i2?.ChargesAccountOwner is not null)))))
-            .WithName("ChargesAccountHeaderOrType1Rule")
-            .WithMessage("ChargesPaymentNotificationV03: When GroupHeader/ChargesAccount is present or GroupHeader/ChargesAccountOwner is present then Charges/PerType/ChargesAccount must be absent and Charges/PerType/ChargesAccountOwner must be absent and Charges/PerType/Record/ChargesAccount must be absent and Charges/PerType/Record/ChargesAccountOwner must be absent. (ChargesAccountHeaderOrType1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargesAccountHeaderOrType1Rule", "ChargesPaymentNotificationV03: When GroupHeader/ChargesAccount is present or GroupHeader/ChargesAccountOwner is present then Charges/PerType/ChargesAccount must be absent and Charges/PerType/ChargesAccountOwner must be absent and Charges/PerType/Record/ChargesAccount must be absent and Charges/PerType/Record/ChargesAccountOwner must be absent. (ChargesAccountHeaderOrType1Rule).", property, expected);
+            if ((x?.GroupHeader?.ChargesAccount is not null) || (x?.GroupHeader?.ChargesAccountOwner is not null))
+            {
+                if (!(!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.ChargesAccount is not null)))
+                    Fail("Charges.PerType[*].ChargesAccount", "must not be present");
+                if (!(!((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.ChargesAccountOwner is not null)))
+                    Fail("Charges.PerType[*].ChargesAccountOwner", "must not be present");
+                if (!(((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.Record ?? []).All(i1 => !(i1?.ChargesAccount is not null))))
+                    Fail("Charges.PerType[*].Record[*].ChargesAccount", "must not be present");
+                if (!(((x?.Charges as BeneficialStrategies.Iso20022.Choices.Charges5Choice.IPerType)?.Value?.Record ?? []).All(i2 => !(i2?.ChargesAccountOwner is not null))))
+                    Fail("Charges.PerType[*].Record[*].ChargesAccountOwner", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

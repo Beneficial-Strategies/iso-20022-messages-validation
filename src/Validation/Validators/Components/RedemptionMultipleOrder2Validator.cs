@@ -33,10 +33,16 @@ public partial class RedemptionMultipleOrder2Validator : AbstractValidator<IRede
         // ── BulkCashSettlementDetails1Rule ── if IndividualOrderDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.
         // (the rule is read from the prose (translations/BulkCashSettlementDetails1Rule.006e6ad3.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.IndividualOrderDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null)) || (!(x?.BulkCashSettlementDetails is not null)))
-            .WithName("BulkCashSettlementDetails1Rule")
-            .WithMessage("RedemptionMultipleOrder2: Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BulkCashSettlementDetails1Rule", "RedemptionMultipleOrder2: Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails1Rule).", property, expected);
+            if ((x?.IndividualOrderDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
+            {
+                if (!(!(x?.BulkCashSettlementDetails is not null)))
+                    Fail("BulkCashSettlementDetails", "must not be present");
+            }
+        });
 
         // SettlementCurrency5Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names IndividualOrderDetails/RequestedSettlementCurrency, which the items of SubscriptionMultipleOrder2 do not have: a defect of the specification's text, no meaning is guessed
         //   If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same as IndividualOrderDetails/RequestedSettlementCurrency in all occurrences of IndividualOrderDetails.

@@ -41,7 +41,7 @@ public class MandateRelatedInformation16ValidatorTests
                 b.Set(x => x.AmendmentInformationDetails).To(IsoDataFactory.Make<IAmendmentInformationDetails15>());
             }
         });
-        return _sut.TestValidate(msg).Errors.Any(e => e.ErrorMessage.EndsWith($"({rule})."));
+        return _sut.TestValidate(msg).Errors.Any(e => e.ErrorCode == rule);
     }
 
     [Fact]

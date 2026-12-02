@@ -32,10 +32,21 @@ public partial class SafekeepingAccount6Validator : AbstractValidator<ISafekeepi
 
         // ── BalanceQall1Rule ── if SubAccountDetails.Identification is present: InstructedBalance[*].Balance.Code is absent
         // If SubAccountDetails/Identification is present, then InstructedBalance/Balance/Code "QALL" is not allowed in any occurrence of InstructedBalance.
-        RuleFor(x => x)
-            .Must(x => !(x?.SubAccountDetails?.Identification is not null) || ((x?.InstructedBalance ?? []).All(i1 => !((i1?.Balance as BeneficialStrategies.Iso20022.Choices.UnitOrFaceAmountOrCode1Choice.ICode) is not null))))
-            .WithName("BalanceQall1Rule")
-            .WithMessage("SafekeepingAccount6: If SubAccountDetails/Identification is present, then InstructedBalance/Balance/Code \"QALL\" is not allowed in any occurrence of InstructedBalance. (BalanceQall1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceQall1Rule", "SafekeepingAccount6: If SubAccountDetails/Identification is present, then InstructedBalance/Balance/Code \"QALL\" is not allowed in any occurrence of InstructedBalance. (BalanceQall1Rule).", property, expected);
+            if (x?.SubAccountDetails?.Identification is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.InstructedBalance ?? [])
+                {
+                    if (!(!((i1?.Balance as BeneficialStrategies.Iso20022.Choices.UnitOrFaceAmountOrCode1Choice.ICode) is not null)))
+                        Fail("InstructedBalance[" + r2 + "].Balance.Code", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -68,31 +68,124 @@ public partial class CorporateActionMovementPreliminaryAdviceV01Validator : Abst
 
         // ── SafekeepingAccount1Rule ── if AccountDetails.ForAllAccounts is present and AccountDetails.ForAllAccounts.IdentificationCode equals General: CorporateActionMovementDetails[*].SecuritiesMovementDetails[*].SecurityDetails.MinimumNominalQuantity is absent and CorporateActionMovementDetails[*].SecuritiesMovementDetails[*].SecurityDetails.MinimumExercisableQuantity is absent and CorporateActionMovementDetails[*].SecuritiesMovementDetails[*].SecurityDetails.MinimumExercisableQuantity is absent and CorporateActionMovementDetails[*].SecuritiesMovementDetails[*].SecurityDetails.ContractSize is absent
         // If AccountDetails/ForAllAccounts/IdentificationCode value is GENR then any element in the list (MinimumNominalQuantity, MinimumExercisableQuantity,MinimumExercisableMultipleQuantity, ContractSize) must not be present in any occurrences of CorporateActionMovementDetails/SecuritiesMovementDetails/SecurityDetails; (MT564 Rule C2 - part 1).
-        RuleFor(x => x)
-            .Must(x => !(((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification7Choice.IForAllAccounts) is not null) && ((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification7Choice.IForAllAccounts)?.IdentificationCode == SafekeepingAccountIdentification1Code.General)) || (((x?.CorporateActionMovementDetails ?? []).All(i1 => (i1?.SecuritiesMovementDetails ?? []).All(i2 => !(i2?.SecurityDetails?.MinimumNominalQuantity is not null)))) && ((x?.CorporateActionMovementDetails ?? []).All(i3 => (i3?.SecuritiesMovementDetails ?? []).All(i4 => !(i4?.SecurityDetails?.MinimumExercisableQuantity is not null)))) && ((x?.CorporateActionMovementDetails ?? []).All(i5 => (i5?.SecuritiesMovementDetails ?? []).All(i6 => !(i6?.SecurityDetails?.MinimumExercisableQuantity is not null)))) && ((x?.CorporateActionMovementDetails ?? []).All(i7 => (i7?.SecuritiesMovementDetails ?? []).All(i8 => !(i8?.SecurityDetails?.ContractSize is not null))))))
-            .WithName("SafekeepingAccount1Rule")
-            .WithMessage("CorporateActionMovementPreliminaryAdviceV01: If AccountDetails/ForAllAccounts/IdentificationCode value is GENR then any element in the list (MinimumNominalQuantity, MinimumExercisableQuantity,MinimumExercisableMultipleQuantity, ContractSize) must not be present in any occurrences of CorporateActionMovementDetails/SecuritiesMovementDetails/SecurityDetails; (MT564 Rule C2 - part 1). (SafekeepingAccount1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccount1Rule", "CorporateActionMovementPreliminaryAdviceV01: If AccountDetails/ForAllAccounts/IdentificationCode value is GENR then any element in the list (MinimumNominalQuantity, MinimumExercisableQuantity,MinimumExercisableMultipleQuantity, ContractSize) must not be present in any occurrences of CorporateActionMovementDetails/SecuritiesMovementDetails/SecurityDetails; (MT564 Rule C2 - part 1). (SafekeepingAccount1Rule).", property, expected);
+            if (((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification7Choice.IForAllAccounts) is not null) && ((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification7Choice.IForAllAccounts)?.IdentificationCode == SafekeepingAccountIdentification1Code.General))
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CorporateActionMovementDetails ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i2 in i1?.SecuritiesMovementDetails ?? [])
+                    {
+                        if (!(!(i2?.SecurityDetails?.MinimumNominalQuantity is not null)))
+                            Fail("CorporateActionMovementDetails[" + r2 + "].SecuritiesMovementDetails[" + r3 + "].SecurityDetails.MinimumNominalQuantity", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+                var r5 = 0;
+                foreach (var i3 in x?.CorporateActionMovementDetails ?? [])
+                {
+                    var r6 = 0;
+                    foreach (var i4 in i3?.SecuritiesMovementDetails ?? [])
+                    {
+                        if (!(!(i4?.SecurityDetails?.MinimumExercisableQuantity is not null)))
+                            Fail("CorporateActionMovementDetails[" + r5 + "].SecuritiesMovementDetails[" + r6 + "].SecurityDetails.MinimumExercisableQuantity", "must not be present");
+                        r6++;
+                    }
+                    r5++;
+                }
+                var r8 = 0;
+                foreach (var i5 in x?.CorporateActionMovementDetails ?? [])
+                {
+                    var r9 = 0;
+                    foreach (var i6 in i5?.SecuritiesMovementDetails ?? [])
+                    {
+                        if (!(!(i6?.SecurityDetails?.MinimumExercisableQuantity is not null)))
+                            Fail("CorporateActionMovementDetails[" + r8 + "].SecuritiesMovementDetails[" + r9 + "].SecurityDetails.MinimumExercisableQuantity", "must not be present");
+                        r9++;
+                    }
+                    r8++;
+                }
+                var r11 = 0;
+                foreach (var i7 in x?.CorporateActionMovementDetails ?? [])
+                {
+                    var r12 = 0;
+                    foreach (var i8 in i7?.SecuritiesMovementDetails ?? [])
+                    {
+                        if (!(!(i8?.SecurityDetails?.ContractSize is not null)))
+                            Fail("CorporateActionMovementDetails[" + r11 + "].SecuritiesMovementDetails[" + r12 + "].SecurityDetails.ContractSize", "must not be present");
+                        r12++;
+                    }
+                    r11++;
+                }
+            }
+        });
 
         // ── SafekeepingAccount2Rule ── if AccountDetails.ForAllAccounts is present and AccountDetails.ForAllAccounts.IdentificationCode equals General: CorporateActionMovementDetails[*].CashMovementDetails[*].AmountDetails is absent
         // If AccountDetails/ForAllAccounts/IdentificationCode value is GENR then AmountDetails must not be present in any occurrences of CorporateActionMovementDetails/CashMovementDetails. (MT564 Rule C2 - part 2).
-        RuleFor(x => x)
-            .Must(x => !(((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification7Choice.IForAllAccounts) is not null) && ((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification7Choice.IForAllAccounts)?.IdentificationCode == SafekeepingAccountIdentification1Code.General)) || ((x?.CorporateActionMovementDetails ?? []).All(i1 => (i1?.CashMovementDetails ?? []).All(i2 => !(i2?.AmountDetails is not null)))))
-            .WithName("SafekeepingAccount2Rule")
-            .WithMessage("CorporateActionMovementPreliminaryAdviceV01: If AccountDetails/ForAllAccounts/IdentificationCode value is GENR then AmountDetails must not be present in any occurrences of CorporateActionMovementDetails/CashMovementDetails. (MT564 Rule C2 - part 2). (SafekeepingAccount2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccount2Rule", "CorporateActionMovementPreliminaryAdviceV01: If AccountDetails/ForAllAccounts/IdentificationCode value is GENR then AmountDetails must not be present in any occurrences of CorporateActionMovementDetails/CashMovementDetails. (MT564 Rule C2 - part 2). (SafekeepingAccount2Rule).", property, expected);
+            if (((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification7Choice.IForAllAccounts) is not null) && ((x?.AccountDetails as BeneficialStrategies.Iso20022.Choices.AccountIdentification7Choice.IForAllAccounts)?.IdentificationCode == SafekeepingAccountIdentification1Code.General))
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CorporateActionMovementDetails ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i2 in i1?.CashMovementDetails ?? [])
+                    {
+                        if (!(!(i2?.AmountDetails is not null)))
+                            Fail("CorporateActionMovementDetails[" + r2 + "].CashMovementDetails[" + r3 + "].AmountDetails", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         // ── OtherEventRule ── if CorporateActionGeneralInformation.EventType.Code is present and CorporateActionGeneralInformation.EventType.Code equals OtherEvent: AdditionalInformation is present and AdditionalInformation.AdditionalText is present and AdditionalInformation.AdditionalText.AdditionalInformation[1] is present
         // If CorporateActionGeneralInformation/EventType/Code is OTHR, then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C4).
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType3Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType3Choice.ICode)?.Value == CorporateActionEventType6Code.OtherEvent)) || ((x?.AdditionalInformation is not null) && (x?.AdditionalInformation?.AdditionalText is not null) && (x?.AdditionalInformation?.AdditionalText?.AdditionalInformation?.Skip(0).FirstOrDefault() is not null)))
-            .WithName("OtherEventRule")
-            .WithMessage("CorporateActionMovementPreliminaryAdviceV01: If CorporateActionGeneralInformation/EventType/Code is OTHR, then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C4). (OtherEventRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OtherEventRule", "CorporateActionMovementPreliminaryAdviceV01: If CorporateActionGeneralInformation/EventType/Code is OTHR, then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C4). (OtherEventRule).", property, expected);
+            if (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType3Choice.ICode) is not null) && ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType3Choice.ICode)?.Value == CorporateActionEventType6Code.OtherEvent))
+            {
+                if (!(x?.AdditionalInformation is not null))
+                    Fail("AdditionalInformation", "must be present");
+                if (!(x?.AdditionalInformation?.AdditionalText is not null))
+                    Fail("AdditionalInformation.AdditionalText", "must be present");
+                if (!(x?.AdditionalInformation?.AdditionalText?.AdditionalInformation?.Skip(0).FirstOrDefault() is not null))
+                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation[0]", "must be present");
+            }
+        });
 
         // ── IntermediateSecuritiesDistributionRule ── if CorporateActionGeneralInformation.EventType.Code equals IntermediateSecuritiesDistribution: CorporateActionMovementDetails[*].IntermediateSecuritiesDistributionType is present
         // If CorporateActionGeneralInformation/EventType/Code is RHDI, then CorporateActionMovementDetails/IntermediateSecuritiesDistributionType must be present in at least one occurrence of CorporateActionMovementDetails. (MT 564 NVR C12).
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType3Choice.ICode)?.Value == CorporateActionEventType6Code.IntermediateSecuritiesDistribution) || (((x?.CorporateActionMovementDetails ?? []).All(i1 => i1?.IntermediateSecuritiesDistributionType is not null)) && ((x?.CorporateActionMovementDetails ?? []).Any(i2 => i2?.IntermediateSecuritiesDistributionType is not null))))
-            .WithName("IntermediateSecuritiesDistributionRule")
-            .WithMessage("CorporateActionMovementPreliminaryAdviceV01: If CorporateActionGeneralInformation/EventType/Code is RHDI, then CorporateActionMovementDetails/IntermediateSecuritiesDistributionType must be present in at least one occurrence of CorporateActionMovementDetails. (MT 564 NVR C12). (IntermediateSecuritiesDistributionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediateSecuritiesDistributionRule", "CorporateActionMovementPreliminaryAdviceV01: If CorporateActionGeneralInformation/EventType/Code is RHDI, then CorporateActionMovementDetails/IntermediateSecuritiesDistributionType must be present in at least one occurrence of CorporateActionMovementDetails. (MT 564 NVR C12). (IntermediateSecuritiesDistributionRule).", property, expected);
+            if ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType3Choice.ICode)?.Value == CorporateActionEventType6Code.IntermediateSecuritiesDistribution)
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.CorporateActionMovementDetails ?? [])
+                {
+                    found1++;
+                    if (!(i1?.IntermediateSecuritiesDistributionType is not null))
+                        Fail("CorporateActionMovementDetails[" + r2 + "].IntermediateSecuritiesDistributionType", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("CorporateActionMovementDetails", "must have at least one occurrence with IntermediateSecuritiesDistributionType");
+            }
+        });
 
         // ── CoexistenceCharacterSetXRule ── during the coexistence with ISO 15022, every text field of the message uses only characters of the ISO 15022 character set X (the set the text means: it lists no digits and no space; ruling on issue 94)
         // During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
@@ -101,7 +194,7 @@ public partial class CorporateActionMovementPreliminaryAdviceV01Validator : Abst
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "CorporateActionMovementPreliminaryAdviceV01: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceCharacterSetXRule" });
+                ctx.Report("CoexistenceCharacterSetXRule", "CorporateActionMovementPreliminaryAdviceV01: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule).", finding.Property, finding.Detail);
         });
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
@@ -111,7 +204,7 @@ public partial class CorporateActionMovementPreliminaryAdviceV01Validator : Abst
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "CorporateActionMovementPreliminaryAdviceV01: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "CorporateActionMovementPreliminaryAdviceV01: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         AddHandWrittenRules();

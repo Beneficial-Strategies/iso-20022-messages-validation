@@ -45,10 +45,16 @@ public partial class EstimatedFundCashForecast6Validator : AbstractValidator<IEs
         // ── ExceptionalCashFlowIndicatorRule ── if ExceptionalNetCashFlowIndicator equals true: EstimatedCashInForecastDetails.ExceptionalCashFlowIndicator is present or EstimatedCashOutForecastDetails.ExceptionalCashFlowIndicator is present
         // If Exceptional NetCashFlowIndicator is "true" or "1" (Yes), then either EstimatedCashInForecastDetails/ExceptionalCashFlowIndicator or EstimatedCashOutForecastDetails/ExceptionalCashFlowIndicator must be present. Both may be present.
         // (the rule is read from the prose (translations/ExceptionalCashFlowIndicatorRule.39c698d4.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ExceptionalNetCashFlowIndicator, "true")) || (((x?.EstimatedCashInForecastDetails ?? []).Any(i1 => i1?.ExceptionalCashFlowIndicator is not null)) || ((x?.EstimatedCashOutForecastDetails ?? []).Any(i2 => i2?.ExceptionalCashFlowIndicator is not null))))
-            .WithName("ExceptionalCashFlowIndicatorRule")
-            .WithMessage("EstimatedFundCashForecast6: If Exceptional NetCashFlowIndicator is \"true\" or \"1\" (Yes), then either EstimatedCashInForecastDetails/ExceptionalCashFlowIndicator or EstimatedCashOutForecastDetails/ExceptionalCashFlowIndicator must be present. Both may be present. (ExceptionalCashFlowIndicatorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ExceptionalCashFlowIndicatorRule", "EstimatedFundCashForecast6: If Exceptional NetCashFlowIndicator is \"true\" or \"1\" (Yes), then either EstimatedCashInForecastDetails/ExceptionalCashFlowIndicator or EstimatedCashOutForecastDetails/ExceptionalCashFlowIndicator must be present. Both may be present. (ExceptionalCashFlowIndicatorRule).", property, expected);
+            if (RuleOps.IsText(x?.ExceptionalNetCashFlowIndicator, "true"))
+            {
+                if (!(((x?.EstimatedCashInForecastDetails ?? []).Any(i1 => i1?.ExceptionalCashFlowIndicator is not null)) || ((x?.EstimatedCashOutForecastDetails ?? []).Any(i2 => i2?.ExceptionalCashFlowIndicator is not null))))
+                    Fail("EstimatedCashInForecastDetails.ExceptionalCashFlowIndicator", "one of these must hold: EstimatedCashInForecastDetails.ExceptionalCashFlowIndicator is present or EstimatedCashOutForecastDetails.ExceptionalCashFlowIndicator is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

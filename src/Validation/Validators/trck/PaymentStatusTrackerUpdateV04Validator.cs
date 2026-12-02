@@ -28,24 +28,33 @@ public partial class PaymentStatusTrackerUpdateV04Validator : AbstractValidator<
 
         // ── TrackerInformingPartyRule ── GroupHeader.TrackerInformingParty is present or TrackerStatusAndTransaction[*].Transaction[*].TrackerInformingParty is present
         // GroupHeader/TrackerInformingParty or TrackerStatusAndTransaction/TrackerInformingParty must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.GroupHeader?.TrackerInformingParty is not null) || (((x?.TrackerStatusAndTransaction ?? []).All(i1 => (i1?.Transaction ?? []).All(i2 => i2?.TrackerInformingParty is not null))) && ((x?.TrackerStatusAndTransaction ?? []).Any(i3 => (i3?.Transaction ?? []).Any(i4 => i4?.TrackerInformingParty is not null)))))
-            .WithName("TrackerInformingPartyRule")
-            .WithMessage("PaymentStatusTrackerUpdateV04: GroupHeader/TrackerInformingParty or TrackerStatusAndTransaction/TrackerInformingParty must be present. (TrackerInformingPartyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TrackerInformingPartyRule", "PaymentStatusTrackerUpdateV04: GroupHeader/TrackerInformingParty or TrackerStatusAndTransaction/TrackerInformingParty must be present. (TrackerInformingPartyRule).", property, expected);
+            if (!((x?.GroupHeader?.TrackerInformingParty is not null) || (((x?.TrackerStatusAndTransaction ?? []).All(i1 => (i1?.Transaction ?? []).All(i2 => i2?.TrackerInformingParty is not null))) && ((x?.TrackerStatusAndTransaction ?? []).Any(i3 => (i3?.Transaction ?? []).Any(i4 => i4?.TrackerInformingParty is not null))))))
+                Fail("GroupHeader.TrackerInformingParty", "one of these must hold: GroupHeader.TrackerInformingParty is present or TrackerStatusAndTransaction[*].Transaction[*].TrackerInformingParty is present");
+        });
 
         // ── TrackerInformedPartyRule ── GroupHeader.TrackerInformedParty is absent or TrackerStatusAndTransaction[*].Transaction[*].TrackerInformedParty is absent
         // GroupHeader/TrackerInformedParty must be absent or TrackerStatusAndTransaction/Transaction/TrackerInformedParty must be absent.
-        RuleFor(x => x)
-            .Must(x => (!(x?.GroupHeader?.TrackerInformedParty is not null)) || ((x?.TrackerStatusAndTransaction ?? []).All(i1 => (i1?.Transaction ?? []).All(i2 => !(i2?.TrackerInformedParty is not null)))))
-            .WithName("TrackerInformedPartyRule")
-            .WithMessage("PaymentStatusTrackerUpdateV04: GroupHeader/TrackerInformedParty must be absent or TrackerStatusAndTransaction/Transaction/TrackerInformedParty must be absent. (TrackerInformedPartyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TrackerInformedPartyRule", "PaymentStatusTrackerUpdateV04: GroupHeader/TrackerInformedParty must be absent or TrackerStatusAndTransaction/Transaction/TrackerInformedParty must be absent. (TrackerInformedPartyRule).", property, expected);
+            if (!((!(x?.GroupHeader?.TrackerInformedParty is not null)) || ((x?.TrackerStatusAndTransaction ?? []).All(i1 => (i1?.Transaction ?? []).All(i2 => !(i2?.TrackerInformedParty is not null))))))
+                Fail("GroupHeader.TrackerInformedParty", "one of these must hold: GroupHeader.TrackerInformedParty is absent or TrackerStatusAndTransaction[*].Transaction[*].TrackerInformedParty is absent");
+        });
 
         // ── TrackerInformingParty2Rule ── GroupHeader.TrackerInformingParty is absent or TrackerStatusAndTransaction[*].Transaction[*].TrackerInformingParty is absent
         // If GroupHeader/TrackerInformingParty is present, then TrackerStatusAndTransaction/TrackerInformingParty is not allowed.
-        RuleFor(x => x)
-            .Must(x => (!(x?.GroupHeader?.TrackerInformingParty is not null)) || ((x?.TrackerStatusAndTransaction ?? []).All(i1 => (i1?.Transaction ?? []).All(i2 => !(i2?.TrackerInformingParty is not null)))))
-            .WithName("TrackerInformingParty2Rule")
-            .WithMessage("PaymentStatusTrackerUpdateV04: If GroupHeader/TrackerInformingParty is present, then TrackerStatusAndTransaction/TrackerInformingParty is not allowed. (TrackerInformingParty2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TrackerInformingParty2Rule", "PaymentStatusTrackerUpdateV04: If GroupHeader/TrackerInformingParty is present, then TrackerStatusAndTransaction/TrackerInformingParty is not allowed. (TrackerInformingParty2Rule).", property, expected);
+            if (!((!(x?.GroupHeader?.TrackerInformingParty is not null)) || ((x?.TrackerStatusAndTransaction ?? []).All(i1 => (i1?.Transaction ?? []).All(i2 => !(i2?.TrackerInformingParty is not null))))))
+                Fail("GroupHeader.TrackerInformingParty", "one of these must hold: GroupHeader.TrackerInformingParty is absent or TrackerStatusAndTransaction[*].Transaction[*].TrackerInformingParty is absent");
+        });
 
         AddHandWrittenRules();
     }

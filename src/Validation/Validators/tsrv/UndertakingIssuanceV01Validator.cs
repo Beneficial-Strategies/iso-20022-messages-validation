@@ -26,31 +26,55 @@ public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndert
 
         // ── Applicant1Rule ── if UndertakingIssuanceDetails.IssuanceType equals ISSU: UndertakingIssuanceDetails.Applicant[*] is present
         // If IssuanceType is "ISSU" then Applicant must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedDirect) || (((x?.UndertakingIssuanceDetails?.Applicant ?? []).All(i1 => i1 is not null)) && ((x?.UndertakingIssuanceDetails?.Applicant?.Any() ?? false))))
-            .WithName("Applicant1Rule")
-            .WithMessage("UndertakingIssuanceV01: If IssuanceType is \"ISSU\" then Applicant must be present. (Applicant1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Applicant1Rule", "UndertakingIssuanceV01: If IssuanceType is \"ISSU\" then Applicant must be present. (Applicant1Rule).", property, expected);
+            if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedDirect)
+            {
+                if (!(((x?.UndertakingIssuanceDetails?.Applicant ?? []).All(i1 => i1 is not null)) && ((x?.UndertakingIssuanceDetails?.Applicant?.Any() ?? false))))
+                    Fail("UndertakingIssuanceDetails.Applicant[*]", "must be present");
+            }
+        });
 
         // ── Applicant2Rule ── if UndertakingIssuanceDetails.IssuanceType equals ISAD: UndertakingIssuanceDetails.Applicant[*] is present
         // If IssuanceType is "ISAD" then Applicant must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingViaAdvisingParty) || (((x?.UndertakingIssuanceDetails?.Applicant ?? []).All(i1 => i1 is not null)) && ((x?.UndertakingIssuanceDetails?.Applicant?.Any() ?? false))))
-            .WithName("Applicant2Rule")
-            .WithMessage("UndertakingIssuanceV01: If IssuanceType is \"ISAD\" then Applicant must be present. (Applicant2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Applicant2Rule", "UndertakingIssuanceV01: If IssuanceType is \"ISAD\" then Applicant must be present. (Applicant2Rule).", property, expected);
+            if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingViaAdvisingParty)
+            {
+                if (!(((x?.UndertakingIssuanceDetails?.Applicant ?? []).All(i1 => i1 is not null)) && ((x?.UndertakingIssuanceDetails?.Applicant?.Any() ?? false))))
+                    Fail("UndertakingIssuanceDetails.Applicant[*]", "must be present");
+            }
+        });
 
         // ── Applicant3Rule ── if UndertakingIssuanceDetails.IssuanceType equals ISCO: UndertakingIssuanceDetails.Applicant[*] is present
         // If IssuanceType is "ISCO" then Applicant must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedViaConfirmingParty) || (((x?.UndertakingIssuanceDetails?.Applicant ?? []).All(i1 => i1 is not null)) && ((x?.UndertakingIssuanceDetails?.Applicant?.Any() ?? false))))
-            .WithName("Applicant3Rule")
-            .WithMessage("UndertakingIssuanceV01: If IssuanceType is \"ISCO\" then Applicant must be present. (Applicant3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Applicant3Rule", "UndertakingIssuanceV01: If IssuanceType is \"ISCO\" then Applicant must be present. (Applicant3Rule).", property, expected);
+            if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedViaConfirmingParty)
+            {
+                if (!(((x?.UndertakingIssuanceDetails?.Applicant ?? []).All(i1 => i1 is not null)) && ((x?.UndertakingIssuanceDetails?.Applicant?.Any() ?? false))))
+                    Fail("UndertakingIssuanceDetails.Applicant[*]", "must be present");
+            }
+        });
 
         // ── Applicant4Rule ── if UndertakingIssuanceDetails.IssuanceType equals CRQL: UndertakingIssuanceDetails.Applicant[*] is absent
         // If IssuanceType is "CRQL" then Applicant must not be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.CounterUndertakingRequestForLocalUndertaking) || ((x?.UndertakingIssuanceDetails?.Applicant ?? []).All(i1 => !(i1 is not null))))
-            .WithName("Applicant4Rule")
-            .WithMessage("UndertakingIssuanceV01: If IssuanceType is \"CRQL\" then Applicant must not be present. (Applicant4Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Applicant4Rule", "UndertakingIssuanceV01: If IssuanceType is \"CRQL\" then Applicant must not be present. (Applicant4Rule).", property, expected);
+            if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.CounterUndertakingRequestForLocalUndertaking)
+            {
+                if (!((x?.UndertakingIssuanceDetails?.Applicant ?? []).All(i1 => !(i1 is not null))))
+                    Fail("UndertakingIssuanceDetails.Applicant[*]", "must not be present");
+            }
+        });
 
         // Applicant5Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names the code QRQC, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on
         //   If IssuanceType is "QRQC" then Applicant must not be present.
@@ -60,41 +84,71 @@ public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndert
 
         // ── IssuanceType1Rule ── if UndertakingIssuanceDetails.IssuanceType equals CRQL: UndertakingIssuanceDetails.RequestedLocalUndertaking is present
         // If IssuanceType is "CRQL" then LocalUndertakingDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.CounterUndertakingRequestForLocalUndertaking) || (x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null))
-            .WithName("IssuanceType1Rule")
-            .WithMessage("UndertakingIssuanceV01: If IssuanceType is \"CRQL\" then LocalUndertakingDetails must be present. (IssuanceType1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IssuanceType1Rule", "UndertakingIssuanceV01: If IssuanceType is \"CRQL\" then LocalUndertakingDetails must be present. (IssuanceType1Rule).", property, expected);
+            if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.CounterUndertakingRequestForLocalUndertaking)
+            {
+                if (!(x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null))
+                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must be present");
+            }
+        });
 
         // ── IssuanceType2Rule ── if UndertakingIssuanceDetails.IssuanceType equals CRQC: UndertakingIssuanceDetails.RequestedLocalUndertaking is present
         // If IssuanceType is "QRQC" then LocalUndertakingDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.CounterUndertakingRequestForCounterUndertaking) || (x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null))
-            .WithName("IssuanceType2Rule")
-            .WithMessage("UndertakingIssuanceV01: If IssuanceType is \"QRQC\" then LocalUndertakingDetails must be present. (IssuanceType2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IssuanceType2Rule", "UndertakingIssuanceV01: If IssuanceType is \"QRQC\" then LocalUndertakingDetails must be present. (IssuanceType2Rule).", property, expected);
+            if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.CounterUndertakingRequestForCounterUndertaking)
+            {
+                if (!(x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null))
+                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must be present");
+            }
+        });
 
         // IssuanceType3Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on
         //   If IssuanceType is "CRQB" then LocalUndertakingDetails must be present.
 
         // ── IssuanceType4Rule ── if UndertakingIssuanceDetails.IssuanceType equals ISSU: UndertakingIssuanceDetails.RequestedLocalUndertaking is absent
         // If IssuanceType is "ISSU" then LocalUndertakingDetails must not be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedDirect) || (!(x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null)))
-            .WithName("IssuanceType4Rule")
-            .WithMessage("UndertakingIssuanceV01: If IssuanceType is \"ISSU\" then LocalUndertakingDetails must not be present. (IssuanceType4Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IssuanceType4Rule", "UndertakingIssuanceV01: If IssuanceType is \"ISSU\" then LocalUndertakingDetails must not be present. (IssuanceType4Rule).", property, expected);
+            if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedDirect)
+            {
+                if (!(!(x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null)))
+                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must not be present");
+            }
+        });
 
         // ── IssuanceType5Rule ── if UndertakingIssuanceDetails.IssuanceType equals ISAD: UndertakingIssuanceDetails.RequestedLocalUndertaking is absent
         // If IssuanceType is "ISAD" then LocalUndertakingDetails must not be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingViaAdvisingParty) || (!(x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null)))
-            .WithName("IssuanceType5Rule")
-            .WithMessage("UndertakingIssuanceV01: If IssuanceType is \"ISAD\" then LocalUndertakingDetails must not be present. (IssuanceType5Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IssuanceType5Rule", "UndertakingIssuanceV01: If IssuanceType is \"ISAD\" then LocalUndertakingDetails must not be present. (IssuanceType5Rule).", property, expected);
+            if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingViaAdvisingParty)
+            {
+                if (!(!(x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null)))
+                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must not be present");
+            }
+        });
 
         // ── IssuanceType6Rule ── if UndertakingIssuanceDetails.IssuanceType equals ISCO: UndertakingIssuanceDetails.RequestedLocalUndertaking is absent
         // If IssuanceType is "ISCO" then LocalUndertakingDetails must not be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedViaConfirmingParty) || (!(x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null)))
-            .WithName("IssuanceType6Rule")
-            .WithMessage("UndertakingIssuanceV01: If IssuanceType is \"ISCO\" then LocalUndertakingDetails must not be present. (IssuanceType6Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IssuanceType6Rule", "UndertakingIssuanceV01: If IssuanceType is \"ISCO\" then LocalUndertakingDetails must not be present. (IssuanceType6Rule).", property, expected);
+            if (x?.UndertakingIssuanceDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedViaConfirmingParty)
+            {
+                if (!(!(x?.UndertakingIssuanceDetails?.RequestedLocalUndertaking is not null)))
+                    Fail("UndertakingIssuanceDetails.RequestedLocalUndertaking", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

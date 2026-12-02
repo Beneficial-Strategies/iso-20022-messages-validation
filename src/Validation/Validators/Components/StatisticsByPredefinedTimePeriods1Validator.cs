@@ -29,6 +29,7 @@ public partial class StatisticsByPredefinedTimePeriods1Validator : AbstractValid
         RuleFor(x => x)
             .Must(x => (RuleOps.AllSame(new object?[] { x?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.LowestPriceValue12Months?.Amount?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.OneYearPriceChange?.Amount?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.ThreeYearPriceChange?.Amount?.Currency }))) && (RuleOps.AllSame(new object?[] { x?.HighestPriceValue12Months?.Amount?.Currency }.Concat(new object?[] { x?.FiveYearPriceChange?.Amount?.Currency }))))
             .WithName("StatisticsCurrency1Rule")
+            .WithErrorCode("StatisticsCurrency1Rule")
             .WithMessage("StatisticsByPredefinedTimePeriods1: If present, Currency in HighestPriceValue12Months, LowestPriceValue12Months, OneYearPriceChange, ThreeYearPriceChange and FiveYearPriceChange must be the same. (StatisticsCurrency1Rule).");
 
         AddHandWrittenRules();

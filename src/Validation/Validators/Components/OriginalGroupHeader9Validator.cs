@@ -26,10 +26,16 @@ public partial class OriginalGroupHeader9Validator : AbstractValidator<IOriginal
 
         // ── CancellationStatusReasonInformationRule ── if CancellationStatusReasonInformation[1] is present and CancellationStatusReasonInformation[*].AdditionalInformation[*] is present and GroupCancellationStatus is present: GroupCancellationStatus equals PendingCancellationRequest or GroupCancellationStatus equals RejectedCancellationRequest
         // If GroupCancellationStatus is present and is different from RJCR or PNCR, then CancellationStatusReasonInformation/AdditionalInformation is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.CancellationStatusReasonInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.CancellationStatusReasonInformation ?? []).All(i2 => (i2?.AdditionalInformation ?? []).All(i3 => RuleOps.Has(i3)))) && ((x?.CancellationStatusReasonInformation ?? []).Any(i4 => (i4?.AdditionalInformation?.Any() ?? false)))) && (x?.GroupCancellationStatus is not null)) || ((x?.GroupCancellationStatus == GroupCancellationStatus1Code.PendingCancellationRequest) || (x?.GroupCancellationStatus == GroupCancellationStatus1Code.RejectedCancellationRequest)))
-            .WithName("CancellationStatusReasonInformationRule")
-            .WithMessage("OriginalGroupHeader9: If GroupCancellationStatus is present and is different from RJCR or PNCR, then CancellationStatusReasonInformation/AdditionalInformation is not allowed. (CancellationStatusReasonInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CancellationStatusReasonInformationRule", "OriginalGroupHeader9: If GroupCancellationStatus is present and is different from RJCR or PNCR, then CancellationStatusReasonInformation/AdditionalInformation is not allowed. (CancellationStatusReasonInformationRule).", property, expected);
+            if ((x?.CancellationStatusReasonInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.CancellationStatusReasonInformation ?? []).All(i2 => (i2?.AdditionalInformation ?? []).All(i3 => RuleOps.Has(i3)))) && ((x?.CancellationStatusReasonInformation ?? []).Any(i4 => (i4?.AdditionalInformation?.Any() ?? false)))) && (x?.GroupCancellationStatus is not null))
+            {
+                if (!((x?.GroupCancellationStatus == GroupCancellationStatus1Code.PendingCancellationRequest) || (x?.GroupCancellationStatus == GroupCancellationStatus1Code.RejectedCancellationRequest)))
+                    Fail("GroupCancellationStatus", "one of these must hold: GroupCancellationStatus equals PendingCancellationRequest or GroupCancellationStatus equals RejectedCancellationRequest");
+            }
+        });
 
         // NumberOfTransactionsPerCancellationStatusGuideline: a guideline of the specification, not a rule to check:
         //   OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupCancellationStatus equals PACR.

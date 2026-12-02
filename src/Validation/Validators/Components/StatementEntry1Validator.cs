@@ -44,6 +44,7 @@ public partial class StatementEntry1Validator : AbstractValidator<IStatementEntr
         RuleFor(x => x)
             .Must(x => !(false) || (!(x?.BookingDate is not null)))
             .WithName("StatusAndBookingDateRule")
+            .WithErrorCode("StatusAndBookingDateRule")
             .WithMessage("StatementEntry1: If Status is pending, BookingDate must is not allowed. (StatusAndBookingDateRule).");
 
         // ReferenceGuideline: a guideline of the specification, not a rule to check:

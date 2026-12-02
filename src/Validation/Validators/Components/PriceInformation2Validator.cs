@@ -27,10 +27,16 @@ public partial class PriceInformation2Validator : AbstractValidator<IPriceInform
         // ── ValueRule ── if Type differs from MRKT: Value.UnknownIndicator is absent
         // If Type is not MRKT, then Value may not be expressed with UnknownIndicator.
         // (the rule is read from the prose (translations/ValueRule.a193faa7.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Type != TypeOfPrice11Code.Market) || (!((x?.Value as BeneficialStrategies.Iso20022.Choices.PriceRateOrAmountOrUnknownChoice.IUnknownIndicator) is not null)))
-            .WithName("ValueRule")
-            .WithMessage("PriceInformation2: If Type is not MRKT, then Value may not be expressed with UnknownIndicator. (ValueRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ValueRule", "PriceInformation2: If Type is not MRKT, then Value may not be expressed with UnknownIndicator. (ValueRule).", property, expected);
+            if (x?.Type != TypeOfPrice11Code.Market)
+            {
+                if (!(!((x?.Value as BeneficialStrategies.Iso20022.Choices.PriceRateOrAmountOrUnknownChoice.IUnknownIndicator) is not null)))
+                    Fail("Value.UnknownIndicator", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

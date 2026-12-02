@@ -49,10 +49,16 @@ public partial class CorporateActionInstructionV07Validator : AbstractValidator<
         // ── InstructionCancellationRequestIdentificationRule ── if ChangeInstructionIndicator equals true: InstructionCancellationRequestIdentification is present
         // If ChangeInstructionIndicator is 'true' or '1' (Yes), then InstructionCancellationRequestIdentification must be present.
         // (the rule is read from the prose (translations/InstructionCancellationRequestIdentificationRule.1042e9e7.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ChangeInstructionIndicator, "true")) || (x?.InstructionCancellationRequestIdentification is not null))
-            .WithName("InstructionCancellationRequestIdentificationRule")
-            .WithMessage("CorporateActionInstructionV07: If ChangeInstructionIndicator is 'true' or '1' (Yes), then InstructionCancellationRequestIdentification must be present. (InstructionCancellationRequestIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructionCancellationRequestIdentificationRule", "CorporateActionInstructionV07: If ChangeInstructionIndicator is 'true' or '1' (Yes), then InstructionCancellationRequestIdentification must be present. (InstructionCancellationRequestIdentificationRule).", property, expected);
+            if (RuleOps.IsText(x?.ChangeInstructionIndicator, "true"))
+            {
+                if (!(x?.InstructionCancellationRequestIdentification is not null))
+                    Fail("InstructionCancellationRequestIdentification", "must be present");
+            }
+        });
 
         // CorporateActionEventIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the message was solicited by the receiver (preceded by a CorporateActionNotification) is not in the message data (no element says it), so the condition cannot be evaluated
         //   If the CorporateActionInstruction message is unsolicited (that is, this instruction has not been preceded by an CorporateActionNotification), then, CorporateActionGeneralInformation/CorporateActionEventIdentification must be NONREF.
@@ -66,10 +72,16 @@ public partial class CorporateActionInstructionV07Validator : AbstractValidator<
         // ── OptionTypeRule ── if CorporateActionInstruction.OptionType.Code equals TAXI: BeneficialOwnerDetails is present
         // If CorporateActionInstruction/OptionType/Code value is TAXI (Tax Instruction), then at least one occurrence of BeneficialOwnerDetails must be present.
         // (the rule is read from the prose (translations/OptionTypeRule.fe059fe0.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption20Choice.ICode)?.Value == CorporateActionOption9Code.TaxInstruction) || ((x?.BeneficialOwnerDetails?.Any() ?? false)))
-            .WithName("OptionTypeRule")
-            .WithMessage("CorporateActionInstructionV07: If CorporateActionInstruction/OptionType/Code value is TAXI (Tax Instruction), then at least one occurrence of BeneficialOwnerDetails must be present. (OptionTypeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OptionTypeRule", "CorporateActionInstructionV07: If CorporateActionInstruction/OptionType/Code value is TAXI (Tax Instruction), then at least one occurrence of BeneficialOwnerDetails must be present. (OptionTypeRule).", property, expected);
+            if ((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption20Choice.ICode)?.Value == CorporateActionOption9Code.TaxInstruction)
+            {
+                if (!((x?.BeneficialOwnerDetails?.Any() ?? false)))
+                    Fail("BeneficialOwnerDetails", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

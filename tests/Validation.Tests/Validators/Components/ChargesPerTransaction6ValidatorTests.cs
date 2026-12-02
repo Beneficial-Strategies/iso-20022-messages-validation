@@ -51,8 +51,8 @@ public class ChargesPerTransaction6ValidatorTests
             .Set(x => x.Record).To([IsoDataFactory.With(MinimalRecord(), b2 => b2
                 .Set(x2 => x2.ChargesAccountAgent).To(ValidAgent()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ChargesAccountAgent2Rule");
-        Assert.Contains(result.Errors, e => e.PropertyName == "ChargesAccountAgentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ChargesAccountAgent2Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ChargesAccountAgentRule");
     }
 
     [Fact]
@@ -63,8 +63,8 @@ public class ChargesPerTransaction6ValidatorTests
             .Set(x => x.Record).To([IsoDataFactory.With(MinimalRecord(), b2 => b2
                 .Set(x2 => x2.ChargesAccountAgentAccount).To(ValidAccount()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ChargesAccountAgent2Rule");
-        Assert.Contains(result.Errors, e => e.PropertyName == "ChargesAccountAgentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ChargesAccountAgent2Rule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ChargesAccountAgentRule");
     }
 
     [Fact]
@@ -73,8 +73,8 @@ public class ChargesPerTransaction6ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.ChargesAccountAgent).To(ValidAgent()));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ChargesAccountAgent2Rule");
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ChargesAccountAgentRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ChargesAccountAgent2Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ChargesAccountAgentRule");
     }
 
     [Fact]
@@ -84,7 +84,7 @@ public class ChargesPerTransaction6ValidatorTests
             .Set(x => x.Record).To([IsoDataFactory.With(MinimalRecord(), b2 => b2
             .Set(x2 => x2.ChargesAccountAgent).To(ValidAgent()))]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ChargesAccountAgent2Rule");
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ChargesAccountAgentRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ChargesAccountAgent2Rule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ChargesAccountAgentRule");
     }
 }

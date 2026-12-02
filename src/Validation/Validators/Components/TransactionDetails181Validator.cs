@@ -29,34 +29,55 @@ public partial class TransactionDetails181Validator : AbstractValidator<ITransac
 
         // ── TransactionIdentificationPresenceRule ── if AccountOwnerTransactionIdentification.TransactionIdentification equals NONREF: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present or OtherTransactionIdentification is present
         // If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.AccountOwnerTransactionIdentification?.TransactionIdentification, "NONREF")) || ((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null) || (x?.OtherTransactionIdentification is not null)))
-            .WithName("TransactionIdentificationPresenceRule")
-            .WithMessage("TransactionDetails181: If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present. (TransactionIdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionIdentificationPresenceRule", "TransactionDetails181: If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present. (TransactionIdentificationPresenceRule).", property, expected);
+            if (RuleOps.IsText(x?.AccountOwnerTransactionIdentification?.TransactionIdentification, "NONREF"))
+            {
+                if (!((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null) || (x?.OtherTransactionIdentification is not null)))
+                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present or OtherTransactionIdentification is present");
+            }
+        });
 
         // NoAccountOwnerTransactionIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether a reference is available to the sender is not in the message data
         //   If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.
 
         // ── SafekeepingAccountOrBlockChainAddress1Rule ── if SafekeepingAccount is present: BlockChainAddressOrWallet is absent
         // If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.SafekeepingAccount is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress1Rule")
-            .WithMessage("TransactionDetails181: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress1Rule", "TransactionDetails181: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).", property, expected);
+            if (x?.SafekeepingAccount is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: SafekeepingAccount is absent
         // If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.SafekeepingAccount is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress2Rule")
-            .WithMessage("TransactionDetails181: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress2Rule", "TransactionDetails181: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.SafekeepingAccount is not null)))
+                    Fail("SafekeepingAccount", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress3Rule ── SafekeepingAccount is present or BlockChainAddressOrWallet is present
         // Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.
-        RuleFor(x => x)
-            .Must(x => (x?.SafekeepingAccount is not null) || (x?.BlockChainAddressOrWallet is not null))
-            .WithName("SafekeepingAccountOrBlockChainAddress3Rule")
-            .WithMessage("TransactionDetails181: Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both. (SafekeepingAccountOrBlockChainAddress3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress3Rule", "TransactionDetails181: Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both. (SafekeepingAccountOrBlockChainAddress3Rule).", property, expected);
+            if (!((x?.SafekeepingAccount is not null) || (x?.BlockChainAddressOrWallet is not null)))
+                Fail("SafekeepingAccount", "one of these must hold: SafekeepingAccount is present or BlockChainAddressOrWallet is present");
+        });
 
         AddHandWrittenRules();
     }

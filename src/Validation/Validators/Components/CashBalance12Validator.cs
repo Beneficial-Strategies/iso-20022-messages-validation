@@ -25,17 +25,29 @@ public partial class CashBalance12Validator : AbstractValidator<ICashBalance12>
 
         // ── CounterpartyIdentification1Rule ── if CounterpartyType is present and CounterpartyType equals Multilateral: CounterpartyIdentification[1] is absent
         // If at least one occurrence of CounterpartyType is present and is equal to Multilateral (MULT), then no occurrence of CounterpartyIdentification is allowed. If CounterpartyType is not present, then any occurrence of CounterpartyIdentification is optional.
-        RuleFor(x => x)
-            .Must(x => !((x?.CounterpartyType is not null) && (x?.CounterpartyType == BalanceCounterparty1Code.Multilateral)) || (!(x?.CounterpartyIdentification?.Skip(0).FirstOrDefault() is not null)))
-            .WithName("CounterpartyIdentification1Rule")
-            .WithMessage("CashBalance12: If at least one occurrence of CounterpartyType is present and is equal to Multilateral (MULT), then no occurrence of CounterpartyIdentification is allowed. If CounterpartyType is not present, then any occurrence of CounterpartyIdentification is optional. (CounterpartyIdentification1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CounterpartyIdentification1Rule", "CashBalance12: If at least one occurrence of CounterpartyType is present and is equal to Multilateral (MULT), then no occurrence of CounterpartyIdentification is allowed. If CounterpartyType is not present, then any occurrence of CounterpartyIdentification is optional. (CounterpartyIdentification1Rule).", property, expected);
+            if ((x?.CounterpartyType is not null) && (x?.CounterpartyType == BalanceCounterparty1Code.Multilateral))
+            {
+                if (!(!(x?.CounterpartyIdentification?.Skip(0).FirstOrDefault() is not null)))
+                    Fail("CounterpartyIdentification[0]", "must not be present");
+            }
+        });
 
         // ── CounterpartyIdentification2Rule ── if CounterpartyType is present and CounterpartyType equals Bilateral: CounterpartyIdentification[1] is present
         // If at least one occurrence of CounterpartyType is present and is equal to Bilateral (BILA), then at least one occurrence of CounterpartyIdentification must be present. If CounterpartyType is not present, then any occurrence of CounterpartyIdentification is optional.
-        RuleFor(x => x)
-            .Must(x => !((x?.CounterpartyType is not null) && (x?.CounterpartyType == BalanceCounterparty1Code.Bilateral)) || (x?.CounterpartyIdentification?.Skip(0).FirstOrDefault() is not null))
-            .WithName("CounterpartyIdentification2Rule")
-            .WithMessage("CashBalance12: If at least one occurrence of CounterpartyType is present and is equal to Bilateral (BILA), then at least one occurrence of CounterpartyIdentification must be present. If CounterpartyType is not present, then any occurrence of CounterpartyIdentification is optional. (CounterpartyIdentification2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CounterpartyIdentification2Rule", "CashBalance12: If at least one occurrence of CounterpartyType is present and is equal to Bilateral (BILA), then at least one occurrence of CounterpartyIdentification must be present. If CounterpartyType is not present, then any occurrence of CounterpartyIdentification is optional. (CounterpartyIdentification2Rule).", property, expected);
+            if ((x?.CounterpartyType is not null) && (x?.CounterpartyType == BalanceCounterparty1Code.Bilateral))
+            {
+                if (!(x?.CounterpartyIdentification?.Skip(0).FirstOrDefault() is not null))
+                    Fail("CounterpartyIdentification[0]", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

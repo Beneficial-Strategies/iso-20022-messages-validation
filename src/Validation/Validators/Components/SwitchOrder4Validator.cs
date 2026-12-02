@@ -42,34 +42,118 @@ public partial class SwitchOrder4Validator : AbstractValidator<ISwitchOrder4>
         // ── TotalSubscriptionAmountRule ── if RedemptionLegDetails.FinancialInstrumentQuantityChoice.PercentageOfTotalSubscriptionAmount is present: TotalSubscriptionAmount is present
         // If RedemptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalSubscriptionAmount is present, then TotalSubscriptionAmount must be present. If RedemptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalSubscriptionAmount is not present, then TotalSubscriptionAmount is optional.
         // (the rule is read from the prose (translations/TotalSubscriptionAmountRule.5dd2d917.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.RedemptionLegDetails ?? []).Any(i1 => (i1?.FinancialInstrumentQuantityChoice_ as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity5Choice.IPercentageOfTotalSubscriptionAmount) is not null)) || (x?.TotalSubscriptionAmount is not null))
-            .WithName("TotalSubscriptionAmountRule")
-            .WithMessage("SwitchOrder4: If RedemptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalSubscriptionAmount is present, then TotalSubscriptionAmount must be present. If RedemptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalSubscriptionAmount is not present, then TotalSubscriptionAmount is optional. (TotalSubscriptionAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalSubscriptionAmountRule", "SwitchOrder4: If RedemptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalSubscriptionAmount is present, then TotalSubscriptionAmount must be present. If RedemptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalSubscriptionAmount is not present, then TotalSubscriptionAmount is optional. (TotalSubscriptionAmountRule).", property, expected);
+            if ((x?.RedemptionLegDetails ?? []).Any(i1 => (i1?.FinancialInstrumentQuantityChoice_ as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity5Choice.IPercentageOfTotalSubscriptionAmount) is not null))
+            {
+                if (!(x?.TotalSubscriptionAmount is not null))
+                    Fail("TotalSubscriptionAmount", "must be present");
+            }
+        });
 
         // ── TotalRedemptionAmountRule ── if SubscriptionLegDetails.FinancialInstrumentQuantityChoice.PercentageOfTotalRedemptionAmount is present: TotalRedemptionAmount is present
         // If SubscriptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalRedemptionAmount is present, then TotalRedemptionAmount must also be present. If SubscriptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalRedemptionAmount is not present, then TotalRedemptionAmount is optional.
         // (the rule is read from the prose (translations/TotalRedemptionAmountRule.e3395637.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.SubscriptionLegDetails ?? []).Any(i1 => (i1?.FinancialInstrumentQuantityChoice_ as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity6Choice.IPercentageOfTotalRedemptionAmount) is not null)) || (x?.TotalRedemptionAmount is not null))
-            .WithName("TotalRedemptionAmountRule")
-            .WithMessage("SwitchOrder4: If SubscriptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalRedemptionAmount is present, then TotalRedemptionAmount must also be present. If SubscriptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalRedemptionAmount is not present, then TotalRedemptionAmount is optional. (TotalRedemptionAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalRedemptionAmountRule", "SwitchOrder4: If SubscriptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalRedemptionAmount is present, then TotalRedemptionAmount must also be present. If SubscriptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalRedemptionAmount is not present, then TotalRedemptionAmount is optional. (TotalRedemptionAmountRule).", property, expected);
+            if ((x?.SubscriptionLegDetails ?? []).Any(i1 => (i1?.FinancialInstrumentQuantityChoice_ as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity6Choice.IPercentageOfTotalRedemptionAmount) is not null))
+            {
+                if (!(x?.TotalRedemptionAmount is not null))
+                    Fail("TotalRedemptionAmount", "must be present");
+            }
+        });
 
         // ── FinancialInstrumentQuantity1Rule ── if SubscriptionLegDetails.FinancialInstrumentQuantityChoice is absent: RedemptionLegDetails[*].FinancialInstrumentQuantityChoice is present; and if SubscriptionLegDetails.FinancialInstrumentQuantityChoice is present: SubscriptionLegDetails[*].FinancialInstrumentQuantityChoice is present
         // If SubscriptionLegDetails/FinancialInstrumentQuantityChoice is not present, then RedemptionLegDetails/FinancialInstrumentQuantityChoice is mandatory in each occurrence of RedemptionLegDetails. If SubscriptionLegDetails/FinancialInstrumentQuantityChoice is present, then it must be present in each occurrence of SubscriptionLegDetails.
         // (the rule is read from the prose (translations/FinancialInstrumentQuantity1Rule.a753c014.json))
-        RuleFor(x => x)
-            .Must(x => (!((x?.SubscriptionLegDetails ?? []).All(i3 => !(i3?.FinancialInstrumentQuantityChoice_ is not null))) || (((x?.RedemptionLegDetails ?? []).All(i1 => i1?.FinancialInstrumentQuantityChoice_ is not null)) && ((x?.RedemptionLegDetails ?? []).Any(i2 => i2?.FinancialInstrumentQuantityChoice_ is not null)))) && (!((x?.SubscriptionLegDetails ?? []).Any(i6 => i6?.FinancialInstrumentQuantityChoice_ is not null)) || (((x?.SubscriptionLegDetails ?? []).All(i4 => i4?.FinancialInstrumentQuantityChoice_ is not null)) && ((x?.SubscriptionLegDetails ?? []).Any(i5 => i5?.FinancialInstrumentQuantityChoice_ is not null)))))
-            .WithName("FinancialInstrumentQuantity1Rule")
-            .WithMessage("SwitchOrder4: If SubscriptionLegDetails/FinancialInstrumentQuantityChoice is not present, then RedemptionLegDetails/FinancialInstrumentQuantityChoice is mandatory in each occurrence of RedemptionLegDetails. If SubscriptionLegDetails/FinancialInstrumentQuantityChoice is present, then it must be present in each occurrence of SubscriptionLegDetails. (FinancialInstrumentQuantity1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FinancialInstrumentQuantity1Rule", "SwitchOrder4: If SubscriptionLegDetails/FinancialInstrumentQuantityChoice is not present, then RedemptionLegDetails/FinancialInstrumentQuantityChoice is mandatory in each occurrence of RedemptionLegDetails. If SubscriptionLegDetails/FinancialInstrumentQuantityChoice is present, then it must be present in each occurrence of SubscriptionLegDetails. (FinancialInstrumentQuantity1Rule).", property, expected);
+            if ((x?.SubscriptionLegDetails ?? []).All(i1 => !(i1?.FinancialInstrumentQuantityChoice_ is not null)))
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i2 in x?.RedemptionLegDetails ?? [])
+                {
+                    found1++;
+                    if (!(i2?.FinancialInstrumentQuantityChoice_ is not null))
+                        Fail("RedemptionLegDetails[" + r2 + "].FinancialInstrumentQuantityChoice", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("RedemptionLegDetails", "must have at least one occurrence with FinancialInstrumentQuantityChoice");
+            }
+            if ((x?.SubscriptionLegDetails ?? []).Any(i3 => i3?.FinancialInstrumentQuantityChoice_ is not null))
+            {
+                var found3 = 0;
+                var r4 = 0;
+                foreach (var i4 in x?.SubscriptionLegDetails ?? [])
+                {
+                    found3++;
+                    if (!(i4?.FinancialInstrumentQuantityChoice_ is not null))
+                        Fail("SubscriptionLegDetails[" + r4 + "].FinancialInstrumentQuantityChoice", "must be present");
+                    r4++;
+                }
+                if (found3 == 0)
+                    Fail("SubscriptionLegDetails", "must have at least one occurrence with FinancialInstrumentQuantityChoice");
+            }
+        });
 
         // ── InvestmentAccountDetailsRule ── if InvestmentAccountDetails is absent: SubscriptionLegDetails[*].InvestmentAccountDetails is present and RedemptionLegDetails[*].InvestmentAccountDetails is present; and if InvestmentAccountDetails is present: SubscriptionLegDetails[*].InvestmentAccountDetails is absent and RedemptionLegDetails[*].InvestmentAccountDetails is absent
         // Either InvestmentAccountDetails or (all occurrences of SubscriptionLegDetails/InvestmentAccountDetails and of RedemptionLegDetails/InvestmentAccountDetails) must be present, but not both.
         // (the rule is read from the prose (translations/InvestmentAccountDetailsRule.4651f205.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.InvestmentAccountDetails is not null)) || ((((x?.SubscriptionLegDetails ?? []).All(i1 => i1?.InvestmentAccountDetails is not null)) && ((x?.SubscriptionLegDetails ?? []).Any(i2 => i2?.InvestmentAccountDetails is not null))) && (((x?.RedemptionLegDetails ?? []).All(i3 => i3?.InvestmentAccountDetails is not null)) && ((x?.RedemptionLegDetails ?? []).Any(i4 => i4?.InvestmentAccountDetails is not null))))) && (!(x?.InvestmentAccountDetails is not null) || (((x?.SubscriptionLegDetails ?? []).All(i5 => !(i5?.InvestmentAccountDetails is not null))) && ((x?.RedemptionLegDetails ?? []).All(i6 => !(i6?.InvestmentAccountDetails is not null))))))
-            .WithName("InvestmentAccountDetailsRule")
-            .WithMessage("SwitchOrder4: Either InvestmentAccountDetails or (all occurrences of SubscriptionLegDetails/InvestmentAccountDetails and of RedemptionLegDetails/InvestmentAccountDetails) must be present, but not both. (InvestmentAccountDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InvestmentAccountDetailsRule", "SwitchOrder4: Either InvestmentAccountDetails or (all occurrences of SubscriptionLegDetails/InvestmentAccountDetails and of RedemptionLegDetails/InvestmentAccountDetails) must be present, but not both. (InvestmentAccountDetailsRule).", property, expected);
+            if (!(x?.InvestmentAccountDetails is not null))
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.SubscriptionLegDetails ?? [])
+                {
+                    found1++;
+                    if (!(i1?.InvestmentAccountDetails is not null))
+                        Fail("SubscriptionLegDetails[" + r2 + "].InvestmentAccountDetails", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("SubscriptionLegDetails", "must have at least one occurrence with InvestmentAccountDetails");
+                var found3 = 0;
+                var r4 = 0;
+                foreach (var i2 in x?.RedemptionLegDetails ?? [])
+                {
+                    found3++;
+                    if (!(i2?.InvestmentAccountDetails is not null))
+                        Fail("RedemptionLegDetails[" + r4 + "].InvestmentAccountDetails", "must be present");
+                    r4++;
+                }
+                if (found3 == 0)
+                    Fail("RedemptionLegDetails", "must have at least one occurrence with InvestmentAccountDetails");
+            }
+            if (x?.InvestmentAccountDetails is not null)
+            {
+                var r6 = 0;
+                foreach (var i3 in x?.SubscriptionLegDetails ?? [])
+                {
+                    if (!(!(i3?.InvestmentAccountDetails is not null)))
+                        Fail("SubscriptionLegDetails[" + r6 + "].InvestmentAccountDetails", "must not be present");
+                    r6++;
+                }
+                var r8 = 0;
+                foreach (var i4 in x?.RedemptionLegDetails ?? [])
+                {
+                    if (!(!(i4?.InvestmentAccountDetails is not null)))
+                        Fail("RedemptionLegDetails[" + r8 + "].InvestmentAccountDetails", "must not be present");
+                    r8++;
+                }
+            }
+        });
 
         // OrderOriginatorEligibilityRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed
         //   Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present.

@@ -22,10 +22,16 @@ public partial class StatusReasonInformation11Validator : AbstractValidator<ISta
 
         // ── StatusReasonRule ── if Reason.Code is in ValidationRuleNarrative1Code and Reason is present and Reason.Code is present: AdditionalInformation[1] is present
         // If Reason/Code is equal to NARR, then AddititionalInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.InList((x?.Reason as BeneficialStrategies.Iso20022.Choices.StatusReason6Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code)) && (x?.Reason is not null) && ((x?.Reason as BeneficialStrategies.Iso20022.Choices.StatusReason6Choice.ICode) is not null)) || ((x?.AdditionalInformation?.Skip(0).Any() ?? false)))
-            .WithName("StatusReasonRule")
-            .WithMessage("StatusReasonInformation11: If Reason/Code is equal to NARR, then AddititionalInformation must be present. (StatusReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusReasonRule", "StatusReasonInformation11: If Reason/Code is equal to NARR, then AddititionalInformation must be present. (StatusReasonRule).", property, expected);
+            if ((RuleOps.InList((x?.Reason as BeneficialStrategies.Iso20022.Choices.StatusReason6Choice.ICode)?.Value, CodeLists.ValidationRuleNarrative1Code)) && (x?.Reason is not null) && ((x?.Reason as BeneficialStrategies.Iso20022.Choices.StatusReason6Choice.ICode) is not null))
+            {
+                if (!((x?.AdditionalInformation?.Skip(0).Any() ?? false)))
+                    Fail("AdditionalInformation[0]", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

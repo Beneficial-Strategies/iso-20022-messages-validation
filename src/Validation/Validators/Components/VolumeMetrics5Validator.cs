@@ -20,10 +20,13 @@ public partial class VolumeMetrics5Validator : AbstractValidator<IVolumeMetrics5
 
         // ── OneElementPresentRule ── NumberOfTransactions is present or Exposure is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.NumberOfTransactions is not null) || (x?.Exposure is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("VolumeMetrics5: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "VolumeMetrics5: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.NumberOfTransactions is not null) || (x?.Exposure is not null)))
+                Fail("NumberOfTransactions", "one of these must hold: NumberOfTransactions is present or Exposure is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -30,10 +30,13 @@ public partial class RequestDetails22Validator : AbstractValidator<IRequestDetai
         // ── ModificationRequestPresenceRule ── Linkage is present or Priority is present or OtherProcessing is present or PartialSettlementIndicator is present or ClearingChannel is present
         // At least one modification request type element must be present.
         // (the rule is read from the prose (translations/ModificationRequestPresenceRule.7a399b68.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Linkage is not null) || (x?.Priority is not null) || ((x?.OtherProcessing?.Any() ?? false)) || (x?.PartialSettlementIndicator is not null) || (x?.ClearingChannel is not null))
-            .WithName("ModificationRequestPresenceRule")
-            .WithMessage("RequestDetails22: At least one modification request type element must be present. (ModificationRequestPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ModificationRequestPresenceRule", "RequestDetails22: At least one modification request type element must be present. (ModificationRequestPresenceRule).", property, expected);
+            if (!((x?.Linkage is not null) || (x?.Priority is not null) || ((x?.OtherProcessing?.Any() ?? false)) || (x?.PartialSettlementIndicator is not null) || (x?.ClearingChannel is not null)))
+                Fail("Linkage", "one of these must hold: Linkage is present or Priority is present or OtherProcessing is present or PartialSettlementIndicator is present or ClearingChannel is present");
+        });
 
         // OtherProcessingRule: a known issue (docs/KnownRuleChallenges.md), not checked: pre-agreement between the sender and the receiver is not in the message data
         //   If OtherProcessing is used, then its usage must be pre-agreed between the sender and the receiver.

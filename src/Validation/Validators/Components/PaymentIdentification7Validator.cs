@@ -18,10 +18,13 @@ public partial class PaymentIdentification7Validator : AbstractValidator<IPaymen
 
         // ── TransactionIdentificationPresenceRule ── TransactionIdentification is present or UETR is present
         // TransactionIdentification or UETR must be present. Both may be present
-        RuleFor(x => x)
-            .Must(x => (x?.TransactionIdentification is not null) || (x?.UETR is not null))
-            .WithName("TransactionIdentificationPresenceRule")
-            .WithMessage("PaymentIdentification7: TransactionIdentification or UETR must be present. Both may be present (TransactionIdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionIdentificationPresenceRule", "PaymentIdentification7: TransactionIdentification or UETR must be present. Both may be present (TransactionIdentificationPresenceRule).", property, expected);
+            if (!((x?.TransactionIdentification is not null) || (x?.UETR is not null)))
+                Fail("TransactionIdentification", "one of these must hold: TransactionIdentification is present or UETR is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -20,10 +20,13 @@ public partial class QuantityTerm1Validator : AbstractValidator<IQuantityTerm1>
 
         // ── OneElementPresentRule ── Quantity is present or UnitOfMeasure is present or Value is present or TimeUnit is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Quantity is not null) || (x?.UnitOfMeasure is not null) || (x?.Value is not null) || (x?.TimeUnit is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("QuantityTerm1: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "QuantityTerm1: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Quantity is not null) || (x?.UnitOfMeasure is not null) || (x?.Value is not null) || (x?.TimeUnit is not null)))
+                Fail("Quantity", "one of these must hold: Quantity is present or UnitOfMeasure is present or Value is present or TimeUnit is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -37,17 +37,29 @@ public partial class DealTransactionDetails6Validator : AbstractValidator<IDealT
 
         // ── OptionTypePresenceRule ── if OptionType is present: TerminationOption is absent
         // If OptionType is present then TerminationOption is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.OptionType is not null) || (!(x?.TerminationOption is not null)))
-            .WithName("OptionTypePresenceRule")
-            .WithMessage("DealTransactionDetails6: If OptionType is present then TerminationOption is not allowed. (OptionTypePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OptionTypePresenceRule", "DealTransactionDetails6: If OptionType is present then TerminationOption is not allowed. (OptionTypePresenceRule).", property, expected);
+            if (x?.OptionType is not null)
+            {
+                if (!(!(x?.TerminationOption is not null)))
+                    Fail("TerminationOption", "must not be present");
+            }
+        });
 
         // ── TerminationOptionPresenceRule ── if TerminationOption is present: OptionType is absent
         // If TerminationOption is present then OptionType is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.TerminationOption is not null) || (!(x?.OptionType is not null)))
-            .WithName("TerminationOptionPresenceRule")
-            .WithMessage("DealTransactionDetails6: If TerminationOption is present then OptionType is not allowed. (TerminationOptionPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TerminationOptionPresenceRule", "DealTransactionDetails6: If TerminationOption is present then OptionType is not allowed. (TerminationOptionPresenceRule).", property, expected);
+            if (x?.TerminationOption is not null)
+            {
+                if (!(!(x?.OptionType is not null)))
+                    Fail("OptionType", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

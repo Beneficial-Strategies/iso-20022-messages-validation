@@ -41,18 +41,35 @@ public partial class ReceiveInformation18Validator : AbstractValidator<IReceiveI
         // ── PhysicalTransferDetailsRule ── if PhysicalTransfer equals PHYS: PhysicalTransferDetails is present; and if PhysicalTransfer equals DEMT: PhysicalTransferDetails is absent
         // If PhysicalTransfer is PHYS (Physical), then PhysicalTransferDetails must be present. If PhysicalTransfer is DEMT (Dematerialised), then PhysicalTransferDetails is not allowed.
         // (the rule is read from the prose (translations/PhysicalTransferDetailsRule.b9072b57.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.PhysicalTransfer == PhysicalTransferType1Code.Physical) || (x?.PhysicalTransferDetails is not null)) && (!(x?.PhysicalTransfer == PhysicalTransferType1Code.Dematerialised) || (!(x?.PhysicalTransferDetails is not null))))
-            .WithName("PhysicalTransferDetailsRule")
-            .WithMessage("ReceiveInformation18: If PhysicalTransfer is PHYS (Physical), then PhysicalTransferDetails must be present. If PhysicalTransfer is DEMT (Dematerialised), then PhysicalTransferDetails is not allowed. (PhysicalTransferDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PhysicalTransferDetailsRule", "ReceiveInformation18: If PhysicalTransfer is PHYS (Physical), then PhysicalTransferDetails must be present. If PhysicalTransfer is DEMT (Dematerialised), then PhysicalTransferDetails is not allowed. (PhysicalTransferDetailsRule).", property, expected);
+            if (x?.PhysicalTransfer == PhysicalTransferType1Code.Physical)
+            {
+                if (!(x?.PhysicalTransferDetails is not null))
+                    Fail("PhysicalTransferDetails", "must be present");
+            }
+            if (x?.PhysicalTransfer == PhysicalTransferType1Code.Dematerialised)
+            {
+                if (!(!(x?.PhysicalTransferDetails is not null)))
+                    Fail("PhysicalTransferDetails", "must not be present");
+            }
+        });
 
         // ── ReceiversCustodianDetailsRule ── if PhysicalTransferDetails is present: SettlementPartiesDetails.ReceiversCustodianDetails is absent
         // If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversCustodianDetails is not allowed.
         // (the rule is read from the prose (translations/ReceiversCustodianDetailsRule.5f628967.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.PhysicalTransferDetails is not null) || (!(x?.SettlementPartiesDetails?.ReceiversCustodianDetails is not null)))
-            .WithName("ReceiversCustodianDetailsRule")
-            .WithMessage("ReceiveInformation18: If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversCustodianDetails is not allowed. (ReceiversCustodianDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceiversCustodianDetailsRule", "ReceiveInformation18: If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversCustodianDetails is not allowed. (ReceiversCustodianDetailsRule).", property, expected);
+            if (x?.PhysicalTransferDetails is not null)
+            {
+                if (!(!(x?.SettlementPartiesDetails?.ReceiversCustodianDetails is not null)))
+                    Fail("SettlementPartiesDetails.ReceiversCustodianDetails", "must not be present");
+            }
+        });
 
         // ReceiversIntermediaryDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: on ReceiveInformation17, ReceiveInformation18 the text names an element or path that the type does not have (IReceivingPartiesAndAccount13 has no member ReceiversIntermediaryDetails; IReceivingPartiesAndAccount17 has no member ReceiversIntermediaryDetails): a defect of the specification for these types, whose meaning is not guessed
         //   If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversIntermediaryDetails is not allowed.

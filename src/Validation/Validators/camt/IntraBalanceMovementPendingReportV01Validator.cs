@@ -40,18 +40,30 @@ public partial class IntraBalanceMovementPendingReportV01Validator : AbstractVal
         // ── ActivityIndicatorYesRule ── if ReportGeneralDetails.ActivityIndicator equals true: Movements is present
         // If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then Movements must be present.
         // (the rule is read from the prose (translations/ActivityIndicatorYesRule.b997fd59.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true")) || ((x?.Movements?.Any() ?? false)))
-            .WithName("ActivityIndicatorYesRule")
-            .WithMessage("IntraBalanceMovementPendingReportV01: If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then Movements must be present. (ActivityIndicatorYesRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorYesRule", "IntraBalanceMovementPendingReportV01: If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then Movements must be present. (ActivityIndicatorYesRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!((x?.Movements?.Any() ?? false)))
+                    Fail("Movements", "must be present");
+            }
+        });
 
         // ── ActivityIndicatorNoRule ── if ReportGeneralDetails.ActivityIndicator equals false: Movements is absent
         // If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then Movements must be absent.
         // (the rule is read from the prose (translations/ActivityIndicatorNoRule.c6d80a76.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false")) || ((x?.Movements ?? []).All(i1 => !(i1 is not null))))
-            .WithName("ActivityIndicatorNoRule")
-            .WithMessage("IntraBalanceMovementPendingReportV01: If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then Movements must be absent. (ActivityIndicatorNoRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorNoRule", "IntraBalanceMovementPendingReportV01: If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then Movements must be absent. (ActivityIndicatorNoRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.Movements ?? []).All(i1 => !(i1 is not null))))
+                    Fail("Movements", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

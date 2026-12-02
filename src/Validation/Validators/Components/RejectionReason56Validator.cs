@@ -22,10 +22,16 @@ public partial class RejectionReason56Validator : AbstractValidator<IRejectionRe
         // ── OtherRule ── if Reason.Code equals OTHR: AdditionalReasonInformation is present
         // If Reason/Code/OTHR (Other) is present, then AdditionReasonInformation must be present and the reason for the rejection status must be provided.
         // (the rule is read from the prose (translations/OtherRule.14264645.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.Reason as BeneficialStrategies.Iso20022.Choices.RejectedReason45Choice.ICode)?.Value == RejectedStatusReason13Code.Other) || (x?.AdditionalReasonInformation is not null))
-            .WithName("OtherRule")
-            .WithMessage("RejectionReason56: If Reason/Code/OTHR (Other) is present, then AdditionReasonInformation must be present and the reason for the rejection status must be provided. (OtherRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OtherRule", "RejectionReason56: If Reason/Code/OTHR (Other) is present, then AdditionReasonInformation must be present and the reason for the rejection status must be provided. (OtherRule).", property, expected);
+            if ((x?.Reason as BeneficialStrategies.Iso20022.Choices.RejectedReason45Choice.ICode)?.Value == RejectedStatusReason13Code.Other)
+            {
+                if (!(x?.AdditionalReasonInformation is not null))
+                    Fail("AdditionalReasonInformation", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

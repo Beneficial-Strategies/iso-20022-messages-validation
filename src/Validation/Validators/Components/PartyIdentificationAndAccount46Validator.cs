@@ -27,10 +27,13 @@ public partial class PartyIdentificationAndAccount46Validator : AbstractValidato
         // ── IdentificationCountryOfResidenceRule ── Identification is present or CountryOfResidence is present
         // Identification and/or CountryOfResidence must be present.
         // (the rule is read from the prose (translations/IdentificationCountryOfResidenceRule.27f0d13f.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Identification is not null) || (x?.CountryOfResidence is not null))
-            .WithName("IdentificationCountryOfResidenceRule")
-            .WithMessage("PartyIdentificationAndAccount46: Identification and/or CountryOfResidence must be present. (IdentificationCountryOfResidenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IdentificationCountryOfResidenceRule", "PartyIdentificationAndAccount46: Identification and/or CountryOfResidence must be present. (IdentificationCountryOfResidenceRule).", property, expected);
+            if (!((x?.Identification is not null) || (x?.CountryOfResidence is not null)))
+                Fail("Identification", "one of these must hold: Identification is present or CountryOfResidence is present");
+        });
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
         // During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
@@ -39,7 +42,7 @@ public partial class PartyIdentificationAndAccount46Validator : AbstractValidato
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "PartyIdentificationAndAccount46: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "PartyIdentificationAndAccount46: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         AddHandWrittenRules();

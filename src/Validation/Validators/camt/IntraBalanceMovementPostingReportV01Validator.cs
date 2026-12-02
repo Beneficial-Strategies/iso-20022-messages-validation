@@ -40,18 +40,30 @@ public partial class IntraBalanceMovementPostingReportV01Validator : AbstractVal
         // ── ActivityIndicatorYesRule ── if ReportGeneralDetails.ActivityIndicator equals true: SubBalance is present
         // If ActivityIndicator is equal to Yes (true or 1) then SubBalances must be present.
         // (the rule is read from the prose (translations/ActivityIndicatorYesRule.3c685b50.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true")) || ((x?.SubBalance?.Any() ?? false)))
-            .WithName("ActivityIndicatorYesRule")
-            .WithMessage("IntraBalanceMovementPostingReportV01: If ActivityIndicator is equal to Yes (true or 1) then SubBalances must be present. (ActivityIndicatorYesRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorYesRule", "IntraBalanceMovementPostingReportV01: If ActivityIndicator is equal to Yes (true or 1) then SubBalances must be present. (ActivityIndicatorYesRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!((x?.SubBalance?.Any() ?? false)))
+                    Fail("SubBalance", "must be present");
+            }
+        });
 
         // ── ActivityIndicatorNoRule ── if ReportGeneralDetails.ActivityIndicator equals false: SubBalance is absent
         // If ActivityIndicator is equal to No (false or 0) then SubBalances must be absent.
         // (the rule is read from the prose (translations/ActivityIndicatorNoRule.5e340e27.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false")) || ((x?.SubBalance ?? []).All(i1 => !(i1 is not null))))
-            .WithName("ActivityIndicatorNoRule")
-            .WithMessage("IntraBalanceMovementPostingReportV01: If ActivityIndicator is equal to No (false or 0) then SubBalances must be absent. (ActivityIndicatorNoRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorNoRule", "IntraBalanceMovementPostingReportV01: If ActivityIndicator is equal to No (false or 0) then SubBalances must be absent. (ActivityIndicatorNoRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.SubBalance ?? []).All(i1 => !(i1 is not null))))
+                    Fail("SubBalance", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

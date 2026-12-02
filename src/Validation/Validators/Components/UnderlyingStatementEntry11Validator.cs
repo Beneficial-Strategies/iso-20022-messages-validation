@@ -25,10 +25,13 @@ public partial class UnderlyingStatementEntry11Validator : AbstractValidator<IUn
 
         // ── OriginalStatementIdentificationOrEntryReferencePresenceRule ── OriginalStatementIdentification is present or OriginalEntryReference is present
         // OriginalStatementIdentification or OriginalEntryReference must be present, both may be present.
-        RuleFor(x => x)
-            .Must(x => (x?.OriginalStatementIdentification is not null) || (x?.OriginalEntryReference is not null))
-            .WithName("OriginalStatementIdentificationOrEntryReferencePresenceRule")
-            .WithMessage("UnderlyingStatementEntry11: OriginalStatementIdentification or OriginalEntryReference must be present, both may be present. (OriginalStatementIdentificationOrEntryReferencePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OriginalStatementIdentificationOrEntryReferencePresenceRule", "UnderlyingStatementEntry11: OriginalStatementIdentification or OriginalEntryReference must be present, both may be present. (OriginalStatementIdentificationOrEntryReferencePresenceRule).", property, expected);
+            if (!((x?.OriginalStatementIdentification is not null) || (x?.OriginalEntryReference is not null)))
+                Fail("OriginalStatementIdentification", "one of these must hold: OriginalStatementIdentification is present or OriginalEntryReference is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -23,10 +23,16 @@ public partial class ReturnReasonInformation1Validator : AbstractValidator<IRetu
         // ── ReturnReasonRule ── if ReturnReason.Code equals NARR: AdditionalReturnReasonInformation is present
         // If ReturnReason/Code is equal to 'NARR', then at least one occurrence of AddititionalReturnReasonInformation must be present.
         // (the rule is read from the prose (translations/ReturnReasonRule.7a628d04.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.ReturnReason as BeneficialStrategies.Iso20022.Choices.ReturnReason1Choice.ICode)?.Value == TransactionRejectReason2Code.Narrative) || ((x?.AdditionalReturnReasonInformation?.Any() ?? false)))
-            .WithName("ReturnReasonRule")
-            .WithMessage("ReturnReasonInformation1: If ReturnReason/Code is equal to 'NARR', then at least one occurrence of AddititionalReturnReasonInformation must be present. (ReturnReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReturnReasonRule", "ReturnReasonInformation1: If ReturnReason/Code is equal to 'NARR', then at least one occurrence of AddititionalReturnReasonInformation must be present. (ReturnReasonRule).", property, expected);
+            if ((x?.ReturnReason as BeneficialStrategies.Iso20022.Choices.ReturnReason1Choice.ICode)?.Value == TransactionRejectReason2Code.Narrative)
+            {
+                if (!((x?.AdditionalReturnReasonInformation?.Any() ?? false)))
+                    Fail("AdditionalReturnReasonInformation", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -27,10 +27,13 @@ public partial class CollateralMatchingCriteria6Validator : AbstractValidator<IC
 
         // ── OneElementPresentRule ── UncollateralisedFlag is present or NetExposureCollateralisationIndicator is present or CollateralValueDate is present or AssetType is present or BasketIdentifier is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.UncollateralisedFlag is not null) || (x?.NetExposureCollateralisationIndicator is not null) || (x?.CollateralValueDate is not null) || (x?.AssetType is not null) || (x?.BasketIdentifier is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("CollateralMatchingCriteria6: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "CollateralMatchingCriteria6: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.UncollateralisedFlag is not null) || (x?.NetExposureCollateralisationIndicator is not null) || (x?.CollateralValueDate is not null) || (x?.AssetType is not null) || (x?.BasketIdentifier is not null)))
+                Fail("UncollateralisedFlag", "one of these must hold: UncollateralisedFlag is present or NetExposureCollateralisationIndicator is present or CollateralValueDate is present or AssetType is present or BasketIdentifier is present");
+        });
 
         AddHandWrittenRules();
     }

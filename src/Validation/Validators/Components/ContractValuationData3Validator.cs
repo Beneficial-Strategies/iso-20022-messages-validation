@@ -20,10 +20,13 @@ public partial class ContractValuationData3Validator : AbstractValidator<IContra
 
         // ── OneElementPresentRule ── ContractValue is present or TimeStamp is present or Type is present
         // At least one of the 3 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ContractValue is not null) || (x?.TimeStamp is not null) || (x?.Type is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("ContractValuationData3: At least one of the 3 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "ContractValuationData3: At least one of the 3 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ContractValue is not null) || (x?.TimeStamp is not null) || (x?.Type is not null)))
+                Fail("ContractValue", "one of these must hold: ContractValue is present or TimeStamp is present or Type is present");
+        });
 
         AddHandWrittenRules();
     }

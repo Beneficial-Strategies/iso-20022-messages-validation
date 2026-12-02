@@ -23,10 +23,13 @@ public partial class InvestmentAccountModification3Validator : AbstractValidator
         // ── InstructionDetailsElementRule ── ModificationReason is present or AccountApplicationIdentification is present or ClientReference is present or CounterpartyReference is present or ExistingAccountIdentification is present
         // One of the elements (ModificationReason, AccountApplicationIdentification, ClientReference, CounterpartyReference, ExistingAccountIdentification) must be present.
         // (the rule is read from the prose (translations/InstructionDetailsElementRule.60a5a9f6.json))
-        RuleFor(x => x)
-            .Must(x => (x?.ModificationReason is not null) || (x?.AccountApplicationIdentification is not null) || (x?.ClientReference is not null) || (x?.CounterpartyReference is not null) || ((x?.ExistingAccountIdentification?.Any() ?? false)))
-            .WithName("InstructionDetailsElementRule")
-            .WithMessage("InvestmentAccountModification3: One of the elements (ModificationReason, AccountApplicationIdentification, ClientReference, CounterpartyReference, ExistingAccountIdentification) must be present. (InstructionDetailsElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructionDetailsElementRule", "InvestmentAccountModification3: One of the elements (ModificationReason, AccountApplicationIdentification, ClientReference, CounterpartyReference, ExistingAccountIdentification) must be present. (InstructionDetailsElementRule).", property, expected);
+            if (!((x?.ModificationReason is not null) || (x?.AccountApplicationIdentification is not null) || (x?.ClientReference is not null) || (x?.CounterpartyReference is not null) || ((x?.ExistingAccountIdentification?.Any() ?? false))))
+                Fail("ModificationReason", "one of these must hold: ModificationReason is present or AccountApplicationIdentification is present or ClientReference is present or CounterpartyReference is present or ExistingAccountIdentification is present");
+        });
 
         AddHandWrittenRules();
     }

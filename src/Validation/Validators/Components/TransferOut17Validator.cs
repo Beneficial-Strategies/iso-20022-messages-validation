@@ -31,10 +31,16 @@ public partial class TransferOut17Validator : AbstractValidator<ITransferOut17>
         // ── RequestedSettlementDateRule ── if TransferAndReferences.TransferDetails.RequestedSettlementDate is present: SettlementDetails.RequestedSettlementDate is absent
         // Either TransferAndReferences/TransferDetails/RequestedSettlementDate may be present in one or more occurrences of TransferAndReferences/TransferDetails or SettlementDetails/RequestedSettlementDate may be present, but not both.
         // (the rule is read from the prose (translations/RequestedSettlementDateRule.225dce4e.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.TransferAndReferences ?? []).Any(i1 => (i1?.TransferDetails ?? []).Any(i2 => i2?.RequestedSettlementDate is not null))) || (!(x?.SettlementDetails?.RequestedSettlementDate is not null)))
-            .WithName("RequestedSettlementDateRule")
-            .WithMessage("TransferOut17: Either TransferAndReferences/TransferDetails/RequestedSettlementDate may be present in one or more occurrences of TransferAndReferences/TransferDetails or SettlementDetails/RequestedSettlementDate may be present, but not both. (RequestedSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestedSettlementDateRule", "TransferOut17: Either TransferAndReferences/TransferDetails/RequestedSettlementDate may be present in one or more occurrences of TransferAndReferences/TransferDetails or SettlementDetails/RequestedSettlementDate may be present, but not both. (RequestedSettlementDateRule).", property, expected);
+            if ((x?.TransferAndReferences ?? []).Any(i1 => (i1?.TransferDetails ?? []).Any(i2 => i2?.RequestedSettlementDate is not null)))
+            {
+                if (!(!(x?.SettlementDetails?.RequestedSettlementDate is not null)))
+                    Fail("SettlementDetails.RequestedSettlementDate", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -27,10 +27,16 @@ public partial class MessageAndBusinessReference7Validator : AbstractValidator<I
         // ── PreviousReferenceRule ── if Reference.PreviousReference.MessageName is present: Reference.PreviousReference.MessageName starts with one of sese.001,sese.002,sese.005,sese.006,sese.012,sese.014
         // If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014.
         // (the rule is read from the prose (translations/PreviousReferenceRule.ff4de30b.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.Reference as BeneficialStrategies.Iso20022.Choices.References39Choice.IPreviousReference)?.MessageName is not null) || (RuleOps.StartsWithAny((x?.Reference as BeneficialStrategies.Iso20022.Choices.References39Choice.IPreviousReference)?.MessageName, "sese.001", "sese.002", "sese.005", "sese.006", "sese.012", "sese.014")))
-            .WithName("PreviousReferenceRule")
-            .WithMessage("MessageAndBusinessReference7: If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014. (PreviousReferenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PreviousReferenceRule", "MessageAndBusinessReference7: If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014. (PreviousReferenceRule).", property, expected);
+            if ((x?.Reference as BeneficialStrategies.Iso20022.Choices.References39Choice.IPreviousReference)?.MessageName is not null)
+            {
+                if (!(RuleOps.StartsWithAny((x?.Reference as BeneficialStrategies.Iso20022.Choices.References39Choice.IPreviousReference)?.MessageName, "sese.001", "sese.002", "sese.005", "sese.006", "sese.012", "sese.014")))
+                    Fail("Reference.PreviousReference.MessageName", "Reference.PreviousReference.MessageName starts with one of sese.001,sese.002,sese.005,sese.006,sese.012,sese.014");
+            }
+        });
 
         AddHandWrittenRules();
     }

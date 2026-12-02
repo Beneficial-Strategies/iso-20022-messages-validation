@@ -21,10 +21,13 @@ public partial class PositionSetDimensions15Validator : AbstractValidator<IPosit
 
         // ── OneElementPresentRule ── ReportingCounterparty is present or OtherCounterparty is present or CollateralPortfolioIdentification is present or OutliersIncluded is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ReportingCounterparty is not null) || (x?.OtherCounterparty is not null) || (x?.CollateralPortfolioIdentification is not null) || (x?.OutliersIncluded is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("PositionSetDimensions15: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "PositionSetDimensions15: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ReportingCounterparty is not null) || (x?.OtherCounterparty is not null) || (x?.CollateralPortfolioIdentification is not null) || (x?.OutliersIncluded is not null)))
+                Fail("ReportingCounterparty", "one of these must hold: ReportingCounterparty is present or OtherCounterparty is present or CollateralPortfolioIdentification is present or OutliersIncluded is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -29,10 +29,13 @@ public partial class Security52Validator : AbstractValidator<ISecurity52>
         // ── OneElementPresentRule ── Identification is present or ClassificationType is present or QuantityOrNominalValue is present or UnitPrice is present or MarketValue is present or Quality is present or Maturity is present or Issuer is present or Type is present or ExclusiveArrangement is present or HaircutOrMargin is present or AvailableForCollateralReuse is present
         // Following Must be True /Identification Must be present Or /ClassificationType Must be present Or /QuantityOrNominalValue Must be present Or /UnitPrice Must be present Or /MarketValue Must be present Or /Quality Must be present Or /Maturity Must be present Or /Issuer Must be present Or /Type Must be present Or /ExclusiveArrangement Must be present Or /HaircutOrMargin Must be present Or /AvailableForCollateralReuse Must be present
         // (the rule is read from the prose (translations/OneElementPresentRule.6c90a335.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Identification is not null) || (x?.ClassificationType is not null) || (x?.QuantityOrNominalValue is not null) || (x?.UnitPrice is not null) || (x?.MarketValue is not null) || (x?.Quality is not null) || (x?.Maturity is not null) || (x?.Issuer is not null) || ((x?.Type?.Any() ?? false)) || (x?.ExclusiveArrangement is not null) || (x?.HaircutOrMargin is not null) || (x?.AvailableForCollateralReuse is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("Security52: Following Must be True /Identification Must be present Or /ClassificationType Must be present Or /QuantityOrNominalValue Must be present Or /UnitPrice Must be present Or /MarketValue Must be present Or /Quality Must be present Or /Maturity Must be present Or /Issuer Must be present Or /Type Must be present Or /ExclusiveArrangement Must be present Or /HaircutOrMargin Must be present Or /AvailableForCollateralReuse Must be present (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "Security52: Following Must be True /Identification Must be present Or /ClassificationType Must be present Or /QuantityOrNominalValue Must be present Or /UnitPrice Must be present Or /MarketValue Must be present Or /Quality Must be present Or /Maturity Must be present Or /Issuer Must be present Or /Type Must be present Or /ExclusiveArrangement Must be present Or /HaircutOrMargin Must be present Or /AvailableForCollateralReuse Must be present (OneElementPresentRule).", property, expected);
+            if (!((x?.Identification is not null) || (x?.ClassificationType is not null) || (x?.QuantityOrNominalValue is not null) || (x?.UnitPrice is not null) || (x?.MarketValue is not null) || (x?.Quality is not null) || (x?.Maturity is not null) || (x?.Issuer is not null) || ((x?.Type?.Any() ?? false)) || (x?.ExclusiveArrangement is not null) || (x?.HaircutOrMargin is not null) || (x?.AvailableForCollateralReuse is not null)))
+                Fail("Identification", "one of these must hold: Identification is present or ClassificationType is present or QuantityOrNominalValue is present or UnitPrice is present or MarketValue is present or Quality is present or Maturity is present or Issuer is present or Type is present or ExclusiveArrangement is present or HaircutOrMargin is present or AvailableForCollateralReuse is present");
+        });
 
         AddHandWrittenRules();
     }

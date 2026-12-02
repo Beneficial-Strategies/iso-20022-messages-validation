@@ -28,10 +28,13 @@ public partial class InvestmentAccount64Validator : AbstractValidator<IInvestmen
         // ── AccountDataElementRule ── Name is present or Designation is present or FundType is present or FundFamilyName is present or SecurityDetails is present or AccountOwner is present or Intermediary is present or AccountServicer is present
         // One of the elements (Name, Designation, FundType, FundFamilyName, SecurityDetails, AccountOwner, Intermediary, Account Servicer) must be present.
         // (the rule is read from the prose (translations/AccountDataElementRule.1dc22c53.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Name is not null) || (x?.Designation is not null) || (x?.FundType is not null) || (x?.FundFamilyName is not null) || (x?.SecurityDetails is not null) || (x?.AccountOwner is not null) || ((x?.Intermediary?.Any() ?? false)) || (x?.AccountServicer is not null))
-            .WithName("AccountDataElementRule")
-            .WithMessage("InvestmentAccount64: One of the elements (Name, Designation, FundType, FundFamilyName, SecurityDetails, AccountOwner, Intermediary, Account Servicer) must be present. (AccountDataElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountDataElementRule", "InvestmentAccount64: One of the elements (Name, Designation, FundType, FundFamilyName, SecurityDetails, AccountOwner, Intermediary, Account Servicer) must be present. (AccountDataElementRule).", property, expected);
+            if (!((x?.Name is not null) || (x?.Designation is not null) || (x?.FundType is not null) || (x?.FundFamilyName is not null) || (x?.SecurityDetails is not null) || (x?.AccountOwner is not null) || ((x?.Intermediary?.Any() ?? false)) || (x?.AccountServicer is not null)))
+                Fail("Name", "one of these must hold: Name is present or Designation is present or FundType is present or FundFamilyName is present or SecurityDetails is present or AccountOwner is present or Intermediary is present or AccountServicer is present");
+        });
 
         AddHandWrittenRules();
     }

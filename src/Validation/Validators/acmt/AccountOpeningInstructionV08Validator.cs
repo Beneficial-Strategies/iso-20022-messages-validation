@@ -63,17 +63,34 @@ public partial class AccountOpeningInstructionV08Validator : AbstractValidator<I
         // ── InvestmentAccountIdentificationRule ── if InstructionDetails.OpeningType.Code equals SUPA: InvestmentAccount.Identification is present
         // If InstructionDetails/OpeningType/Code is SUPA (SupplementaryAccountOpening), then InvestmentAccount/Identification must be present and must contain the identification of the main account to which the supplementary account is related.
         // (the rule is read from the prose (translations/InvestmentAccountIdentificationRule.2eaaeb84.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.InstructionDetails?.OpeningType as BeneficialStrategies.Iso20022.Choices.AccountOpeningType1Choice.ICode)?.Value == AccountOpeningType1Code.SupplementaryAccountOpening) || (x?.InvestmentAccount?.Identification is not null))
-            .WithName("InvestmentAccountIdentificationRule")
-            .WithMessage("AccountOpeningInstructionV08: If InstructionDetails/OpeningType/Code is SUPA (SupplementaryAccountOpening), then InvestmentAccount/Identification must be present and must contain the identification of the main account to which the supplementary account is related. (InvestmentAccountIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InvestmentAccountIdentificationRule", "AccountOpeningInstructionV08: If InstructionDetails/OpeningType/Code is SUPA (SupplementaryAccountOpening), then InvestmentAccount/Identification must be present and must contain the identification of the main account to which the supplementary account is related. (InvestmentAccountIdentificationRule).", property, expected);
+            if ((x?.InstructionDetails?.OpeningType as BeneficialStrategies.Iso20022.Choices.AccountOpeningType1Choice.ICode)?.Value == AccountOpeningType1Code.SupplementaryAccountOpening)
+            {
+                if (!(x?.InvestmentAccount?.Identification is not null))
+                    Fail("InvestmentAccount.Identification", "must be present");
+            }
+        });
 
         // ── UnitRule ── if SavingsInvestmentPlan[*] is present: SavingsInvestmentPlan[*].Quantity.Unit is absent
         // If SavingsInvestmentPlan is present, then SavingsInvestmentPlan/Quantity/Unit is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(((x?.SavingsInvestmentPlan ?? []).All(i2 => i2 is not null)) && ((x?.SavingsInvestmentPlan?.Any() ?? false))) || ((x?.SavingsInvestmentPlan ?? []).All(i1 => !((i1?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IUnit) is not null))))
-            .WithName("UnitRule")
-            .WithMessage("AccountOpeningInstructionV08: If SavingsInvestmentPlan is present, then SavingsInvestmentPlan/Quantity/Unit is not allowed. (UnitRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("UnitRule", "AccountOpeningInstructionV08: If SavingsInvestmentPlan is present, then SavingsInvestmentPlan/Quantity/Unit is not allowed. (UnitRule).", property, expected);
+            if (((x?.SavingsInvestmentPlan ?? []).All(i1 => i1 is not null)) && ((x?.SavingsInvestmentPlan?.Any() ?? false)))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.SavingsInvestmentPlan ?? [])
+                {
+                    if (!(!((i2?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IUnit) is not null)))
+                        Fail("SavingsInvestmentPlan[" + r2 + "].Quantity.Unit", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

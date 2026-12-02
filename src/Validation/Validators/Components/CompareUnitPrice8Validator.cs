@@ -21,10 +21,13 @@ public partial class CompareUnitPrice8Validator : AbstractValidator<ICompareUnit
 
         // ── OneElementPresentRule ── Value1 is present or Value2 is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Value1 is not null) || (x?.Value2 is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("CompareUnitPrice8: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "CompareUnitPrice8: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Value1 is not null) || (x?.Value2 is not null)))
+                Fail("Value1", "one of these must hold: Value1 is present or Value2 is present");
+        });
 
         AddHandWrittenRules();
     }

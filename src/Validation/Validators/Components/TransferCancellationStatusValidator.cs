@@ -17,10 +17,16 @@ public partial class TransferCancellationStatusValidator : AbstractValidator<ITr
         // ── PendingAdditionalInformation ── if Status differs from CANP: AdditionalInformation is absent
         // If Status is Pending, then AdditionalInformation is allowed. If Status is not Pending, then AdditionalInformation is not allowed.
         // (the rule is read from the prose (translations/PendingAdditionalInformation.f033f439.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Status != CancellationStatus1Code.Pending) || (!(x?.AdditionalInformation is not null)))
-            .WithName("PendingAdditionalInformation")
-            .WithMessage("TransferCancellationStatus: If Status is Pending, then AdditionalInformation is allowed. If Status is not Pending, then AdditionalInformation is not allowed. (PendingAdditionalInformation).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PendingAdditionalInformation", "TransferCancellationStatus: If Status is Pending, then AdditionalInformation is allowed. If Status is not Pending, then AdditionalInformation is not allowed. (PendingAdditionalInformation).", property, expected);
+            if (x?.Status != CancellationStatus1Code.Pending)
+            {
+                if (!(!(x?.AdditionalInformation is not null)))
+                    Fail("AdditionalInformation", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

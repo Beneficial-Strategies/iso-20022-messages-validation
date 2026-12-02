@@ -28,10 +28,13 @@ public partial class TransactionCounterpartyData11Validator : AbstractValidator<
         // ── OneElementPresentRule ── Beneficiary is present or TripartyAgent is present or Broker is present or ClearingMember is present or SettlementParties is present or AgentLender is present
         // Following Must be True /Beneficiary Must be present Or /TripartyAgent Must be present Or /Broker Must be present Or /ClearingMember Must be present Or /SettlementParties Must be present Or /AgentLender Must be present
         // (the rule is read from the prose (translations/OneElementPresentRule.e80c4244.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Beneficiary is not null) || (x?.TripartyAgent is not null) || (x?.Broker is not null) || (x?.ClearingMember is not null) || (x?.SettlementParties is not null) || (x?.AgentLender is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("TransactionCounterpartyData11: Following Must be True /Beneficiary Must be present Or /TripartyAgent Must be present Or /Broker Must be present Or /ClearingMember Must be present Or /SettlementParties Must be present Or /AgentLender Must be present (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "TransactionCounterpartyData11: Following Must be True /Beneficiary Must be present Or /TripartyAgent Must be present Or /Broker Must be present Or /ClearingMember Must be present Or /SettlementParties Must be present Or /AgentLender Must be present (OneElementPresentRule).", property, expected);
+            if (!((x?.Beneficiary is not null) || (x?.TripartyAgent is not null) || (x?.Broker is not null) || (x?.ClearingMember is not null) || (x?.SettlementParties is not null) || (x?.AgentLender is not null)))
+                Fail("Beneficiary", "one of these must hold: Beneficiary is present or TripartyAgent is present or Broker is present or ClearingMember is present or SettlementParties is present or AgentLender is present");
+        });
 
         AddHandWrittenRules();
     }

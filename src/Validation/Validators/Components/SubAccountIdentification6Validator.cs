@@ -25,10 +25,21 @@ public partial class SubAccountIdentification6Validator : AbstractValidator<ISub
         // ── TransactionOnSubAccountRule ── if ActivityIndicator equals true: TransactionOnSubAccount is present; and if ActivityIndicator equals false: TransactionOnSubAccount is absent
         // If ActivityIndicator is "true" or "1" (Yes), then TransactionOnSubAccount must be present. If ActivityIndicator is "false" or "0" (No), then TransactionOnSubAccount is not allowed.
         // (the rule is read from the prose (translations/TransactionOnSubAccountRule.26c0ffa8.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.ActivityIndicator, "true")) || ((x?.TransactionOnSubAccount?.Any() ?? false))) && (!(RuleOps.IsText(x?.ActivityIndicator, "false")) || ((x?.TransactionOnSubAccount ?? []).All(i1 => !(i1 is not null)))))
-            .WithName("TransactionOnSubAccountRule")
-            .WithMessage("SubAccountIdentification6: If ActivityIndicator is \"true\" or \"1\" (Yes), then TransactionOnSubAccount must be present. If ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnSubAccount is not allowed. (TransactionOnSubAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionOnSubAccountRule", "SubAccountIdentification6: If ActivityIndicator is \"true\" or \"1\" (Yes), then TransactionOnSubAccount must be present. If ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnSubAccount is not allowed. (TransactionOnSubAccountRule).", property, expected);
+            if (RuleOps.IsText(x?.ActivityIndicator, "true"))
+            {
+                if (!((x?.TransactionOnSubAccount?.Any() ?? false)))
+                    Fail("TransactionOnSubAccount", "must be present");
+            }
+            if (RuleOps.IsText(x?.ActivityIndicator, "false"))
+            {
+                if (!((x?.TransactionOnSubAccount ?? []).All(i1 => !(i1 is not null))))
+                    Fail("TransactionOnSubAccount", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

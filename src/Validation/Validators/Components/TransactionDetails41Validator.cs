@@ -28,10 +28,16 @@ public partial class TransactionDetails41Validator : AbstractValidator<ITransact
 
         // ── TransactionIdentificationPresenceRule ── if AccountOwnerTransactionIdentification.TransactionIdentification equals NONREF: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present
         // If AccountOwnerTransactionIdentification is NONREF then AccountServicerTransactionIdentification or MarketInfrastructureTransactionIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.AccountOwnerTransactionIdentification?.TransactionIdentification, "NONREF")) || ((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null)))
-            .WithName("TransactionIdentificationPresenceRule")
-            .WithMessage("TransactionDetails41: If AccountOwnerTransactionIdentification is NONREF then AccountServicerTransactionIdentification or MarketInfrastructureTransactionIdentification must be present. (TransactionIdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionIdentificationPresenceRule", "TransactionDetails41: If AccountOwnerTransactionIdentification is NONREF then AccountServicerTransactionIdentification or MarketInfrastructureTransactionIdentification must be present. (TransactionIdentificationPresenceRule).", property, expected);
+            if (RuleOps.IsText(x?.AccountOwnerTransactionIdentification?.TransactionIdentification, "NONREF"))
+            {
+                if (!((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null)))
+                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

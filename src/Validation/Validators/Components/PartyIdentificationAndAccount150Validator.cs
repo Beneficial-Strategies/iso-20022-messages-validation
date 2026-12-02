@@ -28,10 +28,13 @@ public partial class PartyIdentificationAndAccount150Validator : AbstractValidat
 
         // ── IdentificationUsageRule ── Identification is present or CountryOfResidence is present
         // The presence of Identification and/or CountryOfResidence is mandatory.
-        RuleFor(x => x)
-            .Must(x => (x?.Identification is not null) || (x?.CountryOfResidence is not null))
-            .WithName("IdentificationUsageRule")
-            .WithMessage("PartyIdentificationAndAccount150: The presence of Identification and/or CountryOfResidence is mandatory. (IdentificationUsageRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IdentificationUsageRule", "PartyIdentificationAndAccount150: The presence of Identification and/or CountryOfResidence is mandatory. (IdentificationUsageRule).", property, expected);
+            if (!((x?.Identification is not null) || (x?.CountryOfResidence is not null)))
+                Fail("Identification", "one of these must hold: Identification is present or CountryOfResidence is present");
+        });
 
         AddHandWrittenRules();
     }

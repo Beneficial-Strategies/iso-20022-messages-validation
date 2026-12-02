@@ -26,10 +26,16 @@ public partial class OriginalGroupInformation1Validator : AbstractValidator<IOri
         // ── StatusReasonInformationRule ── if GroupStatus differs from RJCT and GroupStatus differs from PDNG: StatusReasonInformation[*].AdditionalStatusReasonInformation is absent
         // StatusReasonInformation/AdditionalStatusReasonInformation may only be present when GroupStatus is present and is equal to RJCTor PDNG.
         // (the rule is read from the prose (translations/StatusReasonInformationRule.72b61b83.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupStatus != TransactionGroupStatus1Code.Rejected) && (x?.GroupStatus != TransactionGroupStatus1Code.Pending)) || ((x?.StatusReasonInformation ?? []).All(i1 => (i1?.AdditionalStatusReasonInformation ?? []).All(i2 => !(RuleOps.Has(i2))))))
-            .WithName("StatusReasonInformationRule")
-            .WithMessage("OriginalGroupInformation1: StatusReasonInformation/AdditionalStatusReasonInformation may only be present when GroupStatus is present and is equal to RJCTor PDNG. (StatusReasonInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusReasonInformationRule", "OriginalGroupInformation1: StatusReasonInformation/AdditionalStatusReasonInformation may only be present when GroupStatus is present and is equal to RJCTor PDNG. (StatusReasonInformationRule).", property, expected);
+            if ((x?.GroupStatus != TransactionGroupStatus1Code.Rejected) && (x?.GroupStatus != TransactionGroupStatus1Code.Pending))
+            {
+                if (!((x?.StatusReasonInformation ?? []).All(i1 => (i1?.AdditionalStatusReasonInformation ?? []).All(i2 => !(RuleOps.Has(i2))))))
+                    Fail("StatusReasonInformation[*].AdditionalStatusReasonInformation", "must not be present");
+            }
+        });
 
         // NumberOfTransactionPerStatusGuideline: a guideline of the specification, not a rule to check:
         //   OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupStatus equals 'PART'.

@@ -16,31 +16,55 @@ public partial class ValuationFactorBreakdown1Validator : AbstractValidator<IVal
     {
         // ── ValuationFactorPresenceRule ── if InflationFactor is absent and Haircut is absent and PoolFactor is absent: ValuationFactor is present
         // If inflation factor, haircut and pool factor are absent then valuation factor must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.InflationFactor is not null)) && (!(x?.Haircut is not null)) && (!(x?.PoolFactor is not null))) || (x?.ValuationFactor is not null))
-            .WithName("ValuationFactorPresenceRule")
-            .WithMessage("ValuationFactorBreakdown1: If inflation factor, haircut and pool factor are absent then valuation factor must be present. (ValuationFactorPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ValuationFactorPresenceRule", "ValuationFactorBreakdown1: If inflation factor, haircut and pool factor are absent then valuation factor must be present. (ValuationFactorPresenceRule).", property, expected);
+            if ((!(x?.InflationFactor is not null)) && (!(x?.Haircut is not null)) && (!(x?.PoolFactor is not null)))
+            {
+                if (!(x?.ValuationFactor is not null))
+                    Fail("ValuationFactor", "must be present");
+            }
+        });
 
         // ── InflationFactorPresenceRule ── if ValuationFactor is absent and Haircut is absent and PoolFactor is absent: InflationFactor is present
         // If valuation inflation factor, haircut and pool factor are absent then inflation factor must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.ValuationFactor is not null)) && (!(x?.Haircut is not null)) && (!(x?.PoolFactor is not null))) || (x?.InflationFactor is not null))
-            .WithName("InflationFactorPresenceRule")
-            .WithMessage("ValuationFactorBreakdown1: If valuation inflation factor, haircut and pool factor are absent then inflation factor must be present. (InflationFactorPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InflationFactorPresenceRule", "ValuationFactorBreakdown1: If valuation inflation factor, haircut and pool factor are absent then inflation factor must be present. (InflationFactorPresenceRule).", property, expected);
+            if ((!(x?.ValuationFactor is not null)) && (!(x?.Haircut is not null)) && (!(x?.PoolFactor is not null)))
+            {
+                if (!(x?.InflationFactor is not null))
+                    Fail("InflationFactor", "must be present");
+            }
+        });
 
         // ── HaircutFactorPresenceRule ── if ValuationFactor is absent and InflationFactor is absent and PoolFactor is absent: Haircut is present
         // If valuation factor, inflation factor and pool factor are absent then haircut must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.ValuationFactor is not null)) && (!(x?.InflationFactor is not null)) && (!(x?.PoolFactor is not null))) || (x?.Haircut is not null))
-            .WithName("HaircutFactorPresenceRule")
-            .WithMessage("ValuationFactorBreakdown1: If valuation factor, inflation factor and pool factor are absent then haircut must be present. (HaircutFactorPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("HaircutFactorPresenceRule", "ValuationFactorBreakdown1: If valuation factor, inflation factor and pool factor are absent then haircut must be present. (HaircutFactorPresenceRule).", property, expected);
+            if ((!(x?.ValuationFactor is not null)) && (!(x?.InflationFactor is not null)) && (!(x?.PoolFactor is not null)))
+            {
+                if (!(x?.Haircut is not null))
+                    Fail("Haircut", "must be present");
+            }
+        });
 
         // ── PoolFactorPresenceRule ── if ValuationFactor is absent and InflationFactor is absent and Haircut is absent: PoolFactor is present
         // If valuation factor, inflation factor and haircut are absent then pool factor must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.ValuationFactor is not null)) && (!(x?.InflationFactor is not null)) && (!(x?.Haircut is not null))) || (x?.PoolFactor is not null))
-            .WithName("PoolFactorPresenceRule")
-            .WithMessage("ValuationFactorBreakdown1: If valuation factor, inflation factor and haircut are absent then pool factor must be present. (PoolFactorPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PoolFactorPresenceRule", "ValuationFactorBreakdown1: If valuation factor, inflation factor and haircut are absent then pool factor must be present. (PoolFactorPresenceRule).", property, expected);
+            if ((!(x?.ValuationFactor is not null)) && (!(x?.InflationFactor is not null)) && (!(x?.Haircut is not null)))
+            {
+                if (!(x?.PoolFactor is not null))
+                    Fail("PoolFactor", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

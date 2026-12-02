@@ -23,10 +23,13 @@ public partial class IndividualPerson31Validator : AbstractValidator<IIndividual
         // ── PersonElementRule ── Name is present or BirthDate is present or CountryAndResidentialStatus is present or BeneficiaryCertificationCompletion is present or OtherIdentification is present
         // One of the elements (Name, BirthDate, CountryAndResidentialStatus, BeneficiaryCertificationCompletion, OtherIdentification) must be present.
         // (the rule is read from the prose (translations/PersonElementRule.1f0280b6.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Name is not null) || (x?.BirthDate is not null) || (x?.CountryAndResidentialStatus is not null) || (x?.BeneficiaryCertificationCompletion is not null) || ((x?.OtherIdentification?.Any() ?? false)))
-            .WithName("PersonElementRule")
-            .WithMessage("IndividualPerson31: One of the elements (Name, BirthDate, CountryAndResidentialStatus, BeneficiaryCertificationCompletion, OtherIdentification) must be present. (PersonElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PersonElementRule", "IndividualPerson31: One of the elements (Name, BirthDate, CountryAndResidentialStatus, BeneficiaryCertificationCompletion, OtherIdentification) must be present. (PersonElementRule).", property, expected);
+            if (!((x?.Name is not null) || (x?.BirthDate is not null) || (x?.CountryAndResidentialStatus is not null) || (x?.BeneficiaryCertificationCompletion is not null) || ((x?.OtherIdentification?.Any() ?? false))))
+                Fail("Name", "one of these must hold: Name is present or BirthDate is present or CountryAndResidentialStatus is present or BeneficiaryCertificationCompletion is present or OtherIdentification is present");
+        });
 
         AddHandWrittenRules();
     }

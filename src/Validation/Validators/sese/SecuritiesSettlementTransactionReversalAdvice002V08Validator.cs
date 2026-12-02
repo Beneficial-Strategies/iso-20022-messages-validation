@@ -67,38 +67,72 @@ public partial class SecuritiesSettlementTransactionReversalAdvice002V08Validato
 
         // ── BuyerSSIRule ── if TransactionIdentificationDetails.SecuritiesMovementType equals Delivery and StandingSettlementInstructionDetails is present: StandingSettlementInstructionDetails.Counterparty.Buyer is present
         // If standing settlement instruction applies and the instruction is a delivery, then Buyer must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) && (x?.StandingSettlementInstructionDetails is not null)) || ((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty14Choice.IBuyer) is not null))
-            .WithName("BuyerSSIRule")
-            .WithMessage("SecuritiesSettlementTransactionReversalAdvice002V08: If standing settlement instruction applies and the instruction is a delivery, then Buyer must be present. (BuyerSSIRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BuyerSSIRule", "SecuritiesSettlementTransactionReversalAdvice002V08: If standing settlement instruction applies and the instruction is a delivery, then Buyer must be present. (BuyerSSIRule).", property, expected);
+            if ((x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) && (x?.StandingSettlementInstructionDetails is not null))
+            {
+                if (!((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty14Choice.IBuyer) is not null))
+                    Fail("StandingSettlementInstructionDetails.Counterparty.Buyer", "must be present");
+            }
+        });
 
         // ── ReceivingDepositoryAndParty1Rule ── if TransactionIdentificationDetails.SecuritiesMovementType equals Delivery and StandingSettlementInstructionDetails is absent: ReceivingSettlementParties.Depository is present and ReceivingSettlementParties.Party1 is present
         // If the instruction is a delivery and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present. .
-        RuleFor(x => x)
-            .Must(x => !((x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) && (!(x?.StandingSettlementInstructionDetails is not null))) || ((x?.ReceivingSettlementParties?.Depository is not null) && (x?.ReceivingSettlementParties?.Party1 is not null)))
-            .WithName("ReceivingDepositoryAndParty1Rule")
-            .WithMessage("SecuritiesSettlementTransactionReversalAdvice002V08: If the instruction is a delivery and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present. . (ReceivingDepositoryAndParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceivingDepositoryAndParty1Rule", "SecuritiesSettlementTransactionReversalAdvice002V08: If the instruction is a delivery and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present. . (ReceivingDepositoryAndParty1Rule).", property, expected);
+            if ((x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) && (!(x?.StandingSettlementInstructionDetails is not null)))
+            {
+                if (!(x?.ReceivingSettlementParties?.Depository is not null))
+                    Fail("ReceivingSettlementParties.Depository", "must be present");
+                if (!(x?.ReceivingSettlementParties?.Party1 is not null))
+                    Fail("ReceivingSettlementParties.Party1", "must be present");
+            }
+        });
 
         // ── DeliveringDepositoryAndParty1Rule ── if TransactionIdentificationDetails.SecuritiesMovementType equals Receive and StandingSettlementInstructionDetails is absent: DeliveringSettlementParties.Depository is present and DeliveringSettlementParties.Party1 is present
         // If the instruction is a receive and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) && (!(x?.StandingSettlementInstructionDetails is not null))) || ((x?.DeliveringSettlementParties?.Depository is not null) && (x?.DeliveringSettlementParties?.Party1 is not null)))
-            .WithName("DeliveringDepositoryAndParty1Rule")
-            .WithMessage("SecuritiesSettlementTransactionReversalAdvice002V08: If the instruction is a receive and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present. (DeliveringDepositoryAndParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliveringDepositoryAndParty1Rule", "SecuritiesSettlementTransactionReversalAdvice002V08: If the instruction is a receive and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present. (DeliveringDepositoryAndParty1Rule).", property, expected);
+            if ((x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) && (!(x?.StandingSettlementInstructionDetails is not null)))
+            {
+                if (!(x?.DeliveringSettlementParties?.Depository is not null))
+                    Fail("DeliveringSettlementParties.Depository", "must be present");
+                if (!(x?.DeliveringSettlementParties?.Party1 is not null))
+                    Fail("DeliveringSettlementParties.Party1", "must be present");
+            }
+        });
 
         // ── SettledAmountRule ── if TransactionIdentificationDetails.Payment equals AgainstPaymentSettlement: SettledAmount is present
         // If the instruction is against payment, then SettledAmount must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.TransactionIdentificationDetails?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement) || (x?.SettledAmount is not null))
-            .WithName("SettledAmountRule")
-            .WithMessage("SecuritiesSettlementTransactionReversalAdvice002V08: If the instruction is against payment, then SettledAmount must be present. (SettledAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettledAmountRule", "SecuritiesSettlementTransactionReversalAdvice002V08: If the instruction is against payment, then SettledAmount must be present. (SettledAmountRule).", property, expected);
+            if (x?.TransactionIdentificationDetails?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
+            {
+                if (!(x?.SettledAmount is not null))
+                    Fail("SettledAmount", "must be present");
+            }
+        });
 
         // ── SellerSSIRule ── if TransactionIdentificationDetails.SecuritiesMovementType equals Receive and StandingSettlementInstructionDetails is present: StandingSettlementInstructionDetails.Counterparty.Seller is present
         // If standing settlement instruction applies and the instruction is a receipt, then Seller must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) && (x?.StandingSettlementInstructionDetails is not null)) || ((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty14Choice.ISeller) is not null))
-            .WithName("SellerSSIRule")
-            .WithMessage("SecuritiesSettlementTransactionReversalAdvice002V08: If standing settlement instruction applies and the instruction is a receipt, then Seller must be present. (SellerSSIRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SellerSSIRule", "SecuritiesSettlementTransactionReversalAdvice002V08: If standing settlement instruction applies and the instruction is a receipt, then Seller must be present. (SellerSSIRule).", property, expected);
+            if ((x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) && (x?.StandingSettlementInstructionDetails is not null))
+            {
+                if (!((x?.StandingSettlementInstructionDetails?.Counterparty as BeneficialStrategies.Iso20022.Choices.Counterparty14Choice.ISeller) is not null))
+                    Fail("StandingSettlementInstructionDetails.Counterparty.Seller", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -19,10 +19,16 @@ public partial class Rate2Validator : AbstractValidator<IRate2>
         // ── SignRule ── if Sign is present: Rate differs from 0
         // When Sign is present, rate must not be zero.
         // (the rule is read from the prose (translations/SignRule.edff80e0.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Sign is not null) || (!RuleOps.IsText(x?.Rate, "0")))
-            .WithName("SignRule")
-            .WithMessage("Rate2: When Sign is present, rate must not be zero. (SignRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SignRule", "Rate2: When Sign is present, rate must not be zero. (SignRule).", property, expected);
+            if (x?.Sign is not null)
+            {
+                if (!(!RuleOps.IsText(x?.Rate, "0")))
+                    Fail("Rate", "must not equal 0");
+            }
+        });
 
         AddHandWrittenRules();
     }

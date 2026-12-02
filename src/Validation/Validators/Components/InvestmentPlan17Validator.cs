@@ -39,10 +39,16 @@ public partial class InvestmentPlan17Validator : AbstractValidator<IInvestmentPl
 
         // ── AmountRule ── if Quantity.Amount is absent: GrossAmountIndicator is absent
         // If Quantity/Amount is not present, then GrossAmountIndicator is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(!((x?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IAmount) is not null)) || (!(x?.GrossAmountIndicator is not null)))
-            .WithName("AmountRule")
-            .WithMessage("InvestmentPlan17: If Quantity/Amount is not present, then GrossAmountIndicator is not allowed. (AmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AmountRule", "InvestmentPlan17: If Quantity/Amount is not present, then GrossAmountIndicator is not allowed. (AmountRule).", property, expected);
+            if (!((x?.Quantity as BeneficialStrategies.Iso20022.Choices.UnitsOrAmount1Choice.IAmount) is not null))
+            {
+                if (!(!(x?.GrossAmountIndicator is not null)))
+                    Fail("GrossAmountIndicator", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

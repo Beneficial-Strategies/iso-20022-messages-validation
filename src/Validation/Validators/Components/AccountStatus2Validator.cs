@@ -34,67 +34,118 @@ public partial class AccountStatus2Validator : AbstractValidator<IAccountStatus2
 
         // ── ClosedStatus1Rule ── if Closed is present: Enabled is absent
         // If Closed is present then Enabled is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.Closed is not null) || (!(x?.Enabled is not null)))
-            .WithName("ClosedStatus1Rule")
-            .WithMessage("AccountStatus2: If Closed is present then Enabled is not allowed. (ClosedStatus1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ClosedStatus1Rule", "AccountStatus2: If Closed is present then Enabled is not allowed. (ClosedStatus1Rule).", property, expected);
+            if (x?.Closed is not null)
+            {
+                if (!(!(x?.Enabled is not null)))
+                    Fail("Enabled", "must not be present");
+            }
+        });
 
         // ── EnabledDisabledStatus1Rule ── if Enabled is present: Disabled is absent
         // If Enabled is present, then Disabled is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.Enabled is not null) || (!(x?.Disabled is not null)))
-            .WithName("EnabledDisabledStatus1Rule")
-            .WithMessage("AccountStatus2: If Enabled is present, then Disabled is not allowed. (EnabledDisabledStatus1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("EnabledDisabledStatus1Rule", "AccountStatus2: If Enabled is present, then Disabled is not allowed. (EnabledDisabledStatus1Rule).", property, expected);
+            if (x?.Enabled is not null)
+            {
+                if (!(!(x?.Disabled is not null)))
+                    Fail("Disabled", "must not be present");
+            }
+        });
 
         // ── EnabledDisabledStatus2Rule ── if Disabled is present: Enabled is absent
         // If Disabled is present, then Enabled is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.Disabled is not null) || (!(x?.Enabled is not null)))
-            .WithName("EnabledDisabledStatus2Rule")
-            .WithMessage("AccountStatus2: If Disabled is present, then Enabled is not allowed. (EnabledDisabledStatus2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("EnabledDisabledStatus2Rule", "AccountStatus2: If Disabled is present, then Enabled is not allowed. (EnabledDisabledStatus2Rule).", property, expected);
+            if (x?.Disabled is not null)
+            {
+                if (!(!(x?.Enabled is not null)))
+                    Fail("Enabled", "must not be present");
+            }
+        });
 
         // ── ClosedStatus3Rule ── if Closed is present: Pending is absent
         // If Closed is present then Pending is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.Closed is not null) || (!(x?.Pending is not null)))
-            .WithName("ClosedStatus3Rule")
-            .WithMessage("AccountStatus2: If Closed is present then Pending is not allowed. (ClosedStatus3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ClosedStatus3Rule", "AccountStatus2: If Closed is present then Pending is not allowed. (ClosedStatus3Rule).", property, expected);
+            if (x?.Closed is not null)
+            {
+                if (!(!(x?.Pending is not null)))
+                    Fail("Pending", "must not be present");
+            }
+        });
 
         // ── ClosedStatus2Rule ── if Closed is present: Disabled is absent
         // If Closed is present then Disabled is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.Closed is not null) || (!(x?.Disabled is not null)))
-            .WithName("ClosedStatus2Rule")
-            .WithMessage("AccountStatus2: If Closed is present then Disabled is not allowed. (ClosedStatus2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ClosedStatus2Rule", "AccountStatus2: If Closed is present then Disabled is not allowed. (ClosedStatus2Rule).", property, expected);
+            if (x?.Closed is not null)
+            {
+                if (!(!(x?.Disabled is not null)))
+                    Fail("Disabled", "must not be present");
+            }
+        });
 
         // ── ClosedStatus4Rule ── if Closed is present: PendingOpening is absent
         // If Closed is present then PendingOpening is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.Closed is not null) || (!(x?.PendingOpening is not null)))
-            .WithName("ClosedStatus4Rule")
-            .WithMessage("AccountStatus2: If Closed is present then PendingOpening is not allowed. (ClosedStatus4Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ClosedStatus4Rule", "AccountStatus2: If Closed is present then PendingOpening is not allowed. (ClosedStatus4Rule).", property, expected);
+            if (x?.Closed is not null)
+            {
+                if (!(!(x?.PendingOpening is not null)))
+                    Fail("PendingOpening", "must not be present");
+            }
+        });
 
         // ── ClosedStatus5Rule ── if Closed is present: Proforma is absent
         // If Closed is present then Proforma is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.Closed is not null) || (!(x?.Proforma is not null)))
-            .WithName("ClosedStatus5Rule")
-            .WithMessage("AccountStatus2: If Closed is present then Proforma is not allowed. (ClosedStatus5Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ClosedStatus5Rule", "AccountStatus2: If Closed is present then Proforma is not allowed. (ClosedStatus5Rule).", property, expected);
+            if (x?.Closed is not null)
+            {
+                if (!(!(x?.Proforma is not null)))
+                    Fail("Proforma", "must not be present");
+            }
+        });
 
         // ── ClosedStatus6Rule ── if Closed is absent: ClosurePending is absent
         // If Closed is present then ClosurePending is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.Closed is not null)) || (!(x?.ClosurePending is not null)))
-            .WithName("ClosedStatus6Rule")
-            .WithMessage("AccountStatus2: If Closed is present then ClosurePending is not allowed. (ClosedStatus6Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ClosedStatus6Rule", "AccountStatus2: If Closed is present then ClosurePending is not allowed. (ClosedStatus6Rule).", property, expected);
+            if (!(x?.Closed is not null))
+            {
+                if (!(!(x?.ClosurePending is not null)))
+                    Fail("ClosurePending", "must not be present");
+            }
+        });
 
         // ── StatusElementRule ── Enabled is present or Disabled is present or Pending is present or PendingOpening is present or Proforma is present or Closed is present or ClosurePending is present or Other is present
         // One of the elements (Enabled, Disabled, Pending, PendingOpening, Proforma, Closed, ClosurePending, Other) must be present.
         // (the rule is read from the prose (translations/StatusElementRule.4cfe9f1c.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Enabled is not null) || (x?.Disabled is not null) || (x?.Pending is not null) || (x?.PendingOpening is not null) || (x?.Proforma is not null) || (x?.Closed is not null) || (x?.ClosurePending is not null) || ((x?.Other?.Any() ?? false)))
-            .WithName("StatusElementRule")
-            .WithMessage("AccountStatus2: One of the elements (Enabled, Disabled, Pending, PendingOpening, Proforma, Closed, ClosurePending, Other) must be present. (StatusElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusElementRule", "AccountStatus2: One of the elements (Enabled, Disabled, Pending, PendingOpening, Proforma, Closed, ClosurePending, Other) must be present. (StatusElementRule).", property, expected);
+            if (!((x?.Enabled is not null) || (x?.Disabled is not null) || (x?.Pending is not null) || (x?.PendingOpening is not null) || (x?.Proforma is not null) || (x?.Closed is not null) || (x?.ClosurePending is not null) || ((x?.Other?.Any() ?? false))))
+                Fail("Enabled", "one of these must hold: Enabled is present or Disabled is present or Pending is present or PendingOpening is present or Proforma is present or Closed is present or ClosurePending is present or Other is present");
+        });
 
         AddHandWrittenRules();
     }

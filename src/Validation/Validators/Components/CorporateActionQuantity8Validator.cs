@@ -27,10 +27,31 @@ public partial class CorporateActionQuantity8Validator : AbstractValidator<ICorp
         // ── MaximumAndMinimumQuantitySoughtUsageRule ── if MaximumQuantity is present: MinimumQuantitySought is present; and if MinimumQuantitySought is present: MaximumQuantity is present; and if MinimumQuantitySought.Code equals ANYA: MaximumQuantity.Code differs from ANYA; and if MaximumQuantity.Code equals ANYA: MinimumQuantitySought.Code differs from ANYA
         // When MaximumQuantity is present, MinimumQuantitySought must be present too. When MinimumQuantitySought is present, MaximumQuantity must be present too. When MinimumQuantitySought/Code is AnyAndAll, then MaximumQuantity/Code must not be AnyAndAll. When MaximumQuantity/Code is AnyAndAll, MinimumQuantitySought/code must not be used with the value AnyAndAll.
         // (the rule is read from the prose (translations/MaximumAndMinimumQuantitySoughtUsageRule.b2d19b93.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.MaximumQuantity is not null) || (x?.MinimumQuantitySought is not null)) && (!(x?.MinimumQuantitySought is not null) || (x?.MaximumQuantity is not null)) && (!((x?.MinimumQuantitySought as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity21Choice.ICode)?.Value == Quantity4Code.AnyAndAll) || ((x?.MaximumQuantity as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity21Choice.ICode)?.Value != Quantity4Code.AnyAndAll)) && (!((x?.MaximumQuantity as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity21Choice.ICode)?.Value == Quantity4Code.AnyAndAll) || ((x?.MinimumQuantitySought as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity21Choice.ICode)?.Value != Quantity4Code.AnyAndAll)))
-            .WithName("MaximumAndMinimumQuantitySoughtUsageRule")
-            .WithMessage("CorporateActionQuantity8: When MaximumQuantity is present, MinimumQuantitySought must be present too. When MinimumQuantitySought is present, MaximumQuantity must be present too. When MinimumQuantitySought/Code is AnyAndAll, then MaximumQuantity/Code must not be AnyAndAll. When MaximumQuantity/Code is AnyAndAll, MinimumQuantitySought/code must not be used with the value AnyAndAll. (MaximumAndMinimumQuantitySoughtUsageRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MaximumAndMinimumQuantitySoughtUsageRule", "CorporateActionQuantity8: When MaximumQuantity is present, MinimumQuantitySought must be present too. When MinimumQuantitySought is present, MaximumQuantity must be present too. When MinimumQuantitySought/Code is AnyAndAll, then MaximumQuantity/Code must not be AnyAndAll. When MaximumQuantity/Code is AnyAndAll, MinimumQuantitySought/code must not be used with the value AnyAndAll. (MaximumAndMinimumQuantitySoughtUsageRule).", property, expected);
+            if (x?.MaximumQuantity is not null)
+            {
+                if (!(x?.MinimumQuantitySought is not null))
+                    Fail("MinimumQuantitySought", "must be present");
+            }
+            if (x?.MinimumQuantitySought is not null)
+            {
+                if (!(x?.MaximumQuantity is not null))
+                    Fail("MaximumQuantity", "must be present");
+            }
+            if ((x?.MinimumQuantitySought as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity21Choice.ICode)?.Value == Quantity4Code.AnyAndAll)
+            {
+                if (!((x?.MaximumQuantity as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity21Choice.ICode)?.Value != Quantity4Code.AnyAndAll))
+                    Fail("MaximumQuantity.Code", "must not equal ANYA");
+            }
+            if ((x?.MaximumQuantity as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity21Choice.ICode)?.Value == Quantity4Code.AnyAndAll)
+            {
+                if (!((x?.MinimumQuantitySought as BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity21Choice.ICode)?.Value != Quantity4Code.AnyAndAll))
+                    Fail("MinimumQuantitySought.Code", "must not equal ANYA");
+            }
+        });
 
         AddHandWrittenRules();
     }

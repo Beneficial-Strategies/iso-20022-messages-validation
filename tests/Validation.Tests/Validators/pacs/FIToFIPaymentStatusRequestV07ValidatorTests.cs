@@ -45,7 +45,7 @@ public class FIToFIPaymentStatusRequestV07ValidatorTests
         // transaction there is none to be present (the reading of a presence over every item: each has it, and there is one).
         var msg = IsoDataFactory.Make<IFIToFIPaymentStatusRequestV07>(b => b
             .Set(x => x.GroupHeader).To(ValidGroupHeader()));
-        Assert.Contains(_sut.Validate(msg).Errors, e => e.PropertyName == "OriginalGroupInformationAbsenceRule");
+        Assert.Contains(_sut.Validate(msg).Errors, e => e.ErrorCode == "OriginalGroupInformationAbsenceRule");
     }
 
     // ── OriginalGroupInformationAbsenceRule (count = 0) ──────────────────────────
@@ -57,7 +57,7 @@ public class FIToFIPaymentStatusRequestV07ValidatorTests
             .Set(x => x.GroupHeader).To(ValidGroupHeader())
             .Set(x => x.TransactionInformation).To([TransactionWithoutOwnOriginalGroupInformation()]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "OriginalGroupInformationAbsenceRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "OriginalGroupInformationAbsenceRule");
     }
 
     [Fact]
@@ -79,7 +79,7 @@ public class FIToFIPaymentStatusRequestV07ValidatorTests
             .Set(x => x.OriginalGroupInformation).To([ValidOriginalGroupInformation()])
             .Set(x => x.TransactionInformation).To([TransactionWithOwnOriginalGroupInformation()]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "OriginalGroupInformationSinglePresenceRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "OriginalGroupInformationSinglePresenceRule");
     }
 
     [Fact]
@@ -102,7 +102,7 @@ public class FIToFIPaymentStatusRequestV07ValidatorTests
             .Set(x => x.OriginalGroupInformation).To([ValidOriginalGroupInformation(), ValidOriginalGroupInformation()])
             .Set(x => x.TransactionInformation).To([TransactionWithoutOwnOriginalGroupInformation()]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "OriginalGroupInformationMultiplePresenceRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "OriginalGroupInformationMultiplePresenceRule");
     }
 
     [Fact]

@@ -42,41 +42,68 @@ public partial class SecuritiesSettlementTransactionAllegementReport002V10Valida
 
         // ── AllegementDetailsActivityRule1 ── if StatementGeneralDetails.ActivityIndicator equals false: AllegementDetails[*] is absent
         // If StatementGeneralDetails/ActivityIndicator is FALSE (NO), then AllegementDetails is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false")) || ((x?.AllegementDetails ?? []).All(i1 => !(i1 is not null))))
-            .WithName("AllegementDetailsActivityRule1")
-            .WithMessage("SecuritiesSettlementTransactionAllegementReport002V10: If StatementGeneralDetails/ActivityIndicator is FALSE (NO), then AllegementDetails is not allowed. (AllegementDetailsActivityRule1).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AllegementDetailsActivityRule1", "SecuritiesSettlementTransactionAllegementReport002V10: If StatementGeneralDetails/ActivityIndicator is FALSE (NO), then AllegementDetails is not allowed. (AllegementDetailsActivityRule1).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.AllegementDetails ?? []).All(i1 => !(i1 is not null))))
+                    Fail("AllegementDetails[*]", "must not be present");
+            }
+        });
 
         // ── AllegementDetailsActivityRule2 ── if StatementGeneralDetails.ActivityIndicator equals true: AllegementDetails[1] is present
         // If StatementGeneralDetails/ActivityIndicator is TRUE (YES), then at least one occurrence of AllegementDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")) || (x?.AllegementDetails?.Skip(0).FirstOrDefault() is not null))
-            .WithName("AllegementDetailsActivityRule2")
-            .WithMessage("SecuritiesSettlementTransactionAllegementReport002V10: If StatementGeneralDetails/ActivityIndicator is TRUE (YES), then at least one occurrence of AllegementDetails must be present. (AllegementDetailsActivityRule2).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AllegementDetailsActivityRule2", "SecuritiesSettlementTransactionAllegementReport002V10: If StatementGeneralDetails/ActivityIndicator is TRUE (YES), then at least one occurrence of AllegementDetails must be present. (AllegementDetailsActivityRule2).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!(x?.AllegementDetails?.Skip(0).FirstOrDefault() is not null))
+                    Fail("AllegementDetails[0]", "must be present");
+            }
+        });
 
         // AllegementStatusRule: a known issue (docs/KnownRuleChallenges.md), not checked: The rule is conditional on a bilateral agreement, and what makes a status a removed or cancelled one (a meaning of the Status value) is not stated as a value: no reading is guessed, so the rule is not checked
         //   Unless bilaterally agreed between the Sender and Receiver, if AllegementDetails/Status is present, then the statement must be a delta statement (StatementGeneralDetails/UpdateType: Delta). In a complete statement (StatementGeneralDetails/UpdateType: Complete), a removed or cancelled Status (AllegementDetails/Status) must not be reported.
 
         // ── SafekeepingAccountOrBlockChainAddress1Rule ── if SafekeepingAccount is present: BlockChainAddressOrWallet is absent
         // If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.SafekeepingAccount is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress1Rule")
-            .WithMessage("SecuritiesSettlementTransactionAllegementReport002V10: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress1Rule", "SecuritiesSettlementTransactionAllegementReport002V10: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).", property, expected);
+            if (x?.SafekeepingAccount is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: SafekeepingAccount is absent
         // If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.SafekeepingAccount is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress2Rule")
-            .WithMessage("SecuritiesSettlementTransactionAllegementReport002V10: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress2Rule", "SecuritiesSettlementTransactionAllegementReport002V10: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.SafekeepingAccount is not null)))
+                    Fail("SafekeepingAccount", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress3Rule ── SafekeepingAccount is present or BlockChainAddressOrWallet is present
         // Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.
-        RuleFor(x => x)
-            .Must(x => (x?.SafekeepingAccount is not null) || (x?.BlockChainAddressOrWallet is not null))
-            .WithName("SafekeepingAccountOrBlockChainAddress3Rule")
-            .WithMessage("SecuritiesSettlementTransactionAllegementReport002V10: Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both. (SafekeepingAccountOrBlockChainAddress3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress3Rule", "SecuritiesSettlementTransactionAllegementReport002V10: Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both. (SafekeepingAccountOrBlockChainAddress3Rule).", property, expected);
+            if (!((x?.SafekeepingAccount is not null) || (x?.BlockChainAddressOrWallet is not null)))
+                Fail("SafekeepingAccount", "one of these must hold: SafekeepingAccount is present or BlockChainAddressOrWallet is present");
+        });
 
         AddHandWrittenRules();
     }

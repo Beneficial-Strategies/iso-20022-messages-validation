@@ -28,10 +28,13 @@ public partial class LimitStructure5Validator : AbstractValidator<ILimitStructur
 
         // ── OldLimitOrLimitAmendmentPresenceRule ── OldLimitValueSet is absent or LimitValueAmendment is absent
         // OldLimitValueSet or LimitValueAmendment must be absent, both can be absent.
-        RuleFor(x => x)
-            .Must(x => (!(x?.OldLimitValueSet is not null)) || (!(x?.LimitValueAmendment is not null)))
-            .WithName("OldLimitOrLimitAmendmentPresenceRule")
-            .WithMessage("LimitStructure5: OldLimitValueSet or LimitValueAmendment must be absent, both can be absent. (OldLimitOrLimitAmendmentPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OldLimitOrLimitAmendmentPresenceRule", "LimitStructure5: OldLimitValueSet or LimitValueAmendment must be absent, both can be absent. (OldLimitOrLimitAmendmentPresenceRule).", property, expected);
+            if (!((!(x?.OldLimitValueSet is not null)) || (!(x?.LimitValueAmendment is not null))))
+                Fail("OldLimitValueSet", "one of these must hold: OldLimitValueSet is absent or LimitValueAmendment is absent");
+        });
 
         AddHandWrittenRules();
     }

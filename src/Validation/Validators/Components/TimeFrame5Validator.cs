@@ -16,17 +16,29 @@ public partial class TimeFrame5Validator : AbstractValidator<ITimeFrame5>
     {
         // ── TradePlusRule ── if TradePlus is present: NonWorkingDayAdjustment is present
         // If TradePlus is present then NonWorkingDayAdjustment must also be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.TradePlus is not null) || (x?.NonWorkingDayAdjustment is not null))
-            .WithName("TradePlusRule")
-            .WithMessage("TimeFrame5: If TradePlus is present then NonWorkingDayAdjustment must also be present. (TradePlusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TradePlusRule", "TimeFrame5: If TradePlus is present then NonWorkingDayAdjustment must also be present. (TradePlusRule).", property, expected);
+            if (x?.TradePlus is not null)
+            {
+                if (!(x?.NonWorkingDayAdjustment is not null))
+                    Fail("NonWorkingDayAdjustment", "must be present");
+            }
+        });
 
         // ── NonWorkingDayAdjustmentRule ── if NonWorkingDayAdjustment is present: TradePlus is present
         // If NonWorkingDayAdjustment is present then TradeMinus must also be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.NonWorkingDayAdjustment is not null) || (x?.TradePlus is not null))
-            .WithName("NonWorkingDayAdjustmentRule")
-            .WithMessage("TimeFrame5: If NonWorkingDayAdjustment is present then TradeMinus must also be present. (NonWorkingDayAdjustmentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NonWorkingDayAdjustmentRule", "TimeFrame5: If NonWorkingDayAdjustment is present then TradeMinus must also be present. (NonWorkingDayAdjustmentRule).", property, expected);
+            if (x?.NonWorkingDayAdjustment is not null)
+            {
+                if (!(x?.TradePlus is not null))
+                    Fail("TradePlus", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

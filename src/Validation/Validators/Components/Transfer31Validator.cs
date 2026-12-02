@@ -52,10 +52,16 @@ public partial class Transfer31Validator : AbstractValidator<ITransfer31>
         // ── RoundingRule ── if Rounding is present: PortfolioTransferOutRate is present
         // Rounding may only be present if PortfolioTransferOutRate is present.
         // (the rule is read from the prose (translations/RoundingRule.bfd5d8d6.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Rounding is not null) || (x?.PortfolioTransferOutRate is not null))
-            .WithName("RoundingRule")
-            .WithMessage("Transfer31: Rounding may only be present if PortfolioTransferOutRate is present. (RoundingRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RoundingRule", "Transfer31: Rounding may only be present if PortfolioTransferOutRate is present. (RoundingRule).", property, expected);
+            if (x?.Rounding is not null)
+            {
+                if (!(x?.PortfolioTransferOutRate is not null))
+                    Fail("PortfolioTransferOutRate", "must be present");
+            }
+        });
 
         // SingleAndMultipleTransferConfirmationReferencesGuideline1: a known issue (docs/KnownRuleChallenges.md), not checked: a guideline that gives permission (a reference may be repeated across TransferDetails): it forbids nothing, so there is nothing to check
         //   TransferConfirmationReference may each be repeated across multiple instances of the TransferDetails component where the executing party allocates a common reference to several transfers that are being confirmed in the same message.

@@ -32,10 +32,16 @@ public partial class ProcessingCharacteristics10Validator : AbstractValidator<IP
 
         // ── DealingCutOffTimeFrameRule ── if DealingCutOffTimeFrame is present: DealingCutOffTimeFrame.OtherTimeFrameDescription is present or DealingCutOffTimeFrame.TradeMinus is present or DealingCutOffTimeFrame.ReferToOrderDesk is present
         // If DealingCutOffTimeFrame is present, then DealingCutOffTimeFrame/OtherTimeFrameDescription or DealingCutOffTimeFrame/ReferToOrderDesk or DealingCutOffTimeFrame/TradeMinus must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.DealingCutOffTimeFrame is not null) || ((x?.DealingCutOffTimeFrame?.OtherTimeFrameDescription is not null) || (x?.DealingCutOffTimeFrame?.TradeMinus is not null) || (x?.DealingCutOffTimeFrame?.ReferToOrderDesk is not null)))
-            .WithName("DealingCutOffTimeFrameRule")
-            .WithMessage("ProcessingCharacteristics10: If DealingCutOffTimeFrame is present, then DealingCutOffTimeFrame/OtherTimeFrameDescription or DealingCutOffTimeFrame/ReferToOrderDesk or DealingCutOffTimeFrame/TradeMinus must be present. (DealingCutOffTimeFrameRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DealingCutOffTimeFrameRule", "ProcessingCharacteristics10: If DealingCutOffTimeFrame is present, then DealingCutOffTimeFrame/OtherTimeFrameDescription or DealingCutOffTimeFrame/ReferToOrderDesk or DealingCutOffTimeFrame/TradeMinus must be present. (DealingCutOffTimeFrameRule).", property, expected);
+            if (x?.DealingCutOffTimeFrame is not null)
+            {
+                if (!((x?.DealingCutOffTimeFrame?.OtherTimeFrameDescription is not null) || (x?.DealingCutOffTimeFrame?.TradeMinus is not null) || (x?.DealingCutOffTimeFrame?.ReferToOrderDesk is not null)))
+                    Fail("DealingCutOffTimeFrame.OtherTimeFrameDescription", "one of these must hold: DealingCutOffTimeFrame.OtherTimeFrameDescription is present or DealingCutOffTimeFrame.TradeMinus is present or DealingCutOffTimeFrame.ReferToOrderDesk is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

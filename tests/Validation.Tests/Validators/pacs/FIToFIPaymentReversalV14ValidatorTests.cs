@@ -44,7 +44,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
             .Set(x2 => x2.GroupReversal).To(true))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupReversalAndTransactionInformationNotPresentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupReversalAndTransactionInformationNotPresentRule");
     }
 
     [Fact]
@@ -59,7 +59,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
                 .Set(x2 => x2.ReversalReasonInformation).To([IsoDataFactory.Make<IPaymentReversalReason10>(b3 => b3
                     .Set(x3 => x3.Reason).To(ValidReason()))]))));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "GroupReversalAndTransactionInformationNotPresentRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "GroupReversalAndTransactionInformationNotPresentRule");
     }
 
     private static BeneficialStrategies.Iso20022.Choices.ReversalReason4Choice.ICode ValidReason() =>
@@ -76,7 +76,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
                 .Set(x2 => x2.GroupReversal).To(false)))
             .Set(x => x.TransactionInformation).To([]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupReversalAndTransactionInformationPresentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupReversalAndTransactionInformationPresentRule");
     }
 
     [Fact]
@@ -97,7 +97,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
             .Set(x2 => x2.GroupReversal).To(true))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupReversalAndReasonRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupReversalAndReasonRule");
     }
 
     [Fact]
@@ -112,7 +112,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
                 .Set(x2 => x2.ReversalReasonInformation).To([IsoDataFactory.Make<IPaymentReversalReason10>(b3 => b3
                     .Set(x3 => x3.Reason).To(ValidReason()))]))));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "GroupReversalAndReasonRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "GroupReversalAndReasonRule");
     }
 
     // ── InstructedAgentRule / InstructingAgentRule ────────────────────────────────
@@ -126,7 +126,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
             .Set(x => x.TransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
                 .Set(x2 => x2.InstructedAgent).To(ValidAgent("CHASUS33XXX")))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "InstructedAgentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "InstructedAgentRule");
     }
 
     [Fact]
@@ -138,7 +138,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
             .Set(x => x.TransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
                 .Set(x2 => x2.InstructingAgent).To(ValidAgent("CHASUS33XXX")))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "InstructingAgentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "InstructingAgentRule");
     }
 
     // ── GroupHeaderInterbankSettlementDateRule / TransactionInterbankSettlementDateRule ──
@@ -152,7 +152,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
             .Set(x => x.TransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
                 .Set(x2 => x2.InterbankSettlementDate).To(new DateOnly(2026, 1, 1)))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupHeaderInterbankSettlementDateRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupHeaderInterbankSettlementDateRule");
     }
 
     [Fact]
@@ -162,7 +162,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
             .Set(x => x.TransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
                 .Set(x2 => x2.InterbankSettlementDate).To(null))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TransactionInterbankSettlementDateRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TransactionInterbankSettlementDateRule");
     }
 
     [Fact]
@@ -174,8 +174,8 @@ public class FIToFIPaymentReversalV14ValidatorTests
             .Set(x => x.TransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
                 .Set(x2 => x2.InterbankSettlementDate).To(null))]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "GroupHeaderInterbankSettlementDateRule");
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "TransactionInterbankSettlementDateRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "GroupHeaderInterbankSettlementDateRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "TransactionInterbankSettlementDateRule");
     }
 
     // ── GroupReversalAndNumberOfTransactionsRule ─────────────────────────────────
@@ -188,7 +188,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
                 .Set(x2 => x2.GroupReversal).To(false)
                 .Set(x2 => x2.NumberOfTransactions).To("2"))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupReversalAndNumberOfTransactionsRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupReversalAndNumberOfTransactionsRule");
     }
 
     [Fact]
@@ -211,7 +211,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
                 .Set(x2 => x2.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
                 .Set(x2 => x2.TotalReversedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "USD", Amount = 100m }))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalReversedInterbankSettlementAmountRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TotalReversedInterbankSettlementAmountRule");
     }
 
     [Fact]
@@ -222,7 +222,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
                 .Set(x2 => x2.InterbankSettlementDate).To(new DateOnly(2026, 1, 1))
                 .Set(x2 => x2.TotalReversedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 999m }))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalReversedInterbankSettlementAmountAndSumRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TotalReversedInterbankSettlementAmountAndSumRule");
     }
 
     [Fact]
@@ -253,7 +253,7 @@ public class FIToFIPaymentReversalV14ValidatorTests
                         .Set(x3 => x3.OriginalMessageNameIdentification).To("pacs.007.001.14")))),
             ]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "OriginalGroupInformationRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "OriginalGroupInformationRule");
     }
 
     [Fact]

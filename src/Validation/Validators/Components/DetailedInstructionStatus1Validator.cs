@@ -23,10 +23,16 @@ public partial class DetailedInstructionStatus1Validator : AbstractValidator<IDe
         // ── SubAccount1Rule ── if SubAccountIdentification is present: AccountIdentification is present
         // If SubAccountIdentification is present, then AccountIdentification must be present.
         // (the rule is read from the prose (translations/SubAccount1Rule.2b5dcfa7.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.SubAccountIdentification is not null) || (x?.AccountIdentification is not null))
-            .WithName("SubAccount1Rule")
-            .WithMessage("DetailedInstructionStatus1: If SubAccountIdentification is present, then AccountIdentification must be present. (SubAccount1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SubAccount1Rule", "DetailedInstructionStatus1: If SubAccountIdentification is present, then AccountIdentification must be present. (SubAccount1Rule).", property, expected);
+            if (x?.SubAccountIdentification is not null)
+            {
+                if (!(x?.AccountIdentification is not null))
+                    Fail("AccountIdentification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

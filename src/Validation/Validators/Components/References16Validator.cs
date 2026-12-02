@@ -21,15 +21,21 @@ public partial class References16Validator : AbstractValidator<IReferences16>
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "References16: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "References16: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         // ── ReferencePresenceRule ── if AccountOwnerTransactionIdentification is absent and AccountServicerTransactionIdentification is absent and MarketInfrastructureTransactionIdentification is absent and ProcessorTransactionIdentification is absent and PoolIdentification is absent: CommonIdentification is present or TradeIdentification is present
         // At least one reference must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.ProcessorTransactionIdentification is not null)) && (!(x?.PoolIdentification is not null))) || ((x?.CommonIdentification is not null) || (x?.TradeIdentification is not null)))
-            .WithName("ReferencePresenceRule")
-            .WithMessage("References16: At least one reference must be present. (ReferencePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReferencePresenceRule", "References16: At least one reference must be present. (ReferencePresenceRule).", property, expected);
+            if ((!(x?.AccountOwnerTransactionIdentification is not null)) && (!(x?.AccountServicerTransactionIdentification is not null)) && (!(x?.MarketInfrastructureTransactionIdentification is not null)) && (!(x?.ProcessorTransactionIdentification is not null)) && (!(x?.PoolIdentification is not null)))
+            {
+                if (!((x?.CommonIdentification is not null) || (x?.TradeIdentification is not null)))
+                    Fail("CommonIdentification", "one of these must hold: CommonIdentification is present or TradeIdentification is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

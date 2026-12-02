@@ -37,15 +37,22 @@ public partial class RedemptionBulkExecution2Validator : AbstractValidator<IRede
         RuleFor(x => x)
             .Must(x => !(x?.BulkCashSettlementDetails is not null) || (RuleOps.AllSame((x?.IndividualExecutionDetails ?? []).Select(i1 => i1?.NetAmount).Select(v => (object?)v?.Currency).Concat((x?.IndividualExecutionDetails ?? []).Select(i2 => i2?.GrossAmount).Select(v => (object?)v?.Currency)))))
             .WithName("SettlementCurrency1Rule")
+            .WithErrorCode("SettlementCurrency1Rule")
             .WithMessage("RedemptionBulkExecution2: If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualExecutionDetails. (SettlementCurrency1Rule).");
 
         // ── BulkCashSettlementDetails6Rule ── if IndividualExecutionDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.
         // (the rule is read from the prose (translations/BulkCashSettlementDetails6Rule.8419dae1.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null)) || (!(x?.BulkCashSettlementDetails is not null)))
-            .WithName("BulkCashSettlementDetails6Rule")
-            .WithMessage("RedemptionBulkExecution2: Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails6Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BulkCashSettlementDetails6Rule", "RedemptionBulkExecution2: Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails6Rule).", property, expected);
+            if ((x?.IndividualExecutionDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
+            {
+                if (!(!(x?.BulkCashSettlementDetails is not null)))
+                    Fail("BulkCashSettlementDetails", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -46,10 +46,16 @@ public partial class CorporateActionInstructionCancellationRequestV11Validator :
 
         // ── BeneficialOwnerBreakdownRequestRule  ── if CorporateActionInstruction.OptionType.Code equals BeneficialOwnerBreakdownRequest: CorporateActionGeneralInformation.EventType.Code equals WithholdingTaxReliefCertification
         // If CorporateActionInstruction/OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT565 NVR C8)
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption40Choice.ICode)?.Value == CorporateActionOption16Code.BeneficialOwnerBreakdownRequest) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType102Choice.ICode)?.Value == CorporateActionEventType34Code.WithholdingTaxReliefCertification))
-            .WithName("BeneficialOwnerBreakdownRequestRule ")
-            .WithMessage("CorporateActionInstructionCancellationRequestV11: If CorporateActionInstruction/OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT565 NVR C8) (BeneficialOwnerBreakdownRequestRule ).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BeneficialOwnerBreakdownRequestRule ", "CorporateActionInstructionCancellationRequestV11: If CorporateActionInstruction/OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT565 NVR C8) (BeneficialOwnerBreakdownRequestRule ).", property, expected);
+            if ((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption40Choice.ICode)?.Value == CorporateActionOption16Code.BeneficialOwnerBreakdownRequest)
+            {
+                if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType102Choice.ICode)?.Value == CorporateActionEventType34Code.WithholdingTaxReliefCertification))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal WithholdingTaxReliefCertification");
+            }
+        });
 
         AddHandWrittenRules();
     }

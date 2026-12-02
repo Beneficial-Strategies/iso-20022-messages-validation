@@ -25,10 +25,13 @@ public partial class MessageAndBusinessReference15Validator : AbstractValidator<
         // ── ReferenceElementRule ── Reference is present or RelatedReference is present or OrderReference is present
         // One of the elements (Reference, RelatedReference, OrderReference) must be present.
         // (the rule is read from the prose (translations/ReferenceElementRule.6a7dce02.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Reference is not null) || (x?.RelatedReference is not null) || ((x?.OrderReference?.Any() ?? false)))
-            .WithName("ReferenceElementRule")
-            .WithMessage("MessageAndBusinessReference15: One of the elements (Reference, RelatedReference, OrderReference) must be present. (ReferenceElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReferenceElementRule", "MessageAndBusinessReference15: One of the elements (Reference, RelatedReference, OrderReference) must be present. (ReferenceElementRule).", property, expected);
+            if (!((x?.Reference is not null) || (x?.RelatedReference is not null) || ((x?.OrderReference?.Any() ?? false))))
+                Fail("Reference", "one of these must hold: Reference is present or RelatedReference is present or OrderReference is present");
+        });
 
         AddHandWrittenRules();
     }

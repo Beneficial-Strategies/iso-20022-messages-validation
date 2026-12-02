@@ -20,10 +20,16 @@ public partial class AttendanceCard3Validator : AbstractValidator<IAttendanceCar
 
         // ── OtherAddressCode1Rule ── if DeliveryMethod equals OtherAddress: OtherAddress is present
         // If DeliveryMethod is OtherAddress "OADR", then OtherAddress must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.DeliveryMethod == DeliveryPlace3Code.OtherAddress) || (x?.OtherAddress is not null))
-            .WithName("OtherAddressCode1Rule")
-            .WithMessage("AttendanceCard3: If DeliveryMethod is OtherAddress \"OADR\", then OtherAddress must be present. (OtherAddressCode1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OtherAddressCode1Rule", "AttendanceCard3: If DeliveryMethod is OtherAddress \"OADR\", then OtherAddress must be present. (OtherAddressCode1Rule).", property, expected);
+            if (x?.DeliveryMethod == DeliveryPlace3Code.OtherAddress)
+            {
+                if (!(x?.OtherAddress is not null))
+                    Fail("OtherAddress", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

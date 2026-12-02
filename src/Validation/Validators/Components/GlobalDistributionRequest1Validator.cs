@@ -33,10 +33,13 @@ public partial class GlobalDistributionRequest1Validator : AbstractValidator<IGl
         // ── MovementRule ── CashMovement is present or SecuritiesMovement is present
         // At least one occurrence of either CashMovement or SecuritiesMovement must be present. Both may be present.
         // (the rule is read from the prose (translations/MovementRule.9c044a2c.json))
-        RuleFor(x => x)
-            .Must(x => ((x?.CashMovement?.Any() ?? false)) || ((x?.SecuritiesMovement?.Any() ?? false)))
-            .WithName("MovementRule")
-            .WithMessage("GlobalDistributionRequest1: At least one occurrence of either CashMovement or SecuritiesMovement must be present. Both may be present. (MovementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MovementRule", "GlobalDistributionRequest1: At least one occurrence of either CashMovement or SecuritiesMovement must be present. Both may be present. (MovementRule).", property, expected);
+            if (!(((x?.CashMovement?.Any() ?? false)) || ((x?.SecuritiesMovement?.Any() ?? false))))
+                Fail("CashMovement", "one of these must hold: CashMovement is present or SecuritiesMovement is present");
+        });
 
         AddHandWrittenRules();
     }

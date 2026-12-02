@@ -27,24 +27,39 @@ public partial class Collateral53Validator : AbstractValidator<ICollateral53>
 
         // ── AccountIdentificationOrBlockChainAddress1Rule ── if AccountIdentification is present: BlockChainAddressOrWallet is absent
         // If CollateralAccountIdentification is present, BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.AccountIdentification is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("AccountIdentificationOrBlockChainAddress1Rule")
-            .WithMessage("Collateral53: If CollateralAccountIdentification is present, BlockChainAddressOrWallet must be absent. (AccountIdentificationOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountIdentificationOrBlockChainAddress1Rule", "Collateral53: If CollateralAccountIdentification is present, BlockChainAddressOrWallet must be absent. (AccountIdentificationOrBlockChainAddress1Rule).", property, expected);
+            if (x?.AccountIdentification is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── AccountIdentificationOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: AccountIdentification is absent
         // If BlockChainAddressOrWallet is present, CollateralAccountIdentification must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.AccountIdentification is not null)))
-            .WithName("AccountIdentificationOrBlockChainAddress2Rule")
-            .WithMessage("Collateral53: If BlockChainAddressOrWallet is present, CollateralAccountIdentification must be absent. (AccountIdentificationOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountIdentificationOrBlockChainAddress2Rule", "Collateral53: If BlockChainAddressOrWallet is present, CollateralAccountIdentification must be absent. (AccountIdentificationOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.AccountIdentification is not null)))
+                    Fail("AccountIdentification", "must not be present");
+            }
+        });
 
         // ── AccountIdentificationOrBlockChainAddress3Rule ── AccountIdentification is present or BlockChainAddressOrWallet is present
         // Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.
-        RuleFor(x => x)
-            .Must(x => (x?.AccountIdentification is not null) || (x?.BlockChainAddressOrWallet is not null))
-            .WithName("AccountIdentificationOrBlockChainAddress3Rule")
-            .WithMessage("Collateral53: Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both. (AccountIdentificationOrBlockChainAddress3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountIdentificationOrBlockChainAddress3Rule", "Collateral53: Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both. (AccountIdentificationOrBlockChainAddress3Rule).", property, expected);
+            if (!((x?.AccountIdentification is not null) || (x?.BlockChainAddressOrWallet is not null)))
+                Fail("AccountIdentification", "one of these must hold: AccountIdentification is present or BlockChainAddressOrWallet is present");
+        });
 
         AddHandWrittenRules();
     }

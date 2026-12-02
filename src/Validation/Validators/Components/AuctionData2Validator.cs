@@ -23,10 +23,13 @@ public partial class AuctionData2Validator : AbstractValidator<IAuctionData2>
         // ── AuctionDataPresenceRule ── TradingPhase is present or IndicativeAuctionPrice is present or IndicativeAuctionVolume is present
         // TradingPhase or IndicativeAuctionPrice or IndicativeAuctionVolume must be present.
         // (the rule is read from the prose (translations/AuctionDataPresenceRule.b655c259.json))
-        RuleFor(x => x)
-            .Must(x => (x?.TradingPhase is not null) || (x?.IndicativeAuctionPrice is not null) || (x?.IndicativeAuctionVolume is not null))
-            .WithName("AuctionDataPresenceRule")
-            .WithMessage("AuctionData2: TradingPhase or IndicativeAuctionPrice or IndicativeAuctionVolume must be present. (AuctionDataPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AuctionDataPresenceRule", "AuctionData2: TradingPhase or IndicativeAuctionPrice or IndicativeAuctionVolume must be present. (AuctionDataPresenceRule).", property, expected);
+            if (!((x?.TradingPhase is not null) || (x?.IndicativeAuctionPrice is not null) || (x?.IndicativeAuctionVolume is not null)))
+                Fail("TradingPhase", "one of these must hold: TradingPhase is present or IndicativeAuctionPrice is present or IndicativeAuctionVolume is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -17,10 +17,13 @@ public partial class OrderClassification2Validator : AbstractValidator<IOrderCla
         // ── OrderClassificationPresenceRule ── OrderType is present or OrderTypeClassification is present
         // OrderType or OrderTypeClassification must be present.
         // (the rule is read from the prose (translations/OrderClassificationPresenceRule.2350da43.json))
-        RuleFor(x => x)
-            .Must(x => (x?.OrderType is not null) || (x?.OrderTypeClassification is not null))
-            .WithName("OrderClassificationPresenceRule")
-            .WithMessage("OrderClassification2: OrderType or OrderTypeClassification must be present. (OrderClassificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OrderClassificationPresenceRule", "OrderClassification2: OrderType or OrderTypeClassification must be present. (OrderClassificationPresenceRule).", property, expected);
+            if (!((x?.OrderType is not null) || (x?.OrderTypeClassification is not null)))
+                Fail("OrderType", "one of these must hold: OrderType is present or OrderTypeClassification is present");
+        });
 
         AddHandWrittenRules();
     }

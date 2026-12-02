@@ -20,10 +20,13 @@ public partial class PartyIdentification220Validator : AbstractValidator<IPartyI
 
         // ── OrganisationIdentificationRule ── Identification is present or LegalEntityIdentifier is present
         // Either Identification or Legal Entity Identifier must be present. Both Identification and Legal Entity Identifier may be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Identification is not null) || (x?.LegalEntityIdentifier is not null))
-            .WithName("OrganisationIdentificationRule")
-            .WithMessage("PartyIdentification220: Either Identification or Legal Entity Identifier must be present. Both Identification and Legal Entity Identifier may be present. (OrganisationIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OrganisationIdentificationRule", "PartyIdentification220: Either Identification or Legal Entity Identifier must be present. Both Identification and Legal Entity Identifier may be present. (OrganisationIdentificationRule).", property, expected);
+            if (!((x?.Identification is not null) || (x?.LegalEntityIdentifier is not null)))
+                Fail("Identification", "one of these must hold: Identification is present or LegalEntityIdentifier is present");
+        });
 
         AddHandWrittenRules();
     }

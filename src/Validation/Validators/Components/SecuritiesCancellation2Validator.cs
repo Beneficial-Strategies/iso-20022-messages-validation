@@ -28,26 +28,107 @@ public partial class SecuritiesCancellation2Validator : AbstractValidator<ISecur
         // ── ProcessingStatusRule ── if ProcessingStatus is absent: Cancellation is present and Cancellation[*].ProcessingStatus is present; and if ProcessingStatus is present: Cancellation[*].ProcessingStatus is absent
         // ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both.
         // (the rule is read from the prose (translations/ProcessingStatusRule.452acd38.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.ProcessingStatus is not null)) || (((x?.Cancellation?.Any() ?? false)) && (((x?.Cancellation ?? []).All(i1 => i1?.ProcessingStatus is not null)) && ((x?.Cancellation ?? []).Any(i2 => i2?.ProcessingStatus is not null))))) && (!(x?.ProcessingStatus is not null) || ((x?.Cancellation ?? []).All(i3 => !(i3?.ProcessingStatus is not null)))))
-            .WithName("ProcessingStatusRule")
-            .WithMessage("SecuritiesCancellation2: ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both. (ProcessingStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ProcessingStatusRule", "SecuritiesCancellation2: ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both. (ProcessingStatusRule).", property, expected);
+            if (!(x?.ProcessingStatus is not null))
+            {
+                if (!((x?.Cancellation?.Any() ?? false)))
+                    Fail("Cancellation", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Cancellation ?? [])
+                {
+                    found1++;
+                    if (!(i1?.ProcessingStatus is not null))
+                        Fail("Cancellation[" + r2 + "].ProcessingStatus", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Cancellation", "must have at least one occurrence with ProcessingStatus");
+            }
+            if (x?.ProcessingStatus is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Cancellation ?? [])
+                {
+                    if (!(!(i2?.ProcessingStatus is not null)))
+                        Fail("Cancellation[" + r4 + "].ProcessingStatus", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // ── SafekeepingAccountRule ── if SafekeepingAccount is absent: Cancellation is present and Cancellation[*].SafekeepingAccount is present; and if SafekeepingAccount is present: Cancellation[*].SafekeepingAccount is absent
         // SafekeepingAccount must be present or Cancellation(*)/SafekeepingAccount must be present, but not both.
         // (the rule is read from the prose (translations/SafekeepingAccountRule.e123fa63.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.SafekeepingAccount is not null)) || (((x?.Cancellation?.Any() ?? false)) && (((x?.Cancellation ?? []).All(i1 => i1?.SafekeepingAccount is not null)) && ((x?.Cancellation ?? []).Any(i2 => i2?.SafekeepingAccount is not null))))) && (!(x?.SafekeepingAccount is not null) || ((x?.Cancellation ?? []).All(i3 => !(i3?.SafekeepingAccount is not null)))))
-            .WithName("SafekeepingAccountRule")
-            .WithMessage("SecuritiesCancellation2: SafekeepingAccount must be present or Cancellation(*)/SafekeepingAccount must be present, but not both. (SafekeepingAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountRule", "SecuritiesCancellation2: SafekeepingAccount must be present or Cancellation(*)/SafekeepingAccount must be present, but not both. (SafekeepingAccountRule).", property, expected);
+            if (!(x?.SafekeepingAccount is not null))
+            {
+                if (!((x?.Cancellation?.Any() ?? false)))
+                    Fail("Cancellation", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Cancellation ?? [])
+                {
+                    found1++;
+                    if (!(i1?.SafekeepingAccount is not null))
+                        Fail("Cancellation[" + r2 + "].SafekeepingAccount", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Cancellation", "must have at least one occurrence with SafekeepingAccount");
+            }
+            if (x?.SafekeepingAccount is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Cancellation ?? [])
+                {
+                    if (!(!(i2?.SafekeepingAccount is not null)))
+                        Fail("Cancellation[" + r4 + "].SafekeepingAccount", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // ── AccountOwnerRule ── if AccountOwner is absent: Cancellation is present and Cancellation[*].AccountOwner is present; and if AccountOwner is present: Cancellation[*].AccountOwner is absent
         // AccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both.
         // (the rule is read from the prose (translations/AccountOwnerRule.000972c0.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.AccountOwner is not null)) || (((x?.Cancellation?.Any() ?? false)) && (((x?.Cancellation ?? []).All(i1 => i1?.AccountOwner is not null)) && ((x?.Cancellation ?? []).Any(i2 => i2?.AccountOwner is not null))))) && (!(x?.AccountOwner is not null) || ((x?.Cancellation ?? []).All(i3 => !(i3?.AccountOwner is not null)))))
-            .WithName("AccountOwnerRule")
-            .WithMessage("SecuritiesCancellation2: AccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both. (AccountOwnerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountOwnerRule", "SecuritiesCancellation2: AccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both. (AccountOwnerRule).", property, expected);
+            if (!(x?.AccountOwner is not null))
+            {
+                if (!((x?.Cancellation?.Any() ?? false)))
+                    Fail("Cancellation", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Cancellation ?? [])
+                {
+                    found1++;
+                    if (!(i1?.AccountOwner is not null))
+                        Fail("Cancellation[" + r2 + "].AccountOwner", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Cancellation", "must have at least one occurrence with AccountOwner");
+            }
+            if (x?.AccountOwner is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Cancellation ?? [])
+                {
+                    if (!(!(i2?.AccountOwner is not null)))
+                        Fail("Cancellation[" + r4 + "].AccountOwner", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

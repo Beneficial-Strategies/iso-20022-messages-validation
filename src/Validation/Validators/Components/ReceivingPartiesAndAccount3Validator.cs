@@ -24,10 +24,16 @@ public partial class ReceivingPartiesAndAccount3Validator : AbstractValidator<IR
         // ── ReceiversCustodianRule ── if ReceiversIntermediaryDetails is present: ReceiversCustodianDetails is present
         // If ReceiversIntermediaryDetails is present, then ReceiversCustodianDetails must be present. If ReceiversIntermediaryDetails is not present, then ReceiversCustodianDetails is optional.
         // (the rule is read from the prose (translations/ReceiversCustodianRule.adc38d00.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ReceiversIntermediaryDetails is not null) || (x?.ReceiversCustodianDetails is not null))
-            .WithName("ReceiversCustodianRule")
-            .WithMessage("ReceivingPartiesAndAccount3: If ReceiversIntermediaryDetails is present, then ReceiversCustodianDetails must be present. If ReceiversIntermediaryDetails is not present, then ReceiversCustodianDetails is optional. (ReceiversCustodianRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceiversCustodianRule", "ReceivingPartiesAndAccount3: If ReceiversIntermediaryDetails is present, then ReceiversCustodianDetails must be present. If ReceiversIntermediaryDetails is not present, then ReceiversCustodianDetails is optional. (ReceiversCustodianRule).", property, expected);
+            if (x?.ReceiversIntermediaryDetails is not null)
+            {
+                if (!(x?.ReceiversCustodianDetails is not null))
+                    Fail("ReceiversCustodianDetails", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

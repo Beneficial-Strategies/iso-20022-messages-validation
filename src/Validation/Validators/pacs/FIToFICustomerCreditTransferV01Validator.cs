@@ -34,18 +34,40 @@ public partial class FIToFICustomerCreditTransferV01Validator : AbstractValidato
         // ── InstructedAgentRule ── if GroupHeader.InstructedAgent is present: CreditTransferTransactionInformation[*].InstructedAgent is absent
         // If GroupHeader/InstructedAgent is present, then CreditTransferTransactionInformation/InstructedAgent is not allowed.
         // (the rule is read from the prose (translations/InstructedAgentRule.009a6d71.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InstructedAgent is not null) || ((x?.CreditTransferTransactionInformation ?? []).All(i1 => !(i1?.InstructedAgent is not null))))
-            .WithName("InstructedAgentRule")
-            .WithMessage("FIToFICustomerCreditTransferV01: If GroupHeader/InstructedAgent is present, then CreditTransferTransactionInformation/InstructedAgent is not allowed. (InstructedAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedAgentRule", "FIToFICustomerCreditTransferV01: If GroupHeader/InstructedAgent is present, then CreditTransferTransactionInformation/InstructedAgent is not allowed. (InstructedAgentRule).", property, expected);
+            if (x?.GroupHeader?.InstructedAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CreditTransferTransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InstructedAgent is not null)))
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].InstructedAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── InstructingAgentRule ── if GroupHeader.InstructingAgent is present: CreditTransferTransactionInformation[*].InstructingAgent is absent
         // If GroupHeader/InstructingAgent is present, then CreditTransferTransactionInformation/InstructingAgent is not allowed.
         // (the rule is read from the prose (translations/InstructingAgentRule.ea0af8f0.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InstructingAgent is not null) || ((x?.CreditTransferTransactionInformation ?? []).All(i1 => !(i1?.InstructingAgent is not null))))
-            .WithName("InstructingAgentRule")
-            .WithMessage("FIToFICustomerCreditTransferV01: If GroupHeader/InstructingAgent is present, then CreditTransferTransactionInformation/InstructingAgent is not allowed. (InstructingAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructingAgentRule", "FIToFICustomerCreditTransferV01: If GroupHeader/InstructingAgent is present, then CreditTransferTransactionInformation/InstructingAgent is not allowed. (InstructingAgentRule).", property, expected);
+            if (x?.GroupHeader?.InstructingAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CreditTransferTransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InstructingAgent is not null)))
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].InstructingAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── TotalInterbankSettlementAmount1Rule ── if GroupHeader.TotalInterbankSettlementAmount is present: GroupHeader.TotalInterbankSettlementAmount.@Currency is one value in all items (with /CreditTransferTransactionInformation[*]/InterbankSettlementAmount/@Currency)
         // If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount.
@@ -53,31 +75,74 @@ public partial class FIToFICustomerCreditTransferV01Validator : AbstractValidato
         RuleFor(x => x)
             .Must(x => !(x?.GroupHeader?.TotalInterbankSettlementAmount is not null) || (RuleOps.AllSame(new object?[] { x?.GroupHeader?.TotalInterbankSettlementAmount?.Currency }.Concat((x?.CreditTransferTransactionInformation ?? []).Select(i1 => i1?.InterbankSettlementAmount).Select(v => (object?)v?.Currency)))))
             .WithName("TotalInterbankSettlementAmount1Rule")
+            .WithErrorCode("TotalInterbankSettlementAmount1Rule")
             .WithMessage("FIToFICustomerCreditTransferV01: If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount. (TotalInterbankSettlementAmount1Rule).");
 
         // ── TotalInterbankSettlementAmount2Rule ── if GroupHeader.TotalInterbankSettlementAmount is present: GroupHeader.TotalInterbankSettlementAmount equals sum of CreditTransferTransactionInformation/InterbankSettlementAmount
         // If GroupHeader/TotalInterbankSettlementAmount is present, then it must equal to the sum of all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount.
         // (the rule is read from the prose (translations/TotalInterbankSettlementAmount2Rule.e86e1bc3.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.TotalInterbankSettlementAmount is not null) || (RuleOps.Number(x?.GroupHeader?.TotalInterbankSettlementAmount) == (x?.CreditTransferTransactionInformation ?? []).Sum(t => (decimal?)t?.InterbankSettlementAmount?.Amount)))
-            .WithName("TotalInterbankSettlementAmount2Rule")
-            .WithMessage("FIToFICustomerCreditTransferV01: If GroupHeader/TotalInterbankSettlementAmount is present, then it must equal to the sum of all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount. (TotalInterbankSettlementAmount2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalInterbankSettlementAmount2Rule", "FIToFICustomerCreditTransferV01: If GroupHeader/TotalInterbankSettlementAmount is present, then it must equal to the sum of all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount. (TotalInterbankSettlementAmount2Rule).", property, expected);
+            if (x?.GroupHeader?.TotalInterbankSettlementAmount is not null)
+            {
+                if (!(RuleOps.Number(x?.GroupHeader?.TotalInterbankSettlementAmount) == (x?.CreditTransferTransactionInformation ?? []).Sum(t => (decimal?)t?.InterbankSettlementAmount?.Amount)))
+                    Fail("GroupHeader.TotalInterbankSettlementAmount", "must equal the sum of CreditTransferTransactionInformation.InterbankSettlementAmount");
+            }
+        });
 
         // ── InterbankSettlementDateRule ── if GroupHeader.InterbankSettlementDate is present: CreditTransferTransactionInformation[*].InterbankSettlementDate is absent; and if GroupHeader.InterbankSettlementDate is absent: CreditTransferTransactionInformation[*].InterbankSettlementDate is present
         // If GroupHeader/InterbankSettlementDate is present, then CreditTransferTransactionInformation/InterbankSettlementDate is not allowed. If GroupHeader/InterbankSettlementDate is not present, then CreditTransferTransactionInformation/InterbankSettlementDate must be present.
         // (the rule is read from the prose (translations/InterbankSettlementDateRule.daa86042.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.GroupHeader?.InterbankSettlementDate is not null) || ((x?.CreditTransferTransactionInformation ?? []).All(i1 => !(i1?.InterbankSettlementDate is not null)))) && (!(!(x?.GroupHeader?.InterbankSettlementDate is not null)) || (((x?.CreditTransferTransactionInformation ?? []).All(i2 => i2?.InterbankSettlementDate is not null)) && ((x?.CreditTransferTransactionInformation ?? []).Any(i3 => i3?.InterbankSettlementDate is not null)))))
-            .WithName("InterbankSettlementDateRule")
-            .WithMessage("FIToFICustomerCreditTransferV01: If GroupHeader/InterbankSettlementDate is present, then CreditTransferTransactionInformation/InterbankSettlementDate is not allowed. If GroupHeader/InterbankSettlementDate is not present, then CreditTransferTransactionInformation/InterbankSettlementDate must be present. (InterbankSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InterbankSettlementDateRule", "FIToFICustomerCreditTransferV01: If GroupHeader/InterbankSettlementDate is present, then CreditTransferTransactionInformation/InterbankSettlementDate is not allowed. If GroupHeader/InterbankSettlementDate is not present, then CreditTransferTransactionInformation/InterbankSettlementDate must be present. (InterbankSettlementDateRule).", property, expected);
+            if (x?.GroupHeader?.InterbankSettlementDate is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CreditTransferTransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InterbankSettlementDate is not null)))
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present");
+                    r2++;
+                }
+            }
+            if (!(x?.GroupHeader?.InterbankSettlementDate is not null))
+            {
+                var found3 = 0;
+                var r4 = 0;
+                foreach (var i2 in x?.CreditTransferTransactionInformation ?? [])
+                {
+                    found3++;
+                    if (!(i2?.InterbankSettlementDate is not null))
+                        Fail("CreditTransferTransactionInformation[" + r4 + "].InterbankSettlementDate", "must be present");
+                    r4++;
+                }
+                if (found3 == 0)
+                    Fail("CreditTransferTransactionInformation", "must have at least one occurrence with InterbankSettlementDate");
+            }
+        });
 
         // ── PaymentTypeInformationRule ── if GroupHeader.PaymentTypeInformation is present: CreditTransferTransactionInformation[*].PaymentTypeInformation is absent
         // If GroupHeader/PaymentTypeInformation is present, then CreditTransferTransactionInformation/PaymentTypeInformation is not allowed.
         // (the rule is read from the prose (translations/PaymentTypeInformationRule.74b9af82.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.PaymentTypeInformation is not null) || ((x?.CreditTransferTransactionInformation ?? []).All(i1 => !(i1?.PaymentTypeInformation is not null))))
-            .WithName("PaymentTypeInformationRule")
-            .WithMessage("FIToFICustomerCreditTransferV01: If GroupHeader/PaymentTypeInformation is present, then CreditTransferTransactionInformation/PaymentTypeInformation is not allowed. (PaymentTypeInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentTypeInformationRule", "FIToFICustomerCreditTransferV01: If GroupHeader/PaymentTypeInformation is present, then CreditTransferTransactionInformation/PaymentTypeInformation is not allowed. (PaymentTypeInformationRule).", property, expected);
+            if (x?.GroupHeader?.PaymentTypeInformation is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CreditTransferTransactionInformation ?? [])
+                {
+                    if (!(!(i1?.PaymentTypeInformation is not null)))
+                        Fail("CreditTransferTransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

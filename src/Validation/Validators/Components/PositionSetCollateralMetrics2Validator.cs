@@ -21,10 +21,13 @@ public partial class PositionSetCollateralMetrics2Validator : AbstractValidator<
 
         // ── OneElementPresentRule ── Total is present or Clean is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Total is not null) || (x?.Clean is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("PositionSetCollateralMetrics2: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "PositionSetCollateralMetrics2: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Total is not null) || (x?.Clean is not null)))
+                Fail("Total", "one of these must hold: Total is present or Clean is present");
+        });
 
         AddHandWrittenRules();
     }

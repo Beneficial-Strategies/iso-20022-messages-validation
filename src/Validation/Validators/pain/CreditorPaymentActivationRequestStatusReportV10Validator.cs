@@ -28,31 +28,75 @@ public partial class CreditorPaymentActivationRequestStatusReportV10Validator : 
 
         // ── GroupStatusAcceptedRule ── if OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus is in ValidationRuleStatus1Code and OriginalPaymentInformationAndStatus[*].PaymentInformationStatus is present: OriginalPaymentInformationAndStatus[*].PaymentInformationStatus is in ValidationRuleRejected1Code
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC (AcceptedTechnicalValidation), ACCP (AcceptedCustomerProfile), ACSP (AcceptedSettlementInProcess), ACSC (AcceptedSettlementCompleted) or ACWC (AcceptedWithChange), then OriginalPaymentInformationAndStatus/PaymentInformationStatus must be different from RJCT (Rejected).
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (RuleOps.InList(x?.OriginalGroupInformationAndStatus?.GroupStatus, CodeLists.ValidationRuleStatus1Code)) && (((x?.OriginalPaymentInformationAndStatus ?? []).All(i2 => i2?.PaymentInformationStatus is not null)) && ((x?.OriginalPaymentInformationAndStatus ?? []).Any(i3 => i3?.PaymentInformationStatus is not null)))) || ((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => RuleOps.InList(i1?.PaymentInformationStatus, CodeLists.ValidationRuleRejected1Code))))
-            .WithName("GroupStatusAcceptedRule")
-            .WithMessage("CreditorPaymentActivationRequestStatusReportV10: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC (AcceptedTechnicalValidation), ACCP (AcceptedCustomerProfile), ACSP (AcceptedSettlementInProcess), ACSC (AcceptedSettlementCompleted) or ACWC (AcceptedWithChange), then OriginalPaymentInformationAndStatus/PaymentInformationStatus must be different from RJCT (Rejected). (GroupStatusAcceptedRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupStatusAcceptedRule", "CreditorPaymentActivationRequestStatusReportV10: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC (AcceptedTechnicalValidation), ACCP (AcceptedCustomerProfile), ACSP (AcceptedSettlementInProcess), ACSC (AcceptedSettlementCompleted) or ACWC (AcceptedWithChange), then OriginalPaymentInformationAndStatus/PaymentInformationStatus must be different from RJCT (Rejected). (GroupStatusAcceptedRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (RuleOps.InList(x?.OriginalGroupInformationAndStatus?.GroupStatus, CodeLists.ValidationRuleStatus1Code)) && (((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => i1?.PaymentInformationStatus is not null)) && ((x?.OriginalPaymentInformationAndStatus ?? []).Any(i2 => i2?.PaymentInformationStatus is not null))))
+            {
+                var r2 = 0;
+                foreach (var i3 in x?.OriginalPaymentInformationAndStatus ?? [])
+                {
+                    if (!(RuleOps.InList(i3?.PaymentInformationStatus, CodeLists.ValidationRuleRejected1Code)))
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must be one of ValidationRuleRejected1Code");
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupStatusPendingRule ── if OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus is in ValidationRulePending1Code and OriginalPaymentInformationAndStatus[*].PaymentInformationStatus is present: OriginalPaymentInformationAndStatus[*].PaymentInformationStatus is in ValidationRuleRejected1Code
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG (Pending), then OriginalPaymentInformationAndStatus/PaymentInformationStatus must be different from RJCT (Rejected).
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (RuleOps.InList(x?.OriginalGroupInformationAndStatus?.GroupStatus, CodeLists.ValidationRulePending1Code)) && (((x?.OriginalPaymentInformationAndStatus ?? []).All(i2 => i2?.PaymentInformationStatus is not null)) && ((x?.OriginalPaymentInformationAndStatus ?? []).Any(i3 => i3?.PaymentInformationStatus is not null)))) || ((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => RuleOps.InList(i1?.PaymentInformationStatus, CodeLists.ValidationRuleRejected1Code))))
-            .WithName("GroupStatusPendingRule")
-            .WithMessage("CreditorPaymentActivationRequestStatusReportV10: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG (Pending), then OriginalPaymentInformationAndStatus/PaymentInformationStatus must be different from RJCT (Rejected). (GroupStatusPendingRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupStatusPendingRule", "CreditorPaymentActivationRequestStatusReportV10: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG (Pending), then OriginalPaymentInformationAndStatus/PaymentInformationStatus must be different from RJCT (Rejected). (GroupStatusPendingRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (RuleOps.InList(x?.OriginalGroupInformationAndStatus?.GroupStatus, CodeLists.ValidationRulePending1Code)) && (((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => i1?.PaymentInformationStatus is not null)) && ((x?.OriginalPaymentInformationAndStatus ?? []).Any(i2 => i2?.PaymentInformationStatus is not null))))
+            {
+                var r2 = 0;
+                foreach (var i3 in x?.OriginalPaymentInformationAndStatus ?? [])
+                {
+                    if (!(RuleOps.InList(i3?.PaymentInformationStatus, CodeLists.ValidationRuleRejected1Code)))
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must be one of ValidationRuleRejected1Code");
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupStatusRejectedRule ── if OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus is in ValidationRuleRejected1Code and OriginalPaymentInformationAndStatus[*].PaymentInformationStatus is present: OriginalPaymentInformationAndStatus[*].PaymentInformationStatus is in ValidationRuleRejected1Code
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT (Rejected), then OriginalPaymentInformationAndStatus/PaymentInformationStatus, if present, must be equal to RJCT (Rejected).
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (RuleOps.InList(x?.OriginalGroupInformationAndStatus?.GroupStatus, CodeLists.ValidationRuleRejected1Code)) && (((x?.OriginalPaymentInformationAndStatus ?? []).All(i2 => i2?.PaymentInformationStatus is not null)) && ((x?.OriginalPaymentInformationAndStatus ?? []).Any(i3 => i3?.PaymentInformationStatus is not null)))) || ((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => RuleOps.InList(i1?.PaymentInformationStatus, CodeLists.ValidationRuleRejected1Code))))
-            .WithName("GroupStatusRejectedRule")
-            .WithMessage("CreditorPaymentActivationRequestStatusReportV10: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT (Rejected), then OriginalPaymentInformationAndStatus/PaymentInformationStatus, if present, must be equal to RJCT (Rejected). (GroupStatusRejectedRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupStatusRejectedRule", "CreditorPaymentActivationRequestStatusReportV10: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT (Rejected), then OriginalPaymentInformationAndStatus/PaymentInformationStatus, if present, must be equal to RJCT (Rejected). (GroupStatusRejectedRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (RuleOps.InList(x?.OriginalGroupInformationAndStatus?.GroupStatus, CodeLists.ValidationRuleRejected1Code)) && (((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => i1?.PaymentInformationStatus is not null)) && ((x?.OriginalPaymentInformationAndStatus ?? []).Any(i2 => i2?.PaymentInformationStatus is not null))))
+            {
+                var r2 = 0;
+                foreach (var i3 in x?.OriginalPaymentInformationAndStatus ?? [])
+                {
+                    if (!(RuleOps.InList(i3?.PaymentInformationStatus, CodeLists.ValidationRuleRejected1Code)))
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must be one of ValidationRuleRejected1Code");
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupStatusReceivedRule ── if OriginalGroupInformationAndStatus.GroupStatus is present and OriginalGroupInformationAndStatus.GroupStatus is in ValidationRuleReceived1Code and OriginalPaymentInformationAndStatus[1] is present: OriginalPaymentInformationAndStatus[*].PaymentInformationStatus is absent
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD (Received), then OriginalPaymentInformationAndStatus/PaymentInformationStatus is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (RuleOps.InList(x?.OriginalGroupInformationAndStatus?.GroupStatus, CodeLists.ValidationRuleReceived1Code)) && (x?.OriginalPaymentInformationAndStatus?.Skip(0).FirstOrDefault() is not null)) || ((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => !(i1?.PaymentInformationStatus is not null))))
-            .WithName("GroupStatusReceivedRule")
-            .WithMessage("CreditorPaymentActivationRequestStatusReportV10: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD (Received), then OriginalPaymentInformationAndStatus/PaymentInformationStatus is not allowed. (GroupStatusReceivedRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupStatusReceivedRule", "CreditorPaymentActivationRequestStatusReportV10: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD (Received), then OriginalPaymentInformationAndStatus/PaymentInformationStatus is not allowed. (GroupStatusReceivedRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndStatus?.GroupStatus is not null) && (RuleOps.InList(x?.OriginalGroupInformationAndStatus?.GroupStatus, CodeLists.ValidationRuleReceived1Code)) && (x?.OriginalPaymentInformationAndStatus?.Skip(0).FirstOrDefault() is not null))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.OriginalPaymentInformationAndStatus ?? [])
+                {
+                    if (!(!(i2?.PaymentInformationStatus is not null)))
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].PaymentInformationStatus", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
         //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.

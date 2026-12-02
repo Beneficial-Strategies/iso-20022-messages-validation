@@ -52,24 +52,42 @@ public partial class TripartyCollateralStatusAdviceV01Validator : AbstractValida
 
         // ── SettlementStatusPresenceRule ── if SettlementStatus is absent: AllocationStatus is present or CollateralStatus is present
         // If settlement status is absent then allocation status or collateral status must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.SettlementStatus is not null)) || ((x?.AllocationStatus is not null) || (x?.CollateralStatus is not null)))
-            .WithName("SettlementStatusPresenceRule")
-            .WithMessage("TripartyCollateralStatusAdviceV01: If settlement status is absent then allocation status or collateral status must be present. (SettlementStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementStatusPresenceRule", "TripartyCollateralStatusAdviceV01: If settlement status is absent then allocation status or collateral status must be present. (SettlementStatusPresenceRule).", property, expected);
+            if (!(x?.SettlementStatus is not null))
+            {
+                if (!((x?.AllocationStatus is not null) || (x?.CollateralStatus is not null)))
+                    Fail("AllocationStatus", "one of these must hold: AllocationStatus is present or CollateralStatus is present");
+            }
+        });
 
         // ── CollateralStatusPresenceRule ── if CollateralStatus is absent: AllocationStatus is present or SettlementStatus is present
         // If collateral status is absent then allocation status or settlement status must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.CollateralStatus is not null)) || ((x?.AllocationStatus is not null) || (x?.SettlementStatus is not null)))
-            .WithName("CollateralStatusPresenceRule")
-            .WithMessage("TripartyCollateralStatusAdviceV01: If collateral status is absent then allocation status or settlement status must be present. (CollateralStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CollateralStatusPresenceRule", "TripartyCollateralStatusAdviceV01: If collateral status is absent then allocation status or settlement status must be present. (CollateralStatusPresenceRule).", property, expected);
+            if (!(x?.CollateralStatus is not null))
+            {
+                if (!((x?.AllocationStatus is not null) || (x?.SettlementStatus is not null)))
+                    Fail("AllocationStatus", "one of these must hold: AllocationStatus is present or SettlementStatus is present");
+            }
+        });
 
         // ── AllocationStatusPresenceRule ── if AllocationStatus is absent: SettlementStatus is present or CollateralStatus is present
         // If allocation status is absent then settlement status or collateral status must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.AllocationStatus is not null)) || ((x?.SettlementStatus is not null) || (x?.CollateralStatus is not null)))
-            .WithName("AllocationStatusPresenceRule")
-            .WithMessage("TripartyCollateralStatusAdviceV01: If allocation status is absent then settlement status or collateral status must be present. (AllocationStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AllocationStatusPresenceRule", "TripartyCollateralStatusAdviceV01: If allocation status is absent then settlement status or collateral status must be present. (AllocationStatusPresenceRule).", property, expected);
+            if (!(x?.AllocationStatus is not null))
+            {
+                if (!((x?.SettlementStatus is not null) || (x?.CollateralStatus is not null)))
+                    Fail("SettlementStatus", "one of these must hold: SettlementStatus is present or CollateralStatus is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -24,10 +24,16 @@ public partial class ISAYearsOfIssue1Validator : AbstractValidator<IISAYearsOfIs
         // ── CurrentYearRule ── if CurrentYearType is absent and ExtendedCurrentYearType is absent: PreviousYears is present
         // If CurrentYearType or ExtendedCurrentYearType is not present then PreviousYears must be present. If CurrentYearType or ExtendedCurrentYearType is present then PreviousYears may be present.
         // (the rule is read from the prose (translations/CurrentYearRule.03a5d417.json))
-        RuleFor(x => x)
-            .Must(x => !((!(x?.CurrentYearType is not null)) && (!(x?.ExtendedCurrentYearType is not null))) || (x?.PreviousYears is not null))
-            .WithName("CurrentYearRule")
-            .WithMessage("ISAYearsOfIssue1: If CurrentYearType or ExtendedCurrentYearType is not present then PreviousYears must be present. If CurrentYearType or ExtendedCurrentYearType is present then PreviousYears may be present. (CurrentYearRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CurrentYearRule", "ISAYearsOfIssue1: If CurrentYearType or ExtendedCurrentYearType is not present then PreviousYears must be present. If CurrentYearType or ExtendedCurrentYearType is present then PreviousYears may be present. (CurrentYearRule).", property, expected);
+            if ((!(x?.CurrentYearType is not null)) && (!(x?.ExtendedCurrentYearType is not null)))
+            {
+                if (!(x?.PreviousYears is not null))
+                    Fail("PreviousYears", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

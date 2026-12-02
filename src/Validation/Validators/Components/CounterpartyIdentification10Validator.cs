@@ -20,10 +20,13 @@ public partial class CounterpartyIdentification10Validator : AbstractValidator<I
 
         // ── OneElementPresentRule ── Identification is present or Side is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Identification is not null) || (x?.Side is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("CounterpartyIdentification10: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "CounterpartyIdentification10: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Identification is not null) || (x?.Side is not null)))
+                Fail("Identification", "one of these must hold: Identification is present or Side is present");
+        });
 
         AddHandWrittenRules();
     }

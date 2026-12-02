@@ -16,10 +16,13 @@ public partial class TechnicalAttributes6Validator : AbstractValidator<ITechnica
     {
         // ── OneElementPresentRule ── TechnicalRecordIdentification is present or ReportReceiptTimeStamp is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.TechnicalRecordIdentification is not null) || (x?.ReportReceiptTimeStamp is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("TechnicalAttributes6: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "TechnicalAttributes6: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.TechnicalRecordIdentification is not null) || (x?.ReportReceiptTimeStamp is not null)))
+                Fail("TechnicalRecordIdentification", "one of these must hold: TechnicalRecordIdentification is present or ReportReceiptTimeStamp is present");
+        });
 
         AddHandWrittenRules();
     }

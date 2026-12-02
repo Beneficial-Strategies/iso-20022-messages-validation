@@ -26,10 +26,13 @@ public partial class Commodity43Validator : AbstractValidator<ICommodity43>
 
         // ── OneElementPresentRule ── Classification is present or Quantity is present or UnitPrice is present or MarketValue is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Classification is not null) || (x?.Quantity is not null) || (x?.UnitPrice is not null) || (x?.MarketValue is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("Commodity43: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "Commodity43: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Classification is not null) || (x?.Quantity is not null) || (x?.UnitPrice is not null) || (x?.MarketValue is not null)))
+                Fail("Classification", "one of these must hold: Classification is present or Quantity is present or UnitPrice is present or MarketValue is present");
+        });
 
         AddHandWrittenRules();
     }

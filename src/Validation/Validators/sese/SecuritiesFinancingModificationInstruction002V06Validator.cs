@@ -60,10 +60,16 @@ public partial class SecuritiesFinancingModificationInstruction002V06Validator :
 
         // ── SettlementAmountRule ── if TransactionTypeAndModificationAdditionalParameters.Payment equals AgainstPaymentSettlement: OpeningSettlementAmount is present
         // If the Transaction is against payment, then OpeningSettlementAmount must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.TransactionTypeAndModificationAdditionalParameters?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement) || (x?.OpeningSettlementAmount is not null))
-            .WithName("SettlementAmountRule")
-            .WithMessage("SecuritiesFinancingModificationInstruction002V06: If the Transaction is against payment, then OpeningSettlementAmount must be present. (SettlementAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementAmountRule", "SecuritiesFinancingModificationInstruction002V06: If the Transaction is against payment, then OpeningSettlementAmount must be present. (SettlementAmountRule).", property, expected);
+            if (x?.TransactionTypeAndModificationAdditionalParameters?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
+            {
+                if (!(x?.OpeningSettlementAmount is not null))
+                    Fail("OpeningSettlementAmount", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

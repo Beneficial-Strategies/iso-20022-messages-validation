@@ -63,10 +63,18 @@ public partial class CorporateActionMovementReversalAdvice002V14Validator : Abst
 
         // ── IntermediateSecuritiesDistribution1Rule ── if CorporateActionGeneralInformation.EventType.Code equals IntermediateSecuritiesDistribution: CorporateActionDetails is present and CorporateActionDetails.IntermediateSecuritiesDistributionType is present
         // If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then CorporateActionDetails/ IntermediateSecuritiesDistributionType must be present. (MT 566 NVR C5).
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType96Choice.ICode)?.Value == CorporateActionEventType30Code.IntermediateSecuritiesDistribution) || ((x?.CorporateActionDetails is not null) && (x?.CorporateActionDetails?.IntermediateSecuritiesDistributionType is not null)))
-            .WithName("IntermediateSecuritiesDistribution1Rule")
-            .WithMessage("CorporateActionMovementReversalAdvice002V14: If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then CorporateActionDetails/ IntermediateSecuritiesDistributionType must be present. (MT 566 NVR C5). (IntermediateSecuritiesDistribution1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediateSecuritiesDistribution1Rule", "CorporateActionMovementReversalAdvice002V14: If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then CorporateActionDetails/ IntermediateSecuritiesDistributionType must be present. (MT 566 NVR C5). (IntermediateSecuritiesDistribution1Rule).", property, expected);
+            if ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType96Choice.ICode)?.Value == CorporateActionEventType30Code.IntermediateSecuritiesDistribution)
+            {
+                if (!(x?.CorporateActionDetails is not null))
+                    Fail("CorporateActionDetails", "must be present");
+                if (!(x?.CorporateActionDetails?.IntermediateSecuritiesDistributionType is not null))
+                    Fail("CorporateActionDetails.IntermediateSecuritiesDistributionType", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

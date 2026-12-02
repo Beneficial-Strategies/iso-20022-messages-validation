@@ -26,10 +26,16 @@ public partial class MarketIdentification77Validator : AbstractValidator<IMarket
         // ── IdentificationPresenceRule ── if Type.Code differs from VARI: Identification is present
         // If Type is not VARIOUS then Identification must be present.
         // (the rule is read from the prose (translations/IdentificationPresenceRule.17b9a779.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType11Choice.ICode)?.Value != MarketType6Code.Various) || (x?.Identification is not null))
-            .WithName("IdentificationPresenceRule")
-            .WithMessage("MarketIdentification77: If Type is not VARIOUS then Identification must be present. (IdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IdentificationPresenceRule", "MarketIdentification77: If Type is not VARIOUS then Identification must be present. (IdentificationPresenceRule).", property, expected);
+            if ((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType11Choice.ICode)?.Value != MarketType6Code.Various)
+            {
+                if (!(x?.Identification is not null))
+                    Fail("Identification", "must be present");
+            }
+        });
 
         // MarketTypeAndIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence
         //   If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.

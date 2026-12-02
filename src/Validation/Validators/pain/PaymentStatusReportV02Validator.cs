@@ -34,50 +34,137 @@ public partial class PaymentStatusReportV02Validator : AbstractValidator<Benefic
         // ── GroupAndTransactionStatus1Rule ── if OriginalGroupInformationAndStatus.GroupStatus equals ACTC or OriginalGroupInformationAndStatus.GroupStatus equals ACCP or OriginalGroupInformationAndStatus.GroupStatus equals ACSP or OriginalGroupInformationAndStatus.GroupStatus equals ACSC or OriginalGroupInformationAndStatus.GroupStatus equals ACCR or OriginalGroupInformationAndStatus.GroupStatus equals ACWC: TransactionInformationAndStatus[*].TransactionStatus differs from RJCT
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC, ACCP, ACSP or ACSC, ACCR or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT.
         // (the rule is read from the prose (translations/GroupAndTransactionStatus1Rule.27a20a38.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.AcceptedTechnicalValidation) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.AcceptedCustomerProfile) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.AcceptedSettlementInProcess) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.AcceptedSettlementCompleted) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.AcceptedCancellationRequest) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.AcceptedWithChange)) || ((x?.TransactionInformationAndStatus ?? []).All(i1 => i1?.TransactionStatus != TransactionIndividualStatus1Code.Rejected)))
-            .WithName("GroupAndTransactionStatus1Rule")
-            .WithMessage("PaymentStatusReportV02: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC, ACCP, ACSP or ACSC, ACCR or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (GroupAndTransactionStatus1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupAndTransactionStatus1Rule", "PaymentStatusReportV02: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC, ACCP, ACSP or ACSC, ACCR or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (GroupAndTransactionStatus1Rule).", property, expected);
+            if ((x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.AcceptedTechnicalValidation) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.AcceptedCustomerProfile) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.AcceptedSettlementInProcess) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.AcceptedSettlementCompleted) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.AcceptedCancellationRequest) || (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.AcceptedWithChange))
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(i1?.TransactionStatus != TransactionIndividualStatus1Code.Rejected))
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not equal RJCT");
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupAndTransactionStatus2Rule ── if OriginalGroupInformationAndStatus.GroupStatus equals PDNG: TransactionInformationAndStatus[*].TransactionStatus differs from RJCT
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT.
         // (the rule is read from the prose (translations/GroupAndTransactionStatus2Rule.551b65af.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.Pending) || ((x?.TransactionInformationAndStatus ?? []).All(i1 => i1?.TransactionStatus != TransactionIndividualStatus1Code.Rejected)))
-            .WithName("GroupAndTransactionStatus2Rule")
-            .WithMessage("PaymentStatusReportV02: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (GroupAndTransactionStatus2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupAndTransactionStatus2Rule", "PaymentStatusReportV02: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (GroupAndTransactionStatus2Rule).", property, expected);
+            if (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.Pending)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(i1?.TransactionStatus != TransactionIndividualStatus1Code.Rejected))
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not equal RJCT");
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupAndTransactionStatus3Rule ── if OriginalGroupInformationAndStatus.GroupStatus equals RJCT: TransactionInformationAndStatus[*].TransactionStatus differs from ACTC and TransactionInformationAndStatus[*].TransactionStatus differs from ACCP and TransactionInformationAndStatus[*].TransactionStatus differs from ACSP and TransactionInformationAndStatus[*].TransactionStatus differs from ACSC and TransactionInformationAndStatus[*].TransactionStatus differs from ACCR and TransactionInformationAndStatus[*].TransactionStatus differs from ACWC and TransactionInformationAndStatus[*].TransactionStatus differs from PDNG
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus must be different from ACTC, ACCP, ACSP, ACSC, ACCR, ACWC or PDNG.
         // (the rule is read from the prose (translations/GroupAndTransactionStatus3Rule.4a1e38ed.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.Rejected) || (((x?.TransactionInformationAndStatus ?? []).All(i1 => i1?.TransactionStatus != TransactionIndividualStatus1Code.AcceptedTechnicalValidation)) && ((x?.TransactionInformationAndStatus ?? []).All(i2 => i2?.TransactionStatus != TransactionIndividualStatus1Code.AcceptedCustomerProfile)) && ((x?.TransactionInformationAndStatus ?? []).All(i3 => i3?.TransactionStatus != TransactionIndividualStatus1Code.AcceptedSettlementInProcess)) && ((x?.TransactionInformationAndStatus ?? []).All(i4 => i4?.TransactionStatus != TransactionIndividualStatus1Code.AcceptedSettlementCompleted)) && ((x?.TransactionInformationAndStatus ?? []).All(i5 => i5?.TransactionStatus != TransactionIndividualStatus1Code.AcceptedCancellationRequest)) && ((x?.TransactionInformationAndStatus ?? []).All(i6 => i6?.TransactionStatus != TransactionIndividualStatus1Code.AcceptedWithChange)) && ((x?.TransactionInformationAndStatus ?? []).All(i7 => i7?.TransactionStatus != TransactionIndividualStatus1Code.Pending))))
-            .WithName("GroupAndTransactionStatus3Rule")
-            .WithMessage("PaymentStatusReportV02: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus must be different from ACTC, ACCP, ACSP, ACSC, ACCR, ACWC or PDNG. (GroupAndTransactionStatus3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupAndTransactionStatus3Rule", "PaymentStatusReportV02: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus must be different from ACTC, ACCP, ACSP, ACSC, ACCR, ACWC or PDNG. (GroupAndTransactionStatus3Rule).", property, expected);
+            if (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.Rejected)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(i1?.TransactionStatus != TransactionIndividualStatus1Code.AcceptedTechnicalValidation))
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not equal ACTC");
+                    r2++;
+                }
+                var r4 = 0;
+                foreach (var i2 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(i2?.TransactionStatus != TransactionIndividualStatus1Code.AcceptedCustomerProfile))
+                        Fail("TransactionInformationAndStatus[" + r4 + "].TransactionStatus", "must not equal ACCP");
+                    r4++;
+                }
+                var r6 = 0;
+                foreach (var i3 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(i3?.TransactionStatus != TransactionIndividualStatus1Code.AcceptedSettlementInProcess))
+                        Fail("TransactionInformationAndStatus[" + r6 + "].TransactionStatus", "must not equal ACSP");
+                    r6++;
+                }
+                var r8 = 0;
+                foreach (var i4 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(i4?.TransactionStatus != TransactionIndividualStatus1Code.AcceptedSettlementCompleted))
+                        Fail("TransactionInformationAndStatus[" + r8 + "].TransactionStatus", "must not equal ACSC");
+                    r8++;
+                }
+                var r10 = 0;
+                foreach (var i5 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(i5?.TransactionStatus != TransactionIndividualStatus1Code.AcceptedCancellationRequest))
+                        Fail("TransactionInformationAndStatus[" + r10 + "].TransactionStatus", "must not equal ACCR");
+                    r10++;
+                }
+                var r12 = 0;
+                foreach (var i6 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(i6?.TransactionStatus != TransactionIndividualStatus1Code.AcceptedWithChange))
+                        Fail("TransactionInformationAndStatus[" + r12 + "].TransactionStatus", "must not equal ACWC");
+                    r12++;
+                }
+                var r14 = 0;
+                foreach (var i7 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(i7?.TransactionStatus != TransactionIndividualStatus1Code.Pending))
+                        Fail("TransactionInformationAndStatus[" + r14 + "].TransactionStatus", "must not equal PDNG");
+                    r14++;
+                }
+            }
+        });
 
         // ── GroupAndTransactionStatus4Rule ── if OriginalGroupInformationAndStatus.GroupStatus equals RCVD: TransactionInformationAndStatus is absent
         // If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed.
         // (the rule is read from the prose (translations/GroupAndTransactionStatus4Rule.a332f208.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.Received) || ((x?.TransactionInformationAndStatus ?? []).All(i1 => !(i1 is not null))))
-            .WithName("GroupAndTransactionStatus4Rule")
-            .WithMessage("PaymentStatusReportV02: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed. (GroupAndTransactionStatus4Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupAndTransactionStatus4Rule", "PaymentStatusReportV02: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed. (GroupAndTransactionStatus4Rule).", property, expected);
+            if (x?.OriginalGroupInformationAndStatus?.GroupStatus == TransactionGroupStatus1Code.Received)
+            {
+                if (!((x?.TransactionInformationAndStatus ?? []).All(i1 => !(i1 is not null))))
+                    Fail("TransactionInformationAndStatus", "must not be present");
+            }
+        });
 
         // ── InstructedAgentRule ── GroupHeader.InstructedAgent is absent
         // GroupHeader/InstructedAgent is not allowed.
         // (the rule is read from the prose (translations/InstructedAgentRule.eeaa7eda.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InstructedAgent is not null))
-            .WithName("InstructedAgentRule")
-            .WithMessage("PaymentStatusReportV02: GroupHeader/InstructedAgent is not allowed. (InstructedAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedAgentRule", "PaymentStatusReportV02: GroupHeader/InstructedAgent is not allowed. (InstructedAgentRule).", property, expected);
+            if (!(!(x?.GroupHeader?.InstructedAgent is not null)))
+                Fail("GroupHeader.InstructedAgent", "must not be present");
+        });
 
         // ── InstructingAgentRule ── GroupHeader.InstructingAgent is absent
         // GroupHeader/InstructingAgent is not allowed.
         // (the rule is read from the prose (translations/InstructingAgentRule.d1b255ac.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InstructingAgent is not null))
-            .WithName("InstructingAgentRule")
-            .WithMessage("PaymentStatusReportV02: GroupHeader/InstructingAgent is not allowed. (InstructingAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructingAgentRule", "PaymentStatusReportV02: GroupHeader/InstructingAgent is not allowed. (InstructingAgentRule).", property, expected);
+            if (!(!(x?.GroupHeader?.InstructingAgent is not null)))
+                Fail("GroupHeader.InstructingAgent", "must not be present");
+        });
 
         AddHandWrittenRules();
     }

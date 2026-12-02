@@ -28,10 +28,16 @@ public partial class Tax8Validator : AbstractValidator<ITax8>
         // ── AmountAndOrRateRule ── if Amount is absent: Rate is present
         // If Amount is not present, then Rate is mandatory. If Amount is present, then Rate is optional.
         // (the rule is read from the prose (translations/AmountAndOrRateRule.4e22940c.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.Amount is not null)) || (x?.Rate is not null))
-            .WithName("AmountAndOrRateRule")
-            .WithMessage("Tax8: If Amount is not present, then Rate is mandatory. If Amount is present, then Rate is optional. (AmountAndOrRateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AmountAndOrRateRule", "Tax8: If Amount is not present, then Rate is mandatory. If Amount is present, then Rate is optional. (AmountAndOrRateRule).", property, expected);
+            if (!(x?.Amount is not null))
+            {
+                if (!(x?.Rate is not null))
+                    Fail("Rate", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

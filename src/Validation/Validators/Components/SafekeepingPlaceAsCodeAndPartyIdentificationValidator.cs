@@ -21,10 +21,16 @@ public partial class SafekeepingPlaceAsCodeAndPartyIdentificationValidator : Abs
         // ── Party1Rule ── if PlaceSafekeeping differs from SHHE: Party is present
         // If PlaceSafekeeping is not SHHE, then Party is mandatory. If PlaceSafekeeping is SHHE, then Party is optional.
         // (the rule is read from the prose (translations/Party1Rule.7fc0b409.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.PlaceSafekeeping != SafekeepingPlace1Code.SharesHeldElsewhere) || (x?.Party is not null))
-            .WithName("Party1Rule")
-            .WithMessage("SafekeepingPlaceAsCodeAndPartyIdentification: If PlaceSafekeeping is not SHHE, then Party is mandatory. If PlaceSafekeeping is SHHE, then Party is optional. (Party1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party1Rule", "SafekeepingPlaceAsCodeAndPartyIdentification: If PlaceSafekeeping is not SHHE, then Party is mandatory. If PlaceSafekeeping is SHHE, then Party is optional. (Party1Rule).", property, expected);
+            if (x?.PlaceSafekeeping != SafekeepingPlace1Code.SharesHeldElsewhere)
+            {
+                if (!(x?.Party is not null))
+                    Fail("Party", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -33,24 +33,65 @@ public partial class FIToFIPaymentStatusRequestV04Validator : AbstractValidator<
 
         // ── OriginalGroupInformationAbsenceRule ── if OriginalGroupInformation[*] is absent: TransactionInformation[*].OriginalGroupInformation is present
         // If OriginalGroupInformation is absent, then TransactionInformation[*]/OriginalGroupInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformation ?? []).All(i3 => !(i3 is not null))) || (((x?.TransactionInformation ?? []).All(i1 => i1?.OriginalGroupInformation is not null)) && ((x?.TransactionInformation ?? []).Any(i2 => i2?.OriginalGroupInformation is not null))))
-            .WithName("OriginalGroupInformationAbsenceRule")
-            .WithMessage("FIToFIPaymentStatusRequestV04: If OriginalGroupInformation is absent, then TransactionInformation[*]/OriginalGroupInformation must be present. (OriginalGroupInformationAbsenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OriginalGroupInformationAbsenceRule", "FIToFIPaymentStatusRequestV04: If OriginalGroupInformation is absent, then TransactionInformation[*]/OriginalGroupInformation must be present. (OriginalGroupInformationAbsenceRule).", property, expected);
+            if ((x?.OriginalGroupInformation ?? []).All(i1 => !(i1 is not null)))
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i2 in x?.TransactionInformation ?? [])
+                {
+                    found1++;
+                    if (!(i2?.OriginalGroupInformation is not null))
+                        Fail("TransactionInformation[" + r2 + "].OriginalGroupInformation", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("TransactionInformation", "must have at least one occurrence with OriginalGroupInformation");
+            }
+        });
 
         // ── OriginalGroupInformationMultiplePresenceRule ── if OriginalGroupInformation[2] is present: TransactionInformation[*].OriginalGroupInformation is present
         // If OriginalGroupInformation is present and multiple times (Occurrence > 1), then TransactionInformation[*]/OriginalGroupInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.OriginalGroupInformation?.Skip(1).FirstOrDefault() is not null) || (((x?.TransactionInformation ?? []).All(i1 => i1?.OriginalGroupInformation is not null)) && ((x?.TransactionInformation ?? []).Any(i2 => i2?.OriginalGroupInformation is not null))))
-            .WithName("OriginalGroupInformationMultiplePresenceRule")
-            .WithMessage("FIToFIPaymentStatusRequestV04: If OriginalGroupInformation is present and multiple times (Occurrence > 1), then TransactionInformation[*]/OriginalGroupInformation must be present. (OriginalGroupInformationMultiplePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OriginalGroupInformationMultiplePresenceRule", "FIToFIPaymentStatusRequestV04: If OriginalGroupInformation is present and multiple times (Occurrence > 1), then TransactionInformation[*]/OriginalGroupInformation must be present. (OriginalGroupInformationMultiplePresenceRule).", property, expected);
+            if (x?.OriginalGroupInformation?.Skip(1).FirstOrDefault() is not null)
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i2 in x?.TransactionInformation ?? [])
+                {
+                    found1++;
+                    if (!(i2?.OriginalGroupInformation is not null))
+                        Fail("TransactionInformation[" + r2 + "].OriginalGroupInformation", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("TransactionInformation", "must have at least one occurrence with OriginalGroupInformation");
+            }
+        });
 
         // ── OriginalGroupInformationSinglePresenceRule ── if OriginalGroupInformation[1] is present and OriginalGroupInformation[2] is absent: TransactionInformation[*].OriginalGroupInformation is absent
         // If OriginalGroupInformationAndStatus is present and only once, then TransactionInformationAndStatus[*]/OriginalGroupInformation must be absent.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformation?.Skip(0).FirstOrDefault() is not null) && (!(x?.OriginalGroupInformation?.Skip(1).FirstOrDefault() is not null))) || ((x?.TransactionInformation ?? []).All(i1 => !(i1?.OriginalGroupInformation is not null))))
-            .WithName("OriginalGroupInformationSinglePresenceRule")
-            .WithMessage("FIToFIPaymentStatusRequestV04: If OriginalGroupInformationAndStatus is present and only once, then TransactionInformationAndStatus[*]/OriginalGroupInformation must be absent. (OriginalGroupInformationSinglePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OriginalGroupInformationSinglePresenceRule", "FIToFIPaymentStatusRequestV04: If OriginalGroupInformationAndStatus is present and only once, then TransactionInformationAndStatus[*]/OriginalGroupInformation must be absent. (OriginalGroupInformationSinglePresenceRule).", property, expected);
+            if ((x?.OriginalGroupInformation?.Skip(0).FirstOrDefault() is not null) && (!(x?.OriginalGroupInformation?.Skip(1).FirstOrDefault() is not null)))
+            {
+                var r2 = 0;
+                foreach (var i3 in x?.TransactionInformation ?? [])
+                {
+                    if (!(!(i3?.OriginalGroupInformation is not null)))
+                        Fail("TransactionInformation[" + r2 + "].OriginalGroupInformation", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
         //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.

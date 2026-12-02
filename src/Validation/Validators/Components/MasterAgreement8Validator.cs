@@ -20,10 +20,13 @@ public partial class MasterAgreement8Validator : AbstractValidator<IMasterAgreem
 
         // ── OneElementPresentRule ── Type is present or Version is present or OtherMasterAgreementDetails is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Type is not null) || (x?.Version is not null) || (x?.OtherMasterAgreementDetails is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("MasterAgreement8: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "MasterAgreement8: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Type is not null) || (x?.Version is not null) || (x?.OtherMasterAgreementDetails is not null)))
+                Fail("Type", "one of these must hold: Type is present or Version is present or OtherMasterAgreementDetails is present");
+        });
 
         AddHandWrittenRules();
     }

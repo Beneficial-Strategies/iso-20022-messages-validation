@@ -63,10 +63,16 @@ public partial class CorporateActionMovementConfirmationV16Validator : AbstractV
         // ── ScripOrDividendReinvestment1Rule ── if CorporateActionConfirmationDetails.CashMovementDetails.AmountDetails.CashAmountCarriedForward is present or CorporateActionConfirmationDetails.CashMovementDetails.AmountDetails.CashAmountBroughtForward is present: CorporateActionGeneralInformation.EventType.Code equals DVSC or CorporateActionGeneralInformation.EventType.Code equals DRIP
         // If CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/CashAmountCarriedForward or CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/CashAmountBroughtForward is present, then CorporateActionGeneralInformation/EventType/Code value must be either DVSC (ScripDividend) or DRIP (DividendReinvestment).
         // (the rule is read from the prose (translations/ScripOrDividendReinvestment1Rule.fb83d93e.json))
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i3 => i3?.AmountDetails?.CashAmountCarriedForward is not null)) || ((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i4 => i4?.AmountDetails?.CashAmountBroughtForward is not null))) || (((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.ScripDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.DividendReinvestment)))
-            .WithName("ScripOrDividendReinvestment1Rule")
-            .WithMessage("CorporateActionMovementConfirmationV16: If CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/CashAmountCarriedForward or CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/CashAmountBroughtForward is present, then CorporateActionGeneralInformation/EventType/Code value must be either DVSC (ScripDividend) or DRIP (DividendReinvestment). (ScripOrDividendReinvestment1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ScripOrDividendReinvestment1Rule", "CorporateActionMovementConfirmationV16: If CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/CashAmountCarriedForward or CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/CashAmountBroughtForward is present, then CorporateActionGeneralInformation/EventType/Code value must be either DVSC (ScripDividend) or DRIP (DividendReinvestment). (ScripOrDividendReinvestment1Rule).", property, expected);
+            if (((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i1 => i1?.AmountDetails?.CashAmountCarriedForward is not null)) || ((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i2 => i2?.AmountDetails?.CashAmountBroughtForward is not null)))
+            {
+                if (!(((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.ScripDividend) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.DividendReinvestment)))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "one of these must hold: CorporateActionGeneralInformation.EventType.Code equals DVSC or CorporateActionGeneralInformation.EventType.Code equals DRIP");
+            }
+        });
 
         // ScripOrDividendReinvestment2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/NotionalDividendPayableAmount and NotionalTaxAmount, but CashOption45 has no AmountDetails (its amount is PostingAmount): a defect of the specification's text for this type, and which elements it means is not guessed (to be ruled on)
         //   If CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/NotionalDividendPayableAmount or CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/NotionalTaxAmount is present, then CorporateActionGeneralInformation/EventType/Code value must be DVSC (ScripDividend).
@@ -74,10 +80,16 @@ public partial class CorporateActionMovementConfirmationV16Validator : AbstractV
         // ── ScripOrDividendReinvestment3Rule ── if CorporateActionConfirmationDetails.CashMovementDetails.TaxVoucherDetails.BargainDate is present or CorporateActionConfirmationDetails.CashMovementDetails.TaxVoucherDetails.BargainSettlementDate is present: CorporateActionGeneralInformation.EventType.Code equals DRIP
         // If CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainDate or CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainSettlementDate is present, then CorporateActionGeneralInformation/EventType/Code value must be DRIP (DividendReinvestment).
         // (the rule is read from the prose (translations/ScripOrDividendReinvestment3Rule.be7794ef.json))
-        RuleFor(x => x)
-            .Must(x => !(((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i3 => i3?.TaxVoucherDetails?.BargainDate is not null)) || ((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i4 => i4?.TaxVoucherDetails?.BargainSettlementDate is not null))) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.DividendReinvestment))
-            .WithName("ScripOrDividendReinvestment3Rule")
-            .WithMessage("CorporateActionMovementConfirmationV16: If CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainDate or CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainSettlementDate is present, then CorporateActionGeneralInformation/EventType/Code value must be DRIP (DividendReinvestment). (ScripOrDividendReinvestment3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ScripOrDividendReinvestment3Rule", "CorporateActionMovementConfirmationV16: If CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainDate or CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainSettlementDate is present, then CorporateActionGeneralInformation/EventType/Code value must be DRIP (DividendReinvestment). (ScripOrDividendReinvestment3Rule).", property, expected);
+            if (((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i1 => i1?.TaxVoucherDetails?.BargainDate is not null)) || ((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i2 => i2?.TaxVoucherDetails?.BargainSettlementDate is not null)))
+            {
+                if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.DividendReinvestment))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal DRIP");
+            }
+        });
 
         // AdditionalInformationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
         //   All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in AdditionalInformation/NarrativeVersion.
@@ -87,32 +99,58 @@ public partial class CorporateActionMovementConfirmationV16Validator : AbstractV
 
         // ── IncentivePremiumEventType1Rule ── if CorporateActionDetails.AdditionalBusinessProcessIndicator[*].Code equals IncentivePremiumPayment: CorporateActionGeneralInformation.EventType.Code equals Consent
         // If Code value is equal to INCP (IncentivePremiumPayment) in CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 566 NVR C9)
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat23Choice.ICode)?.Value == AdditionalBusinessProcess12Code.IncentivePremiumPayment)) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.Consent))
-            .WithName("IncentivePremiumEventType1Rule")
-            .WithMessage("CorporateActionMovementConfirmationV16: If Code value is equal to INCP (IncentivePremiumPayment) in CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 566 NVR C9) (IncentivePremiumEventType1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IncentivePremiumEventType1Rule", "CorporateActionMovementConfirmationV16: If Code value is equal to INCP (IncentivePremiumPayment) in CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 566 NVR C9) (IncentivePremiumEventType1Rule).", property, expected);
+            if ((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat23Choice.ICode)?.Value == AdditionalBusinessProcess12Code.IncentivePremiumPayment))
+            {
+                if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.Consent))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal Consent");
+            }
+        });
 
         // ── IntermediateSecuritiesDistribution1Rule ── if CorporateActionGeneralInformation.EventType.Code equals IntermediateSecuritiesDistribution: CorporateActionDetails is present and CorporateActionDetails.IntermediateSecuritiesDistributionType is present
         // If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then CorporateActionDetails/ IntermediateSecuritiesDistributionType must be present. (MT 566 NVR C5).
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.IntermediateSecuritiesDistribution) || ((x?.CorporateActionDetails is not null) && (x?.CorporateActionDetails?.IntermediateSecuritiesDistributionType is not null)))
-            .WithName("IntermediateSecuritiesDistribution1Rule")
-            .WithMessage("CorporateActionMovementConfirmationV16: If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then CorporateActionDetails/ IntermediateSecuritiesDistributionType must be present. (MT 566 NVR C5). (IntermediateSecuritiesDistribution1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediateSecuritiesDistribution1Rule", "CorporateActionMovementConfirmationV16: If CorporateActionGeneralInformation/EventType/Code is RHDI (IntermediateSecuritiesDistribution), then CorporateActionDetails/ IntermediateSecuritiesDistributionType must be present. (MT 566 NVR C5). (IntermediateSecuritiesDistribution1Rule).", property, expected);
+            if ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.IntermediateSecuritiesDistribution)
+            {
+                if (!(x?.CorporateActionDetails is not null))
+                    Fail("CorporateActionDetails", "must be present");
+                if (!(x?.CorporateActionDetails?.IntermediateSecuritiesDistributionType is not null))
+                    Fail("CorporateActionDetails.IntermediateSecuritiesDistributionType", "must be present");
+            }
+        });
 
         // ── IncentivePremiumEventTypeUG1Rule ── if CorporateActionDetails.AdditionalBusinessProcessIndicator.Code equals INCP: CorporateActionGeneralInformation.EventType.Code equals CONS
         // If Code value is equal to INCP (IncentivePremiumPayment) in any occurrence of CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 564 NVR C26)
         // (the rule is read from the prose (translations/IncentivePremiumEventTypeUG1Rule.ba697bb6.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).Any(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat23Choice.ICode)?.Value == AdditionalBusinessProcess12Code.IncentivePremiumPayment)) || ((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.Consent))
-            .WithName("IncentivePremiumEventTypeUG1Rule")
-            .WithMessage("CorporateActionMovementConfirmationV16: If Code value is equal to INCP (IncentivePremiumPayment) in any occurrence of CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 564 NVR C26) (IncentivePremiumEventTypeUG1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IncentivePremiumEventTypeUG1Rule", "CorporateActionMovementConfirmationV16: If Code value is equal to INCP (IncentivePremiumPayment) in any occurrence of CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 564 NVR C26) (IncentivePremiumEventTypeUG1Rule).", property, expected);
+            if ((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).Any(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat23Choice.ICode)?.Value == AdditionalBusinessProcess12Code.IncentivePremiumPayment))
+            {
+                if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.Consent))
+                    Fail("CorporateActionGeneralInformation.EventType.Code", "must equal CONS");
+            }
+        });
 
         // ── PaginationRule ── if Pagination is present: MovementConfirmationIdentification is present
         // If pagination is present, then MovementConfirmationIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Pagination is not null) || (x?.MovementConfirmationIdentification is not null))
-            .WithName("PaginationRule")
-            .WithMessage("CorporateActionMovementConfirmationV16: If pagination is present, then MovementConfirmationIdentification must be present. (PaginationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaginationRule", "CorporateActionMovementConfirmationV16: If pagination is present, then MovementConfirmationIdentification must be present. (PaginationRule).", property, expected);
+            if (x?.Pagination is not null)
+            {
+                if (!(x?.MovementConfirmationIdentification is not null))
+                    Fail("MovementConfirmationIdentification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

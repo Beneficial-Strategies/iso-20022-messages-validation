@@ -48,17 +48,29 @@ public partial class MeetingInstructionStatusV06Validator : AbstractValidator<IM
 
         // ── Status1Rule ── if InstructionType.InstructionIdentification is present: InstructionTypeStatus.InstructionStatus is present
         // If InstructionType/InstructionIdentification is present, then InstructionTypeStatus/InstructionStatus must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.InstructionType as BeneficialStrategies.Iso20022.Choices.InstructionType2Choice.IInstructionIdentification) is not null) || ((x?.InstructionTypeStatus as BeneficialStrategies.Iso20022.Choices.InstructionTypeStatus3Choice.IInstructionStatus) is not null))
-            .WithName("Status1Rule")
-            .WithMessage("MeetingInstructionStatusV06: If InstructionType/InstructionIdentification is present, then InstructionTypeStatus/InstructionStatus must be present. (Status1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Status1Rule", "MeetingInstructionStatusV06: If InstructionType/InstructionIdentification is present, then InstructionTypeStatus/InstructionStatus must be present. (Status1Rule).", property, expected);
+            if ((x?.InstructionType as BeneficialStrategies.Iso20022.Choices.InstructionType2Choice.IInstructionIdentification) is not null)
+            {
+                if (!((x?.InstructionTypeStatus as BeneficialStrategies.Iso20022.Choices.InstructionTypeStatus3Choice.IInstructionStatus) is not null))
+                    Fail("InstructionTypeStatus.InstructionStatus", "must be present");
+            }
+        });
 
         // ── Status2Rule ── if InstructionType.InstructionCancellationIdentification is present: InstructionTypeStatus.CancellationStatus is present
         // If InstructionType/InstructionCancellationIdentification is present, then InstructionTypeStatus/CancellationStatus must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.InstructionType as BeneficialStrategies.Iso20022.Choices.InstructionType2Choice.IInstructionCancellationIdentification) is not null) || ((x?.InstructionTypeStatus as BeneficialStrategies.Iso20022.Choices.InstructionTypeStatus3Choice.ICancellationStatus) is not null))
-            .WithName("Status2Rule")
-            .WithMessage("MeetingInstructionStatusV06: If InstructionType/InstructionCancellationIdentification is present, then InstructionTypeStatus/CancellationStatus must be present. (Status2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Status2Rule", "MeetingInstructionStatusV06: If InstructionType/InstructionCancellationIdentification is present, then InstructionTypeStatus/CancellationStatus must be present. (Status2Rule).", property, expected);
+            if ((x?.InstructionType as BeneficialStrategies.Iso20022.Choices.InstructionType2Choice.IInstructionCancellationIdentification) is not null)
+            {
+                if (!((x?.InstructionTypeStatus as BeneficialStrategies.Iso20022.Choices.InstructionTypeStatus3Choice.ICancellationStatus) is not null))
+                    Fail("InstructionTypeStatus.CancellationStatus", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

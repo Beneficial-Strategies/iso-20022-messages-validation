@@ -22,10 +22,13 @@ public partial class RecordTechnicalData4Validator : AbstractValidator<IRecordTe
 
         // ── OneElementPresentRule ── InconsistencyIndicator is present or LastUpdate is present or SubmissionDateTime is present or RelevantCompetentAuthority is present or PublicationPeriod is present
         // At least one of the 5 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.InconsistencyIndicator is not null) || (x?.LastUpdate is not null) || (x?.SubmissionDateTime is not null) || (x?.RelevantCompetentAuthority is not null) || (x?.PublicationPeriod is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("RecordTechnicalData4: At least one of the 5 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "RecordTechnicalData4: At least one of the 5 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.InconsistencyIndicator is not null) || (x?.LastUpdate is not null) || (x?.SubmissionDateTime is not null) || (x?.RelevantCompetentAuthority is not null) || (x?.PublicationPeriod is not null)))
+                Fail("InconsistencyIndicator", "one of these must hold: InconsistencyIndicator is present or LastUpdate is present or SubmissionDateTime is present or RelevantCompetentAuthority is present or PublicationPeriod is present");
+        });
 
         AddHandWrittenRules();
     }

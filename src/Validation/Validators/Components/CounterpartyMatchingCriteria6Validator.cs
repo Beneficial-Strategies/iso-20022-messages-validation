@@ -24,10 +24,13 @@ public partial class CounterpartyMatchingCriteria6Validator : AbstractValidator<
 
         // ── OneElementPresentRule ── ReportingCounterparty is present or OtherCounterparty is present or DirectionOrSide is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ReportingCounterparty is not null) || (x?.OtherCounterparty is not null) || (x?.DirectionOrSide is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("CounterpartyMatchingCriteria6: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "CounterpartyMatchingCriteria6: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ReportingCounterparty is not null) || (x?.OtherCounterparty is not null) || (x?.DirectionOrSide is not null)))
+                Fail("ReportingCounterparty", "one of these must hold: ReportingCounterparty is present or OtherCounterparty is present or DirectionOrSide is present");
+        });
 
         AddHandWrittenRules();
     }

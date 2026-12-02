@@ -33,34 +33,58 @@ public partial class Trade1Validator : AbstractValidator<ITrade1>
         // ── ForeignExchangeDetailsRule ── if ForeignExchangeTradeProduct equals FORW or ForeignExchangeTradeProduct equals NDFO or ForeignExchangeTradeProduct equals SPOT: ForeignExchangeDetails is present
         // If Foreign ExchangeTradeProduct is equal to 'FORW'or'NDFO'or'SPOT', then ForeignExchangeDetails must be present.
         // (the rule is read from the prose (translations/ForeignExchangeDetailsRule.9fcb3277.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeForward) || (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeNonDeliverableForward) || (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSpot)) || (x?.ForeignExchangeDetails is not null))
-            .WithName("ForeignExchangeDetailsRule")
-            .WithMessage("Trade1: If Foreign ExchangeTradeProduct is equal to 'FORW'or'NDFO'or'SPOT', then ForeignExchangeDetails must be present. (ForeignExchangeDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ForeignExchangeDetailsRule", "Trade1: If Foreign ExchangeTradeProduct is equal to 'FORW'or'NDFO'or'SPOT', then ForeignExchangeDetails must be present. (ForeignExchangeDetailsRule).", property, expected);
+            if ((x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeForward) || (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeNonDeliverableForward) || (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSpot))
+            {
+                if (!(x?.ForeignExchangeDetails is not null))
+                    Fail("ForeignExchangeDetails", "must be present");
+            }
+        });
 
         // ── SwapLegRule ── if ForeignExchangeTradeProduct equals SWAP: SwapLeg is present
         // If Foreign ExchangeTradeProduct is equal to 'SWAP', then SwapLeg must be present.
         // (the rule is read from the prose (translations/SwapLegRule.ca8b8b23.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSWAP) || ((x?.SwapLeg?.Any() ?? false)))
-            .WithName("SwapLegRule")
-            .WithMessage("Trade1: If Foreign ExchangeTradeProduct is equal to 'SWAP', then SwapLeg must be present. (SwapLegRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SwapLegRule", "Trade1: If Foreign ExchangeTradeProduct is equal to 'SWAP', then SwapLeg must be present. (SwapLegRule).", property, expected);
+            if (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSWAP)
+            {
+                if (!((x?.SwapLeg?.Any() ?? false)))
+                    Fail("SwapLeg", "must be present");
+            }
+        });
 
         // ── ForeignExchangeTradeProductAndOptionRule1 ── if ForeignExchangeTradeProduct is present: Option is absent
         // If ForeignExchangeTradeProduct is present, then Option is not allowed.
         // (the rule is read from the prose (translations/ForeignExchangeTradeProductAndOptionRule1.fe2339ec.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ForeignExchangeTradeProduct is not null) || (!(x?.Option is not null)))
-            .WithName("ForeignExchangeTradeProductAndOptionRule1")
-            .WithMessage("Trade1: If ForeignExchangeTradeProduct is present, then Option is not allowed. (ForeignExchangeTradeProductAndOptionRule1).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ForeignExchangeTradeProductAndOptionRule1", "Trade1: If ForeignExchangeTradeProduct is present, then Option is not allowed. (ForeignExchangeTradeProductAndOptionRule1).", property, expected);
+            if (x?.ForeignExchangeTradeProduct is not null)
+            {
+                if (!(!(x?.Option is not null)))
+                    Fail("Option", "must not be present");
+            }
+        });
 
         // ── ForeignExchangeTradeProductAndOptionRule2 ── if ForeignExchangeTradeProduct is absent: Option is present
         // If ForeignExchangeTradeProduct is not present, then Option must be present.
         // (the rule is read from the prose (translations/ForeignExchangeTradeProductAndOptionRule2.ece626db.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.ForeignExchangeTradeProduct is not null)) || (x?.Option is not null))
-            .WithName("ForeignExchangeTradeProductAndOptionRule2")
-            .WithMessage("Trade1: If ForeignExchangeTradeProduct is not present, then Option must be present. (ForeignExchangeTradeProductAndOptionRule2).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ForeignExchangeTradeProductAndOptionRule2", "Trade1: If ForeignExchangeTradeProduct is not present, then Option must be present. (ForeignExchangeTradeProductAndOptionRule2).", property, expected);
+            if (!(x?.ForeignExchangeTradeProduct is not null))
+            {
+                if (!(x?.Option is not null))
+                    Fail("Option", "must be present");
+            }
+        });
 
         // OptionIndicatiorRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text requires OptionIndicator, which Trade1 and Trade2 do not have: a defect of the specification's text
         //   If ForeignExchangeTradeProduct is equal to value 'SPOT', then OptionIndicator Must be present.
@@ -77,10 +101,22 @@ public partial class Trade1Validator : AbstractValidator<ITrade1>
         // ── ForeignExchangeTradeProductRule ── if ForeignExchangeTradeProduct is present: TradingCurrency is present and SettlementCurrency is present and TradingMode is present and PlaceOfConfirmation is present
         // If ForeignExchangeTradeProduct is present, then TradingCurrency SettlementCurrency TradingMode and PlaceOfConfirmation must be present.
         // (the rule is read from the prose (translations/ForeignExchangeTradeProductRule.026a0139.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ForeignExchangeTradeProduct is not null) || ((x?.TradingCurrency is not null) && (x?.SettlementCurrency is not null) && (x?.TradingMode is not null) && (x?.PlaceOfConfirmation is not null)))
-            .WithName("ForeignExchangeTradeProductRule")
-            .WithMessage("Trade1: If ForeignExchangeTradeProduct is present, then TradingCurrency SettlementCurrency TradingMode and PlaceOfConfirmation must be present. (ForeignExchangeTradeProductRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ForeignExchangeTradeProductRule", "Trade1: If ForeignExchangeTradeProduct is present, then TradingCurrency SettlementCurrency TradingMode and PlaceOfConfirmation must be present. (ForeignExchangeTradeProductRule).", property, expected);
+            if (x?.ForeignExchangeTradeProduct is not null)
+            {
+                if (!(x?.TradingCurrency is not null))
+                    Fail("TradingCurrency", "must be present");
+                if (!(x?.SettlementCurrency is not null))
+                    Fail("SettlementCurrency", "must be present");
+                if (!(x?.TradingMode is not null))
+                    Fail("TradingMode", "must be present");
+                if (!(x?.PlaceOfConfirmation is not null))
+                    Fail("PlaceOfConfirmation", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

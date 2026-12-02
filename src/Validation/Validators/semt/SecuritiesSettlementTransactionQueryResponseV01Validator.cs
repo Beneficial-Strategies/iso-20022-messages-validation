@@ -27,18 +27,30 @@ public partial class SecuritiesSettlementTransactionQueryResponseV01Validator : 
         // ── ActivityIndicatorYesRule ── if ReportGeneralDetails.ActivityIndicator equals true: Transactions is present
         // If ActivityIndicator is equal to Yes (true or 1) then Transactions must be present.
         // (the rule is read from the prose (translations/ActivityIndicatorYesRule.ed078912.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true")) || ((x?.Transactions?.Any() ?? false)))
-            .WithName("ActivityIndicatorYesRule")
-            .WithMessage("SecuritiesSettlementTransactionQueryResponseV01: If ActivityIndicator is equal to Yes (true or 1) then Transactions must be present. (ActivityIndicatorYesRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorYesRule", "SecuritiesSettlementTransactionQueryResponseV01: If ActivityIndicator is equal to Yes (true or 1) then Transactions must be present. (ActivityIndicatorYesRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!((x?.Transactions?.Any() ?? false)))
+                    Fail("Transactions", "must be present");
+            }
+        });
 
         // ── ActivityIndicatorNoRule ── if ReportGeneralDetails.ActivityIndicator equals false: Transactions is absent
         // If ActivityIndicator is equal to No (false or 0) then Transactions must be absent.
         // (the rule is read from the prose (translations/ActivityIndicatorNoRule.e431352a.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false")) || ((x?.Transactions ?? []).All(i1 => !(i1 is not null))))
-            .WithName("ActivityIndicatorNoRule")
-            .WithMessage("SecuritiesSettlementTransactionQueryResponseV01: If ActivityIndicator is equal to No (false or 0) then Transactions must be absent. (ActivityIndicatorNoRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorNoRule", "SecuritiesSettlementTransactionQueryResponseV01: If ActivityIndicator is equal to No (false or 0) then Transactions must be absent. (ActivityIndicatorNoRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.Transactions ?? []).All(i1 => !(i1 is not null))))
+                    Fail("Transactions", "must not be present");
+            }
+        });
 
         // QueryTypeAndStatusReasonRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names the element 'StatusReaon' (a misspelling), which the message does not have: a defect of the specification, not guessed
         //   If QueryType is equal to Status (STTS) or StatusPeriod (STPD) then Transactions(*)/StatusReaon must be present.

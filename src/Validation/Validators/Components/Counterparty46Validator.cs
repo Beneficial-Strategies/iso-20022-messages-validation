@@ -22,10 +22,13 @@ public partial class Counterparty46Validator : AbstractValidator<ICounterparty46
 
         // ── OneElementPresentRule ── IdentificationType is present or Nature is present or ReportingObligation is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.IdentificationType is not null) || (x?.Nature is not null) || (x?.ReportingObligation is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("Counterparty46: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "Counterparty46: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.IdentificationType is not null) || (x?.Nature is not null) || (x?.ReportingObligation is not null)))
+                Fail("IdentificationType", "one of these must hold: IdentificationType is present or Nature is present or ReportingObligation is present");
+        });
 
         AddHandWrittenRules();
     }

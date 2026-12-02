@@ -30,10 +30,16 @@ public partial class Transaction159Validator : AbstractValidator<ITransaction159
 
         // ── TransactionCreditDebitIndicatorRule ── if CreditDebitIndicator is present: AccountEntry.Entry.Amount is present or Payment.InstructedAmount is present or Payment.InterbankSettlementAmount is present
         // If CreditDebitIndicator is present, then AccountEntry/Entry/Amount or Payment/InstructedAmount or Payment/InterbankSettlementAmount must be present. If CreditDebitIndicator is not present, then any Message Elements in the list (AccountEntry/Entry/Amount, Payment/InstructedAmount, Payment/InterbankSettlementAmount) is optional.
-        RuleFor(x => x)
-            .Must(x => !(x?.CreditDebitIndicator is not null) || ((x?.AccountEntry?.Entry?.Amount is not null) || (x?.Payment?.InstructedAmount is not null) || (x?.Payment?.InterbankSettlementAmount is not null)))
-            .WithName("TransactionCreditDebitIndicatorRule")
-            .WithMessage("Transaction159: If CreditDebitIndicator is present, then AccountEntry/Entry/Amount or Payment/InstructedAmount or Payment/InterbankSettlementAmount must be present. If CreditDebitIndicator is not present, then any Message Elements in the list (AccountEntry/Entry/Amount, Payment/InstructedAmount, Payment/InterbankSettlementAmount) is optional. (TransactionCreditDebitIndicatorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionCreditDebitIndicatorRule", "Transaction159: If CreditDebitIndicator is present, then AccountEntry/Entry/Amount or Payment/InstructedAmount or Payment/InterbankSettlementAmount must be present. If CreditDebitIndicator is not present, then any Message Elements in the list (AccountEntry/Entry/Amount, Payment/InstructedAmount, Payment/InterbankSettlementAmount) is optional. (TransactionCreditDebitIndicatorRule).", property, expected);
+            if (x?.CreditDebitIndicator is not null)
+            {
+                if (!((x?.AccountEntry?.Entry?.Amount is not null) || (x?.Payment?.InstructedAmount is not null) || (x?.Payment?.InterbankSettlementAmount is not null)))
+                    Fail("AccountEntry.Entry.Amount", "one of these must hold: AccountEntry.Entry.Amount is present or Payment.InstructedAmount is present or Payment.InterbankSettlementAmount is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

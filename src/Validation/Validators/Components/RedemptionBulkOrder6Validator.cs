@@ -41,23 +41,36 @@ public partial class RedemptionBulkOrder6Validator : AbstractValidator<IRedempti
         RuleFor(x => x)
             .Must(x => !(x?.BulkCashSettlementDetails is not null) || (RuleOps.AllSame((x?.IndividualOrderDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency))))
             .WithName("SettlementCurrencyRule")
+            .WithErrorCode("SettlementCurrencyRule")
             .WithMessage("RedemptionBulkOrder6: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrencyRule).");
 
         // ── BulkCashSettlementDetailsRule ── if IndividualOrderDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.
         // (the rule is read from the prose (translations/BulkCashSettlementDetailsRule.006e6ad3.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.IndividualOrderDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null)) || (!(x?.BulkCashSettlementDetails is not null)))
-            .WithName("BulkCashSettlementDetailsRule")
-            .WithMessage("RedemptionBulkOrder6: Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BulkCashSettlementDetailsRule", "RedemptionBulkOrder6: Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetailsRule).", property, expected);
+            if ((x?.IndividualOrderDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
+            {
+                if (!(!(x?.BulkCashSettlementDetails is not null)))
+                    Fail("BulkCashSettlementDetails", "must not be present");
+            }
+        });
 
         // ── RequestedSettlementCurrencyRule ── if RequestedSettlementCurrency is present: RequestedSettlementCurrency is one value in all items (with /IndividualOrderDetails[*]/SettlementAmount/@Currency)
         // If RequestedSettlementCurrency is present, it must be the same Currency as in all occurrences of IndividualOrderDetails/SettlementAmount, if present.
         // (the rule is read from the prose (translations/RequestedSettlementCurrencyRule.d06dd7e5.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.RequestedSettlementCurrency is not null) || (RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat((x?.IndividualOrderDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency)))))
-            .WithName("RequestedSettlementCurrencyRule")
-            .WithMessage("RedemptionBulkOrder6: If RequestedSettlementCurrency is present, it must be the same Currency as in all occurrences of IndividualOrderDetails/SettlementAmount, if present. (RequestedSettlementCurrencyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestedSettlementCurrencyRule", "RedemptionBulkOrder6: If RequestedSettlementCurrency is present, it must be the same Currency as in all occurrences of IndividualOrderDetails/SettlementAmount, if present. (RequestedSettlementCurrencyRule).", property, expected);
+            if (x?.RequestedSettlementCurrency is not null)
+            {
+                if (!(RuleOps.AllSame(new object?[] { x?.RequestedSettlementCurrency }.Concat((x?.IndividualOrderDetails ?? []).Select(i1 => i1?.SettlementAmount).Select(v => (object?)v?.Currency)))))
+                    Fail("RequestedSettlementCurrency", "RequestedSettlementCurrency is one value in all items (with /IndividualOrderDetails[*]/SettlementAmount/@Currency)");
+            }
+        });
 
         AddHandWrittenRules();
     }

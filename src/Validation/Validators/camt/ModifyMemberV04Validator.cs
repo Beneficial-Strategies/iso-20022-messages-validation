@@ -41,10 +41,13 @@ public partial class ModifyMemberV04Validator : AbstractValidator<IModifyMemberV
         // ── MandatoryValueRule ── NewMemberValueSet.MemberReturnAddress is present or NewMemberValueSet.CommunicationAddress is present or NewMemberValueSet.ContactReference is present
         // The NewMemberValueSet consists of a MemberReturnAddress, a CommunicationAddress or a ContactReference. At a minimum, one of these elements must be present.
         // (the rule is read from the prose (translations/MandatoryValueRule.d6a915c6.json))
-        RuleFor(x => x)
-            .Must(x => ((x?.NewMemberValueSet?.MemberReturnAddress?.Any() ?? false)) || (x?.NewMemberValueSet?.CommunicationAddress is not null) || ((x?.NewMemberValueSet?.ContactReference?.Any() ?? false)))
-            .WithName("MandatoryValueRule")
-            .WithMessage("ModifyMemberV04: The NewMemberValueSet consists of a MemberReturnAddress, a CommunicationAddress or a ContactReference. At a minimum, one of these elements must be present. (MandatoryValueRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MandatoryValueRule", "ModifyMemberV04: The NewMemberValueSet consists of a MemberReturnAddress, a CommunicationAddress or a ContactReference. At a minimum, one of these elements must be present. (MandatoryValueRule).", property, expected);
+            if (!(((x?.NewMemberValueSet?.MemberReturnAddress?.Any() ?? false)) || (x?.NewMemberValueSet?.CommunicationAddress is not null) || ((x?.NewMemberValueSet?.ContactReference?.Any() ?? false))))
+                Fail("NewMemberValueSet.MemberReturnAddress", "one of these must hold: NewMemberValueSet.MemberReturnAddress is present or NewMemberValueSet.CommunicationAddress is present or NewMemberValueSet.ContactReference is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -22,10 +22,13 @@ public partial class BankTransactionCodeStructure4Validator : AbstractValidator<
 
         // ── DomainOrProprietaryRule ── Domain is present or Proprietary is present
         // Either Proprietary or Domain or both must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Domain is not null) || (x?.Proprietary is not null))
-            .WithName("DomainOrProprietaryRule")
-            .WithMessage("BankTransactionCodeStructure4: Either Proprietary or Domain or both must be present. (DomainOrProprietaryRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DomainOrProprietaryRule", "BankTransactionCodeStructure4: Either Proprietary or Domain or both must be present. (DomainOrProprietaryRule).", property, expected);
+            if (!((x?.Domain is not null) || (x?.Proprietary is not null)))
+                Fail("Domain", "one of these must hold: Domain is present or Proprietary is present");
+        });
 
         // FamilyAndSubFamilyRule: a known issue (docs/KnownRuleChallenges.md), not checked: checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry
         //   If a specific (non-generic) Family code is not present, then a specific (non-generic) SubFamily code is not allowed.

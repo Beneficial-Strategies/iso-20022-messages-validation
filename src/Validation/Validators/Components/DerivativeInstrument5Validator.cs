@@ -24,10 +24,13 @@ public partial class DerivativeInstrument5Validator : AbstractValidator<IDerivat
 
         // ── OneElementPresentRule ── ExpiryDate is present or PriceMultiplier is present or UnderlyingInstrument is present or AssetClassSpecificAttributes is present or DeliveryType is present
         // At least one of 5 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ExpiryDate is not null) || (x?.PriceMultiplier is not null) || (x?.UnderlyingInstrument is not null) || (x?.AssetClassSpecificAttributes is not null) || (x?.DeliveryType is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("DerivativeInstrument5: At least one of 5 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "DerivativeInstrument5: At least one of 5 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ExpiryDate is not null) || (x?.PriceMultiplier is not null) || (x?.UnderlyingInstrument is not null) || (x?.AssetClassSpecificAttributes is not null) || (x?.DeliveryType is not null)))
+                Fail("ExpiryDate", "one of these must hold: ExpiryDate is present or PriceMultiplier is present or UnderlyingInstrument is present or AssetClassSpecificAttributes is present or DeliveryType is present");
+        });
 
         AddHandWrittenRules();
     }

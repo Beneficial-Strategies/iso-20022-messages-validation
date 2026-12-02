@@ -19,18 +19,30 @@ public partial class PriceValueChange1Validator : AbstractValidator<IPriceValueC
         // ── AmountAndOrRateRule ── if Amount is absent: Rate is present
         // If Amount is not present, then Rate is mandatory. If Amount is present, then Rate is optional.
         // (the rule is read from the prose (translations/AmountAndOrRateRule.4e22940c.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.Amount is not null)) || (x?.Rate is not null))
-            .WithName("AmountAndOrRateRule")
-            .WithMessage("PriceValueChange1: If Amount is not present, then Rate is mandatory. If Amount is present, then Rate is optional. (AmountAndOrRateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AmountAndOrRateRule", "PriceValueChange1: If Amount is not present, then Rate is mandatory. If Amount is present, then Rate is optional. (AmountAndOrRateRule).", property, expected);
+            if (!(x?.Amount is not null))
+            {
+                if (!(x?.Rate is not null))
+                    Fail("Rate", "must be present");
+            }
+        });
 
         // ── AmountSignRule ── if Amount is absent: AmountSign is absent
         // If Amount is present, then AmountSign is optional. If Amount is not present, then AmountSign is not allowed.
         // (the rule is read from the prose (translations/AmountSignRule.143501d8.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.Amount is not null)) || (!(x?.AmountSign is not null)))
-            .WithName("AmountSignRule")
-            .WithMessage("PriceValueChange1: If Amount is present, then AmountSign is optional. If Amount is not present, then AmountSign is not allowed. (AmountSignRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AmountSignRule", "PriceValueChange1: If Amount is present, then AmountSign is optional. If Amount is not present, then AmountSign is not allowed. (AmountSignRule).", property, expected);
+            if (!(x?.Amount is not null))
+            {
+                if (!(!(x?.AmountSign is not null)))
+                    Fail("AmountSign", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

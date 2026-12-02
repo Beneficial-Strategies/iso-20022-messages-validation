@@ -33,18 +33,30 @@ public partial class SecuritiesSettlementConditionsModificationRequestReportV01V
         // ── ActivityIndicatorYesRule ── if ReportGeneralDetails.ActivityIndicator equals true: Modifications is present
         // If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then Modifications must be present.
         // (the rule is read from the prose (translations/ActivityIndicatorYesRule.1f678d9f.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true")) || ((x?.Modifications?.Any() ?? false)))
-            .WithName("ActivityIndicatorYesRule")
-            .WithMessage("SecuritiesSettlementConditionsModificationRequestReportV01: If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then Modifications must be present. (ActivityIndicatorYesRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorYesRule", "SecuritiesSettlementConditionsModificationRequestReportV01: If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then Modifications must be present. (ActivityIndicatorYesRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!((x?.Modifications?.Any() ?? false)))
+                    Fail("Modifications", "must be present");
+            }
+        });
 
         // ── ActivityIndicatorNoRule ── if ReportGeneralDetails.ActivityIndicator equals false: Modifications is absent
         // If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then Modifications must be absent.
         // (the rule is read from the prose (translations/ActivityIndicatorNoRule.9dc36975.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false")) || ((x?.Modifications ?? []).All(i1 => !(i1 is not null))))
-            .WithName("ActivityIndicatorNoRule")
-            .WithMessage("SecuritiesSettlementConditionsModificationRequestReportV01: If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then Modifications must be absent. (ActivityIndicatorNoRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorNoRule", "SecuritiesSettlementConditionsModificationRequestReportV01: If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then Modifications must be absent. (ActivityIndicatorNoRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.Modifications ?? []).All(i1 => !(i1 is not null))))
+                    Fail("Modifications", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

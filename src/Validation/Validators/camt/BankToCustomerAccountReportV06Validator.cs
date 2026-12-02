@@ -34,10 +34,13 @@ public partial class BankToCustomerAccountReportV06Validator : AbstractValidator
 
         // ── MessageOrReportPaginationRule ── GroupHeader.MessagePagination is absent or Report[*].ReportPagination is absent
         // MessagePagination may be present or ReportPagination may be present, but not both.
-        RuleFor(x => x)
-            .Must(x => (!(x?.GroupHeader?.MessagePagination is not null)) || ((x?.Report ?? []).All(i1 => !(i1?.ReportPagination is not null))))
-            .WithName("MessageOrReportPaginationRule")
-            .WithMessage("BankToCustomerAccountReportV06: MessagePagination may be present or ReportPagination may be present, but not both. (MessageOrReportPaginationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MessageOrReportPaginationRule", "BankToCustomerAccountReportV06: MessagePagination may be present or ReportPagination may be present, but not both. (MessageOrReportPaginationRule).", property, expected);
+            if (!((!(x?.GroupHeader?.MessagePagination is not null)) || ((x?.Report ?? []).All(i1 => !(i1?.ReportPagination is not null)))))
+                Fail("GroupHeader.MessagePagination", "one of these must hold: GroupHeader.MessagePagination is absent or Report[*].ReportPagination is absent");
+        });
 
         // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
         //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.

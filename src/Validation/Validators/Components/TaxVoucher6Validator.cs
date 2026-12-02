@@ -16,24 +16,39 @@ public partial class TaxVoucher6Validator : AbstractValidator<ITaxVoucher6>
     {
         // ── TaxVoucherPresenceRule ── TaxVoucherReference is present or TaxReclaimDocumentationReference is present or BeneficialOwnerReference is present
         // At least one of TaxVoucherReference Or TaxReclaimDocumentationReference Or BeneficialOwnerReference must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.TaxVoucherReference is not null) || (x?.TaxReclaimDocumentationReference is not null) || (x?.BeneficialOwnerReference is not null))
-            .WithName("TaxVoucherPresenceRule")
-            .WithMessage("TaxVoucher6: At least one of TaxVoucherReference Or TaxReclaimDocumentationReference Or BeneficialOwnerReference must be present. (TaxVoucherPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TaxVoucherPresenceRule", "TaxVoucher6: At least one of TaxVoucherReference Or TaxReclaimDocumentationReference Or BeneficialOwnerReference must be present. (TaxVoucherPresenceRule).", property, expected);
+            if (!((x?.TaxVoucherReference is not null) || (x?.TaxReclaimDocumentationReference is not null) || (x?.BeneficialOwnerReference is not null)))
+                Fail("TaxVoucherReference", "one of these must hold: TaxVoucherReference is present or TaxReclaimDocumentationReference is present or BeneficialOwnerReference is present");
+        });
 
         // ── TaxReclaimDocumentationReferencePresenceRule ── if TaxReclaimDocumentationReference is present: BeneficialOwnerReference is absent
         // If TaxReclaimDocumentationReference is present then BeneficialOwnerReference must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.TaxReclaimDocumentationReference is not null) || (!(x?.BeneficialOwnerReference is not null)))
-            .WithName("TaxReclaimDocumentationReferencePresenceRule")
-            .WithMessage("TaxVoucher6: If TaxReclaimDocumentationReference is present then BeneficialOwnerReference must be absent. (TaxReclaimDocumentationReferencePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TaxReclaimDocumentationReferencePresenceRule", "TaxVoucher6: If TaxReclaimDocumentationReference is present then BeneficialOwnerReference must be absent. (TaxReclaimDocumentationReferencePresenceRule).", property, expected);
+            if (x?.TaxReclaimDocumentationReference is not null)
+            {
+                if (!(!(x?.BeneficialOwnerReference is not null)))
+                    Fail("BeneficialOwnerReference", "must not be present");
+            }
+        });
 
         // ── BeneficialOwnerReferencePresenceRule ── if BeneficialOwnerReference is present: TaxReclaimDocumentationReference is absent
         // If BeneficialOwnerReference is present then TaxReclaimDocumentationReference must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BeneficialOwnerReference is not null) || (!(x?.TaxReclaimDocumentationReference is not null)))
-            .WithName("BeneficialOwnerReferencePresenceRule")
-            .WithMessage("TaxVoucher6: If BeneficialOwnerReference is present then TaxReclaimDocumentationReference must be absent. (BeneficialOwnerReferencePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BeneficialOwnerReferencePresenceRule", "TaxVoucher6: If BeneficialOwnerReference is present then TaxReclaimDocumentationReference must be absent. (BeneficialOwnerReferencePresenceRule).", property, expected);
+            if (x?.BeneficialOwnerReference is not null)
+            {
+                if (!(!(x?.TaxReclaimDocumentationReference is not null)))
+                    Fail("TaxReclaimDocumentationReference", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

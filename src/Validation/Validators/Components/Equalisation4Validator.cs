@@ -23,24 +23,48 @@ public partial class Equalisation4Validator : AbstractValidator<IEqualisation4>
 
         // ── ContingentLiquidationMethodologyTypeRule ── if EqualisationMethodologyType equals ContingentLiquidation: DepreciationDepositPerUnit is absent and EqualisationCreditPerUnit is absent
         // Contingent Liquidation per Unit can only be used with Contingent Liquidation Methodology Type.
-        RuleFor(x => x)
-            .Must(x => !(x?.EqualisationMethodologyType == EqualisationMethodologyType1Code.ContingentLiquidation) || ((!(x?.DepreciationDepositPerUnit is not null)) && (!(x?.EqualisationCreditPerUnit is not null))))
-            .WithName("ContingentLiquidationMethodologyTypeRule")
-            .WithMessage("Equalisation4: Contingent Liquidation per Unit can only be used with Contingent Liquidation Methodology Type. (ContingentLiquidationMethodologyTypeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ContingentLiquidationMethodologyTypeRule", "Equalisation4: Contingent Liquidation per Unit can only be used with Contingent Liquidation Methodology Type. (ContingentLiquidationMethodologyTypeRule).", property, expected);
+            if (x?.EqualisationMethodologyType == EqualisationMethodologyType1Code.ContingentLiquidation)
+            {
+                if (!(!(x?.DepreciationDepositPerUnit is not null)))
+                    Fail("DepreciationDepositPerUnit", "must not be present");
+                if (!(!(x?.EqualisationCreditPerUnit is not null)))
+                    Fail("EqualisationCreditPerUnit", "must not be present");
+            }
+        });
 
         // ── DepreciationDepositMethodologyTypeRule ── if EqualisationMethodologyType equals DepreciationDeposit: ContingentLiquidationPerUnit is absent and EqualisationCreditPerUnit is absent
         // Depreciation Deposit per Unit can only be used with Depreciation Deposit Methodology Type.
-        RuleFor(x => x)
-            .Must(x => !(x?.EqualisationMethodologyType == EqualisationMethodologyType1Code.DepreciationDeposit) || ((!(x?.ContingentLiquidationPerUnit is not null)) && (!(x?.EqualisationCreditPerUnit is not null))))
-            .WithName("DepreciationDepositMethodologyTypeRule")
-            .WithMessage("Equalisation4: Depreciation Deposit per Unit can only be used with Depreciation Deposit Methodology Type. (DepreciationDepositMethodologyTypeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DepreciationDepositMethodologyTypeRule", "Equalisation4: Depreciation Deposit per Unit can only be used with Depreciation Deposit Methodology Type. (DepreciationDepositMethodologyTypeRule).", property, expected);
+            if (x?.EqualisationMethodologyType == EqualisationMethodologyType1Code.DepreciationDeposit)
+            {
+                if (!(!(x?.ContingentLiquidationPerUnit is not null)))
+                    Fail("ContingentLiquidationPerUnit", "must not be present");
+                if (!(!(x?.EqualisationCreditPerUnit is not null)))
+                    Fail("EqualisationCreditPerUnit", "must not be present");
+            }
+        });
 
         // ── EqualisationCreditMethodologyTypeRule ── if EqualisationMethodologyType equals EqualisationCredit: ContingentLiquidationPerUnit is absent and DepreciationDepositPerUnit is absent
         // Equalisation Credit per Unit can only be used with Equalisation Credit Methodology Type.
-        RuleFor(x => x)
-            .Must(x => !(x?.EqualisationMethodologyType == EqualisationMethodologyType1Code.EqualisationCredit) || ((!(x?.ContingentLiquidationPerUnit is not null)) && (!(x?.DepreciationDepositPerUnit is not null))))
-            .WithName("EqualisationCreditMethodologyTypeRule")
-            .WithMessage("Equalisation4: Equalisation Credit per Unit can only be used with Equalisation Credit Methodology Type. (EqualisationCreditMethodologyTypeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("EqualisationCreditMethodologyTypeRule", "Equalisation4: Equalisation Credit per Unit can only be used with Equalisation Credit Methodology Type. (EqualisationCreditMethodologyTypeRule).", property, expected);
+            if (x?.EqualisationMethodologyType == EqualisationMethodologyType1Code.EqualisationCredit)
+            {
+                if (!(!(x?.ContingentLiquidationPerUnit is not null)))
+                    Fail("ContingentLiquidationPerUnit", "must not be present");
+                if (!(!(x?.DepreciationDepositPerUnit is not null)))
+                    Fail("DepreciationDepositPerUnit", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

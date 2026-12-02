@@ -22,38 +22,70 @@ public partial class ExpiryTerms1Validator : AbstractValidator<IExpiryTerms1>
 
         // ── DateTimeAndCondition1Rule ── if DateTime is absent and OpenEndedIndicator is absent: Condition is present
         // If DateTime and OpenEndedIndicator are not present, Condition must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.DateTime is not null)) && (!(x?.OpenEndedIndicator is not null))) || (x?.Condition is not null))
-            .WithName("DateTimeAndCondition1Rule")
-            .WithMessage("ExpiryTerms1: If DateTime and OpenEndedIndicator are not present, Condition must be present. (DateTimeAndCondition1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DateTimeAndCondition1Rule", "ExpiryTerms1: If DateTime and OpenEndedIndicator are not present, Condition must be present. (DateTimeAndCondition1Rule).", property, expected);
+            if ((!(x?.DateTime is not null)) && (!(x?.OpenEndedIndicator is not null)))
+            {
+                if (!(x?.Condition is not null))
+                    Fail("Condition", "must be present");
+            }
+        });
 
         // ── DateTimeAndCondition2Rule ── if Condition is absent and OpenEndedIndicator is absent: DateTime is present
         // If Condition and OpenEndedIndicator are not present, DateTime must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.Condition is not null)) && (!(x?.OpenEndedIndicator is not null))) || (x?.DateTime is not null))
-            .WithName("DateTimeAndCondition2Rule")
-            .WithMessage("ExpiryTerms1: If Condition and OpenEndedIndicator are not present, DateTime must be present. (DateTimeAndCondition2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DateTimeAndCondition2Rule", "ExpiryTerms1: If Condition and OpenEndedIndicator are not present, DateTime must be present. (DateTimeAndCondition2Rule).", property, expected);
+            if ((!(x?.Condition is not null)) && (!(x?.OpenEndedIndicator is not null)))
+            {
+                if (!(x?.DateTime is not null))
+                    Fail("DateTime", "must be present");
+            }
+        });
 
         // ── OpenEnded1Rule ── if OpenEndedIndicator equals true: DateTime is absent and AutoExtension is absent
         // If OpenEndedIndicator is TRUE, then DateTime, and AutoExtension must not be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.OpenEndedIndicator, "true")) || ((!(x?.DateTime is not null)) && (!(x?.AutoExtension is not null))))
-            .WithName("OpenEnded1Rule")
-            .WithMessage("ExpiryTerms1: If OpenEndedIndicator is TRUE, then DateTime, and AutoExtension must not be present. (OpenEnded1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OpenEnded1Rule", "ExpiryTerms1: If OpenEndedIndicator is TRUE, then DateTime, and AutoExtension must not be present. (OpenEnded1Rule).", property, expected);
+            if (RuleOps.IsText(x?.OpenEndedIndicator, "true"))
+            {
+                if (!(!(x?.DateTime is not null)))
+                    Fail("DateTime", "must not be present");
+                if (!(!(x?.AutoExtension is not null)))
+                    Fail("AutoExtension", "must not be present");
+            }
+        });
 
         // ── DateTimeAndCondition3Rule ── if DateTime is absent and OpenEndedIndicator equals false: Condition is present
         // If DateTime is not present and OpenEndedIndicator is FALSE, Condition must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.DateTime is not null)) && (RuleOps.IsText(x?.OpenEndedIndicator, "false"))) || (x?.Condition is not null))
-            .WithName("DateTimeAndCondition3Rule")
-            .WithMessage("ExpiryTerms1: If DateTime is not present and OpenEndedIndicator is FALSE, Condition must be present. (DateTimeAndCondition3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DateTimeAndCondition3Rule", "ExpiryTerms1: If DateTime is not present and OpenEndedIndicator is FALSE, Condition must be present. (DateTimeAndCondition3Rule).", property, expected);
+            if ((!(x?.DateTime is not null)) && (RuleOps.IsText(x?.OpenEndedIndicator, "false")))
+            {
+                if (!(x?.Condition is not null))
+                    Fail("Condition", "must be present");
+            }
+        });
 
         // ── DateTimeAndCondition4Rule ── if Condition is absent and OpenEndedIndicator equals false: DateTime is present
         // If Condition is not present and OpenEndedIndicator is FALSE, DateTime must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.Condition is not null)) && (RuleOps.IsText(x?.OpenEndedIndicator, "false"))) || (x?.DateTime is not null))
-            .WithName("DateTimeAndCondition4Rule")
-            .WithMessage("ExpiryTerms1: If Condition is not present and OpenEndedIndicator is FALSE, DateTime must be present. (DateTimeAndCondition4Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DateTimeAndCondition4Rule", "ExpiryTerms1: If Condition is not present and OpenEndedIndicator is FALSE, DateTime must be present. (DateTimeAndCondition4Rule).", property, expected);
+            if ((!(x?.Condition is not null)) && (RuleOps.IsText(x?.OpenEndedIndicator, "false")))
+            {
+                if (!(x?.DateTime is not null))
+                    Fail("DateTime", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

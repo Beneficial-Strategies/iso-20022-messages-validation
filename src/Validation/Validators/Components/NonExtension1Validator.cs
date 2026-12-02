@@ -24,10 +24,16 @@ public partial class NonExtension1Validator : AbstractValidator<INonExtension1>
 
         // ── NotificationTypeSPECAddressRule ── if NotificationRecipientType.Code is in ValidationRuleSpecifiedAddress1Code: NotificationRecipientAddress is present
         // If NotificationRecipienType is "SPEC" (SpecifiedAddress), then NotificationRecipientAddress must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.InList((x?.NotificationRecipientType as BeneficialStrategies.Iso20022.Choices.PartyType1Choice.ICode)?.Value, CodeLists.ValidationRuleSpecifiedAddress1Code)) || (x?.NotificationRecipientAddress is not null))
-            .WithName("NotificationTypeSPECAddressRule")
-            .WithMessage("NonExtension1: If NotificationRecipienType is \"SPEC\" (SpecifiedAddress), then NotificationRecipientAddress must be present. (NotificationTypeSPECAddressRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NotificationTypeSPECAddressRule", "NonExtension1: If NotificationRecipienType is \"SPEC\" (SpecifiedAddress), then NotificationRecipientAddress must be present. (NotificationTypeSPECAddressRule).", property, expected);
+            if (RuleOps.InList((x?.NotificationRecipientType as BeneficialStrategies.Iso20022.Choices.PartyType1Choice.ICode)?.Value, CodeLists.ValidationRuleSpecifiedAddress1Code))
+            {
+                if (!(x?.NotificationRecipientAddress is not null))
+                    Fail("NotificationRecipientAddress", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -71,41 +71,75 @@ public partial class SecuritiesSettlementTransactionGenerationNotificationV03Val
 
         // ── SettlementAmountRule ── if TransactionIdentificationDetails.Payment equals AgainstPaymentSettlement: SettlementAmount is present
         // If the instruction is against payment, then SettlementAmount must be present. .
-        RuleFor(x => x)
-            .Must(x => !(x?.TransactionIdentificationDetails?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement) || (x?.SettlementAmount is not null))
-            .WithName("SettlementAmountRule")
-            .WithMessage("SecuritiesSettlementTransactionGenerationNotificationV03: If the instruction is against payment, then SettlementAmount must be present. . (SettlementAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementAmountRule", "SecuritiesSettlementTransactionGenerationNotificationV03: If the instruction is against payment, then SettlementAmount must be present. . (SettlementAmountRule).", property, expected);
+            if (x?.TransactionIdentificationDetails?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
+            {
+                if (!(x?.SettlementAmount is not null))
+                    Fail("SettlementAmount", "must be present");
+            }
+        });
 
         // ── ReceivingDepositoryAndParty1Rule ── if TransactionIdentificationDetails.SecuritiesMovementType equals Delivery: ReceivingSettlementParties.Depository is present and ReceivingSettlementParties.Party1 is present
         // If the instruction is a delivery and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present. .
-        RuleFor(x => x)
-            .Must(x => !(x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) || ((x?.ReceivingSettlementParties?.Depository is not null) && (x?.ReceivingSettlementParties?.Party1 is not null)))
-            .WithName("ReceivingDepositoryAndParty1Rule")
-            .WithMessage("SecuritiesSettlementTransactionGenerationNotificationV03: If the instruction is a delivery and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present. . (ReceivingDepositoryAndParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceivingDepositoryAndParty1Rule", "SecuritiesSettlementTransactionGenerationNotificationV03: If the instruction is a delivery and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present. . (ReceivingDepositoryAndParty1Rule).", property, expected);
+            if (x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery)
+            {
+                if (!(x?.ReceivingSettlementParties?.Depository is not null))
+                    Fail("ReceivingSettlementParties.Depository", "must be present");
+                if (!(x?.ReceivingSettlementParties?.Party1 is not null))
+                    Fail("ReceivingSettlementParties.Party1", "must be present");
+            }
+        });
 
         // AdditionalPhysicalOrRegistrationDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: on SecuritiesSettlementTransactionGenerationNotification002V06, SecuritiesSettlementTransactionGenerationNotification002V07, SecuritiesSettlementTransactionGenerationNotification002V08, SecuritiesSettlementTransactionGenerationNotification002V09, SecuritiesSettlementTransactionGenerationNotification002V10, SecuritiesSettlementTransactionGenerationNotification002V11, SecuritiesSettlementTransactionGenerationNotificationV01, SecuritiesSettlementTransactionGenerationNotificationV02, SecuritiesSettlementTransactionGenerationNotificationV03, SecuritiesSettlementTransactionGenerationNotificationV04, SecuritiesSettlementTransactionGenerationNotificationV05, SecuritiesSettlementTransactionGenerationNotificationV06 the text names an element or path that the type does not have (ISecuritiesSettlementTransactionGenerationNotification002V06 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotification002V07 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotification002V08 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotification002V09 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotification002V10 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotification002V11 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotificationV01 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotificationV02 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotificationV03 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotificationV04 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotificationV05 has no member SettlementTypeAndAdditionalParameters; ISecuritiesSettlementTransactionGenerationNotificationV06 has no member SettlementTypeAndAdditionalParameters): a defect of the specification for these types, whose meaning is not guessed
         //   If AdditionalPhysicalOrRegistrationDetails is used, then the instruction must be free of payment.
 
         // ── DeliveringDepositoryAndParty1Rule ── if TransactionIdentificationDetails.SecuritiesMovementType equals Receive: DeliveringSettlementParties.Depository is present and DeliveringSettlementParties.Party1 is present
         // If the instruction is a receive and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) || ((x?.DeliveringSettlementParties?.Depository is not null) && (x?.DeliveringSettlementParties?.Party1 is not null)))
-            .WithName("DeliveringDepositoryAndParty1Rule")
-            .WithMessage("SecuritiesSettlementTransactionGenerationNotificationV03: If the instruction is a receive and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present. (DeliveringDepositoryAndParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliveringDepositoryAndParty1Rule", "SecuritiesSettlementTransactionGenerationNotificationV03: If the instruction is a receive and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present. (DeliveringDepositoryAndParty1Rule).", property, expected);
+            if (x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Receive)
+            {
+                if (!(x?.DeliveringSettlementParties?.Depository is not null))
+                    Fail("DeliveringSettlementParties.Depository", "must be present");
+                if (!(x?.DeliveringSettlementParties?.Party1 is not null))
+                    Fail("DeliveringSettlementParties.Party1", "must be present");
+            }
+        });
 
         // ── CurrencyToSellRule ── if TransactionIdentificationDetails.SecuritiesMovementType equals Delivery: TradeDetails.CurrencyToBuyOrSell.CurrencyToSell is absent
         // If CurrencytoSell is used, then the instruction must be a receive. .
-        RuleFor(x => x)
-            .Must(x => !(x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) || (!((x?.TradeDetails?.CurrencyToBuyOrSell as BeneficialStrategies.Iso20022.Choices.CurrencyToBuyOrSell1Choice.ICurrencyToSell) is not null)))
-            .WithName("CurrencyToSellRule")
-            .WithMessage("SecuritiesSettlementTransactionGenerationNotificationV03: If CurrencytoSell is used, then the instruction must be a receive. . (CurrencyToSellRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CurrencyToSellRule", "SecuritiesSettlementTransactionGenerationNotificationV03: If CurrencytoSell is used, then the instruction must be a receive. . (CurrencyToSellRule).", property, expected);
+            if (x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery)
+            {
+                if (!(!((x?.TradeDetails?.CurrencyToBuyOrSell as BeneficialStrategies.Iso20022.Choices.CurrencyToBuyOrSell1Choice.ICurrencyToSell) is not null)))
+                    Fail("TradeDetails.CurrencyToBuyOrSell.CurrencyToSell", "must not be present");
+            }
+        });
 
         // ── CurrencyToBuyRule ── if TransactionIdentificationDetails.SecuritiesMovementType equals Receive: TradeDetails.CurrencyToBuyOrSell.CurrencyToBuy is absent
         // If CurrencytoBuy is used, then the instruction must be a delivery. .
-        RuleFor(x => x)
-            .Must(x => !(x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) || (!((x?.TradeDetails?.CurrencyToBuyOrSell as BeneficialStrategies.Iso20022.Choices.CurrencyToBuyOrSell1Choice.ICurrencyToBuy) is not null)))
-            .WithName("CurrencyToBuyRule")
-            .WithMessage("SecuritiesSettlementTransactionGenerationNotificationV03: If CurrencytoBuy is used, then the instruction must be a delivery. . (CurrencyToBuyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CurrencyToBuyRule", "SecuritiesSettlementTransactionGenerationNotificationV03: If CurrencytoBuy is used, then the instruction must be a delivery. . (CurrencyToBuyRule).", property, expected);
+            if (x?.TransactionIdentificationDetails?.SecuritiesMovementType == ReceiveDelivery1Code.Receive)
+            {
+                if (!(!((x?.TradeDetails?.CurrencyToBuyOrSell as BeneficialStrategies.Iso20022.Choices.CurrencyToBuyOrSell1Choice.ICurrencyToBuy) is not null)))
+                    Fail("TradeDetails.CurrencyToBuyOrSell.CurrencyToBuy", "must not be present");
+            }
+        });
 
         // CoexistenceAmountRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
@@ -117,7 +151,7 @@ public partial class SecuritiesSettlementTransactionGenerationNotificationV03Val
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesSettlementTransactionGenerationNotificationV03: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceCharacterSetXRule" });
+                ctx.Report("CoexistenceCharacterSetXRule", "SecuritiesSettlementTransactionGenerationNotificationV03: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule).", finding.Property, finding.Detail);
         });
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
@@ -127,7 +161,7 @@ public partial class SecuritiesSettlementTransactionGenerationNotificationV03Val
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesSettlementTransactionGenerationNotificationV03: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "SecuritiesSettlementTransactionGenerationNotificationV03: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         AddHandWrittenRules();

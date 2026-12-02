@@ -33,10 +33,13 @@ public partial class BankToCustomerStatementV03Validator : AbstractValidator<IBa
 
         // ── MessageOrStatementPaginationRule ── GroupHeader.MessagePagination is absent or Statement[*].StatementPagination is absent
         // MessagePagination may be present or StatementPagination may be present, but not both.
-        RuleFor(x => x)
-            .Must(x => (!(x?.GroupHeader?.MessagePagination is not null)) || ((x?.Statement ?? []).All(i1 => !(i1?.StatementPagination is not null))))
-            .WithName("MessageOrStatementPaginationRule")
-            .WithMessage("BankToCustomerStatementV03: MessagePagination may be present or StatementPagination may be present, but not both. (MessageOrStatementPaginationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MessageOrStatementPaginationRule", "BankToCustomerStatementV03: MessagePagination may be present or StatementPagination may be present, but not both. (MessageOrStatementPaginationRule).", property, expected);
+            if (!((!(x?.GroupHeader?.MessagePagination is not null)) || ((x?.Statement ?? []).All(i1 => !(i1?.StatementPagination is not null)))))
+                Fail("GroupHeader.MessagePagination", "one of these must hold: GroupHeader.MessagePagination is absent or Statement[*].StatementPagination is absent");
+        });
 
         AddHandWrittenRules();
     }

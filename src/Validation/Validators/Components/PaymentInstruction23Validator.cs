@@ -36,34 +36,107 @@ public partial class PaymentInstruction23Validator : AbstractValidator<IPaymentI
         // ── PaymentTypeInformationRule ── if PaymentTypeInformation is present: CreditTransferTransaction[*].PaymentTypeInformation is absent
         // If PaymentTypeInformation is present, then CreditTransferTransaction/PaymentTypeInformation is not allowed.
         // (the rule is read from the prose (translations/PaymentTypeInformationRule.e183519d.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.PaymentTypeInformation is not null) || ((x?.CreditTransferTransaction ?? []).All(i1 => !(i1?.PaymentTypeInformation is not null))))
-            .WithName("PaymentTypeInformationRule")
-            .WithMessage("PaymentInstruction23: If PaymentTypeInformation is present, then CreditTransferTransaction/PaymentTypeInformation is not allowed. (PaymentTypeInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentTypeInformationRule", "PaymentInstruction23: If PaymentTypeInformation is present, then CreditTransferTransaction/PaymentTypeInformation is not allowed. (PaymentTypeInformationRule).", property, expected);
+            if (x?.PaymentTypeInformation is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CreditTransferTransaction ?? [])
+                {
+                    if (!(!(i1?.PaymentTypeInformation is not null)))
+                        Fail("CreditTransferTransaction[" + r2 + "].PaymentTypeInformation", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── ChequeInstructionRule ── if PaymentMethod differs from CHK: CreditTransferTransaction[*].ChequeInstruction is absent
         // If PaymentMethod is CHK (Cheque), then CreditTransferTransaction/ChequeInstruction is optional. If PaymentMethod is different from CHK (Cheque), then CreditTransferTransaction/ChequeInstruction is not allowed. Rule rationale: ChequeInstructionDetails may be present if the payment method is Cheque. It must not be present if the payment method is 'Transfer'.
         // (the rule is read from the prose (translations/ChequeInstructionRule.2d29768b.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.PaymentMethod != PaymentMethod7Code.Cheque) || ((x?.CreditTransferTransaction ?? []).All(i1 => !(i1?.ChequeInstruction is not null))))
-            .WithName("ChequeInstructionRule")
-            .WithMessage("PaymentInstruction23: If PaymentMethod is CHK (Cheque), then CreditTransferTransaction/ChequeInstruction is optional. If PaymentMethod is different from CHK (Cheque), then CreditTransferTransaction/ChequeInstruction is not allowed. Rule rationale: ChequeInstructionDetails may be present if the payment method is Cheque. It must not be present if the payment method is 'Transfer'. (ChequeInstructionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChequeInstructionRule", "PaymentInstruction23: If PaymentMethod is CHK (Cheque), then CreditTransferTransaction/ChequeInstruction is optional. If PaymentMethod is different from CHK (Cheque), then CreditTransferTransaction/ChequeInstruction is not allowed. Rule rationale: ChequeInstructionDetails may be present if the payment method is Cheque. It must not be present if the payment method is 'Transfer'. (ChequeInstructionRule).", property, expected);
+            if (x?.PaymentMethod != PaymentMethod7Code.Cheque)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CreditTransferTransaction ?? [])
+                {
+                    if (!(!(i1?.ChequeInstruction is not null)))
+                        Fail("CreditTransferTransaction[" + r2 + "].ChequeInstruction", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── CreditorAndOrCreditorAgentRule ── if PaymentMethod equals CHK: CreditTransferTransaction[*].CreditorAccount is absent; and if PaymentMethod differs from CHK: in each CreditTransferTransaction: if Creditor is absent: CreditorAccount is present
         // If PaymentMethod is CHK (Cheque), then CreditTransferTransaction/CreditorAccount is not allowed. If PaymentMethod is different from CHK (Cheque) and if CreditTransferTransaction/Creditor is not present, then CreditTransferTransaction/CreditorAccount is mandatory. If PaymentMethod is different from CHK (Cheque) and if CreditTransferTransaction/Creditor is present, then CreditTransferTransaction/CreditorAccount is optional.
         // (the rule is read from the prose (translations/CreditorAndOrCreditorAgentRule.08bb1e03.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.PaymentMethod == PaymentMethod7Code.Cheque) || ((x?.CreditTransferTransaction ?? []).All(i1 => !(i1?.CreditorAccount is not null)))) && (!(x?.PaymentMethod != PaymentMethod7Code.Cheque) || ((x?.CreditTransferTransaction ?? []).All(i2 => !(!(i2?.Creditor is not null)) || (i2?.CreditorAccount is not null)))))
-            .WithName("CreditorAndOrCreditorAgentRule")
-            .WithMessage("PaymentInstruction23: If PaymentMethod is CHK (Cheque), then CreditTransferTransaction/CreditorAccount is not allowed. If PaymentMethod is different from CHK (Cheque) and if CreditTransferTransaction/Creditor is not present, then CreditTransferTransaction/CreditorAccount is mandatory. If PaymentMethod is different from CHK (Cheque) and if CreditTransferTransaction/Creditor is present, then CreditTransferTransaction/CreditorAccount is optional. (CreditorAndOrCreditorAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CreditorAndOrCreditorAgentRule", "PaymentInstruction23: If PaymentMethod is CHK (Cheque), then CreditTransferTransaction/CreditorAccount is not allowed. If PaymentMethod is different from CHK (Cheque) and if CreditTransferTransaction/Creditor is not present, then CreditTransferTransaction/CreditorAccount is mandatory. If PaymentMethod is different from CHK (Cheque) and if CreditTransferTransaction/Creditor is present, then CreditTransferTransaction/CreditorAccount is optional. (CreditorAndOrCreditorAgentRule).", property, expected);
+            if (x?.PaymentMethod == PaymentMethod7Code.Cheque)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CreditTransferTransaction ?? [])
+                {
+                    if (!(!(i1?.CreditorAccount is not null)))
+                        Fail("CreditTransferTransaction[" + r2 + "].CreditorAccount", "must not be present");
+                    r2++;
+                }
+            }
+            if (x?.PaymentMethod != PaymentMethod7Code.Cheque)
+            {
+                var row1 = 0;
+                foreach (var i2 in x?.CreditTransferTransaction ?? [])
+                {
+                    var row1Name = "CreditTransferTransaction[" + row1++ + "].";
+                    if (!(i2?.Creditor is not null))
+                    {
+                        if (!(i2?.CreditorAccount is not null))
+                            Fail(row1Name + "CreditorAccount", "must be present");
+                    }
+                }
+            }
+        });
 
         // ── CreditorAgentRule ── if PaymentMethod equals CHK: in each CreditTransferTransaction: if ChequeInstruction.DeliveryMethod.Code equals CRFA or ChequeInstruction.DeliveryMethod.Code equals MLFA or ChequeInstruction.DeliveryMethod.Code equals PUFA or ChequeInstruction.DeliveryMethod.Code equals RGFA: CreditorAgent is present; and if PaymentMethod equals CHK: in each CreditTransferTransaction: if ChequeInstruction.DeliveryMethod.Code differs from CRFA and ChequeInstruction.DeliveryMethod.Code differs from MLFA and ChequeInstruction.DeliveryMethod.Code differs from PUFA and ChequeInstruction.DeliveryMethod.Code differs from RGFA: CreditorAgent is absent
         // If PaymentMethod is CHK (Cheque) and if CreditTransferTransaction/ ChequeInstruction/DeliveryMethod is present and is equal to CRFA (CourierToFinalAgent), MLFA (MailToFinalAgent), PUFA (PickUpByFinalAgent) or RGFA (RegisteredMailToFinalAgent), then CreditTransferTransaction/CreditorAgent is mandatory. If PaymentMethod is CHK (Cheque) and if CreditTransferTransaction/ ChequeInstruction/DeliveryMethod is not present or is not equal to CRFA (CourierToFinalAgent), MLFA (MailToFinalAgent), PUFA (PickUpByFinalAgent) or RGFA (RegisteredMailToFinalAgent), then CreditTransferTransaction/CreditorAgent is not allowed.
         // (the rule is read from the prose (translations/CreditorAgentRule.afe60a33.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.PaymentMethod == PaymentMethod7Code.Cheque) || ((x?.CreditTransferTransaction ?? []).All(i1 => !(((i1?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value == ChequeDelivery1Code.CourierToFinalAgent) || ((i1?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value == ChequeDelivery1Code.MailToFinalAgent) || ((i1?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value == ChequeDelivery1Code.PickUpByFinalAgent) || ((i1?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value == ChequeDelivery1Code.RegisteredMailToFinalAgent)) || (i1?.CreditorAgent is not null)))) && (!(x?.PaymentMethod == PaymentMethod7Code.Cheque) || ((x?.CreditTransferTransaction ?? []).All(i2 => !(((i2?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value != ChequeDelivery1Code.CourierToFinalAgent) && ((i2?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value != ChequeDelivery1Code.MailToFinalAgent) && ((i2?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value != ChequeDelivery1Code.PickUpByFinalAgent) && ((i2?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value != ChequeDelivery1Code.RegisteredMailToFinalAgent)) || (!(i2?.CreditorAgent is not null))))))
-            .WithName("CreditorAgentRule")
-            .WithMessage("PaymentInstruction23: If PaymentMethod is CHK (Cheque) and if CreditTransferTransaction/ ChequeInstruction/DeliveryMethod is present and is equal to CRFA (CourierToFinalAgent), MLFA (MailToFinalAgent), PUFA (PickUpByFinalAgent) or RGFA (RegisteredMailToFinalAgent), then CreditTransferTransaction/CreditorAgent is mandatory. If PaymentMethod is CHK (Cheque) and if CreditTransferTransaction/ ChequeInstruction/DeliveryMethod is not present or is not equal to CRFA (CourierToFinalAgent), MLFA (MailToFinalAgent), PUFA (PickUpByFinalAgent) or RGFA (RegisteredMailToFinalAgent), then CreditTransferTransaction/CreditorAgent is not allowed. (CreditorAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CreditorAgentRule", "PaymentInstruction23: If PaymentMethod is CHK (Cheque) and if CreditTransferTransaction/ ChequeInstruction/DeliveryMethod is present and is equal to CRFA (CourierToFinalAgent), MLFA (MailToFinalAgent), PUFA (PickUpByFinalAgent) or RGFA (RegisteredMailToFinalAgent), then CreditTransferTransaction/CreditorAgent is mandatory. If PaymentMethod is CHK (Cheque) and if CreditTransferTransaction/ ChequeInstruction/DeliveryMethod is not present or is not equal to CRFA (CourierToFinalAgent), MLFA (MailToFinalAgent), PUFA (PickUpByFinalAgent) or RGFA (RegisteredMailToFinalAgent), then CreditTransferTransaction/CreditorAgent is not allowed. (CreditorAgentRule).", property, expected);
+            if (x?.PaymentMethod == PaymentMethod7Code.Cheque)
+            {
+                var row0 = 0;
+                foreach (var i1 in x?.CreditTransferTransaction ?? [])
+                {
+                    var row0Name = "CreditTransferTransaction[" + row0++ + "].";
+                    if (((i1?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value == ChequeDelivery1Code.CourierToFinalAgent) || ((i1?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value == ChequeDelivery1Code.MailToFinalAgent) || ((i1?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value == ChequeDelivery1Code.PickUpByFinalAgent) || ((i1?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value == ChequeDelivery1Code.RegisteredMailToFinalAgent))
+                    {
+                        if (!(i1?.CreditorAgent is not null))
+                            Fail(row0Name + "CreditorAgent", "must be present");
+                    }
+                }
+            }
+            if (x?.PaymentMethod == PaymentMethod7Code.Cheque)
+            {
+                var row1 = 0;
+                foreach (var i2 in x?.CreditTransferTransaction ?? [])
+                {
+                    var row1Name = "CreditTransferTransaction[" + row1++ + "].";
+                    if (((i2?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value != ChequeDelivery1Code.CourierToFinalAgent) && ((i2?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value != ChequeDelivery1Code.MailToFinalAgent) && ((i2?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value != ChequeDelivery1Code.PickUpByFinalAgent) && ((i2?.ChequeInstruction?.DeliveryMethod as BeneficialStrategies.Iso20022.Choices.ChequeDeliveryMethod1Choice.ICode)?.Value != ChequeDelivery1Code.RegisteredMailToFinalAgent))
+                    {
+                        if (!(!(i2?.CreditorAgent is not null)))
+                            Fail(row1Name + "CreditorAgent", "must not be present");
+                    }
+                }
+            }
+        });
 
         // UltimateDebtorGuideline: a guideline of the specification, not a rule to check:
         //   UltimateDebtor may only be present if different from Debtor.
@@ -83,10 +156,26 @@ public partial class PaymentInstruction23Validator : AbstractValidator<IPaymentI
         // ── ChargeBearerRule ── if ChargeBearer is present: CreditTransferTransaction[*].ChargeBearer is absent; and if CreditTransferTransaction.ChargeBearer is present: ChargeBearer is absent
         // If ChargeBearer is present, then CreditTransferTransaction/ChargeBearer is not allowed. If CreditTransferTransaction/ChargeBearer is present, then ChargeBearer is not allowed. CreditTransferTransaction/ChargeBearer and ChargeBearer may both be absent.
         // (the rule is read from the prose (translations/ChargeBearerRule.9843fa29.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.ChargeBearer is not null) || ((x?.CreditTransferTransaction ?? []).All(i1 => !(i1?.ChargeBearer is not null)))) && (!((x?.CreditTransferTransaction ?? []).Any(i2 => i2?.ChargeBearer is not null)) || (!(x?.ChargeBearer is not null))))
-            .WithName("ChargeBearerRule")
-            .WithMessage("PaymentInstruction23: If ChargeBearer is present, then CreditTransferTransaction/ChargeBearer is not allowed. If CreditTransferTransaction/ChargeBearer is present, then ChargeBearer is not allowed. CreditTransferTransaction/ChargeBearer and ChargeBearer may both be absent. (ChargeBearerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChargeBearerRule", "PaymentInstruction23: If ChargeBearer is present, then CreditTransferTransaction/ChargeBearer is not allowed. If CreditTransferTransaction/ChargeBearer is present, then ChargeBearer is not allowed. CreditTransferTransaction/ChargeBearer and ChargeBearer may both be absent. (ChargeBearerRule).", property, expected);
+            if (x?.ChargeBearer is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.CreditTransferTransaction ?? [])
+                {
+                    if (!(!(i1?.ChargeBearer is not null)))
+                        Fail("CreditTransferTransaction[" + r2 + "].ChargeBearer", "must not be present");
+                    r2++;
+                }
+            }
+            if ((x?.CreditTransferTransaction ?? []).Any(i2 => i2?.ChargeBearer is not null))
+            {
+                if (!(!(x?.ChargeBearer is not null)))
+                    Fail("ChargeBearer", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

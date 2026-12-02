@@ -33,17 +33,29 @@ public partial class IndividualCostOrCharge2Validator : AbstractValidator<IIndiv
         // ── SignAmount2Rule ── if Sign is present: Sign equals false
         // Sign must only be used to express a negative value for Amount.
         // (the rule is read from the prose (translations/SignAmount2Rule.4b0e6285.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Sign is not null) || (RuleOps.IsText(x?.Sign, "false")))
-            .WithName("SignAmount2Rule")
-            .WithMessage("IndividualCostOrCharge2: Sign must only be used to express a negative value for Amount. (SignAmount2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SignAmount2Rule", "IndividualCostOrCharge2: Sign must only be used to express a negative value for Amount. (SignAmount2Rule).", property, expected);
+            if (x?.Sign is not null)
+            {
+                if (!(RuleOps.IsText(x?.Sign, "false")))
+                    Fail("Sign", "must equal false");
+            }
+        });
 
         // ── SignAmount1Rule ── if Amount is absent: Sign is absent
         // If Amount is not present, then Sign is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.Amount is not null)) || (!(x?.Sign is not null)))
-            .WithName("SignAmount1Rule")
-            .WithMessage("IndividualCostOrCharge2: If Amount is not present, then Sign is not allowed. (SignAmount1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SignAmount1Rule", "IndividualCostOrCharge2: If Amount is not present, then Sign is not allowed. (SignAmount1Rule).", property, expected);
+            if (!(x?.Amount is not null))
+            {
+                if (!(!(x?.Sign is not null)))
+                    Fail("Sign", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

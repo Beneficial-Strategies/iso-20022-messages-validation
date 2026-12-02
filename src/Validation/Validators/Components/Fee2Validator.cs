@@ -30,10 +30,16 @@ public partial class Fee2Validator : AbstractValidator<IFee2>
 
         // ── AppliedAmountRule ── if InformativeIndicator equals false or InformativeIndicator equals 0: AppliedAmount is present
         // If InformativeIndicator is "false" or "0" (No), then AppliedAmount must be present.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.InformativeIndicator, "false")) || (RuleOps.IsText(x?.InformativeIndicator, "0"))) || (x?.AppliedAmount is not null))
-            .WithName("AppliedAmountRule")
-            .WithMessage("Fee2: If InformativeIndicator is \"false\" or \"0\" (No), then AppliedAmount must be present. (AppliedAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AppliedAmountRule", "Fee2: If InformativeIndicator is \"false\" or \"0\" (No), then AppliedAmount must be present. (AppliedAmountRule).", property, expected);
+            if ((RuleOps.IsText(x?.InformativeIndicator, "false")) || (RuleOps.IsText(x?.InformativeIndicator, "0")))
+            {
+                if (!(x?.AppliedAmount is not null))
+                    Fail("AppliedAmount", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

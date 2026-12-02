@@ -19,10 +19,13 @@ public partial class FinancialInstrument53Validator : AbstractValidator<IFinanci
 
         // ── OneElementPresentRule ── ISIN[*] is present or LEI[*] is present
         // At least one of 5 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (((x?.ISIN ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.ISIN?.Any() ?? false))) || (((x?.LEI ?? []).All(i2 => RuleOps.Has(i2))) && ((x?.LEI?.Any() ?? false))))
-            .WithName("OneElementPresentRule")
-            .WithMessage("FinancialInstrument53: At least one of 5 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "FinancialInstrument53: At least one of 5 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((((x?.ISIN ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.ISIN?.Any() ?? false))) || (((x?.LEI ?? []).All(i2 => RuleOps.Has(i2))) && ((x?.LEI?.Any() ?? false)))))
+                Fail("ISIN[*]", "one of these must hold: ISIN[*] is present or LEI[*] is present");
+        });
 
         AddHandWrittenRules();
     }

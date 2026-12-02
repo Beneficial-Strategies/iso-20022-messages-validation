@@ -42,17 +42,29 @@ public partial class MeetingResultDisseminationV10Validator : AbstractValidator<
 
         // ── PreviousMeetingResultsDisseminationIdentificationRule ── if MeetingResultsDisseminationType equals Replacement: PreviousMeetingResultsDisseminationIdentification is present
         // If MeetingResultsDisseminationType is REPL (Replacement), then PreviousMeetingResultsDisseminationIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.MeetingResultsDisseminationType == NotificationType2Code.Replacement) || (x?.PreviousMeetingResultsDisseminationIdentification is not null))
-            .WithName("PreviousMeetingResultsDisseminationIdentificationRule")
-            .WithMessage("MeetingResultDisseminationV10: If MeetingResultsDisseminationType is REPL (Replacement), then PreviousMeetingResultsDisseminationIdentification must be present. (PreviousMeetingResultsDisseminationIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PreviousMeetingResultsDisseminationIdentificationRule", "MeetingResultDisseminationV10: If MeetingResultsDisseminationType is REPL (Replacement), then PreviousMeetingResultsDisseminationIdentification must be present. (PreviousMeetingResultsDisseminationIdentificationRule).", property, expected);
+            if (x?.MeetingResultsDisseminationType == NotificationType2Code.Replacement)
+            {
+                if (!(x?.PreviousMeetingResultsDisseminationIdentification is not null))
+                    Fail("PreviousMeetingResultsDisseminationIdentification", "must be present");
+            }
+        });
 
         // ── PaginationRule ── if Pagination is present: MeetingResultDisseminationIdentification is present
         // If pagination is present, then MeetingResultDisseminationIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Pagination is not null) || (x?.MeetingResultDisseminationIdentification is not null))
-            .WithName("PaginationRule")
-            .WithMessage("MeetingResultDisseminationV10: If pagination is present, then MeetingResultDisseminationIdentification must be present. (PaginationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaginationRule", "MeetingResultDisseminationV10: If pagination is present, then MeetingResultDisseminationIdentification must be present. (PaginationRule).", property, expected);
+            if (x?.Pagination is not null)
+            {
+                if (!(x?.MeetingResultDisseminationIdentification is not null))
+                    Fail("MeetingResultDisseminationIdentification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

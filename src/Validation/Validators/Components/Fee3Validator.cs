@@ -23,18 +23,27 @@ public partial class Fee3Validator : AbstractValidator<IFee3>
 
         // ── CommercialAgreementRule ── if CommercialAgreementReference is present: NewCommercialAgreementReferenceIndicator is present
         // If CommercialAgreementReference is present, then NewCommercialAgreementReferenceIndicator must be present too.
-        RuleFor(x => x)
-            .Must(x => !(x?.CommercialAgreementReference is not null) || (x?.NewCommercialAgreementReferenceIndicator is not null))
-            .WithName("CommercialAgreementRule")
-            .WithMessage("Fee3: If CommercialAgreementReference is present, then NewCommercialAgreementReferenceIndicator must be present too. (CommercialAgreementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CommercialAgreementRule", "Fee3: If CommercialAgreementReference is present, then NewCommercialAgreementReferenceIndicator must be present too. (CommercialAgreementRule).", property, expected);
+            if (x?.CommercialAgreementReference is not null)
+            {
+                if (!(x?.NewCommercialAgreementReferenceIndicator is not null))
+                    Fail("NewCommercialAgreementReferenceIndicator", "must be present");
+            }
+        });
 
         // ── FeeElementRule ── Type is present or RepairedStandardAmount is present or RepairedStandardRate is present or RepairedDiscountAmount is present or RepairedDiscountRate is present or RepairedRequestedAmount is present or RepairedRequestedRate is present or CommercialAgreementReference is present or NewCommercialAgreementReferenceIndicator is present
         // One of the elements (Type, RepairedStandardAmount, RepairedStandardRate, RepairedDiscountAmount, RepairedDiscountRate, RepairedRequestedAmount, RepairedRequestedRate, CommercialAgreementReference, NewCommercialAgreementReferenceIndicator) must be present.
         // (the rule is read from the prose (translations/FeeElementRule.471be3d8.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Type is not null) || (x?.RepairedStandardAmount is not null) || (x?.RepairedStandardRate is not null) || (x?.RepairedDiscountAmount is not null) || (x?.RepairedDiscountRate is not null) || (x?.RepairedRequestedAmount is not null) || (x?.RepairedRequestedRate is not null) || (x?.CommercialAgreementReference is not null) || (x?.NewCommercialAgreementReferenceIndicator is not null))
-            .WithName("FeeElementRule")
-            .WithMessage("Fee3: One of the elements (Type, RepairedStandardAmount, RepairedStandardRate, RepairedDiscountAmount, RepairedDiscountRate, RepairedRequestedAmount, RepairedRequestedRate, CommercialAgreementReference, NewCommercialAgreementReferenceIndicator) must be present. (FeeElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FeeElementRule", "Fee3: One of the elements (Type, RepairedStandardAmount, RepairedStandardRate, RepairedDiscountAmount, RepairedDiscountRate, RepairedRequestedAmount, RepairedRequestedRate, CommercialAgreementReference, NewCommercialAgreementReferenceIndicator) must be present. (FeeElementRule).", property, expected);
+            if (!((x?.Type is not null) || (x?.RepairedStandardAmount is not null) || (x?.RepairedStandardRate is not null) || (x?.RepairedDiscountAmount is not null) || (x?.RepairedDiscountRate is not null) || (x?.RepairedRequestedAmount is not null) || (x?.RepairedRequestedRate is not null) || (x?.CommercialAgreementReference is not null) || (x?.NewCommercialAgreementReferenceIndicator is not null)))
+                Fail("Type", "one of these must hold: Type is present or RepairedStandardAmount is present or RepairedStandardRate is present or RepairedDiscountAmount is present or RepairedDiscountRate is present or RepairedRequestedAmount is present or RepairedRequestedRate is present or CommercialAgreementReference is present or NewCommercialAgreementReferenceIndicator is present");
+        });
 
         AddHandWrittenRules();
     }

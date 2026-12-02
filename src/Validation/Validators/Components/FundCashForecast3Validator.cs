@@ -41,10 +41,18 @@ public partial class FundCashForecast3Validator : AbstractValidator<IFundCashFor
         // ── ExceptionalCashFlowIndicatorRule ── if ExceptionalNetCashFlowIndicator equals true: CashInForecastDetails.ExceptionalCashFlowIndicator is present and CashOutForecastDetails.ExceptionalCashFlowIndicator is present
         // If Exceptional NetCashFlow Indicator is "true" or "1" (Yes), then CashInForecastDetails/ExceptionalCashFlowIndicator and CashOutForecastDetails/ ExceptionalCashFlowIndicator must be present.
         // (the rule is read from the prose (translations/ExceptionalCashFlowIndicatorRule.af101752.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ExceptionalNetCashFlowIndicator, "true")) || (((x?.CashInForecastDetails ?? []).Any(i1 => i1?.ExceptionalCashFlowIndicator is not null)) && ((x?.CashOutForecastDetails ?? []).Any(i2 => i2?.ExceptionalCashFlowIndicator is not null))))
-            .WithName("ExceptionalCashFlowIndicatorRule")
-            .WithMessage("FundCashForecast3: If Exceptional NetCashFlow Indicator is \"true\" or \"1\" (Yes), then CashInForecastDetails/ExceptionalCashFlowIndicator and CashOutForecastDetails/ ExceptionalCashFlowIndicator must be present. (ExceptionalCashFlowIndicatorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ExceptionalCashFlowIndicatorRule", "FundCashForecast3: If Exceptional NetCashFlow Indicator is \"true\" or \"1\" (Yes), then CashInForecastDetails/ExceptionalCashFlowIndicator and CashOutForecastDetails/ ExceptionalCashFlowIndicator must be present. (ExceptionalCashFlowIndicatorRule).", property, expected);
+            if (RuleOps.IsText(x?.ExceptionalNetCashFlowIndicator, "true"))
+            {
+                if (!((x?.CashInForecastDetails ?? []).Any(i1 => i1?.ExceptionalCashFlowIndicator is not null)))
+                    Fail("CashInForecastDetails.ExceptionalCashFlowIndicator", "must be present");
+                if (!((x?.CashOutForecastDetails ?? []).Any(i2 => i2?.ExceptionalCashFlowIndicator is not null)))
+                    Fail("CashOutForecastDetails.ExceptionalCashFlowIndicator", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

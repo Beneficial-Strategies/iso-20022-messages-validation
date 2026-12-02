@@ -24,10 +24,16 @@ public partial class OriginalGroupInformation30Validator : AbstractValidator<IOr
 
         // ── StatusReasonInformationRule ── if GroupStatus is present and GroupStatus is not in ValidationRulePendingAndRejected1Code: StatusReasonInformation[*].AdditionalInformation[*] is absent
         // If GroupStatus is present and is different from RJCT or PDNG then StatusReasonInformation/AdditionalInformation must be absent.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupStatus is not null) && (!(RuleOps.InList(x?.GroupStatus, CodeLists.ValidationRulePendingAndRejected1Code)))) || ((x?.StatusReasonInformation ?? []).All(i1 => (i1?.AdditionalInformation ?? []).All(i2 => !(RuleOps.Has(i2))))))
-            .WithName("StatusReasonInformationRule")
-            .WithMessage("OriginalGroupInformation30: If GroupStatus is present and is different from RJCT or PDNG then StatusReasonInformation/AdditionalInformation must be absent. (StatusReasonInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusReasonInformationRule", "OriginalGroupInformation30: If GroupStatus is present and is different from RJCT or PDNG then StatusReasonInformation/AdditionalInformation must be absent. (StatusReasonInformationRule).", property, expected);
+            if ((x?.GroupStatus is not null) && (!(RuleOps.InList(x?.GroupStatus, CodeLists.ValidationRulePendingAndRejected1Code))))
+            {
+                if (!((x?.StatusReasonInformation ?? []).All(i1 => (i1?.AdditionalInformation ?? []).All(i2 => !(RuleOps.Has(i2))))))
+                    Fail("StatusReasonInformation[*].AdditionalInformation[*]", "must not be present");
+            }
+        });
 
         // NumberOfTransactionPerStatusGuideline: a guideline of the specification, not a rule to check:
         //   OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupStatus equals 'PART'.

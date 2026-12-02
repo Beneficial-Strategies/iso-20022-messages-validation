@@ -40,10 +40,13 @@ public partial class InsuranceDataSet1Validator : AbstractValidator<IInsuranceDa
         // ── IssueDateOrEffectiveDateRule ── IssueDate is present or EffectiveDate is present
         // At least one of IssueDate or EffectiveDate must be present.
         // (the rule is read from the prose (translations/IssueDateOrEffectiveDateRule.41d9cbdc.json))
-        RuleFor(x => x)
-            .Must(x => (x?.IssueDate is not null) || (x?.EffectiveDate is not null))
-            .WithName("IssueDateOrEffectiveDateRule")
-            .WithMessage("InsuranceDataSet1: At least one of IssueDate or EffectiveDate must be present. (IssueDateOrEffectiveDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IssueDateOrEffectiveDateRule", "InsuranceDataSet1: At least one of IssueDate or EffectiveDate must be present. (IssueDateOrEffectiveDateRule).", property, expected);
+            if (!((x?.IssueDate is not null) || (x?.EffectiveDate is not null)))
+                Fail("IssueDate", "one of these must hold: IssueDate is present or EffectiveDate is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -16,10 +16,13 @@ public partial class TradeConfirmation3Validator : AbstractValidator<ITradeConfi
     {
         // ── OneElementPresentRule ── Type is present or TimeStamp is present
         // At least one of the 2 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Type is not null) || (x?.TimeStamp is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("TradeConfirmation3: At least one of the 2 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "TradeConfirmation3: At least one of the 2 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Type is not null) || (x?.TimeStamp is not null)))
+                Fail("Type", "one of these must hold: Type is present or TimeStamp is present");
+        });
 
         AddHandWrittenRules();
     }

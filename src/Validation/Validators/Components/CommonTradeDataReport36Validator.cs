@@ -22,10 +22,13 @@ public partial class CommonTradeDataReport36Validator : AbstractValidator<ICommo
 
         // ── OneElementPresentRule ── ContractData is present or TransactionData is present
         // At least one of the 2 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ContractData is not null) || (x?.TransactionData is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("CommonTradeDataReport36: At least one of the 2 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "CommonTradeDataReport36: At least one of the 2 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ContractData is not null) || (x?.TransactionData is not null)))
+                Fail("ContractData", "one of these must hold: ContractData is present or TransactionData is present");
+        });
 
         AddHandWrittenRules();
     }

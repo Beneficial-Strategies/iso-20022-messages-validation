@@ -21,10 +21,16 @@ public partial class PerformanceFactors1Validator : AbstractValidator<IPerforman
         // ── AccumulationPeriodRule ── if CumulativeCorporateActionFactor is present: AccumulationPeriod is present
         // AccumulationPeriod must be present if CumulativeCorporateActionFactor is present.
         // (the rule is read from the prose (translations/AccumulationPeriodRule.e0f6f1d6.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.CumulativeCorporateActionFactor is not null) || (x?.AccumulationPeriod is not null))
-            .WithName("AccumulationPeriodRule")
-            .WithMessage("PerformanceFactors1: AccumulationPeriod must be present if CumulativeCorporateActionFactor is present. (AccumulationPeriodRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccumulationPeriodRule", "PerformanceFactors1: AccumulationPeriod must be present if CumulativeCorporateActionFactor is present. (AccumulationPeriodRule).", property, expected);
+            if (x?.CumulativeCorporateActionFactor is not null)
+            {
+                if (!(x?.AccumulationPeriod is not null))
+                    Fail("AccumulationPeriod", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

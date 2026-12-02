@@ -33,44 +33,87 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
 
         // ── DebtorRule ── if Debtor is present: Item[*].Debtor is absent
         // Either Debtor or Item/Debtor may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.Debtor is not null) || ((x?.Item ?? []).All(i1 => !(i1?.Debtor is not null))))
-            .WithName("DebtorRule")
-            .WithMessage("AccountNotification26: Either Debtor or Item/Debtor may be present but not both. (DebtorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DebtorRule", "AccountNotification26: Either Debtor or Item/Debtor may be present but not both. (DebtorRule).", property, expected);
+            if (x?.Debtor is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.Item ?? [])
+                {
+                    if (!(!(i1?.Debtor is not null)))
+                        Fail("Item[" + r2 + "].Debtor", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── DebtorAgentRule ── if DebtorAgent is present: Item[*].DebtorAgent is absent
         // Either DebtorAgent or Item/DebtorAgent may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.DebtorAgent is not null) || ((x?.Item ?? []).All(i1 => !(i1?.DebtorAgent is not null))))
-            .WithName("DebtorAgentRule")
-            .WithMessage("AccountNotification26: Either DebtorAgent or Item/DebtorAgent may be present but not both. (DebtorAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DebtorAgentRule", "AccountNotification26: Either DebtorAgent or Item/DebtorAgent may be present but not both. (DebtorAgentRule).", property, expected);
+            if (x?.DebtorAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.Item ?? [])
+                {
+                    if (!(!(i1?.DebtorAgent is not null)))
+                        Fail("Item[" + r2 + "].DebtorAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── IntermediaryAgentRule ── if IntermediaryAgent is present: Item[*].IntermediaryAgent is absent
         // Either IntermediaryAgent or Item/IntermediaryAgent may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.IntermediaryAgent is not null) || ((x?.Item ?? []).All(i1 => !(i1?.IntermediaryAgent is not null))))
-            .WithName("IntermediaryAgentRule")
-            .WithMessage("AccountNotification26: Either IntermediaryAgent or Item/IntermediaryAgent may be present but not both. (IntermediaryAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgentRule", "AccountNotification26: Either IntermediaryAgent or Item/IntermediaryAgent may be present but not both. (IntermediaryAgentRule).", property, expected);
+            if (x?.IntermediaryAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.Item ?? [])
+                {
+                    if (!(!(i1?.IntermediaryAgent is not null)))
+                        Fail("Item[" + r2 + "].IntermediaryAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── MandatoryDebtorRule ── Debtor is present or Item[*].Debtor is present
         // Either Debtor must be present or Item/Debtor must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Debtor is not null) || (((x?.Item ?? []).All(i1 => i1?.Debtor is not null)) && ((x?.Item ?? []).Any(i2 => i2?.Debtor is not null))))
-            .WithName("MandatoryDebtorRule")
-            .WithMessage("AccountNotification26: Either Debtor must be present or Item/Debtor must be present. (MandatoryDebtorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MandatoryDebtorRule", "AccountNotification26: Either Debtor must be present or Item/Debtor must be present. (MandatoryDebtorRule).", property, expected);
+            if (!((x?.Debtor is not null) || (((x?.Item ?? []).All(i1 => i1?.Debtor is not null)) && ((x?.Item ?? []).Any(i2 => i2?.Debtor is not null)))))
+                Fail("Debtor", "one of these must hold: Debtor is present or Item[*].Debtor is present");
+        });
 
         // ── IntermediaryAgentAndDebtorAgentRule ── if IntermediaryAgent is present: DebtorAgent is present
         // If IntermediaryAgent is present then DebtorAgent must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.IntermediaryAgent is not null) || (x?.DebtorAgent is not null))
-            .WithName("IntermediaryAgentAndDebtorAgentRule")
-            .WithMessage("AccountNotification26: If IntermediaryAgent is present then DebtorAgent must be present. (IntermediaryAgentAndDebtorAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IntermediaryAgentAndDebtorAgentRule", "AccountNotification26: If IntermediaryAgent is present then DebtorAgent must be present. (IntermediaryAgentAndDebtorAgentRule).", property, expected);
+            if (x?.IntermediaryAgent is not null)
+            {
+                if (!(x?.DebtorAgent is not null))
+                    Fail("DebtorAgent", "must be present");
+            }
+        });
 
         // ── TotalAmountAndAmount1Rule ── if TotalAmount is present: Item[*].Amount.@Currency equals /TotalAmount/@Currency
         // If TotalAmount is present, then all occurrences of Item/Amount must have the same currency as the currency of TotalAmount.
         RuleFor(x => x)
             .Must(x => !(x?.TotalAmount is not null) || ((x?.Item ?? []).All(i1 => i1?.Amount?.Currency == x?.TotalAmount?.Currency)))
             .WithName("TotalAmountAndAmount1Rule")
+            .WithErrorCode("TotalAmountAndAmount1Rule")
             .WithMessage("AccountNotification26: If TotalAmount is present, then all occurrences of Item/Amount must have the same currency as the currency of TotalAmount. (TotalAmountAndAmount1Rule).");
 
         // ── AccountAndCurrencyRule ── if Account is present: Item[*].Amount.@Currency equals /Item[1]/Amount/@Currency
@@ -78,50 +121,112 @@ public partial class AccountNotification26Validator : AbstractValidator<IAccount
         RuleFor(x => x)
             .Must(x => !(x?.Account is not null) || ((x?.Item ?? []).All(i1 => i1?.Amount?.Currency == x?.Item?.Skip(0).FirstOrDefault()?.Amount?.Currency)))
             .WithName("AccountAndCurrencyRule")
+            .WithErrorCode("AccountAndCurrencyRule")
             .WithMessage("AccountNotification26: If Account is present, then all occurrences of Item/Amount must have the same currency. (AccountAndCurrencyRule).");
 
         // ── TotalAmountAndAmount2Rule ── if TotalAmount is present: TotalAmount equals sum of Item/Amount
         // If TotalAmount is present, then it must equal the sum of all occurrences of Item/Amount.
         // (the rule is read from the prose (translations/TotalAmountAndAmount2Rule.3b37754d.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.TotalAmount is not null) || (RuleOps.Number(x?.TotalAmount) == (x?.Item ?? []).Sum(t => (decimal?)t?.Amount?.Amount)))
-            .WithName("TotalAmountAndAmount2Rule")
-            .WithMessage("AccountNotification26: If TotalAmount is present, then it must equal the sum of all occurrences of Item/Amount. (TotalAmountAndAmount2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalAmountAndAmount2Rule", "AccountNotification26: If TotalAmount is present, then it must equal the sum of all occurrences of Item/Amount. (TotalAmountAndAmount2Rule).", property, expected);
+            if (x?.TotalAmount is not null)
+            {
+                if (!(RuleOps.Number(x?.TotalAmount) == (x?.Item ?? []).Sum(t => (decimal?)t?.Amount?.Amount)))
+                    Fail("TotalAmount", "must equal the sum of Item.Amount");
+            }
+        });
 
         // ── AccountRule ── if Account is present: Item[*].Account is absent
         // Either Account or Item/Account may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.Account is not null) || ((x?.Item ?? []).All(i1 => !(i1?.Account is not null))))
-            .WithName("AccountRule")
-            .WithMessage("AccountNotification26: Either Account or Item/Account may be present but not both. (AccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountRule", "AccountNotification26: Either Account or Item/Account may be present but not both. (AccountRule).", property, expected);
+            if (x?.Account is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.Item ?? [])
+                {
+                    if (!(!(i1?.Account is not null)))
+                        Fail("Item[" + r2 + "].Account", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── AccountOwnerRule ── if AccountOwner is present: Item[*].AccountOwner is absent
         // Either AccountOwner or Item/AccountOwner may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.AccountOwner is not null) || ((x?.Item ?? []).All(i1 => !(i1?.AccountOwner is not null))))
-            .WithName("AccountOwnerRule")
-            .WithMessage("AccountNotification26: Either AccountOwner or Item/AccountOwner may be present but not both. (AccountOwnerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountOwnerRule", "AccountNotification26: Either AccountOwner or Item/AccountOwner may be present but not both. (AccountOwnerRule).", property, expected);
+            if (x?.AccountOwner is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.Item ?? [])
+                {
+                    if (!(!(i1?.AccountOwner is not null)))
+                        Fail("Item[" + r2 + "].AccountOwner", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── AccountServicerRule ── if AccountServicer is present: Item[*].AccountServicer is absent
         // Either AccountServicer or Item/AccountServicer may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.AccountServicer is not null) || ((x?.Item ?? []).All(i1 => !(i1?.AccountServicer is not null))))
-            .WithName("AccountServicerRule")
-            .WithMessage("AccountNotification26: Either AccountServicer or Item/AccountServicer may be present but not both. (AccountServicerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountServicerRule", "AccountNotification26: Either AccountServicer or Item/AccountServicer may be present but not both. (AccountServicerRule).", property, expected);
+            if (x?.AccountServicer is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.Item ?? [])
+                {
+                    if (!(!(i1?.AccountServicer is not null)))
+                        Fail("Item[" + r2 + "].AccountServicer", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── ExpectedValueDateRule ── if ExpectedValueDate is present: Item[*].ExpectedValueDate is absent
         // Either ExpectedValueDate or Item/ExpectedValueDate may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.ExpectedValueDate is not null) || ((x?.Item ?? []).All(i1 => !(i1?.ExpectedValueDate is not null))))
-            .WithName("ExpectedValueDateRule")
-            .WithMessage("AccountNotification26: Either ExpectedValueDate or Item/ExpectedValueDate may be present but not both. (ExpectedValueDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ExpectedValueDateRule", "AccountNotification26: Either ExpectedValueDate or Item/ExpectedValueDate may be present but not both. (ExpectedValueDateRule).", property, expected);
+            if (x?.ExpectedValueDate is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.Item ?? [])
+                {
+                    if (!(!(i1?.ExpectedValueDate is not null)))
+                        Fail("Item[" + r2 + "].ExpectedValueDate", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── RelatedAccountRule ── if RelatedAccount is present: Item[*].RelatedAccount is absent
         // Either RelatedAccount or Item/RelatedAccount may be present but not both.
-        RuleFor(x => x)
-            .Must(x => !(x?.RelatedAccount is not null) || ((x?.Item ?? []).All(i1 => !(i1?.RelatedAccount is not null))))
-            .WithName("RelatedAccountRule")
-            .WithMessage("AccountNotification26: Either RelatedAccount or Item/RelatedAccount may be present but not both. (RelatedAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RelatedAccountRule", "AccountNotification26: Either RelatedAccount or Item/RelatedAccount may be present but not both. (RelatedAccountRule).", property, expected);
+            if (x?.RelatedAccount is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.Item ?? [])
+                {
+                    if (!(!(i1?.RelatedAccount is not null)))
+                        Fail("Item[" + r2 + "].RelatedAccount", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

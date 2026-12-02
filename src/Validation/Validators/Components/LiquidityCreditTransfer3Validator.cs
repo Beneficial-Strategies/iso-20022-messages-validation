@@ -29,10 +29,13 @@ public partial class LiquidityCreditTransfer3Validator : AbstractValidator<ILiqu
 
         // ── CreditAccountRule ── CreditorAccount is present or Creditor is present
         // At least CreditAccount or Creditor must be present, or both.
-        RuleFor(x => x)
-            .Must(x => (x?.CreditorAccount is not null) || (x?.Creditor is not null))
-            .WithName("CreditAccountRule")
-            .WithMessage("LiquidityCreditTransfer3: At least CreditAccount or Creditor must be present, or both. (CreditAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CreditAccountRule", "LiquidityCreditTransfer3: At least CreditAccount or Creditor must be present, or both. (CreditAccountRule).", property, expected);
+            if (!((x?.CreditorAccount is not null) || (x?.Creditor is not null)))
+                Fail("CreditorAccount", "one of these must hold: CreditorAccount is present or Creditor is present");
+        });
 
         AddHandWrittenRules();
     }

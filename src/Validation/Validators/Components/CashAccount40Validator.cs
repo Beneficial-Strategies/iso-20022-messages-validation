@@ -26,10 +26,13 @@ public partial class CashAccount40Validator : AbstractValidator<ICashAccount40>
 
         // ── IdentificationOrProxyPresenceRule ── Identification is present or Proxy is present
         // Identification must be present or Proxy must be present. Both may be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Identification is not null) || (x?.Proxy is not null))
-            .WithName("IdentificationOrProxyPresenceRule")
-            .WithMessage("CashAccount40: Identification must be present or Proxy must be present. Both may be present. (IdentificationOrProxyPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IdentificationOrProxyPresenceRule", "CashAccount40: Identification must be present or Proxy must be present. Both may be present. (IdentificationOrProxyPresenceRule).", property, expected);
+            if (!((x?.Identification is not null) || (x?.Proxy is not null)))
+                Fail("Identification", "one of these must hold: Identification is present or Proxy is present");
+        });
 
         // IdentificationAndProxyGuideline: a guideline of the specification, not a rule to check:
         //   If the account identification is not defined through a conventional identification such as an email address or a mobile number, then the proxy element should be used for the identification of the account.

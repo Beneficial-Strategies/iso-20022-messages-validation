@@ -81,7 +81,7 @@ public class AccountAndBalance47ValidatorTests
         var result = _sut.Validate(IsoDataFactory.Make<IAccountAndBalance47>());
         Assert.Contains(
             result.Errors,
-            e => e.PropertyName == "SafekeepingAccountOrBlockChainAddress1Rule"
+            e => e.ErrorCode == "SafekeepingAccountOrBlockChainAddress1Rule"
         );
     }
 
@@ -96,7 +96,7 @@ public class AccountAndBalance47ValidatorTests
         );
         Assert.DoesNotContain(
             result.Errors,
-            e => e.PropertyName == "SafekeepingAccountOrBlockChainAddress1Rule"
+            e => e.ErrorCode == "SafekeepingAccountOrBlockChainAddress1Rule"
         );
     }
 
@@ -113,7 +113,7 @@ public class AccountAndBalance47ValidatorTests
         );
         Assert.Contains(
             result.Errors,
-            e => e.PropertyName == "SafekeepingAccountOrBlockChainAddress2Rule"
+            e => e.ErrorCode == "SafekeepingAccountOrBlockChainAddress2Rule"
         );
     }
 
@@ -126,7 +126,7 @@ public class AccountAndBalance47ValidatorTests
         );
         Assert.DoesNotContain(
             result.Errors,
-            e => e.PropertyName == "SafekeepingAccountOrBlockChainAddress2Rule"
+            e => e.ErrorCode == "SafekeepingAccountOrBlockChainAddress2Rule"
         );
     }
 
@@ -143,7 +143,7 @@ public class AccountAndBalance47ValidatorTests
         );
         Assert.Contains(
             result.Errors,
-            e => e.PropertyName == "SafekeepingAccountOrBlockChainAddress3Rule"
+            e => e.ErrorCode == "SafekeepingAccountOrBlockChainAddress3Rule"
         );
     }
 
@@ -154,7 +154,7 @@ public class AccountAndBalance47ValidatorTests
             .Set(x => x.SafekeepingAccount).To("ACC-001")));
         Assert.DoesNotContain(
             result.Errors,
-            e => e.PropertyName == "SafekeepingAccountOrBlockChainAddress3Rule"
+            e => e.ErrorCode == "SafekeepingAccountOrBlockChainAddress3Rule"
         );
     }
 

@@ -28,17 +28,29 @@ public partial class CollateralParties11Validator : AbstractValidator<ICollatera
 
         // ── CollateralAccountOrBlockChainAddress1Rule ── if CollateralAccount is present: BlockChainAddressOrWallet is absent
         // If CollateralAccount is present, BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.CollateralAccount is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("CollateralAccountOrBlockChainAddress1Rule")
-            .WithMessage("CollateralParties11: If CollateralAccount is present, BlockChainAddressOrWallet must be absent. (CollateralAccountOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CollateralAccountOrBlockChainAddress1Rule", "CollateralParties11: If CollateralAccount is present, BlockChainAddressOrWallet must be absent. (CollateralAccountOrBlockChainAddress1Rule).", property, expected);
+            if (x?.CollateralAccount is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── CollateralAccountOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: CollateralAccount is absent
         // If BlockChainAddressOrWallet is present, CollateralAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.CollateralAccount is not null)))
-            .WithName("CollateralAccountOrBlockChainAddress2Rule")
-            .WithMessage("CollateralParties11: If BlockChainAddressOrWallet is present, CollateralAccount must be absent. (CollateralAccountOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CollateralAccountOrBlockChainAddress2Rule", "CollateralParties11: If BlockChainAddressOrWallet is present, CollateralAccount must be absent. (CollateralAccountOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.CollateralAccount is not null)))
+                    Fail("CollateralAccount", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

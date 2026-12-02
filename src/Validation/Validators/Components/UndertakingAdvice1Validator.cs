@@ -29,24 +29,33 @@ public partial class UndertakingAdvice1Validator : AbstractValidator<IUndertakin
 
         // ── IssuanceTypeRule ── UndertakingIssuanceMessage.UndertakingDetails.IssuanceType equals UndertakingViaAdvisingParty or UndertakingIssuanceMessage.UndertakingDetails.IssuanceType equals UndertakingIssuedViaConfirmingParty
         // Issuance type must be for either 'UndertakingIssuedViaAdvisingParty' (ISAD) or 'UndertakingIsuuedViaConfirmingParty' (ISCO).
-        RuleFor(x => x)
-            .Must(x => (x?.UndertakingIssuanceMessage?.UndertakingDetails?.IssuanceType == IssuanceType1Code.UndertakingViaAdvisingParty) || (x?.UndertakingIssuanceMessage?.UndertakingDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedViaConfirmingParty))
-            .WithName("IssuanceTypeRule")
-            .WithMessage("UndertakingAdvice1: Issuance type must be for either 'UndertakingIssuedViaAdvisingParty' (ISAD) or 'UndertakingIsuuedViaConfirmingParty' (ISCO). (IssuanceTypeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IssuanceTypeRule", "UndertakingAdvice1: Issuance type must be for either 'UndertakingIssuedViaAdvisingParty' (ISAD) or 'UndertakingIsuuedViaConfirmingParty' (ISCO). (IssuanceTypeRule).", property, expected);
+            if (!((x?.UndertakingIssuanceMessage?.UndertakingDetails?.IssuanceType == IssuanceType1Code.UndertakingViaAdvisingParty) || (x?.UndertakingIssuanceMessage?.UndertakingDetails?.IssuanceType == IssuanceType1Code.UndertakingIssuedViaConfirmingParty)))
+                Fail("UndertakingIssuanceMessage.UndertakingDetails.IssuanceType", "one of these must hold: UndertakingIssuanceMessage.UndertakingDetails.IssuanceType equals UndertakingViaAdvisingParty or UndertakingIssuanceMessage.UndertakingDetails.IssuanceType equals UndertakingIssuedViaConfirmingParty");
+        });
 
         // ── Applicant1Rule ── UndertakingIssuanceMessage.UndertakingDetails.Applicant[*] is present
         // Appplicant must be present.
-        RuleFor(x => x)
-            .Must(x => ((x?.UndertakingIssuanceMessage?.UndertakingDetails?.Applicant ?? []).All(i1 => i1 is not null)) && ((x?.UndertakingIssuanceMessage?.UndertakingDetails?.Applicant?.Any() ?? false)))
-            .WithName("Applicant1Rule")
-            .WithMessage("UndertakingAdvice1: Appplicant must be present. (Applicant1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Applicant1Rule", "UndertakingAdvice1: Appplicant must be present. (Applicant1Rule).", property, expected);
+            if (!(((x?.UndertakingIssuanceMessage?.UndertakingDetails?.Applicant ?? []).All(i1 => i1 is not null)) && ((x?.UndertakingIssuanceMessage?.UndertakingDetails?.Applicant?.Any() ?? false))))
+                Fail("UndertakingIssuanceMessage.UndertakingDetails.Applicant[*]", "must be present");
+        });
 
         // ── RequestedLocalUndertakingRule ── UndertakingIssuanceMessage.UndertakingDetails.RequestedLocalUndertaking is absent
         // Requested local undertaking must not be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.UndertakingIssuanceMessage?.UndertakingDetails?.RequestedLocalUndertaking is not null))
-            .WithName("RequestedLocalUndertakingRule")
-            .WithMessage("UndertakingAdvice1: Requested local undertaking must not be present. (RequestedLocalUndertakingRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestedLocalUndertakingRule", "UndertakingAdvice1: Requested local undertaking must not be present. (RequestedLocalUndertakingRule).", property, expected);
+            if (!(!(x?.UndertakingIssuanceMessage?.UndertakingDetails?.RequestedLocalUndertaking is not null)))
+                Fail("UndertakingIssuanceMessage.UndertakingDetails.RequestedLocalUndertaking", "must not be present");
+        });
 
         AddHandWrittenRules();
     }

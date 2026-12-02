@@ -59,48 +59,87 @@ public partial class SecuritiesBalanceAccountingReportV12Validator : AbstractVal
 
         // ── BalanceForAccountOrSubAccountDetailsRule ── if StatementGeneralDetails.ActivityIndicator equals false: SubAccountDetails[*] is absent and BalanceForAccount[*] is absent
         // If StatementGeneralDetails/ActivityIndicator is TRUE (Yes), then either BalanceForAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is FALSE (No), then BalanceForAccount and SubAccountDetails must be absent.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false")) || (((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))) && ((x?.BalanceForAccount ?? []).All(i2 => !(i2 is not null)))))
-            .WithName("BalanceForAccountOrSubAccountDetailsRule")
-            .WithMessage("SecuritiesBalanceAccountingReportV12: If StatementGeneralDetails/ActivityIndicator is TRUE (Yes), then either BalanceForAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is FALSE (No), then BalanceForAccount and SubAccountDetails must be absent. (BalanceForAccountOrSubAccountDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceForAccountOrSubAccountDetailsRule", "SecuritiesBalanceAccountingReportV12: If StatementGeneralDetails/ActivityIndicator is TRUE (Yes), then either BalanceForAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is FALSE (No), then BalanceForAccount and SubAccountDetails must be absent. (BalanceForAccountOrSubAccountDetailsRule).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))))
+                    Fail("SubAccountDetails[*]", "must not be present");
+                if (!((x?.BalanceForAccount ?? []).All(i2 => !(i2 is not null))))
+                    Fail("BalanceForAccount[*]", "must not be present");
+            }
+        });
 
         // ── BalanceForAccountReportingRule ── if StatementGeneralDetails.SubAccountIndicator equals false and StatementGeneralDetails.ActivityIndicator equals true: SubAccountDetails[*] is absent and BalanceForAccount[*] is present
         // If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is FALSE (NO), then BalanceForAccount must be present and Sub Account Details must be absent.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "false")) && (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))) || (((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))) && (((x?.BalanceForAccount ?? []).All(i2 => i2 is not null)) && ((x?.BalanceForAccount?.Any() ?? false)))))
-            .WithName("BalanceForAccountReportingRule")
-            .WithMessage("SecuritiesBalanceAccountingReportV12: If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is FALSE (NO), then BalanceForAccount must be present and Sub Account Details must be absent. (BalanceForAccountReportingRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceForAccountReportingRule", "SecuritiesBalanceAccountingReportV12: If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is FALSE (NO), then BalanceForAccount must be present and Sub Account Details must be absent. (BalanceForAccountReportingRule).", property, expected);
+            if ((RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "false")) && (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")))
+            {
+                if (!((x?.SubAccountDetails ?? []).All(i1 => !(i1 is not null))))
+                    Fail("SubAccountDetails[*]", "must not be present");
+                if (!(((x?.BalanceForAccount ?? []).All(i2 => i2 is not null)) && ((x?.BalanceForAccount?.Any() ?? false))))
+                    Fail("BalanceForAccount[*]", "must be present");
+            }
+        });
 
         // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, not a rule to check:
         //   The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.
 
         // ── SubAccountDetailsBalanceForAccountPresenceRule ── if StatementGeneralDetails.ActivityIndicator equals true and StatementGeneralDetails.SubAccountIndicator equals true: SubAccountDetails[*] is present and BalanceForAccount[*] is absent
         // If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present and BalanceForAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")) && (RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "true"))) || ((((x?.SubAccountDetails ?? []).All(i1 => i1 is not null)) && ((x?.SubAccountDetails?.Any() ?? false))) && ((x?.BalanceForAccount ?? []).All(i2 => !(i2 is not null)))))
-            .WithName("SubAccountDetailsBalanceForAccountPresenceRule")
-            .WithMessage("SecuritiesBalanceAccountingReportV12: If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present and BalanceForAccount must be absent. (SubAccountDetailsBalanceForAccountPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SubAccountDetailsBalanceForAccountPresenceRule", "SecuritiesBalanceAccountingReportV12: If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present and BalanceForAccount must be absent. (SubAccountDetailsBalanceForAccountPresenceRule).", property, expected);
+            if ((RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")) && (RuleOps.IsText(x?.StatementGeneralDetails?.SubAccountIndicator, "true")))
+            {
+                if (!(((x?.SubAccountDetails ?? []).All(i1 => i1 is not null)) && ((x?.SubAccountDetails?.Any() ?? false))))
+                    Fail("SubAccountDetails[*]", "must be present");
+                if (!((x?.BalanceForAccount ?? []).All(i2 => !(i2 is not null))))
+                    Fail("BalanceForAccount[*]", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress1Rule ── if SafekeepingAccount is present: BlockChainAddressOrWallet is absent
         // If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.SafekeepingAccount is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress1Rule")
-            .WithMessage("SecuritiesBalanceAccountingReportV12: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress1Rule", "SecuritiesBalanceAccountingReportV12: If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent. (SafekeepingAccountOrBlockChainAddress1Rule).", property, expected);
+            if (x?.SafekeepingAccount is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: SafekeepingAccount is absent
         // If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.SafekeepingAccount is not null)))
-            .WithName("SafekeepingAccountOrBlockChainAddress2Rule")
-            .WithMessage("SecuritiesBalanceAccountingReportV12: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress2Rule", "SecuritiesBalanceAccountingReportV12: If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent. (SafekeepingAccountOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.SafekeepingAccount is not null)))
+                    Fail("SafekeepingAccount", "must not be present");
+            }
+        });
 
         // ── SafekeepingAccountOrBlockChainAddress3Rule ── SafekeepingAccount is present or BlockChainAddressOrWallet is present
         // Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.
-        RuleFor(x => x)
-            .Must(x => (x?.SafekeepingAccount is not null) || (x?.BlockChainAddressOrWallet is not null))
-            .WithName("SafekeepingAccountOrBlockChainAddress3Rule")
-            .WithMessage("SecuritiesBalanceAccountingReportV12: Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both. (SafekeepingAccountOrBlockChainAddress3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountOrBlockChainAddress3Rule", "SecuritiesBalanceAccountingReportV12: Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both. (SafekeepingAccountOrBlockChainAddress3Rule).", property, expected);
+            if (!((x?.SafekeepingAccount is not null) || (x?.BlockChainAddressOrWallet is not null)))
+                Fail("SafekeepingAccount", "one of these must hold: SafekeepingAccount is present or BlockChainAddressOrWallet is present");
+        });
 
         AddHandWrittenRules();
     }

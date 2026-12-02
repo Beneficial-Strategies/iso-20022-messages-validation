@@ -41,10 +41,53 @@ public partial class SwitchExecution4Validator : AbstractValidator<ISwitchExecut
         // ── InvestmentAccountDetailsRule ── if InvestmentAccountDetails is absent: SubscriptionLegDetails[*].InvestmentAccountDetails is present and RedemptionLegDetails[*].InvestmentAccountDetails is present; and if InvestmentAccountDetails is present: SubscriptionLegDetails[*].InvestmentAccountDetails is absent and RedemptionLegDetails[*].InvestmentAccountDetails is absent
         // Either InvestmentAccountDetails or (all occurrences of SubscriptionLegDetails/InvestmentAccountDetails and of RedemptionLegDetails/InvestmentAccountDetails) must be present, but not both.
         // (the rule is read from the prose (translations/InvestmentAccountDetailsRule.4651f205.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.InvestmentAccountDetails is not null)) || ((((x?.SubscriptionLegDetails ?? []).All(i1 => i1?.InvestmentAccountDetails is not null)) && ((x?.SubscriptionLegDetails ?? []).Any(i2 => i2?.InvestmentAccountDetails is not null))) && (((x?.RedemptionLegDetails ?? []).All(i3 => i3?.InvestmentAccountDetails is not null)) && ((x?.RedemptionLegDetails ?? []).Any(i4 => i4?.InvestmentAccountDetails is not null))))) && (!(x?.InvestmentAccountDetails is not null) || (((x?.SubscriptionLegDetails ?? []).All(i5 => !(i5?.InvestmentAccountDetails is not null))) && ((x?.RedemptionLegDetails ?? []).All(i6 => !(i6?.InvestmentAccountDetails is not null))))))
-            .WithName("InvestmentAccountDetailsRule")
-            .WithMessage("SwitchExecution4: Either InvestmentAccountDetails or (all occurrences of SubscriptionLegDetails/InvestmentAccountDetails and of RedemptionLegDetails/InvestmentAccountDetails) must be present, but not both. (InvestmentAccountDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InvestmentAccountDetailsRule", "SwitchExecution4: Either InvestmentAccountDetails or (all occurrences of SubscriptionLegDetails/InvestmentAccountDetails and of RedemptionLegDetails/InvestmentAccountDetails) must be present, but not both. (InvestmentAccountDetailsRule).", property, expected);
+            if (!(x?.InvestmentAccountDetails is not null))
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.SubscriptionLegDetails ?? [])
+                {
+                    found1++;
+                    if (!(i1?.InvestmentAccountDetails is not null))
+                        Fail("SubscriptionLegDetails[" + r2 + "].InvestmentAccountDetails", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("SubscriptionLegDetails", "must have at least one occurrence with InvestmentAccountDetails");
+                var found3 = 0;
+                var r4 = 0;
+                foreach (var i2 in x?.RedemptionLegDetails ?? [])
+                {
+                    found3++;
+                    if (!(i2?.InvestmentAccountDetails is not null))
+                        Fail("RedemptionLegDetails[" + r4 + "].InvestmentAccountDetails", "must be present");
+                    r4++;
+                }
+                if (found3 == 0)
+                    Fail("RedemptionLegDetails", "must have at least one occurrence with InvestmentAccountDetails");
+            }
+            if (x?.InvestmentAccountDetails is not null)
+            {
+                var r6 = 0;
+                foreach (var i3 in x?.SubscriptionLegDetails ?? [])
+                {
+                    if (!(!(i3?.InvestmentAccountDetails is not null)))
+                        Fail("SubscriptionLegDetails[" + r6 + "].InvestmentAccountDetails", "must not be present");
+                    r6++;
+                }
+                var r8 = 0;
+                foreach (var i4 in x?.RedemptionLegDetails ?? [])
+                {
+                    if (!(!(i4?.InvestmentAccountDetails is not null)))
+                        Fail("RedemptionLegDetails[" + r8 + "].InvestmentAccountDetails", "must not be present");
+                    r8++;
+                }
+            }
+        });
 
         // OrderOriginatorEligibilityRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed
         //   Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present.

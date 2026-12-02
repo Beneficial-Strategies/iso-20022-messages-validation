@@ -23,10 +23,18 @@ public partial class ElectionAdviceFunction1Validator : AbstractValidator<IElect
         // ── ElectionTypeRule ── if ElectionType equals CHAN: PreviousAgentCAElectionAdviceIdentification is present and AgentCAElectionStatusAdviceIdentification is present
         // If ElectionType is CHAN, then PreviousAgentCAElectionAdviceIdentification and AgentCAElectionStatusAdviceIdentification are mandatory.
         // (the rule is read from the prose (translations/ElectionTypeRule.024ac769.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ElectionType == ElectionType1Code.OptionChange) || ((x?.PreviousAgentCAElectionAdviceIdentification is not null) && (x?.AgentCAElectionStatusAdviceIdentification is not null)))
-            .WithName("ElectionTypeRule")
-            .WithMessage("ElectionAdviceFunction1: If ElectionType is CHAN, then PreviousAgentCAElectionAdviceIdentification and AgentCAElectionStatusAdviceIdentification are mandatory. (ElectionTypeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ElectionTypeRule", "ElectionAdviceFunction1: If ElectionType is CHAN, then PreviousAgentCAElectionAdviceIdentification and AgentCAElectionStatusAdviceIdentification are mandatory. (ElectionTypeRule).", property, expected);
+            if (x?.ElectionType == ElectionType1Code.OptionChange)
+            {
+                if (!(x?.PreviousAgentCAElectionAdviceIdentification is not null))
+                    Fail("PreviousAgentCAElectionAdviceIdentification", "must be present");
+                if (!(x?.AgentCAElectionStatusAdviceIdentification is not null))
+                    Fail("AgentCAElectionStatusAdviceIdentification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

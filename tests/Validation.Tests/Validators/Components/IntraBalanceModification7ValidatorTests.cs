@@ -63,7 +63,7 @@ public class IntraBalanceModification7ValidatorTests
             .Set(x2 => x2.CashAccount).To(ValidAccount()))]));
         var result = _sut.Validate(msg);
         // Known issue (docs/KnownRuleChallenges.md): the text names an element this type does not have (Cancellation/Movement(*)/AccountOwner); the generated validator does not check the rule, so it is not refused until the ruling.
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "CashAccountRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "CashAccountRule");
     }
 
     [Fact]
@@ -73,14 +73,14 @@ public class IntraBalanceModification7ValidatorTests
             .Set(x => x.CashAccount).To(null));
         var result = _sut.Validate(msg);
         // Known issue (docs/KnownRuleChallenges.md): the text names an element this type does not have (Cancellation/Movement(*)/AccountOwner); the generated validator does not check the rule, so it is not refused until the ruling.
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "CashAccountRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "CashAccountRule");
     }
 
     [Fact]
     public void TopLevelCashAccountOnly_DoesNotViolate_CashAccountRule()
     {
         var result = _sut.Validate(ValidMessage());
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "CashAccountRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "CashAccountRule");
     }
 
     // ── CashAccountOwnerRule ──────────────────────────────────────────────────
@@ -116,7 +116,7 @@ public class IntraBalanceModification7ValidatorTests
             .Set(x2 => x2.ProcessingStatus).To(ValidStatus()))]));
         var result = _sut.Validate(msg);
         // Known issue (docs/KnownRuleChallenges.md): the text names an element this type does not have (Cancellation/Movement(*)/AccountOwner); the generated validator does not check the rule, so it is not refused until the ruling.
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ProcessingStatusRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ProcessingStatusRule");
     }
 
     [Fact]
@@ -126,7 +126,7 @@ public class IntraBalanceModification7ValidatorTests
             .Set(x => x.ProcessingStatus).To(null));
         var result = _sut.Validate(msg);
         // Known issue (docs/KnownRuleChallenges.md): the text names an element this type does not have (Cancellation/Movement(*)/AccountOwner); the generated validator does not check the rule, so it is not refused until the ruling.
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "ProcessingStatusRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "ProcessingStatusRule");
     }
 
     // ── CashAccountServicerRule ───────────────────────────────────────────────

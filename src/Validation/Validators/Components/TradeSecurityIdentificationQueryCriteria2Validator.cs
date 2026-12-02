@@ -22,10 +22,13 @@ public partial class TradeSecurityIdentificationQueryCriteria2Validator : Abstra
 
         // ── OneElementPresentRule ── Identification[*] is present or UnderlyingInstrumentIdentification[*] is present
         // At least one of Identification or UnderlyingInstrumentIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => (((x?.Identification ?? []).All(i1 => i1 is not null)) && ((x?.Identification?.Any() ?? false))) || (((x?.UnderlyingInstrumentIdentification ?? []).All(i2 => i2 is not null)) && ((x?.UnderlyingInstrumentIdentification?.Any() ?? false))))
-            .WithName("OneElementPresentRule")
-            .WithMessage("TradeSecurityIdentificationQueryCriteria2: At least one of Identification or UnderlyingInstrumentIdentification must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "TradeSecurityIdentificationQueryCriteria2: At least one of Identification or UnderlyingInstrumentIdentification must be present. (OneElementPresentRule).", property, expected);
+            if (!((((x?.Identification ?? []).All(i1 => i1 is not null)) && ((x?.Identification?.Any() ?? false))) || (((x?.UnderlyingInstrumentIdentification ?? []).All(i2 => i2 is not null)) && ((x?.UnderlyingInstrumentIdentification?.Any() ?? false)))))
+                Fail("Identification[*]", "one of these must hold: Identification[*] is present or UnderlyingInstrumentIdentification[*] is present");
+        });
 
         AddHandWrittenRules();
     }

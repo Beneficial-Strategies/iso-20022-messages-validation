@@ -25,10 +25,16 @@ public partial class RemovalTypeAndReason1Validator : AbstractValidator<IRemoval
 
         // ── ExclusionPeriodPresence ── if RemovalType.Code equals Removal or RemovalType.Code equals Extension: ExclusionPeriod is present
         // Exclusion Period must be present if Removal Type is REMO or EXTN. If the Removal Type is TERM then Exclusion Period is optional.
-        RuleFor(x => x)
-            .Must(x => !(((x?.RemovalType as BeneficialStrategies.Iso20022.Choices.Removal1Choice.ICode)?.Value == FinancialInstrumentRemoval1Code.Removal) || ((x?.RemovalType as BeneficialStrategies.Iso20022.Choices.Removal1Choice.ICode)?.Value == FinancialInstrumentRemoval1Code.Extension)) || (x?.ExclusionPeriod is not null))
-            .WithName("ExclusionPeriodPresence")
-            .WithMessage("RemovalTypeAndReason1: Exclusion Period must be present if Removal Type is REMO or EXTN. If the Removal Type is TERM then Exclusion Period is optional. (ExclusionPeriodPresence).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ExclusionPeriodPresence", "RemovalTypeAndReason1: Exclusion Period must be present if Removal Type is REMO or EXTN. If the Removal Type is TERM then Exclusion Period is optional. (ExclusionPeriodPresence).", property, expected);
+            if (((x?.RemovalType as BeneficialStrategies.Iso20022.Choices.Removal1Choice.ICode)?.Value == FinancialInstrumentRemoval1Code.Removal) || ((x?.RemovalType as BeneficialStrategies.Iso20022.Choices.Removal1Choice.ICode)?.Value == FinancialInstrumentRemoval1Code.Extension))
+            {
+                if (!(x?.ExclusionPeriod is not null))
+                    Fail("ExclusionPeriod", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

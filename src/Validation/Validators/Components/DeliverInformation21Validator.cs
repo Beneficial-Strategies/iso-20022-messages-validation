@@ -38,17 +38,29 @@ public partial class DeliverInformation21Validator : AbstractValidator<IDeliverI
 
         // ── PhysicalTransferDetails1Rule ── if PhysicalTransfer equals Physical: PhysicalTransferDetails is present
         // If PhysicalTransfer is PHYS (Physical), then PhysicalTransferDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.PhysicalTransfer == PhysicalTransferType1Code.Physical) || (x?.PhysicalTransferDetails is not null))
-            .WithName("PhysicalTransferDetails1Rule")
-            .WithMessage("DeliverInformation21: If PhysicalTransfer is PHYS (Physical), then PhysicalTransferDetails must be present. (PhysicalTransferDetails1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PhysicalTransferDetails1Rule", "DeliverInformation21: If PhysicalTransfer is PHYS (Physical), then PhysicalTransferDetails must be present. (PhysicalTransferDetails1Rule).", property, expected);
+            if (x?.PhysicalTransfer == PhysicalTransferType1Code.Physical)
+            {
+                if (!(x?.PhysicalTransferDetails is not null))
+                    Fail("PhysicalTransferDetails", "must be present");
+            }
+        });
 
         // ── PhysicalTransferDetails2Rule ── if PhysicalTransfer equals Dematerialised: PhysicalTransferDetails is absent
         // If PhysicalTransfer is DEMT (Dematerialised), then PhysicalTransferDetails is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.PhysicalTransfer == PhysicalTransferType1Code.Dematerialised) || (!(x?.PhysicalTransferDetails is not null)))
-            .WithName("PhysicalTransferDetails2Rule")
-            .WithMessage("DeliverInformation21: If PhysicalTransfer is DEMT (Dematerialised), then PhysicalTransferDetails is not allowed. (PhysicalTransferDetails2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PhysicalTransferDetails2Rule", "DeliverInformation21: If PhysicalTransfer is DEMT (Dematerialised), then PhysicalTransferDetails is not allowed. (PhysicalTransferDetails2Rule).", property, expected);
+            if (x?.PhysicalTransfer == PhysicalTransferType1Code.Dematerialised)
+            {
+                if (!(!(x?.PhysicalTransferDetails is not null)))
+                    Fail("PhysicalTransferDetails", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

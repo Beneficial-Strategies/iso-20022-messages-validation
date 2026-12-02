@@ -24,14 +24,14 @@ public class CashAccount40ValidatorTests
     {
         var msg = IsoDataFactory.Make<ICashAccount40>();
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "IdentificationOrProxyPresenceRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "IdentificationOrProxyPresenceRule");
     }
 
     [Fact]
     public void IdentificationOnly_NoValidationError()
     {
         var result = _sut.Validate(ValidMessageWithIdentification());
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "IdentificationOrProxyPresenceRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "IdentificationOrProxyPresenceRule");
     }
 
     [Fact]
@@ -41,7 +41,7 @@ public class CashAccount40ValidatorTests
             .Set(x => x.Proxy).To(IsoDataFactory.Make<IProxyAccountIdentification1>(b2 => b2
                 .Set(x2 => x2.Identification).To("alias@example.com"))));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "IdentificationOrProxyPresenceRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "IdentificationOrProxyPresenceRule");
     }
 
     [Fact]
@@ -51,7 +51,7 @@ public class CashAccount40ValidatorTests
             .Set(x => x.Proxy).To(IsoDataFactory.Make<IProxyAccountIdentification1>(b2 => b2
                 .Set(x2 => x2.Identification).To("alias@example.com"))));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "IdentificationOrProxyPresenceRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "IdentificationOrProxyPresenceRule");
     }
 
     [Fact]

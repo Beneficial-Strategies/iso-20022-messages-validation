@@ -27,31 +27,55 @@ public partial class SettlementParties32Validator : AbstractValidator<ISettlemen
 
         // ── Party2PresenceRule ── if Party2 is present: Party1 is present
         // If Party2 is present, then Party1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party2 is not null) || (x?.Party1 is not null))
-            .WithName("Party2PresenceRule")
-            .WithMessage("SettlementParties32: If Party2 is present, then Party1 must be present. (Party2PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party2PresenceRule", "SettlementParties32: If Party2 is present, then Party1 must be present. (Party2PresenceRule).", property, expected);
+            if (x?.Party2 is not null)
+            {
+                if (!(x?.Party1 is not null))
+                    Fail("Party1", "must be present");
+            }
+        });
 
         // ── Party3PresenceRule ── if Party3 is present: Party2 is present
         // If Party3 is present, then Party2 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party3 is not null) || (x?.Party2 is not null))
-            .WithName("Party3PresenceRule")
-            .WithMessage("SettlementParties32: If Party3 is present, then Party2 must be present. (Party3PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party3PresenceRule", "SettlementParties32: If Party3 is present, then Party2 must be present. (Party3PresenceRule).", property, expected);
+            if (x?.Party3 is not null)
+            {
+                if (!(x?.Party2 is not null))
+                    Fail("Party2", "must be present");
+            }
+        });
 
         // ── Party4PresenceRule ── if Party4 is present: Party3 is present
         // If Party4 is present, then Party3 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party4 is not null) || (x?.Party3 is not null))
-            .WithName("Party4PresenceRule")
-            .WithMessage("SettlementParties32: If Party4 is present, then Party3 must be present. (Party4PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party4PresenceRule", "SettlementParties32: If Party4 is present, then Party3 must be present. (Party4PresenceRule).", property, expected);
+            if (x?.Party4 is not null)
+            {
+                if (!(x?.Party3 is not null))
+                    Fail("Party3", "must be present");
+            }
+        });
 
         // ── Party5PresenceRule ── if Party5 is present: Party4 is present
         // If Party5 is present, then Party4 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party5 is not null) || (x?.Party4 is not null))
-            .WithName("Party5PresenceRule")
-            .WithMessage("SettlementParties32: If Party5 is present, then Party4 must be present. (Party5PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party5PresenceRule", "SettlementParties32: If Party5 is present, then Party4 must be present. (Party5PresenceRule).", property, expected);
+            if (x?.Party5 is not null)
+            {
+                if (!(x?.Party4 is not null))
+                    Fail("Party4", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

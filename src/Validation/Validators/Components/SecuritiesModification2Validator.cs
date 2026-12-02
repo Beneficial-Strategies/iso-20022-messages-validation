@@ -28,26 +28,107 @@ public partial class SecuritiesModification2Validator : AbstractValidator<ISecur
         // ── SafekeepingAccountRule ── if SafekeepingAccount is absent: Modification is present and Modification[*].SafekeepingAccount is present; and if SafekeepingAccount is present: Modification[*].SafekeepingAccount is absent
         // SafekeepingAccount must be present or Modification(*)/SafekeepingAccount must be present, but not both.
         // (the rule is read from the prose (translations/SafekeepingAccountRule.c8c13c31.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.SafekeepingAccount is not null)) || (((x?.Modification?.Any() ?? false)) && (((x?.Modification ?? []).All(i1 => i1?.SafekeepingAccount is not null)) && ((x?.Modification ?? []).Any(i2 => i2?.SafekeepingAccount is not null))))) && (!(x?.SafekeepingAccount is not null) || ((x?.Modification ?? []).All(i3 => !(i3?.SafekeepingAccount is not null)))))
-            .WithName("SafekeepingAccountRule")
-            .WithMessage("SecuritiesModification2: SafekeepingAccount must be present or Modification(*)/SafekeepingAccount must be present, but not both. (SafekeepingAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountRule", "SecuritiesModification2: SafekeepingAccount must be present or Modification(*)/SafekeepingAccount must be present, but not both. (SafekeepingAccountRule).", property, expected);
+            if (!(x?.SafekeepingAccount is not null))
+            {
+                if (!((x?.Modification?.Any() ?? false)))
+                    Fail("Modification", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Modification ?? [])
+                {
+                    found1++;
+                    if (!(i1?.SafekeepingAccount is not null))
+                        Fail("Modification[" + r2 + "].SafekeepingAccount", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Modification", "must have at least one occurrence with SafekeepingAccount");
+            }
+            if (x?.SafekeepingAccount is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Modification ?? [])
+                {
+                    if (!(!(i2?.SafekeepingAccount is not null)))
+                        Fail("Modification[" + r4 + "].SafekeepingAccount", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // ── AccountOwnerRule ── if AccountOwner is absent: Modification is present and Modification[*].AccountOwner is present; and if AccountOwner is present: Modification[*].AccountOwner is absent
         // AccountOwner must be present or Modification(*)/AccountOwner must be present, but not both.
         // (the rule is read from the prose (translations/AccountOwnerRule.918474fb.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.AccountOwner is not null)) || (((x?.Modification?.Any() ?? false)) && (((x?.Modification ?? []).All(i1 => i1?.AccountOwner is not null)) && ((x?.Modification ?? []).Any(i2 => i2?.AccountOwner is not null))))) && (!(x?.AccountOwner is not null) || ((x?.Modification ?? []).All(i3 => !(i3?.AccountOwner is not null)))))
-            .WithName("AccountOwnerRule")
-            .WithMessage("SecuritiesModification2: AccountOwner must be present or Modification(*)/AccountOwner must be present, but not both. (AccountOwnerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountOwnerRule", "SecuritiesModification2: AccountOwner must be present or Modification(*)/AccountOwner must be present, but not both. (AccountOwnerRule).", property, expected);
+            if (!(x?.AccountOwner is not null))
+            {
+                if (!((x?.Modification?.Any() ?? false)))
+                    Fail("Modification", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Modification ?? [])
+                {
+                    found1++;
+                    if (!(i1?.AccountOwner is not null))
+                        Fail("Modification[" + r2 + "].AccountOwner", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Modification", "must have at least one occurrence with AccountOwner");
+            }
+            if (x?.AccountOwner is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Modification ?? [])
+                {
+                    if (!(!(i2?.AccountOwner is not null)))
+                        Fail("Modification[" + r4 + "].AccountOwner", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // ── ProcessingStatusRule ── if ProcessingStatus is absent: Modification is present and Modification[*].ProcessingStatus is present; and if ProcessingStatus is present: Modification[*].ProcessingStatus is absent
         // ProcessingStatus must be present or Modification(*)/ProcessingStatus must be present, but not both.
         // (the rule is read from the prose (translations/ProcessingStatusRule.25fd941f.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.ProcessingStatus is not null)) || (((x?.Modification?.Any() ?? false)) && (((x?.Modification ?? []).All(i1 => i1?.ProcessingStatus is not null)) && ((x?.Modification ?? []).Any(i2 => i2?.ProcessingStatus is not null))))) && (!(x?.ProcessingStatus is not null) || ((x?.Modification ?? []).All(i3 => !(i3?.ProcessingStatus is not null)))))
-            .WithName("ProcessingStatusRule")
-            .WithMessage("SecuritiesModification2: ProcessingStatus must be present or Modification(*)/ProcessingStatus must be present, but not both. (ProcessingStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ProcessingStatusRule", "SecuritiesModification2: ProcessingStatus must be present or Modification(*)/ProcessingStatus must be present, but not both. (ProcessingStatusRule).", property, expected);
+            if (!(x?.ProcessingStatus is not null))
+            {
+                if (!((x?.Modification?.Any() ?? false)))
+                    Fail("Modification", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Modification ?? [])
+                {
+                    found1++;
+                    if (!(i1?.ProcessingStatus is not null))
+                        Fail("Modification[" + r2 + "].ProcessingStatus", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Modification", "must have at least one occurrence with ProcessingStatus");
+            }
+            if (x?.ProcessingStatus is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Modification ?? [])
+                {
+                    if (!(!(i2?.ProcessingStatus is not null)))
+                        Fail("Modification[" + r4 + "].ProcessingStatus", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

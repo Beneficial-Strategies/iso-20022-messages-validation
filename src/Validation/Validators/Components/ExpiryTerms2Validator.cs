@@ -22,38 +22,72 @@ public partial class ExpiryTerms2Validator : AbstractValidator<IExpiryTerms2>
 
         // ── DateTimeAndCondition5Rule ── if DateTime is absent and OpenEndedIndicator is absent: Condition is present
         // If DateTime and OpenEndedIndicator are not present, Condition must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.DateTime is not null)) && (!(x?.OpenEndedIndicator is not null))) || (x?.Condition is not null))
-            .WithName("DateTimeAndCondition5Rule")
-            .WithMessage("ExpiryTerms2: If DateTime and OpenEndedIndicator are not present, Condition must be present. (DateTimeAndCondition5Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DateTimeAndCondition5Rule", "ExpiryTerms2: If DateTime and OpenEndedIndicator are not present, Condition must be present. (DateTimeAndCondition5Rule).", property, expected);
+            if ((!(x?.DateTime is not null)) && (!(x?.OpenEndedIndicator is not null)))
+            {
+                if (!(x?.Condition is not null))
+                    Fail("Condition", "must be present");
+            }
+        });
 
         // ── DateTimeAndCondition6Rule ── if Condition is absent and OpenEndedIndicator is absent: DateTime is present
         // If Condition and OpenEndedIndicator are not present, DateTime must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.Condition is not null)) && (!(x?.OpenEndedIndicator is not null))) || (x?.DateTime is not null))
-            .WithName("DateTimeAndCondition6Rule")
-            .WithMessage("ExpiryTerms2: If Condition and OpenEndedIndicator are not present, DateTime must be present. (DateTimeAndCondition6Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DateTimeAndCondition6Rule", "ExpiryTerms2: If Condition and OpenEndedIndicator are not present, DateTime must be present. (DateTimeAndCondition6Rule).", property, expected);
+            if ((!(x?.Condition is not null)) && (!(x?.OpenEndedIndicator is not null)))
+            {
+                if (!(x?.DateTime is not null))
+                    Fail("DateTime", "must be present");
+            }
+        });
 
         // ── OpenEnded2Rule ── if OpenEndedIndicator equals true: DateTime is absent and AutoExtension is absent and Condition is absent
         // If OpenEndedIndicator is TRUE, then DateTime, AutoExtension, and Condition must not be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.OpenEndedIndicator, "true")) || ((!(x?.DateTime is not null)) && (!(x?.AutoExtension is not null)) && (!(x?.Condition is not null))))
-            .WithName("OpenEnded2Rule")
-            .WithMessage("ExpiryTerms2: If OpenEndedIndicator is TRUE, then DateTime, AutoExtension, and Condition must not be present. (OpenEnded2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OpenEnded2Rule", "ExpiryTerms2: If OpenEndedIndicator is TRUE, then DateTime, AutoExtension, and Condition must not be present. (OpenEnded2Rule).", property, expected);
+            if (RuleOps.IsText(x?.OpenEndedIndicator, "true"))
+            {
+                if (!(!(x?.DateTime is not null)))
+                    Fail("DateTime", "must not be present");
+                if (!(!(x?.AutoExtension is not null)))
+                    Fail("AutoExtension", "must not be present");
+                if (!(!(x?.Condition is not null)))
+                    Fail("Condition", "must not be present");
+            }
+        });
 
         // ── DateTimeAndCondition7Rule ── if DateTime is absent and OpenEndedIndicator equals false: Condition is present
         // If DateTime is not present and OpenEndedIndicator is FALSE, Condition must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.DateTime is not null)) && (RuleOps.IsText(x?.OpenEndedIndicator, "false"))) || (x?.Condition is not null))
-            .WithName("DateTimeAndCondition7Rule")
-            .WithMessage("ExpiryTerms2: If DateTime is not present and OpenEndedIndicator is FALSE, Condition must be present. (DateTimeAndCondition7Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DateTimeAndCondition7Rule", "ExpiryTerms2: If DateTime is not present and OpenEndedIndicator is FALSE, Condition must be present. (DateTimeAndCondition7Rule).", property, expected);
+            if ((!(x?.DateTime is not null)) && (RuleOps.IsText(x?.OpenEndedIndicator, "false")))
+            {
+                if (!(x?.Condition is not null))
+                    Fail("Condition", "must be present");
+            }
+        });
 
         // ── DateTimeAndCondition8Rule ── if Condition is absent and OpenEndedIndicator equals false: DateTime is present
         // If Condition is not present and OpenEndedIndicator is FALSE, DateTime must be present.
-        RuleFor(x => x)
-            .Must(x => !((!(x?.Condition is not null)) && (RuleOps.IsText(x?.OpenEndedIndicator, "false"))) || (x?.DateTime is not null))
-            .WithName("DateTimeAndCondition8Rule")
-            .WithMessage("ExpiryTerms2: If Condition is not present and OpenEndedIndicator is FALSE, DateTime must be present. (DateTimeAndCondition8Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DateTimeAndCondition8Rule", "ExpiryTerms2: If Condition is not present and OpenEndedIndicator is FALSE, DateTime must be present. (DateTimeAndCondition8Rule).", property, expected);
+            if ((!(x?.Condition is not null)) && (RuleOps.IsText(x?.OpenEndedIndicator, "false")))
+            {
+                if (!(x?.DateTime is not null))
+                    Fail("DateTime", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

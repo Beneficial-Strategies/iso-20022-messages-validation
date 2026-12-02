@@ -34,26 +34,49 @@ public partial class DeliverInformation6Validator : AbstractValidator<IDeliverIn
         // ── PhysicalTransferDetailsRule ── if PhysicalTransfer equals PHYS: PhysicalTransferDetails is present; and if PhysicalTransfer equals DEMT: PhysicalTransferDetails is absent
         // If PhysicalTransfer is "PHYS", then PhysicalTransferDetails must be present. If PhysicalTransfer is "DEMT", then PhysicalTransferDetails is not allowed.
         // (the rule is read from the prose (translations/PhysicalTransferDetailsRule.54f1b3fc.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.PhysicalTransfer == PhysicalTransferType1Code.Physical) || (x?.PhysicalTransferDetails is not null)) && (!(x?.PhysicalTransfer == PhysicalTransferType1Code.Dematerialised) || (!(x?.PhysicalTransferDetails is not null))))
-            .WithName("PhysicalTransferDetailsRule")
-            .WithMessage("DeliverInformation6: If PhysicalTransfer is \"PHYS\", then PhysicalTransferDetails must be present. If PhysicalTransfer is \"DEMT\", then PhysicalTransferDetails is not allowed. (PhysicalTransferDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PhysicalTransferDetailsRule", "DeliverInformation6: If PhysicalTransfer is \"PHYS\", then PhysicalTransferDetails must be present. If PhysicalTransfer is \"DEMT\", then PhysicalTransferDetails is not allowed. (PhysicalTransferDetailsRule).", property, expected);
+            if (x?.PhysicalTransfer == PhysicalTransferType1Code.Physical)
+            {
+                if (!(x?.PhysicalTransferDetails is not null))
+                    Fail("PhysicalTransferDetails", "must be present");
+            }
+            if (x?.PhysicalTransfer == PhysicalTransferType1Code.Dematerialised)
+            {
+                if (!(!(x?.PhysicalTransferDetails is not null)))
+                    Fail("PhysicalTransferDetails", "must not be present");
+            }
+        });
 
         // ── DeliverersCustodianDetailsRule ── if PhysicalTransferDetails is present: SettlementPartiesDetails.DeliverersCustodianDetails is absent
         // If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersCustodianDetails is not allowed.
         // (the rule is read from the prose (translations/DeliverersCustodianDetailsRule.f268bc1b.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.PhysicalTransferDetails is not null) || (!(x?.SettlementPartiesDetails?.DeliverersCustodianDetails is not null)))
-            .WithName("DeliverersCustodianDetailsRule")
-            .WithMessage("DeliverInformation6: If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersCustodianDetails is not allowed. (DeliverersCustodianDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliverersCustodianDetailsRule", "DeliverInformation6: If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersCustodianDetails is not allowed. (DeliverersCustodianDetailsRule).", property, expected);
+            if (x?.PhysicalTransferDetails is not null)
+            {
+                if (!(!(x?.SettlementPartiesDetails?.DeliverersCustodianDetails is not null)))
+                    Fail("SettlementPartiesDetails.DeliverersCustodianDetails", "must not be present");
+            }
+        });
 
         // ── DeliverersIntermediaryDetailsRule ── if PhysicalTransferDetails is present: SettlementPartiesDetails.DeliverersIntermediaryDetails is absent
         // If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersIntermediaryDetails is not allowed.
         // (the rule is read from the prose (translations/DeliverersIntermediaryDetailsRule.4a51c812.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.PhysicalTransferDetails is not null) || (!(x?.SettlementPartiesDetails?.DeliverersIntermediaryDetails is not null)))
-            .WithName("DeliverersIntermediaryDetailsRule")
-            .WithMessage("DeliverInformation6: If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersIntermediaryDetails is not allowed. (DeliverersIntermediaryDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliverersIntermediaryDetailsRule", "DeliverInformation6: If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersIntermediaryDetails is not allowed. (DeliverersIntermediaryDetailsRule).", property, expected);
+            if (x?.PhysicalTransferDetails is not null)
+            {
+                if (!(!(x?.SettlementPartiesDetails?.DeliverersIntermediaryDetails is not null)))
+                    Fail("SettlementPartiesDetails.DeliverersIntermediaryDetails", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

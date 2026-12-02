@@ -66,24 +66,46 @@ public partial class SecuritiesSettlementTransactionAllegementNotificationV03Val
 
         // ── SettlementAmountRule ── if SettlementTypeAndAdditionalParameters.Payment equals AgainstPaymentSettlement: SettlementAmount is present
         // If the instruction is against payment, then SettlementAmount must be present. .
-        RuleFor(x => x)
-            .Must(x => !(x?.SettlementTypeAndAdditionalParameters?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement) || (x?.SettlementAmount is not null))
-            .WithName("SettlementAmountRule")
-            .WithMessage("SecuritiesSettlementTransactionAllegementNotificationV03: If the instruction is against payment, then SettlementAmount must be present. . (SettlementAmountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SettlementAmountRule", "SecuritiesSettlementTransactionAllegementNotificationV03: If the instruction is against payment, then SettlementAmount must be present. . (SettlementAmountRule).", property, expected);
+            if (x?.SettlementTypeAndAdditionalParameters?.Payment == DeliveryReceiptType2Code.AgainstPaymentSettlement)
+            {
+                if (!(x?.SettlementAmount is not null))
+                    Fail("SettlementAmount", "must be present");
+            }
+        });
 
         // ── ReceivingParty1Rule ── if SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Delivery: ReceivingSettlementParties is present and ReceivingSettlementParties.Party1 is present
         // If the instruction is a delivery, then ReceivingParty 1 must be present. .
-        RuleFor(x => x)
-            .Must(x => !(x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery) || ((x?.ReceivingSettlementParties is not null) && (x?.ReceivingSettlementParties?.Party1 is not null)))
-            .WithName("ReceivingParty1Rule")
-            .WithMessage("SecuritiesSettlementTransactionAllegementNotificationV03: If the instruction is a delivery, then ReceivingParty 1 must be present. . (ReceivingParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReceivingParty1Rule", "SecuritiesSettlementTransactionAllegementNotificationV03: If the instruction is a delivery, then ReceivingParty 1 must be present. . (ReceivingParty1Rule).", property, expected);
+            if (x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Delivery)
+            {
+                if (!(x?.ReceivingSettlementParties is not null))
+                    Fail("ReceivingSettlementParties", "must be present");
+                if (!(x?.ReceivingSettlementParties?.Party1 is not null))
+                    Fail("ReceivingSettlementParties.Party1", "must be present");
+            }
+        });
 
         // ── DeliveringParty1Rule ── if SettlementTypeAndAdditionalParameters.SecuritiesMovementType equals Receive: DeliveringSettlementParties is present and DeliveringSettlementParties.Party1 is present
         // If the instruction is a receive, then DeliveringParty1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Receive) || ((x?.DeliveringSettlementParties is not null) && (x?.DeliveringSettlementParties?.Party1 is not null)))
-            .WithName("DeliveringParty1Rule")
-            .WithMessage("SecuritiesSettlementTransactionAllegementNotificationV03: If the instruction is a receive, then DeliveringParty1 must be present. (DeliveringParty1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliveringParty1Rule", "SecuritiesSettlementTransactionAllegementNotificationV03: If the instruction is a receive, then DeliveringParty1 must be present. (DeliveringParty1Rule).", property, expected);
+            if (x?.SettlementTypeAndAdditionalParameters?.SecuritiesMovementType == ReceiveDelivery1Code.Receive)
+            {
+                if (!(x?.DeliveringSettlementParties is not null))
+                    Fail("DeliveringSettlementParties", "must be present");
+                if (!(x?.DeliveringSettlementParties?.Party1 is not null))
+                    Fail("DeliveringSettlementParties.Party1", "must be present");
+            }
+        });
 
         // CoexistenceAmountRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
@@ -95,7 +117,7 @@ public partial class SecuritiesSettlementTransactionAllegementNotificationV03Val
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesSettlementTransactionAllegementNotificationV03: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceCharacterSetXRule" });
+                ctx.Report("CoexistenceCharacterSetXRule", "SecuritiesSettlementTransactionAllegementNotificationV03: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule).", finding.Property, finding.Detail);
         });
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
@@ -105,7 +127,7 @@ public partial class SecuritiesSettlementTransactionAllegementNotificationV03Val
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesSettlementTransactionAllegementNotificationV03: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "SecuritiesSettlementTransactionAllegementNotificationV03: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, not a rule to check:

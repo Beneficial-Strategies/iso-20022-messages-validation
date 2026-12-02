@@ -21,10 +21,21 @@ public partial class MandateRelatedInformation1Validator : AbstractValidator<IMa
         // ── AmendmentIndicatorRule ── if AmendmentIndicator equals true: AmendmentInformationDetails is present; and if AmendmentIndicator equals false: AmendmentInformationDetails is absent
         // If AmendmentIndicator is true, then AmendementInformationDetails must be present, with amended mandate information. If AmendmentIndicator is false, then AmendmentInformationDetails is not allowed.
         // (the rule is read from the prose (translations/AmendmentIndicatorRule.4e1b503e.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.AmendmentIndicator, "true")) || (x?.AmendmentInformationDetails is not null)) && (!(RuleOps.IsText(x?.AmendmentIndicator, "false")) || (!(x?.AmendmentInformationDetails is not null))))
-            .WithName("AmendmentIndicatorRule")
-            .WithMessage("MandateRelatedInformation1: If AmendmentIndicator is true, then AmendementInformationDetails must be present, with amended mandate information. If AmendmentIndicator is false, then AmendmentInformationDetails is not allowed. (AmendmentIndicatorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AmendmentIndicatorRule", "MandateRelatedInformation1: If AmendmentIndicator is true, then AmendementInformationDetails must be present, with amended mandate information. If AmendmentIndicator is false, then AmendmentInformationDetails is not allowed. (AmendmentIndicatorRule).", property, expected);
+            if (RuleOps.IsText(x?.AmendmentIndicator, "true"))
+            {
+                if (!(x?.AmendmentInformationDetails is not null))
+                    Fail("AmendmentInformationDetails", "must be present");
+            }
+            if (RuleOps.IsText(x?.AmendmentIndicator, "false"))
+            {
+                if (!(!(x?.AmendmentInformationDetails is not null)))
+                    Fail("AmendmentInformationDetails", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -24,10 +24,21 @@ public partial class MarketIdentification90Validator : AbstractValidator<IMarket
         // ── MarketTypeAndIdentificationRule ── if Type.Code equals OTCO and Identification is present: Identification.Description is present; and if Type.Code equals EXCH and Identification is present: Identification.MarketIdentifierCode is present
         // If Type/Code is OverTheCounter (OTCO) and if Identification is present, then Identification/Description must specify a system. If Type/Code is Exchange (EXCH) and if Identification is present, then Identification/MarketIdentifierCode must be present.
         // (the rule is read from the prose (translations/MarketTypeAndIdentificationRule.f3ad9d06.json))
-        RuleFor(x => x)
-            .Must(x => (!(((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType16Choice.ICode)?.Value == MarketType2Code.OverTheCounter) && (x?.Identification is not null)) || ((x?.Identification as BeneficialStrategies.Iso20022.Choices.MarketIdentification2Choice.IDescription) is not null)) && (!(((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType16Choice.ICode)?.Value == MarketType2Code.StockExchange) && (x?.Identification is not null)) || ((x?.Identification as BeneficialStrategies.Iso20022.Choices.MarketIdentification2Choice.IMarketIdentifierCode) is not null)))
-            .WithName("MarketTypeAndIdentificationRule")
-            .WithMessage("MarketIdentification90: If Type/Code is OverTheCounter (OTCO) and if Identification is present, then Identification/Description must specify a system. If Type/Code is Exchange (EXCH) and if Identification is present, then Identification/MarketIdentifierCode must be present. (MarketTypeAndIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MarketTypeAndIdentificationRule", "MarketIdentification90: If Type/Code is OverTheCounter (OTCO) and if Identification is present, then Identification/Description must specify a system. If Type/Code is Exchange (EXCH) and if Identification is present, then Identification/MarketIdentifierCode must be present. (MarketTypeAndIdentificationRule).", property, expected);
+            if (((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType16Choice.ICode)?.Value == MarketType2Code.OverTheCounter) && (x?.Identification is not null))
+            {
+                if (!((x?.Identification as BeneficialStrategies.Iso20022.Choices.MarketIdentification2Choice.IDescription) is not null))
+                    Fail("Identification.Description", "must be present");
+            }
+            if (((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType16Choice.ICode)?.Value == MarketType2Code.StockExchange) && (x?.Identification is not null))
+            {
+                if (!((x?.Identification as BeneficialStrategies.Iso20022.Choices.MarketIdentification2Choice.IMarketIdentifierCode) is not null))
+                    Fail("Identification.MarketIdentifierCode", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

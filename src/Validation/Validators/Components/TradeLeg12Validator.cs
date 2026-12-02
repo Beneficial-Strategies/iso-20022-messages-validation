@@ -59,17 +59,23 @@ public partial class TradeLeg12Validator : AbstractValidator<ITradeLeg12>
 
         // ── DepositoryOrPlaceOfListingPresenceRule ── PlaceOfListing is present or SettlementDetails.Depository is present
         // Depository or PlaceOfListing must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.PlaceOfListing is not null) || (x?.SettlementDetails?.Depository is not null))
-            .WithName("DepositoryOrPlaceOfListingPresenceRule")
-            .WithMessage("TradeLeg12: Depository or PlaceOfListing must be present. (DepositoryOrPlaceOfListingPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DepositoryOrPlaceOfListingPresenceRule", "TradeLeg12: Depository or PlaceOfListing must be present. (DepositoryOrPlaceOfListingPresenceRule).", property, expected);
+            if (!((x?.PlaceOfListing is not null) || (x?.SettlementDetails?.Depository is not null)))
+                Fail("PlaceOfListing", "one of these must hold: PlaceOfListing is present or SettlementDetails.Depository is present");
+        });
 
         // ── TradeIdentificationPresenceRule ── TradeIdentification is present or TradeExecutionIdentification is present or UniqueTransactionIdentifier is present
         // TradeIdentification Or TradeExecutionIdentification Or UniqueTransactionIdentifier Must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.TradeIdentification is not null) || (x?.TradeExecutionIdentification is not null) || (x?.UniqueTransactionIdentifier is not null))
-            .WithName("TradeIdentificationPresenceRule")
-            .WithMessage("TradeLeg12: TradeIdentification Or TradeExecutionIdentification Or UniqueTransactionIdentifier Must be present. (TradeIdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TradeIdentificationPresenceRule", "TradeLeg12: TradeIdentification Or TradeExecutionIdentification Or UniqueTransactionIdentifier Must be present. (TradeIdentificationPresenceRule).", property, expected);
+            if (!((x?.TradeIdentification is not null) || (x?.TradeExecutionIdentification is not null) || (x?.UniqueTransactionIdentifier is not null)))
+                Fail("TradeIdentification", "one of these must hold: TradeIdentification is present or TradeExecutionIdentification is present or UniqueTransactionIdentifier is present");
+        });
 
         AddHandWrittenRules();
     }

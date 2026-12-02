@@ -20,10 +20,13 @@ public partial class PostedMarginOrCollateral4Validator : AbstractValidator<IPos
 
         // ── OneElementPresentRule ── InitialMarginPosted is present or VariationMarginPosted is present or ExcessCollateralPosted is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.InitialMarginPosted is not null) || (x?.VariationMarginPosted is not null) || (x?.ExcessCollateralPosted is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("PostedMarginOrCollateral4: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "PostedMarginOrCollateral4: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.InitialMarginPosted is not null) || (x?.VariationMarginPosted is not null) || (x?.ExcessCollateralPosted is not null)))
+                Fail("InitialMarginPosted", "one of these must hold: InitialMarginPosted is present or VariationMarginPosted is present or ExcessCollateralPosted is present");
+        });
 
         AddHandWrittenRules();
     }

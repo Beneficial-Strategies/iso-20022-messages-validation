@@ -20,10 +20,16 @@ public partial class CashCollateralResponse1Validator : AbstractValidator<ICashC
 
         // ── ProposalRejectionRule ── if ResponseType equals Rejected: RejectionReason is present
         // If Status is rejected then RejectionReason or RejectionInformation must be present or both.
-        RuleFor(x => x)
-            .Must(x => !(x?.ResponseType == Status4Code.Rejected) || (x?.RejectionReason is not null))
-            .WithName("ProposalRejectionRule")
-            .WithMessage("CashCollateralResponse1: If Status is rejected then RejectionReason or RejectionInformation must be present or both. (ProposalRejectionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ProposalRejectionRule", "CashCollateralResponse1: If Status is rejected then RejectionReason or RejectionInformation must be present or both. (ProposalRejectionRule).", property, expected);
+            if (x?.ResponseType == Status4Code.Rejected)
+            {
+                if (!(x?.RejectionReason is not null))
+                    Fail("RejectionReason", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

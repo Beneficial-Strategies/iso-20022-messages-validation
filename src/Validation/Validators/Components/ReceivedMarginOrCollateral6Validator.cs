@@ -22,10 +22,13 @@ public partial class ReceivedMarginOrCollateral6Validator : AbstractValidator<IR
 
         // ── OneElementPresentRule ── InitialMarginReceivedPreHaircut is present or InitialMarginReceivedPostHaircut is present or VariationMarginReceivedPreHaircut is present or VariationMarginReceivedPostHaircut is present or ExcessCollateralReceived is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.InitialMarginReceivedPreHaircut is not null) || (x?.InitialMarginReceivedPostHaircut is not null) || (x?.VariationMarginReceivedPreHaircut is not null) || (x?.VariationMarginReceivedPostHaircut is not null) || (x?.ExcessCollateralReceived is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("ReceivedMarginOrCollateral6: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "ReceivedMarginOrCollateral6: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.InitialMarginReceivedPreHaircut is not null) || (x?.InitialMarginReceivedPostHaircut is not null) || (x?.VariationMarginReceivedPreHaircut is not null) || (x?.VariationMarginReceivedPostHaircut is not null) || (x?.ExcessCollateralReceived is not null)))
+                Fail("InitialMarginReceivedPreHaircut", "one of these must hold: InitialMarginReceivedPreHaircut is present or InitialMarginReceivedPostHaircut is present or VariationMarginReceivedPreHaircut is present or VariationMarginReceivedPostHaircut is present or ExcessCollateralReceived is present");
+        });
 
         AddHandWrittenRules();
     }

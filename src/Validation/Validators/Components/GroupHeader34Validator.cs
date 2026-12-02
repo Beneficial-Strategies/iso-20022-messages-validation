@@ -33,10 +33,16 @@ public partial class GroupHeader34Validator : AbstractValidator<IGroupHeader34>
 
         // ── TotalInterbankSettlementAmountAndDateRule ── if TotalInterbankSettlementAmount is present: InterbankSettlementDate is present
         // If TotalInterbankSettlementAmount is present, then InterbankSettlementDate must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.TotalInterbankSettlementAmount is not null) || (x?.InterbankSettlementDate is not null))
-            .WithName("TotalInterbankSettlementAmountAndDateRule")
-            .WithMessage("GroupHeader34: If TotalInterbankSettlementAmount is present, then InterbankSettlementDate must be present. (TotalInterbankSettlementAmountAndDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalInterbankSettlementAmountAndDateRule", "GroupHeader34: If TotalInterbankSettlementAmount is present, then InterbankSettlementDate must be present. (TotalInterbankSettlementAmountAndDateRule).", property, expected);
+            if (x?.TotalInterbankSettlementAmount is not null)
+            {
+                if (!(x?.InterbankSettlementDate is not null))
+                    Fail("InterbankSettlementDate", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

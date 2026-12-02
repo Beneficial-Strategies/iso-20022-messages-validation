@@ -28,17 +28,29 @@ public partial class CollateralDataStatusAdviceV01Validator : AbstractValidator<
 
         // ── StatusReasonPresenceRule ── if StatusReason is present: StatusReasonAndFinancialInstrument is absent
         // If Status Reason is present then Status Reason And Financial Instrument cannot be present
-        RuleFor(x => x)
-            .Must(x => !(x?.StatusReason is not null) || (!(x?.StatusReasonAndFinancialInstrument is not null)))
-            .WithName("StatusReasonPresenceRule")
-            .WithMessage("CollateralDataStatusAdviceV01: If Status Reason is present then Status Reason And Financial Instrument cannot be present (StatusReasonPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusReasonPresenceRule", "CollateralDataStatusAdviceV01: If Status Reason is present then Status Reason And Financial Instrument cannot be present (StatusReasonPresenceRule).", property, expected);
+            if (x?.StatusReason is not null)
+            {
+                if (!(!(x?.StatusReasonAndFinancialInstrument is not null)))
+                    Fail("StatusReasonAndFinancialInstrument", "must not be present");
+            }
+        });
 
         // ── StatusReasonAndFinancialInstrumentPresenceRule ── if StatusReasonAndFinancialInstrument is present: StatusReason is absent
         // If Status Reason And Financial Instrument is present then Status Reason cannot be present
-        RuleFor(x => x)
-            .Must(x => !(x?.StatusReasonAndFinancialInstrument is not null) || (!(x?.StatusReason is not null)))
-            .WithName("StatusReasonAndFinancialInstrumentPresenceRule")
-            .WithMessage("CollateralDataStatusAdviceV01: If Status Reason And Financial Instrument is present then Status Reason cannot be present (StatusReasonAndFinancialInstrumentPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusReasonAndFinancialInstrumentPresenceRule", "CollateralDataStatusAdviceV01: If Status Reason And Financial Instrument is present then Status Reason cannot be present (StatusReasonAndFinancialInstrumentPresenceRule).", property, expected);
+            if (x?.StatusReasonAndFinancialInstrument is not null)
+            {
+                if (!(!(x?.StatusReason is not null)))
+                    Fail("StatusReason", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -31,10 +31,13 @@ public partial class TradePartyQueryCriteria5Validator : AbstractValidator<ITrad
         // ── OneElementPresentRule ── ReportingCounterparty is present or OtherCounterparty is present or Beneficiary is present or SubmittingAgent is present or Broker is present or CCP is present
         // At least one of ReportingCounterparty,OtherCounterparty, Beneficiary, SubmittingAgent, Broker or CCP must be present.
         // (the rule is read from the prose (translations/OneElementPresentRule.8216ed1a.json))
-        RuleFor(x => x)
-            .Must(x => (x?.ReportingCounterparty is not null) || (x?.OtherCounterparty is not null) || (x?.Beneficiary is not null) || (x?.SubmittingAgent is not null) || (x?.Broker is not null) || (x?.CCP is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("TradePartyQueryCriteria5: At least one of ReportingCounterparty,OtherCounterparty, Beneficiary, SubmittingAgent, Broker or CCP must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "TradePartyQueryCriteria5: At least one of ReportingCounterparty,OtherCounterparty, Beneficiary, SubmittingAgent, Broker or CCP must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ReportingCounterparty is not null) || (x?.OtherCounterparty is not null) || (x?.Beneficiary is not null) || (x?.SubmittingAgent is not null) || (x?.Broker is not null) || (x?.CCP is not null)))
+                Fail("ReportingCounterparty", "one of these must hold: ReportingCounterparty is present or OtherCounterparty is present or Beneficiary is present or SubmittingAgent is present or Broker is present or CCP is present");
+        });
 
         AddHandWrittenRules();
     }

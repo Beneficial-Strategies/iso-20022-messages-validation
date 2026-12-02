@@ -57,10 +57,16 @@ public partial class AccountDetailsConfirmationV02Validator : AbstractValidator<
         // ── InvestmentAccountRule ── if ConfirmationDetails.ConfirmationType equals ACCO: InvestmentAccount is present
         // If ConfirmationDetails/ConfirmationType is ACCO, then InvestmentAccount must be present.
         // (the rule is read from the prose (translations/InvestmentAccountRule.c6bfc56e.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ConfirmationDetails?.ConfirmationType == AccountManagementType2Code.AccountOpening) || (x?.InvestmentAccount is not null))
-            .WithName("InvestmentAccountRule")
-            .WithMessage("AccountDetailsConfirmationV02: If ConfirmationDetails/ConfirmationType is ACCO, then InvestmentAccount must be present. (InvestmentAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InvestmentAccountRule", "AccountDetailsConfirmationV02: If ConfirmationDetails/ConfirmationType is ACCO, then InvestmentAccount must be present. (InvestmentAccountRule).", property, expected);
+            if (x?.ConfirmationDetails?.ConfirmationType == AccountManagementType2Code.AccountOpening)
+            {
+                if (!(x?.InvestmentAccount is not null))
+                    Fail("InvestmentAccount", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

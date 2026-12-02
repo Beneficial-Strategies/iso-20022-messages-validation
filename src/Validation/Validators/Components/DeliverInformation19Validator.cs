@@ -39,18 +39,35 @@ public partial class DeliverInformation19Validator : AbstractValidator<IDeliverI
         // ── PhysicalTransferDetailsRule ── if PhysicalTransfer equals PHYS: PhysicalTransferDetails is present; and if PhysicalTransfer equals DEMT: PhysicalTransferDetails is absent
         // If PhysicalTransfer is PHYS (Physical), then PhysicalTransferDetails must be present. If PhysicalTransfer is DEMT (Dematerialised), then PhysicalTransferDetails is not allowed.
         // (the rule is read from the prose (translations/PhysicalTransferDetailsRule.b9072b57.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.PhysicalTransfer == PhysicalTransferType1Code.Physical) || (x?.PhysicalTransferDetails is not null)) && (!(x?.PhysicalTransfer == PhysicalTransferType1Code.Dematerialised) || (!(x?.PhysicalTransferDetails is not null))))
-            .WithName("PhysicalTransferDetailsRule")
-            .WithMessage("DeliverInformation19: If PhysicalTransfer is PHYS (Physical), then PhysicalTransferDetails must be present. If PhysicalTransfer is DEMT (Dematerialised), then PhysicalTransferDetails is not allowed. (PhysicalTransferDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PhysicalTransferDetailsRule", "DeliverInformation19: If PhysicalTransfer is PHYS (Physical), then PhysicalTransferDetails must be present. If PhysicalTransfer is DEMT (Dematerialised), then PhysicalTransferDetails is not allowed. (PhysicalTransferDetailsRule).", property, expected);
+            if (x?.PhysicalTransfer == PhysicalTransferType1Code.Physical)
+            {
+                if (!(x?.PhysicalTransferDetails is not null))
+                    Fail("PhysicalTransferDetails", "must be present");
+            }
+            if (x?.PhysicalTransfer == PhysicalTransferType1Code.Dematerialised)
+            {
+                if (!(!(x?.PhysicalTransferDetails is not null)))
+                    Fail("PhysicalTransferDetails", "must not be present");
+            }
+        });
 
         // ── DeliverersCustodianDetailsRule ── if PhysicalTransferDetails is present: SettlementPartiesDetails.DeliverersCustodianDetails is absent
         // If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersCustodianDetails is not allowed.
         // (the rule is read from the prose (translations/DeliverersCustodianDetailsRule.f268bc1b.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.PhysicalTransferDetails is not null) || (!(x?.SettlementPartiesDetails?.DeliverersCustodianDetails is not null)))
-            .WithName("DeliverersCustodianDetailsRule")
-            .WithMessage("DeliverInformation19: If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersCustodianDetails is not allowed. (DeliverersCustodianDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliverersCustodianDetailsRule", "DeliverInformation19: If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersCustodianDetails is not allowed. (DeliverersCustodianDetailsRule).", property, expected);
+            if (x?.PhysicalTransferDetails is not null)
+            {
+                if (!(!(x?.SettlementPartiesDetails?.DeliverersCustodianDetails is not null)))
+                    Fail("SettlementPartiesDetails.DeliverersCustodianDetails", "must not be present");
+            }
+        });
 
         // DeliverersIntermediaryDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: on DeliverInformation16, DeliverInformation17, DeliverInformation18, DeliverInformation19 the text names an element or path that the type does not have (IDeliveringPartiesAndAccount13 has no member DeliverersIntermediaryDetails; IDeliveringPartiesAndAccount17 has no member DeliverersIntermediaryDetails): a defect of the specification for these types, whose meaning is not guessed
         //   If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersIntermediaryDetails is not allowed.

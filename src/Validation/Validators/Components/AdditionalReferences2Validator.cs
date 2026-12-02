@@ -19,10 +19,16 @@ public partial class AdditionalReferences2Validator : AbstractValidator<IAdditio
         // ── IssuerAndOrMessageNameRule ── if MessageName is absent: ReferenceIssuer is present
         // If MessageName is not present, then ReferenceIssuer is mandatory. If MessageName is present, then ReferenceIssuer is optional.
         // (the rule is read from the prose (translations/IssuerAndOrMessageNameRule.cb7db2c6.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.MessageName is not null)) || (x?.ReferenceIssuer is not null))
-            .WithName("IssuerAndOrMessageNameRule")
-            .WithMessage("AdditionalReferences2: If MessageName is not present, then ReferenceIssuer is mandatory. If MessageName is present, then ReferenceIssuer is optional. (IssuerAndOrMessageNameRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IssuerAndOrMessageNameRule", "AdditionalReferences2: If MessageName is not present, then ReferenceIssuer is mandatory. If MessageName is present, then ReferenceIssuer is optional. (IssuerAndOrMessageNameRule).", property, expected);
+            if (!(x?.MessageName is not null))
+            {
+                if (!(x?.ReferenceIssuer is not null))
+                    Fail("ReferenceIssuer", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

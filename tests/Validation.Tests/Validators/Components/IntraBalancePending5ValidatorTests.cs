@@ -57,7 +57,7 @@ public class IntraBalancePending5ValidatorTests
             .Set(x => x.Movement).To([IsoDataFactory.With(MinimalItem(), b2 => b2
                 .Set(x2 => x2.StatusAndReason).To(ValidStatusAndReason()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "StatusAndReasonRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "StatusAndReasonRule");
     }
 
     [Fact]
@@ -66,13 +66,13 @@ public class IntraBalancePending5ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.StatusAndReason).To(null));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "StatusAndReasonRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "StatusAndReasonRule");
     }
 
     [Fact]
     public void TopLevelStatusAndReasonOnly_DoesNotViolate_StatusAndReasonRule()
     {
         var result = _sut.Validate(ValidMessage());
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "StatusAndReasonRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "StatusAndReasonRule");
     }
 }

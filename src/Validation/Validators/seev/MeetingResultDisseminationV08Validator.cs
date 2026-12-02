@@ -42,10 +42,16 @@ public partial class MeetingResultDisseminationV08Validator : AbstractValidator<
 
         // ── PreviousMeetingResultsDisseminationIdentificationRule ── if MeetingResultsDisseminationType equals Replacement: PreviousMeetingResultsDisseminationIdentification is present
         // If MeetingResultsDisseminationType is REPL (Replacement), then PreviousMeetingResultsDisseminationIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.MeetingResultsDisseminationType == NotificationType2Code.Replacement) || (x?.PreviousMeetingResultsDisseminationIdentification is not null))
-            .WithName("PreviousMeetingResultsDisseminationIdentificationRule")
-            .WithMessage("MeetingResultDisseminationV08: If MeetingResultsDisseminationType is REPL (Replacement), then PreviousMeetingResultsDisseminationIdentification must be present. (PreviousMeetingResultsDisseminationIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PreviousMeetingResultsDisseminationIdentificationRule", "MeetingResultDisseminationV08: If MeetingResultsDisseminationType is REPL (Replacement), then PreviousMeetingResultsDisseminationIdentification must be present. (PreviousMeetingResultsDisseminationIdentificationRule).", property, expected);
+            if (x?.MeetingResultsDisseminationType == NotificationType2Code.Replacement)
+            {
+                if (!(x?.PreviousMeetingResultsDisseminationIdentification is not null))
+                    Fail("PreviousMeetingResultsDisseminationIdentification", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -36,74 +36,131 @@ public partial class PaymentCancellationRequestV01Validator : AbstractValidator<
         // ── InstructedAgentRule ── if GroupHeader.InstructedAgent is present: TransactionInformation[*].InstructedAgent is absent
         // If GroupHeader/InstructedAgent is present, then TransactionInformation/InstructedAgent is not allowed.
         // (the rule is read from the prose (translations/InstructedAgentRule.e54baac8.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InstructedAgent is not null) || ((x?.TransactionInformation ?? []).All(i1 => !(i1?.InstructedAgent is not null))))
-            .WithName("InstructedAgentRule")
-            .WithMessage("PaymentCancellationRequestV01: If GroupHeader/InstructedAgent is present, then TransactionInformation/InstructedAgent is not allowed. (InstructedAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedAgentRule", "PaymentCancellationRequestV01: If GroupHeader/InstructedAgent is present, then TransactionInformation/InstructedAgent is not allowed. (InstructedAgentRule).", property, expected);
+            if (x?.GroupHeader?.InstructedAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InstructedAgent is not null)))
+                        Fail("TransactionInformation[" + r2 + "].InstructedAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── InstructingAgentRule ── if GroupHeader.InstructingAgent is present: TransactionInformation[*].InstructingAgent is absent
         // If GroupHeader/InstructingAgent is present, then TransactionInformation/InstructingAgent is not allowed. .
         // (the rule is read from the prose (translations/InstructingAgentRule.a1f18bab.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InstructingAgent is not null) || ((x?.TransactionInformation ?? []).All(i1 => !(i1?.InstructingAgent is not null))))
-            .WithName("InstructingAgentRule")
-            .WithMessage("PaymentCancellationRequestV01: If GroupHeader/InstructingAgent is present, then TransactionInformation/InstructingAgent is not allowed. . (InstructingAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructingAgentRule", "PaymentCancellationRequestV01: If GroupHeader/InstructingAgent is present, then TransactionInformation/InstructingAgent is not allowed. . (InstructingAgentRule).", property, expected);
+            if (x?.GroupHeader?.InstructingAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InstructingAgent is not null)))
+                        Fail("TransactionInformation[" + r2 + "].InstructingAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── ForwardingAgentRule ── GroupHeader.ForwardingAgent is absent
         // GroupHeader/ForwardingAgent is not allowed. .
         // (the rule is read from the prose (translations/ForwardingAgentRule.de148216.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.ForwardingAgent is not null))
-            .WithName("ForwardingAgentRule")
-            .WithMessage("PaymentCancellationRequestV01: GroupHeader/ForwardingAgent is not allowed. . (ForwardingAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ForwardingAgentRule", "PaymentCancellationRequestV01: GroupHeader/ForwardingAgent is not allowed. . (ForwardingAgentRule).", property, expected);
+            if (!(!(x?.GroupHeader?.ForwardingAgent is not null)))
+                Fail("GroupHeader.ForwardingAgent", "must not be present");
+        });
 
         // ── InitiatingPartyRule ── GroupHeader.InitiatingParty is absent
         // GroupHeader/InitiatingParty is not allowed. .
         // (the rule is read from the prose (translations/InitiatingPartyRule.189cf93c.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InitiatingParty is not null))
-            .WithName("InitiatingPartyRule")
-            .WithMessage("PaymentCancellationRequestV01: GroupHeader/InitiatingParty is not allowed. . (InitiatingPartyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InitiatingPartyRule", "PaymentCancellationRequestV01: GroupHeader/InitiatingParty is not allowed. . (InitiatingPartyRule).", property, expected);
+            if (!(!(x?.GroupHeader?.InitiatingParty is not null)))
+                Fail("GroupHeader.InitiatingParty", "must not be present");
+        });
 
         // ── CreditorAgentRule ── GroupHeader.CreditorAgent is absent
         // GroupHeader/CreditorAgent is not allowed.
         // (the rule is read from the prose (translations/CreditorAgentRule.ec00596e.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.CreditorAgent is not null))
-            .WithName("CreditorAgentRule")
-            .WithMessage("PaymentCancellationRequestV01: GroupHeader/CreditorAgent is not allowed. (CreditorAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CreditorAgentRule", "PaymentCancellationRequestV01: GroupHeader/CreditorAgent is not allowed. (CreditorAgentRule).", property, expected);
+            if (!(!(x?.GroupHeader?.CreditorAgent is not null)))
+                Fail("GroupHeader.CreditorAgent", "must not be present");
+        });
 
         // ── DebtorAgentRule ── GroupHeader.DebtorAgent is absent
         // GroupHeader/DebtorAgent is not allowed. .
         // (the rule is read from the prose (translations/DebtorAgentRule.7dd0fc4d.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.DebtorAgent is not null))
-            .WithName("DebtorAgentRule")
-            .WithMessage("PaymentCancellationRequestV01: GroupHeader/DebtorAgent is not allowed. . (DebtorAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DebtorAgentRule", "PaymentCancellationRequestV01: GroupHeader/DebtorAgent is not allowed. . (DebtorAgentRule).", property, expected);
+            if (!(!(x?.GroupHeader?.DebtorAgent is not null)))
+                Fail("GroupHeader.DebtorAgent", "must not be present");
+        });
 
         // ── GroupCancellation1Rule ── if GroupHeader.GroupCancellation equals true: OriginalGroupInformation.CancellationReasonInformation.CancellationReason is present
         // If GroupHeader/GroupCancellation is true, then OriginalGroupInformation/CancellationReasonInformation/CancellationReason must present. .
         // (the rule is read from the prose (translations/GroupCancellation1Rule.4acda30b.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.GroupHeader?.GroupCancellation, "true")) || ((x?.OriginalGroupInformation?.CancellationReasonInformation ?? []).Any(i1 => i1?.CancellationReason is not null)))
-            .WithName("GroupCancellation1Rule")
-            .WithMessage("PaymentCancellationRequestV01: If GroupHeader/GroupCancellation is true, then OriginalGroupInformation/CancellationReasonInformation/CancellationReason must present. . (GroupCancellation1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupCancellation1Rule", "PaymentCancellationRequestV01: If GroupHeader/GroupCancellation is true, then OriginalGroupInformation/CancellationReasonInformation/CancellationReason must present. . (GroupCancellation1Rule).", property, expected);
+            if (RuleOps.IsText(x?.GroupHeader?.GroupCancellation, "true"))
+            {
+                if (!((x?.OriginalGroupInformation?.CancellationReasonInformation ?? []).Any(i1 => i1?.CancellationReason is not null)))
+                    Fail("OriginalGroupInformation.CancellationReasonInformation.CancellationReason", "must be present");
+            }
+        });
 
         // ── GroupCancellation2Rule ── if GroupHeader.GroupCancellation equals false: GroupHeader.NumberOfTransactions equals number of occurrences of TransactionInformation
         // If GroupHeader/GroupCancellation is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation.
         // (the rule is read from the prose (translations/GroupCancellation2Rule.ec6f9f20.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.GroupHeader?.GroupCancellation, "false")) || (RuleOps.Number(x?.GroupHeader?.NumberOfTransactions) == ((x?.TransactionInformation) ?? []).Count()))
-            .WithName("GroupCancellation2Rule")
-            .WithMessage("PaymentCancellationRequestV01: If GroupHeader/GroupCancellation is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation. (GroupCancellation2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupCancellation2Rule", "PaymentCancellationRequestV01: If GroupHeader/GroupCancellation is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation. (GroupCancellation2Rule).", property, expected);
+            if (RuleOps.IsText(x?.GroupHeader?.GroupCancellation, "false"))
+            {
+                if (!(RuleOps.Number(x?.GroupHeader?.NumberOfTransactions) == ((x?.TransactionInformation) ?? []).Count()))
+                    Fail("GroupHeader.NumberOfTransactions", "must equal the number of occurrences of TransactionInformation");
+            }
+        });
 
         // ── GroupCancellationAndTransactionInformationRule ── if GroupHeader.GroupCancellation equals true: TransactionInformation is absent; and if GroupHeader.GroupCancellation equals false: TransactionInformation is present
         // If GroupHeader/GroupCancellation is true, then TransactionInformation is not allowed. If GroupHeader/GroupCancellation is false, then at least one occurrence of TransactionInformation must be present.
         // (the rule is read from the prose (translations/GroupCancellationAndTransactionInformationRule.9dea4dc2.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.GroupHeader?.GroupCancellation, "true")) || ((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null)))) && (!(RuleOps.IsText(x?.GroupHeader?.GroupCancellation, "false")) || ((x?.TransactionInformation?.Any() ?? false))))
-            .WithName("GroupCancellationAndTransactionInformationRule")
-            .WithMessage("PaymentCancellationRequestV01: If GroupHeader/GroupCancellation is true, then TransactionInformation is not allowed. If GroupHeader/GroupCancellation is false, then at least one occurrence of TransactionInformation must be present. (GroupCancellationAndTransactionInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupCancellationAndTransactionInformationRule", "PaymentCancellationRequestV01: If GroupHeader/GroupCancellation is true, then TransactionInformation is not allowed. If GroupHeader/GroupCancellation is false, then at least one occurrence of TransactionInformation must be present. (GroupCancellationAndTransactionInformationRule).", property, expected);
+            if (RuleOps.IsText(x?.GroupHeader?.GroupCancellation, "true"))
+            {
+                if (!((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
+                    Fail("TransactionInformation", "must not be present");
+            }
+            if (RuleOps.IsText(x?.GroupHeader?.GroupCancellation, "false"))
+            {
+                if (!((x?.TransactionInformation?.Any() ?? false)))
+                    Fail("TransactionInformation", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

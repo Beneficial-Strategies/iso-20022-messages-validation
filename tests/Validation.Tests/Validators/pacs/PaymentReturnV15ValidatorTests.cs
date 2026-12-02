@@ -39,7 +39,7 @@ public class PaymentReturnV15ValidatorTests
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
             .Set(x2 => x2.GroupReturn).To(true))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupReturnAndTransactionInformationNotPresentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupReturnAndTransactionInformationNotPresentRule");
     }
 
     [Fact]
@@ -50,7 +50,7 @@ public class PaymentReturnV15ValidatorTests
             .Set(x2 => x2.GroupReturn).To(false)))
             .Set(x => x.TransactionInformation).To([]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupReturnAndTransactionInformationPresentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupReturnAndTransactionInformationPresentRule");
     }
 
     // ── GroupReturnAndReturnReasonRule ────────────────────────────────────────────
@@ -84,7 +84,7 @@ public class PaymentReturnV15ValidatorTests
                             .Set(x4 => x4.Value).To("NARR")))),
                 ]))));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "GroupReturnAndReturnReasonRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "GroupReturnAndReturnReasonRule");
     }
 
     // ── InstructedAgentRule / InstructingAgentRule ────────────────────────────────
@@ -101,7 +101,7 @@ public class PaymentReturnV15ValidatorTests
             .Set(x => x.TransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
                 .Set(x2 => x2.InstructedAgent).To(agent))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "InstructedAgentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "InstructedAgentRule");
     }
 
     [Fact]
@@ -116,7 +116,7 @@ public class PaymentReturnV15ValidatorTests
             .Set(x => x.TransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
                 .Set(x2 => x2.InstructingAgent).To(agent))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "InstructingAgentRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "InstructingAgentRule");
     }
 
     // ── GroupHeaderInterbankSettlementDateRule / TransactionInterbankSettlementDateRule ──
@@ -128,7 +128,7 @@ public class PaymentReturnV15ValidatorTests
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
                 .Set(x2 => x2.InterbankSettlementDate).To(new DateOnly(2026, 1, 1)))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupHeaderInterbankSettlementDateRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupHeaderInterbankSettlementDateRule");
     }
 
     [Fact]
@@ -138,7 +138,7 @@ public class PaymentReturnV15ValidatorTests
             .Set(x => x.TransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
             .Set(x2 => x2.InterbankSettlementDate).To(null))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TransactionInterbankSettlementDateRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TransactionInterbankSettlementDateRule");
     }
 
     // ── GroupReturnAndNumberOfTransactionsRule ───────────────────────────────────
@@ -151,7 +151,7 @@ public class PaymentReturnV15ValidatorTests
                 .Set(x2 => x2.GroupReturn).To(false)
                 .Set(x2 => x2.NumberOfTransactions).To("2"))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupReturnAndNumberOfTransactionsRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupReturnAndNumberOfTransactionsRule");
     }
 
     [Fact]
@@ -173,7 +173,7 @@ public class PaymentReturnV15ValidatorTests
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
                 .Set(x2 => x2.TotalReturnedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "USD", Amount = 100m }))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalReturnedInterbankSettlementAmountRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TotalReturnedInterbankSettlementAmountRule");
     }
 
     [Fact]
@@ -183,7 +183,7 @@ public class PaymentReturnV15ValidatorTests
             .Set(x => x.GroupHeader).To(IsoDataFactory.With(ValidGroupHeader(), b2 => b2
                 .Set(x2 => x2.TotalReturnedInterbankSettlementAmount).To(new ActiveCurrencyAndAmount { Currency = "EUR", Amount = 999m }))));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "TotalReturnedInterbankSettlementAmountAndSumRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "TotalReturnedInterbankSettlementAmountAndSumRule");
     }
 
     [Fact]
@@ -214,7 +214,7 @@ public class PaymentReturnV15ValidatorTests
                         .Set(x3 => x3.OriginalMessageNameIdentification).To("pacs.008.001.14")))),
             ]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "OriginalGroupInformationRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "OriginalGroupInformationRule");
     }
 
     // ── PaymentTypeInformationRule ────────────────────────────────────────────────
@@ -228,7 +228,7 @@ public class PaymentReturnV15ValidatorTests
             .Set(x => x.TransactionInformation).To([IsoDataFactory.With(ValidTransaction(), b2 => b2
                 .Set(x2 => x2.PaymentTypeInformation).To(IsoDataFactory.Make<IPaymentTypeInformation28>()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "PaymentTypeInformationRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "PaymentTypeInformationRule");
     }
 
     [Fact]

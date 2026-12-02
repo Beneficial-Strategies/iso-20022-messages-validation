@@ -20,10 +20,13 @@ public partial class TradeClearing5Validator : AbstractValidator<ITradeClearing5
 
         // ── OneElementPresentRule ── ClearingObligation is present or ClearingStatus is present or IntraGroup is present
         // At least one of the 3 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ClearingObligation is not null) || (x?.ClearingStatus is not null) || (x?.IntraGroup is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("TradeClearing5: At least one of the 3 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "TradeClearing5: At least one of the 3 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ClearingObligation is not null) || (x?.ClearingStatus is not null) || (x?.IntraGroup is not null)))
+                Fail("ClearingObligation", "one of these must hold: ClearingObligation is present or ClearingStatus is present or IntraGroup is present");
+        });
 
         AddHandWrittenRules();
     }

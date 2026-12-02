@@ -35,34 +35,90 @@ public partial class IntraBalanceMovementCancellationReportV02Validator : Abstra
         // ── ActivityIndicatorYesRule ── if ReportGeneralDetails.ActivityIndicator equals true: ReportOrError is present
         // If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then ReportOrError must be present.
         // (the rule is read from the prose (translations/ActivityIndicatorYesRule.fa5ad350.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true")) || (x?.ReportOrError is not null))
-            .WithName("ActivityIndicatorYesRule")
-            .WithMessage("IntraBalanceMovementCancellationReportV02: If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then ReportOrError must be present. (ActivityIndicatorYesRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorYesRule", "IntraBalanceMovementCancellationReportV02: If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then ReportOrError must be present. (ActivityIndicatorYesRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!(x?.ReportOrError is not null))
+                    Fail("ReportOrError", "must be present");
+            }
+        });
 
         // ── ActivityIndicatorNoRule ── if ReportGeneralDetails.ActivityIndicator equals false: ReportOrError is absent
         // If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then ReportOrError must be absent.
         // (the rule is read from the prose (translations/ActivityIndicatorNoRule.3aa9bddb.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false")) || (!(x?.ReportOrError is not null)))
-            .WithName("ActivityIndicatorNoRule")
-            .WithMessage("IntraBalanceMovementCancellationReportV02: If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then ReportOrError must be absent. (ActivityIndicatorNoRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ActivityIndicatorNoRule", "IntraBalanceMovementCancellationReportV02: If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then ReportOrError must be absent. (ActivityIndicatorNoRule).", property, expected);
+            if (RuleOps.IsText(x?.ReportGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!(!(x?.ReportOrError is not null)))
+                    Fail("ReportOrError", "must not be present");
+            }
+        });
 
         // ── QueryTypeFullRule ── if ReportGeneralDetails.QueryType equals FULL and ReportOrError.Cancellations is present: ReportOrError.Cancellations.Cancellation[*].TransactionIdentification is present and ReportOrError.Cancellations.Cancellation[*].UnderlyingIntraBalance is present
         // If ReportGeneralDetails/QueryType is equal to Full, then ReportOrError/Cancellations(*)/Cancellation/TransactionIdentification and ReportOrError/Cancellations(*)/Cancellation/UnderlyingIntraBalance must be present.
         // (the rule is read from the prose (translations/QueryTypeFullRule.c527e9a2.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.ReportGeneralDetails?.QueryType == MovementResponseType1Code.Full) && ((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations) is not null)) || (((((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations)?.Value?.Cancellation ?? []).All(i1 => i1?.TransactionIdentification is not null)) && (((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations)?.Value?.Cancellation ?? []).Any(i2 => i2?.TransactionIdentification is not null))) && ((((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations)?.Value?.Cancellation ?? []).All(i3 => i3?.UnderlyingIntraBalance is not null)) && (((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations)?.Value?.Cancellation ?? []).Any(i4 => i4?.UnderlyingIntraBalance is not null)))))
-            .WithName("QueryTypeFullRule")
-            .WithMessage("IntraBalanceMovementCancellationReportV02: If ReportGeneralDetails/QueryType is equal to Full, then ReportOrError/Cancellations(*)/Cancellation/TransactionIdentification and ReportOrError/Cancellations(*)/Cancellation/UnderlyingIntraBalance must be present. (QueryTypeFullRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("QueryTypeFullRule", "IntraBalanceMovementCancellationReportV02: If ReportGeneralDetails/QueryType is equal to Full, then ReportOrError/Cancellations(*)/Cancellation/TransactionIdentification and ReportOrError/Cancellations(*)/Cancellation/UnderlyingIntraBalance must be present. (QueryTypeFullRule).", property, expected);
+            if ((x?.ReportGeneralDetails?.QueryType == MovementResponseType1Code.Full) && ((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations) is not null))
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in (x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations)?.Value?.Cancellation ?? [])
+                {
+                    found1++;
+                    if (!(i1?.TransactionIdentification is not null))
+                        Fail("ReportOrError.Cancellations.Cancellation[" + r2 + "].TransactionIdentification", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("ReportOrError.Cancellations.Cancellation", "must have at least one occurrence with TransactionIdentification");
+                var found3 = 0;
+                var r4 = 0;
+                foreach (var i2 in (x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations)?.Value?.Cancellation ?? [])
+                {
+                    found3++;
+                    if (!(i2?.UnderlyingIntraBalance is not null))
+                        Fail("ReportOrError.Cancellations.Cancellation[" + r4 + "].UnderlyingIntraBalance", "must be present");
+                    r4++;
+                }
+                if (found3 == 0)
+                    Fail("ReportOrError.Cancellations.Cancellation", "must have at least one occurrence with UnderlyingIntraBalance");
+            }
+        });
 
         // ── QueryTypeStatusRule ── if ReportGeneralDetails.QueryType equals STTS and ReportOrError.Cancellations is present: ReportOrError.Cancellations.Cancellation[*].TransactionIdentification is absent and ReportOrError.Cancellations.Cancellation[*].UnderlyingIntraBalance is absent
         // If ReportGeneralDetails/QueryType is equal to Status, then ReportOrError/Cancellations(*)/Cancellation/TransactionIdentification and ReportOrError/Cancellations(*)/Cancellation/UnderlyingIntraBalance must be absent.
         // (the rule is read from the prose (translations/QueryTypeStatusRule.ae59e200.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.ReportGeneralDetails?.QueryType == MovementResponseType1Code.Status) && ((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations) is not null)) || ((((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations)?.Value?.Cancellation ?? []).All(i1 => !(i1?.TransactionIdentification is not null))) && (((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations)?.Value?.Cancellation ?? []).All(i2 => !(i2?.UnderlyingIntraBalance is not null)))))
-            .WithName("QueryTypeStatusRule")
-            .WithMessage("IntraBalanceMovementCancellationReportV02: If ReportGeneralDetails/QueryType is equal to Status, then ReportOrError/Cancellations(*)/Cancellation/TransactionIdentification and ReportOrError/Cancellations(*)/Cancellation/UnderlyingIntraBalance must be absent. (QueryTypeStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("QueryTypeStatusRule", "IntraBalanceMovementCancellationReportV02: If ReportGeneralDetails/QueryType is equal to Status, then ReportOrError/Cancellations(*)/Cancellation/TransactionIdentification and ReportOrError/Cancellations(*)/Cancellation/UnderlyingIntraBalance must be absent. (QueryTypeStatusRule).", property, expected);
+            if ((x?.ReportGeneralDetails?.QueryType == MovementResponseType1Code.Status) && ((x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations) is not null))
+            {
+                var r2 = 0;
+                foreach (var i1 in (x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations)?.Value?.Cancellation ?? [])
+                {
+                    if (!(!(i1?.TransactionIdentification is not null)))
+                        Fail("ReportOrError.Cancellations.Cancellation[" + r2 + "].TransactionIdentification", "must not be present");
+                    r2++;
+                }
+                var r4 = 0;
+                foreach (var i2 in (x?.ReportOrError as BeneficialStrategies.Iso20022.Choices.IntraBalanceOrOperationalError10Choice.ICancellations)?.Value?.Cancellation ?? [])
+                {
+                    if (!(!(i2?.UnderlyingIntraBalance is not null)))
+                        Fail("ReportOrError.Cancellations.Cancellation[" + r4 + "].UnderlyingIntraBalance", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

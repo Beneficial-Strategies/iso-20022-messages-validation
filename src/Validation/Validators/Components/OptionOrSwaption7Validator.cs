@@ -27,10 +27,13 @@ public partial class OptionOrSwaption7Validator : AbstractValidator<IOptionOrSwa
 
         // ── OptionOrSwaptionAttributePresenceRule ── Type is present or StrikePrice is present or ExerciseStyle[*] is present
         // OptionType or StrikePrice or OptionExerciseStyle must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Type is not null) || (x?.StrikePrice is not null) || (((x?.ExerciseStyle ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.ExerciseStyle?.Any() ?? false))))
-            .WithName("OptionOrSwaptionAttributePresenceRule")
-            .WithMessage("OptionOrSwaption7: OptionType or StrikePrice or OptionExerciseStyle must be present. (OptionOrSwaptionAttributePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OptionOrSwaptionAttributePresenceRule", "OptionOrSwaption7: OptionType or StrikePrice or OptionExerciseStyle must be present. (OptionOrSwaptionAttributePresenceRule).", property, expected);
+            if (!((x?.Type is not null) || (x?.StrikePrice is not null) || (((x?.ExerciseStyle ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.ExerciseStyle?.Any() ?? false)))))
+                Fail("Type", "one of these must hold: Type is present or StrikePrice is present or ExerciseStyle[*] is present");
+        });
 
         AddHandWrittenRules();
     }

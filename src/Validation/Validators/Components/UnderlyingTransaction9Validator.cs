@@ -24,24 +24,62 @@ public partial class UnderlyingTransaction9Validator : AbstractValidator<IUnderl
 
         // ── GroupOrPaymentInformationResolvedCaseRule ── if OriginalGroupInformationAndStatus is present and OriginalGroupInformationAndStatus.ResolvedCase is present and OriginalPaymentInformationAndStatus[1] is present: OriginalPaymentInformationAndStatus[*].ResolvedCase is absent
         // ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndStatus is not null) && (x?.OriginalGroupInformationAndStatus?.ResolvedCase is not null) && (x?.OriginalPaymentInformationAndStatus?.Skip(0).FirstOrDefault() is not null)) || ((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => !(i1?.ResolvedCase is not null))))
-            .WithName("GroupOrPaymentInformationResolvedCaseRule")
-            .WithMessage("UnderlyingTransaction9: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (GroupOrPaymentInformationResolvedCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupOrPaymentInformationResolvedCaseRule", "UnderlyingTransaction9: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (GroupOrPaymentInformationResolvedCaseRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndStatus is not null) && (x?.OriginalGroupInformationAndStatus?.ResolvedCase is not null) && (x?.OriginalPaymentInformationAndStatus?.Skip(0).FirstOrDefault() is not null))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.OriginalPaymentInformationAndStatus ?? [])
+                {
+                    if (!(!(i2?.ResolvedCase is not null)))
+                        Fail("OriginalPaymentInformationAndStatus[" + r2 + "].ResolvedCase", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupOrInitiationTransactionResolvedCaseRule ── if OriginalGroupInformationAndStatus is present and OriginalGroupInformationAndStatus.ResolvedCase is present and OriginalPaymentInformationAndStatus[1] is present and OriginalPaymentInformationAndStatus[1].TransactionInformationAndStatus[1] is present: OriginalPaymentInformationAndStatus[*].TransactionInformationAndStatus[*].ResolvedCase is absent
         // ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndStatus is not null) && (x?.OriginalGroupInformationAndStatus?.ResolvedCase is not null) && (x?.OriginalPaymentInformationAndStatus?.Skip(0).FirstOrDefault() is not null) && (x?.OriginalPaymentInformationAndStatus?.Skip(0).FirstOrDefault()?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault() is not null)) || ((x?.OriginalPaymentInformationAndStatus ?? []).All(i1 => (i1?.TransactionInformationAndStatus ?? []).All(i2 => !(i2?.ResolvedCase is not null)))))
-            .WithName("GroupOrInitiationTransactionResolvedCaseRule")
-            .WithMessage("UnderlyingTransaction9: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (GroupOrInitiationTransactionResolvedCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupOrInitiationTransactionResolvedCaseRule", "UnderlyingTransaction9: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (GroupOrInitiationTransactionResolvedCaseRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndStatus is not null) && (x?.OriginalGroupInformationAndStatus?.ResolvedCase is not null) && (x?.OriginalPaymentInformationAndStatus?.Skip(0).FirstOrDefault() is not null) && (x?.OriginalPaymentInformationAndStatus?.Skip(0).FirstOrDefault()?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault() is not null))
+            {
+                var r2 = 0;
+                foreach (var i4 in x?.OriginalPaymentInformationAndStatus ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i5 in i4?.TransactionInformationAndStatus ?? [])
+                    {
+                        if (!(!(i5?.ResolvedCase is not null)))
+                            Fail("OriginalPaymentInformationAndStatus[" + r2 + "].TransactionInformationAndStatus[" + r3 + "].ResolvedCase", "must not be present");
+                        r3++;
+                    }
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupOrInterbankTransactionResolvedCaseRule ── if OriginalGroupInformationAndStatus is present and OriginalGroupInformationAndStatus.ResolvedCase is present and TransactionInformationAndStatus[1] is present: TransactionInformationAndStatus[*].ResolvedCase is absent
         // ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.
-        RuleFor(x => x)
-            .Must(x => !((x?.OriginalGroupInformationAndStatus is not null) && (x?.OriginalGroupInformationAndStatus?.ResolvedCase is not null) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault() is not null)) || ((x?.TransactionInformationAndStatus ?? []).All(i1 => !(i1?.ResolvedCase is not null))))
-            .WithName("GroupOrInterbankTransactionResolvedCaseRule")
-            .WithMessage("UnderlyingTransaction9: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (GroupOrInterbankTransactionResolvedCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupOrInterbankTransactionResolvedCaseRule", "UnderlyingTransaction9: ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level. (GroupOrInterbankTransactionResolvedCaseRule).", property, expected);
+            if ((x?.OriginalGroupInformationAndStatus is not null) && (x?.OriginalGroupInformationAndStatus?.ResolvedCase is not null) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault() is not null))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(!(i2?.ResolvedCase is not null)))
+                        Fail("TransactionInformationAndStatus[" + r2 + "].ResolvedCase", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

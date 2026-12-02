@@ -20,10 +20,16 @@ public partial class ServiceTaxDesignation1Validator : AbstractValidator<IServic
 
         // ── RegionPresenceRule ── if Region is present: Code equals ZeroRate or Code equals Taxable
         // If Region is present, then Code must be equal to ZeroRate or Taxable.
-        RuleFor(x => x)
-            .Must(x => !(x?.Region is not null) || ((x?.Code == ServiceTaxDesignation1Code.ZeroRate) || (x?.Code == ServiceTaxDesignation1Code.Taxable)))
-            .WithName("RegionPresenceRule")
-            .WithMessage("ServiceTaxDesignation1: If Region is present, then Code must be equal to ZeroRate or Taxable. (RegionPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RegionPresenceRule", "ServiceTaxDesignation1: If Region is present, then Code must be equal to ZeroRate or Taxable. (RegionPresenceRule).", property, expected);
+            if (x?.Region is not null)
+            {
+                if (!((x?.Code == ServiceTaxDesignation1Code.ZeroRate) || (x?.Code == ServiceTaxDesignation1Code.Taxable)))
+                    Fail("Code", "one of these must hold: Code equals ZeroRate or Code equals Taxable");
+            }
+        });
 
         AddHandWrittenRules();
     }

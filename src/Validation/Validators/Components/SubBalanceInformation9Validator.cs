@@ -31,10 +31,16 @@ public partial class SubBalanceInformation9Validator : AbstractValidator<ISubBal
 
         // ── AvailableWithNoStatusRule ── if SubBalanceType.Code equals AvailableWithNoAdditionalStatus: Quantity.QuantityAndAvailability is absent
         // If Subbalance type is AvailableWithNoStatus, then QuantityAndAvailability cannot be used.
-        RuleFor(x => x)
-            .Must(x => !((x?.SubBalanceType as BeneficialStrategies.Iso20022.Choices.SubBalanceType5Choice.ICode)?.Value == SecuritiesBalanceType12Code.AvailableWithNoAdditionalStatus) || (!((x?.Quantity as BeneficialStrategies.Iso20022.Choices.SubBalanceQuantity3Choice.IQuantityAndAvailability) is not null)))
-            .WithName("AvailableWithNoStatusRule")
-            .WithMessage("SubBalanceInformation9: If Subbalance type is AvailableWithNoStatus, then QuantityAndAvailability cannot be used. (AvailableWithNoStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AvailableWithNoStatusRule", "SubBalanceInformation9: If Subbalance type is AvailableWithNoStatus, then QuantityAndAvailability cannot be used. (AvailableWithNoStatusRule).", property, expected);
+            if ((x?.SubBalanceType as BeneficialStrategies.Iso20022.Choices.SubBalanceType5Choice.ICode)?.Value == SecuritiesBalanceType12Code.AvailableWithNoAdditionalStatus)
+            {
+                if (!(!((x?.Quantity as BeneficialStrategies.Iso20022.Choices.SubBalanceQuantity3Choice.IQuantityAndAvailability) is not null)))
+                    Fail("Quantity.QuantityAndAvailability", "must not be present");
+            }
+        });
 
         // CoexistenceQuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.

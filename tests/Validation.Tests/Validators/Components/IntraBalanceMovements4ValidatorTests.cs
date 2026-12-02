@@ -60,7 +60,7 @@ public class IntraBalanceMovements4ValidatorTests
             .Set(x => x.Movement).To([IsoDataFactory.With(MinimalItem(), b2 => b2
             .Set(x2 => x2.CashAccount).To(ValidAccount()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "CashAccountRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "CashAccountRule");
     }
 
     [Fact]
@@ -69,7 +69,7 @@ public class IntraBalanceMovements4ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.CashAccount).To(null));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "CashAccountRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "CashAccountRule");
     }
 
     // ── CashAccountOwnerRule ──────────────────────────────────────────────────
@@ -104,7 +104,7 @@ public class IntraBalanceMovements4ValidatorTests
             .Set(x => x.Movement).To([IsoDataFactory.With(MinimalItem(), b2 => b2
                 .Set(x2 => x2.StatusAndReason).To(ValidStatusAndReason()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "StatusAndReasonRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "StatusAndReasonRule");
     }
 
     [Fact]
@@ -113,7 +113,7 @@ public class IntraBalanceMovements4ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.StatusAndReason).To(null));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "StatusAndReasonRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "StatusAndReasonRule");
     }
 
     // ── CashAccountServicerRule ───────────────────────────────────────────────

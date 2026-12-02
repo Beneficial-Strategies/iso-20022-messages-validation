@@ -59,24 +59,47 @@ public partial class RedemptionOrder15Validator : AbstractValidator<IRedemptionO
         // ── OrderOriginatorEligibility3Rule ── if InvestmentAccountDetails.OrderOriginatorEligibility is present: RelatedPartyDetails[*].OrderOriginatorEligibility is absent
         // Either InvestmentAccountDetails/OrderOriginatorEligibility or one or more occurrences of RelatedPartyDetails/OrderOriginatorEligibility may be present, but not both.
         // (the rule is read from the prose (translations/OrderOriginatorEligibility3Rule.2750b7fe.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null) || ((x?.RelatedPartyDetails ?? []).All(i1 => !(i1?.OrderOriginatorEligibility is not null))))
-            .WithName("OrderOriginatorEligibility3Rule")
-            .WithMessage("RedemptionOrder15: Either InvestmentAccountDetails/OrderOriginatorEligibility or one or more occurrences of RelatedPartyDetails/OrderOriginatorEligibility may be present, but not both. (OrderOriginatorEligibility3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OrderOriginatorEligibility3Rule", "RedemptionOrder15: Either InvestmentAccountDetails/OrderOriginatorEligibility or one or more occurrences of RelatedPartyDetails/OrderOriginatorEligibility may be present, but not both. (OrderOriginatorEligibility3Rule).", property, expected);
+            if (x?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.RelatedPartyDetails ?? [])
+                {
+                    if (!(!(i1?.OrderOriginatorEligibility is not null)))
+                        Fail("RelatedPartyDetails[" + r2 + "].OrderOriginatorEligibility", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── PhysicalDeliveryDetails1Rule ── if PhysicalDeliveryIndicator equals false or PhysicalDeliveryIndicator equals 0: PhysicalDeliveryDetails is absent
         // If PhysicalDeliveryIndicator is "false" or "0" (No), then PhysicalDeliveryDetails is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false")) || (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "0"))) || (!(x?.PhysicalDeliveryDetails is not null)))
-            .WithName("PhysicalDeliveryDetails1Rule")
-            .WithMessage("RedemptionOrder15: If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed. (PhysicalDeliveryDetails1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PhysicalDeliveryDetails1Rule", "RedemptionOrder15: If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed. (PhysicalDeliveryDetails1Rule).", property, expected);
+            if ((RuleOps.IsText(x?.PhysicalDeliveryIndicator, "false")) || (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "0")))
+            {
+                if (!(!(x?.PhysicalDeliveryDetails is not null)))
+                    Fail("PhysicalDeliveryDetails", "must not be present");
+            }
+        });
 
         // ── PhysicalDeliveryDetails2Rule ── if PhysicalDeliveryIndicator equals true or PhysicalDeliveryIndicator equals 1: PhysicalDeliveryDetails is present
         // If PhysicalDeliveryIndicator is "true" or "1" (Yes), then PhysicalDeliveryDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true")) || (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "1"))) || (x?.PhysicalDeliveryDetails is not null))
-            .WithName("PhysicalDeliveryDetails2Rule")
-            .WithMessage("RedemptionOrder15: If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present. (PhysicalDeliveryDetails2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PhysicalDeliveryDetails2Rule", "RedemptionOrder15: If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present. (PhysicalDeliveryDetails2Rule).", property, expected);
+            if ((RuleOps.IsText(x?.PhysicalDeliveryIndicator, "true")) || (RuleOps.IsText(x?.PhysicalDeliveryIndicator, "1")))
+            {
+                if (!(x?.PhysicalDeliveryDetails is not null))
+                    Fail("PhysicalDeliveryDetails", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

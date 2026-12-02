@@ -58,10 +58,20 @@ public partial class CorporateActionOption133Validator : AbstractValidator<ICorp
 
         // ── AdditionalTextRule ── if OptionType.Code is present and OptionType.Code equals Other: AdditionalInformation is present and AdditionalInformation.AdditionalText is present and AdditionalInformation.AdditionalText.AdditionalInformation is present
         // If OptionType/Code is OTHR (Other), then AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5).
-        RuleFor(x => x)
-            .Must(x => !(((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption23Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption23Choice.ICode)?.Value == CorporateActionOption7Code.Other)) || ((x?.AdditionalInformation is not null) && (x?.AdditionalInformation?.AdditionalText is not null) && (x?.AdditionalInformation?.AdditionalText?.AdditionalInformation is not null)))
-            .WithName("AdditionalTextRule")
-            .WithMessage("CorporateActionOption133: If OptionType/Code is OTHR (Other), then AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5). (AdditionalTextRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdditionalTextRule", "CorporateActionOption133: If OptionType/Code is OTHR (Other), then AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5). (AdditionalTextRule).", property, expected);
+            if (((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption23Choice.ICode) is not null) && ((x?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption23Choice.ICode)?.Value == CorporateActionOption7Code.Other))
+            {
+                if (!(x?.AdditionalInformation is not null))
+                    Fail("AdditionalInformation", "must be present");
+                if (!(x?.AdditionalInformation?.AdditionalText is not null))
+                    Fail("AdditionalInformation.AdditionalText", "must be present");
+                if (!(x?.AdditionalInformation?.AdditionalText?.AdditionalInformation is not null))
+                    Fail("AdditionalInformation.AdditionalText.AdditionalInformation", "must be present");
+            }
+        });
 
         // OptionNumberGuideline: a guideline of the specification, not a rule to check:
         //   It is recommended to use the OptionNumber rather than the OptionType for differentiation between options, for example, in the case where two or more offers can be described by the same corporate action option code.
@@ -69,10 +79,16 @@ public partial class CorporateActionOption133Validator : AbstractValidator<ICorp
         // ── RevocabilityPeriodRule ── if WithdrawalAllowedIndicator equals true or ChangeAllowedIndicator equals true: PeriodDetails.RevocabilityPeriod is present
         // If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.
         // (the rule is read from the prose (translations/RevocabilityPeriodRule.e9b3ee58.json))
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true")) || (RuleOps.IsText(x?.ChangeAllowedIndicator, "true"))) || (x?.PeriodDetails?.RevocabilityPeriod is not null))
-            .WithName("RevocabilityPeriodRule")
-            .WithMessage("CorporateActionOption133: If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed. (RevocabilityPeriodRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RevocabilityPeriodRule", "CorporateActionOption133: If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed. (RevocabilityPeriodRule).", property, expected);
+            if ((RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true")) || (RuleOps.IsText(x?.ChangeAllowedIndicator, "true")))
+            {
+                if (!(x?.PeriodDetails?.RevocabilityPeriod is not null))
+                    Fail("PeriodDetails.RevocabilityPeriod", "must be present");
+            }
+        });
 
         // OptionTypeUnknownProceedsUsageRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance ('should be maintained throughout the full lifecycle of the event'): a recommendation about what is sent in other messages of the event
         //   When used, the corporate action option code Unknown Proceeds should be maintained throughout the full lifecycle of the event.
@@ -80,10 +96,16 @@ public partial class CorporateActionOption133Validator : AbstractValidator<ICorp
         // ── AppliedOptionRule ── if DefaultProcessingOrStandingInstruction.DefaultOptionIndicator equals true: AppliedOptionIndicator differs from true
         // If DefaultProcessingOrStandingInstruction/DefaultOptionIndicator is present and its value is '1' or 'true' (Yes), then AppliedOptionIndicator value must not be '1' or 'true' (Yes).
         // (the rule is read from the prose (translations/AppliedOptionRule.358d4244.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText((x?.DefaultProcessingOrStandingInstruction as BeneficialStrategies.Iso20022.Choices.DefaultProcessingOrStandingInstruction1Choice.IDefaultOptionIndicator)?.Value, "true")) || (!RuleOps.IsText(x?.AppliedOptionIndicator, "true")))
-            .WithName("AppliedOptionRule")
-            .WithMessage("CorporateActionOption133: If DefaultProcessingOrStandingInstruction/DefaultOptionIndicator is present and its value is '1' or 'true' (Yes), then AppliedOptionIndicator value must not be '1' or 'true' (Yes). (AppliedOptionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AppliedOptionRule", "CorporateActionOption133: If DefaultProcessingOrStandingInstruction/DefaultOptionIndicator is present and its value is '1' or 'true' (Yes), then AppliedOptionIndicator value must not be '1' or 'true' (Yes). (AppliedOptionRule).", property, expected);
+            if (RuleOps.IsText((x?.DefaultProcessingOrStandingInstruction as BeneficialStrategies.Iso20022.Choices.DefaultProcessingOrStandingInstruction1Choice.IDefaultOptionIndicator)?.Value, "true"))
+            {
+                if (!(!RuleOps.IsText(x?.AppliedOptionIndicator, "true")))
+                    Fail("AppliedOptionIndicator", "must not equal true");
+            }
+        });
 
         AddHandWrittenRules();
     }

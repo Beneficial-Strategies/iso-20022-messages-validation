@@ -33,90 +33,197 @@ public partial class FIToFIPaymentReversalV11Validator : AbstractValidator<IFITo
 
         // ── GroupReversalAndTransactionInformationNotPresentRule ── if GroupHeader.GroupReversal is present and GroupHeader.GroupReversal equals true: TransactionInformation[*] is absent
         // If GroupHeader/GroupReversal is true, then TransactionInformation is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true"))) || ((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
-            .WithName("GroupReversalAndTransactionInformationNotPresentRule")
-            .WithMessage("FIToFIPaymentReversalV11: If GroupHeader/GroupReversal is true, then TransactionInformation is not allowed. (GroupReversalAndTransactionInformationNotPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReversalAndTransactionInformationNotPresentRule", "FIToFIPaymentReversalV11: If GroupHeader/GroupReversal is true, then TransactionInformation is not allowed. (GroupReversalAndTransactionInformationNotPresentRule).", property, expected);
+            if ((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true")))
+            {
+                if (!((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
+                    Fail("TransactionInformation[*]", "must not be present");
+            }
+        });
 
         // ── GroupReversalAndTransactionInformationPresentRule ── if GroupHeader.GroupReversal is present and GroupHeader.GroupReversal equals false: TransactionInformation[1] is present
         // If GroupHeader/GroupReversal is false, then at least one occurrence of TransactionInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false"))) || (x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null))
-            .WithName("GroupReversalAndTransactionInformationPresentRule")
-            .WithMessage("FIToFIPaymentReversalV11: If GroupHeader/GroupReversal is false, then at least one occurrence of TransactionInformation must be present. (GroupReversalAndTransactionInformationPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReversalAndTransactionInformationPresentRule", "FIToFIPaymentReversalV11: If GroupHeader/GroupReversal is false, then at least one occurrence of TransactionInformation must be present. (GroupReversalAndTransactionInformationPresentRule).", property, expected);
+            if ((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false")))
+            {
+                if (!(x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null))
+                    Fail("TransactionInformation[0]", "must be present");
+            }
+        });
 
         // ── GroupReversalAndReasonRule ── if GroupHeader.GroupReversal is present and GroupHeader.GroupReversal equals true: OriginalGroupInformation.ReversalReasonInformation[1] is present and OriginalGroupInformation.ReversalReasonInformation[*].Reason is present
         // If GroupHeader/GroupReversal is true, then OriginalGroupInformation/ReversalReasonInformation/Reason must present.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true"))) || ((x?.OriginalGroupInformation?.ReversalReasonInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.OriginalGroupInformation?.ReversalReasonInformation ?? []).All(i2 => i2?.Reason is not null)) && ((x?.OriginalGroupInformation?.ReversalReasonInformation ?? []).Any(i3 => i3?.Reason is not null)))))
-            .WithName("GroupReversalAndReasonRule")
-            .WithMessage("FIToFIPaymentReversalV11: If GroupHeader/GroupReversal is true, then OriginalGroupInformation/ReversalReasonInformation/Reason must present. (GroupReversalAndReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReversalAndReasonRule", "FIToFIPaymentReversalV11: If GroupHeader/GroupReversal is true, then OriginalGroupInformation/ReversalReasonInformation/Reason must present. (GroupReversalAndReasonRule).", property, expected);
+            if ((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "true")))
+            {
+                if (!(x?.OriginalGroupInformation?.ReversalReasonInformation?.Skip(0).FirstOrDefault() is not null))
+                    Fail("OriginalGroupInformation.ReversalReasonInformation[0]", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i2 in x?.OriginalGroupInformation?.ReversalReasonInformation ?? [])
+                {
+                    found1++;
+                    if (!(i2?.Reason is not null))
+                        Fail("OriginalGroupInformation.ReversalReasonInformation[" + r2 + "].Reason", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("OriginalGroupInformation.ReversalReasonInformation", "must have at least one occurrence with Reason");
+            }
+        });
 
         // ── InstructedAgentRule ── if GroupHeader.InstructedAgent is present: TransactionInformation[*].InstructedAgent is absent
         // If GroupHeader/InstructedAgent is present, then TransactionInformation/InstructedAgent is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InstructedAgent is not null) || ((x?.TransactionInformation ?? []).All(i1 => !(i1?.InstructedAgent is not null))))
-            .WithName("InstructedAgentRule")
-            .WithMessage("FIToFIPaymentReversalV11: If GroupHeader/InstructedAgent is present, then TransactionInformation/InstructedAgent is not allowed. (InstructedAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedAgentRule", "FIToFIPaymentReversalV11: If GroupHeader/InstructedAgent is present, then TransactionInformation/InstructedAgent is not allowed. (InstructedAgentRule).", property, expected);
+            if (x?.GroupHeader?.InstructedAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InstructedAgent is not null)))
+                        Fail("TransactionInformation[" + r2 + "].InstructedAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── InstructingAgentRule ── if GroupHeader.InstructingAgent is present: TransactionInformation[*].InstructingAgent is absent
         // If GroupHeader/InstructingAgent is present, then TransactionInformation/InstructingAgent is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InstructingAgent is not null) || ((x?.TransactionInformation ?? []).All(i1 => !(i1?.InstructingAgent is not null))))
-            .WithName("InstructingAgentRule")
-            .WithMessage("FIToFIPaymentReversalV11: If GroupHeader/InstructingAgent is present, then TransactionInformation/InstructingAgent is not allowed. (InstructingAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructingAgentRule", "FIToFIPaymentReversalV11: If GroupHeader/InstructingAgent is present, then TransactionInformation/InstructingAgent is not allowed. (InstructingAgentRule).", property, expected);
+            if (x?.GroupHeader?.InstructingAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InstructingAgent is not null)))
+                        Fail("TransactionInformation[" + r2 + "].InstructingAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── GroupHeaderInterbankSettlementDateRule ── if GroupHeader.InterbankSettlementDate is present: TransactionInformation[*].InterbankSettlementDate is absent
         // If GroupHeader/InterbankSettlementDate is present, then TransactionInformation/InterbankSettlementDate is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InterbankSettlementDate is not null) || ((x?.TransactionInformation ?? []).All(i1 => !(i1?.InterbankSettlementDate is not null))))
-            .WithName("GroupHeaderInterbankSettlementDateRule")
-            .WithMessage("FIToFIPaymentReversalV11: If GroupHeader/InterbankSettlementDate is present, then TransactionInformation/InterbankSettlementDate is not allowed. (GroupHeaderInterbankSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupHeaderInterbankSettlementDateRule", "FIToFIPaymentReversalV11: If GroupHeader/InterbankSettlementDate is present, then TransactionInformation/InterbankSettlementDate is not allowed. (GroupHeaderInterbankSettlementDateRule).", property, expected);
+            if (x?.GroupHeader?.InterbankSettlementDate is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InterbankSettlementDate is not null)))
+                        Fail("TransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── TransactionInterbankSettlementDateRule ── if GroupHeader.InterbankSettlementDate is absent: TransactionInformation[*].InterbankSettlementDate is present
         // If GroupHeader/InterbankSettlementDate is not present, then TransactionInformation/InterbankSettlementDate must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.GroupHeader?.InterbankSettlementDate is not null)) || (((x?.TransactionInformation ?? []).All(i1 => i1?.InterbankSettlementDate is not null)) && ((x?.TransactionInformation ?? []).Any(i2 => i2?.InterbankSettlementDate is not null))))
-            .WithName("TransactionInterbankSettlementDateRule")
-            .WithMessage("FIToFIPaymentReversalV11: If GroupHeader/InterbankSettlementDate is not present, then TransactionInformation/InterbankSettlementDate must be present. (TransactionInterbankSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionInterbankSettlementDateRule", "FIToFIPaymentReversalV11: If GroupHeader/InterbankSettlementDate is not present, then TransactionInformation/InterbankSettlementDate must be present. (TransactionInterbankSettlementDateRule).", property, expected);
+            if (!(x?.GroupHeader?.InterbankSettlementDate is not null))
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformation ?? [])
+                {
+                    found1++;
+                    if (!(i1?.InterbankSettlementDate is not null))
+                        Fail("TransactionInformation[" + r2 + "].InterbankSettlementDate", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("TransactionInformation", "must have at least one occurrence with InterbankSettlementDate");
+            }
+        });
 
         // ── GroupReversalAndNumberOfTransactionsRule ── if GroupHeader.GroupReversal is present and GroupHeader.GroupReversal equals false: GroupHeader.NumberOfTransactions equals Number Occurrences TransactionInformation
         // If GroupHeader/GroupReversal is false, then GroupHeader/NumberOfTransactions must equal the number of occurrences of TransactionInformation.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false"))) || (RuleOps.Number(x?.GroupHeader?.NumberOfTransactions) == ((x?.TransactionInformation) ?? []).Count()))
-            .WithName("GroupReversalAndNumberOfTransactionsRule")
-            .WithMessage("FIToFIPaymentReversalV11: If GroupHeader/GroupReversal is false, then GroupHeader/NumberOfTransactions must equal the number of occurrences of TransactionInformation. (GroupReversalAndNumberOfTransactionsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("GroupReversalAndNumberOfTransactionsRule", "FIToFIPaymentReversalV11: If GroupHeader/GroupReversal is false, then GroupHeader/NumberOfTransactions must equal the number of occurrences of TransactionInformation. (GroupReversalAndNumberOfTransactionsRule).", property, expected);
+            if ((x?.GroupHeader?.GroupReversal is not null) && (RuleOps.IsText(x?.GroupHeader?.GroupReversal, "false")))
+            {
+                if (!(RuleOps.Number(x?.GroupHeader?.NumberOfTransactions) == ((x?.TransactionInformation) ?? []).Count()))
+                    Fail("GroupHeader.NumberOfTransactions", "must equal the number of occurrences of TransactionInformation");
+            }
+        });
 
         // ── TotalReversedInterbankSettlementAmountRule ── if GroupHeader.TotalReversedInterbankSettlementAmount is present and TransactionInformation[1] is present and TransactionInformation[*].ReversedInterbankSettlementAmount is present: TransactionInformation[*].ReversedInterbankSettlementAmount.@Currency equals /GroupHeader/TotalReversedInterbankSettlementAmount/@Currency
         // If GroupHeader/TotalReversedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReversedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReversedInterbankSettlementAmount.
         RuleFor(x => x)
             .Must(x => !((x?.GroupHeader?.TotalReversedInterbankSettlementAmount is not null) && (x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null) && (((x?.TransactionInformation ?? []).All(i3 => i3?.ReversedInterbankSettlementAmount is not null)) && ((x?.TransactionInformation ?? []).Any(i4 => i4?.ReversedInterbankSettlementAmount is not null)))) || ((x?.TransactionInformation ?? []).All(i1 => i1?.ReversedInterbankSettlementAmount?.Currency == x?.GroupHeader?.TotalReversedInterbankSettlementAmount?.Currency)))
             .WithName("TotalReversedInterbankSettlementAmountRule")
+            .WithErrorCode("TotalReversedInterbankSettlementAmountRule")
             .WithMessage("FIToFIPaymentReversalV11: If GroupHeader/TotalReversedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReversedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReversedInterbankSettlementAmount. (TotalReversedInterbankSettlementAmountRule).");
 
         // ── TotalReversedInterbankSettlementAmountAndSumRule ── if GroupHeader.TotalReversedInterbankSettlementAmount is present: GroupHeader.TotalReversedInterbankSettlementAmount equals sum of TransactionInformation/ReversedInterbankSttlementAmount
         // GroupHeader/TotalReversedInterbankSettlementAmount must equal the sum of all individual TransactionInformation/ReversedInterbankSettlementAmount when present.
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.TotalReversedInterbankSettlementAmount is not null) || (RuleOps.Number(x?.GroupHeader?.TotalReversedInterbankSettlementAmount) == (x?.TransactionInformation ?? []).Sum(t => (decimal?)t?.ReversedInterbankSettlementAmount?.Amount)))
-            .WithName("TotalReversedInterbankSettlementAmountAndSumRule")
-            .WithMessage("FIToFIPaymentReversalV11: GroupHeader/TotalReversedInterbankSettlementAmount must equal the sum of all individual TransactionInformation/ReversedInterbankSettlementAmount when present. (TotalReversedInterbankSettlementAmountAndSumRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalReversedInterbankSettlementAmountAndSumRule", "FIToFIPaymentReversalV11: GroupHeader/TotalReversedInterbankSettlementAmount must equal the sum of all individual TransactionInformation/ReversedInterbankSettlementAmount when present. (TotalReversedInterbankSettlementAmountAndSumRule).", property, expected);
+            if (x?.GroupHeader?.TotalReversedInterbankSettlementAmount is not null)
+            {
+                if (!(RuleOps.Number(x?.GroupHeader?.TotalReversedInterbankSettlementAmount) == (x?.TransactionInformation ?? []).Sum(t => (decimal?)t?.ReversedInterbankSettlementAmount?.Amount)))
+                    Fail("GroupHeader.TotalReversedInterbankSettlementAmount", "must equal the sum of TransactionInformation.ReversedInterbankSettlementAmount");
+            }
+        });
 
         // ── NoCoverSettlementMethodRule ── if GroupHeader.SettlementInformation is present and GroupHeader.SettlementInformation.SettlementMethod equals CoverMethod: substring(.OriginalGroupInformation.OriginalMessageNameIdentification,1,8) differs from pacs.003
         // GroupHeader/SettlementInformation/SettlementMethod must be different from COVE (Cover) when reversing direct debit transactions.
-        RuleFor(x => x)
-            .Must(x => !((x?.GroupHeader?.SettlementInformation is not null) && (x?.GroupHeader?.SettlementInformation?.SettlementMethod == SettlementMethod1Code.CoverMethod)) || (!RuleOps.IsText(RuleOps.Substring(x?.OriginalGroupInformation?.OriginalMessageNameIdentification, 1, 8), "pacs.003")))
-            .WithName("NoCoverSettlementMethodRule")
-            .WithMessage("FIToFIPaymentReversalV11: GroupHeader/SettlementInformation/SettlementMethod must be different from COVE (Cover) when reversing direct debit transactions. (NoCoverSettlementMethodRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NoCoverSettlementMethodRule", "FIToFIPaymentReversalV11: GroupHeader/SettlementInformation/SettlementMethod must be different from COVE (Cover) when reversing direct debit transactions. (NoCoverSettlementMethodRule).", property, expected);
+            if ((x?.GroupHeader?.SettlementInformation is not null) && (x?.GroupHeader?.SettlementInformation?.SettlementMethod == SettlementMethod1Code.CoverMethod))
+            {
+                if (!(!RuleOps.IsText(RuleOps.Substring(x?.OriginalGroupInformation?.OriginalMessageNameIdentification, 1, 8), "pacs.003")))
+                    Fail("OriginalGroupInformation.OriginalMessageNameIdentification", "must not equal pacs.003");
+            }
+        });
 
         // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
         //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
 
         // ── OriginalGroupInformationRule ── if OriginalGroupInformation is present: TransactionInformation[*].OriginalGroupInformation is absent
         // If OriginalGroupInformation is present, then TransactionInformation/OriginalGroupInformation is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(x?.OriginalGroupInformation is not null) || ((x?.TransactionInformation ?? []).All(i1 => !(i1?.OriginalGroupInformation is not null))))
-            .WithName("OriginalGroupInformationRule")
-            .WithMessage("FIToFIPaymentReversalV11: If OriginalGroupInformation is present, then TransactionInformation/OriginalGroupInformation is not allowed. (OriginalGroupInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OriginalGroupInformationRule", "FIToFIPaymentReversalV11: If OriginalGroupInformation is present, then TransactionInformation/OriginalGroupInformation is not allowed. (OriginalGroupInformationRule).", property, expected);
+            if (x?.OriginalGroupInformation is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformation ?? [])
+                {
+                    if (!(!(i1?.OriginalGroupInformation is not null)))
+                        Fail("TransactionInformation[" + r2 + "].OriginalGroupInformation", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

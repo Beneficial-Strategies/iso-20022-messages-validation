@@ -24,10 +24,13 @@ public partial class AccountManagementMessageReference1Validator : AbstractValid
         // ── PreviousOrOtherReferenceOrAccountApplicationIdentificationRule ── PreviousReference is present or OtherReference is present or AccountApplicationIdentification is present
         // At least one message element in the list (PreviousReference, OtherReference, AccountApplicationIdentification) must be present.
         // (the rule is read from the prose (translations/PreviousOrOtherReferenceOrAccountApplicationIdentificationRule.c8c41dba.json))
-        RuleFor(x => x)
-            .Must(x => (x?.PreviousReference is not null) || (x?.OtherReference is not null) || (x?.AccountApplicationIdentification is not null))
-            .WithName("PreviousOrOtherReferenceOrAccountApplicationIdentificationRule")
-            .WithMessage("AccountManagementMessageReference1: At least one message element in the list (PreviousReference, OtherReference, AccountApplicationIdentification) must be present. (PreviousOrOtherReferenceOrAccountApplicationIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PreviousOrOtherReferenceOrAccountApplicationIdentificationRule", "AccountManagementMessageReference1: At least one message element in the list (PreviousReference, OtherReference, AccountApplicationIdentification) must be present. (PreviousOrOtherReferenceOrAccountApplicationIdentificationRule).", property, expected);
+            if (!((x?.PreviousReference is not null) || (x?.OtherReference is not null) || (x?.AccountApplicationIdentification is not null)))
+                Fail("PreviousReference", "one of these must hold: PreviousReference is present or OtherReference is present or AccountApplicationIdentification is present");
+        });
 
         // OtherReferenceGuideline: a guideline of the specification, not a rule to check:
         //   OtherReference should be used for an account opening or an account modification instruction sent by proprietary way or for system references. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.

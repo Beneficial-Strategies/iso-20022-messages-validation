@@ -47,10 +47,16 @@ public partial class TransferCancellationStatusReportV07Validator : AbstractVali
         // ── RelatedReferenceRule ── if Reference.RelatedReference.MessageName is present: Reference.RelatedReference.MessageName starts with one of sese.002,sese.006,sese.009,sese.014
         // If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014.
         // (the rule is read from the prose (translations/RelatedReferenceRule.6b94c1fc.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.Reference as BeneficialStrategies.Iso20022.Choices.References64Choice.IRelatedReference)?.MessageName is not null) || (RuleOps.StartsWithAny((x?.Reference as BeneficialStrategies.Iso20022.Choices.References64Choice.IRelatedReference)?.MessageName, "sese.002", "sese.006", "sese.009", "sese.014")))
-            .WithName("RelatedReferenceRule")
-            .WithMessage("TransferCancellationStatusReportV07: If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014. (RelatedReferenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RelatedReferenceRule", "TransferCancellationStatusReportV07: If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014. (RelatedReferenceRule).", property, expected);
+            if ((x?.Reference as BeneficialStrategies.Iso20022.Choices.References64Choice.IRelatedReference)?.MessageName is not null)
+            {
+                if (!(RuleOps.StartsWithAny((x?.Reference as BeneficialStrategies.Iso20022.Choices.References64Choice.IRelatedReference)?.MessageName, "sese.002", "sese.006", "sese.009", "sese.014")))
+                    Fail("Reference.RelatedReference.MessageName", "Reference.RelatedReference.MessageName starts with one of sese.002,sese.006,sese.009,sese.014");
+            }
+        });
 
         AddHandWrittenRules();
     }

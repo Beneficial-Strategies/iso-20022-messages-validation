@@ -39,10 +39,16 @@ public partial class FundCashForecast2Validator : AbstractValidator<IFundCashFor
         // ── ExceptionalCashFlowIndicatorRule ── if ExceptionalNetCashFlowIndicator equals true: SortingCriteriaDetails.ForecastBreakdownDetails.CashInForecastDetails.ExceptionalCashFlowIndicator is present or SortingCriteriaDetails.ForecastBreakdownDetails.CashOutForecastDetails.ExceptionalCashFlowIndicator is present
         // If ExceptionalNetCashFlowIndicator is "true" or "1" (Yes), then either SortingCriteriaDetails/ForecastBreakdownDetails/CashInForecastDetails/ExceptionalCashFlowIndicator or SortingCriteriaDetails/ForecastBreakdownDetails/CashOutForecastDetails/ExceptionalCashFlowIndicator, or both, must be present.
         // (the rule is read from the prose (translations/ExceptionalCashFlowIndicatorRule.dc2d42b5.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ExceptionalNetCashFlowIndicator, "true")) || (((x?.SortingCriteriaDetails ?? []).Any(i1 => (i1?.ForecastBreakdownDetails ?? []).Any(i2 => (i2?.CashInForecastDetails ?? []).Any(i3 => i3?.ExceptionalCashFlowIndicator is not null)))) || ((x?.SortingCriteriaDetails ?? []).Any(i4 => (i4?.ForecastBreakdownDetails ?? []).Any(i5 => (i5?.CashOutForecastDetails ?? []).Any(i6 => i6?.ExceptionalCashFlowIndicator is not null))))))
-            .WithName("ExceptionalCashFlowIndicatorRule")
-            .WithMessage("FundCashForecast2: If ExceptionalNetCashFlowIndicator is \"true\" or \"1\" (Yes), then either SortingCriteriaDetails/ForecastBreakdownDetails/CashInForecastDetails/ExceptionalCashFlowIndicator or SortingCriteriaDetails/ForecastBreakdownDetails/CashOutForecastDetails/ExceptionalCashFlowIndicator, or both, must be present. (ExceptionalCashFlowIndicatorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ExceptionalCashFlowIndicatorRule", "FundCashForecast2: If ExceptionalNetCashFlowIndicator is \"true\" or \"1\" (Yes), then either SortingCriteriaDetails/ForecastBreakdownDetails/CashInForecastDetails/ExceptionalCashFlowIndicator or SortingCriteriaDetails/ForecastBreakdownDetails/CashOutForecastDetails/ExceptionalCashFlowIndicator, or both, must be present. (ExceptionalCashFlowIndicatorRule).", property, expected);
+            if (RuleOps.IsText(x?.ExceptionalNetCashFlowIndicator, "true"))
+            {
+                if (!(((x?.SortingCriteriaDetails ?? []).Any(i1 => (i1?.ForecastBreakdownDetails ?? []).Any(i2 => (i2?.CashInForecastDetails ?? []).Any(i3 => i3?.ExceptionalCashFlowIndicator is not null)))) || ((x?.SortingCriteriaDetails ?? []).Any(i4 => (i4?.ForecastBreakdownDetails ?? []).Any(i5 => (i5?.CashOutForecastDetails ?? []).Any(i6 => i6?.ExceptionalCashFlowIndicator is not null))))))
+                    Fail("SortingCriteriaDetails.ForecastBreakdownDetails.CashInForecastDetails.ExceptionalCashFlowIndicator", "one of these must hold: SortingCriteriaDetails.ForecastBreakdownDetails.CashInForecastDetails.ExceptionalCashFlowIndicator is present or SortingCriteriaDetails.ForecastBreakdownDetails.CashOutForecastDetails.ExceptionalCashFlowIndicator is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

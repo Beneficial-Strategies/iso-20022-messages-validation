@@ -23,10 +23,16 @@ public partial class MemberCriteria4Validator : AbstractValidator<IMemberCriteri
         // ── ReturnCriteriaAndOrSearchCriteriaRule ── if ReturnCriteria is absent: SearchCriteria is present
         // If ReturnCriteria is not present, then at least one occurrence of SearchCriteria must be present. If ReturnCriteria is present, then any occurrence of SearchCriteria is optional.
         // (the rule is read from the prose (translations/ReturnCriteriaAndOrSearchCriteriaRule.fd05791c.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.ReturnCriteria is not null)) || ((x?.SearchCriteria?.Any() ?? false)))
-            .WithName("ReturnCriteriaAndOrSearchCriteriaRule")
-            .WithMessage("MemberCriteria4: If ReturnCriteria is not present, then at least one occurrence of SearchCriteria must be present. If ReturnCriteria is present, then any occurrence of SearchCriteria is optional. (ReturnCriteriaAndOrSearchCriteriaRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReturnCriteriaAndOrSearchCriteriaRule", "MemberCriteria4: If ReturnCriteria is not present, then at least one occurrence of SearchCriteria must be present. If ReturnCriteria is present, then any occurrence of SearchCriteria is optional. (ReturnCriteriaAndOrSearchCriteriaRule).", property, expected);
+            if (!(x?.ReturnCriteria is not null))
+            {
+                if (!((x?.SearchCriteria?.Any() ?? false)))
+                    Fail("SearchCriteria", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -22,17 +22,29 @@ public partial class Trigger1Validator : AbstractValidator<ITrigger1>
 
         // ── DateChoiceAndDocumentaryEvent1Rule ── if DateChoice is absent: DocumentaryEvent[*] is present
         // Either DateChoice or at least one occurrence of DocumentaryEvent must be present. Both may be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.DateChoice_ is not null)) || (((x?.DocumentaryEvent ?? []).All(i1 => i1 is not null)) && ((x?.DocumentaryEvent?.Any() ?? false))))
-            .WithName("DateChoiceAndDocumentaryEvent1Rule")
-            .WithMessage("Trigger1: Either DateChoice or at least one occurrence of DocumentaryEvent must be present. Both may be present. (DateChoiceAndDocumentaryEvent1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DateChoiceAndDocumentaryEvent1Rule", "Trigger1: Either DateChoice or at least one occurrence of DocumentaryEvent must be present. Both may be present. (DateChoiceAndDocumentaryEvent1Rule).", property, expected);
+            if (!(x?.DateChoice_ is not null))
+            {
+                if (!(((x?.DocumentaryEvent ?? []).All(i1 => i1 is not null)) && ((x?.DocumentaryEvent?.Any() ?? false))))
+                    Fail("DocumentaryEvent[*]", "must be present");
+            }
+        });
 
         // ── DateChoiceAndDocumentaryEvent2Rule ── if DocumentaryEvent[*] is absent: DateChoice is present
         // Either DateChoice or at least one occurrence of DocumentaryEvent must be present. Both may be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.DocumentaryEvent ?? []).All(i1 => !(i1 is not null))) || (x?.DateChoice_ is not null))
-            .WithName("DateChoiceAndDocumentaryEvent2Rule")
-            .WithMessage("Trigger1: Either DateChoice or at least one occurrence of DocumentaryEvent must be present. Both may be present. (DateChoiceAndDocumentaryEvent2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DateChoiceAndDocumentaryEvent2Rule", "Trigger1: Either DateChoice or at least one occurrence of DocumentaryEvent must be present. Both may be present. (DateChoiceAndDocumentaryEvent2Rule).", property, expected);
+            if ((x?.DocumentaryEvent ?? []).All(i1 => !(i1 is not null)))
+            {
+                if (!(x?.DateChoice_ is not null))
+                    Fail("DateChoice", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

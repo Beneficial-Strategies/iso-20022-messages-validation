@@ -24,10 +24,13 @@ public partial class TrackerStatusAndTransaction18Validator : AbstractValidator<
 
         // ── RejectReturnReasonRule ── TransactionStatus.RejectReturnReason[*] is absent or Transaction[*].RejectReturnReason[*] is absent
         // TransactionStatus/RejectReturnReason must be absent or Transaction/RejectReturnReason must be absent.
-        RuleFor(x => x)
-            .Must(x => ((x?.TransactionStatus?.RejectReturnReason ?? []).All(i1 => !(i1 is not null))) || ((x?.Transaction ?? []).All(i2 => (i2?.RejectReturnReason ?? []).All(i3 => !(i3 is not null)))))
-            .WithName("RejectReturnReasonRule")
-            .WithMessage("TrackerStatusAndTransaction18: TransactionStatus/RejectReturnReason must be absent or Transaction/RejectReturnReason must be absent. (RejectReturnReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RejectReturnReasonRule", "TrackerStatusAndTransaction18: TransactionStatus/RejectReturnReason must be absent or Transaction/RejectReturnReason must be absent. (RejectReturnReasonRule).", property, expected);
+            if (!(((x?.TransactionStatus?.RejectReturnReason ?? []).All(i1 => !(i1 is not null))) || ((x?.Transaction ?? []).All(i2 => (i2?.RejectReturnReason ?? []).All(i3 => !(i3 is not null))))))
+                Fail("TransactionStatus.RejectReturnReason[*]", "one of these must hold: TransactionStatus.RejectReturnReason[*] is absent or Transaction[*].RejectReturnReason[*] is absent");
+        });
 
         AddHandWrittenRules();
     }

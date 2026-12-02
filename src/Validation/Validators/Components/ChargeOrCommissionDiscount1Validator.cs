@@ -21,10 +21,13 @@ public partial class ChargeOrCommissionDiscount1Validator : AbstractValidator<IC
 
         // ── DiscountElementRule ── Amount is present or Rate is present or Basis is present
         // Amount Or Rate Or Basis must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Amount is not null) || (x?.Rate is not null) || (x?.Basis is not null))
-            .WithName("DiscountElementRule")
-            .WithMessage("ChargeOrCommissionDiscount1: Amount Or Rate Or Basis must be present. (DiscountElementRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DiscountElementRule", "ChargeOrCommissionDiscount1: Amount Or Rate Or Basis must be present. (DiscountElementRule).", property, expected);
+            if (!((x?.Amount is not null) || (x?.Rate is not null) || (x?.Basis is not null)))
+                Fail("Amount", "one of these must hold: Amount is present or Rate is present or Basis is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -35,17 +35,29 @@ public partial class Statement78Validator : AbstractValidator<IStatement78>
 
         // ── FutureMarketToMarketPendingRule ── if StatementBasis.Code equals FutureMarkToMarket: StatusType equals Confirmed
         // When the report basis is Future Market-to-Market, the status type indicator must be set to confirmed.
-        RuleFor(x => x)
-            .Must(x => !((x?.StatementBasis as BeneficialStrategies.Iso20022.Choices.StatementBasis14Choice.ICode)?.Value == StatementBasis3Code.FutureMarkToMarket) || (x?.StatusType == StatementStatusType1Code.Confirmed))
-            .WithName("FutureMarketToMarketPendingRule")
-            .WithMessage("Statement78: When the report basis is Future Market-to-Market, the status type indicator must be set to confirmed. (FutureMarketToMarketPendingRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FutureMarketToMarketPendingRule", "Statement78: When the report basis is Future Market-to-Market, the status type indicator must be set to confirmed. (FutureMarketToMarketPendingRule).", property, expected);
+            if ((x?.StatementBasis as BeneficialStrategies.Iso20022.Choices.StatementBasis14Choice.ICode)?.Value == StatementBasis3Code.FutureMarkToMarket)
+            {
+                if (!(x?.StatusType == StatementStatusType1Code.Confirmed))
+                    Fail("StatusType", "must equal Confirmed");
+            }
+        });
 
         // ── DeltaPendingRule ── if UpdateType.Code equals Delta: StatusType equals Pending
         // If the update type is set to Delta then the Status type must be pending.
-        RuleFor(x => x)
-            .Must(x => !((x?.UpdateType as BeneficialStrategies.Iso20022.Choices.UpdateType15Choice.ICode)?.Value == StatementUpdateType1Code.Delta) || (x?.StatusType == StatementStatusType1Code.Pending))
-            .WithName("DeltaPendingRule")
-            .WithMessage("Statement78: If the update type is set to Delta then the Status type must be pending. (DeltaPendingRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeltaPendingRule", "Statement78: If the update type is set to Delta then the Status type must be pending. (DeltaPendingRule).", property, expected);
+            if ((x?.UpdateType as BeneficialStrategies.Iso20022.Choices.UpdateType15Choice.ICode)?.Value == StatementUpdateType1Code.Delta)
+            {
+                if (!(x?.StatusType == StatementStatusType1Code.Pending))
+                    Fail("StatusType", "must equal Pending");
+            }
+        });
 
         // ActivityindicatorUsageRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance on when the indicator is used (to say that a report is blank on purpose); the reason for sending a blank report is not in the message data
         //   It is present to indicate whether any information is reported in the report or whether it is a blank report with no information present as there is nothing to report. For example, there may not be any transaction present to report, but the report needs to be done as a part of commitment.

@@ -43,10 +43,16 @@ public partial class MeetingInstructionV11Validator : AbstractValidator<IMeeting
 
         // ── PaginationRule ── if Pagination is present: MeetingInstructionIdentification is present
         // If pagination is present, then MeetingInstructionIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Pagination is not null) || (x?.MeetingInstructionIdentification is not null))
-            .WithName("PaginationRule")
-            .WithMessage("MeetingInstructionV11: If pagination is present, then MeetingInstructionIdentification must be present. (PaginationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaginationRule", "MeetingInstructionV11: If pagination is present, then MeetingInstructionIdentification must be present. (PaginationRule).", property, expected);
+            if (x?.Pagination is not null)
+            {
+                if (!(x?.MeetingInstructionIdentification is not null))
+                    Fail("MeetingInstructionIdentification", "must be present");
+            }
+        });
 
         // EntitlementFixingDate1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the condition (Confirmation of Holding Required) is an element of the MeetingNotification, another message, and the text names no element of this type for it or for the Entitlement Fixing Date: not checkable on this message
         //   If Confirmation of Holding Required in MeetingNotification is set to Y, then Entitlement Fixing Date must be provided.

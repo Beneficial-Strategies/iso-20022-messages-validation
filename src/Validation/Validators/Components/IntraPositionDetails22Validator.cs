@@ -44,10 +44,16 @@ public partial class IntraPositionDetails22Validator : AbstractValidator<IIntraP
 
         // ── BalanceFromToRule ── if BalanceFrom.Type.Code is present and BalanceTo.Type.Code is present: BalanceFrom.Type.Code differs from /BalanceTo/Type/Code
         // The SecuritiesBalanceType of BalanceFrom must be different from the SecuritiesBalanceType of BalanceTo.
-        RuleFor(x => x)
-            .Must(x => !(((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType3Choice.ICode) is not null) && ((x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType3Choice.ICode) is not null)) || ((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType3Choice.ICode)?.Value != (x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType3Choice.ICode)?.Value))
-            .WithName("BalanceFromToRule")
-            .WithMessage("IntraPositionDetails22: The SecuritiesBalanceType of BalanceFrom must be different from the SecuritiesBalanceType of BalanceTo. (BalanceFromToRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceFromToRule", "IntraPositionDetails22: The SecuritiesBalanceType of BalanceFrom must be different from the SecuritiesBalanceType of BalanceTo. (BalanceFromToRule).", property, expected);
+            if (((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType3Choice.ICode) is not null) && ((x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType3Choice.ICode) is not null))
+            {
+                if (!((x?.BalanceFrom?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType3Choice.ICode)?.Value != (x?.BalanceTo?.Type as BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType3Choice.ICode)?.Value))
+                    Fail("BalanceFrom.Type.Code", "must differ from BalanceTo.Type.Code");
+            }
+        });
 
         AddHandWrittenRules();
     }

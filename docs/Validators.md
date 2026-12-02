@@ -29,11 +29,19 @@ For each type, from the specification's own data:
   for one; each child has its own validator, injected, with a second constructor that builds the defaults (the **two-constructor
   pattern**).
 * **Every constraint that has a machine-readable expression** (a `RuleDefinition`), as a rule that carries the ISO name of the
-  constraint (`.WithName("ChargesAccountAgentRule")`), a one-line reading and the specification's own text.
+  constraint, a one-line reading and the specification's own text.
 * **Every constraint given only in prose**, as a rule read once from its text and kept as data in `translations/` (see below).
 * **Open codes** (one of the code types whose values come from outside the model) by the validator of their code set, which reads a
   registry; `AddIso20022LiveExternalCodes()` checks them against the live list (`docs/ExternalCodeSets.md`).
 * **Choices**, alternative by alternative (`<Choice>_Validator`).
+
+**What a failure of a generated rule says.** The name of the rule is the failure's `ErrorCode` (`"ChargesAccountAgentRule"`), the same in every
+type that carries it. The `PropertyName` is the field that is wrong, as FluentValidation names a property, with the whole path from the object
+that was validated and the row of a collection: `CreditTransferTransactionInformation[2].InstructedAgent`, `Record[0].ChargesAccount.Identification`.
+The message is the specification's text of the rule, then the field and what it expects (`must not be present`, `must equal the sum of Item.Amount`);
+it carries no value of the message, which may be private (a code of a code set may be named). A rule about a collection that all rows must satisfy
+(each row different, at most one row of a kind) names each offending row, and for a repeat the row it repeats. Code that picks a rule out of the
+errors uses `ErrorCode`, not `PropertyName`.
 
 What it does not check, and why, is in the next section.
 

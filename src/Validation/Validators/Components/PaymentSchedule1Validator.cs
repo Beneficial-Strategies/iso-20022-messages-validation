@@ -18,10 +18,13 @@ public partial class PaymentSchedule1Validator : AbstractValidator<IPaymentSched
 
         // ── PaymentScheduleItemRule ── PaymentScheduleIdentification is present or Amount is present or ExpectedDate is present or DueDate is present or AdditionalInformation is present
         // At least on element must be present in PaymentSchedule.
-        RuleFor(x => x)
-            .Must(x => (x?.PaymentScheduleIdentification is not null) || (x?.Amount is not null) || (x?.ExpectedDate is not null) || (x?.DueDate is not null) || (x?.AdditionalInformation is not null))
-            .WithName("PaymentScheduleItemRule")
-            .WithMessage("PaymentSchedule1: At least on element must be present in PaymentSchedule. (PaymentScheduleItemRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentScheduleItemRule", "PaymentSchedule1: At least on element must be present in PaymentSchedule. (PaymentScheduleItemRule).", property, expected);
+            if (!((x?.PaymentScheduleIdentification is not null) || (x?.Amount is not null) || (x?.ExpectedDate is not null) || (x?.DueDate is not null) || (x?.AdditionalInformation is not null)))
+                Fail("PaymentScheduleIdentification", "one of these must hold: PaymentScheduleIdentification is present or Amount is present or ExpectedDate is present or DueDate is present or AdditionalInformation is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -62,7 +62,7 @@ public class IntraBalanceCancellation7ValidatorTests
             .Set(x => x.Cancellation).To([IsoDataFactory.With(MinimalItem(), b2 => b2
             .Set(x2 => x2.CashAccount).To(ValidAccount()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "CashAccountRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "CashAccountRule");
     }
 
     [Fact]
@@ -71,14 +71,14 @@ public class IntraBalanceCancellation7ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.CashAccount).To(null));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "CashAccountRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "CashAccountRule");
     }
 
     [Fact]
     public void TopLevelCashAccountOnly_DoesNotViolate_CashAccountRule()
     {
         var result = _sut.Validate(ValidMessage());
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "CashAccountRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "CashAccountRule");
     }
 
     // ── CashAccountOwnerRule ──────────────────────────────────────────────────
@@ -113,7 +113,7 @@ public class IntraBalanceCancellation7ValidatorTests
             .Set(x => x.Cancellation).To([IsoDataFactory.With(MinimalItem(), b2 => b2
             .Set(x2 => x2.ProcessingStatus).To(ValidStatus()))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ProcessingStatusRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ProcessingStatusRule");
     }
 
     [Fact]
@@ -122,7 +122,7 @@ public class IntraBalanceCancellation7ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.ProcessingStatus).To(null));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "ProcessingStatusRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ProcessingStatusRule");
     }
 
     // ── CashAccountServicerRule ───────────────────────────────────────────────

@@ -22,10 +22,13 @@ public partial class EndOfDayRequirement1Validator : AbstractValidator<IEndOfDay
         // ── MarginPresenceRule ── InitialMarginRequirement is present or VariationMarginRequirement is present
         // At least one margin (initial or variation) must be present.
         // (the rule is read from the prose (translations/MarginPresenceRule.3e37d784.json))
-        RuleFor(x => x)
-            .Must(x => (x?.InitialMarginRequirement is not null) || (x?.VariationMarginRequirement is not null))
-            .WithName("MarginPresenceRule")
-            .WithMessage("EndOfDayRequirement1: At least one margin (initial or variation) must be present. (MarginPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MarginPresenceRule", "EndOfDayRequirement1: At least one margin (initial or variation) must be present. (MarginPresenceRule).", property, expected);
+            if (!((x?.InitialMarginRequirement is not null) || (x?.VariationMarginRequirement is not null)))
+                Fail("InitialMarginRequirement", "one of these must hold: InitialMarginRequirement is present or VariationMarginRequirement is present");
+        });
 
         AddHandWrittenRules();
     }

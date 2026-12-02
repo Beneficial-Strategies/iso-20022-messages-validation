@@ -20,10 +20,13 @@ public partial class ClearingPartyAndTime8Validator : AbstractValidator<IClearin
 
         // ── OneElementPresentRule ── CCP is present or ClearingDateTime is present
         // At least one of the 2 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.CCP is not null) || (x?.ClearingDateTime is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("ClearingPartyAndTime8: At least one of the 2 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "ClearingPartyAndTime8: At least one of the 2 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.CCP is not null) || (x?.ClearingDateTime is not null)))
+                Fail("CCP", "one of these must hold: CCP is present or ClearingDateTime is present");
+        });
 
         AddHandWrittenRules();
     }

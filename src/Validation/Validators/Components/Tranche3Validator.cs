@@ -16,10 +16,13 @@ public partial class Tranche3Validator : AbstractValidator<ITranche3>
     {
         // ── OneElementPresentRule ── AttachmentPoint is present or DetachmentPoint is present
         // At least one of the 2 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.AttachmentPoint is not null) || (x?.DetachmentPoint is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("Tranche3: At least one of the 2 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "Tranche3: At least one of the 2 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.AttachmentPoint is not null) || (x?.DetachmentPoint is not null)))
+                Fail("AttachmentPoint", "one of these must hold: AttachmentPoint is present or DetachmentPoint is present");
+        });
 
         AddHandWrittenRules();
     }

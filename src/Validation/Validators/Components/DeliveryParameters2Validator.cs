@@ -22,10 +22,21 @@ public partial class DeliveryParameters2Validator : AbstractValidator<IDeliveryP
         // ── NameAndAddress1Rule ── if RegisteredAddressIndicator equals true: NameAndAddress is absent; and if RegisteredAddressIndicator equals false: NameAndAddress is present
         // If RegisteredAddressIndicator is "true" or "1" (Yes), then NameAndAddress is not allowed. If RegisteredAddressIndicator is "false" or "0" (No), then NameAndAddress must be present.
         // (the rule is read from the prose (translations/NameAndAddress1Rule.8f958394.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.RegisteredAddressIndicator, "true")) || (!(x?.NameAndAddress is not null))) && (!(RuleOps.IsText(x?.RegisteredAddressIndicator, "false")) || (x?.NameAndAddress is not null)))
-            .WithName("NameAndAddress1Rule")
-            .WithMessage("DeliveryParameters2: If RegisteredAddressIndicator is \"true\" or \"1\" (Yes), then NameAndAddress is not allowed. If RegisteredAddressIndicator is \"false\" or \"0\" (No), then NameAndAddress must be present. (NameAndAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NameAndAddress1Rule", "DeliveryParameters2: If RegisteredAddressIndicator is \"true\" or \"1\" (Yes), then NameAndAddress is not allowed. If RegisteredAddressIndicator is \"false\" or \"0\" (No), then NameAndAddress must be present. (NameAndAddress1Rule).", property, expected);
+            if (RuleOps.IsText(x?.RegisteredAddressIndicator, "true"))
+            {
+                if (!(!(x?.NameAndAddress is not null)))
+                    Fail("NameAndAddress", "must not be present");
+            }
+            if (RuleOps.IsText(x?.RegisteredAddressIndicator, "false"))
+            {
+                if (!(x?.NameAndAddress is not null))
+                    Fail("NameAndAddress", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

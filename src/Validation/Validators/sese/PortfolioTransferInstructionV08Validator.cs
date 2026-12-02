@@ -58,10 +58,16 @@ public partial class PortfolioTransferInstructionV08Validator : AbstractValidato
         // ── NomineeAccountServicerRule ── if NomineeAccount.Servicer is present: NomineeAccount.Servicer differs from /TransferorAccount/Servicer
         // NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer.
         // (the rule is read from the prose (translations/NomineeAccountServicerRule.be277fa4.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.NomineeAccount?.Servicer is not null) || (x?.NomineeAccount?.Servicer != x?.TransferorAccount?.Servicer))
-            .WithName("NomineeAccountServicerRule")
-            .WithMessage("PortfolioTransferInstructionV08: NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer. (NomineeAccountServicerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NomineeAccountServicerRule", "PortfolioTransferInstructionV08: NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer. (NomineeAccountServicerRule).", property, expected);
+            if (x?.NomineeAccount?.Servicer is not null)
+            {
+                if (!(x?.NomineeAccount?.Servicer != x?.TransferorAccount?.Servicer))
+                    Fail("NomineeAccount.Servicer", "must differ from TransferorAccount.Servicer");
+            }
+        });
 
         // PortfolioRule: a known issue (docs/KnownRuleChallenges.md), not checked: Both sentences only say that elements 'may be present' if ProductTransfer/Portfolio is present: they forbid nothing, so there is nothing to check.
         //   If any occurrence of ProductTransfer\Portfolio is present, then one or more elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present. If any occurrence of ProductTransfer\Portfolio is present, then one or more elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.
@@ -69,34 +75,70 @@ public partial class PortfolioTransferInstructionV08Validator : AbstractValidato
         // ── InvestorRule ── if PrimaryIndividualInvestor is absent: SecondaryIndividualInvestor is absent and OtherIndividualInvestor is absent
         // If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed.
         // (the rule is read from the prose (translations/InvestorRule.87a4d939.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.PrimaryIndividualInvestor is not null)) || ((!(x?.SecondaryIndividualInvestor is not null)) && ((x?.OtherIndividualInvestor ?? []).All(i1 => !(i1 is not null)))))
-            .WithName("InvestorRule")
-            .WithMessage("PortfolioTransferInstructionV08: If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed. (InvestorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InvestorRule", "PortfolioTransferInstructionV08: If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed. (InvestorRule).", property, expected);
+            if (!(x?.PrimaryIndividualInvestor is not null))
+            {
+                if (!(!(x?.SecondaryIndividualInvestor is not null)))
+                    Fail("SecondaryIndividualInvestor", "must not be present");
+                if (!((x?.OtherIndividualInvestor ?? []).All(i1 => !(i1 is not null))))
+                    Fail("OtherIndividualInvestor", "must not be present");
+            }
+        });
 
         // ── CorporateRule ── if PrimaryCorporateInvestor is absent: SecondaryCorporateInvestor is absent and OtherCorporateInvestor is absent
         // If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed.
         // (the rule is read from the prose (translations/CorporateRule.1f25379f.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.PrimaryCorporateInvestor is not null)) || ((!(x?.SecondaryCorporateInvestor is not null)) && ((x?.OtherCorporateInvestor ?? []).All(i1 => !(i1 is not null)))))
-            .WithName("CorporateRule")
-            .WithMessage("PortfolioTransferInstructionV08: If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed. (CorporateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CorporateRule", "PortfolioTransferInstructionV08: If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed. (CorporateRule).", property, expected);
+            if (!(x?.PrimaryCorporateInvestor is not null))
+            {
+                if (!(!(x?.SecondaryCorporateInvestor is not null)))
+                    Fail("SecondaryCorporateInvestor", "must not be present");
+                if (!((x?.OtherCorporateInvestor ?? []).All(i1 => !(i1 is not null))))
+                    Fail("OtherCorporateInvestor", "must not be present");
+            }
+        });
 
         // ── DesignationRule ── if ProductTransfer[*].Portfolio.ISA is present: TransferorAccount.Designation is absent
         // If any occurrence of ProductTransfer/Portfolio/ISA is present, then TransferorAccount/Designation is not allowed. If any occurrence of ProductTransfer/Portfolio/Portfolio is present, then TransferorAccount/Designation is allowed.
         // (the rule is read from the prose (translations/DesignationRule.87173341.json))
-        RuleFor(x => x)
-            .Must(x => !(((x?.ProductTransfer ?? []).All(i1 => (i1?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null)) && ((x?.ProductTransfer ?? []).Any(i2 => (i2?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null))) || (!(x?.TransferorAccount?.Designation is not null)))
-            .WithName("DesignationRule")
-            .WithMessage("PortfolioTransferInstructionV08: If any occurrence of ProductTransfer/Portfolio/ISA is present, then TransferorAccount/Designation is not allowed. If any occurrence of ProductTransfer/Portfolio/Portfolio is present, then TransferorAccount/Designation is allowed. (DesignationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DesignationRule", "PortfolioTransferInstructionV08: If any occurrence of ProductTransfer/Portfolio/ISA is present, then TransferorAccount/Designation is not allowed. If any occurrence of ProductTransfer/Portfolio/Portfolio is present, then TransferorAccount/Designation is allowed. (DesignationRule).", property, expected);
+            if (((x?.ProductTransfer ?? []).All(i1 => (i1?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null)) && ((x?.ProductTransfer ?? []).Any(i2 => (i2?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null)))
+            {
+                if (!(!(x?.TransferorAccount?.Designation is not null)))
+                    Fail("TransferorAccount.Designation", "must not be present");
+            }
+        });
 
         // ── ISARule ── if ProductTransfer[*].Portfolio.ISA is present: SecondaryIndividualInvestor is absent and OtherIndividualInvestor is absent and PrimaryCorporateInvestor is absent and SecondaryCorporateInvestor is absent and OtherCorporateInvestor is absent
         // If any occurrence of ProductTransfer/Portfolio/ISA is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If any occurrence of ProductTransfer/Portfolio/ISA is present then the elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed.
         // (the rule is read from the prose (translations/ISARule.88308226.json))
-        RuleFor(x => x)
-            .Must(x => !(((x?.ProductTransfer ?? []).All(i3 => (i3?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null)) && ((x?.ProductTransfer ?? []).Any(i4 => (i4?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null))) || ((!(x?.SecondaryIndividualInvestor is not null)) && ((x?.OtherIndividualInvestor ?? []).All(i1 => !(i1 is not null))) && (!(x?.PrimaryCorporateInvestor is not null)) && (!(x?.SecondaryCorporateInvestor is not null)) && ((x?.OtherCorporateInvestor ?? []).All(i2 => !(i2 is not null)))))
-            .WithName("ISARule")
-            .WithMessage("PortfolioTransferInstructionV08: If any occurrence of ProductTransfer/Portfolio/ISA is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If any occurrence of ProductTransfer/Portfolio/ISA is present then the elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed. (ISARule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ISARule", "PortfolioTransferInstructionV08: If any occurrence of ProductTransfer/Portfolio/ISA is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If any occurrence of ProductTransfer/Portfolio/ISA is present then the elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed. (ISARule).", property, expected);
+            if (((x?.ProductTransfer ?? []).All(i1 => (i1?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null)) && ((x?.ProductTransfer ?? []).Any(i2 => (i2?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null)))
+            {
+                if (!(!(x?.SecondaryIndividualInvestor is not null)))
+                    Fail("SecondaryIndividualInvestor", "must not be present");
+                if (!((x?.OtherIndividualInvestor ?? []).All(i3 => !(i3 is not null))))
+                    Fail("OtherIndividualInvestor", "must not be present");
+                if (!(!(x?.PrimaryCorporateInvestor is not null)))
+                    Fail("PrimaryCorporateInvestor", "must not be present");
+                if (!(!(x?.SecondaryCorporateInvestor is not null)))
+                    Fail("SecondaryCorporateInvestor", "must not be present");
+                if (!((x?.OtherCorporateInvestor ?? []).All(i4 => !(i4 is not null))))
+                    Fail("OtherCorporateInvestor", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

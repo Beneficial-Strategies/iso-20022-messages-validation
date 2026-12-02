@@ -52,24 +52,42 @@ public partial class TripartyCollateralTransactionInstructionProcessingStatusAdv
 
         // ── MatchingStatusPresenceRule ── if MatchingStatus is absent: InstructionProcessingStatus is present or CancellationProcessingStatus is present
         // If matching status is absent then instruction processing status or cancellation processing status must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.MatchingStatus is not null)) || ((x?.InstructionProcessingStatus is not null) || (x?.CancellationProcessingStatus is not null)))
-            .WithName("MatchingStatusPresenceRule")
-            .WithMessage("TripartyCollateralTransactionInstructionProcessingStatusAdviceV01: If matching status is absent then instruction processing status or cancellation processing status must be present. (MatchingStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MatchingStatusPresenceRule", "TripartyCollateralTransactionInstructionProcessingStatusAdviceV01: If matching status is absent then instruction processing status or cancellation processing status must be present. (MatchingStatusPresenceRule).", property, expected);
+            if (!(x?.MatchingStatus is not null))
+            {
+                if (!((x?.InstructionProcessingStatus is not null) || (x?.CancellationProcessingStatus is not null)))
+                    Fail("InstructionProcessingStatus", "one of these must hold: InstructionProcessingStatus is present or CancellationProcessingStatus is present");
+            }
+        });
 
         // ── InstructionProcessingStatusPresenceRule ── if InstructionProcessingStatus is absent: MatchingStatus is present or CancellationProcessingStatus is present
         // If instruction process allocation status is absent then matching status or cancellation processing status must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.InstructionProcessingStatus is not null)) || ((x?.MatchingStatus is not null) || (x?.CancellationProcessingStatus is not null)))
-            .WithName("InstructionProcessingStatusPresenceRule")
-            .WithMessage("TripartyCollateralTransactionInstructionProcessingStatusAdviceV01: If instruction process allocation status is absent then matching status or cancellation processing status must be present. (InstructionProcessingStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructionProcessingStatusPresenceRule", "TripartyCollateralTransactionInstructionProcessingStatusAdviceV01: If instruction process allocation status is absent then matching status or cancellation processing status must be present. (InstructionProcessingStatusPresenceRule).", property, expected);
+            if (!(x?.InstructionProcessingStatus is not null))
+            {
+                if (!((x?.MatchingStatus is not null) || (x?.CancellationProcessingStatus is not null)))
+                    Fail("MatchingStatus", "one of these must hold: MatchingStatus is present or CancellationProcessingStatus is present");
+            }
+        });
 
         // ── CancellationProcessingStatusPresenceRule ── if CancellationProcessingStatus is absent: InstructionProcessingStatus is present or MatchingStatus is present
         // If cancellation processing status is absent then instruction processing status or matching status must be present.
-        RuleFor(x => x)
-            .Must(x => !(!(x?.CancellationProcessingStatus is not null)) || ((x?.InstructionProcessingStatus is not null) || (x?.MatchingStatus is not null)))
-            .WithName("CancellationProcessingStatusPresenceRule")
-            .WithMessage("TripartyCollateralTransactionInstructionProcessingStatusAdviceV01: If cancellation processing status is absent then instruction processing status or matching status must be present. (CancellationProcessingStatusPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CancellationProcessingStatusPresenceRule", "TripartyCollateralTransactionInstructionProcessingStatusAdviceV01: If cancellation processing status is absent then instruction processing status or matching status must be present. (CancellationProcessingStatusPresenceRule).", property, expected);
+            if (!(x?.CancellationProcessingStatus is not null))
+            {
+                if (!((x?.InstructionProcessingStatus is not null) || (x?.MatchingStatus is not null)))
+                    Fail("InstructionProcessingStatus", "one of these must hold: InstructionProcessingStatus is present or MatchingStatus is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

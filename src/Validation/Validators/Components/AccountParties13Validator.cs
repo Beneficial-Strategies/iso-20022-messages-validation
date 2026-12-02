@@ -39,10 +39,16 @@ public partial class AccountParties13Validator : AbstractValidator<IAccountParti
         // ── BeneficiaryRule ── if CustodianForMinor is present: Beneficiary is present
         // If PrincipalAccountParty/CustodianForMinor is present, then at least one occurrence of Beneficiary must be present.
         // (the rule is read from the prose (translations/BeneficiaryRule.5d099fc2.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.CustodianForMinor is not null) || ((x?.Beneficiary?.Any() ?? false)))
-            .WithName("BeneficiaryRule")
-            .WithMessage("AccountParties13: If PrincipalAccountParty/CustodianForMinor is present, then at least one occurrence of Beneficiary must be present. (BeneficiaryRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BeneficiaryRule", "AccountParties13: If PrincipalAccountParty/CustodianForMinor is present, then at least one occurrence of Beneficiary must be present. (BeneficiaryRule).", property, expected);
+            if (x?.CustodianForMinor is not null)
+            {
+                if (!((x?.Beneficiary?.Any() ?? false)))
+                    Fail("Beneficiary", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -37,15 +37,22 @@ public partial class SubscriptionBulkOrder2Validator : AbstractValidator<ISubscr
         RuleFor(x => x)
             .Must(x => !(x?.BulkCashSettlementDetails is not null) || (RuleOps.AllSame((x?.IndividualOrderDetails ?? []).Select(i1 => i1?.NetAmount).Select(v => (object?)v?.Currency).Concat((x?.IndividualOrderDetails ?? []).Select(i2 => i2?.GrossAmount).Select(v => (object?)v?.Currency)))))
             .WithName("SettlementCurrency2Rule")
+            .WithErrorCode("SettlementCurrency2Rule")
             .WithMessage("SubscriptionBulkOrder2: If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualOrderDetails. (SettlementCurrency2Rule).");
 
         // ── BulkCashSettlementDetails3Rule ── if IndividualOrderDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.
         // (the rule is read from the prose (translations/BulkCashSettlementDetails3Rule.006e6ad3.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.IndividualOrderDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null)) || (!(x?.BulkCashSettlementDetails is not null)))
-            .WithName("BulkCashSettlementDetails3Rule")
-            .WithMessage("SubscriptionBulkOrder2: Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BulkCashSettlementDetails3Rule", "SubscriptionBulkOrder2: Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both. (BulkCashSettlementDetails3Rule).", property, expected);
+            if ((x?.IndividualOrderDetails ?? []).Any(i1 => i1?.CashSettlementDetails is not null))
+            {
+                if (!(!(x?.BulkCashSettlementDetails is not null)))
+                    Fail("BulkCashSettlementDetails", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

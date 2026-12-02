@@ -20,10 +20,16 @@ public partial class ReportingAssetBreakdown2Validator : AbstractValidator<IRepo
         // ── DebtIssuerTypeRule ── if ReportingAssetType equals BOND: DebtIssuerType is present
         // If ReportingAssetType is equal to value 'BOND', then DebtIssuerType must be present.
         // (the rule is read from the prose (translations/DebtIssuerTypeRule.2ebf611c.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ReportingAssetType == ProductType6Code.Bond) || (x?.DebtIssuerType is not null))
-            .WithName("DebtIssuerTypeRule")
-            .WithMessage("ReportingAssetBreakdown2: If ReportingAssetType is equal to value 'BOND', then DebtIssuerType must be present. (DebtIssuerTypeRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DebtIssuerTypeRule", "ReportingAssetBreakdown2: If ReportingAssetType is equal to value 'BOND', then DebtIssuerType must be present. (DebtIssuerTypeRule).", property, expected);
+            if (x?.ReportingAssetType == ProductType6Code.Bond)
+            {
+                if (!(x?.DebtIssuerType is not null))
+                    Fail("DebtIssuerType", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

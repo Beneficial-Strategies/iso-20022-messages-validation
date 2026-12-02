@@ -24,10 +24,13 @@ public partial class NotionalAmount6Validator : AbstractValidator<INotionalAmoun
 
         // ── OneElementPresentRule ── Amount is present or SchedulePeriod[*] is present or Currency is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Amount is not null) || (((x?.SchedulePeriod ?? []).All(i1 => i1 is not null)) && ((x?.SchedulePeriod?.Any() ?? false))) || (x?.Currency is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("NotionalAmount6: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "NotionalAmount6: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Amount is not null) || (((x?.SchedulePeriod ?? []).All(i1 => i1 is not null)) && ((x?.SchedulePeriod?.Any() ?? false))) || (x?.Currency is not null)))
+                Fail("Amount", "one of these must hold: Amount is present or SchedulePeriod[*] is present or Currency is present");
+        });
 
         AddHandWrittenRules();
     }

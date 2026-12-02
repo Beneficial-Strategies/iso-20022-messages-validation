@@ -16,10 +16,13 @@ public partial class OrderPriority1Validator : AbstractValidator<IOrderPriority1
     {
         // ── OneElementPresenceRule ── TimeStamp is present or Size is present
         // TimeStamp must be present or Size must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.TimeStamp is not null) || (x?.Size is not null))
-            .WithName("OneElementPresenceRule")
-            .WithMessage("OrderPriority1: TimeStamp must be present or Size must be present. (OneElementPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresenceRule", "OrderPriority1: TimeStamp must be present or Size must be present. (OneElementPresenceRule).", property, expected);
+            if (!((x?.TimeStamp is not null) || (x?.Size is not null)))
+                Fail("TimeStamp", "one of these must hold: TimeStamp is present or Size is present");
+        });
 
         AddHandWrittenRules();
     }

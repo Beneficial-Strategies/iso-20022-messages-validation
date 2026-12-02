@@ -23,10 +23,16 @@ public partial class Presentation4Validator : AbstractValidator<IPresentation4>
 
         // ── ElectronicDetailsRule ── if Medium.Code equals Paper: Document[*].ElectronicDetails[*] is absent
         // If /Medium/Code is equal to 'PAPR', then /Document[*]/ElectronicDetails[*] must be absent.
-        RuleFor(x => x)
-            .Must(x => !((x?.Medium as BeneficialStrategies.Iso20022.Choices.PresentationMedium1Choice.ICode)?.Value == PresentationMedium1Code.Paper) || ((x?.Document ?? []).All(i1 => (i1?.ElectronicDetails ?? []).All(i2 => !(i2 is not null)))))
-            .WithName("ElectronicDetailsRule")
-            .WithMessage("Presentation4: If /Medium/Code is equal to 'PAPR', then /Document[*]/ElectronicDetails[*] must be absent. (ElectronicDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ElectronicDetailsRule", "Presentation4: If /Medium/Code is equal to 'PAPR', then /Document[*]/ElectronicDetails[*] must be absent. (ElectronicDetailsRule).", property, expected);
+            if ((x?.Medium as BeneficialStrategies.Iso20022.Choices.PresentationMedium1Choice.ICode)?.Value == PresentationMedium1Code.Paper)
+            {
+                if (!((x?.Document ?? []).All(i1 => (i1?.ElectronicDetails ?? []).All(i2 => !(i2 is not null)))))
+                    Fail("Document[*].ElectronicDetails[*]", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

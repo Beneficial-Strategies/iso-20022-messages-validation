@@ -35,10 +35,13 @@ public partial class Penalty4Validator : AbstractValidator<IPenalty4>
 
         // ── CounterpartyCSDPresenceRule ── CounterpartyCSD is absent or PenaltyPerCounterparty[*].AccountServicer is absent
         // Either the CounterpartyCSD or PenaltyPerCounterparty/AccountServicer is informed but not both.
-        RuleFor(x => x)
-            .Must(x => (!(x?.CounterpartyCSD is not null)) || ((x?.PenaltyPerCounterparty ?? []).All(i1 => !(i1?.AccountServicer is not null))))
-            .WithName("CounterpartyCSDPresenceRule")
-            .WithMessage("Penalty4: Either the CounterpartyCSD or PenaltyPerCounterparty/AccountServicer is informed but not both. (CounterpartyCSDPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CounterpartyCSDPresenceRule", "Penalty4: Either the CounterpartyCSD or PenaltyPerCounterparty/AccountServicer is informed but not both. (CounterpartyCSDPresenceRule).", property, expected);
+            if (!((!(x?.CounterpartyCSD is not null)) || ((x?.PenaltyPerCounterparty ?? []).All(i1 => !(i1?.AccountServicer is not null)))))
+                Fail("CounterpartyCSD", "one of these must hold: CounterpartyCSD is absent or PenaltyPerCounterparty[*].AccountServicer is absent");
+        });
 
         AddHandWrittenRules();
     }

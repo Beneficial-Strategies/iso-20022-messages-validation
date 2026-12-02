@@ -23,10 +23,16 @@ public partial class ISAYearsOfIssue7Validator : AbstractValidator<IISAYearsOfIs
         // ── CurrentYearRule ── if CurrentYear is absent: PreviousYears is present
         // If CurrentYear is not present, then PreviousYears is mandatory. If CurrentYear is present then PreviousYears is optional.
         // (the rule is read from the prose (translations/CurrentYearRule.bedf3355.json))
-        RuleFor(x => x)
-            .Must(x => !(!(x?.CurrentYear is not null)) || (x?.PreviousYears is not null))
-            .WithName("CurrentYearRule")
-            .WithMessage("ISAYearsOfIssue7: If CurrentYear is not present, then PreviousYears is mandatory. If CurrentYear is present then PreviousYears is optional. (CurrentYearRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CurrentYearRule", "ISAYearsOfIssue7: If CurrentYear is not present, then PreviousYears is mandatory. If CurrentYear is present then PreviousYears is optional. (CurrentYearRule).", property, expected);
+            if (!(x?.CurrentYear is not null))
+            {
+                if (!(x?.PreviousYears is not null))
+                    Fail("PreviousYears", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

@@ -25,10 +25,16 @@ public partial class PostalAddress21Validator : AbstractValidator<IPostalAddress
         // ── MailingIndicatorRule ── if RegistrationAddressIndicator equals true: MailingIndicator equals true
         // If RegistrationAddressIndicator is "true" or "1" (Yes), then MailingIndicator must be "true" or "1".
         // (the rule is read from the prose (translations/MailingIndicatorRule.3d217bf7.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.RegistrationAddressIndicator, "true")) || (RuleOps.IsText(x?.MailingIndicator, "true")))
-            .WithName("MailingIndicatorRule")
-            .WithMessage("PostalAddress21: If RegistrationAddressIndicator is \"true\" or \"1\" (Yes), then MailingIndicator must be \"true\" or \"1\". (MailingIndicatorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MailingIndicatorRule", "PostalAddress21: If RegistrationAddressIndicator is \"true\" or \"1\" (Yes), then MailingIndicator must be \"true\" or \"1\". (MailingIndicatorRule).", property, expected);
+            if (RuleOps.IsText(x?.RegistrationAddressIndicator, "true"))
+            {
+                if (!(RuleOps.IsText(x?.MailingIndicator, "true")))
+                    Fail("MailingIndicator", "must equal true");
+            }
+        });
 
         AddHandWrittenRules();
     }

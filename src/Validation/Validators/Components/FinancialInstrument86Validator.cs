@@ -59,27 +59,45 @@ public partial class FinancialInstrument86Validator : AbstractValidator<IFinanci
 
         // ── Conversion1Rule ── if TransferType.Code equals Conversion: Conversion is present
         // If TransferType/Code/CONV (Conversion) is present, then Conversion must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.TransferType as BeneficialStrategies.Iso20022.Choices.TransferType2Choice.ICode)?.Value == TransferType4Code.Conversion) || (x?.Conversion is not null))
-            .WithName("Conversion1Rule")
-            .WithMessage("FinancialInstrument86: If TransferType/Code/CONV (Conversion) is present, then Conversion must be present. (Conversion1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Conversion1Rule", "FinancialInstrument86: If TransferType/Code/CONV (Conversion) is present, then Conversion must be present. (Conversion1Rule).", property, expected);
+            if ((x?.TransferType as BeneficialStrategies.Iso20022.Choices.TransferType2Choice.ICode)?.Value == TransferType4Code.Conversion)
+            {
+                if (!(x?.Conversion is not null))
+                    Fail("Conversion", "must be present");
+            }
+        });
 
         // ── Conversion2Rule ── if TransferType.Code differs from Conversion: Conversion is absent
         // If TransferType/Code/CONV (Conversion) is not present, then Conversion is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.TransferType as BeneficialStrategies.Iso20022.Choices.TransferType2Choice.ICode)?.Value != TransferType4Code.Conversion) || (!(x?.Conversion is not null)))
-            .WithName("Conversion2Rule")
-            .WithMessage("FinancialInstrument86: If TransferType/Code/CONV (Conversion) is not present, then Conversion is not allowed. (Conversion2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Conversion2Rule", "FinancialInstrument86: If TransferType/Code/CONV (Conversion) is not present, then Conversion is not allowed. (Conversion2Rule).", property, expected);
+            if ((x?.TransferType as BeneficialStrategies.Iso20022.Choices.TransferType2Choice.ICode)?.Value != TransferType4Code.Conversion)
+            {
+                if (!(!(x?.Conversion is not null)))
+                    Fail("Conversion", "must not be present");
+            }
+        });
 
         // AssetLiquidatedCurrencyGuideline: a guideline of the specification, not a rule to check:
         //   When a security is to be liquidated and transferred as cash (TransferType is CASH), then the currency of the resulting cash is specified in TransferCurrency.
 
         // ── PartialInstructedQuantityRule ── if PartialInstructedQuantity equals true or PartialInstructedQuantity equals 1: Quantity is present
         // If the value of PartialInstructedQuantity is 'true' or '1' (Yes), then Quantity must be present. If the value of PartialInstructedQuantity is 'false' or '0'(No), then Quantity maybe present.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText(x?.PartialInstructedQuantity, "true")) || (RuleOps.IsText(x?.PartialInstructedQuantity, "1"))) || (x?.Quantity is not null))
-            .WithName("PartialInstructedQuantityRule")
-            .WithMessage("FinancialInstrument86: If the value of PartialInstructedQuantity is 'true' or '1' (Yes), then Quantity must be present. If the value of PartialInstructedQuantity is 'false' or '0'(No), then Quantity maybe present. (PartialInstructedQuantityRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PartialInstructedQuantityRule", "FinancialInstrument86: If the value of PartialInstructedQuantity is 'true' or '1' (Yes), then Quantity must be present. If the value of PartialInstructedQuantity is 'false' or '0'(No), then Quantity maybe present. (PartialInstructedQuantityRule).", property, expected);
+            if ((RuleOps.IsText(x?.PartialInstructedQuantity, "true")) || (RuleOps.IsText(x?.PartialInstructedQuantity, "1")))
+            {
+                if (!(x?.Quantity is not null))
+                    Fail("Quantity", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

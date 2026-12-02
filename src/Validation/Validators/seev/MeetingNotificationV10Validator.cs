@@ -68,10 +68,16 @@ public partial class MeetingNotificationV10Validator : AbstractValidator<IMeetin
 
         // ── PreviousNotificationIdentificationRule ── if NotificationGeneralInformation.NotificationType equals Replacement: NotificationUpdate.PreviousNotificationIdentification is present
         // If NotificationGeneralInformation/NotificationType is REPL (Replacement), then NotificationUpdate/PreviousNotificationIdentification must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.NotificationGeneralInformation?.NotificationType == NotificationType3Code.Replacement) || (x?.NotificationUpdate?.PreviousNotificationIdentification is not null))
-            .WithName("PreviousNotificationIdentificationRule")
-            .WithMessage("MeetingNotificationV10: If NotificationGeneralInformation/NotificationType is REPL (Replacement), then NotificationUpdate/PreviousNotificationIdentification must be present. (PreviousNotificationIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PreviousNotificationIdentificationRule", "MeetingNotificationV10: If NotificationGeneralInformation/NotificationType is REPL (Replacement), then NotificationUpdate/PreviousNotificationIdentification must be present. (PreviousNotificationIdentificationRule).", property, expected);
+            if (x?.NotificationGeneralInformation?.NotificationType == NotificationType3Code.Replacement)
+            {
+                if (!(x?.NotificationUpdate?.PreviousNotificationIdentification is not null))
+                    Fail("NotificationUpdate.PreviousNotificationIdentification", "must be present");
+            }
+        });
 
         // ── AgentRole1Rule ── at most one of IssuerAgent[*].Role=PRIN  is there
         // IssuerAgent/Role PRIN (PrincipalAgent) can only be present in a single occurrence of IssuerAgent.
@@ -79,15 +85,21 @@ public partial class MeetingNotificationV10Validator : AbstractValidator<IMeetin
         RuleFor(x => x).Custom((x, ctx) =>
         {
             foreach (var extra in RuleOps.Surplus((x?.IssuerAgent ?? []).Select((i2, n) => ("IssuerAgent[" + n + "].Role", (object?)((i2?.Role == AgentRole1Code.PrincipalAgent) ? "yes" : null), n))))
-                ctx.AddFailure(new ValidationFailure(extra.Property, "MeetingNotificationV10: IssuerAgent/Role PRIN (PrincipalAgent) can only be present in a single occurrence of IssuerAgent. (AgentRole1Rule). " + extra.Property + ": more than one occurrence; the first is " + extra.First + ".") { ErrorCode = "AgentRole1Rule" });
+                ctx.Report("AgentRole1Rule", "MeetingNotificationV10: IssuerAgent/Role PRIN (PrincipalAgent) can only be present in a single occurrence of IssuerAgent. (AgentRole1Rule).", extra.Property, "more than one occurrence; the first is " + ctx.Path(extra.First));
         });
 
         // ── VoteAsPerIntermediary1Rule ── if Vote.VoteMethods.VoteThroughNetwork.VoteChannel equals VoteAsPerIntermediaryInformation: AdditionalInformation.ProcessingTextForNextIntermediary[*] is present
         // If Vote/VoteMethod/VoteThroughNetwork/VoteChannel code value is VOPI (VoteAsPerIntermediaryInformation), then at least one occurrence of AdditionalInformation/ProcessingTextForNextIntermediary must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.Vote?.VoteMethods?.VoteThroughNetwork as BeneficialStrategies.Iso20022.Choices.VoteThroughNetwork1Choice.IVoteChannel)?.Value == VoteChannel1Code.VoteAsPerIntermediaryInformation) || (((x?.AdditionalInformation?.ProcessingTextForNextIntermediary ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.AdditionalInformation?.ProcessingTextForNextIntermediary?.Any() ?? false))))
-            .WithName("VoteAsPerIntermediary1Rule")
-            .WithMessage("MeetingNotificationV10: If Vote/VoteMethod/VoteThroughNetwork/VoteChannel code value is VOPI (VoteAsPerIntermediaryInformation), then at least one occurrence of AdditionalInformation/ProcessingTextForNextIntermediary must be present. (VoteAsPerIntermediary1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("VoteAsPerIntermediary1Rule", "MeetingNotificationV10: If Vote/VoteMethod/VoteThroughNetwork/VoteChannel code value is VOPI (VoteAsPerIntermediaryInformation), then at least one occurrence of AdditionalInformation/ProcessingTextForNextIntermediary must be present. (VoteAsPerIntermediary1Rule).", property, expected);
+            if ((x?.Vote?.VoteMethods?.VoteThroughNetwork as BeneficialStrategies.Iso20022.Choices.VoteThroughNetwork1Choice.IVoteChannel)?.Value == VoteChannel1Code.VoteAsPerIntermediaryInformation)
+            {
+                if (!(((x?.AdditionalInformation?.ProcessingTextForNextIntermediary ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.AdditionalInformation?.ProcessingTextForNextIntermediary?.Any() ?? false))))
+                    Fail("AdditionalInformation.ProcessingTextForNextIntermediary[*]", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

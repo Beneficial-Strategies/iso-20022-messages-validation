@@ -32,18 +32,40 @@ public partial class FIToFICustomerDirectDebitV01Validator : AbstractValidator<I
         // ── InstructedAgentRule ── if GroupHeader.InstructedAgent is present: DirectDebitTransactionInformation[*].InstructedAgent is absent
         // If GroupHeader/InstructedAgent is present, then DirectDebitTransactionInformation/InstructedAgent is not allowed.
         // (the rule is read from the prose (translations/InstructedAgentRule.e6e01e3c.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InstructedAgent is not null) || ((x?.DirectDebitTransactionInformation ?? []).All(i1 => !(i1?.InstructedAgent is not null))))
-            .WithName("InstructedAgentRule")
-            .WithMessage("FIToFICustomerDirectDebitV01: If GroupHeader/InstructedAgent is present, then DirectDebitTransactionInformation/InstructedAgent is not allowed. (InstructedAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructedAgentRule", "FIToFICustomerDirectDebitV01: If GroupHeader/InstructedAgent is present, then DirectDebitTransactionInformation/InstructedAgent is not allowed. (InstructedAgentRule).", property, expected);
+            if (x?.GroupHeader?.InstructedAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InstructedAgent is not null)))
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].InstructedAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── InstructingAgentRule ── if GroupHeader.InstructingAgent is present: DirectDebitTransactionInformation[*].InstructingAgent is absent
         // If GroupHeader/InstructingAgent is present, then DirectDebitTransactionInformation/InstructingAgent is not allowed. .
         // (the rule is read from the prose (translations/InstructingAgentRule.1c94e4c2.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.InstructingAgent is not null) || ((x?.DirectDebitTransactionInformation ?? []).All(i1 => !(i1?.InstructingAgent is not null))))
-            .WithName("InstructingAgentRule")
-            .WithMessage("FIToFICustomerDirectDebitV01: If GroupHeader/InstructingAgent is present, then DirectDebitTransactionInformation/InstructingAgent is not allowed. . (InstructingAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstructingAgentRule", "FIToFICustomerDirectDebitV01: If GroupHeader/InstructingAgent is present, then DirectDebitTransactionInformation/InstructingAgent is not allowed. . (InstructingAgentRule).", property, expected);
+            if (x?.GroupHeader?.InstructingAgent is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InstructingAgent is not null)))
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].InstructingAgent", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── TotalInterbankSettlementAmount1Rule ── if GroupHeader.TotalInterbankSettlementAmount is present: GroupHeader.TotalInterbankSettlementAmount.@Currency is one value in all items (with /DirectDebitTransactionInformation[*]/InterbankSettlementAmount/@Currency)
         // If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount.
@@ -51,31 +73,74 @@ public partial class FIToFICustomerDirectDebitV01Validator : AbstractValidator<I
         RuleFor(x => x)
             .Must(x => !(x?.GroupHeader?.TotalInterbankSettlementAmount is not null) || (RuleOps.AllSame(new object?[] { x?.GroupHeader?.TotalInterbankSettlementAmount?.Currency }.Concat((x?.DirectDebitTransactionInformation ?? []).Select(i1 => i1?.InterbankSettlementAmount).Select(v => (object?)v?.Currency)))))
             .WithName("TotalInterbankSettlementAmount1Rule")
+            .WithErrorCode("TotalInterbankSettlementAmount1Rule")
             .WithMessage("FIToFICustomerDirectDebitV01: If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount. (TotalInterbankSettlementAmount1Rule).");
 
         // ── TotalInterbankSettlementAmount2Rule ── if GroupHeader.TotalInterbankSettlementAmount is present: GroupHeader.TotalInterbankSettlementAmount equals sum of DirectDebitTransactionInformation/InterbankSettlementAmount
         // If GroupHeader/TotalInterbankSettlementAmount is present, then it must be equal to the sum of all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount.
         // (the rule is read from the prose (translations/TotalInterbankSettlementAmount2Rule.13237b97.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.TotalInterbankSettlementAmount is not null) || (RuleOps.Number(x?.GroupHeader?.TotalInterbankSettlementAmount) == (x?.DirectDebitTransactionInformation ?? []).Sum(t => (decimal?)t?.InterbankSettlementAmount?.Amount)))
-            .WithName("TotalInterbankSettlementAmount2Rule")
-            .WithMessage("FIToFICustomerDirectDebitV01: If GroupHeader/TotalInterbankSettlementAmount is present, then it must be equal to the sum of all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount. (TotalInterbankSettlementAmount2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalInterbankSettlementAmount2Rule", "FIToFICustomerDirectDebitV01: If GroupHeader/TotalInterbankSettlementAmount is present, then it must be equal to the sum of all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount. (TotalInterbankSettlementAmount2Rule).", property, expected);
+            if (x?.GroupHeader?.TotalInterbankSettlementAmount is not null)
+            {
+                if (!(RuleOps.Number(x?.GroupHeader?.TotalInterbankSettlementAmount) == (x?.DirectDebitTransactionInformation ?? []).Sum(t => (decimal?)t?.InterbankSettlementAmount?.Amount)))
+                    Fail("GroupHeader.TotalInterbankSettlementAmount", "must equal the sum of DirectDebitTransactionInformation.InterbankSettlementAmount");
+            }
+        });
 
         // ── InterbankSettlementDateRule ── if GroupHeader.InterbankSettlementDate is present: DirectDebitTransactionInformation[*].InterbankSettlementDate is absent; and if GroupHeader.InterbankSettlementDate is absent: DirectDebitTransactionInformation[*].InterbankSettlementDate is present
         // If GroupHeader/InterbankSettlementDate is present, then DirectDebitTransactionInformation/InterbankSettlementDate is not allowed. If GroupHeader/InterbankSettlementDate is not present, then DirectDebitTransactionInformation/InterbankSettlementDate must be present.
         // (the rule is read from the prose (translations/InterbankSettlementDateRule.02451b1d.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.GroupHeader?.InterbankSettlementDate is not null) || ((x?.DirectDebitTransactionInformation ?? []).All(i1 => !(i1?.InterbankSettlementDate is not null)))) && (!(!(x?.GroupHeader?.InterbankSettlementDate is not null)) || (((x?.DirectDebitTransactionInformation ?? []).All(i2 => i2?.InterbankSettlementDate is not null)) && ((x?.DirectDebitTransactionInformation ?? []).Any(i3 => i3?.InterbankSettlementDate is not null)))))
-            .WithName("InterbankSettlementDateRule")
-            .WithMessage("FIToFICustomerDirectDebitV01: If GroupHeader/InterbankSettlementDate is present, then DirectDebitTransactionInformation/InterbankSettlementDate is not allowed. If GroupHeader/InterbankSettlementDate is not present, then DirectDebitTransactionInformation/InterbankSettlementDate must be present. (InterbankSettlementDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InterbankSettlementDateRule", "FIToFICustomerDirectDebitV01: If GroupHeader/InterbankSettlementDate is present, then DirectDebitTransactionInformation/InterbankSettlementDate is not allowed. If GroupHeader/InterbankSettlementDate is not present, then DirectDebitTransactionInformation/InterbankSettlementDate must be present. (InterbankSettlementDateRule).", property, expected);
+            if (x?.GroupHeader?.InterbankSettlementDate is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
+                {
+                    if (!(!(i1?.InterbankSettlementDate is not null)))
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].InterbankSettlementDate", "must not be present");
+                    r2++;
+                }
+            }
+            if (!(x?.GroupHeader?.InterbankSettlementDate is not null))
+            {
+                var found3 = 0;
+                var r4 = 0;
+                foreach (var i2 in x?.DirectDebitTransactionInformation ?? [])
+                {
+                    found3++;
+                    if (!(i2?.InterbankSettlementDate is not null))
+                        Fail("DirectDebitTransactionInformation[" + r4 + "].InterbankSettlementDate", "must be present");
+                    r4++;
+                }
+                if (found3 == 0)
+                    Fail("DirectDebitTransactionInformation", "must have at least one occurrence with InterbankSettlementDate");
+            }
+        });
 
         // ── PaymentTypeInformationRule ── if GroupHeader.PaymentTypeInformation is present: DirectDebitTransactionInformation[*].PaymentTypeInformation is absent
         // If GroupHeader/PaymentTypeInformation is present, then DirectDebitTransactionInformation/PaymentTypeInformation is not allowed. .
         // (the rule is read from the prose (translations/PaymentTypeInformationRule.27e7f0c9.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.PaymentTypeInformation is not null) || ((x?.DirectDebitTransactionInformation ?? []).All(i1 => !(i1?.PaymentTypeInformation is not null))))
-            .WithName("PaymentTypeInformationRule")
-            .WithMessage("FIToFICustomerDirectDebitV01: If GroupHeader/PaymentTypeInformation is present, then DirectDebitTransactionInformation/PaymentTypeInformation is not allowed. . (PaymentTypeInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentTypeInformationRule", "FIToFICustomerDirectDebitV01: If GroupHeader/PaymentTypeInformation is present, then DirectDebitTransactionInformation/PaymentTypeInformation is not allowed. . (PaymentTypeInformationRule).", property, expected);
+            if (x?.GroupHeader?.PaymentTypeInformation is not null)
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.DirectDebitTransactionInformation ?? [])
+                {
+                    if (!(!(i1?.PaymentTypeInformation is not null)))
+                        Fail("DirectDebitTransactionInformation[" + r2 + "].PaymentTypeInformation", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

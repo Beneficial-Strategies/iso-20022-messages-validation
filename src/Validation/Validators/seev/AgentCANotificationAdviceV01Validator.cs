@@ -49,10 +49,18 @@ public partial class AgentCANotificationAdviceV01Validator : AbstractValidator<I
         // ── DefaultOptionRule ── if CorporateActionGeneralInformation.MandatoryVoluntaryEventType.Code equals MAND: CorporateActionDetails.DefaultOptionNumber is present and CorporateActionDetails.DefaultOptionType is present
         // If the value of CorporateActionGeneralInformation/MandatoryVoluntaryEventType is Mandatory, then CorporateActionDetails/DefaultOptionNumber and CorporateActionDetails/DefaultOptionType must be present. .
         // (the rule is read from the prose (translations/DefaultOptionRule.48059a64.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.CorporateActionGeneralInformation?.MandatoryVoluntaryEventType as BeneficialStrategies.Iso20022.Choices.CorporateActionMandatoryVoluntary1FormatChoice.ICode)?.Value == CorporateActionMandatoryVoluntary1Code.Mandatory) || ((x?.CorporateActionDetails?.DefaultOptionNumber is not null) && (x?.CorporateActionDetails?.DefaultOptionType is not null)))
-            .WithName("DefaultOptionRule")
-            .WithMessage("AgentCANotificationAdviceV01: If the value of CorporateActionGeneralInformation/MandatoryVoluntaryEventType is Mandatory, then CorporateActionDetails/DefaultOptionNumber and CorporateActionDetails/DefaultOptionType must be present. . (DefaultOptionRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DefaultOptionRule", "AgentCANotificationAdviceV01: If the value of CorporateActionGeneralInformation/MandatoryVoluntaryEventType is Mandatory, then CorporateActionDetails/DefaultOptionNumber and CorporateActionDetails/DefaultOptionType must be present. . (DefaultOptionRule).", property, expected);
+            if ((x?.CorporateActionGeneralInformation?.MandatoryVoluntaryEventType as BeneficialStrategies.Iso20022.Choices.CorporateActionMandatoryVoluntary1FormatChoice.ICode)?.Value == CorporateActionMandatoryVoluntary1Code.Mandatory)
+            {
+                if (!(x?.CorporateActionDetails?.DefaultOptionNumber is not null))
+                    Fail("CorporateActionDetails.DefaultOptionNumber", "must be present");
+                if (!(x?.CorporateActionDetails?.DefaultOptionType is not null))
+                    Fail("CorporateActionDetails.DefaultOptionType", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

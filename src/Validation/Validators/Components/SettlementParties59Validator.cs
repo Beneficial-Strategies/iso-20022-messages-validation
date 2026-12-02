@@ -26,31 +26,55 @@ public partial class SettlementParties59Validator : AbstractValidator<ISettlemen
 
         // ── Party2PresenceRule ── if Party2 is present: Party1 is present
         // If Party2 is present, then Party1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party2 is not null) || (x?.Party1 is not null))
-            .WithName("Party2PresenceRule")
-            .WithMessage("SettlementParties59: If Party2 is present, then Party1 must be present. (Party2PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party2PresenceRule", "SettlementParties59: If Party2 is present, then Party1 must be present. (Party2PresenceRule).", property, expected);
+            if (x?.Party2 is not null)
+            {
+                if (!(x?.Party1 is not null))
+                    Fail("Party1", "must be present");
+            }
+        });
 
         // ── Party3PresenceRule ── if Party3 is present: Party2 is present
         // If Party3 is present, then Party2 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party3 is not null) || (x?.Party2 is not null))
-            .WithName("Party3PresenceRule")
-            .WithMessage("SettlementParties59: If Party3 is present, then Party2 must be present. (Party3PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party3PresenceRule", "SettlementParties59: If Party3 is present, then Party2 must be present. (Party3PresenceRule).", property, expected);
+            if (x?.Party3 is not null)
+            {
+                if (!(x?.Party2 is not null))
+                    Fail("Party2", "must be present");
+            }
+        });
 
         // ── Party4PresenceRule ── if Party4 is present: Party3 is present
         // If Party4 is present, then Party3 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party4 is not null) || (x?.Party3 is not null))
-            .WithName("Party4PresenceRule")
-            .WithMessage("SettlementParties59: If Party4 is present, then Party3 must be present. (Party4PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party4PresenceRule", "SettlementParties59: If Party4 is present, then Party3 must be present. (Party4PresenceRule).", property, expected);
+            if (x?.Party4 is not null)
+            {
+                if (!(x?.Party3 is not null))
+                    Fail("Party3", "must be present");
+            }
+        });
 
         // ── Party5PresenceRule ── if Party5 is present: Party4 is present
         // If Party5 is present, then Party4 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party5 is not null) || (x?.Party4 is not null))
-            .WithName("Party5PresenceRule")
-            .WithMessage("SettlementParties59: If Party5 is present, then Party4 must be present. (Party5PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party5PresenceRule", "SettlementParties59: If Party5 is present, then Party4 must be present. (Party5PresenceRule).", property, expected);
+            if (x?.Party5 is not null)
+            {
+                if (!(x?.Party4 is not null))
+                    Fail("Party4", "must be present");
+            }
+        });
 
         // DepositoryGuideline: a guideline of the specification, not a rule to check:
         //   In a delivery, the receiving depository is to be understood as the requested depository of the receiving counterparty. In a receive, the delivering depository is to be understood as the requested depository of the delivering counterparty. The field must be populated with the BIC of a national or international CSD. When no CSD exists in a particular market, the stock exchange BIC will be used. Country code should be used for settlement taking place outside of an institution published in the PSET's BIC list. This includes physical deliveries and investment funds not settling at a CSD. The format and content of the settlement party sequences will comply with the market practices published for the counterparty depository included in the message. For more details, see the relevant market practice document on www.smpg.info.

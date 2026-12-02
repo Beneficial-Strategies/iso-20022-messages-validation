@@ -39,7 +39,7 @@ public class FIToFIPaymentStatusReportV16ValidatorTests
     {
         // "If OriginalGroupInformation is absent, then TransactionInformationAndStatus/OriginalGroupInformation must be present":
         // with no transaction there is none to be present (the reading of a presence over every item: each has it, and there is one).
-        Assert.Contains(_sut.Validate(ValidMessage()).Errors, e => e.PropertyName == "OriginalGroupInformationAbsenceRule");
+        Assert.Contains(_sut.Validate(ValidMessage()).Errors, e => e.ErrorCode == "OriginalGroupInformationAbsenceRule");
     }
 
     // ── OriginalGroupInformationAbsenceRule (count = 0) ──────────────────────────
@@ -50,7 +50,7 @@ public class FIToFIPaymentStatusReportV16ValidatorTests
         var msg = IsoDataFactory.With(ValidMessage(), b => b
             .Set(x => x.TransactionInformationAndStatus).To([IsoDataFactory.Make<IPaymentTransaction177>()]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "OriginalGroupInformationAbsenceRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "OriginalGroupInformationAbsenceRule");
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public class FIToFIPaymentStatusReportV16ValidatorTests
                     .Set(x2 => x2.OriginalGroupInformation).To(ValidTransactionOriginalGroup())),
             ]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "OriginalGroupInformationSinglePresenceRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "OriginalGroupInformationSinglePresenceRule");
     }
 
     // ── OriginalGroupInformationMultiplePresenceRule (count > 1) ─────────────────
@@ -88,7 +88,7 @@ public class FIToFIPaymentStatusReportV16ValidatorTests
             .Set(x => x.OriginalGroupInformationAndStatus).To([ValidOriginalGroup(), ValidOriginalGroup()])
             .Set(x => x.TransactionInformationAndStatus).To([IsoDataFactory.Make<IPaymentTransaction177>()]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "OriginalGroupInformationMultiplePresenceRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "OriginalGroupInformationMultiplePresenceRule");
     }
 
     // ── GroupStatusAcceptedRule ───────────────────────────────────────────────────
@@ -106,7 +106,7 @@ public class FIToFIPaymentStatusReportV16ValidatorTests
                     .Set(x2 => x2.TransactionStatus).To(ExternalPaymentTransactionStatus1Code.Rejected)),
             ]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupStatusAcceptedRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupStatusAcceptedRule");
     }
 
     [Fact]
@@ -122,7 +122,7 @@ public class FIToFIPaymentStatusReportV16ValidatorTests
                     .Set(x2 => x2.TransactionStatus).To(ExternalPaymentTransactionStatus1Code.AcceptedTechnicalValidation)),
             ]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "GroupStatusAcceptedRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "GroupStatusAcceptedRule");
     }
 
     // ── GroupStatusPendingRule ────────────────────────────────────────────────────
@@ -138,7 +138,7 @@ public class FIToFIPaymentStatusReportV16ValidatorTests
                     .Set(x2 => x2.TransactionStatus).To(ExternalPaymentTransactionStatus1Code.Rejected)),
             ]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupStatusPendingRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupStatusPendingRule");
     }
 
     // ── GroupStatusRejectedRule ───────────────────────────────────────────────────
@@ -154,7 +154,7 @@ public class FIToFIPaymentStatusReportV16ValidatorTests
                     .Set(x2 => x2.TransactionStatus).To(ExternalPaymentTransactionStatus1Code.AcceptedTechnicalValidation)),
             ]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupStatusRejectedRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupStatusRejectedRule");
     }
 
     [Fact]
@@ -170,7 +170,7 @@ public class FIToFIPaymentStatusReportV16ValidatorTests
                     .Set(x2 => x2.OriginalGroupInformation).To(ValidTransactionOriginalGroup())),
             ]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "GroupStatusRejectedRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "GroupStatusRejectedRule");
     }
 
     // ── GroupStatusReceivedRule ───────────────────────────────────────────────────
@@ -186,7 +186,7 @@ public class FIToFIPaymentStatusReportV16ValidatorTests
                     .Set(x2 => x2.TransactionStatus).To(ExternalPaymentTransactionStatus1Code.AcceptedTechnicalValidation)),
             ]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "GroupStatusReceivedRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "GroupStatusReceivedRule");
     }
 
     [Fact]
@@ -199,7 +199,7 @@ public class FIToFIPaymentStatusReportV16ValidatorTests
                     .Set(x2 => x2.OriginalGroupInformation).To(ValidTransactionOriginalGroup())),
             ]));
         var result = _sut.Validate(msg);
-        Assert.DoesNotContain(result.Errors, e => e.PropertyName == "GroupStatusReceivedRule");
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "GroupStatusReceivedRule");
     }
 
     [Fact]

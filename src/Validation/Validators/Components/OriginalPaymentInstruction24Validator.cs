@@ -25,31 +25,75 @@ public partial class OriginalPaymentInstruction24Validator : AbstractValidator<I
 
         // ── PaymentInformationStatusAcceptedRule ── if PaymentInformationStatus is present and PaymentInformationStatus is in ValidationRuleStatus1Code and TransactionInformationAndStatus[1].TransactionStatus is present: TransactionInformationAndStatus[*].TransactionStatus is not in ValidationRuleRejected1Code
         // If OriginalPaymentInformationAndStatus/PaymentInformationStatus is present and is equal to ACTC, ACCP, ACSP, ACSC or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT.
-        RuleFor(x => x)
-            .Must(x => !((x?.PaymentInformationStatus is not null) && (RuleOps.InList(x?.PaymentInformationStatus, CodeLists.ValidationRuleStatus1Code)) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault()?.TransactionStatus is not null)) || (!((x?.TransactionInformationAndStatus ?? []).All(i1 => RuleOps.InList(i1?.TransactionStatus, CodeLists.ValidationRuleRejected1Code)))))
-            .WithName("PaymentInformationStatusAcceptedRule")
-            .WithMessage("OriginalPaymentInstruction24: If OriginalPaymentInformationAndStatus/PaymentInformationStatus is present and is equal to ACTC, ACCP, ACSP, ACSC or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (PaymentInformationStatusAcceptedRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentInformationStatusAcceptedRule", "OriginalPaymentInstruction24: If OriginalPaymentInformationAndStatus/PaymentInformationStatus is present and is equal to ACTC, ACCP, ACSP, ACSC or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (PaymentInformationStatusAcceptedRule).", property, expected);
+            if ((x?.PaymentInformationStatus is not null) && (RuleOps.InList(x?.PaymentInformationStatus, CodeLists.ValidationRuleStatus1Code)) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault()?.TransactionStatus is not null))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(!(RuleOps.InList(i2?.TransactionStatus, CodeLists.ValidationRuleRejected1Code))))
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be one of ValidationRuleRejected1Code");
+                    r2++;
+                }
+            }
+        });
 
         // ── PaymentInformationStatusPendingRule ── if PaymentInformationStatus is present and PaymentInformationStatus is in ValidationRulePending1Code: TransactionInformationAndStatus[*].TransactionStatus is not in ValidationRuleRejected1Code
         // If PaymentInformationStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT.
-        RuleFor(x => x)
-            .Must(x => !((x?.PaymentInformationStatus is not null) && (RuleOps.InList(x?.PaymentInformationStatus, CodeLists.ValidationRulePending1Code))) || (!((x?.TransactionInformationAndStatus ?? []).All(i1 => RuleOps.InList(i1?.TransactionStatus, CodeLists.ValidationRuleRejected1Code)))))
-            .WithName("PaymentInformationStatusPendingRule")
-            .WithMessage("OriginalPaymentInstruction24: If PaymentInformationStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (PaymentInformationStatusPendingRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentInformationStatusPendingRule", "OriginalPaymentInstruction24: If PaymentInformationStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. (PaymentInformationStatusPendingRule).", property, expected);
+            if ((x?.PaymentInformationStatus is not null) && (RuleOps.InList(x?.PaymentInformationStatus, CodeLists.ValidationRulePending1Code)))
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(!(RuleOps.InList(i1?.TransactionStatus, CodeLists.ValidationRuleRejected1Code))))
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be one of ValidationRuleRejected1Code");
+                    r2++;
+                }
+            }
+        });
 
         // ── PaymentInformationStatusRejectedRule ── if PaymentInformationStatus is present and PaymentInformationStatus is in ValidationRuleRejected1Code and TransactionInformationAndStatus[1].TransactionStatus is present: TransactionInformationAndStatus[*].TransactionStatus is in ValidationRuleRejected1Code
         // If PaymentInformationStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus, if present, must be equal to RJCT.
-        RuleFor(x => x)
-            .Must(x => !((x?.PaymentInformationStatus is not null) && (RuleOps.InList(x?.PaymentInformationStatus, CodeLists.ValidationRuleRejected1Code)) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault()?.TransactionStatus is not null)) || ((x?.TransactionInformationAndStatus ?? []).All(i1 => RuleOps.InList(i1?.TransactionStatus, CodeLists.ValidationRuleRejected1Code))))
-            .WithName("PaymentInformationStatusRejectedRule")
-            .WithMessage("OriginalPaymentInstruction24: If PaymentInformationStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus, if present, must be equal to RJCT. (PaymentInformationStatusRejectedRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentInformationStatusRejectedRule", "OriginalPaymentInstruction24: If PaymentInformationStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus, if present, must be equal to RJCT. (PaymentInformationStatusRejectedRule).", property, expected);
+            if ((x?.PaymentInformationStatus is not null) && (RuleOps.InList(x?.PaymentInformationStatus, CodeLists.ValidationRuleRejected1Code)) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault()?.TransactionStatus is not null))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(RuleOps.InList(i2?.TransactionStatus, CodeLists.ValidationRuleRejected1Code)))
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must be one of ValidationRuleRejected1Code");
+                    r2++;
+                }
+            }
+        });
 
         // ── PaymentInformationStatusReceivedRule ── if PaymentInformationStatus is present and PaymentInformationStatus is in ValidationRuleReceived1Code and TransactionInformationAndStatus[1] is present: TransactionInformationAndStatus[*].TransactionStatus is absent
         // If PaymentInformationStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.PaymentInformationStatus is not null) && (RuleOps.InList(x?.PaymentInformationStatus, CodeLists.ValidationRuleReceived1Code)) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault() is not null)) || ((x?.TransactionInformationAndStatus ?? []).All(i1 => !(i1?.TransactionStatus is not null))))
-            .WithName("PaymentInformationStatusReceivedRule")
-            .WithMessage("OriginalPaymentInstruction24: If PaymentInformationStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed. (PaymentInformationStatusReceivedRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentInformationStatusReceivedRule", "OriginalPaymentInstruction24: If PaymentInformationStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed. (PaymentInformationStatusReceivedRule).", property, expected);
+            if ((x?.PaymentInformationStatus is not null) && (RuleOps.InList(x?.PaymentInformationStatus, CodeLists.ValidationRuleReceived1Code)) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault() is not null))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.TransactionInformationAndStatus ?? [])
+                {
+                    if (!(!(i2?.TransactionStatus is not null)))
+                        Fail("TransactionInformationAndStatus[" + r2 + "].TransactionStatus", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

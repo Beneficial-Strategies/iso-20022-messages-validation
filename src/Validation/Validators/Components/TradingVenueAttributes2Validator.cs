@@ -18,10 +18,16 @@ public partial class TradingVenueAttributes2Validator : AbstractValidator<ITradi
 
         // ── ValidateAdmissionIssuerRule ── if IssuerRequest equals true: AdmissionApprovalDateByIssuer is present
         // When IssuerRequest is equal to true, then AdmissionApprovalDateByIssuer must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.IssuerRequest, "true")) || (x?.AdmissionApprovalDateByIssuer is not null))
-            .WithName("ValidateAdmissionIssuerRule")
-            .WithMessage("TradingVenueAttributes2: When IssuerRequest is equal to true, then AdmissionApprovalDateByIssuer must be present. (ValidateAdmissionIssuerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ValidateAdmissionIssuerRule", "TradingVenueAttributes2: When IssuerRequest is equal to true, then AdmissionApprovalDateByIssuer must be present. (ValidateAdmissionIssuerRule).", property, expected);
+            if (RuleOps.IsText(x?.IssuerRequest, "true"))
+            {
+                if (!(x?.AdmissionApprovalDateByIssuer is not null))
+                    Fail("AdmissionApprovalDateByIssuer", "must be present");
+            }
+        });
 
         // ValidMICRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
         //   Market Identification code must be an active market at the time of reporting.

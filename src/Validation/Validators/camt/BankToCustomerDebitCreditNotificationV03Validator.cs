@@ -37,10 +37,13 @@ public partial class BankToCustomerDebitCreditNotificationV03Validator : Abstrac
 
         // ── MessageOrNotificationPaginationRule ── GroupHeader.MessagePagination is absent or Notification[*].NotificationPagination is absent
         // MessagePagination may be present or NotificationPagination may be present, but not both.
-        RuleFor(x => x)
-            .Must(x => (!(x?.GroupHeader?.MessagePagination is not null)) || ((x?.Notification ?? []).All(i1 => !(i1?.NotificationPagination is not null))))
-            .WithName("MessageOrNotificationPaginationRule")
-            .WithMessage("BankToCustomerDebitCreditNotificationV03: MessagePagination may be present or NotificationPagination may be present, but not both. (MessageOrNotificationPaginationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MessageOrNotificationPaginationRule", "BankToCustomerDebitCreditNotificationV03: MessagePagination may be present or NotificationPagination may be present, but not both. (MessageOrNotificationPaginationRule).", property, expected);
+            if (!((!(x?.GroupHeader?.MessagePagination is not null)) || ((x?.Notification ?? []).All(i1 => !(i1?.NotificationPagination is not null)))))
+                Fail("GroupHeader.MessagePagination", "one of these must hold: GroupHeader.MessagePagination is absent or Notification[*].NotificationPagination is absent");
+        });
 
         AddHandWrittenRules();
     }

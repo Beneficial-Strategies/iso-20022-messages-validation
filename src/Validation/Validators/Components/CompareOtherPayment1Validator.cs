@@ -27,10 +27,13 @@ public partial class CompareOtherPayment1Validator : AbstractValidator<ICompareO
 
         // ── OneElementPresentRule ── OtherPaymentType is present or OtherPaymentAmount is present or OtherPaymentDate is present or OtherPaymentPayer is present or OtherPaymentReceiver is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.OtherPaymentType is not null) || (x?.OtherPaymentAmount is not null) || (x?.OtherPaymentDate is not null) || (x?.OtherPaymentPayer is not null) || (x?.OtherPaymentReceiver is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("CompareOtherPayment1: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "CompareOtherPayment1: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.OtherPaymentType is not null) || (x?.OtherPaymentAmount is not null) || (x?.OtherPaymentDate is not null) || (x?.OtherPaymentPayer is not null) || (x?.OtherPaymentReceiver is not null)))
+                Fail("OtherPaymentType", "one of these must hold: OtherPaymentType is present or OtherPaymentAmount is present or OtherPaymentDate is present or OtherPaymentPayer is present or OtherPaymentReceiver is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -70,10 +70,13 @@ public partial class EntryTransaction16Validator : AbstractValidator<IEntryTrans
 
         // ── PaymentTypeOrLocalInstrumentRule ── PaymentTypeInformation is absent or LocalInstrument is absent
         // PaymentTypeInformation or LocalInstrument must be absent, both can be absent.
-        RuleFor(x => x)
-            .Must(x => (!(x?.PaymentTypeInformation is not null)) || (!(x?.LocalInstrument is not null)))
-            .WithName("PaymentTypeOrLocalInstrumentRule")
-            .WithMessage("EntryTransaction16: PaymentTypeInformation or LocalInstrument must be absent, both can be absent. (PaymentTypeOrLocalInstrumentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentTypeOrLocalInstrumentRule", "EntryTransaction16: PaymentTypeInformation or LocalInstrument must be absent, both can be absent. (PaymentTypeOrLocalInstrumentRule).", property, expected);
+            if (!((!(x?.PaymentTypeInformation is not null)) || (!(x?.LocalInstrument is not null))))
+                Fail("PaymentTypeInformation", "one of these must hold: PaymentTypeInformation is absent or LocalInstrument is absent");
+        });
 
         AddHandWrittenRules();
     }

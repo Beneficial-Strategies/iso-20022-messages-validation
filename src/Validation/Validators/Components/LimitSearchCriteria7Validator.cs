@@ -37,17 +37,29 @@ public partial class LimitSearchCriteria7Validator : AbstractValidator<ILimitSea
 
         // ── BilateralLimitCounterparty3Rule ── if CurrentLimitType[1] is present and CurrentLimitType[*].Code equals Multilateral: BilateralLimitCounterpartyIdentification[1] is absent
         // If at least one occurrence of CurrentLimitType is present and is MULT, then no occurrence of BilateralLimitCounterpartyIdentification is allowed. If no occurrence of CurrentLimitType is MULT, then any occurrence of BilateralLimitCounterpartyIdentification is optional. If CurrentLimitType is not present, then any occurrence of BilateralLimitCounterpartyIdentification is optional.
-        RuleFor(x => x)
-            .Must(x => !((x?.CurrentLimitType?.Skip(0).FirstOrDefault() is not null) && ((x?.CurrentLimitType ?? []).All(i3 => (i3 as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.Multilateral))) || (!(x?.BilateralLimitCounterpartyIdentification?.Skip(0).FirstOrDefault() is not null)))
-            .WithName("BilateralLimitCounterparty3Rule")
-            .WithMessage("LimitSearchCriteria7: If at least one occurrence of CurrentLimitType is present and is MULT, then no occurrence of BilateralLimitCounterpartyIdentification is allowed. If no occurrence of CurrentLimitType is MULT, then any occurrence of BilateralLimitCounterpartyIdentification is optional. If CurrentLimitType is not present, then any occurrence of BilateralLimitCounterpartyIdentification is optional. (BilateralLimitCounterparty3Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BilateralLimitCounterparty3Rule", "LimitSearchCriteria7: If at least one occurrence of CurrentLimitType is present and is MULT, then no occurrence of BilateralLimitCounterpartyIdentification is allowed. If no occurrence of CurrentLimitType is MULT, then any occurrence of BilateralLimitCounterpartyIdentification is optional. If CurrentLimitType is not present, then any occurrence of BilateralLimitCounterpartyIdentification is optional. (BilateralLimitCounterparty3Rule).", property, expected);
+            if ((x?.CurrentLimitType?.Skip(0).FirstOrDefault() is not null) && ((x?.CurrentLimitType ?? []).All(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.Multilateral)))
+            {
+                if (!(!(x?.BilateralLimitCounterpartyIdentification?.Skip(0).FirstOrDefault() is not null)))
+                    Fail("BilateralLimitCounterpartyIdentification[0]", "must not be present");
+            }
+        });
 
         // ── BilateralLimitCounterparty4Rule ── if DefaultLimitType[1] is present and DefaultLimitType[*].Code equals Multilateral: BilateralLimitCounterpartyIdentification[1] is absent
         // If at least one occurrence of DefaultLimitType is present and is MULT, then no occurrence of BilateralLimitCounterpartyIdentification is allowed. If no occurrence of DefaultLimitType is MULT, then any occurrence of BilateralLimitCounterpartyIdentification is optional. If DefaultLimitType is not present, then any occurrence of BilateralLimitCounterpartyIdentification is optional.
-        RuleFor(x => x)
-            .Must(x => !((x?.DefaultLimitType?.Skip(0).FirstOrDefault() is not null) && ((x?.DefaultLimitType ?? []).All(i3 => (i3 as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.Multilateral))) || (!(x?.BilateralLimitCounterpartyIdentification?.Skip(0).FirstOrDefault() is not null)))
-            .WithName("BilateralLimitCounterparty4Rule")
-            .WithMessage("LimitSearchCriteria7: If at least one occurrence of DefaultLimitType is present and is MULT, then no occurrence of BilateralLimitCounterpartyIdentification is allowed. If no occurrence of DefaultLimitType is MULT, then any occurrence of BilateralLimitCounterpartyIdentification is optional. If DefaultLimitType is not present, then any occurrence of BilateralLimitCounterpartyIdentification is optional. (BilateralLimitCounterparty4Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BilateralLimitCounterparty4Rule", "LimitSearchCriteria7: If at least one occurrence of DefaultLimitType is present and is MULT, then no occurrence of BilateralLimitCounterpartyIdentification is allowed. If no occurrence of DefaultLimitType is MULT, then any occurrence of BilateralLimitCounterpartyIdentification is optional. If DefaultLimitType is not present, then any occurrence of BilateralLimitCounterpartyIdentification is optional. (BilateralLimitCounterparty4Rule).", property, expected);
+            if ((x?.DefaultLimitType?.Skip(0).FirstOrDefault() is not null) && ((x?.DefaultLimitType ?? []).All(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode)?.Value == LimitType3Code.Multilateral)))
+            {
+                if (!(!(x?.BilateralLimitCounterpartyIdentification?.Skip(0).FirstOrDefault() is not null)))
+                    Fail("BilateralLimitCounterpartyIdentification[0]", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

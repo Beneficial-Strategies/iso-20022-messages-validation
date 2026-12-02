@@ -24,17 +24,29 @@ public partial class SettlementParties129Validator : AbstractValidator<ISettleme
 
         // ── Party2PresenceRule ── if Party2 is present: Party1 is present
         // If Party 2 is present, then Party 1 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party2 is not null) || (x?.Party1 is not null))
-            .WithName("Party2PresenceRule")
-            .WithMessage("SettlementParties129: If Party 2 is present, then Party 1 must be present. (Party2PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party2PresenceRule", "SettlementParties129: If Party 2 is present, then Party 1 must be present. (Party2PresenceRule).", property, expected);
+            if (x?.Party2 is not null)
+            {
+                if (!(x?.Party1 is not null))
+                    Fail("Party1", "must be present");
+            }
+        });
 
         // ── Party3PresenceRule ── if Party3 is present: Party2 is present
         // If Party 3 is present, then Party 2 must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.Party3 is not null) || (x?.Party2 is not null))
-            .WithName("Party3PresenceRule")
-            .WithMessage("SettlementParties129: If Party 3 is present, then Party 2 must be present. (Party3PresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Party3PresenceRule", "SettlementParties129: If Party 3 is present, then Party 2 must be present. (Party3PresenceRule).", property, expected);
+            if (x?.Party3 is not null)
+            {
+                if (!(x?.Party2 is not null))
+                    Fail("Party2", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

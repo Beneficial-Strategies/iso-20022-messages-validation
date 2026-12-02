@@ -28,10 +28,16 @@ public partial class TransactionDetails106Validator : AbstractValidator<ITransac
 
         // ── TransactionIdentificationPresenceRule ── if AccountOwnerTransactionIdentification.TransactionIdentification equals NONREF: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present or OtherTransactionIdentification is present
         // If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.AccountOwnerTransactionIdentification?.TransactionIdentification, "NONREF")) || ((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null) || (x?.OtherTransactionIdentification is not null)))
-            .WithName("TransactionIdentificationPresenceRule")
-            .WithMessage("TransactionDetails106: If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present. (TransactionIdentificationPresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionIdentificationPresenceRule", "TransactionDetails106: If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present. (TransactionIdentificationPresenceRule).", property, expected);
+            if (RuleOps.IsText(x?.AccountOwnerTransactionIdentification?.TransactionIdentification, "NONREF"))
+            {
+                if (!((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null) || (x?.OtherTransactionIdentification is not null)))
+                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present or OtherTransactionIdentification is present");
+            }
+        });
 
         // NoAccountOwnerTransactionIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether a reference is available to the sender is not in the message data
         //   If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.

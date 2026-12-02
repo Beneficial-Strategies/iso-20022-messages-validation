@@ -27,24 +27,51 @@ public partial class OriginalPaymentInformation4Validator : AbstractValidator<IO
 
         // ── PaymentInformationCancellationTrueAndTransactionInformationRule ── if PaymentInformationCancellation is present and PaymentInformationCancellation equals true: TransactionInformation[*] is absent
         // If PaymentInformationCancellation is true, then TransactionInformation is not allowed.
-        RuleFor(x => x)
-            .Must(x => !((x?.PaymentInformationCancellation is not null) && (RuleOps.IsText(x?.PaymentInformationCancellation, "true"))) || ((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
-            .WithName("PaymentInformationCancellationTrueAndTransactionInformationRule")
-            .WithMessage("OriginalPaymentInformation4: If PaymentInformationCancellation is true, then TransactionInformation is not allowed. (PaymentInformationCancellationTrueAndTransactionInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentInformationCancellationTrueAndTransactionInformationRule", "OriginalPaymentInformation4: If PaymentInformationCancellation is true, then TransactionInformation is not allowed. (PaymentInformationCancellationTrueAndTransactionInformationRule).", property, expected);
+            if ((x?.PaymentInformationCancellation is not null) && (RuleOps.IsText(x?.PaymentInformationCancellation, "true")))
+            {
+                if (!((x?.TransactionInformation ?? []).All(i1 => !(i1 is not null))))
+                    Fail("TransactionInformation[*]", "must not be present");
+            }
+        });
 
         // ── PaymentInformationCancellationFalseAndTransactionInformationRule ── if PaymentInformationCancellation is present and PaymentInformationCancellation equals false: TransactionInformation[1] is present
         // If PaymentInformationCancellation is false, then TransactionInformation must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.PaymentInformationCancellation is not null) && (RuleOps.IsText(x?.PaymentInformationCancellation, "false"))) || (x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null))
-            .WithName("PaymentInformationCancellationFalseAndTransactionInformationRule")
-            .WithMessage("OriginalPaymentInformation4: If PaymentInformationCancellation is false, then TransactionInformation must be present. (PaymentInformationCancellationFalseAndTransactionInformationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentInformationCancellationFalseAndTransactionInformationRule", "OriginalPaymentInformation4: If PaymentInformationCancellation is false, then TransactionInformation must be present. (PaymentInformationCancellationFalseAndTransactionInformationRule).", property, expected);
+            if ((x?.PaymentInformationCancellation is not null) && (RuleOps.IsText(x?.PaymentInformationCancellation, "false")))
+            {
+                if (!(x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null))
+                    Fail("TransactionInformation[0]", "must be present");
+            }
+        });
 
         // ── PaymentInformationOrTransactionCaseRule ── if Case is present and TransactionInformation[1] is present: TransactionInformation[*].Case is present
         // Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.
-        RuleFor(x => x)
-            .Must(x => !((x?.Case is not null) && (x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null)) || (((x?.TransactionInformation ?? []).All(i1 => i1?.Case is not null)) && ((x?.TransactionInformation ?? []).Any(i2 => i2?.Case is not null))))
-            .WithName("PaymentInformationOrTransactionCaseRule")
-            .WithMessage("OriginalPaymentInformation4: Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level. (PaymentInformationOrTransactionCaseRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PaymentInformationOrTransactionCaseRule", "OriginalPaymentInformation4: Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level. (PaymentInformationOrTransactionCaseRule).", property, expected);
+            if ((x?.Case is not null) && (x?.TransactionInformation?.Skip(0).FirstOrDefault() is not null))
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i2 in x?.TransactionInformation ?? [])
+                {
+                    found1++;
+                    if (!(i2?.Case is not null))
+                        Fail("TransactionInformation[" + r2 + "].Case", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("TransactionInformation", "must have at least one occurrence with Case");
+            }
+        });
 
         AddHandWrittenRules();
     }

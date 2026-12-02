@@ -24,10 +24,13 @@ public partial class PriceData2Validator : AbstractValidator<IPriceData2>
 
         // ── OneElementPresentRule ── Price is present or SchedulePeriod[*] is present or UnitOfMeasure is present or PriceMultiplier is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Price is not null) || (((x?.SchedulePeriod ?? []).All(i1 => i1 is not null)) && ((x?.SchedulePeriod?.Any() ?? false))) || (x?.UnitOfMeasure is not null) || (x?.PriceMultiplier is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("PriceData2: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "PriceData2: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Price is not null) || (((x?.SchedulePeriod ?? []).All(i1 => i1 is not null)) && ((x?.SchedulePeriod?.Any() ?? false))) || (x?.UnitOfMeasure is not null) || (x?.PriceMultiplier is not null)))
+                Fail("Price", "one of these must hold: Price is present or SchedulePeriod[*] is present or UnitOfMeasure is present or PriceMultiplier is present");
+        });
 
         AddHandWrittenRules();
     }

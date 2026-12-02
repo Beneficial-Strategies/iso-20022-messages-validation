@@ -38,13 +38,13 @@ public class StatusReasonInformation14ValidatorTests
         Assert.IsAssignableFrom<Choices.StatusReason6Choice.ICode>(msg.Reason);
         Assert.Equal("Narrative", ((Choices.StatusReason6Choice.ICode)msg.Reason!).Value.ToString());
         var result = _sut.TestValidate(msg);
-        Assert.Contains(result.Errors, e => e.ErrorMessage.EndsWith("(StatusReasonRule)."));
+        Assert.Contains(result.Errors, e => e.ErrorCode == "StatusReasonRule");
     }
 
     [Fact]
     public void ReasonNarrative_WithAdditionalInformation_KeepsStatusReasonRule()
     {
         var result = _sut.TestValidate(Narrative("Narrative text"));
-        Assert.DoesNotContain(result.Errors, e => e.ErrorMessage.EndsWith("(StatusReasonRule)."));
+        Assert.DoesNotContain(result.Errors, e => e.ErrorCode == "StatusReasonRule");
     }
 }

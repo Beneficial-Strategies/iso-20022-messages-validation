@@ -54,10 +54,16 @@ public partial class AggregateBalanceInformation44Validator : AbstractValidator<
         // ── BalanceAtSafekeepingPlaceRule ── if SafekeepingPlace is present: BalanceAtSafekeepingPlace is absent
         // If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed.
         // (the rule is read from the prose (translations/BalanceAtSafekeepingPlaceRule.8982673c.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.SafekeepingPlace is not null) || ((x?.BalanceAtSafekeepingPlace ?? []).All(i1 => !(i1 is not null))))
-            .WithName("BalanceAtSafekeepingPlaceRule")
-            .WithMessage("AggregateBalanceInformation44: If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed. (BalanceAtSafekeepingPlaceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceAtSafekeepingPlaceRule", "AggregateBalanceInformation44: If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed. (BalanceAtSafekeepingPlaceRule).", property, expected);
+            if (x?.SafekeepingPlace is not null)
+            {
+                if (!((x?.BalanceAtSafekeepingPlace ?? []).All(i1 => !(i1 is not null))))
+                    Fail("BalanceAtSafekeepingPlace", "must not be present");
+            }
+        });
 
         // AggregateBalanceGuideline: a guideline of the specification, not a rule to check:
         //   If AvailableQuantity and NotAvailableQuantity are both present, then the AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity.
@@ -68,10 +74,16 @@ public partial class AggregateBalanceInformation44Validator : AbstractValidator<
         // ── FinancialInstrumentAttributesRule ── if InvestmentFundsFinancialInstrumentAttributes is present: FinancialInstrumentAttributes is absent
         // If InvestmentFundsFinancialInstrumentAttributes is present, then FinancialInstrumentAttributes is not allowed.
         // (the rule is read from the prose (translations/FinancialInstrumentAttributesRule.e91d5d43.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.InvestmentFundsFinancialInstrumentAttributes is not null) || (!(x?.FinancialInstrumentAttributes is not null)))
-            .WithName("FinancialInstrumentAttributesRule")
-            .WithMessage("AggregateBalanceInformation44: If InvestmentFundsFinancialInstrumentAttributes is present, then FinancialInstrumentAttributes is not allowed. (FinancialInstrumentAttributesRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("FinancialInstrumentAttributesRule", "AggregateBalanceInformation44: If InvestmentFundsFinancialInstrumentAttributes is present, then FinancialInstrumentAttributes is not allowed. (FinancialInstrumentAttributesRule).", property, expected);
+            if (x?.InvestmentFundsFinancialInstrumentAttributes is not null)
+            {
+                if (!(!(x?.FinancialInstrumentAttributes is not null)))
+                    Fail("FinancialInstrumentAttributes", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

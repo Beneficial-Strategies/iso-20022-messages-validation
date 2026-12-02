@@ -30,17 +30,29 @@ public partial class CashAccountEntrySearch7Validator : AbstractValidator<ICashA
 
         // ── EntryAmountCreditDebitIndicator1Rule ── if EntryAmount[*].CurrencyAndAmountRange.CreditDebitIndicator is present: CreditDebitIndicator is absent
         // If at least one occurrence of EntryAmount/CurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If EntryAmount/CurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. If CreditDebitIndicator is present then all occurrences of EntryAmount/CurrencyAndAmountRange/CreditDebitIndicator must be absent and all occurrences of EntryAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator must be absent.
-        RuleFor(x => x)
-            .Must(x => !(((x?.EntryAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.EntryAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null))) || (!(x?.CreditDebitIndicator is not null)))
-            .WithName("EntryAmountCreditDebitIndicator1Rule")
-            .WithMessage("CashAccountEntrySearch7: If at least one occurrence of EntryAmount/CurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If EntryAmount/CurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. If CreditDebitIndicator is present then all occurrences of EntryAmount/CurrencyAndAmountRange/CreditDebitIndicator must be absent and all occurrences of EntryAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator must be absent. (EntryAmountCreditDebitIndicator1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("EntryAmountCreditDebitIndicator1Rule", "CashAccountEntrySearch7: If at least one occurrence of EntryAmount/CurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If EntryAmount/CurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. If CreditDebitIndicator is present then all occurrences of EntryAmount/CurrencyAndAmountRange/CreditDebitIndicator must be absent and all occurrences of EntryAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator must be absent. (EntryAmountCreditDebitIndicator1Rule).", property, expected);
+            if (((x?.EntryAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.EntryAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.ICurrencyAndAmountRange)?.CreditDebitIndicator is not null)))
+            {
+                if (!(!(x?.CreditDebitIndicator is not null)))
+                    Fail("CreditDebitIndicator", "must not be present");
+            }
+        });
 
         // ── EntryAmountCreditDebitIndicator2Rule ── if EntryAmount[*].ImpliedCurrencyAndAmountRange.CreditDebitIndicator is present: CreditDebitIndicator is absent
         // If at least one occurrence of EntryAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If EntryAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional.
-        RuleFor(x => x)
-            .Must(x => !(((x?.EntryAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.EntryAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null))) || (!(x?.CreditDebitIndicator is not null)))
-            .WithName("EntryAmountCreditDebitIndicator2Rule")
-            .WithMessage("CashAccountEntrySearch7: If at least one occurrence of EntryAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If EntryAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. (EntryAmountCreditDebitIndicator2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("EntryAmountCreditDebitIndicator2Rule", "CashAccountEntrySearch7: If at least one occurrence of EntryAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If EntryAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. (EntryAmountCreditDebitIndicator2Rule).", property, expected);
+            if (((x?.EntryAmount ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)) && ((x?.EntryAmount ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.ActiveOrHistoricAmountRange2Choice.IImpliedCurrencyAndAmountRange)?.CreditDebitIndicator is not null)))
+            {
+                if (!(!(x?.CreditDebitIndicator is not null)))
+                    Fail("CreditDebitIndicator", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

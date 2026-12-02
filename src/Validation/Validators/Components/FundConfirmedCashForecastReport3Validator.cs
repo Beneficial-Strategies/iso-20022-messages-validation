@@ -26,31 +26,74 @@ public partial class FundConfirmedCashForecastReport3Validator : AbstractValidat
 
         // ── TradeDate1Rule ── if FundCashForecastDetails[*] is present: FundOrSubFundDetails[*].TradeDateTime is absent
         // If any occurrence of FundCashForecastDetails is present, then any occurrence of FundOrSubFundDetails/TradeDateTime is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(((x?.FundCashForecastDetails ?? []).All(i2 => i2 is not null)) && ((x?.FundCashForecastDetails?.Any() ?? false))) || ((x?.FundOrSubFundDetails ?? []).All(i1 => !(i1?.TradeDateTime is not null))))
-            .WithName("TradeDate1Rule")
-            .WithMessage("FundConfirmedCashForecastReport3: If any occurrence of FundCashForecastDetails is present, then any occurrence of FundOrSubFundDetails/TradeDateTime is not allowed. (TradeDate1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TradeDate1Rule", "FundConfirmedCashForecastReport3: If any occurrence of FundCashForecastDetails is present, then any occurrence of FundOrSubFundDetails/TradeDateTime is not allowed. (TradeDate1Rule).", property, expected);
+            if (((x?.FundCashForecastDetails ?? []).All(i1 => i1 is not null)) && ((x?.FundCashForecastDetails?.Any() ?? false)))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.FundOrSubFundDetails ?? [])
+                {
+                    if (!(!(i2?.TradeDateTime is not null)))
+                        Fail("FundOrSubFundDetails[" + r2 + "].TradeDateTime", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── PreviousTradeDate1Rule ── if FundCashForecastDetails[*] is present: FundOrSubFundDetails[*].PreviousTradeDateTime is absent
         // If any occurrence of FundCashForecastDetails is present, then any occurrence of FundOrSubFundDetails/PreviousTradeDateTime is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(((x?.FundCashForecastDetails ?? []).All(i2 => i2 is not null)) && ((x?.FundCashForecastDetails?.Any() ?? false))) || ((x?.FundOrSubFundDetails ?? []).All(i1 => !(i1?.PreviousTradeDateTime is not null))))
-            .WithName("PreviousTradeDate1Rule")
-            .WithMessage("FundConfirmedCashForecastReport3: If any occurrence of FundCashForecastDetails is present, then any occurrence of FundOrSubFundDetails/PreviousTradeDateTime is not allowed. (PreviousTradeDate1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PreviousTradeDate1Rule", "FundConfirmedCashForecastReport3: If any occurrence of FundCashForecastDetails is present, then any occurrence of FundOrSubFundDetails/PreviousTradeDateTime is not allowed. (PreviousTradeDate1Rule).", property, expected);
+            if (((x?.FundCashForecastDetails ?? []).All(i1 => i1 is not null)) && ((x?.FundCashForecastDetails?.Any() ?? false)))
+            {
+                var r2 = 0;
+                foreach (var i2 in x?.FundOrSubFundDetails ?? [])
+                {
+                    if (!(!(i2?.PreviousTradeDateTime is not null)))
+                        Fail("FundOrSubFundDetails[" + r2 + "].PreviousTradeDateTime", "must not be present");
+                    r2++;
+                }
+            }
+        });
 
         // ── TradeDate2Rule ── if FundCashForecastDetails[*] is absent: FundOrSubFundDetails[*].TradeDateTime is present
         // If FundCashForecastDetails is not present, then at least one occurrence of FundOrSubFundDetails/TradeDateTime must be present.
-        RuleFor(x => x)
-            .Must(x => !((x?.FundCashForecastDetails ?? []).All(i3 => !(i3 is not null))) || (((x?.FundOrSubFundDetails ?? []).All(i1 => i1?.TradeDateTime is not null)) && ((x?.FundOrSubFundDetails ?? []).Any(i2 => i2?.TradeDateTime is not null))))
-            .WithName("TradeDate2Rule")
-            .WithMessage("FundConfirmedCashForecastReport3: If FundCashForecastDetails is not present, then at least one occurrence of FundOrSubFundDetails/TradeDateTime must be present. (TradeDate2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TradeDate2Rule", "FundConfirmedCashForecastReport3: If FundCashForecastDetails is not present, then at least one occurrence of FundOrSubFundDetails/TradeDateTime must be present. (TradeDate2Rule).", property, expected);
+            if ((x?.FundCashForecastDetails ?? []).All(i1 => !(i1 is not null)))
+            {
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i2 in x?.FundOrSubFundDetails ?? [])
+                {
+                    found1++;
+                    if (!(i2?.TradeDateTime is not null))
+                        Fail("FundOrSubFundDetails[" + r2 + "].TradeDateTime", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("FundOrSubFundDetails", "must have at least one occurrence with TradeDateTime");
+            }
+        });
 
         // ── ConsolidatedNetCashRule ── if ConsolidatedNetCashForecast is present: FundOrSubFundDetails[*] is present or FundCashForecastDetails[*] is present
         // If ConsolidatedNetCashForecast is present, then at least one occurrence of either FundOrSubFundDetails or FundCashForecastDetails must be present. Both FundOrSubFundDetails and FundCashForecastDetails may be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.ConsolidatedNetCashForecast is not null) || ((((x?.FundOrSubFundDetails ?? []).All(i1 => i1 is not null)) && ((x?.FundOrSubFundDetails?.Any() ?? false))) || (((x?.FundCashForecastDetails ?? []).All(i2 => i2 is not null)) && ((x?.FundCashForecastDetails?.Any() ?? false)))))
-            .WithName("ConsolidatedNetCashRule")
-            .WithMessage("FundConfirmedCashForecastReport3: If ConsolidatedNetCashForecast is present, then at least one occurrence of either FundOrSubFundDetails or FundCashForecastDetails must be present. Both FundOrSubFundDetails and FundCashForecastDetails may be present. (ConsolidatedNetCashRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ConsolidatedNetCashRule", "FundConfirmedCashForecastReport3: If ConsolidatedNetCashForecast is present, then at least one occurrence of either FundOrSubFundDetails or FundCashForecastDetails must be present. Both FundOrSubFundDetails and FundCashForecastDetails may be present. (ConsolidatedNetCashRule).", property, expected);
+            if (x?.ConsolidatedNetCashForecast is not null)
+            {
+                if (!((((x?.FundOrSubFundDetails ?? []).All(i1 => i1 is not null)) && ((x?.FundOrSubFundDetails?.Any() ?? false))) || (((x?.FundCashForecastDetails ?? []).All(i2 => i2 is not null)) && ((x?.FundCashForecastDetails?.Any() ?? false)))))
+                    Fail("FundOrSubFundDetails[*]", "one of these must hold: FundOrSubFundDetails[*] is present or FundCashForecastDetails[*] is present");
+            }
+        });
 
         // FundOrSubFundAndShareClassGuideline: a guideline of the specification, not a rule to check:
         //   When using the message to provide cash in and cash out amounts for more than one fund/sub fund, and more than one share classes, (two or more FundOrSubFundDetails sequences and two or more FundCashForecastDetails sequences and used), in this usage there is no way to determine which share class belongs to which fund/sub fund from the message content itself, which may not be desirable and this type of usage should be bilaterally agreed.

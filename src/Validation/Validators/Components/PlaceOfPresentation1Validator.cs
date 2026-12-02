@@ -20,10 +20,16 @@ public partial class PlaceOfPresentation1Validator : AbstractValidator<IPlaceOfP
 
         // ── PlaceOfPresentation2Rule ── if Place is in ValidationRuleAnyBank1Code: Country is present
         // If PlaceOfPresentation is "ANYB", Country must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.InList(x?.Place, CodeLists.ValidationRuleAnyBank1Code)) || (x?.Country is not null))
-            .WithName("PlaceOfPresentation2Rule")
-            .WithMessage("PlaceOfPresentation1: If PlaceOfPresentation is \"ANYB\", Country must be present. (PlaceOfPresentation2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PlaceOfPresentation2Rule", "PlaceOfPresentation1: If PlaceOfPresentation is \"ANYB\", Country must be present. (PlaceOfPresentation2Rule).", property, expected);
+            if (RuleOps.InList(x?.Place, CodeLists.ValidationRuleAnyBank1Code))
+            {
+                if (!(x?.Country is not null))
+                    Fail("Country", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

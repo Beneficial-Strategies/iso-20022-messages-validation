@@ -28,26 +28,107 @@ public partial class IntraPositionMovements6Validator : AbstractValidator<IIntra
         // ── SafekeepingAccountRule ── if SafekeepingAccount is absent: Movement is present and Movement[*].SafekeepingAccount is present; and if SafekeepingAccount is present: Movement[*].SafekeepingAccount is absent
         // SafekeepingAccount must be present or Movement(*)/SafekeepingAccount must be present, but not both.
         // (the rule is read from the prose (translations/SafekeepingAccountRule.eaedcfb2.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.SafekeepingAccount is not null)) || (((x?.Movement?.Any() ?? false)) && (((x?.Movement ?? []).All(i1 => i1?.SafekeepingAccount is not null)) && ((x?.Movement ?? []).Any(i2 => i2?.SafekeepingAccount is not null))))) && (!(x?.SafekeepingAccount is not null) || ((x?.Movement ?? []).All(i3 => !(i3?.SafekeepingAccount is not null)))))
-            .WithName("SafekeepingAccountRule")
-            .WithMessage("IntraPositionMovements6: SafekeepingAccount must be present or Movement(*)/SafekeepingAccount must be present, but not both. (SafekeepingAccountRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SafekeepingAccountRule", "IntraPositionMovements6: SafekeepingAccount must be present or Movement(*)/SafekeepingAccount must be present, but not both. (SafekeepingAccountRule).", property, expected);
+            if (!(x?.SafekeepingAccount is not null))
+            {
+                if (!((x?.Movement?.Any() ?? false)))
+                    Fail("Movement", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Movement ?? [])
+                {
+                    found1++;
+                    if (!(i1?.SafekeepingAccount is not null))
+                        Fail("Movement[" + r2 + "].SafekeepingAccount", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Movement", "must have at least one occurrence with SafekeepingAccount");
+            }
+            if (x?.SafekeepingAccount is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Movement ?? [])
+                {
+                    if (!(!(i2?.SafekeepingAccount is not null)))
+                        Fail("Movement[" + r4 + "].SafekeepingAccount", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // ── AccountOwnerRule ── if AccountOwner is absent: Movement is present and Movement[*].AccountOwner is present; and if AccountOwner is present: Movement[*].AccountOwner is absent
         // AccountOwner must be present or Movement(*)/AccountOwner must be present, but not both.
         // (the rule is read from the prose (translations/AccountOwnerRule.86aa2506.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.AccountOwner is not null)) || (((x?.Movement?.Any() ?? false)) && (((x?.Movement ?? []).All(i1 => i1?.AccountOwner is not null)) && ((x?.Movement ?? []).Any(i2 => i2?.AccountOwner is not null))))) && (!(x?.AccountOwner is not null) || ((x?.Movement ?? []).All(i3 => !(i3?.AccountOwner is not null)))))
-            .WithName("AccountOwnerRule")
-            .WithMessage("IntraPositionMovements6: AccountOwner must be present or Movement(*)/AccountOwner must be present, but not both. (AccountOwnerRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountOwnerRule", "IntraPositionMovements6: AccountOwner must be present or Movement(*)/AccountOwner must be present, but not both. (AccountOwnerRule).", property, expected);
+            if (!(x?.AccountOwner is not null))
+            {
+                if (!((x?.Movement?.Any() ?? false)))
+                    Fail("Movement", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Movement ?? [])
+                {
+                    found1++;
+                    if (!(i1?.AccountOwner is not null))
+                        Fail("Movement[" + r2 + "].AccountOwner", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Movement", "must have at least one occurrence with AccountOwner");
+            }
+            if (x?.AccountOwner is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Movement ?? [])
+                {
+                    if (!(!(i2?.AccountOwner is not null)))
+                        Fail("Movement[" + r4 + "].AccountOwner", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         // ── StatusAndReasonRule ── if StatusAndReason is absent: Movement is present and Movement[*].StatusAndReason is present; and if StatusAndReason is present: Movement[*].StatusAndReason is absent
         // StatusAndReason must be present or Movement(*)/StatusAndReason must be present, but not both.
         // (the rule is read from the prose (translations/StatusAndReasonRule.48aa5bb1.json))
-        RuleFor(x => x)
-            .Must(x => (!(!(x?.StatusAndReason is not null)) || (((x?.Movement?.Any() ?? false)) && (((x?.Movement ?? []).All(i1 => i1?.StatusAndReason is not null)) && ((x?.Movement ?? []).Any(i2 => i2?.StatusAndReason is not null))))) && (!(x?.StatusAndReason is not null) || ((x?.Movement ?? []).All(i3 => !(i3?.StatusAndReason is not null)))))
-            .WithName("StatusAndReasonRule")
-            .WithMessage("IntraPositionMovements6: StatusAndReason must be present or Movement(*)/StatusAndReason must be present, but not both. (StatusAndReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusAndReasonRule", "IntraPositionMovements6: StatusAndReason must be present or Movement(*)/StatusAndReason must be present, but not both. (StatusAndReasonRule).", property, expected);
+            if (!(x?.StatusAndReason is not null))
+            {
+                if (!((x?.Movement?.Any() ?? false)))
+                    Fail("Movement", "must be present");
+                var found1 = 0;
+                var r2 = 0;
+                foreach (var i1 in x?.Movement ?? [])
+                {
+                    found1++;
+                    if (!(i1?.StatusAndReason is not null))
+                        Fail("Movement[" + r2 + "].StatusAndReason", "must be present");
+                    r2++;
+                }
+                if (found1 == 0)
+                    Fail("Movement", "must have at least one occurrence with StatusAndReason");
+            }
+            if (x?.StatusAndReason is not null)
+            {
+                var r4 = 0;
+                foreach (var i2 in x?.Movement ?? [])
+                {
+                    if (!(!(i2?.StatusAndReason is not null)))
+                        Fail("Movement[" + r4 + "].StatusAndReason", "must not be present");
+                    r4++;
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

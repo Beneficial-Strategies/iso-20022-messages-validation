@@ -24,10 +24,13 @@ public partial class CollateralResponse3Validator : AbstractValidator<ICollatera
 
         // ── CollateralResponsePresenceRule ── CashCollateralResponse[*] is present or SecuritiesCollateralResponse[*] is present or OtherCollateralResponse[*] is present
         // CashCollateralResponse or SecuritiesCollateralResponse or OtherCollateralResponse must be present at least once.
-        RuleFor(x => x)
-            .Must(x => (((x?.CashCollateralResponse ?? []).All(i1 => i1 is not null)) && ((x?.CashCollateralResponse?.Any() ?? false))) || (((x?.SecuritiesCollateralResponse ?? []).All(i2 => i2 is not null)) && ((x?.SecuritiesCollateralResponse?.Any() ?? false))) || (((x?.OtherCollateralResponse ?? []).All(i3 => i3 is not null)) && ((x?.OtherCollateralResponse?.Any() ?? false))))
-            .WithName("CollateralResponsePresenceRule")
-            .WithMessage("CollateralResponse3: CashCollateralResponse or SecuritiesCollateralResponse or OtherCollateralResponse must be present at least once. (CollateralResponsePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CollateralResponsePresenceRule", "CollateralResponse3: CashCollateralResponse or SecuritiesCollateralResponse or OtherCollateralResponse must be present at least once. (CollateralResponsePresenceRule).", property, expected);
+            if (!((((x?.CashCollateralResponse ?? []).All(i1 => i1 is not null)) && ((x?.CashCollateralResponse?.Any() ?? false))) || (((x?.SecuritiesCollateralResponse ?? []).All(i2 => i2 is not null)) && ((x?.SecuritiesCollateralResponse?.Any() ?? false))) || (((x?.OtherCollateralResponse ?? []).All(i3 => i3 is not null)) && ((x?.OtherCollateralResponse?.Any() ?? false)))))
+                Fail("CashCollateralResponse[*]", "one of these must hold: CashCollateralResponse[*] is present or SecuritiesCollateralResponse[*] is present or OtherCollateralResponse[*] is present");
+        });
 
         AddHandWrittenRules();
     }

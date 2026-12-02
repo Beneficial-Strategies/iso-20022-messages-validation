@@ -28,10 +28,18 @@ public partial class InvestmentPlanCharacteristics1Validator : AbstractValidator
         // ── InvestmentPlanRule ── if PlanType.Code differs from INVP: AdditionalSubscription is absent and AdditionalSubscriptionFunction is absent
         // If PlanType/Code is not INVP the AdditionalSubscription and AdditionalSubscriptionFunction must not be present.
         // (the rule is read from the prose (translations/InvestmentPlanRule.c7ce314a.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.PlanType as BeneficialStrategies.Iso20022.Choices.InvestmentFundPlanType1Choice.ICode)?.Value != InvestmentFundPlanType1Code.SavingsInvestmentPlan) || ((!(x?.AdditionalSubscription is not null)) && (!(x?.AdditionalSubscriptionFunction is not null))))
-            .WithName("InvestmentPlanRule")
-            .WithMessage("InvestmentPlanCharacteristics1: If PlanType/Code is not INVP the AdditionalSubscription and AdditionalSubscriptionFunction must not be present. (InvestmentPlanRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InvestmentPlanRule", "InvestmentPlanCharacteristics1: If PlanType/Code is not INVP the AdditionalSubscription and AdditionalSubscriptionFunction must not be present. (InvestmentPlanRule).", property, expected);
+            if ((x?.PlanType as BeneficialStrategies.Iso20022.Choices.InvestmentFundPlanType1Choice.ICode)?.Value != InvestmentFundPlanType1Code.SavingsInvestmentPlan)
+            {
+                if (!(!(x?.AdditionalSubscription is not null)))
+                    Fail("AdditionalSubscription", "must not be present");
+                if (!(!(x?.AdditionalSubscriptionFunction is not null)))
+                    Fail("AdditionalSubscriptionFunction", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

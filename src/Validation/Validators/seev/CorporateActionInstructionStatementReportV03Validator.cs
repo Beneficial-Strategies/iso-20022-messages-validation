@@ -42,10 +42,21 @@ public partial class CorporateActionInstructionStatementReportV03Validator : Abs
         // ── CorporateActionEventAndBalanceRule ── if StatementGeneralDetails.ActivityIndicator equals true: AccountAndStatementDetails.CorporateActionEventAndBalance is present; and if StatementGeneralDetails.ActivityIndicator equals false: AccountAndStatementDetails.CorporateActionEventAndBalance is absent
         // If StatementGeneralDetails/ActivityIndicator is 1 or "true" then at least one occurrence of AccountAndStatementDetails/CorporateActionEventAndBalance must be present. If StatementGeneralDetails/ActivityIndicator is 0 or "false" then AccountAndStatementDetails/CorporateActionEventAndBalance must not be present in any occurrences of AccountAndStatementDetails.
         // (the rule is read from the prose (translations/CorporateActionEventAndBalanceRule.a88a6093.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")) || ((x?.AccountAndStatementDetails ?? []).Any(i1 => (i1?.CorporateActionEventAndBalance?.Any() ?? false)))) && (!(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false")) || ((x?.AccountAndStatementDetails ?? []).All(i2 => (i2?.CorporateActionEventAndBalance ?? []).All(i3 => !(i3 is not null))))))
-            .WithName("CorporateActionEventAndBalanceRule")
-            .WithMessage("CorporateActionInstructionStatementReportV03: If StatementGeneralDetails/ActivityIndicator is 1 or \"true\" then at least one occurrence of AccountAndStatementDetails/CorporateActionEventAndBalance must be present. If StatementGeneralDetails/ActivityIndicator is 0 or \"false\" then AccountAndStatementDetails/CorporateActionEventAndBalance must not be present in any occurrences of AccountAndStatementDetails. (CorporateActionEventAndBalanceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CorporateActionEventAndBalanceRule", "CorporateActionInstructionStatementReportV03: If StatementGeneralDetails/ActivityIndicator is 1 or \"true\" then at least one occurrence of AccountAndStatementDetails/CorporateActionEventAndBalance must be present. If StatementGeneralDetails/ActivityIndicator is 0 or \"false\" then AccountAndStatementDetails/CorporateActionEventAndBalance must not be present in any occurrences of AccountAndStatementDetails. (CorporateActionEventAndBalanceRule).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!((x?.AccountAndStatementDetails ?? []).Any(i1 => (i1?.CorporateActionEventAndBalance?.Any() ?? false))))
+                    Fail("AccountAndStatementDetails.CorporateActionEventAndBalance", "must be present");
+            }
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.AccountAndStatementDetails ?? []).All(i2 => (i2?.CorporateActionEventAndBalance ?? []).All(i3 => !(i3 is not null)))))
+                    Fail("AccountAndStatementDetails.CorporateActionEventAndBalance", "must not be present");
+            }
+        });
 
         // ── CoexistenceCharacterSetXRule ── during the coexistence with ISO 15022, every text field of the message uses only characters of the ISO 15022 character set X (the set the text means: it lists no digits and no space; ruling on issue 94)
         // During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.
@@ -54,7 +65,7 @@ public partial class CorporateActionInstructionStatementReportV03Validator : Abs
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "CorporateActionInstructionStatementReportV03: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceCharacterSetXRule" });
+                ctx.Report("CoexistenceCharacterSetXRule", "CorporateActionInstructionStatementReportV03: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule).", finding.Property, finding.Detail);
         });
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
@@ -64,7 +75,7 @@ public partial class CorporateActionInstructionStatementReportV03Validator : Abs
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "CorporateActionInstructionStatementReportV03: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "CorporateActionInstructionStatementReportV03: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         AddHandWrittenRules();

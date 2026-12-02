@@ -34,10 +34,38 @@ public partial class AccountParties8Validator : AbstractValidator<IAccountPartie
         // ── RegistrationAddressIndicator2Rule ── if SecondaryOwner is present: SecondaryOwner[*].Party.Organisation.ModifiedPostalAddress[*].PostalAddress.RegistrationAddressIndicator equals false and SecondaryOwner[*].Party.IndividualPerson.ModifiedPostalAddress[*].PostalAddress.RegistrationAddressIndicator equals false
         // If SecondaryOwner is present, then all occurrences of SecondaryOwner/Party/Organisation/ ModifiedPostalAddress/PostalAddress/RegistrationAddressIndicator or of SecondaryOwner/Party/IndividualPerson/ ModifiedPostalAddress/PostalAddress/RegistrationAddressIndicator must be "false" or "0" (No).
         // (the rule is read from the prose (translations/RegistrationAddressIndicator2Rule.36ebf7a1.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.SecondaryOwner?.Any() ?? false)) || (((x?.SecondaryOwner ?? []).All(i1 => ((i1?.Party as BeneficialStrategies.Iso20022.Choices.Party15Choice.IOrganisation)?.ModifiedPostalAddress ?? []).All(i2 => RuleOps.IsText(i2?.PostalAddress?.RegistrationAddressIndicator, "false")))) && ((x?.SecondaryOwner ?? []).All(i3 => ((i3?.Party as BeneficialStrategies.Iso20022.Choices.Party15Choice.IIndividualPerson)?.ModifiedPostalAddress ?? []).All(i4 => RuleOps.IsText(i4?.PostalAddress?.RegistrationAddressIndicator, "false"))))))
-            .WithName("RegistrationAddressIndicator2Rule")
-            .WithMessage("AccountParties8: If SecondaryOwner is present, then all occurrences of SecondaryOwner/Party/Organisation/ ModifiedPostalAddress/PostalAddress/RegistrationAddressIndicator or of SecondaryOwner/Party/IndividualPerson/ ModifiedPostalAddress/PostalAddress/RegistrationAddressIndicator must be \"false\" or \"0\" (No). (RegistrationAddressIndicator2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RegistrationAddressIndicator2Rule", "AccountParties8: If SecondaryOwner is present, then all occurrences of SecondaryOwner/Party/Organisation/ ModifiedPostalAddress/PostalAddress/RegistrationAddressIndicator or of SecondaryOwner/Party/IndividualPerson/ ModifiedPostalAddress/PostalAddress/RegistrationAddressIndicator must be \"false\" or \"0\" (No). (RegistrationAddressIndicator2Rule).", property, expected);
+            if ((x?.SecondaryOwner?.Any() ?? false))
+            {
+                var r2 = 0;
+                foreach (var i1 in x?.SecondaryOwner ?? [])
+                {
+                    var r3 = 0;
+                    foreach (var i2 in (i1?.Party as BeneficialStrategies.Iso20022.Choices.Party15Choice.IOrganisation)?.ModifiedPostalAddress ?? [])
+                    {
+                        if (!(RuleOps.IsText(i2?.PostalAddress?.RegistrationAddressIndicator, "false")))
+                            Fail("SecondaryOwner[" + r2 + "].Party.Organisation.ModifiedPostalAddress[" + r3 + "].PostalAddress.RegistrationAddressIndicator", "must equal false");
+                        r3++;
+                    }
+                    r2++;
+                }
+                var r5 = 0;
+                foreach (var i3 in x?.SecondaryOwner ?? [])
+                {
+                    var r6 = 0;
+                    foreach (var i4 in (i3?.Party as BeneficialStrategies.Iso20022.Choices.Party15Choice.IIndividualPerson)?.ModifiedPostalAddress ?? [])
+                    {
+                        if (!(RuleOps.IsText(i4?.PostalAddress?.RegistrationAddressIndicator, "false")))
+                            Fail("SecondaryOwner[" + r5 + "].Party.IndividualPerson.ModifiedPostalAddress[" + r6 + "].PostalAddress.RegistrationAddressIndicator", "must equal false");
+                        r6++;
+                    }
+                    r5++;
+                }
+            }
+        });
 
         // AddressRule: a known issue (docs/KnownRuleChallenges.md), not checked: the list of paths names the element 'Adminstrator' (a misspelling of Administrator), which the type does not have: a defect of the specification
         //   If ModificationScopeIndication is INSE, then one of the following must be present: PrincipalAccountParty/PrimaryOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/PrimaryOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Trustee/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Trustee/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/CustodianForMinor/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/CustodianForMinor/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Nominee/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/Nominee/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/JointOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PrincipalAccountParty/JointOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE SecondaryOwner/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE SecondaryOwner/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Beneficiary/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Beneficiary/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE PowerOfAttorney/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE PowerOfAttorney/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE LegalGuardian/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE LegalGuardian/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE SuccessorOnDeath/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE SuccessorOnDeath/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Adminstrator/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Adminstrator/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Granter/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Granter/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE Settler/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE Settler/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE OtherParty/OtherPartyDetails/Party/Organisation/ModifiedPostalAddress/ModificationScopeIndication/INSE OtherParty/OtherPartyDetails/Party/IndividualPerson/ModifiedPostalAddress/ModificationScopeIndication/INSE

@@ -256,7 +256,7 @@ public class FIToFIPaymentCancellationRequestV10ValidatorTests
                         .Set(x4 => x4.Creator).To(MakeAgent("DEUTDEFFXXX"))))
                     .Set(x3 => x3.OriginalEndToEndIdentification).To("E2E-001"))]))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "MessageOrTransactionCaseRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "MessageOrTransactionCaseRule");
     }
 
     [Fact]
@@ -275,7 +275,7 @@ public class FIToFIPaymentCancellationRequestV10ValidatorTests
                         .Set(x4 => x4.Identification).To("CASE-GRP")
                         .Set(x4 => x4.Creator).To(MakeAgent("DEUTDEFFXXX")))))))]));
         var result = _sut.Validate(msg);
-        Assert.Contains(result.Errors, e => e.PropertyName == "MessageOrGroupCaseRule");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "MessageOrGroupCaseRule");
     }
 
     [Fact]

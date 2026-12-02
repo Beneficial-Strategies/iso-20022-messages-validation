@@ -24,10 +24,16 @@ public partial class Cheque5Validator : AbstractValidator<ICheque5>
         // ── ChequeMaturityDateRule ── if ChequeType differs from DRFT and ChequeType differs from ELDR: ChequeMaturityDate is absent
         // If ChequeType is present and is DRFT or ELDR, then ChequeMaturityDate is optional. If ChequeType is not present or is different from DRFT or ELDR, then ChequeMaturityDate is not allowed. Rule rationale: ChequeMaturityDate may be present only when ChequeType is DRFT or ELDR.
         // (the rule is read from the prose (translations/ChequeMaturityDateRule.31ac5fe7.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.ChequeType != ChequeType2Code.Draft) && (x?.ChequeType != ChequeType2Code.ElectronicDraft)) || (!(x?.ChequeMaturityDate is not null)))
-            .WithName("ChequeMaturityDateRule")
-            .WithMessage("Cheque5: If ChequeType is present and is DRFT or ELDR, then ChequeMaturityDate is optional. If ChequeType is not present or is different from DRFT or ELDR, then ChequeMaturityDate is not allowed. Rule rationale: ChequeMaturityDate may be present only when ChequeType is DRFT or ELDR. (ChequeMaturityDateRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ChequeMaturityDateRule", "Cheque5: If ChequeType is present and is DRFT or ELDR, then ChequeMaturityDate is optional. If ChequeType is not present or is different from DRFT or ELDR, then ChequeMaturityDate is not allowed. Rule rationale: ChequeMaturityDate may be present only when ChequeType is DRFT or ELDR. (ChequeMaturityDateRule).", property, expected);
+            if ((x?.ChequeType != ChequeType2Code.Draft) && (x?.ChequeType != ChequeType2Code.ElectronicDraft))
+            {
+                if (!(!(x?.ChequeMaturityDate is not null)))
+                    Fail("ChequeMaturityDate", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

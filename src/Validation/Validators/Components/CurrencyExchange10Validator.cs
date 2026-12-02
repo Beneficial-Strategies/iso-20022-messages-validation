@@ -22,10 +22,13 @@ public partial class CurrencyExchange10Validator : AbstractValidator<ICurrencyEx
 
         // ── ExchangeRatePresenceRule ── ExchangeRate is present or ForwardExchangeRate is present
         // ExchangeRate must be present or ForwardExchangeRate must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ExchangeRate is not null) || (x?.ForwardExchangeRate is not null))
-            .WithName("ExchangeRatePresenceRule")
-            .WithMessage("CurrencyExchange10: ExchangeRate must be present or ForwardExchangeRate must be present. (ExchangeRatePresenceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ExchangeRatePresenceRule", "CurrencyExchange10: ExchangeRate must be present or ForwardExchangeRate must be present. (ExchangeRatePresenceRule).", property, expected);
+            if (!((x?.ExchangeRate is not null) || (x?.ForwardExchangeRate is not null)))
+                Fail("ExchangeRate", "one of these must hold: ExchangeRate is present or ForwardExchangeRate is present");
+        });
 
         AddHandWrittenRules();
     }

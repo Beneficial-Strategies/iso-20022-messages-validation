@@ -28,18 +28,30 @@ public partial class FinancialInstrument15Validator : AbstractValidator<IFinanci
         // ── InstrumentDescription1Rule ── if Identification.InstrumentDescription is present or UnderlyingInstrumentIdentification.InstrumentDescription is present: InstrumentDescription is absent
         // InstrumentDescription may be present if either Identification/ISIN or Identification/OtherIdentification or UnderlyingInstrumentIdentification/ISIN or UnderlyingInstrumentIdentification/OtherIdentification is present. InstrumentDescription may not be present if Identification/InstrumentDescription or UnderlyingInstrumentIdentification/InstrumentDescription is present.
         // (the rule is read from the prose (translations/InstrumentDescription1Rule.f143c3e3.json))
-        RuleFor(x => x)
-            .Must(x => !(((x?.Identification as BeneficialStrategies.Iso20022.Choices.SecurityIdentification6Choice.IInstrumentDescription) is not null) || ((x?.UnderlyingInstrumentIdentification as BeneficialStrategies.Iso20022.Choices.SecurityIdentification6Choice.IInstrumentDescription) is not null)) || (!(x?.InstrumentDescription is not null)))
-            .WithName("InstrumentDescription1Rule")
-            .WithMessage("FinancialInstrument15: InstrumentDescription may be present if either Identification/ISIN or Identification/OtherIdentification or UnderlyingInstrumentIdentification/ISIN or UnderlyingInstrumentIdentification/OtherIdentification is present. InstrumentDescription may not be present if Identification/InstrumentDescription or UnderlyingInstrumentIdentification/InstrumentDescription is present. (InstrumentDescription1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstrumentDescription1Rule", "FinancialInstrument15: InstrumentDescription may be present if either Identification/ISIN or Identification/OtherIdentification or UnderlyingInstrumentIdentification/ISIN or UnderlyingInstrumentIdentification/OtherIdentification is present. InstrumentDescription may not be present if Identification/InstrumentDescription or UnderlyingInstrumentIdentification/InstrumentDescription is present. (InstrumentDescription1Rule).", property, expected);
+            if (((x?.Identification as BeneficialStrategies.Iso20022.Choices.SecurityIdentification6Choice.IInstrumentDescription) is not null) || ((x?.UnderlyingInstrumentIdentification as BeneficialStrategies.Iso20022.Choices.SecurityIdentification6Choice.IInstrumentDescription) is not null))
+            {
+                if (!(!(x?.InstrumentDescription is not null)))
+                    Fail("InstrumentDescription", "must not be present");
+            }
+        });
 
         // ── InstrumentDescription2Rule ── if InstrumentDescription is present: InstrumentDescription.Description is present
         // If InstrumentDescription is present, then InstrumentDescription/Description must be present.
         // (the rule is read from the prose (translations/InstrumentDescription2Rule.380918e8.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.InstrumentDescription is not null) || (x?.InstrumentDescription?.Description is not null))
-            .WithName("InstrumentDescription2Rule")
-            .WithMessage("FinancialInstrument15: If InstrumentDescription is present, then InstrumentDescription/Description must be present. (InstrumentDescription2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("InstrumentDescription2Rule", "FinancialInstrument15: If InstrumentDescription is present, then InstrumentDescription/Description must be present. (InstrumentDescription2Rule).", property, expected);
+            if (x?.InstrumentDescription is not null)
+            {
+                if (!(x?.InstrumentDescription?.Description is not null))
+                    Fail("InstrumentDescription.Description", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

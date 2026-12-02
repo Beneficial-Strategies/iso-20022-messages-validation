@@ -59,7 +59,7 @@ public partial class SecuritiesTransactionCancellationRequestV04Validator : Abst
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.AllTextFieldsInCharacterSetX(x))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesTransactionCancellationRequestV04: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceCharacterSetXRule" });
+                ctx.Report("CoexistenceCharacterSetXRule", "SecuritiesTransactionCancellationRequestV04: During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF. (CoexistenceCharacterSetXRule).", finding.Property, finding.Detail);
         });
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
@@ -69,15 +69,21 @@ public partial class SecuritiesTransactionCancellationRequestV04Validator : Abst
         {
             if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
             foreach (var finding in CoexistenceChecks.ReferenceFieldsAreValid(x, 16, CheckNames.CoexistenceIdentificationRule_3ea2c265))
-                ctx.AddFailure(new ValidationFailure(finding.Property, "SecuritiesTransactionCancellationRequestV04: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule). " + finding.Property + ": " + finding.Detail + ".") { ErrorCode = "CoexistenceIdentificationRule" });
+                ctx.Report("CoexistenceIdentificationRule", "SecuritiesTransactionCancellationRequestV04: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
         // ── TransactionIdentificationPresence2Rule ── if AccountOwnerTransactionIdentification.SecuritiesSettlementTransactionIdentification.TransactionIdentification equals NONREF or AccountOwnerTransactionIdentification.SecuritiesFinancingTransactionIdentification.TransactionIdentification equals NONREF or AccountOwnerTransactionIdentification.IntraPositionMovementIdentification equals NONREF or AccountOwnerTransactionIdentification.OtherTransactionIdentification.Identification equals NONREF: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present
         // If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present.
-        RuleFor(x => x)
-            .Must(x => !((RuleOps.IsText((x?.AccountOwnerTransactionIdentification as BeneficialStrategies.Iso20022.Choices.References2Choice.ISecuritiesSettlementTransactionIdentification)?.TransactionIdentification, "NONREF")) || (RuleOps.IsText((x?.AccountOwnerTransactionIdentification as BeneficialStrategies.Iso20022.Choices.References2Choice.ISecuritiesFinancingTransactionIdentification)?.TransactionIdentification, "NONREF")) || (RuleOps.IsText((x?.AccountOwnerTransactionIdentification as BeneficialStrategies.Iso20022.Choices.References2Choice.IIntraPositionMovementIdentification)?.Value, "NONREF")) || (RuleOps.IsText((x?.AccountOwnerTransactionIdentification as BeneficialStrategies.Iso20022.Choices.References2Choice.IOtherTransactionIdentification)?.Identification, "NONREF"))) || ((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null)))
-            .WithName("TransactionIdentificationPresence2Rule")
-            .WithMessage("SecuritiesTransactionCancellationRequestV04: If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present. (TransactionIdentificationPresence2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TransactionIdentificationPresence2Rule", "SecuritiesTransactionCancellationRequestV04: If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present. (TransactionIdentificationPresence2Rule).", property, expected);
+            if ((RuleOps.IsText((x?.AccountOwnerTransactionIdentification as BeneficialStrategies.Iso20022.Choices.References2Choice.ISecuritiesSettlementTransactionIdentification)?.TransactionIdentification, "NONREF")) || (RuleOps.IsText((x?.AccountOwnerTransactionIdentification as BeneficialStrategies.Iso20022.Choices.References2Choice.ISecuritiesFinancingTransactionIdentification)?.TransactionIdentification, "NONREF")) || (RuleOps.IsText((x?.AccountOwnerTransactionIdentification as BeneficialStrategies.Iso20022.Choices.References2Choice.IIntraPositionMovementIdentification)?.Value, "NONREF")) || (RuleOps.IsText((x?.AccountOwnerTransactionIdentification as BeneficialStrategies.Iso20022.Choices.References2Choice.IOtherTransactionIdentification)?.Identification, "NONREF")))
+            {
+                if (!((x?.AccountServicerTransactionIdentification is not null) || (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null)))
+                    Fail("AccountServicerTransactionIdentification", "one of these must hold: AccountServicerTransactionIdentification is present or MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present");
+            }
+        });
 
         // NoAccountOwnerTransactionIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether a reference is available to the sender is not in the message data
         //   If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.

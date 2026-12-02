@@ -32,17 +32,29 @@ public partial class Demand1Validator : AbstractValidator<IDemand1>
 
         // ── RequestedExpiryDate1Rule ── if Type equals PayOrExtend: RequestedExpiryDate is present
         // Requested expiry date must be present when demand type is Pay or Extend.
-        RuleFor(x => x)
-            .Must(x => !(x?.Type == DemandType1Code.PayOrExtend) || (x?.RequestedExpiryDate is not null))
-            .WithName("RequestedExpiryDate1Rule")
-            .WithMessage("Demand1: Requested expiry date must be present when demand type is Pay or Extend. (RequestedExpiryDate1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestedExpiryDate1Rule", "Demand1: Requested expiry date must be present when demand type is Pay or Extend. (RequestedExpiryDate1Rule).", property, expected);
+            if (x?.Type == DemandType1Code.PayOrExtend)
+            {
+                if (!(x?.RequestedExpiryDate is not null))
+                    Fail("RequestedExpiryDate", "must be present");
+            }
+        });
 
         // ── RequestedExpiryDate2Rule ── if RequestedExpiryDate is present: Type equals PayOrExtend
         // Requested expiry date may only be present when demand type is Pay or Extend.
-        RuleFor(x => x)
-            .Must(x => !(x?.RequestedExpiryDate is not null) || (x?.Type == DemandType1Code.PayOrExtend))
-            .WithName("RequestedExpiryDate2Rule")
-            .WithMessage("Demand1: Requested expiry date may only be present when demand type is Pay or Extend. (RequestedExpiryDate2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("RequestedExpiryDate2Rule", "Demand1: Requested expiry date may only be present when demand type is Pay or Extend. (RequestedExpiryDate2Rule).", property, expected);
+            if (x?.RequestedExpiryDate is not null)
+            {
+                if (!(x?.Type == DemandType1Code.PayOrExtend))
+                    Fail("Type", "must equal PayOrExtend");
+            }
+        });
 
         AddHandWrittenRules();
     }

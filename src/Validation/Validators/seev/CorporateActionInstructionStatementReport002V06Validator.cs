@@ -37,18 +37,45 @@ public partial class CorporateActionInstructionStatementReport002V06Validator : 
         // ── MultipleAccountAndStatementDetailsRule ── if StatementGeneralDetails.ReportingType equals MASE: in each AccountAndStatementDetails: CorporateActionEventAndBalance[2] is absent; and if StatementGeneralDetails.ReportingType equals SAME: AccountAndStatementDetails[2] is absent
         // If StatementGeneralDetails/ReportingType is MASE (Multiple Accounts) then AccountAndStatementDetails may be repeated and AccountAndStatementDetails/CorporateActionEventAndBalance must not be repeated in any occurrences of AccountAndStatementDetails. If StatementGeneralDetails/ReportingType is SAME (Multiple Events) then AccountAndStatementDetails must not be repeated, and AccountAndStatementDetails/CorporateActionEventAndBalance may be repeated.
         // (the rule is read from the prose (translations/MultipleAccountAndStatementDetailsRule.16870bed.json))
-        RuleFor(x => x)
-            .Must(x => (!(x?.StatementGeneralDetails?.ReportingType == CorporateActionStatementReportingType1Code.MultipleAccounts) || ((x?.AccountAndStatementDetails ?? []).All(i1 => !(i1?.CorporateActionEventAndBalance?.Skip(1).FirstOrDefault() is not null)))) && (!(x?.StatementGeneralDetails?.ReportingType == CorporateActionStatementReportingType1Code.MultipleEvents) || (!(x?.AccountAndStatementDetails?.Skip(1).FirstOrDefault() is not null))))
-            .WithName("MultipleAccountAndStatementDetailsRule")
-            .WithMessage("CorporateActionInstructionStatementReport002V06: If StatementGeneralDetails/ReportingType is MASE (Multiple Accounts) then AccountAndStatementDetails may be repeated and AccountAndStatementDetails/CorporateActionEventAndBalance must not be repeated in any occurrences of AccountAndStatementDetails. If StatementGeneralDetails/ReportingType is SAME (Multiple Events) then AccountAndStatementDetails must not be repeated, and AccountAndStatementDetails/CorporateActionEventAndBalance may be repeated. (MultipleAccountAndStatementDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MultipleAccountAndStatementDetailsRule", "CorporateActionInstructionStatementReport002V06: If StatementGeneralDetails/ReportingType is MASE (Multiple Accounts) then AccountAndStatementDetails may be repeated and AccountAndStatementDetails/CorporateActionEventAndBalance must not be repeated in any occurrences of AccountAndStatementDetails. If StatementGeneralDetails/ReportingType is SAME (Multiple Events) then AccountAndStatementDetails must not be repeated, and AccountAndStatementDetails/CorporateActionEventAndBalance may be repeated. (MultipleAccountAndStatementDetailsRule).", property, expected);
+            if (x?.StatementGeneralDetails?.ReportingType == CorporateActionStatementReportingType1Code.MultipleAccounts)
+            {
+                var row0 = 0;
+                foreach (var i1 in x?.AccountAndStatementDetails ?? [])
+                {
+                    var row0Name = "AccountAndStatementDetails[" + row0++ + "].";
+                    if (!(!(i1?.CorporateActionEventAndBalance?.Skip(1).FirstOrDefault() is not null)))
+                        Fail(row0Name + "CorporateActionEventAndBalance[1]", "must not be present");
+                }
+            }
+            if (x?.StatementGeneralDetails?.ReportingType == CorporateActionStatementReportingType1Code.MultipleEvents)
+            {
+                if (!(!(x?.AccountAndStatementDetails?.Skip(1).FirstOrDefault() is not null)))
+                    Fail("AccountAndStatementDetails[1]", "must not be present");
+            }
+        });
 
         // ── CorporateActionEventAndBalanceRule ── if StatementGeneralDetails.ActivityIndicator equals true: AccountAndStatementDetails.CorporateActionEventAndBalance is present; and if StatementGeneralDetails.ActivityIndicator equals false: AccountAndStatementDetails.CorporateActionEventAndBalance is absent
         // If StatementGeneralDetails/ActivityIndicator is 'true' or '1' (Yes) then at least one occurrence of AccountAndStatementDetails/CorporateActionEventAndBalance must be present. If StatementGeneralDetails/ActivityIndicator is 'false' or '0' (No) then AccountAndStatementDetails/CorporateActionEventAndBalance must not be present in any occurrences of AccountAndStatementDetails.
         // (the rule is read from the prose (translations/CorporateActionEventAndBalanceRule.3def9e98.json))
-        RuleFor(x => x)
-            .Must(x => (!(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")) || ((x?.AccountAndStatementDetails ?? []).Any(i1 => (i1?.CorporateActionEventAndBalance?.Any() ?? false)))) && (!(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false")) || ((x?.AccountAndStatementDetails ?? []).All(i2 => (i2?.CorporateActionEventAndBalance ?? []).All(i3 => !(i3 is not null))))))
-            .WithName("CorporateActionEventAndBalanceRule")
-            .WithMessage("CorporateActionInstructionStatementReport002V06: If StatementGeneralDetails/ActivityIndicator is 'true' or '1' (Yes) then at least one occurrence of AccountAndStatementDetails/CorporateActionEventAndBalance must be present. If StatementGeneralDetails/ActivityIndicator is 'false' or '0' (No) then AccountAndStatementDetails/CorporateActionEventAndBalance must not be present in any occurrences of AccountAndStatementDetails. (CorporateActionEventAndBalanceRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("CorporateActionEventAndBalanceRule", "CorporateActionInstructionStatementReport002V06: If StatementGeneralDetails/ActivityIndicator is 'true' or '1' (Yes) then at least one occurrence of AccountAndStatementDetails/CorporateActionEventAndBalance must be present. If StatementGeneralDetails/ActivityIndicator is 'false' or '0' (No) then AccountAndStatementDetails/CorporateActionEventAndBalance must not be present in any occurrences of AccountAndStatementDetails. (CorporateActionEventAndBalanceRule).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!((x?.AccountAndStatementDetails ?? []).Any(i1 => (i1?.CorporateActionEventAndBalance?.Any() ?? false))))
+                    Fail("AccountAndStatementDetails.CorporateActionEventAndBalance", "must be present");
+            }
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.AccountAndStatementDetails ?? []).All(i2 => (i2?.CorporateActionEventAndBalance ?? []).All(i3 => !(i3 is not null)))))
+                    Fail("AccountAndStatementDetails.CorporateActionEventAndBalance", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

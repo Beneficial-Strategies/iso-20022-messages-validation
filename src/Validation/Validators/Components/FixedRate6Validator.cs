@@ -20,10 +20,13 @@ public partial class FixedRate6Validator : AbstractValidator<IFixedRate6>
 
         // ── OneElementPresentRule ── Rate is present or DayCount is present
         // At least one of the 3 elements must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Rate is not null) || (x?.DayCount is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("FixedRate6: At least one of the 3 elements must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "FixedRate6: At least one of the 3 elements must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Rate is not null) || (x?.DayCount is not null)))
+                Fail("Rate", "one of these must hold: Rate is present or DayCount is present");
+        });
 
         AddHandWrittenRules();
     }

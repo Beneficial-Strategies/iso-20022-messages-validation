@@ -46,18 +46,30 @@ public partial class Debt5Validator : AbstractValidator<IDebt5>
         // ── PutableDateAndPutableIndicatorRule ── if PutableIndicator is present: PutableDate is present
         // If PutableIndicator is present, then PutableDate must be present.
         // (the rule is read from the prose (translations/PutableDateAndPutableIndicatorRule.00ae03f6.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.PutableIndicator is not null) || (x?.PutableDate is not null))
-            .WithName("PutableDateAndPutableIndicatorRule")
-            .WithMessage("Debt5: If PutableIndicator is present, then PutableDate must be present. (PutableDateAndPutableIndicatorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("PutableDateAndPutableIndicatorRule", "Debt5: If PutableIndicator is present, then PutableDate must be present. (PutableDateAndPutableIndicatorRule).", property, expected);
+            if (x?.PutableIndicator is not null)
+            {
+                if (!(x?.PutableDate is not null))
+                    Fail("PutableDate", "must be present");
+            }
+        });
 
         // ── NextCallableDateAndCallableIndicatorRule ── if CallableIndicator is present: NextCallableDate is present
         // If CallableIndicator is present, then NextCalldate must be present.
         // (the rule is read from the prose (translations/NextCallableDateAndCallableIndicatorRule.04e2a75e.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.CallableIndicator is not null) || (x?.NextCallableDate is not null))
-            .WithName("NextCallableDateAndCallableIndicatorRule")
-            .WithMessage("Debt5: If CallableIndicator is present, then NextCalldate must be present. (NextCallableDateAndCallableIndicatorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("NextCallableDateAndCallableIndicatorRule", "Debt5: If CallableIndicator is present, then NextCalldate must be present. (NextCallableDateAndCallableIndicatorRule).", property, expected);
+            if (x?.CallableIndicator is not null)
+            {
+                if (!(x?.NextCallableDate is not null))
+                    Fail("NextCallableDate", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

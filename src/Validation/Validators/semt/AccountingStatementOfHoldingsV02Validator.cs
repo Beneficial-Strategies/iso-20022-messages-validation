@@ -52,10 +52,16 @@ public partial class AccountingStatementOfHoldingsV02Validator : AbstractValidat
         // ── BalanceForAccountOrSubAccountDetailsRule ── if StatementGeneralDetails.ActivityIndicator equals true: BalanceForAccount is present or SubAccountDetails is present
         // If StatementGeneralDetails/ActivityIndicator is "true" or "1" (Yes), then either BalanceForAccount or SubAccountDetails is mandatory. If StatementGeneralDetails/ActivityIndicator is "false" or "0" (No), then BalanceForAccount and SubAccountDetails may be present.
         // (the rule is read from the prose (translations/BalanceForAccountOrSubAccountDetailsRule.1997b6fb.json))
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")) || (((x?.BalanceForAccount?.Any() ?? false)) || ((x?.SubAccountDetails?.Any() ?? false))))
-            .WithName("BalanceForAccountOrSubAccountDetailsRule")
-            .WithMessage("AccountingStatementOfHoldingsV02: If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either BalanceForAccount or SubAccountDetails is mandatory. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then BalanceForAccount and SubAccountDetails may be present. (BalanceForAccountOrSubAccountDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("BalanceForAccountOrSubAccountDetailsRule", "AccountingStatementOfHoldingsV02: If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either BalanceForAccount or SubAccountDetails is mandatory. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then BalanceForAccount and SubAccountDetails may be present. (BalanceForAccountOrSubAccountDetailsRule).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!(((x?.BalanceForAccount?.Any() ?? false)) || ((x?.SubAccountDetails?.Any() ?? false))))
+                    Fail("BalanceForAccount", "one of these must hold: BalanceForAccount is present or SubAccountDetails is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

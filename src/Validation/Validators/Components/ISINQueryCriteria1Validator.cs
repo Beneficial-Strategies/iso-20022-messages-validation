@@ -16,10 +16,13 @@ public partial class ISINQueryCriteria1Validator : AbstractValidator<IISINQueryC
     {
         // ── OneElementPresentRule ── Identifier[*] is present or NotReported is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (((x?.Identifier ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.Identifier?.Any() ?? false))) || (x?.NotReported is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("ISINQueryCriteria1: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "ISINQueryCriteria1: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((((x?.Identifier ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.Identifier?.Any() ?? false))) || (x?.NotReported is not null)))
+                Fail("Identifier[*]", "one of these must hold: Identifier[*] is present or NotReported is present");
+        });
 
         AddHandWrittenRules();
     }

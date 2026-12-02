@@ -23,10 +23,17 @@ public partial class UnderlyingPaymentTransaction1Validator : AbstractValidator<
 
         // ── OriginalIdentificationRule ── OriginalInstructionIdentification is present and OriginalEndToEndIdentification is present and OriginalTransactionIdentification is present
         // Either OriginalInstructionIdentification, OriginalEndToEndIdentification, OriginalTransactionIdentification or any combination of the three must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.OriginalInstructionIdentification is not null) && (x?.OriginalEndToEndIdentification is not null) && (x?.OriginalTransactionIdentification is not null))
-            .WithName("OriginalIdentificationRule")
-            .WithMessage("UnderlyingPaymentTransaction1: Either OriginalInstructionIdentification, OriginalEndToEndIdentification, OriginalTransactionIdentification or any combination of the three must be present. (OriginalIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OriginalIdentificationRule", "UnderlyingPaymentTransaction1: Either OriginalInstructionIdentification, OriginalEndToEndIdentification, OriginalTransactionIdentification or any combination of the three must be present. (OriginalIdentificationRule).", property, expected);
+            if (!(x?.OriginalInstructionIdentification is not null))
+                Fail("OriginalInstructionIdentification", "must be present");
+            if (!(x?.OriginalEndToEndIdentification is not null))
+                Fail("OriginalEndToEndIdentification", "must be present");
+            if (!(x?.OriginalTransactionIdentification is not null))
+                Fail("OriginalTransactionIdentification", "must be present");
+        });
 
         AddHandWrittenRules();
     }

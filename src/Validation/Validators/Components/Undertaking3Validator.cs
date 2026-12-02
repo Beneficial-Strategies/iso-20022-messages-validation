@@ -59,49 +59,85 @@ public partial class Undertaking3Validator : AbstractValidator<IUndertaking3>
 
         // ── SecondAdvisingPartyRule ── if SecondAdvisingParty is present: AdvisingParty is present
         // If SecondAdvisingParty is present, then AdvisingParty must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.SecondAdvisingParty is not null) || (x?.AdvisingParty is not null))
-            .WithName("SecondAdvisingPartyRule")
-            .WithMessage("Undertaking3: If SecondAdvisingParty is present, then AdvisingParty must be present. (SecondAdvisingPartyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("SecondAdvisingPartyRule", "Undertaking3: If SecondAdvisingParty is present, then AdvisingParty must be present. (SecondAdvisingPartyRule).", property, expected);
+            if (x?.SecondAdvisingParty is not null)
+            {
+                if (!(x?.AdvisingParty is not null))
+                    Fail("AdvisingParty", "must be present");
+            }
+        });
 
         // ── ConfirmationPartyType1Rule ── if ConfirmationIndicator equals true: ConfirmationPartyType is in ValidationRuleConfirmation1Code
         // If ConfirmationIndicator is "true', then ConfirmationPartyType must be "CONF".
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.ConfirmationIndicator, "true")) || (RuleOps.InList(x?.ConfirmationPartyType, CodeLists.ValidationRuleConfirmation1Code)))
-            .WithName("ConfirmationPartyType1Rule")
-            .WithMessage("Undertaking3: If ConfirmationIndicator is \"true', then ConfirmationPartyType must be \"CONF\". (ConfirmationPartyType1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ConfirmationPartyType1Rule", "Undertaking3: If ConfirmationIndicator is \"true', then ConfirmationPartyType must be \"CONF\". (ConfirmationPartyType1Rule).", property, expected);
+            if (RuleOps.IsText(x?.ConfirmationIndicator, "true"))
+            {
+                if (!(RuleOps.InList(x?.ConfirmationPartyType, CodeLists.ValidationRuleConfirmation1Code)))
+                    Fail("ConfirmationPartyType", "must be one of ValidationRuleConfirmation1Code");
+            }
+        });
 
         // ── ConfirmationPartyType2Rule ── if ConfirmationPartyType equals CONF: AdditionalParty.Type.Code equals CONF
         // If ConfirmationPartyType is "CONF", then one occurrence of AdditionalParty/Type/Code must be "CONF".
         // (the rule is read from the prose (translations/ConfirmationPartyType2Rule.23546f62.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.ConfirmationPartyType == ExternalTypeOfParty1Code.ConfirmationParty) || ((x?.AdditionalParty ?? []).Any(i1 => (i1?.Type as BeneficialStrategies.Iso20022.Choices.PartyType1Choice.ICode)?.Value == ExternalTypeOfParty1Code.ConfirmationParty)))
-            .WithName("ConfirmationPartyType2Rule")
-            .WithMessage("Undertaking3: If ConfirmationPartyType is \"CONF\", then one occurrence of AdditionalParty/Type/Code must be \"CONF\". (ConfirmationPartyType2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ConfirmationPartyType2Rule", "Undertaking3: If ConfirmationPartyType is \"CONF\", then one occurrence of AdditionalParty/Type/Code must be \"CONF\". (ConfirmationPartyType2Rule).", property, expected);
+            if (x?.ConfirmationPartyType == ExternalTypeOfParty1Code.ConfirmationParty)
+            {
+                if (!((x?.AdditionalParty ?? []).Any(i1 => (i1?.Type as BeneficialStrategies.Iso20022.Choices.PartyType1Choice.ICode)?.Value == ExternalTypeOfParty1Code.ConfirmationParty)))
+                    Fail("AdditionalParty.Type.Code", "must equal CONF");
+            }
+        });
 
         // ── AdvisingPartyRule ── if IssuanceType equals UndertakingViaAdvisingParty: AdvisingParty is present
         // If IssuanceType is UndertakingViaAdvisingParty(ISAD) then AdvisingParty must be present.
-        RuleFor(x => x)
-            .Must(x => !(x?.IssuanceType == IssuanceType1Code.UndertakingViaAdvisingParty) || (x?.AdvisingParty is not null))
-            .WithName("AdvisingPartyRule")
-            .WithMessage("Undertaking3: If IssuanceType is UndertakingViaAdvisingParty(ISAD) then AdvisingParty must be present. (AdvisingPartyRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AdvisingPartyRule", "Undertaking3: If IssuanceType is UndertakingViaAdvisingParty(ISAD) then AdvisingParty must be present. (AdvisingPartyRule).", property, expected);
+            if (x?.IssuanceType == IssuanceType1Code.UndertakingViaAdvisingParty)
+            {
+                if (!(x?.AdvisingParty is not null))
+                    Fail("AdvisingParty", "must be present");
+            }
+        });
 
         // PlaceOfPresentation1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names PlaceOfPresentation and AdditionalParty/TypeCode, but this type has no PlaceOfPresentation (it has ConfirmationPartyType and PresentationDetails) and AdditionalParty has Type/Code: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   If PlaceOfPresentation is "PRES", then one occurrence of AdditionalParty/TypeCode must be "PRES".
 
         // ── Type1Rule ── if IssuanceType is in ValidationRuleIssuanceType1Code: Type is present
         // Type must present if IssuanceType is ISSU, ISAD, ISCO.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.InList(x?.IssuanceType, CodeLists.ValidationRuleIssuanceType1Code)) || (x?.Type is not null))
-            .WithName("Type1Rule")
-            .WithMessage("Undertaking3: Type must present if IssuanceType is ISSU, ISAD, ISCO. (Type1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Type1Rule", "Undertaking3: Type must present if IssuanceType is ISSU, ISAD, ISCO. (Type1Rule).", property, expected);
+            if (RuleOps.InList(x?.IssuanceType, CodeLists.ValidationRuleIssuanceType1Code))
+            {
+                if (!(x?.Type is not null))
+                    Fail("Type", "must be present");
+            }
+        });
 
         // ── MultipleDemandIndicatorRule ── if MultipleDemandIndicator equals true: PartialDemandIndicator differs from false
         // If MultipleDemandIndicator is "true" or "1" (Yes), then PartialDemandIndicator cannot be "false" or "0" (No).
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.MultipleDemandIndicator, "true")) || (!RuleOps.IsText(x?.PartialDemandIndicator, "false")))
-            .WithName("MultipleDemandIndicatorRule")
-            .WithMessage("Undertaking3: If MultipleDemandIndicator is \"true\" or \"1\" (Yes), then PartialDemandIndicator cannot be \"false\" or \"0\" (No). (MultipleDemandIndicatorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MultipleDemandIndicatorRule", "Undertaking3: If MultipleDemandIndicator is \"true\" or \"1\" (Yes), then PartialDemandIndicator cannot be \"false\" or \"0\" (No). (MultipleDemandIndicatorRule).", property, expected);
+            if (RuleOps.IsText(x?.MultipleDemandIndicator, "true"))
+            {
+                if (!(!RuleOps.IsText(x?.PartialDemandIndicator, "false")))
+                    Fail("PartialDemandIndicator", "must not equal false");
+            }
+        });
 
         // PlaceOfIssue1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the place of issue differs from the address of the issuer needs a comparison of addresses, and the text does not say which issuer address or what makes two addresses different: no meaning is guessed
         //   Place of Issue must be specified when the address is different from the address specified for the issuer.

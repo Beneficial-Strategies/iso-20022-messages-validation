@@ -42,17 +42,29 @@ public partial class SecuritiesSettlementTransactionAllegementReportV05Validator
 
         // ── AllegementDetailsActivityRule1 ── if StatementGeneralDetails.ActivityIndicator equals false: AllegementDetails[*] is absent
         // If StatementGeneralDetails/ActivityIndicator is FALSE (NO), then AllegementDetails is not allowed.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false")) || ((x?.AllegementDetails ?? []).All(i1 => !(i1 is not null))))
-            .WithName("AllegementDetailsActivityRule1")
-            .WithMessage("SecuritiesSettlementTransactionAllegementReportV05: If StatementGeneralDetails/ActivityIndicator is FALSE (NO), then AllegementDetails is not allowed. (AllegementDetailsActivityRule1).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AllegementDetailsActivityRule1", "SecuritiesSettlementTransactionAllegementReportV05: If StatementGeneralDetails/ActivityIndicator is FALSE (NO), then AllegementDetails is not allowed. (AllegementDetailsActivityRule1).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "false"))
+            {
+                if (!((x?.AllegementDetails ?? []).All(i1 => !(i1 is not null))))
+                    Fail("AllegementDetails[*]", "must not be present");
+            }
+        });
 
         // ── AllegementDetailsActivityRule2 ── if StatementGeneralDetails.ActivityIndicator equals true: AllegementDetails[1] is present
         // If StatementGeneralDetails/ActivityIndicator is TRUE (YES), then at least one occurrence of AllegementDetails must be present.
-        RuleFor(x => x)
-            .Must(x => !(RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true")) || (x?.AllegementDetails?.Skip(0).FirstOrDefault() is not null))
-            .WithName("AllegementDetailsActivityRule2")
-            .WithMessage("SecuritiesSettlementTransactionAllegementReportV05: If StatementGeneralDetails/ActivityIndicator is TRUE (YES), then at least one occurrence of AllegementDetails must be present. (AllegementDetailsActivityRule2).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AllegementDetailsActivityRule2", "SecuritiesSettlementTransactionAllegementReportV05: If StatementGeneralDetails/ActivityIndicator is TRUE (YES), then at least one occurrence of AllegementDetails must be present. (AllegementDetailsActivityRule2).", property, expected);
+            if (RuleOps.IsText(x?.StatementGeneralDetails?.ActivityIndicator, "true"))
+            {
+                if (!(x?.AllegementDetails?.Skip(0).FirstOrDefault() is not null))
+                    Fail("AllegementDetails[0]", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

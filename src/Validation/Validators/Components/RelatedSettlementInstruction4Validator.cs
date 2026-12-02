@@ -17,10 +17,13 @@ public partial class RelatedSettlementInstruction4Validator : AbstractValidator<
         // ── MarketInfrastructureOrProcessorTransactionIdentificationRule ── MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present
         // Either MarketInfrastructureTransactionIdentification or ProcessorTransactionIdentification must be present, both may be present.
         // (the rule is read from the prose (translations/MarketInfrastructureOrProcessorTransactionIdentificationRule.c8bb3be4.json))
-        RuleFor(x => x)
-            .Must(x => (x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null))
-            .WithName("MarketInfrastructureOrProcessorTransactionIdentificationRule")
-            .WithMessage("RelatedSettlementInstruction4: Either MarketInfrastructureTransactionIdentification or ProcessorTransactionIdentification must be present, both may be present. (MarketInfrastructureOrProcessorTransactionIdentificationRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("MarketInfrastructureOrProcessorTransactionIdentificationRule", "RelatedSettlementInstruction4: Either MarketInfrastructureTransactionIdentification or ProcessorTransactionIdentification must be present, both may be present. (MarketInfrastructureOrProcessorTransactionIdentificationRule).", property, expected);
+            if (!((x?.MarketInfrastructureTransactionIdentification is not null) || (x?.ProcessorTransactionIdentification is not null)))
+                Fail("MarketInfrastructureTransactionIdentification", "one of these must hold: MarketInfrastructureTransactionIdentification is present or ProcessorTransactionIdentification is present");
+        });
 
         AddHandWrittenRules();
     }

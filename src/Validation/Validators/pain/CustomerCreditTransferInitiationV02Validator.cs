@@ -49,18 +49,35 @@ public partial class CustomerCreditTransferInitiationV02Validator : AbstractVali
         // ── Grouping1Rule ── if GroupHeader.Grouping equals GRPD: PaymentInformation occurs 1 time(s)
         // If GroupHeader/Grouping is present and equals GRPD, then one and only one occurrence of PaymentInformation must be present.
         // (the rule is read from the prose (translations/Grouping1Rule.1093a913.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.Grouping == Grouping1Code.Grouped) || ((x?.PaymentInformation ?? []).Count(v => (object?)v is not null) == 1))
-            .WithName("Grouping1Rule")
-            .WithMessage("CustomerCreditTransferInitiationV02: If GroupHeader/Grouping is present and equals GRPD, then one and only one occurrence of PaymentInformation must be present. (Grouping1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Grouping1Rule", "CustomerCreditTransferInitiationV02: If GroupHeader/Grouping is present and equals GRPD, then one and only one occurrence of PaymentInformation must be present. (Grouping1Rule).", property, expected);
+            if (x?.GroupHeader?.Grouping == Grouping1Code.Grouped)
+            {
+                if (!((x?.PaymentInformation ?? []).Count(v => (object?)v is not null) == 1))
+                    Fail("PaymentInformation", "PaymentInformation occurs 1 time(s)");
+            }
+        });
 
         // ── Grouping2Rule ── if GroupHeader.Grouping equals SNGL: in each PaymentInformation: CreditTransferTransactionInformation occurs 1 time(s)
         // If GroupHeader/Grouping is present and equals SNGL, then each occurrence of PaymentInformation must contain one and only one occurrence of PaymentInformation/CreditTransferTransactionInformation.
         // (the rule is read from the prose (translations/Grouping2Rule.96892124.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.GroupHeader?.Grouping == Grouping1Code.Single) || ((x?.PaymentInformation ?? []).All(i1 => (i1?.CreditTransferTransactionInformation ?? []).Count(v => (object?)v is not null) == 1)))
-            .WithName("Grouping2Rule")
-            .WithMessage("CustomerCreditTransferInitiationV02: If GroupHeader/Grouping is present and equals SNGL, then each occurrence of PaymentInformation must contain one and only one occurrence of PaymentInformation/CreditTransferTransactionInformation. (Grouping2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("Grouping2Rule", "CustomerCreditTransferInitiationV02: If GroupHeader/Grouping is present and equals SNGL, then each occurrence of PaymentInformation must contain one and only one occurrence of PaymentInformation/CreditTransferTransactionInformation. (Grouping2Rule).", property, expected);
+            if (x?.GroupHeader?.Grouping == Grouping1Code.Single)
+            {
+                var row0 = 0;
+                foreach (var i1 in x?.PaymentInformation ?? [])
+                {
+                    var row0Name = "PaymentInformation[" + row0++ + "].";
+                    if (!((i1?.CreditTransferTransactionInformation ?? []).Count(v => (object?)v is not null) == 1))
+                        Fail(row0Name + "CreditTransferTransactionInformation", "CreditTransferTransactionInformation occurs 1 time(s)");
+                }
+            }
+        });
 
         AddHandWrittenRules();
     }

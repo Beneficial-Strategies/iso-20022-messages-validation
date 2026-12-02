@@ -21,10 +21,16 @@ public partial class ReferredAgent1Validator : AbstractValidator<IReferredAgent1
         // ── ReferredPlacementAgentRule ── if Referred differs from REFR: ReferredPlacementAgent is absent
         // ReferredPlacementAgent may only be present if Referred is equal to the code value Referred (REFR).
         // (the rule is read from the prose (translations/ReferredPlacementAgentRule.1aa3aa93.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Referred != Referred1Code.Referred) || (!(x?.ReferredPlacementAgent is not null)))
-            .WithName("ReferredPlacementAgentRule")
-            .WithMessage("ReferredAgent1: ReferredPlacementAgent may only be present if Referred is equal to the code value Referred (REFR). (ReferredPlacementAgentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("ReferredPlacementAgentRule", "ReferredAgent1: ReferredPlacementAgent may only be present if Referred is equal to the code value Referred (REFR). (ReferredPlacementAgentRule).", property, expected);
+            if (x?.Referred != Referred1Code.Referred)
+            {
+                if (!(!(x?.ReferredPlacementAgent is not null)))
+                    Fail("ReferredPlacementAgent", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

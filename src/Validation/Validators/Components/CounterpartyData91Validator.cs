@@ -24,10 +24,13 @@ public partial class CounterpartyData91Validator : AbstractValidator<ICounterpar
 
         // ── OneElementPresentRule ── ReportingCounterparty is present or ReportSubmittingEntity is present or EntityResponsibleForReport is present or OtherCounterparty is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.ReportingCounterparty is not null) || (x?.ReportSubmittingEntity is not null) || (x?.EntityResponsibleForReport is not null) || (x?.OtherCounterparty is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("CounterpartyData91: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "CounterpartyData91: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.ReportingCounterparty is not null) || (x?.ReportSubmittingEntity is not null) || (x?.EntityResponsibleForReport is not null) || (x?.OtherCounterparty is not null)))
+                Fail("ReportingCounterparty", "one of these must hold: ReportingCounterparty is present or ReportSubmittingEntity is present or EntityResponsibleForReport is present or OtherCounterparty is present");
+        });
 
         AddHandWrittenRules();
     }

@@ -22,10 +22,13 @@ public partial class DerivativeEvent6Validator : AbstractValidator<IDerivativeEv
 
         // ── OneElementPresentRule ── Type is present or Identification is present or TimeStamp is present or AmendmentIndicator is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Type is not null) || (x?.Identification is not null) || (x?.TimeStamp is not null) || (x?.AmendmentIndicator is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("DerivativeEvent6: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "DerivativeEvent6: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Type is not null) || (x?.Identification is not null) || (x?.TimeStamp is not null) || (x?.AmendmentIndicator is not null)))
+                Fail("Type", "one of these must hold: Type is present or Identification is present or TimeStamp is present or AmendmentIndicator is present");
+        });
 
         AddHandWrittenRules();
     }

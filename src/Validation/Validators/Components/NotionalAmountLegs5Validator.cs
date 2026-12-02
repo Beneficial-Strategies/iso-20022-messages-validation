@@ -22,10 +22,13 @@ public partial class NotionalAmountLegs5Validator : AbstractValidator<INotionalA
 
         // ── OneElementPresentRule ── FirstLeg is present or SecondLeg is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.FirstLeg is not null) || (x?.SecondLeg is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("NotionalAmountLegs5: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "NotionalAmountLegs5: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.FirstLeg is not null) || (x?.SecondLeg is not null)))
+                Fail("FirstLeg", "one of these must hold: FirstLeg is present or SecondLeg is present");
+        });
 
         AddHandWrittenRules();
     }

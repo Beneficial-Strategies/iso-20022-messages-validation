@@ -29,10 +29,16 @@ public partial class DeliveringPartiesAndAccount8Validator : AbstractValidator<I
         // ── DeliverersCustodianDetailsRule ── if DeliverersIntermediaryDetails is present: DeliverersCustodianDetails is present
         // If DeliverersIntermediaryDetails is present, then DeliverersCustodianDetails must also be present.
         // (the rule is read from the prose (translations/DeliverersCustodianDetailsRule.aae6a1a3.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.DeliverersIntermediaryDetails is not null) || (x?.DeliverersCustodianDetails is not null))
-            .WithName("DeliverersCustodianDetailsRule")
-            .WithMessage("DeliveringPartiesAndAccount8: If DeliverersIntermediaryDetails is present, then DeliverersCustodianDetails must also be present. (DeliverersCustodianDetailsRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("DeliverersCustodianDetailsRule", "DeliveringPartiesAndAccount8: If DeliverersIntermediaryDetails is present, then DeliverersCustodianDetails must also be present. (DeliverersCustodianDetailsRule).", property, expected);
+            if (x?.DeliverersIntermediaryDetails is not null)
+            {
+                if (!(x?.DeliverersCustodianDetails is not null))
+                    Fail("DeliverersCustodianDetails", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

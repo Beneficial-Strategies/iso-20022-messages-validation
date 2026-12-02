@@ -27,10 +27,13 @@ public partial class PartyIdentificationAndAccount167Validator : AbstractValidat
         // ── IdentificationNationalityOfInvestorRule ── Identification is present or Nationality is present
         // Identification and/or Nationality must be present.
         // (the rule is read from the prose (translations/IdentificationNationalityOfInvestorRule.631f394a.json))
-        RuleFor(x => x)
-            .Must(x => (x?.Identification is not null) || (x?.Nationality is not null))
-            .WithName("IdentificationNationalityOfInvestorRule")
-            .WithMessage("PartyIdentificationAndAccount167: Identification and/or Nationality must be present. (IdentificationNationalityOfInvestorRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("IdentificationNationalityOfInvestorRule", "PartyIdentificationAndAccount167: Identification and/or Nationality must be present. (IdentificationNationalityOfInvestorRule).", property, expected);
+            if (!((x?.Identification is not null) || (x?.Nationality is not null)))
+                Fail("Identification", "one of these must hold: Identification is present or Nationality is present");
+        });
 
         AddHandWrittenRules();
     }

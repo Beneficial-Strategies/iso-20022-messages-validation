@@ -27,17 +27,29 @@ public partial class PartyIdentificationAndAccount200Validator : AbstractValidat
 
         // ── AccountIdentificationOrBlockChainAddress1Rule ── if AccountIdentification is present: BlockChainAddressOrWallet is absent
         // If AccountIdentification is present, BlockChainAddressOrWallet must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.AccountIdentification is not null) || (!(x?.BlockChainAddressOrWallet is not null)))
-            .WithName("AccountIdentificationOrBlockChainAddress1Rule")
-            .WithMessage("PartyIdentificationAndAccount200: If AccountIdentification is present, BlockChainAddressOrWallet must be absent. (AccountIdentificationOrBlockChainAddress1Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountIdentificationOrBlockChainAddress1Rule", "PartyIdentificationAndAccount200: If AccountIdentification is present, BlockChainAddressOrWallet must be absent. (AccountIdentificationOrBlockChainAddress1Rule).", property, expected);
+            if (x?.AccountIdentification is not null)
+            {
+                if (!(!(x?.BlockChainAddressOrWallet is not null)))
+                    Fail("BlockChainAddressOrWallet", "must not be present");
+            }
+        });
 
         // ── AccountIdentificationOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: AccountIdentification is absent
         // If BlockChainAddressOrWallet is present, AccountIdentification must be absent.
-        RuleFor(x => x)
-            .Must(x => !(x?.BlockChainAddressOrWallet is not null) || (!(x?.AccountIdentification is not null)))
-            .WithName("AccountIdentificationOrBlockChainAddress2Rule")
-            .WithMessage("PartyIdentificationAndAccount200: If BlockChainAddressOrWallet is present, AccountIdentification must be absent. (AccountIdentificationOrBlockChainAddress2Rule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("AccountIdentificationOrBlockChainAddress2Rule", "PartyIdentificationAndAccount200: If BlockChainAddressOrWallet is present, AccountIdentification must be absent. (AccountIdentificationOrBlockChainAddress2Rule).", property, expected);
+            if (x?.BlockChainAddressOrWallet is not null)
+            {
+                if (!(!(x?.AccountIdentification is not null)))
+                    Fail("AccountIdentification", "must not be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

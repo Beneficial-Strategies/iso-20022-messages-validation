@@ -22,10 +22,13 @@ public partial class CashCompare3Validator : AbstractValidator<ICashCompare3>
 
         // ── OneElementPresentRule ── Value is present or HaircutOrMargin is present
         // At least one element must be present.
-        RuleFor(x => x)
-            .Must(x => (x?.Value is not null) || (x?.HaircutOrMargin is not null))
-            .WithName("OneElementPresentRule")
-            .WithMessage("CashCompare3: At least one element must be present. (OneElementPresentRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OneElementPresentRule", "CashCompare3: At least one element must be present. (OneElementPresentRule).", property, expected);
+            if (!((x?.Value is not null) || (x?.HaircutOrMargin is not null)))
+                Fail("Value", "one of these must hold: Value is present or HaircutOrMargin is present");
+        });
 
         AddHandWrittenRules();
     }

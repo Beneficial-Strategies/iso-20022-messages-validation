@@ -17,10 +17,16 @@ public partial class PendingSettlementStatusReason1Validator : AbstractValidator
         // ── OtherStatusRule ── if Structured equals OTHR: AdditionalInformation is present
         // If Structured is Other, then AdditionalInformation is mandatory.
         // (the rule is read from the prose (translations/OtherStatusRule.816401e7.json))
-        RuleFor(x => x)
-            .Must(x => !(x?.Structured == PendingSettlementStatusReason1Code.Other) || (x?.AdditionalInformation is not null))
-            .WithName("OtherStatusRule")
-            .WithMessage("PendingSettlementStatusReason1: If Structured is Other, then AdditionalInformation is mandatory. (OtherStatusRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("OtherStatusRule", "PendingSettlementStatusReason1: If Structured is Other, then AdditionalInformation is mandatory. (OtherStatusRule).", property, expected);
+            if (x?.Structured == PendingSettlementStatusReason1Code.Other)
+            {
+                if (!(x?.AdditionalInformation is not null))
+                    Fail("AdditionalInformation", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }

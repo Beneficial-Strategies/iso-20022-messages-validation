@@ -23,10 +23,16 @@ public partial class StatusReasonInformation1Validator : AbstractValidator<IStat
         // ── StatusReasonRule ── if StatusReason.Code equals NARR: AdditionalStatusReasonInformation is present
         // If StatusReason/Code is equal to 'NARR', then at least one occurrence of AddititionalStatusReasonInformation must be present.
         // (the rule is read from the prose (translations/StatusReasonRule.85ac92f8.json))
-        RuleFor(x => x)
-            .Must(x => !((x?.StatusReason as BeneficialStrategies.Iso20022.Choices.StatusReason1Choice.ICode)?.Value == TransactionRejectReason2Code.Narrative) || ((x?.AdditionalStatusReasonInformation?.Any() ?? false)))
-            .WithName("StatusReasonRule")
-            .WithMessage("StatusReasonInformation1: If StatusReason/Code is equal to 'NARR', then at least one occurrence of AddititionalStatusReasonInformation must be present. (StatusReasonRule).");
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StatusReasonRule", "StatusReasonInformation1: If StatusReason/Code is equal to 'NARR', then at least one occurrence of AddititionalStatusReasonInformation must be present. (StatusReasonRule).", property, expected);
+            if ((x?.StatusReason as BeneficialStrategies.Iso20022.Choices.StatusReason1Choice.ICode)?.Value == TransactionRejectReason2Code.Narrative)
+            {
+                if (!((x?.AdditionalStatusReasonInformation?.Any() ?? false)))
+                    Fail("AdditionalStatusReasonInformation", "must be present");
+            }
+        });
 
         AddHandWrittenRules();
     }
