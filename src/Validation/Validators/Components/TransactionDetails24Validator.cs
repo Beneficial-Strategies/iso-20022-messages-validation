@@ -58,8 +58,14 @@ public partial class TransactionDetails24Validator : AbstractValidator<ITransact
             }
         });
 
-        // AdditionalDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-        //   Unless bilaterally agreed between the Sender and Receiver, if TransactionAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
+        // ── AdditionalDetailsRule ── a value in TransactionAdditionalDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
+        // Unless bilaterally agreed between the Sender and Receiver, if TransactionAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
+        // (the rule is read from the prose (translations/AdditionalDetailsRule.2e8f31b7.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "TransactionAdditionalDetails"))
+                ctx.Report("AdditionalDetailsRule", "TransactionDetails24: Unless bilaterally agreed between the Sender and Receiver, if TransactionAdditionalDetails is present, then it must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // ── CoexistenceQuantityRule ── every quantity of the message is at most 15 characters, the decimal point included (while the coexistence is on)
         // During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.

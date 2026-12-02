@@ -995,13 +995,18 @@ def emit_type(g, e, report):
             report["translated_rules"].append(f"{name}.{cname}")
             rule_lines.append(f"// ── {cname} ── {tr.get('reading') or tr['check']}")
             rule_lines.append(f"// {prose}")
-            rule_lines.append(f"// (the rule is read from the prose (translations/{tr['file']}), and checked by CoexistenceChecks.{tr['check']}, which names each field it refuses)")
+            check_cs = tr["check"] if "." in tr["check"] else "CoexistenceChecks." + tr["check"]  # a check of another class is written with it
+            rule_lines.append(f"// (the rule is read from the prose (translations/{tr['file']}), and checked by {check_cs}, which names each field it refuses)")
             rule_lines.append("RuleFor(x => x).Custom((x, ctx) =>")
             rule_lines.append("{")
             if state:
                 rule_lines.append(f"    if (!ctx.Iso().{state}()) return;")
-            rule_lines.append(f"    foreach (var finding in CoexistenceChecks.{tr['check']}(x{args}))")
-            rule_lines.append(f'        ctx.Report("{cname}", "{name}: {cs_str(prose)} ({cname}).", finding.Property, finding.Detail);')
+            # "context": the check reads the state of the validation (it is given ctx.Iso()); "related": a finding names a property its detail ends with; "severity": Warning for a heuristic
+            ctx_arg = ", ctx.Iso()" if tr.get("context") else ""
+            detail = "finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related))" if tr.get("related") else "finding.Detail"
+            sev = f", FluentValidation.Severity.{tr['severity']}" if tr.get("severity") else ""
+            rule_lines.append(f"    foreach (var finding in {check_cs}(x{ctx_arg}{args}))")
+            rule_lines.append(f'        ctx.Report("{cname}", "{name}: {cs_str(prose)} ({cname}).", finding.Property, {detail}{sev});')
             rule_lines.append("});")
             rule_lines.append("")
             continue
@@ -1272,10 +1277,10 @@ internal static class RuleOps
     internal static string Path<T>(this ValidationContext<T> ctx, string property) => ctx.PropertyChain.BuildPropertyPath(property);
 
     /// <summary>A failure of a rule at a property: <paramref name="rule"/> (the text of the rule and its name), the whole path of the property, and what is wrong there. The rule is the error code.</summary>
-    internal static void Report<T>(this ValidationContext<T> ctx, string code, string rule, string property, string detail)
+    internal static void Report<T>(this ValidationContext<T> ctx, string code, string rule, string property, string detail, FluentValidation.Severity severity = FluentValidation.Severity.Error)
     {
         var path = ctx.Path(property);
-        ctx.AddFailure(new FluentValidation.Results.ValidationFailure(path, rule + " " + path + ": " + detail + ".") { ErrorCode = code });
+        ctx.AddFailure(new FluentValidation.Results.ValidationFailure(path, rule + " " + path + ": " + detail + ".") { ErrorCode = code, Severity = severity });
     }
 
     /// <summary>The value as a number: an amount (its Amount), numeric text, or a number.</summary>

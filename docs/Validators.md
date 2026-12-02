@@ -94,10 +94,10 @@ the repository, so CI cannot regenerate and compare; the manifest is what it can
 
 ## The state of the validation
 
-Some rules depend on something that is not in the message: whether the period of coexistence with ISO 15022 is in force, the date of processing, a
+Some rules depend on something that is not in the message: whether the period of coexistence with ISO 15022 is in force, which values found in a free text are reported, a
 register. Whether it is in force is a decision of each organization, and the package presumes nothing: the state is a record, `IsoValidationContext`,
-whose properties are delegates (`Func<bool> Iso15022CoexistenceEnabled`, `Func<DateTime> CurrentProcessingDate`), so a value can be fixed once or computed
-when it is read. The record is not sealed: derive from it for the state that only your rules read.
+whose properties are delegates (`Func<bool> Iso15022CoexistenceEnabled`, `Func<MisplacedValueCandidate, bool> ReportMisplacedValue`), so a value can be fixed once or computed
+when it is read. The record is not sealed, on purpose: derive from it for the state that only your rules read (a test fails if it is sealed).
 
 **Where it comes from.** The application sets it at start-up (`services.ConfigureIsoValidationContext(iso => iso.WithCoexistence(true))`, see
 `docs/RegisteringValidators.md`), a caller can supply another for one call (`new ValidationContext<T>(x).UseIsoContext(iso)`), and a container can change
@@ -142,7 +142,7 @@ use as a condition). Do **not** call `validator.Validate(child)`: it starts a ne
 
 ```C#
 sut.ValidateWith(party, iso => iso.WithCoexistence(true));
-sut.TestValidateWith(party, iso => iso.WithProcessingDate(new DateTime(2026, 1, 31))).ShouldHaveAnyValidationError();
+sut.TestValidateWith(party, iso => iso.WithMisplacedValueFilter(c => c.SimpleType != "IBAN2007Identifier")).ShouldNotHaveAnyValidationErrors();
 await sut.ValidateWithAsync(party, IsoValidationContext.Default.WithCoexistence(false));
 ```
 

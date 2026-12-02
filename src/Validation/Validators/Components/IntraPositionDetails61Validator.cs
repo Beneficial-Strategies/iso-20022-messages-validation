@@ -36,8 +36,14 @@ public partial class IntraPositionDetails61Validator : AbstractValidator<IIntraP
         RuleFor(x => x.BalanceTo).NotNull().WithMessage("IntraPositionDetails61.BalanceTo is required (1..1)."); 
         RuleFor(x => x.BalanceTo).SetValidator(securitiesSubBalanceTypeAndQuantityBreakdown6Validator!);
 
-        // AdditionalDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-        //   Unless bilaterally agreed between the sender and receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
+        // ── AdditionalDetailsRule ── a value in InstructionProcessingAdditionalDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
+        // Unless bilaterally agreed between the sender and receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
+        // (the rule is read from the prose (translations/AdditionalDetailsRule.20bf8e56.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "InstructionProcessingAdditionalDetails"))
+                ctx.Report("AdditionalDetailsRule", "IntraPositionDetails61: Unless bilaterally agreed between the sender and receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // ── BalanceFromToRule ── if BalanceFrom.Type.Code is present and BalanceTo.Type.Code is present: BalanceFrom.Type.Code differs from /BalanceTo/Type/Code
         // The BalanceFrom/Type must be different from the BalanceTo/Type.

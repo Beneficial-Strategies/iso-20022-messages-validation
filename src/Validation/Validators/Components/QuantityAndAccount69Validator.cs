@@ -30,8 +30,14 @@ public partial class QuantityAndAccount69Validator : AbstractValidator<IQuantity
         RuleFor(x => x.SafekeepingPlace).SetValidator(safeKeepingPlace2Validator!);
         RuleForEach(x => x.QuantityBreakdown).SetValidator(quantityBreakdown48Validator!);
 
-        // DenominationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether DenominationChoice holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-        //   Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field.
+        // ── DenominationRule ── a value in DenominationChoice_ that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
+        // Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field.
+        // (the rule is read from the prose (translations/DenominationRule.ed052cba.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "DenominationChoice_"))
+                ctx.Report("DenominationRule", "QuantityAndAccount69: Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field. (DenominationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // SafekeepingPlaceRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: who may use the SafekeepingPlace functionality (global custodians that let clients choose where securities are held) is not in the message data
         //   The SafekeepingPlace functionality in the settlement instructions is only to be used for global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD.

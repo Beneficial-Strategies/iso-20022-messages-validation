@@ -18,8 +18,14 @@ public partial class CancelledStatusReason16Validator : AbstractValidator<ICance
     {
         RuleFor(x => x.Reason).SetValidator(cancelledReason12ChoiceValidator!);
 
-        // AdditionaInformationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-        //   The AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+        // ── AdditionaInformationRule ── a value in AdditionalInformation that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
+        // The AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+        // (the rule is read from the prose (translations/AdditionaInformationRule.3aac196c.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "AdditionalInformation"))
+                ctx.Report("AdditionaInformationRule", "CancelledStatusReason16: The AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionaInformationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // ── CancelledElementRule ── Reason is present or AdditionalInformation is present
         // Either Reason or AdditionalInformation must be present. Both may be present.

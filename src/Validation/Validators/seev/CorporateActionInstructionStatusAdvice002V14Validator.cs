@@ -41,8 +41,14 @@ public partial class CorporateActionInstructionStatusAdvice002V14Validator : Abs
         RuleFor(x => x.AdditionalInformation).SetValidator(corporateActionNarrative19Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // AdditionalInformationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-        //   All elements in the AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+        // ── AdditionalInformationRule ── a value in AdditionalInformation that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
+        // All elements in the AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.
+        // (the rule is read from the prose (translations/AdditionalInformationRule.09ad6f2a.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "AdditionalInformation"))
+                ctx.Report("AdditionalInformationRule", "CorporateActionInstructionStatusAdvice002V14: All elements in the AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalInformationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // ── BeneficialOwnerBreakdownRequestRule ── if CorporateActionInstruction.OptionType.Code equals BeneficialOwnerBreakdownRequest: CorporateActionGeneralInformation.EventType.Code equals WithholdingTaxReliefCertification
         // If CorporateActionInstruction/OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT567 NVR C6)

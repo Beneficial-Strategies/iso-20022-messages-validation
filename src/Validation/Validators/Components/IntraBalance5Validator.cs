@@ -31,8 +31,14 @@ public partial class IntraBalance5Validator : AbstractValidator<IIntraBalance5>
         RuleFor(x => x.CashSubBalanceIdentification).SetValidator(genericIdentification37Validator!);
         RuleFor(x => x.Priority).SetValidator(priorityNumeric4ChoiceValidator!);
 
-        // AdditionalDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether free text holds what a structured field could carry, and whether the parties agreed otherwise, is not in the message data
-        //   Unless bilaterally agreed between the sender and the receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
+        // ── AdditionalDetailsRule ── a value in InstructionProcessingAdditionalDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
+        // Unless bilaterally agreed between the sender and the receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.
+        // (the rule is read from the prose (translations/AdditionalDetailsRule.69085df5.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "InstructionProcessingAdditionalDetails"))
+                ctx.Report("AdditionalDetailsRule", "IntraBalance5: Unless bilaterally agreed between the sender and the receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // ── BalanceFromToRule ── if BalanceFrom is present and BalanceTo is present: BalanceFrom.Type.Code differs from /BalanceTo/Type/Code or BalanceFrom.Type.Proprietary.Identification differs from /BalanceTo/Type/Proprietary/Identification or BalanceFrom.Type.Proprietary.Issuer differs from /BalanceTo/Type/Proprietary/Issuer or BalanceFrom.Type.Proprietary.SchemeName differs from /BalanceTo/Type/Proprietary/SchemeName
         // The cash balance type of BalanceFrom must be different from the cash balance type of BalanceTo.

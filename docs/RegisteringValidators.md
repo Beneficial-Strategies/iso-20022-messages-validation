@@ -84,7 +84,7 @@ registration; prefer the identifier or `rootTypes` forms, which cannot do that.
 
 ## The state of the validation
 
-The rules that depend on something outside the message (whether the period of coexistence with ISO 15022 is in force, the date of processing) read a
+The rules that depend on something outside the message (whether the period of coexistence with ISO 15022 is in force, which misplaced values are reported) read a
 record, `IsoValidationContext`, that the container hands out. It is registered when you name messages, and the default applies unless you change it:
 
 ```C#

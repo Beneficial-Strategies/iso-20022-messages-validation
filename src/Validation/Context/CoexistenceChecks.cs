@@ -62,8 +62,8 @@ internal static class CoexistenceChecks
         return count;
     }
 
-    /// <summary>A text field that a check refuses: where it is (as FluentValidation names a property, <c>IssuerAgent[0].Identification</c>) and what is wrong with it.</summary>
-    internal readonly record struct TextFieldFinding(string Property, string Detail);
+    /// <summary>A text field that a check refuses: where it is (as FluentValidation names a property, <c>IssuerAgent[0].Identification</c>), what is wrong with it, and a property of the same object that the detail refers to (it is made whole with the path of the validator that runs).</summary>
+    internal readonly record struct TextFieldFinding(string Property, string Detail, string? Related = null);
 
     /// <summary>
     /// The text fields of <paramref name="message"/>, at any depth (components, the variant of a choice, each item of a collection), that use a character outside
@@ -103,7 +103,7 @@ internal static class CoexistenceChecks
     // The members of the model interfaces that an object implements, and whether each is a text field: one lookup for each runtime type.
     private static readonly ConcurrentDictionary<Type, (PropertyInfo Property, bool IsText)[]> Members = new();
 
-    private static (PropertyInfo Property, bool IsText)[] MembersOf(Type type) =>
+    internal static (PropertyInfo Property, bool IsText)[] MembersOf(Type type) =>
         Members.GetOrAdd(type, t => t.GetInterfaces()
             .Where(i => i.Namespace is not null && i.Namespace.StartsWith("BeneficialStrategies.Iso20022", StringComparison.Ordinal) && !i.IsGenericType)
             .SelectMany(i => i.GetProperties(BindingFlags.Public | BindingFlags.Instance))
@@ -115,7 +115,7 @@ internal static class CoexistenceChecks
 
     // Every text value below an object with the name of its property, <c>IssuerAgent[0].Identification</c>; "path" is the same without the indexes, with slashes,
     // as the exceptions of a rule write it.
-    private static IEnumerable<(string Property, string Text, string Declaring, string Member)> TextFields(object value, string path, string property, string[] except, int depth)
+    internal static IEnumerable<(string Property, string Text, string Declaring, string Member)> TextFields(object value, string path, string property, string[] except, int depth)
     {
         if (depth > 64) yield break; // a message is a tree; this stops a cycle in an object of the caller's own
         foreach (var (member, isText) in MembersOf(value.GetType()))

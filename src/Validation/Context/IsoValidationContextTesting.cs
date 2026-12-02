@@ -11,7 +11,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation;
 /// <example>
 /// <code>
 /// var result = sut.ValidateWith(party, iso =&gt; iso.WithCoexistence(true));
-/// sut.TestValidateWith(party, iso =&gt; iso.WithProcessingDate(new DateTime(2026, 1, 31))).ShouldHaveValidationErrorFor(x =&gt; x.Date);
+/// sut.TestValidateWith(party, iso =&gt; iso.WithCoexistence(true)).ShouldHaveValidationErrorFor(x =&gt; x.Identification);
 /// </code>
 /// </example>
 public static class IsoValidationContextTesting

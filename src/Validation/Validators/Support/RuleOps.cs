@@ -12,10 +12,10 @@ internal static class RuleOps
     internal static string Path<T>(this ValidationContext<T> ctx, string property) => ctx.PropertyChain.BuildPropertyPath(property);
 
     /// <summary>A failure of a rule at a property: <paramref name="rule"/> (the text of the rule and its name), the whole path of the property, and what is wrong there. The rule is the error code.</summary>
-    internal static void Report<T>(this ValidationContext<T> ctx, string code, string rule, string property, string detail)
+    internal static void Report<T>(this ValidationContext<T> ctx, string code, string rule, string property, string detail, FluentValidation.Severity severity = FluentValidation.Severity.Error)
     {
         var path = ctx.Path(property);
-        ctx.AddFailure(new FluentValidation.Results.ValidationFailure(path, rule + " " + path + ": " + detail + ".") { ErrorCode = code });
+        ctx.AddFailure(new FluentValidation.Results.ValidationFailure(path, rule + " " + path + ": " + detail + ".") { ErrorCode = code, Severity = severity });
     }
 
     /// <summary>The value as a number: an amount (its Amount), numeric text, or a number.</summary>

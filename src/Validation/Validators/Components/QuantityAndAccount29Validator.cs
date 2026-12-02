@@ -24,8 +24,14 @@ public partial class QuantityAndAccount29Validator : AbstractValidator<IQuantity
         RuleFor(x => x.SafekeepingPlace).SetValidator(safekeepingPlaceFormat3ChoiceValidator!);
         RuleForEach(x => x.QuantityBreakdown).SetValidator(quantityBreakdown13Validator!);
 
-        // DenominationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether DenominationChoice holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
-        //   Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field.
+        // ── DenominationRule ── a value in DenominationChoice_ that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
+        // Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field.
+        // (the rule is read from the prose (translations/DenominationRule.ed052cba.json), and checked by MisplacedValueChecks.AdditionalTextsHoldAStructuredValue, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            foreach (var finding in MisplacedValueChecks.AdditionalTextsHoldAStructuredValue(x, ctx.Iso(), "DenominationChoice_"))
+                ctx.Report("DenominationRule", "QuantityAndAccount29: Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field. (DenominationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)), FluentValidation.Severity.Warning);
+        });
 
         // ── CoexistenceQuantityRule ── every quantity of the message is at most 15 characters, the decimal point included (while the coexistence is on)
         // During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
