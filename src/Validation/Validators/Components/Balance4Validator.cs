@@ -19,8 +19,15 @@ public partial class Balance4Validator : AbstractValidator<IBalance4>
         RuleFor(x => x.Quantity).NotNull().WithMessage("Balance4.Quantity is required (1..1)."); 
         RuleFor(x => x.Quantity).SetValidator(balanceQuantity4ChoiceValidator!);
 
-        // CoexistenceQuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
+        // ── CoexistenceQuantityRule ── every quantity of the message is at most 15 characters, the decimal point included (while the coexistence is on)
+        // During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.
+        // (the rule is read from the prose (translations/CoexistenceQuantityRule.e6a0e775.json), and checked by CoexistenceChecks.QuantitiesAreShort, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.QuantitiesAreShort(x, 15))
+                ctx.Report("CoexistenceQuantityRule", "Balance4: During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point. (CoexistenceQuantityRule).", finding.Property, finding.Detail);
+        });
 
         AddHandWrittenRules();
     }

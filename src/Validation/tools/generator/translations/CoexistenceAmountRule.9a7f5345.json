@@ -1,7 +1,11 @@
 {
  "rule": "CoexistenceAmountRule",
  "text": "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.",
- "reading": "",
+ "reading": "every amount of the message is at most 15 characters, the decimal point included (while the coexistence is on)",
  "rules": [],
- "known_issue": "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)"
+ "check": "AmountsAreShort",
+ "state": "Iso15022CoexistenceEnabled",
+ "args": [
+  15
+ ]
 }

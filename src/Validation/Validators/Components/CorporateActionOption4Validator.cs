@@ -45,8 +45,15 @@ public partial class CorporateActionOption4Validator : AbstractValidator<ICorpor
         // OptionTypeRule: a known issue (docs/KnownRuleChallenges.md), not checked: depends on whether the proceeds of the exercise are known or at the issuer's choice, which is not in the message data
         //   If for an exercise of warrants or an exercise of rights, the proceeds are known, the more precise OptionType/Code values like CASH, SECU, CASE or NOAC must be used. If the proceeds are at issuer choice, ie, the proceeds are not known upfront, then OptionType/Code EXER must be used.
 
-        // CoexistenceAmountRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
-        //   During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
+        // ── CoexistenceAmountRule ── every amount of the message is at most 15 characters, the decimal point included (while the coexistence is on)
+        // During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
+        // (the rule is read from the prose (translations/CoexistenceAmountRule.9a7f5345.json), and checked by CoexistenceChecks.AmountsAreShort, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            if (!ctx.Iso().Iso15022CoexistenceEnabled()) return;
+            foreach (var finding in CoexistenceChecks.AmountsAreShort(x, 15))
+                ctx.Report("CoexistenceAmountRule", "CorporateActionOption4: During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point. (CoexistenceAmountRule).", finding.Property, finding.Detail);
+        });
 
         AddHandWrittenRules();
     }
