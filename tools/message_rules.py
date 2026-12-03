@@ -38,6 +38,14 @@ def prose(text):
     return re.sub(r"\b([A-Za-z][A-Za-z0-9]{%d,})\b" % LONG, lambda m: "<br><code>" + m.group(1) + "</code>", text)
 
 
+def sorted_walk(top):
+    """os.walk in a fixed order: a file system lists its files as it likes (macOS sorted, Linux not), and the order of the rows must not depend on it"""
+    for d, dirs, files in os.walk(top):
+        dirs.sort()
+        files.sort()
+        yield d, dirs, files
+
+
 def read(p):
     with open(p, encoding="utf-8") as f:
         return f.read()
@@ -93,7 +101,7 @@ class Model:
     def _load_interfaces(self):
         base = os.path.join(self.messages_repo, "src", "Messages")
         for sub, kind in (("Components", "component"), ("Choices", "choice"), ("MessageDefinitions", "message")):
-            for d, _, files in os.walk(os.path.join(base, sub)):
+            for d, _, files in sorted_walk(os.path.join(base, sub)):
                 for n in files:
                     if not (n.startswith("I") and n.endswith(".cs")):
                         continue
@@ -116,7 +124,7 @@ class Model:
     def _load_primitives(self):
         base = os.path.join(self.primitives_repo, "src", "Primitives")
         for sub in ("SimpleTypes", "Amounts", "UserDefined"):
-            for d, _, files in os.walk(os.path.join(base, sub)):
+            for d, _, files in sorted_walk(os.path.join(base, sub)):
                 for n in files:
                     if n.endswith(".cs"):
                         text = read(os.path.join(d, n))
@@ -135,7 +143,7 @@ class Model:
                     self.external.add(n[:-3])
 
     def _load_rules(self):
-        for d, _, files in os.walk(self.validators):
+        for d, _, files in sorted_walk(self.validators):
             for n in files:
                 if n.endswith("Validator.cs") or n.endswith("Validator_.cs"):
                     text = read(os.path.join(d, n))
