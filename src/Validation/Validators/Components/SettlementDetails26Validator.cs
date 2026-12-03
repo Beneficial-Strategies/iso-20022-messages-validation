@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters which explicitly state the conditions that must be fulfilled before a particular transaction of a financial instrument can be settled. These parameters are defined by the instructing party in compliance with settlement rules in the market the transaction will settle in.
 /// </remarks>
-[UncheckedSpecificationRule("SettlementDetailsRule", "If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer.", "the conditions of use must be pre-agreed between account owner and account servicer: a bilateral agreement, not in the data")]
+[SpecificationRule("SettlementDetailsRule", "If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer.")]
 [UncheckedSpecificationRule("CashClearingSystemRule", "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks.", "Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data")]
 public partial class SettlementDetails26Validator : AbstractValidator<ISettlementDetails26>
 {

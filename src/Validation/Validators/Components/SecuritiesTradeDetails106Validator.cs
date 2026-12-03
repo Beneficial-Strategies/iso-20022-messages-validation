@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the securities trade.
 /// </remarks>
-[UncheckedSpecificationRule("InvestorCapacityRule", "If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed.", "the use of the codes of InvestorCapacity must be bilaterally agreed: an agreement is not in the message data (usage guidance)")]
+[SpecificationRule("InvestorCapacityRule", "If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed.")]
 [UncheckedSpecificationRule("PlaceOfTradeRule", "If PlaceOfTrade is used and an ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used.", "Depends on the register of ISO 10383 market identifier codes (whether a MIC exists for the market), which is not in the data: not checkable.")]
 [UncheckedSpecificationRule("TradeDateTimeUTCRule", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, for example, of the stock exchange, or of the selling broker for OTC.", "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it")]
 [SpecificationRule("AdditionalDetailsRule", "Unless bilaterally agreed between the sender and receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.")]

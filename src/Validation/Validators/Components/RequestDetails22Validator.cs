@@ -10,7 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Details of the request providing the changes and references of the instruction.
 /// </remarks>
 [SpecificationRule("ModificationRequestPresenceRule", "At least one modification request type element must be present.")]
-[UncheckedSpecificationRule("OtherProcessingRule", "If OtherProcessing is used, then its usage must be pre-agreed between the sender and the receiver.", "pre-agreement between the sender and the receiver is not in the message data")]
+[SpecificationRule("OtherProcessingRule", "If OtherProcessing is used, then its usage must be pre-agreed between the sender and the receiver.")]
 public partial class RequestDetails22Validator : AbstractValidator<IRequestDetails22>
 {
     /// <summary>Validates with the given validators of its members.</summary>

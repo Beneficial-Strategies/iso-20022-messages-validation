@@ -193,82 +193,82 @@ a message with a link has them written out.
 | ✅ | `sese.022.002.04` | Securities Status Or Statement Query Status Advice002 | 133 | 1 | 5 |
 | ✅ | `sese.022.002.05` | Securities Status Or Statement Query Status Advice002 | 133 | 1 | 5 |
 | ✅ | `sese.022.002.06` **latest** | Securities Status Or Statement Query Status Advice002 | 145 | 3 | 5 |
-| ✅ | `sese.023.001.01` | Securities Settlement Transaction Instruction | 3,006 | 162 | 134 |
-| ✅ | `sese.023.001.02` | Securities Settlement Transaction Instruction | 3,047 | 173 | 141 |
-| ✅ | `sese.023.001.03` | Securities Settlement Transaction Instruction | 2,998 | 171 | 137 |
-| ✅ | `sese.023.001.04` | Securities Settlement Transaction Instruction | 3,059 | 173 | 138 |
-| ✅ | `sese.023.001.05` | Securities Settlement Transaction Instruction | 3,061 | 174 | 137 |
-| ✅ | `sese.023.001.06` | Securities Settlement Transaction Instruction | 2,977 | 46 | 107 |
-| ✅ | `sese.023.001.07` | Securities Settlement Transaction Instruction | 2,977 | 46 | 107 |
-| ✅ | `sese.023.001.08` | Securities Settlement Transaction Instruction | 2,997 | 46 | 107 |
-| ✅ | `sese.023.001.09` | Securities Settlement Transaction Instruction | 2,998 | 46 | 107 |
-| ✅ | `sese.023.001.10` | Securities Settlement Transaction Instruction | 2,998 | 46 | 107 |
-| ✅ | `sese.023.001.11` | Securities Settlement Transaction Instruction | 3,248 | 97 | 107 |
-| ✅ | `sese.023.001.12` | Securities Settlement Transaction Instruction | 3,354 | 101 | 108 |
-| ✅ | `sese.023.001.13` **latest** | Securities Settlement Transaction Instruction | 3,368 | 101 | 109 |
-| ✅ | `sese.023.002.06` | Securities Settlement Transaction Instruction002 | 2,929 | 46 | 107 |
-| ✅ | `sese.023.002.07` | Securities Settlement Transaction Instruction002 | 2,929 | 46 | 107 |
-| ✅ | `sese.023.002.08` | Securities Settlement Transaction Instruction002 | 2,949 | 46 | 107 |
-| ✅ | `sese.023.002.09` | Securities Settlement Transaction Instruction002 | 2,950 | 46 | 107 |
-| ✅ | `sese.023.002.10` | Securities Settlement Transaction Instruction002 | 2,950 | 46 | 107 |
-| ✅ | `sese.023.002.11` **latest** | Securities Settlement Transaction Instruction002 | 3,250 | 97 | 107 |
-| ✅ | `sese.024.001.01` | Securities Settlement Transaction Status Advice | 918 | 35 | 74 |
-| ✅ | `sese.024.001.02` | Securities Settlement Transaction Status Advice | 881 | 39 | 77 |
-| ✅ | `sese.024.001.03` | Securities Settlement Transaction Status Advice | 901 | 39 | 77 |
-| ✅ | `sese.024.001.04` | Securities Settlement Transaction Status Advice | 903 | 39 | 77 |
-| ✅ | `sese.024.001.05` | Securities Settlement Transaction Status Advice | 904 | 40 | 76 |
-| ✅ | `sese.024.001.06` | Securities Settlement Transaction Status Advice | 904 | 40 | 76 |
-| ✅ | `sese.024.001.07` | Securities Settlement Transaction Status Advice | 916 | 22 | 51 |
-| ✅ | `sese.024.001.08` | Securities Settlement Transaction Status Advice | 918 | 22 | 51 |
-| ✅ | `sese.024.001.09` | Securities Settlement Transaction Status Advice | 918 | 22 | 51 |
-| ✅ | `sese.024.001.10` | Securities Settlement Transaction Status Advice | 918 | 22 | 51 |
-| ✅ | `sese.024.001.11` | Securities Settlement Transaction Status Advice | 918 | 22 | 51 |
-| ✅ | `sese.024.001.12` | Securities Settlement Transaction Status Advice | 1,046 | 45 | 51 |
-| ✅ | `sese.024.001.13` | Securities Settlement Transaction Status Advice | 1,060 | 45 | 51 |
-| ✅ | `sese.024.001.14` **latest** | Securities Settlement Transaction Status Advice | 1,095 | 51 | 52 |
-| ✅ | `sese.024.002.07` | Securities Settlement Transaction Status Advice002 | 865 | 22 | 51 |
-| ✅ | `sese.024.002.08` | Securities Settlement Transaction Status Advice002 | 867 | 22 | 51 |
-| ✅ | `sese.024.002.09` | Securities Settlement Transaction Status Advice002 | 867 | 22 | 51 |
-| ✅ | `sese.024.002.10` | Securities Settlement Transaction Status Advice002 | 867 | 22 | 51 |
-| ✅ | `sese.024.002.11` | Securities Settlement Transaction Status Advice002 | 867 | 22 | 51 |
-| ✅ | `sese.024.002.12` **latest** | Securities Settlement Transaction Status Advice002 | 1,018 | 45 | 51 |
-| ✅ | `sese.025.001.01` | Securities Settlement Transaction Confirmation | 2,952 | 161 | 127 |
-| ✅ | `sese.025.001.02` | Securities Settlement Transaction Confirmation | 2,994 | 175 | 134 |
-| ✅ | `sese.025.001.03` | Securities Settlement Transaction Confirmation | 2,945 | 173 | 130 |
-| ✅ | `sese.025.001.04` | Securities Settlement Transaction Confirmation | 3,004 | 175 | 131 |
-| ✅ | `sese.025.001.05` | Securities Settlement Transaction Confirmation | 3,006 | 176 | 130 |
-| ✅ | `sese.025.001.06` | Securities Settlement Transaction Confirmation | 2,924 | 41 | 100 |
-| ✅ | `sese.025.001.07` | Securities Settlement Transaction Confirmation | 2,924 | 41 | 100 |
-| ✅ | `sese.025.001.08` | Securities Settlement Transaction Confirmation | 2,939 | 41 | 100 |
-| ✅ | `sese.025.001.09` | Securities Settlement Transaction Confirmation | 2,940 | 41 | 100 |
-| ✅ | `sese.025.001.10` | Securities Settlement Transaction Confirmation | 2,940 | 41 | 100 |
-| ✅ | `sese.025.001.11` | Securities Settlement Transaction Confirmation | 3,191 | 92 | 100 |
-| ✅ | `sese.025.001.12` | Securities Settlement Transaction Confirmation | 3,297 | 96 | 101 |
-| ✅ | `sese.025.001.13` **latest** | Securities Settlement Transaction Confirmation | 3,311 | 96 | 101 |
-| ✅ | `sese.025.002.06` | Securities Settlement Transaction Confirmation002 | 2,872 | 41 | 100 |
-| ✅ | `sese.025.002.07` | Securities Settlement Transaction Confirmation002 | 2,872 | 41 | 100 |
-| ✅ | `sese.025.002.08` | Securities Settlement Transaction Confirmation002 | 2,887 | 41 | 100 |
-| ✅ | `sese.025.002.09` | Securities Settlement Transaction Confirmation002 | 2,888 | 41 | 100 |
-| ✅ | `sese.025.002.10` | Securities Settlement Transaction Confirmation002 | 2,888 | 41 | 100 |
-| ✅ | `sese.025.002.11` **latest** | Securities Settlement Transaction Confirmation002 | 3,190 | 92 | 100 |
-| ✅ | `sese.026.001.01` | Securities Settlement Transaction Reversal Advice | 2,955 | 162 | 125 |
-| ✅ | `sese.026.001.02` | Securities Settlement Transaction Reversal Advice | 2,997 | 176 | 132 |
-| ✅ | `sese.026.001.03` | Securities Settlement Transaction Reversal Advice | 2,948 | 174 | 128 |
-| ✅ | `sese.026.001.04` | Securities Settlement Transaction Reversal Advice | 2,950 | 175 | 127 |
-| ✅ | `sese.026.001.05` | Securities Settlement Transaction Reversal Advice | 2,858 | 40 | 96 |
-| ✅ | `sese.026.001.06` | Securities Settlement Transaction Reversal Advice | 2,858 | 40 | 96 |
-| ✅ | `sese.026.001.07` | Securities Settlement Transaction Reversal Advice | 2,873 | 40 | 96 |
-| ✅ | `sese.026.001.08` | Securities Settlement Transaction Reversal Advice | 2,874 | 40 | 96 |
-| ✅ | `sese.026.001.09` | Securities Settlement Transaction Reversal Advice | 2,874 | 40 | 96 |
-| ✅ | `sese.026.001.10` | Securities Settlement Transaction Reversal Advice | 3,124 | 91 | 96 |
-| ✅ | `sese.026.001.11` | Securities Settlement Transaction Reversal Advice | 3,221 | 95 | 97 |
-| ✅ | `sese.026.001.12` **latest** | Securities Settlement Transaction Reversal Advice | 3,235 | 95 | 97 |
-| ✅ | `sese.026.002.05` | Securities Settlement Transaction Reversal Advice002 | 2,804 | 40 | 96 |
-| ✅ | `sese.026.002.06` | Securities Settlement Transaction Reversal Advice002 | 2,804 | 40 | 96 |
-| ✅ | `sese.026.002.07` | Securities Settlement Transaction Reversal Advice002 | 2,819 | 40 | 96 |
-| ✅ | `sese.026.002.08` | Securities Settlement Transaction Reversal Advice002 | 2,820 | 40 | 96 |
-| ✅ | `sese.026.002.09` | Securities Settlement Transaction Reversal Advice002 | 2,820 | 40 | 96 |
-| ✅ | `sese.026.002.10` **latest** | Securities Settlement Transaction Reversal Advice002 | 3,121 | 91 | 96 |
+| ✅ | `sese.023.001.01` | Securities Settlement Transaction Instruction | 3,009 | 165 | 131 |
+| ✅ | `sese.023.001.02` | Securities Settlement Transaction Instruction | 3,050 | 176 | 138 |
+| ✅ | `sese.023.001.03` | Securities Settlement Transaction Instruction | 3,001 | 174 | 134 |
+| ✅ | `sese.023.001.04` | Securities Settlement Transaction Instruction | 3,062 | 176 | 135 |
+| ✅ | `sese.023.001.05` | Securities Settlement Transaction Instruction | 3,064 | 177 | 134 |
+| ✅ | `sese.023.001.06` | Securities Settlement Transaction Instruction | 2,980 | 49 | 104 |
+| ✅ | `sese.023.001.07` | Securities Settlement Transaction Instruction | 2,980 | 49 | 104 |
+| ✅ | `sese.023.001.08` | Securities Settlement Transaction Instruction | 3,000 | 49 | 104 |
+| ✅ | `sese.023.001.09` | Securities Settlement Transaction Instruction | 3,001 | 49 | 104 |
+| ✅ | `sese.023.001.10` | Securities Settlement Transaction Instruction | 3,001 | 49 | 104 |
+| ✅ | `sese.023.001.11` | Securities Settlement Transaction Instruction | 3,251 | 100 | 104 |
+| ✅ | `sese.023.001.12` | Securities Settlement Transaction Instruction | 3,357 | 104 | 105 |
+| ✅ | `sese.023.001.13` **latest** | Securities Settlement Transaction Instruction | 3,371 | 104 | 106 |
+| ✅ | `sese.023.002.06` | Securities Settlement Transaction Instruction002 | 2,932 | 49 | 104 |
+| ✅ | `sese.023.002.07` | Securities Settlement Transaction Instruction002 | 2,932 | 49 | 104 |
+| ✅ | `sese.023.002.08` | Securities Settlement Transaction Instruction002 | 2,952 | 49 | 104 |
+| ✅ | `sese.023.002.09` | Securities Settlement Transaction Instruction002 | 2,953 | 49 | 104 |
+| ✅ | `sese.023.002.10` | Securities Settlement Transaction Instruction002 | 2,953 | 49 | 104 |
+| ✅ | `sese.023.002.11` **latest** | Securities Settlement Transaction Instruction002 | 3,253 | 100 | 104 |
+| ✅ | `sese.024.001.01` | Securities Settlement Transaction Status Advice | 919 | 36 | 73 |
+| ✅ | `sese.024.001.02` | Securities Settlement Transaction Status Advice | 882 | 40 | 76 |
+| ✅ | `sese.024.001.03` | Securities Settlement Transaction Status Advice | 902 | 40 | 76 |
+| ✅ | `sese.024.001.04` | Securities Settlement Transaction Status Advice | 904 | 40 | 76 |
+| ✅ | `sese.024.001.05` | Securities Settlement Transaction Status Advice | 905 | 41 | 75 |
+| ✅ | `sese.024.001.06` | Securities Settlement Transaction Status Advice | 905 | 41 | 75 |
+| ✅ | `sese.024.001.07` | Securities Settlement Transaction Status Advice | 917 | 23 | 50 |
+| ✅ | `sese.024.001.08` | Securities Settlement Transaction Status Advice | 919 | 23 | 50 |
+| ✅ | `sese.024.001.09` | Securities Settlement Transaction Status Advice | 919 | 23 | 50 |
+| ✅ | `sese.024.001.10` | Securities Settlement Transaction Status Advice | 919 | 23 | 50 |
+| ✅ | `sese.024.001.11` | Securities Settlement Transaction Status Advice | 919 | 23 | 50 |
+| ✅ | `sese.024.001.12` | Securities Settlement Transaction Status Advice | 1,047 | 46 | 50 |
+| ✅ | `sese.024.001.13` | Securities Settlement Transaction Status Advice | 1,061 | 46 | 50 |
+| ✅ | `sese.024.001.14` **latest** | Securities Settlement Transaction Status Advice | 1,096 | 52 | 51 |
+| ✅ | `sese.024.002.07` | Securities Settlement Transaction Status Advice002 | 866 | 23 | 50 |
+| ✅ | `sese.024.002.08` | Securities Settlement Transaction Status Advice002 | 868 | 23 | 50 |
+| ✅ | `sese.024.002.09` | Securities Settlement Transaction Status Advice002 | 868 | 23 | 50 |
+| ✅ | `sese.024.002.10` | Securities Settlement Transaction Status Advice002 | 868 | 23 | 50 |
+| ✅ | `sese.024.002.11` | Securities Settlement Transaction Status Advice002 | 868 | 23 | 50 |
+| ✅ | `sese.024.002.12` **latest** | Securities Settlement Transaction Status Advice002 | 1,019 | 46 | 50 |
+| ✅ | `sese.025.001.01` | Securities Settlement Transaction Confirmation | 2,954 | 163 | 125 |
+| ✅ | `sese.025.001.02` | Securities Settlement Transaction Confirmation | 2,996 | 177 | 132 |
+| ✅ | `sese.025.001.03` | Securities Settlement Transaction Confirmation | 2,947 | 175 | 128 |
+| ✅ | `sese.025.001.04` | Securities Settlement Transaction Confirmation | 3,006 | 177 | 129 |
+| ✅ | `sese.025.001.05` | Securities Settlement Transaction Confirmation | 3,008 | 178 | 128 |
+| ✅ | `sese.025.001.06` | Securities Settlement Transaction Confirmation | 2,926 | 43 | 98 |
+| ✅ | `sese.025.001.07` | Securities Settlement Transaction Confirmation | 2,926 | 43 | 98 |
+| ✅ | `sese.025.001.08` | Securities Settlement Transaction Confirmation | 2,941 | 43 | 98 |
+| ✅ | `sese.025.001.09` | Securities Settlement Transaction Confirmation | 2,942 | 43 | 98 |
+| ✅ | `sese.025.001.10` | Securities Settlement Transaction Confirmation | 2,942 | 43 | 98 |
+| ✅ | `sese.025.001.11` | Securities Settlement Transaction Confirmation | 3,193 | 94 | 98 |
+| ✅ | `sese.025.001.12` | Securities Settlement Transaction Confirmation | 3,299 | 98 | 99 |
+| ✅ | `sese.025.001.13` **latest** | Securities Settlement Transaction Confirmation | 3,313 | 98 | 99 |
+| ✅ | `sese.025.002.06` | Securities Settlement Transaction Confirmation002 | 2,874 | 43 | 98 |
+| ✅ | `sese.025.002.07` | Securities Settlement Transaction Confirmation002 | 2,874 | 43 | 98 |
+| ✅ | `sese.025.002.08` | Securities Settlement Transaction Confirmation002 | 2,889 | 43 | 98 |
+| ✅ | `sese.025.002.09` | Securities Settlement Transaction Confirmation002 | 2,890 | 43 | 98 |
+| ✅ | `sese.025.002.10` | Securities Settlement Transaction Confirmation002 | 2,890 | 43 | 98 |
+| ✅ | `sese.025.002.11` **latest** | Securities Settlement Transaction Confirmation002 | 3,192 | 94 | 98 |
+| ✅ | `sese.026.001.01` | Securities Settlement Transaction Reversal Advice | 2,957 | 164 | 123 |
+| ✅ | `sese.026.001.02` | Securities Settlement Transaction Reversal Advice | 2,999 | 178 | 130 |
+| ✅ | `sese.026.001.03` | Securities Settlement Transaction Reversal Advice | 2,950 | 176 | 126 |
+| ✅ | `sese.026.001.04` | Securities Settlement Transaction Reversal Advice | 2,952 | 177 | 125 |
+| ✅ | `sese.026.001.05` | Securities Settlement Transaction Reversal Advice | 2,860 | 42 | 94 |
+| ✅ | `sese.026.001.06` | Securities Settlement Transaction Reversal Advice | 2,860 | 42 | 94 |
+| ✅ | `sese.026.001.07` | Securities Settlement Transaction Reversal Advice | 2,875 | 42 | 94 |
+| ✅ | `sese.026.001.08` | Securities Settlement Transaction Reversal Advice | 2,876 | 42 | 94 |
+| ✅ | `sese.026.001.09` | Securities Settlement Transaction Reversal Advice | 2,876 | 42 | 94 |
+| ✅ | `sese.026.001.10` | Securities Settlement Transaction Reversal Advice | 3,126 | 93 | 94 |
+| ✅ | `sese.026.001.11` | Securities Settlement Transaction Reversal Advice | 3,223 | 97 | 95 |
+| ✅ | `sese.026.001.12` **latest** | Securities Settlement Transaction Reversal Advice | 3,237 | 97 | 95 |
+| ✅ | `sese.026.002.05` | Securities Settlement Transaction Reversal Advice002 | 2,806 | 42 | 94 |
+| ✅ | `sese.026.002.06` | Securities Settlement Transaction Reversal Advice002 | 2,806 | 42 | 94 |
+| ✅ | `sese.026.002.07` | Securities Settlement Transaction Reversal Advice002 | 2,821 | 42 | 94 |
+| ✅ | `sese.026.002.08` | Securities Settlement Transaction Reversal Advice002 | 2,822 | 42 | 94 |
+| ✅ | `sese.026.002.09` | Securities Settlement Transaction Reversal Advice002 | 2,822 | 42 | 94 |
+| ✅ | `sese.026.002.10` **latest** | Securities Settlement Transaction Reversal Advice002 | 3,123 | 93 | 94 |
 | ✅ | `sese.027.001.01` | Securities Transaction Cancellation Request Status Advice | 638 | 28 | 29 |
 | ✅ | `sese.027.001.02` | Securities Transaction Cancellation Request Status Advice | 590 | 32 | 35 |
 | ✅ | `sese.027.001.03` | Securities Transaction Cancellation Request Status Advice | 590 | 32 | 35 |
@@ -281,24 +281,24 @@ a message with a link has them written out.
 | ✅ | `sese.027.002.05` | Securities Transaction Cancellation Request Status Advice002 | 523 | 13 | 22 |
 | ✅ | `sese.027.002.06` | Securities Transaction Cancellation Request Status Advice002 | 523 | 13 | 22 |
 | ✅ | `sese.027.002.07` **latest** | Securities Transaction Cancellation Request Status Advice002 | 658 | 36 | 22 |
-| ✅ | `sese.028.001.01` | Securities Settlement Transaction Allegement Notification | 2,115 | 119 | 89 |
-| ✅ | `sese.028.001.02` | Securities Settlement Transaction Allegement Notification | 1,679 | 92 | 83 |
-| ✅ | `sese.028.001.03` | Securities Settlement Transaction Allegement Notification | 1,649 | 92 | 79 |
-| ✅ | `sese.028.001.04` | Securities Settlement Transaction Allegement Notification | 1,650 | 93 | 78 |
-| ✅ | `sese.028.001.05` | Securities Settlement Transaction Allegement Notification | 1,616 | 28 | 64 |
-| ✅ | `sese.028.001.06` | Securities Settlement Transaction Allegement Notification | 1,616 | 28 | 64 |
-| ✅ | `sese.028.001.07` | Securities Settlement Transaction Allegement Notification | 1,616 | 28 | 64 |
-| ✅ | `sese.028.001.08` | Securities Settlement Transaction Allegement Notification | 1,616 | 28 | 64 |
-| ✅ | `sese.028.001.09` | Securities Settlement Transaction Allegement Notification | 1,616 | 28 | 64 |
-| ✅ | `sese.028.001.10` | Securities Settlement Transaction Allegement Notification | 1,734 | 51 | 64 |
-| ✅ | `sese.028.001.11` | Securities Settlement Transaction Allegement Notification | 1,792 | 51 | 64 |
-| ✅ | `sese.028.001.12` **latest** | Securities Settlement Transaction Allegement Notification | 1,823 | 55 | 65 |
-| ✅ | `sese.028.002.05` | Securities Settlement Transaction Allegement Notification002 | 1,571 | 28 | 64 |
-| ✅ | `sese.028.002.06` | Securities Settlement Transaction Allegement Notification002 | 1,571 | 28 | 64 |
-| ✅ | `sese.028.002.07` | Securities Settlement Transaction Allegement Notification002 | 1,571 | 28 | 64 |
-| ✅ | `sese.028.002.08` | Securities Settlement Transaction Allegement Notification002 | 1,571 | 28 | 64 |
-| ✅ | `sese.028.002.09` | Securities Settlement Transaction Allegement Notification002 | 1,571 | 28 | 64 |
-| ✅ | `sese.028.002.10` **latest** | Securities Settlement Transaction Allegement Notification002 | 1,711 | 51 | 64 |
+| ✅ | `sese.028.001.01` | Securities Settlement Transaction Allegement Notification | 2,116 | 120 | 88 |
+| ✅ | `sese.028.001.02` | Securities Settlement Transaction Allegement Notification | 1,680 | 93 | 82 |
+| ✅ | `sese.028.001.03` | Securities Settlement Transaction Allegement Notification | 1,650 | 93 | 78 |
+| ✅ | `sese.028.001.04` | Securities Settlement Transaction Allegement Notification | 1,651 | 94 | 77 |
+| ✅ | `sese.028.001.05` | Securities Settlement Transaction Allegement Notification | 1,617 | 29 | 63 |
+| ✅ | `sese.028.001.06` | Securities Settlement Transaction Allegement Notification | 1,617 | 29 | 63 |
+| ✅ | `sese.028.001.07` | Securities Settlement Transaction Allegement Notification | 1,617 | 29 | 63 |
+| ✅ | `sese.028.001.08` | Securities Settlement Transaction Allegement Notification | 1,617 | 29 | 63 |
+| ✅ | `sese.028.001.09` | Securities Settlement Transaction Allegement Notification | 1,617 | 29 | 63 |
+| ✅ | `sese.028.001.10` | Securities Settlement Transaction Allegement Notification | 1,735 | 52 | 63 |
+| ✅ | `sese.028.001.11` | Securities Settlement Transaction Allegement Notification | 1,793 | 52 | 63 |
+| ✅ | `sese.028.001.12` **latest** | Securities Settlement Transaction Allegement Notification | 1,824 | 56 | 64 |
+| ✅ | `sese.028.002.05` | Securities Settlement Transaction Allegement Notification002 | 1,572 | 29 | 63 |
+| ✅ | `sese.028.002.06` | Securities Settlement Transaction Allegement Notification002 | 1,572 | 29 | 63 |
+| ✅ | `sese.028.002.07` | Securities Settlement Transaction Allegement Notification002 | 1,572 | 29 | 63 |
+| ✅ | `sese.028.002.08` | Securities Settlement Transaction Allegement Notification002 | 1,572 | 29 | 63 |
+| ✅ | `sese.028.002.09` | Securities Settlement Transaction Allegement Notification002 | 1,572 | 29 | 63 |
+| ✅ | `sese.028.002.10` **latest** | Securities Settlement Transaction Allegement Notification002 | 1,712 | 52 | 63 |
 | ✅ | `sese.029.001.01` | Securities Settlement Allegement Removal Advice | 531 | 28 | 16 |
 | ✅ | `sese.029.001.02` | Securities Settlement Allegement Removal Advice | 480 | 31 | 18 |
 | ✅ | `sese.029.001.03` | Securities Settlement Allegement Removal Advice | 480 | 31 | 18 |
@@ -310,150 +310,150 @@ a message with a link has them written out.
 | ✅ | `sese.029.002.04` | Securities Settlement Allegement Removal Advice002 | 399 | 12 | 7 |
 | ✅ | `sese.029.002.05` | Securities Settlement Allegement Removal Advice002 | 399 | 12 | 7 |
 | ✅ | `sese.029.002.06` **latest** | Securities Settlement Allegement Removal Advice002 | 534 | 35 | 7 |
-| ✅ | `sese.030.001.01` | Securities Settlement Conditions Modification Request | 305 | 13 | 15 |
-| ✅ | `sese.030.001.02` | Securities Settlement Conditions Modification Request | 281 | 17 | 18 |
-| ✅ | `sese.030.001.03` | Securities Settlement Conditions Modification Request | 281 | 17 | 18 |
-| ✅ | `sese.030.001.04` | Securities Settlement Conditions Modification Request | 281 | 17 | 18 |
-| ✅ | `sese.030.001.05` | Securities Settlement Conditions Modification Request | 313 | 12 | 24 |
-| ✅ | `sese.030.001.06` | Securities Settlement Conditions Modification Request | 313 | 5 | 19 |
-| ✅ | `sese.030.001.07` | Securities Settlement Conditions Modification Request | 276 | 5 | 13 |
-| ✅ | `sese.030.001.08` | Securities Settlement Conditions Modification Request | 280 | 5 | 14 |
-| ✅ | `sese.030.001.09` | Securities Settlement Conditions Modification Request | 325 | 14 | 14 |
-| ✅ | `sese.030.001.10` **latest** | Securities Settlement Conditions Modification Request | 328 | 14 | 14 |
-| ✅ | `sese.030.002.06` | Securities Settlement Conditions Modification Request002 | 321 | 5 | 19 |
-| ✅ | `sese.030.002.07` | Securities Settlement Conditions Modification Request002 | 281 | 5 | 13 |
-| ✅ | `sese.030.002.08` | Securities Settlement Conditions Modification Request002 | 286 | 5 | 14 |
-| ✅ | `sese.030.002.09` **latest** | Securities Settlement Conditions Modification Request002 | 341 | 14 | 14 |
-| ✅ | `sese.031.001.01` | Securities Settlement Condition Modification Status Advice | 236 | 11 | 21 |
-| ✅ | `sese.031.001.02` | Securities Settlement Condition Modification Status Advice | 211 | 11 | 23 |
-| ✅ | `sese.031.001.03` | Securities Settlement Condition Modification Status Advice | 216 | 11 | 23 |
-| ✅ | `sese.031.001.04` | Securities Settlement Condition Modification Status Advice | 216 | 11 | 23 |
-| ✅ | `sese.031.001.05` | Securities Settlement Condition Modification Status Advice | 211 | 6 | 23 |
-| ✅ | `sese.031.001.06` | Securities Settlement Condition Modification Status Advice | 211 | 6 | 23 |
-| ✅ | `sese.031.001.07` | Securities Settlement Condition Modification Status Advice | 209 | 2 | 18 |
-| ✅ | `sese.031.001.08` | Securities Settlement Condition Modification Status Advice | 212 | 2 | 19 |
-| ✅ | `sese.031.001.09` | Securities Settlement Condition Modification Status Advice | 224 | 4 | 19 |
-| ✅ | `sese.031.001.10` | Securities Settlement Condition Modification Status Advice | 227 | 4 | 19 |
-| ✅ | `sese.031.001.11` **latest** | Securities Settlement Condition Modification Status Advice | 232 | 5 | 19 |
-| ✅ | `sese.031.002.07` | Securities Settlement Condition Modification Status Advice002 | 236 | 2 | 18 |
-| ✅ | `sese.031.002.08` | Securities Settlement Condition Modification Status Advice002 | 240 | 2 | 19 |
-| ✅ | `sese.031.002.09` **latest** | Securities Settlement Condition Modification Status Advice002 | 256 | 4 | 19 |
-| ✅ | `sese.032.001.01` | Securities Settlement Transaction Generation Notification | 2,425 | 126 | 133 |
-| ✅ | `sese.032.001.02` | Securities Settlement Transaction Generation Notification | 2,467 | 138 | 140 |
-| ✅ | `sese.032.001.03` | Securities Settlement Transaction Generation Notification | 2,433 | 136 | 136 |
-| ✅ | `sese.032.001.04` | Securities Settlement Transaction Generation Notification | 2,490 | 138 | 137 |
-| ✅ | `sese.032.001.05` | Securities Settlement Transaction Generation Notification | 2,492 | 139 | 136 |
-| ✅ | `sese.032.001.06` | Securities Settlement Transaction Generation Notification | 2,418 | 37 | 107 |
-| ✅ | `sese.032.001.07` | Securities Settlement Transaction Generation Notification | 2,421 | 38 | 106 |
-| ✅ | `sese.032.001.08` | Securities Settlement Transaction Generation Notification | 2,436 | 38 | 106 |
-| ✅ | `sese.032.001.09` | Securities Settlement Transaction Generation Notification | 2,437 | 38 | 106 |
-| ✅ | `sese.032.001.10` | Securities Settlement Transaction Generation Notification | 2,437 | 38 | 106 |
-| ✅ | `sese.032.001.11` | Securities Settlement Transaction Generation Notification | 2,574 | 69 | 106 |
-| ✅ | `sese.032.001.12` | Securities Settlement Transaction Generation Notification | 2,679 | 73 | 107 |
-| ✅ | `sese.032.001.13` **latest** | Securities Settlement Transaction Generation Notification | 2,700 | 74 | 107 |
-| ✅ | `sese.032.002.06` | Securities Settlement Transaction Generation Notification002 | 2,426 | 37 | 107 |
-| ✅ | `sese.032.002.07` | Securities Settlement Transaction Generation Notification002 | 2,428 | 37 | 107 |
-| ✅ | `sese.032.002.08` | Securities Settlement Transaction Generation Notification002 | 2,443 | 37 | 107 |
-| ✅ | `sese.032.002.09` | Securities Settlement Transaction Generation Notification002 | 2,444 | 37 | 107 |
-| ✅ | `sese.032.002.10` | Securities Settlement Transaction Generation Notification002 | 2,444 | 37 | 107 |
-| ✅ | `sese.032.002.11` **latest** | Securities Settlement Transaction Generation Notification002 | 2,609 | 68 | 107 |
-| ✅ | `sese.033.001.01` | Securities Financing Instruction | 3,021 | 171 | 122 |
-| ✅ | `sese.033.001.02` | Securities Financing Instruction | 2,985 | 178 | 125 |
-| ✅ | `sese.033.001.03` | Securities Financing Instruction | 3,007 | 181 | 122 |
-| ✅ | `sese.033.001.04` | Securities Financing Instruction | 3,064 | 183 | 123 |
-| ✅ | `sese.033.001.05` | Securities Financing Instruction | 3,066 | 184 | 122 |
-| ✅ | `sese.033.001.06` | Securities Financing Instruction | 2,977 | 51 | 95 |
-| ✅ | `sese.033.001.07` | Securities Financing Instruction | 2,977 | 51 | 95 |
-| ✅ | `sese.033.001.08` | Securities Financing Instruction | 2,992 | 51 | 95 |
-| ✅ | `sese.033.001.09` | Securities Financing Instruction | 2,993 | 51 | 95 |
-| ✅ | `sese.033.001.10` | Securities Financing Instruction | 2,993 | 51 | 95 |
-| ✅ | `sese.033.001.11` | Securities Financing Instruction | 3,243 | 102 | 95 |
-| ✅ | `sese.033.001.12` | Securities Financing Instruction | 3,348 | 106 | 96 |
-| ✅ | `sese.033.001.13` **latest** | Securities Financing Instruction | 3,362 | 106 | 96 |
-| ✅ | `sese.033.002.06` | Securities Financing Instruction002 | 2,925 | 51 | 95 |
-| ✅ | `sese.033.002.07` | Securities Financing Instruction002 | 2,925 | 51 | 95 |
-| ✅ | `sese.033.002.08` | Securities Financing Instruction002 | 2,940 | 51 | 95 |
-| ✅ | `sese.033.002.09` | Securities Financing Instruction002 | 2,941 | 51 | 95 |
-| ✅ | `sese.033.002.10` | Securities Financing Instruction002 | 2,941 | 51 | 95 |
-| ✅ | `sese.033.002.11` **latest** | Securities Financing Instruction002 | 3,241 | 102 | 95 |
-| ✅ | `sese.034.001.01` | Securities Financing Status Advice | 1,205 | 50 | 89 |
-| ✅ | `sese.034.001.02` | Securities Financing Status Advice | 1,156 | 54 | 91 |
-| ✅ | `sese.034.001.03` | Securities Financing Status Advice | 1,176 | 54 | 91 |
-| ✅ | `sese.034.001.04` | Securities Financing Status Advice | 1,177 | 55 | 90 |
-| ✅ | `sese.034.001.05` | Securities Financing Status Advice | 1,177 | 55 | 90 |
-| ✅ | `sese.034.001.06` | Securities Financing Status Advice | 1,164 | 24 | 62 |
-| ✅ | `sese.034.001.07` | Securities Financing Status Advice | 1,164 | 24 | 62 |
-| ✅ | `sese.034.001.08` | Securities Financing Status Advice | 1,164 | 24 | 62 |
-| ✅ | `sese.034.001.09` | Securities Financing Status Advice | 1,276 | 47 | 62 |
-| ✅ | `sese.034.001.10` | Securities Financing Status Advice | 1,289 | 47 | 62 |
-| ✅ | `sese.034.001.11` **latest** | Securities Financing Status Advice | 1,324 | 53 | 63 |
-| ✅ | `sese.034.002.06` | Securities Financing Status Advice002 | 1,170 | 24 | 62 |
-| ✅ | `sese.034.002.07` | Securities Financing Status Advice002 | 1,170 | 24 | 62 |
-| ✅ | `sese.034.002.08` | Securities Financing Status Advice002 | 1,170 | 24 | 62 |
-| ✅ | `sese.034.002.09` **latest** | Securities Financing Status Advice002 | 1,304 | 47 | 62 |
-| ✅ | `sese.035.001.01` | Securities Financing Confirmation | 2,953 | 166 | 118 |
-| ✅ | `sese.035.001.02` | Securities Financing Confirmation | 2,905 | 174 | 121 |
-| ✅ | `sese.035.001.03` | Securities Financing Confirmation | 2,915 | 175 | 118 |
-| ✅ | `sese.035.001.04` | Securities Financing Confirmation | 2,970 | 177 | 119 |
-| ✅ | `sese.035.001.05` | Securities Financing Confirmation | 2,972 | 178 | 118 |
-| ✅ | `sese.035.001.06` | Securities Financing Confirmation | 2,883 | 45 | 91 |
-| ✅ | `sese.035.001.07` | Securities Financing Confirmation | 2,883 | 45 | 91 |
-| ✅ | `sese.035.001.08` | Securities Financing Confirmation | 2,898 | 45 | 91 |
-| ✅ | `sese.035.001.09` | Securities Financing Confirmation | 2,899 | 45 | 91 |
-| ✅ | `sese.035.001.10` | Securities Financing Confirmation | 2,899 | 45 | 91 |
-| ✅ | `sese.035.001.11` | Securities Financing Confirmation | 3,147 | 96 | 91 |
-| ✅ | `sese.035.001.12` | Securities Financing Confirmation | 3,252 | 100 | 92 |
-| ✅ | `sese.035.001.13` **latest** | Securities Financing Confirmation | 3,266 | 100 | 92 |
-| ✅ | `sese.035.002.06` | Securities Financing Confirmation002 | 2,825 | 45 | 91 |
-| ✅ | `sese.035.002.07` | Securities Financing Confirmation002 | 2,825 | 45 | 91 |
-| ✅ | `sese.035.002.08` | Securities Financing Confirmation002 | 2,840 | 45 | 91 |
-| ✅ | `sese.035.002.09` | Securities Financing Confirmation002 | 2,841 | 45 | 91 |
-| ✅ | `sese.035.002.10` | Securities Financing Confirmation002 | 2,841 | 45 | 91 |
-| ✅ | `sese.035.002.11` **latest** | Securities Financing Confirmation002 | 3,139 | 96 | 91 |
-| ✅ | `sese.036.001.01` | Securities Financing Modification Instruction | 1,019 | 54 | 46 |
-| ✅ | `sese.036.001.02` | Securities Financing Modification Instruction | 970 | 58 | 48 |
-| ✅ | `sese.036.001.03` | Securities Financing Modification Instruction | 989 | 60 | 48 |
-| ✅ | `sese.036.001.04` | Securities Financing Modification Instruction | 989 | 60 | 48 |
-| ✅ | `sese.036.001.05` | Securities Financing Modification Instruction | 965 | 21 | 35 |
-| ✅ | `sese.036.001.06` | Securities Financing Modification Instruction | 965 | 21 | 35 |
-| ✅ | `sese.036.001.07` | Securities Financing Modification Instruction | 965 | 21 | 35 |
-| ✅ | `sese.036.001.08` | Securities Financing Modification Instruction | 1,077 | 44 | 35 |
-| ✅ | `sese.036.001.09` | Securities Financing Modification Instruction | 1,099 | 44 | 35 |
-| ✅ | `sese.036.001.10` **latest** | Securities Financing Modification Instruction | 1,125 | 48 | 36 |
-| ✅ | `sese.036.002.05` | Securities Financing Modification Instruction002 | 956 | 21 | 35 |
-| ✅ | `sese.036.002.06` | Securities Financing Modification Instruction002 | 956 | 21 | 35 |
-| ✅ | `sese.036.002.07` | Securities Financing Modification Instruction002 | 956 | 21 | 35 |
-| ✅ | `sese.036.002.08` **latest** | Securities Financing Modification Instruction002 | 1,090 | 44 | 35 |
-| ✅ | `sese.037.001.01` | Portfolio Transfer Notification | 1,462 | 81 | 61 |
-| ✅ | `sese.037.001.02` | Portfolio Transfer Notification | 1,414 | 89 | 64 |
-| ✅ | `sese.037.001.03` | Portfolio Transfer Notification | 1,367 | 87 | 60 |
-| ✅ | `sese.037.001.04` | Portfolio Transfer Notification | 1,320 | 20 | 47 |
-| ✅ | `sese.037.001.05` | Portfolio Transfer Notification | 1,327 | 20 | 48 |
-| ✅ | `sese.037.001.06` | Portfolio Transfer Notification | 1,370 | 21 | 53 |
-| ✅ | `sese.037.001.07` | Portfolio Transfer Notification | 1,488 | 44 | 53 |
-| ✅ | `sese.037.001.08` | Portfolio Transfer Notification | 1,494 | 44 | 53 |
-| ✅ | `sese.037.001.09` **latest** | Portfolio Transfer Notification | 1,524 | 48 | 54 |
-| ✅ | `sese.037.002.04` | Portfolio Transfer Notification002 | 1,285 | 20 | 47 |
-| ✅ | `sese.037.002.05` | Portfolio Transfer Notification002 | 1,292 | 20 | 48 |
-| ✅ | `sese.037.002.06` | Portfolio Transfer Notification002 | 1,335 | 21 | 53 |
-| ✅ | `sese.037.002.07` **latest** | Portfolio Transfer Notification002 | 1,475 | 44 | 53 |
-| ✅ | `sese.038.001.01` | Securities Settlement Transaction Modification Request | 8,660 | 474 | 373 |
-| ✅ | `sese.038.001.02` | Securities Settlement Transaction Modification Request | 8,831 | 480 | 376 |
-| ✅ | `sese.038.001.03` | Securities Settlement Transaction Modification Request | 8,837 | 483 | 374 |
-| ✅ | `sese.038.001.04` | Securities Settlement Transaction Modification Request | 8,603 | 109 | 279 |
-| ✅ | `sese.038.001.05` | Securities Settlement Transaction Modification Request | 8,603 | 109 | 279 |
-| ✅ | `sese.038.001.06` | Securities Settlement Transaction Modification Request | 8,648 | 109 | 279 |
-| ✅ | `sese.038.001.07` | Securities Settlement Transaction Modification Request | 8,651 | 109 | 279 |
-| ✅ | `sese.038.001.08` | Securities Settlement Transaction Modification Request | 8,651 | 109 | 279 |
-| ✅ | `sese.038.001.09` | Securities Settlement Transaction Modification Request | 9,445 | 270 | 279 |
-| ✅ | `sese.038.001.10` | Securities Settlement Transaction Modification Request | 9,661 | 270 | 279 |
-| ✅ | `sese.038.001.11` **latest** | Securities Settlement Transaction Modification Request | 9,778 | 286 | 283 |
-| ✅ | `sese.038.002.04` | Securities Settlement Transaction Modification Request002 | 8,374 | 109 | 279 |
-| ✅ | `sese.038.002.05` | Securities Settlement Transaction Modification Request002 | 8,374 | 109 | 279 |
-| ✅ | `sese.038.002.06` | Securities Settlement Transaction Modification Request002 | 8,419 | 109 | 279 |
-| ✅ | `sese.038.002.07` | Securities Settlement Transaction Modification Request002 | 8,422 | 109 | 279 |
-| ✅ | `sese.038.002.08` | Securities Settlement Transaction Modification Request002 | 8,422 | 109 | 279 |
-| ✅ | `sese.038.002.09` **latest** | Securities Settlement Transaction Modification Request002 | 9,376 | 270 | 279 |
+| ✅ | `sese.030.001.01` | Securities Settlement Conditions Modification Request | 306 | 14 | 14 |
+| ✅ | `sese.030.001.02` | Securities Settlement Conditions Modification Request | 282 | 18 | 17 |
+| ✅ | `sese.030.001.03` | Securities Settlement Conditions Modification Request | 282 | 18 | 17 |
+| ✅ | `sese.030.001.04` | Securities Settlement Conditions Modification Request | 282 | 18 | 17 |
+| ✅ | `sese.030.001.05` | Securities Settlement Conditions Modification Request | 314 | 13 | 23 |
+| ✅ | `sese.030.001.06` | Securities Settlement Conditions Modification Request | 314 | 6 | 18 |
+| ✅ | `sese.030.001.07` | Securities Settlement Conditions Modification Request | 277 | 6 | 12 |
+| ✅ | `sese.030.001.08` | Securities Settlement Conditions Modification Request | 281 | 6 | 13 |
+| ✅ | `sese.030.001.09` | Securities Settlement Conditions Modification Request | 326 | 15 | 13 |
+| ✅ | `sese.030.001.10` **latest** | Securities Settlement Conditions Modification Request | 329 | 15 | 13 |
+| ✅ | `sese.030.002.06` | Securities Settlement Conditions Modification Request002 | 322 | 6 | 18 |
+| ✅ | `sese.030.002.07` | Securities Settlement Conditions Modification Request002 | 282 | 6 | 12 |
+| ✅ | `sese.030.002.08` | Securities Settlement Conditions Modification Request002 | 287 | 6 | 13 |
+| ✅ | `sese.030.002.09` **latest** | Securities Settlement Conditions Modification Request002 | 342 | 15 | 13 |
+| ✅ | `sese.031.001.01` | Securities Settlement Condition Modification Status Advice | 237 | 12 | 20 |
+| ✅ | `sese.031.001.02` | Securities Settlement Condition Modification Status Advice | 212 | 12 | 22 |
+| ✅ | `sese.031.001.03` | Securities Settlement Condition Modification Status Advice | 217 | 12 | 22 |
+| ✅ | `sese.031.001.04` | Securities Settlement Condition Modification Status Advice | 217 | 12 | 22 |
+| ✅ | `sese.031.001.05` | Securities Settlement Condition Modification Status Advice | 212 | 7 | 22 |
+| ✅ | `sese.031.001.06` | Securities Settlement Condition Modification Status Advice | 212 | 7 | 22 |
+| ✅ | `sese.031.001.07` | Securities Settlement Condition Modification Status Advice | 210 | 3 | 17 |
+| ✅ | `sese.031.001.08` | Securities Settlement Condition Modification Status Advice | 213 | 3 | 18 |
+| ✅ | `sese.031.001.09` | Securities Settlement Condition Modification Status Advice | 225 | 5 | 18 |
+| ✅ | `sese.031.001.10` | Securities Settlement Condition Modification Status Advice | 228 | 5 | 18 |
+| ✅ | `sese.031.001.11` **latest** | Securities Settlement Condition Modification Status Advice | 233 | 6 | 18 |
+| ✅ | `sese.031.002.07` | Securities Settlement Condition Modification Status Advice002 | 237 | 3 | 17 |
+| ✅ | `sese.031.002.08` | Securities Settlement Condition Modification Status Advice002 | 241 | 3 | 18 |
+| ✅ | `sese.031.002.09` **latest** | Securities Settlement Condition Modification Status Advice002 | 257 | 5 | 18 |
+| ✅ | `sese.032.001.01` | Securities Settlement Transaction Generation Notification | 2,428 | 129 | 130 |
+| ✅ | `sese.032.001.02` | Securities Settlement Transaction Generation Notification | 2,470 | 141 | 137 |
+| ✅ | `sese.032.001.03` | Securities Settlement Transaction Generation Notification | 2,436 | 139 | 133 |
+| ✅ | `sese.032.001.04` | Securities Settlement Transaction Generation Notification | 2,493 | 141 | 134 |
+| ✅ | `sese.032.001.05` | Securities Settlement Transaction Generation Notification | 2,495 | 142 | 133 |
+| ✅ | `sese.032.001.06` | Securities Settlement Transaction Generation Notification | 2,421 | 40 | 104 |
+| ✅ | `sese.032.001.07` | Securities Settlement Transaction Generation Notification | 2,424 | 41 | 103 |
+| ✅ | `sese.032.001.08` | Securities Settlement Transaction Generation Notification | 2,439 | 41 | 103 |
+| ✅ | `sese.032.001.09` | Securities Settlement Transaction Generation Notification | 2,440 | 41 | 103 |
+| ✅ | `sese.032.001.10` | Securities Settlement Transaction Generation Notification | 2,440 | 41 | 103 |
+| ✅ | `sese.032.001.11` | Securities Settlement Transaction Generation Notification | 2,577 | 72 | 103 |
+| ✅ | `sese.032.001.12` | Securities Settlement Transaction Generation Notification | 2,682 | 76 | 104 |
+| ✅ | `sese.032.001.13` **latest** | Securities Settlement Transaction Generation Notification | 2,703 | 77 | 104 |
+| ✅ | `sese.032.002.06` | Securities Settlement Transaction Generation Notification002 | 2,429 | 40 | 104 |
+| ✅ | `sese.032.002.07` | Securities Settlement Transaction Generation Notification002 | 2,431 | 40 | 104 |
+| ✅ | `sese.032.002.08` | Securities Settlement Transaction Generation Notification002 | 2,446 | 40 | 104 |
+| ✅ | `sese.032.002.09` | Securities Settlement Transaction Generation Notification002 | 2,447 | 40 | 104 |
+| ✅ | `sese.032.002.10` | Securities Settlement Transaction Generation Notification002 | 2,447 | 40 | 104 |
+| ✅ | `sese.032.002.11` **latest** | Securities Settlement Transaction Generation Notification002 | 2,612 | 71 | 104 |
+| ✅ | `sese.033.001.01` | Securities Financing Instruction | 3,024 | 174 | 119 |
+| ✅ | `sese.033.001.02` | Securities Financing Instruction | 2,988 | 181 | 122 |
+| ✅ | `sese.033.001.03` | Securities Financing Instruction | 3,010 | 184 | 119 |
+| ✅ | `sese.033.001.04` | Securities Financing Instruction | 3,067 | 186 | 120 |
+| ✅ | `sese.033.001.05` | Securities Financing Instruction | 3,069 | 187 | 119 |
+| ✅ | `sese.033.001.06` | Securities Financing Instruction | 2,980 | 54 | 92 |
+| ✅ | `sese.033.001.07` | Securities Financing Instruction | 2,980 | 54 | 92 |
+| ✅ | `sese.033.001.08` | Securities Financing Instruction | 2,995 | 54 | 92 |
+| ✅ | `sese.033.001.09` | Securities Financing Instruction | 2,996 | 54 | 92 |
+| ✅ | `sese.033.001.10` | Securities Financing Instruction | 2,996 | 54 | 92 |
+| ✅ | `sese.033.001.11` | Securities Financing Instruction | 3,246 | 105 | 92 |
+| ✅ | `sese.033.001.12` | Securities Financing Instruction | 3,351 | 109 | 93 |
+| ✅ | `sese.033.001.13` **latest** | Securities Financing Instruction | 3,365 | 109 | 93 |
+| ✅ | `sese.033.002.06` | Securities Financing Instruction002 | 2,928 | 54 | 92 |
+| ✅ | `sese.033.002.07` | Securities Financing Instruction002 | 2,928 | 54 | 92 |
+| ✅ | `sese.033.002.08` | Securities Financing Instruction002 | 2,943 | 54 | 92 |
+| ✅ | `sese.033.002.09` | Securities Financing Instruction002 | 2,944 | 54 | 92 |
+| ✅ | `sese.033.002.10` | Securities Financing Instruction002 | 2,944 | 54 | 92 |
+| ✅ | `sese.033.002.11` **latest** | Securities Financing Instruction002 | 3,244 | 105 | 92 |
+| ✅ | `sese.034.001.01` | Securities Financing Status Advice | 1,206 | 51 | 88 |
+| ✅ | `sese.034.001.02` | Securities Financing Status Advice | 1,157 | 55 | 90 |
+| ✅ | `sese.034.001.03` | Securities Financing Status Advice | 1,177 | 55 | 90 |
+| ✅ | `sese.034.001.04` | Securities Financing Status Advice | 1,178 | 56 | 89 |
+| ✅ | `sese.034.001.05` | Securities Financing Status Advice | 1,178 | 56 | 89 |
+| ✅ | `sese.034.001.06` | Securities Financing Status Advice | 1,165 | 25 | 61 |
+| ✅ | `sese.034.001.07` | Securities Financing Status Advice | 1,165 | 25 | 61 |
+| ✅ | `sese.034.001.08` | Securities Financing Status Advice | 1,165 | 25 | 61 |
+| ✅ | `sese.034.001.09` | Securities Financing Status Advice | 1,277 | 48 | 61 |
+| ✅ | `sese.034.001.10` | Securities Financing Status Advice | 1,290 | 48 | 61 |
+| ✅ | `sese.034.001.11` **latest** | Securities Financing Status Advice | 1,325 | 54 | 62 |
+| ✅ | `sese.034.002.06` | Securities Financing Status Advice002 | 1,171 | 25 | 61 |
+| ✅ | `sese.034.002.07` | Securities Financing Status Advice002 | 1,171 | 25 | 61 |
+| ✅ | `sese.034.002.08` | Securities Financing Status Advice002 | 1,171 | 25 | 61 |
+| ✅ | `sese.034.002.09` **latest** | Securities Financing Status Advice002 | 1,305 | 48 | 61 |
+| ✅ | `sese.035.001.01` | Securities Financing Confirmation | 2,955 | 168 | 116 |
+| ✅ | `sese.035.001.02` | Securities Financing Confirmation | 2,907 | 176 | 119 |
+| ✅ | `sese.035.001.03` | Securities Financing Confirmation | 2,917 | 177 | 116 |
+| ✅ | `sese.035.001.04` | Securities Financing Confirmation | 2,972 | 179 | 117 |
+| ✅ | `sese.035.001.05` | Securities Financing Confirmation | 2,974 | 180 | 116 |
+| ✅ | `sese.035.001.06` | Securities Financing Confirmation | 2,885 | 47 | 89 |
+| ✅ | `sese.035.001.07` | Securities Financing Confirmation | 2,885 | 47 | 89 |
+| ✅ | `sese.035.001.08` | Securities Financing Confirmation | 2,900 | 47 | 89 |
+| ✅ | `sese.035.001.09` | Securities Financing Confirmation | 2,901 | 47 | 89 |
+| ✅ | `sese.035.001.10` | Securities Financing Confirmation | 2,901 | 47 | 89 |
+| ✅ | `sese.035.001.11` | Securities Financing Confirmation | 3,149 | 98 | 89 |
+| ✅ | `sese.035.001.12` | Securities Financing Confirmation | 3,254 | 102 | 90 |
+| ✅ | `sese.035.001.13` **latest** | Securities Financing Confirmation | 3,268 | 102 | 90 |
+| ✅ | `sese.035.002.06` | Securities Financing Confirmation002 | 2,827 | 47 | 89 |
+| ✅ | `sese.035.002.07` | Securities Financing Confirmation002 | 2,827 | 47 | 89 |
+| ✅ | `sese.035.002.08` | Securities Financing Confirmation002 | 2,842 | 47 | 89 |
+| ✅ | `sese.035.002.09` | Securities Financing Confirmation002 | 2,843 | 47 | 89 |
+| ✅ | `sese.035.002.10` | Securities Financing Confirmation002 | 2,843 | 47 | 89 |
+| ✅ | `sese.035.002.11` **latest** | Securities Financing Confirmation002 | 3,141 | 98 | 89 |
+| ✅ | `sese.036.001.01` | Securities Financing Modification Instruction | 1,020 | 55 | 45 |
+| ✅ | `sese.036.001.02` | Securities Financing Modification Instruction | 971 | 59 | 47 |
+| ✅ | `sese.036.001.03` | Securities Financing Modification Instruction | 990 | 61 | 47 |
+| ✅ | `sese.036.001.04` | Securities Financing Modification Instruction | 990 | 61 | 47 |
+| ✅ | `sese.036.001.05` | Securities Financing Modification Instruction | 966 | 22 | 34 |
+| ✅ | `sese.036.001.06` | Securities Financing Modification Instruction | 966 | 22 | 34 |
+| ✅ | `sese.036.001.07` | Securities Financing Modification Instruction | 966 | 22 | 34 |
+| ✅ | `sese.036.001.08` | Securities Financing Modification Instruction | 1,078 | 45 | 34 |
+| ✅ | `sese.036.001.09` | Securities Financing Modification Instruction | 1,100 | 45 | 34 |
+| ✅ | `sese.036.001.10` **latest** | Securities Financing Modification Instruction | 1,126 | 49 | 35 |
+| ✅ | `sese.036.002.05` | Securities Financing Modification Instruction002 | 957 | 22 | 34 |
+| ✅ | `sese.036.002.06` | Securities Financing Modification Instruction002 | 957 | 22 | 34 |
+| ✅ | `sese.036.002.07` | Securities Financing Modification Instruction002 | 957 | 22 | 34 |
+| ✅ | `sese.036.002.08` **latest** | Securities Financing Modification Instruction002 | 1,091 | 45 | 34 |
+| ✅ | `sese.037.001.01` | Portfolio Transfer Notification | 1,463 | 82 | 60 |
+| ✅ | `sese.037.001.02` | Portfolio Transfer Notification | 1,415 | 90 | 63 |
+| ✅ | `sese.037.001.03` | Portfolio Transfer Notification | 1,368 | 88 | 59 |
+| ✅ | `sese.037.001.04` | Portfolio Transfer Notification | 1,321 | 21 | 46 |
+| ✅ | `sese.037.001.05` | Portfolio Transfer Notification | 1,328 | 21 | 47 |
+| ✅ | `sese.037.001.06` | Portfolio Transfer Notification | 1,371 | 22 | 52 |
+| ✅ | `sese.037.001.07` | Portfolio Transfer Notification | 1,489 | 45 | 52 |
+| ✅ | `sese.037.001.08` | Portfolio Transfer Notification | 1,495 | 45 | 52 |
+| ✅ | `sese.037.001.09` **latest** | Portfolio Transfer Notification | 1,525 | 49 | 53 |
+| ✅ | `sese.037.002.04` | Portfolio Transfer Notification002 | 1,286 | 21 | 46 |
+| ✅ | `sese.037.002.05` | Portfolio Transfer Notification002 | 1,293 | 21 | 47 |
+| ✅ | `sese.037.002.06` | Portfolio Transfer Notification002 | 1,336 | 22 | 52 |
+| ✅ | `sese.037.002.07` **latest** | Portfolio Transfer Notification002 | 1,476 | 45 | 52 |
+| ✅ | `sese.038.001.01` | Securities Settlement Transaction Modification Request | 8,665 | 479 | 368 |
+| ✅ | `sese.038.001.02` | Securities Settlement Transaction Modification Request | 8,836 | 485 | 371 |
+| ✅ | `sese.038.001.03` | Securities Settlement Transaction Modification Request | 8,842 | 488 | 369 |
+| ✅ | `sese.038.001.04` | Securities Settlement Transaction Modification Request | 8,608 | 114 | 274 |
+| ✅ | `sese.038.001.05` | Securities Settlement Transaction Modification Request | 8,608 | 114 | 274 |
+| ✅ | `sese.038.001.06` | Securities Settlement Transaction Modification Request | 8,653 | 114 | 274 |
+| ✅ | `sese.038.001.07` | Securities Settlement Transaction Modification Request | 8,656 | 114 | 274 |
+| ✅ | `sese.038.001.08` | Securities Settlement Transaction Modification Request | 8,656 | 114 | 274 |
+| ✅ | `sese.038.001.09` | Securities Settlement Transaction Modification Request | 9,450 | 275 | 274 |
+| ✅ | `sese.038.001.10` | Securities Settlement Transaction Modification Request | 9,666 | 275 | 274 |
+| ✅ | `sese.038.001.11` **latest** | Securities Settlement Transaction Modification Request | 9,783 | 291 | 278 |
+| ✅ | `sese.038.002.04` | Securities Settlement Transaction Modification Request002 | 8,379 | 114 | 274 |
+| ✅ | `sese.038.002.05` | Securities Settlement Transaction Modification Request002 | 8,379 | 114 | 274 |
+| ✅ | `sese.038.002.06` | Securities Settlement Transaction Modification Request002 | 8,424 | 114 | 274 |
+| ✅ | `sese.038.002.07` | Securities Settlement Transaction Modification Request002 | 8,427 | 114 | 274 |
+| ✅ | `sese.038.002.08` | Securities Settlement Transaction Modification Request002 | 8,427 | 114 | 274 |
+| ✅ | `sese.038.002.09` **latest** | Securities Settlement Transaction Modification Request002 | 9,381 | 275 | 274 |
 | ✅ | `sese.039.001.01` | Securities Settlement Transaction Modification Request Status Advice | 570 | 31 | 33 |
 | ✅ | `sese.039.001.02` | Securities Settlement Transaction Modification Request Status Advice | 570 | 31 | 33 |
 | ✅ | `sese.039.001.03` | Securities Settlement Transaction Modification Request Status Advice | 570 | 31 | 33 |
