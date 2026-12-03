@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the settlement parties (delivering/receiving).
 /// </remarks>
+[SpecificationRule("Party3PresenceRule", "If Party 3 is present, then Party 2 must be present.")]
 public partial class SettlementParties124Validator : AbstractValidator<ISettlementParties124>
 {
     /// <summary>Validates with the given validators of its members.</summary>

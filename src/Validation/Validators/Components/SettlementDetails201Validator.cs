@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of settlement of a transaction.
 /// </remarks>
+[UncheckedSpecificationRule("SettlementDetailsRule", "If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer.", "the conditions of use must be pre-agreed between account owner and account servicer: a bilateral agreement, not in the data")]
+[UncheckedSpecificationRule("CashClearingSystemRule", "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSDs and central banks.", "Governance of who may use the codes (only agents directly involved in the settlement process): not checkable on the message.")]
+[SpecificationRule("FXStandingInstructionPresenceRule", "If HoldIndicator is present and is value TRUE (Yes), then FXStandingInstruction must not be present. In ISO 15022, and therefore in ISO 20022, the FXStandingInstruction indicator can only be used when the transation is instructed in a released mode.")]
 public partial class SettlementDetails201Validator : AbstractValidator<ISettlementDetails201>
 {
     /// <summary>Validates with the given validators of its members.</summary>

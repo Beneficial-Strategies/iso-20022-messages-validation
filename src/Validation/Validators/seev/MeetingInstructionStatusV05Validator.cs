@@ -19,6 +19,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// Fourth, it is used as a reminder to request voting instructions. This is done by indicating NONREF in the Identification element of the InstructionIdentification component and by using the status code NotReceived in the ProcessingStatus.
 /// This message definition is intended for use with the Business Application Header.
 /// </remarks>
+[SpecificationRule("Status1Rule", "If InstructionType/InstructionIdentification is present, then InstructionTypeStatus/InstructionStatus must be present.")]
+[SpecificationRule("Status2Rule", "If InstructionType/InstructionCancellationIdentification is present, then InstructionTypeStatus/CancellationStatus must be present.")]
+[SpecificationRule("Reminder1Rule", "If InstructionType/InstructionIdentification/Identification is \"NONREF\", then InstructionTypeStatus/InstructionStatus/GlobalInstructionStatus/ProcessingStatus/Status must be NOIN.")]
 public partial class MeetingInstructionStatusV05Validator : AbstractValidator<IMeetingInstructionStatusV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>

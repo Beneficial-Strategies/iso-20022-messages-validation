@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information on the status of a trade.
 /// </remarks>
+[UncheckedSpecificationRule("NewSettlementDateRule", "The New Settlement Date element is only to be used when there has been an amendment to the Settlement Date. For example, when there has been a currency calendar amendment or a settlement deferral event.", "usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data")]
 public partial class TradeData8Validator : AbstractValidator<ITradeData8>
 {
     /// <summary>Validates with the given validators of its members.</summary>

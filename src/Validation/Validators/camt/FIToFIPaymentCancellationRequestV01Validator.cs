@@ -21,6 +21,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// The processing of a FIToFI Payment Cancellation Request message case may lead to a Debit Authorisation Request message sent to the creditor by its account servicing institution.
 /// The FIToFI Payment Cancellation Request message may be used to escalate a case after an unsuccessful request to modify the payment. In this scenario, the case identification remains the same as in the original FIToFI Payment Cancellation Request message and the element ReopenCaseIndication is set to 'Yes' or 'true'.
 /// </remarks>
+[SpecificationRule("MessageOrGroupCaseRule", "Case may be present at either Case, OriginalGroupInformationAndCancellation or TransactionInformation level.")]
+[SpecificationRule("MessageOrTransactionCaseRule", "Case may be present at either Case, OriginalGroupInformationAndCancellation or TransactionInformation level.")]
 public partial class FIToFIPaymentCancellationRequestV01Validator : AbstractValidator<IFIToFIPaymentCancellationRequestV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

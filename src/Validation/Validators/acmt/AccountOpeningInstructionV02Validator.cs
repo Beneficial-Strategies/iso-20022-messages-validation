@@ -14,6 +14,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.acmt;
 /// In some markets, for example, Australia, and for some products in the United Kingdom, a first order (also known as a deposit instruction) is placed at the same time as the account opening. To cater for this scenario, an order message can be linked (via references in the message) to the AccountOpeningInstruction message when needed.
 /// Execution of the AccountOpeningInstruction is confirmed via an AccountDetailsConfirmation message.
 /// </remarks>
+[SpecificationRule("InvestmentAccountIdentificationRule", "If InstructionDetails/OpeningType is SUPA, then InvestmentAccount/Identification must be present and must contain the identification of the main account to which the supplementary account is related.")]
 public partial class AccountOpeningInstructionV02Validator : AbstractValidator<IAccountOpeningInstructionV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -43,16 +44,16 @@ public partial class AccountOpeningInstructionV02Validator : AbstractValidator<I
         RuleFor(x => x.InvestmentAccount).SetValidator(investmentAccount26Validator!);
         RuleFor(x => x.AccountParties).NotNull().WithMessage("AccountOpeningInstructionV02.AccountParties is required (1..1)."); 
         RuleFor(x => x.AccountParties).SetValidator(accountParties5Validator!);
-        RuleFor(x => x.Intermediaries).Must(c => c is null || c.Count() <= 10).WithMessage("AccountOpeningInstructionV02.Intermediaries may have at most 10 items."); 
+        RuleFor(x => x.Intermediaries).MaximumItems(10).WithMessage("AccountOpeningInstructionV02.Intermediaries may have at most 10 items."); 
         RuleForEach(x => x.Intermediaries).SetValidator(intermediary12Validator!);
         RuleFor(x => x.Placement).SetValidator(referredAgent1Validator!);
         RuleFor(x => x.NewIssueAllocation).SetValidator(newIssueAllocation1Validator!);
-        RuleFor(x => x.SavingsInvestmentPlan).Must(c => c is null || c.Count() <= 50).WithMessage("AccountOpeningInstructionV02.SavingsInvestmentPlan may have at most 50 items."); 
+        RuleFor(x => x.SavingsInvestmentPlan).MaximumItems(50).WithMessage("AccountOpeningInstructionV02.SavingsInvestmentPlan may have at most 50 items."); 
         RuleForEach(x => x.SavingsInvestmentPlan).SetValidator(investmentPlan4Validator!);
-        RuleFor(x => x.WithdrawalInvestmentPlan).Must(c => c is null || c.Count() <= 10).WithMessage("AccountOpeningInstructionV02.WithdrawalInvestmentPlan may have at most 10 items."); 
+        RuleFor(x => x.WithdrawalInvestmentPlan).MaximumItems(10).WithMessage("AccountOpeningInstructionV02.WithdrawalInvestmentPlan may have at most 10 items."); 
         RuleForEach(x => x.WithdrawalInvestmentPlan).SetValidator(investmentPlan4Validator!);
         RuleFor(x => x.CashSettlement).SetValidator(investmentFundCashSettlementInformation3Validator!);
-        RuleFor(x => x.ServiceLevelAgreement).Must(c => c is null || c.Count() <= 30).WithMessage("AccountOpeningInstructionV02.ServiceLevelAgreement may have at most 30 items."); 
+        RuleFor(x => x.ServiceLevelAgreement).MaximumItems(30).WithMessage("AccountOpeningInstructionV02.ServiceLevelAgreement may have at most 30 items."); 
         RuleForEach(x => x.ServiceLevelAgreement).SetValidator(documentToSend1Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 

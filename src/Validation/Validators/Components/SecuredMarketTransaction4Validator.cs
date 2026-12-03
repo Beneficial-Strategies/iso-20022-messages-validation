@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the details of each individual secured market transaction.
 /// </remarks>
+[UncheckedSpecificationRule("TripartyAgentIdentificationRule", "TripartyAgentIdentification must be present, when the transaction is performed via tri-party agent.", "whether the transaction is performed via a tri-party agent is not an element of the type, so the condition cannot be checked on the message")]
+[SpecificationRule("DealRatePresenceRule", "When RateType is equal to Fixed (FIXE), then DealRate must be present.")]
 public partial class SecuredMarketTransaction4Validator : AbstractValidator<ISecuredMarketTransaction4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

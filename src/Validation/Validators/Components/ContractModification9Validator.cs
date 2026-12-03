@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to the action type.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class ContractModification9Validator : AbstractValidator<IContractModification9>
 {
     /// <summary>Validates the type.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to an identification, for example, party identification or account identification.
 /// </remarks>
+[UncheckedSpecificationRule("CoexistenceIssuerSchemeNameRule", "During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName. In this message subset, a restricted data type was implemented to comply with this coexistence rule.", "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message); the restricted data type is what implements it")]
 public partial class GenericIdentification25Validator : AbstractValidator<IGenericIdentification25>
 {
     /// <summary>Validates the type.</summary>

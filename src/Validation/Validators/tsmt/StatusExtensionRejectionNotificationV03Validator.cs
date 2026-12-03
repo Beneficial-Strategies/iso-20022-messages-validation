@@ -34,7 +34,7 @@ public partial class StatusExtensionRejectionNotificationV03Validator : Abstract
         RuleFor(x => x.EstablishedBaselineIdentification).SetValidator(documentIdentification3Validator!);
         RuleFor(x => x.NonExtendedStatus).NotNull().WithMessage("StatusExtensionRejectionNotificationV03.NonExtendedStatus is required (1..1)."); 
         RuleFor(x => x.NonExtendedStatus).SetValidator(transactionStatus4Validator!);
-        RuleFor(x => x.UserTransactionReference).Must(c => c is null || c.Count() <= 2).WithMessage("StatusExtensionRejectionNotificationV03.UserTransactionReference may have at most 2 items."); 
+        RuleFor(x => x.UserTransactionReference).MaximumItems(2).WithMessage("StatusExtensionRejectionNotificationV03.UserTransactionReference may have at most 2 items."); 
         RuleForEach(x => x.UserTransactionReference).SetValidator(documentIdentification5Validator!);
         RuleFor(x => x.RejectionReason).NotNull().WithMessage("StatusExtensionRejectionNotificationV03.RejectionReason is required (1..1)."); 
         RuleFor(x => x.RejectionReason).SetValidator(reason2Validator!);

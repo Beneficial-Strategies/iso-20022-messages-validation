@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of characteristics defining the type of tax.
 /// </remarks>
+[SpecificationRule("CertificateIdentificationAndOrTaxTypeRule", "If CertificateIdentification is not present, then TaxType is mandatory. If CertificateIdentification is present, then TaxType is optional.")]
 public partial class TaxDetailsValidator : AbstractValidator<ITaxDetails>
 {
     /// <summary>Validates with the given validators of its members.</summary>

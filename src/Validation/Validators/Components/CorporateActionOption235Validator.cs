@@ -9,6 +9,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action option.
 /// </remarks>
+[SpecificationRule("AdditionalTextRule", "If OptionType/Code is OTHR (Other), then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5).")]
+[SpecificationRule("RevocabilityPeriodRule", "If WithdrawalAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the withdrawal of instruction is allowed.")]
+[UncheckedSpecificationRule("OptionTypeUnknownProceedsUsageRule", "When used, the corporate action option type code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event.", "usage guidance: the code PRUN should be kept throughout the life cycle of the event; the other messages of the event are not in this message's data (a rule about other messages)")]
+[SpecificationRule("InstructCashAmountRule", "If OptionFeatures/Code QCAS (InstructCashAmount) is not present, then any message elements in the list (PriceDetails/MaximumCashToInstruct, PriceDetails/MinimumCashToInstruct, PriceDetails/MinimumMutipleCashToInstruct) must not be present. (MT564 NVR C20).")]
+[SpecificationRule("AcceptancePriorityLevelUGRule", "If OfferType/Code is equal to AcceptancePriority (ACPR), then AcceptancePriorityLevel must be present.")]
 public partial class CorporateActionOption235Validator : AbstractValidator<ICorporateActionOption235>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -49,7 +54,7 @@ public partial class CorporateActionOption235Validator : AbstractValidator<ICorp
         RuleFor(x => x.RateAndAmountDetails).SetValidator(corporateActionRate124Validator!);
         RuleFor(x => x.PriceDetails).SetValidator(corporateActionPrice87Validator!);
         RuleFor(x => x.SecuritiesQuantity).SetValidator(securitiesOption81Validator!);
-        RuleFor(x => x.TaxCategory).Must(c => c is null || c.Count() <= 99).WithMessage("CorporateActionOption235.TaxCategory may have at most 99 items."); 
+        RuleFor(x => x.TaxCategory).MaximumItems(99).WithMessage("CorporateActionOption235.TaxCategory may have at most 99 items."); 
         RuleForEach(x => x.TaxCategory).SetValidator(taxCategory1Validator!);
         RuleFor(x => x.ProrationBelowMinimumQuantity).SetValidator(prorationBelowMinimumQuantity2ChoiceValidator!);
         RuleForEach(x => x.SecuritiesMovementDetails).SetValidator(securitiesOption114Validator!);

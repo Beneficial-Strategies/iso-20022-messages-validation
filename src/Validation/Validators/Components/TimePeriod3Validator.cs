@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Particular time span specified between a start time and an end time. The time period cannot exceed 24 hours.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class TimePeriod3Validator : AbstractValidator<ITimePeriod3>
 {
     /// <summary>Validates the type.</summary>

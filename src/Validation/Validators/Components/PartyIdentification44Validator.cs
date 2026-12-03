@@ -15,7 +15,7 @@ public partial class PartyIdentification44Validator : AbstractValidator<IPartyId
     public PartyIdentification44Validator()
     {
         RuleFor(x => x.AnyBIC).NotDefaultValue().WithMessage("PartyIdentification44.AnyBIC is required (1..1)."); 
-        RuleFor(x => x.AlternativeIdentifier).Must(c => c is null || c.Count() <= 10).WithMessage("PartyIdentification44.AlternativeIdentifier may have at most 10 items."); 
+        RuleFor(x => x.AlternativeIdentifier).MaximumItems(10).WithMessage("PartyIdentification44.AlternativeIdentifier may have at most 10 items."); 
         AddHandWrittenRules();
     }
 

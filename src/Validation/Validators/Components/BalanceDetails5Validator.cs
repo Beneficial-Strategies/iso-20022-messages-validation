@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Balance related details for a portfolio.
 /// </remarks>
+[UncheckedSpecificationRule("BalanceTypeGuideline1", "Balance Type codes used are subject to market practice and/or bilateral service level agreements.", "Guideline: the use of the Balance Type codes is subject to market practice and bilateral service level agreements, which are not in the message data")]
 public partial class BalanceDetails5Validator : AbstractValidator<IBalanceDetails5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

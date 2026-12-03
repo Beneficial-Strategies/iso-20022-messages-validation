@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the cash option.
 /// </remarks>
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
+[UncheckedSpecificationRule("IssuerOfferorTaxabilityIndicatorUsageRule", "The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest.", "usage guidance: whether no tax rate is provided in the message and whether the event is 'such as dividend or interest' depend on the meaning of the event, which no element of this type states")]
 public partial class CashOption32Validator : AbstractValidator<ICashOption32>
 {
     /// <summary>Validates with the given validators of its members.</summary>

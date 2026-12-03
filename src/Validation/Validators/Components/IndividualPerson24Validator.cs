@@ -33,13 +33,13 @@ public partial class IndividualPerson24Validator : AbstractValidator<IIndividual
         When(x => x.CountryOfBirth is not null, () => RuleFor(x => x.CountryOfBirth!.Value).SetValidator(countryCodeValidator!));
         When(x => x.TaxationCountry is not null, () => RuleFor(x => x.TaxationCountry!.Value).SetValidator(countryCodeValidator!));
         RuleFor(x => x.CountryAndResidentialStatus).SetValidator(countryAndResidentialStatusType1Validator!);
-        RuleFor(x => x.ModifiedPostalAddress).Must(c => c is null || c.Count() <= 5).WithMessage("IndividualPerson24.ModifiedPostalAddress may have at most 5 items."); 
+        RuleFor(x => x.ModifiedPostalAddress).MaximumItems(5).WithMessage("IndividualPerson24.ModifiedPostalAddress may have at most 5 items."); 
         RuleForEach(x => x.ModifiedPostalAddress).SetValidator(modificationScope1Validator!);
-        RuleFor(x => x.ModifiedCitizenship).Must(c => c is null || c.Count() <= 3).WithMessage("IndividualPerson24.ModifiedCitizenship may have at most 3 items."); 
+        RuleFor(x => x.ModifiedCitizenship).MaximumItems(3).WithMessage("IndividualPerson24.ModifiedCitizenship may have at most 3 items."); 
         RuleForEach(x => x.ModifiedCitizenship).SetValidator(modificationScope3Validator!);
         RuleFor(x => x.PrimaryCommunicationAddress).SetValidator(communicationAddress3Validator!);
         RuleFor(x => x.SecondaryCommunicationAddress).SetValidator(communicationAddress3Validator!);
-        RuleFor(x => x.ModifiedOtherIdentification).Must(c => c is null || c.Count() <= 10).WithMessage("IndividualPerson24.ModifiedOtherIdentification may have at most 10 items."); 
+        RuleFor(x => x.ModifiedOtherIdentification).MaximumItems(10).WithMessage("IndividualPerson24.ModifiedOtherIdentification may have at most 10 items."); 
         RuleForEach(x => x.ModifiedOtherIdentification).SetValidator(modificationScope23Validator!);
         RuleFor(x => x.AdditionalRegulatoryInformation).SetValidator(regulatoryInformation1Validator!);
         RuleFor(x => x.PoliticallyExposedPersonType).SetValidator(politicalExposureType1ChoiceValidator!);

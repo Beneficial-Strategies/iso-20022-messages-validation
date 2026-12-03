@@ -9,6 +9,13 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the rates related to securities movement.
 /// </remarks>
+[SpecificationRule("GrossDividendRate2Rule", "If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C4 ).")]
+[UncheckedSpecificationRule("NetDividendRate1Rule", "If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 566 NVR C4 ).", "Checkable (the RateType codes of the occurrences of NettDividendRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work. The text also names NettDividendRate, which the type spells NetDividendRate.")]
+[SpecificationRule("TaxCreditRate1Rule", "If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C4 ).")]
+[SpecificationRule("TaxRelatedRateRule", "If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 566 NVR C4 ).")]
+[SpecificationRule("GrossDividendRate3Rule", "Only a single occurrence of GrossDividendRate/Amount may be present. (MT 566 NVR C3).")]
+[SpecificationRule("NetDividendRate2Rule", "Only a single occurrence of NetDividendRate/Amount may be present. (MT 566 NVR C3).")]
+[SpecificationRule("TaxCreditRate2Rule", "Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount may be present, both elements may not be present together. (MT 566 NVR C3).")]
 public partial class RateDetails15Validator : AbstractValidator<IRateDetails15>
 {
     /// <summary>Validates with the given validators of its members.</summary>

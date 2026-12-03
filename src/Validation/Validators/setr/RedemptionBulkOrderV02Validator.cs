@@ -16,6 +16,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// For a single redemption order, the RedemptionMultipleOrder message, not the RedemptionBulkOrder message, must be used.
 /// If there are redemption orders for different financial instruments but for the same account, then the RedemptionMultipleOrder must be used.
 /// </remarks>
+[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
 public partial class RedemptionBulkOrderV02Validator : AbstractValidator<IRedemptionBulkOrderV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -32,7 +33,7 @@ public partial class RedemptionBulkOrderV02Validator : AbstractValidator<IRedemp
         RuleForEach(x => x.PreviousReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.BulkOrderDetails).NotNull().WithMessage("RedemptionBulkOrderV02.BulkOrderDetails is required (1..1)."); 
         RuleFor(x => x.BulkOrderDetails).SetValidator(redemptionBulkOrder2Validator!);
-        RuleFor(x => x.IntermediaryDetails).Must(c => c is null || c.Count() <= 10).WithMessage("RedemptionBulkOrderV02.IntermediaryDetails may have at most 10 items."); 
+        RuleFor(x => x.IntermediaryDetails).MaximumItems(10).WithMessage("RedemptionBulkOrderV02.IntermediaryDetails may have at most 10 items."); 
         RuleForEach(x => x.IntermediaryDetails).SetValidator(intermediary4Validator!);
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation1Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);

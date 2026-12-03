@@ -13,6 +13,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// - provide a third party with a copy of a message for information (the sub-function of the message is "Copy")
 /// - re-send to a third party a copy of a message for information (the sub-function of the message is "Copy Duplicate").
 /// </remarks>
+[SpecificationRule("ActivityIndicatorYesRule", "If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then Cancellations must be present.")]
+[SpecificationRule("ActivityIndicatorNoRule", "If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then Cancellations must be absent.")]
 public partial class SecuritiesTransactionCancellationRequestReportV01Validator : AbstractValidator<ISecuritiesTransactionCancellationRequestReportV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

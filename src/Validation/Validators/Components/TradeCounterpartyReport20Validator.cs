@@ -27,10 +27,10 @@ public partial class TradeCounterpartyReport20Validator : AbstractValidator<ITra
         RuleFor(x => x.Broker).SetValidator(organisationIdentification15ChoiceValidator!);
         RuleFor(x => x.SubmittingAgent).SetValidator(organisationIdentification15ChoiceValidator!);
         RuleFor(x => x.ClearingMember).SetValidator(partyIdentification248ChoiceValidator!);
-        RuleFor(x => x.Beneficiary).Must(c => c is null || c.Count() <= 2).WithMessage("TradeCounterpartyReport20.Beneficiary may have at most 2 items."); 
+        RuleFor(x => x.Beneficiary).MaximumItems(2).WithMessage("TradeCounterpartyReport20.Beneficiary may have at most 2 items."); 
         RuleForEach(x => x.Beneficiary).SetValidator(partyIdentification248ChoiceValidator!);
         RuleFor(x => x.EntityResponsibleForReport).SetValidator(organisationIdentification15ChoiceValidator!);
-        RuleFor(x => x.ExecutionAgent).Must(c => c is null || c.Count() <= 2).WithMessage("TradeCounterpartyReport20.ExecutionAgent may have at most 2 items."); 
+        RuleFor(x => x.ExecutionAgent).MaximumItems(2).WithMessage("TradeCounterpartyReport20.ExecutionAgent may have at most 2 items."); 
         RuleForEach(x => x.ExecutionAgent).SetValidator(organisationIdentification15ChoiceValidator!);
         RuleForEach(x => x.RelationshipRecord).SetValidator(tradeCounterpartyRelationshipRecord1Validator!);
         AddHandWrittenRules();

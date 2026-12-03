@@ -19,6 +19,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - re-send to a third party a copy of a message being sent by the account owner for information
 /// using the relevant elements in the Business Application Header.
 /// </remarks>
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress3Rule", "Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.")]
 public partial class SecuritiesSettlementTransactionModificationRequestStatusAdviceV06Validator : AbstractValidator<ISecuritiesSettlementTransactionModificationRequestStatusAdviceV06>
 {
     /// <summary>Validates with the given validators of its members.</summary>

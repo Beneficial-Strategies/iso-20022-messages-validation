@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Indicates the reference amount from which contractual payments are determined and the schedule applicable to the payments.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class NotionalAmount6Validator : AbstractValidator<INotionalAmount6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

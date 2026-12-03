@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Cash movements out of a fund as a result of investment funds transactions, eg, redemptions or switch-out.
 /// </remarks>
+[SpecificationRule("AdditionalBalanceRule", "If AdditionalBalance is present, then at least one or more elements in the list (AdditionalBalance/TotalUnitsFromUnitOrders, AdditionalBalance/TotalUnitsFromCashOrders, AdditionalBalance/TotalCashFromUnitOrders, AdditionalBalance/TotalCashFromCashOrders) must be present.")]
 public partial class CashOutForecast6Validator : AbstractValidator<ICashOutForecast6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

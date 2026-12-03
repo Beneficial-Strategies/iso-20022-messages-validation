@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines the criteria which are used to search for an account and to report on the account. A name may be given to the new query.
 /// </remarks>
+[SpecificationRule("ReturnCriteriaAndOrSearchCriteriaRule", "If ReturnCriteria is not present, then at least one occurrence of SearchCriteria must be present. If ReturnCriteria is present, then any occurrence of SearchCriteria is optional.")]
 public partial class AccountCriteria8Validator : AbstractValidator<IAccountCriteria8>
 {
     /// <summary>Validates with the given validators of its members.</summary>

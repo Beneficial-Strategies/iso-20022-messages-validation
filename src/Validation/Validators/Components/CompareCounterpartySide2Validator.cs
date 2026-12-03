@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a counterparty side.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareCounterpartySide2Validator : AbstractValidator<ICompareCounterpartySide2>
 {
     /// <summary>Validates the type.</summary>

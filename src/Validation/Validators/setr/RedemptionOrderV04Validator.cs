@@ -14,6 +14,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// For a single redemption order, the RedemptionOrder message, not the RedemptionBulkOrder message, must be used.
 /// If there are redemption orders for the same financial instrument but for different accounts that are to be communicated in a single message, then the RedemptionBulkOrder message must be used.
 /// </remarks>
+[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
 public partial class RedemptionOrderV04Validator : AbstractValidator<IRedemptionOrderV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

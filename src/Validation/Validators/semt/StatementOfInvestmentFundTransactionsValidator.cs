@@ -21,6 +21,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// This message must not be used in place of confirmation messages.
 /// Since a SWIFT message as sent is restricted to the maximum input message length, several messages may be needed to accommodate all the information.
 /// </remarks>
+[SpecificationRule("TransactionOnAccountOrSubAccountDetailsRule", "If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either TransactionOnAccount or SubAccountDetails is mandatory. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnAccount and SubAccountDetails are not allowed.")]
 public partial class StatementOfInvestmentFundTransactionsValidator : AbstractValidator<IStatementOfInvestmentFundTransactions>
 {
     /// <summary>Validates with the given validators of its members.</summary>

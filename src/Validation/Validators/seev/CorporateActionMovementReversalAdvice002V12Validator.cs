@@ -15,6 +15,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// - provide a third party with a copy of a message for information (the sub-function of the message is Copy),
 /// - re-send to a third party a copy of a message for information (the sub-function of the message is Copy Duplicate), using the relevant elements in the business application header (BAH).
 /// </remarks>
+[UncheckedSpecificationRule("OptionNumberRule", "The CorporateActionConfirmationDetails/OptionNumber value provided must be the same as the one provided in the related CorporateActionOptionDetails/OptionNumber element of the CorporateActionNotification or CorporateActionMovementPreliminaryAdvice messages previously sent.", "compares the OptionNumber with the one in a CorporateActionNotification or CorporateActionMovementPreliminaryAdvice sent earlier: a rule about other messages, which are not in this one")]
+[UncheckedSpecificationRule("AdditionalInformationRule", "All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in AdditionalInformation/NarrativeVersion.", "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)")]
 public partial class CorporateActionMovementReversalAdvice002V12Validator : AbstractValidator<ICorporateActionMovementReversalAdvice002V12>
 {
     /// <summary>Validates with the given validators of its members.</summary>

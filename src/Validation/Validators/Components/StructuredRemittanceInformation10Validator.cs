@@ -28,7 +28,7 @@ public partial class StructuredRemittanceInformation10Validator : AbstractValida
         RuleFor(x => x.Invoicee).SetValidator(partyIdentification43Validator!);
         RuleFor(x => x.TaxRemittance).SetValidator(taxInformation4Validator!);
         RuleFor(x => x.GarnishmentRemittance).SetValidator(garnishment1Validator!);
-        RuleFor(x => x.AdditionalRemittanceInformation).Must(c => c is null || c.Count() <= 3).WithMessage("StructuredRemittanceInformation10.AdditionalRemittanceInformation may have at most 3 items."); 
+        RuleFor(x => x.AdditionalRemittanceInformation).MaximumItems(3).WithMessage("StructuredRemittanceInformation10.AdditionalRemittanceInformation may have at most 3 items."); 
         AddHandWrittenRules();
     }
 

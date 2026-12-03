@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Non-extension information.
 /// </remarks>
+[SpecificationRule("NotificationTypeSPECAddressRule", "If NotificationRecipienType is \"SPEC\" (SpecifiedAddress), then NotificationRecipientAddress must be present.")]
 public partial class NonExtension1Validator : AbstractValidator<INonExtension1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

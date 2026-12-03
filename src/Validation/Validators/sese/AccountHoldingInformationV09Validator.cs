@@ -12,6 +12,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// Usage
 /// The AccountHoldingInformation message is used to provide information on the individual assets held in a client's account. The assets may be part of a tax efficient product, a pension of general investment product.
 /// </remarks>
+[SpecificationRule("NomineeAccountServicerRule", "NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer.")]
+[SpecificationRule("Investor1Rule", "If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present.")]
+[SpecificationRule("Investor2Rule", "If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present.")]
+[SpecificationRule("Corporate2Rule", "If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present.")]
+[SpecificationRule("Corporate1Rule", "If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present.")]
 public partial class AccountHoldingInformationV09Validator : AbstractValidator<IAccountHoldingInformationV09>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for an active or historic currency and amount.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareActiveOrHistoricCurrencyAndAmount3Validator : AbstractValidator<ICompareActiveOrHistoricCurrencyAndAmount3>
 {
     /// <summary>Validates the type.</summary>

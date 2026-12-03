@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Report on the net position of a security, on a single securities account, for a certain date.
 /// </remarks>
+[SpecificationRule("BalanceForAccountOrSubAccountRule", "BalanceForAccount must be present or SubAccountDetails must be present, both may be present.")]
 public partial class Balance30Validator : AbstractValidator<IBalance30>
 {
     /// <summary>Validates with the given validators of its members.</summary>

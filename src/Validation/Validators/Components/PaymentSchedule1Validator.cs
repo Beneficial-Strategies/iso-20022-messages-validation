@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies an payment schedule, that is an amount that must be paid no sooner than the expected payment date and no later than the due date.
 /// </remarks>
+[SpecificationRule("PaymentScheduleItemRule", "At least on element must be present in PaymentSchedule.")]
 public partial class PaymentSchedule1Validator : AbstractValidator<IPaymentSchedule1>
 {
     /// <summary>Validates the type.</summary>

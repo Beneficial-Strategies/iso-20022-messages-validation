@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Party involved in the settlement chain.
 /// </remarks>
+[SpecificationRule("AccountIdentificationOrBlockChainAddress1Rule", "If AccountIdentification is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("AccountIdentificationOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, AccountIdentification must be absent.")]
 public partial class PartyIdentificationAndAccount200Validator : AbstractValidator<IPartyIdentificationAndAccount200>
 {
     /// <summary>Validates with the given validators of its members.</summary>

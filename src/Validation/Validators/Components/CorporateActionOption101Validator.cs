@@ -9,6 +9,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action option.
 /// </remarks>
+[SpecificationRule("AdditionalTextRule", "If OptionType/Code is OTHR, then AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5).")]
+[SpecificationRule("RevocabilityPeriodRule", "If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.")]
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
+[UncheckedSpecificationRule("OptionTypeUnknownProceedsUsageRule", "When used, the corporate action option code Unknown Proceeds should be maintained throughout the full lifecycle of the event.", "usage guidance ('should be maintained throughout the full lifecycle of the event'): a recommendation about what is sent in other messages of the event")]
 public partial class CorporateActionOption101Validator : AbstractValidator<ICorporateActionOption101>
 {
     /// <summary>Validates with the given validators of its members.</summary>

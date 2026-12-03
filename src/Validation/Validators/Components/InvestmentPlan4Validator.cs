@@ -22,7 +22,7 @@ public partial class InvestmentPlan4Validator : AbstractValidator<IInvestmentPla
         RuleFor(x => x.Amount).NotNull().WithMessage("InvestmentPlan4.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("InvestmentPlan4.Amount.Currency is required.")); 
         RuleFor(x => x.SecurityDetails).NotEmpty().WithMessage("InvestmentPlan4.SecurityDetails must have at least 1 item(s) (1..50)."); 
-        RuleFor(x => x.SecurityDetails).Must(c => c is null || c.Count() <= 50).WithMessage("InvestmentPlan4.SecurityDetails may have at most 50 items."); 
+        RuleFor(x => x.SecurityDetails).MaximumItems(50).WithMessage("InvestmentPlan4.SecurityDetails may have at most 50 items."); 
         RuleForEach(x => x.SecurityDetails).SetValidator(repartition1Validator!);
         RuleFor(x => x.CashSettlement).SetValidator(investmentFundCashSettlementInformation3Validator!);
         AddHandWrittenRules();

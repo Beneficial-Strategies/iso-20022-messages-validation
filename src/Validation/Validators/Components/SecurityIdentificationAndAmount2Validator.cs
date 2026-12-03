@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the current valuation of a security.
 /// </remarks>
+[SpecificationRule("DebtIssuerTypeRule", "If FinancialInstrumentType is equal to value 'BOND', then DebtIssuerType must be present.")]
 public partial class SecurityIdentificationAndAmount2Validator : AbstractValidator<ISecurityIdentificationAndAmount2>
 {
     /// <summary>Validates the type.</summary>

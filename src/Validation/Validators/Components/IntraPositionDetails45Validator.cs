@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the intra-position movement.
 /// </remarks>
+[SpecificationRule("BalanceFromToRule2", "BalanceFrom/Code must be different from the IntraPositionMovement/BalanceTo/Code.")]
 public partial class IntraPositionDetails45Validator : AbstractValidator<IIntraPositionDetails45>
 {
     /// <summary>Validates with the given validators of its members.</summary>

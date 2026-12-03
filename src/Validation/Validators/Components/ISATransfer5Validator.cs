@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Describes the type of product and the assets to be transferred.
 /// </remarks>
+[UncheckedSpecificationRule("ISARule", "If ProductTransfer\\Portfolio\\ISA or ProductTransfer\\Portfolio\\Portfolio is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If ProductTransfer\\Portfolio\\ISA or ProductTransfer\\Portfolio\\Portfolio is present then the message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed.", "the paths of the text (ProductTransfer\\Portfolio\\..., TransferorAccount\\Designation, the investors) do not exist in this type: the rule is of the message that contains it, a defect of the specification's text for this type, no meaning is guessed")]
+[UncheckedSpecificationRule("DesignationRule", "If ProductTransfer\\Portfolio\\ISA is present, then TransferorAccount\\Designation is not allowed. If ProductTransfer\\Portfolio\\Portfolio is present, then TransferorAccount\\Designation is allowed.", "the paths of the text (ProductTransfer\\Portfolio\\..., TransferorAccount\\Designation, the investors) do not exist in this type: the rule is of the message that contains it, a defect of the specification's text for this type, no meaning is guessed")]
 public partial class ISATransfer5Validator : AbstractValidator<IISATransfer5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

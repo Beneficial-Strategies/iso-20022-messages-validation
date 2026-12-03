@@ -30,6 +30,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// Take note of an exceptional rule that allows the use of Resolution Of Investigation in lieu of a Case Status Report. Case Status Report is a response-message to a Case Status Report Request. The latter which is sent when the assigner has reached its own time-out threshold to receive a response. However it may happen that when the Request arrives, the investigating agent has just obtained a resolution. In such a situation, it would be redundant to send a Case Status Report when then followed immediately by a Resolution Of Investigation. It is therefore quite acceptable for the investigating agent, the assignee, to skip the Case Status Report and send the Resolution Of Investigation message directly.
 /// The Resolution Of Investigation message should be the sole message to respond to a cancellation request. Details of the underlying transactions and the related statuses for which the cancellation request has been issued may be provided in the Cancellation Details component.
 /// </remarks>
+[SpecificationRule("PartialOrRejectedCancellationRule", "If Status/Confirmation is present and equal to PECR or RJCR then CancellationDetails must be present.")]
+[SpecificationRule("MessageOrGroupResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
+[SpecificationRule("MessageOrPaymentInformationResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
+[SpecificationRule("MessageOrInitiationTransactionResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
+[SpecificationRule("MessageOrInterbankTransactionResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
 public partial class ResolutionOfInvestigationV04Validator : AbstractValidator<IResolutionOfInvestigationV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

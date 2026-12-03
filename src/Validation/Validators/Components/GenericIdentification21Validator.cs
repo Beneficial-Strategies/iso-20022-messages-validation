@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification expressed as a proprietary type and narrative description.
 /// </remarks>
+[SpecificationRule("Coexistence35to30TextFieldRule", "During ISO 15022 – 20022 coexistence, Identification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’.")]
 public partial class GenericIdentification21Validator : AbstractValidator<IGenericIdentification21>
 {
     /// <summary>Validates with the given validators of its members.</summary>

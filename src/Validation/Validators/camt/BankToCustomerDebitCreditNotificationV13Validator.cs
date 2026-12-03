@@ -20,6 +20,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// It is possible that the receiver of the message is not the account owner, but a party entitled by the account owner to receive the account information (also known as recipient).
 /// It does not contain balance information.
 /// </remarks>
+[SpecificationRule("MessageOrNotificationPaginationRule", "MessagePagination may be present or NotificationPagination may be present, but not both.")]
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class BankToCustomerDebitCreditNotificationV13Validator : AbstractValidator<IBankToCustomerDebitCreditNotificationV13>
 {
     /// <summary>Validates with the given validators of its members.</summary>

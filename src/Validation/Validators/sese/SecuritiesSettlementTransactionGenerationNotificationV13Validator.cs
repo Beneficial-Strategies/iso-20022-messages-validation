@@ -19,6 +19,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - provide a third party with a copy of a message for information,
 /// - re-send to a third party a copy of a message for information using the relevant elements in the Business Application Header.
 /// </remarks>
+[SpecificationRule("SettlementAmountRule", "If the TransactionIdentificationDetails/Payment equal to \"Against Payment Settlement\" (APMT) then SettlementAmount must be present.")]
+[SpecificationRule("ReceivingDepositoryAndParty1Rule", "If the TransactionIdentificationDetails/SecuritiesMovementType is equal to \"Delivery\" (DELI) then ReceivingSettlementParties/Depository and ReceivingSettlementParties/Party1 must be present.")]
+[SpecificationRule("AdditionalPhysicalOrRegistrationDetailsRule", "If AdditionalPhysicalOrRegistrationDetails is present then the transaction must be free of payment.")]
+[SpecificationRule("DeliveringDepositoryAndParty1Rule", "If the TransactionIdentificationDetails/SecuritiesMovementType is equal to \"Receive\" (RECE) then DeliveringSettlementParties/Depository and DeliveringSettlementParties/Party1 must be present.")]
+[SpecificationRule("CurrencyToSellRule", "If CurrencyToSell is present, then the transaction must be a receive.")]
+[SpecificationRule("CurrencyToBuyRule", "If CurrencyToBuy is present, then the transaction must be a delivery.")]
 public partial class SecuritiesSettlementTransactionGenerationNotificationV13Validator : AbstractValidator<ISecuritiesSettlementTransactionGenerationNotificationV13>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -61,7 +67,7 @@ public partial class SecuritiesSettlementTransactionGenerationNotificationV13Val
         RuleFor(x => x.CashParties).SetValidator(cashParties41Validator!);
         RuleFor(x => x.SettlementAmount).SetValidator(amountAndDirection94Validator!);
         RuleFor(x => x.OtherAmounts).SetValidator(otherAmounts45Validator!);
-        RuleFor(x => x.DigitalPaymentSettlement).Must(c => c is null || c.Count() <= 2).WithMessage("SecuritiesSettlementTransactionGenerationNotificationV13.DigitalPaymentSettlement may have at most 2 items."); 
+        RuleFor(x => x.DigitalPaymentSettlement).MaximumItems(2).WithMessage("SecuritiesSettlementTransactionGenerationNotificationV13.DigitalPaymentSettlement may have at most 2 items."); 
         RuleForEach(x => x.DigitalPaymentSettlement).SetValidator(digitalPaymentSettlement1Validator!);
         RuleFor(x => x.OtherBusinessParties).SetValidator(otherParties43Validator!);
         RuleFor(x => x.AdditionalPhysicalOrRegistrationDetails).SetValidator(registrationParameters6Validator!);

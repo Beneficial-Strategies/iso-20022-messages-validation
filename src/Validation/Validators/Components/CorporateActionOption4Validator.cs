@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action option.
 /// </remarks>
+[UncheckedSpecificationRule("OptionTypeRule", "If for an exercise of warrants or an exercise of rights, the proceeds are known, the more precise OptionType/Code values like CASH, SECU, CASE or NOAC must be used. If the proceeds are at issuer choice, ie, the proceeds are not known upfront, then OptionType/Code EXER must be used.", "depends on whether the proceeds of the exercise are known or at the issuer's choice, which is not in the message data")]
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class CorporateActionOption4Validator : AbstractValidator<ICorporateActionOption4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

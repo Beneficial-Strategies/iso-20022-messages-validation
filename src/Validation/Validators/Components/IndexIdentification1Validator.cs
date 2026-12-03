@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the elements for the identification of an index. ISIN is the preferred format.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class IndexIdentification1Validator : AbstractValidator<IIndexIdentification1>
 {
     /// <summary>Validates the type.</summary>

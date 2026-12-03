@@ -21,6 +21,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - re-send to a third party a copy of a message being sent by the account owner for information
 /// using the relevant elements in the Business Application Header.
 /// </remarks>
+[UncheckedSpecificationRule("PhysicalInstructionDetailsUsageRule", "PhysicalInstructionDetails can only be used with free of payment instructions.", "names PhysicalInstructionDetails and the free of payment instruction, neither of which is a member of this type (it holds only ModifiedTransactionDetails and UpdateType): the rule is of the transaction details nested in the update, and the specification's text does not say where; no reading is guessed")]
+[UncheckedSpecificationRule("SecuritiesFinancingSettlementUsageRule", "In the framework of Securities Financing (repo, reverse repo, sec lending, sec borrowing), the SettlementInstruction can only be used for the plain vanilla settlement of the opening leg and closing leg.", "usage guidance on which instructions the SettlementInstruction may be used for (the opening and closing legs of securities financing): the nature of the transaction is a meaning, not in the message data")]
+[UncheckedSpecificationRule("LinkagesUsageRule", "The linkages can only be used when modifying the Paired or Turned Quantity. For the changes of linking and unlinking messages this must be done with the SecuritiesSettlementConditionsModificationRequest.", "Usage rule about which message to use for which purpose (modifying quantities versus linking and unlinking): a rule about other messages and about intent, not checkable.")]
 public partial class SecuritiesSettlementTransactionModificationRequest002V04Validator : AbstractValidator<ISecuritiesSettlementTransactionModificationRequest002V04>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -32,7 +35,7 @@ public partial class SecuritiesSettlementTransactionModificationRequest002V04Val
         RuleFor(x => x.ModifiedTransactionDetails).NotNull().WithMessage("SecuritiesSettlementTransactionModificationRequest002V04.ModifiedTransactionDetails is required (1..1)."); 
         RuleFor(x => x.ModifiedTransactionDetails).SetValidator(transactionDetails85Validator!);
         RuleFor(x => x.UpdateType).NotEmpty().WithMessage("SecuritiesSettlementTransactionModificationRequest002V04.UpdateType must have at least 1 item(s) (1..3)."); 
-        RuleFor(x => x.UpdateType).Must(c => c is null || c.Count() <= 3).WithMessage("SecuritiesSettlementTransactionModificationRequest002V04.UpdateType may have at most 3 items."); 
+        RuleFor(x => x.UpdateType).MaximumItems(3).WithMessage("SecuritiesSettlementTransactionModificationRequest002V04.UpdateType may have at most 3 items."); 
         RuleForEach(x => x.UpdateType).SetValidator(updateType22ChoiceValidator!);
 
         // PhysicalInstructionDetailsUsageRule: a known issue (docs/KnownRuleChallenges.md), not checked: names PhysicalInstructionDetails and the free of payment instruction, neither of which is a member of this type (it holds only ModifiedTransactionDetails and UpdateType): the rule is of the transaction details nested in the update, and the specification's text does not say where; no reading is guessed

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the data for the pending intra-balance movements.
 /// </remarks>
+[SpecificationRule("StatusAndReasonRule", "StatusAndReason must be present or Movement(*)/StatusAndReason must be present, but not both.")]
 public partial class IntraBalancePending5Validator : AbstractValidator<IIntraBalancePending5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

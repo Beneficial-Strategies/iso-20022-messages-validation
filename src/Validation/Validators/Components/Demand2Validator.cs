@@ -18,7 +18,7 @@ public partial class Demand2Validator : AbstractValidator<IDemand2>
         RuleFor(x => x.SubmissionDateTime).NotDefaultValue().WithMessage("Demand2.SubmissionDateTime is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("Demand2.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("Demand2.Amount.Currency is required.")); 
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("Demand2.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("Demand2.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

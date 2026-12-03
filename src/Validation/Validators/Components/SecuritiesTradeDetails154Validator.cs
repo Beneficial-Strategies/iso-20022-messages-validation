@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the securities trade.
 /// </remarks>
+[UncheckedSpecificationRule("TradeDateRule", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, for example, of the stock exchange, or of the selling broker for OTC.", "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it")]
+[SpecificationRule("SettlementAmountRule", "If the instruction is against payment, then SettlementAmount must be present.")]
+[SpecificationRule("ReceivingParty1Rule", "If the instruction is a delivery, then ReceivingParty 1 must be present.")]
+[SpecificationRule("DeliveringParty1Rule", "If the instruction is a receive, then DeliveringParty1 must be present.")]
 public partial class SecuritiesTradeDetails154Validator : AbstractValidator<ISecuritiesTradeDetails154>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -44,7 +48,7 @@ public partial class SecuritiesTradeDetails154Validator : AbstractValidator<ISec
         RuleFor(x => x.ReceivingSettlementParties).SetValidator(settlementParties128Validator!);
         RuleFor(x => x.SettlementAmount).SetValidator(amountAndDirection52Validator!);
         RuleFor(x => x.OtherAmounts).SetValidator(otherAmounts29Validator!);
-        RuleFor(x => x.DigitalPaymentSettlement).Must(c => c is null || c.Count() <= 2).WithMessage("SecuritiesTradeDetails154.DigitalPaymentSettlement may have at most 2 items."); 
+        RuleFor(x => x.DigitalPaymentSettlement).MaximumItems(2).WithMessage("SecuritiesTradeDetails154.DigitalPaymentSettlement may have at most 2 items."); 
         RuleForEach(x => x.DigitalPaymentSettlement).SetValidator(digitalPaymentSettlement1Validator!);
         RuleFor(x => x.OtherBusinessParties).SetValidator(otherParties39Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);

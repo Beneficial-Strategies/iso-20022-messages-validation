@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Statistical data related to the price change of a security.
 /// </remarks>
+[SpecificationRule("CurrencyPriceChangeRule", "Currency in PriceChange/Amount must be the same as Currency.")]
+[SpecificationRule("CurrencyPredefinedPeriodsRule", "Currency in ByPredefinedTimePeriods/HighestPriceValue12Months/Amount, ByPredefinedTimePeriods/LowestPriceValue12Months/Amount, ByPredefinedTimePeriods/OneYearPriceChange/Amount, ByPredefinedTimePeriods/ThreeYearPriceChange/Amount and ByPredefinedTimePeriods/FiveYearPriceChange/Amount must be the same as Currency.")]
+[SpecificationRule("CurrencyUserDefinedPeriodsRule", "Currency in ByUserDefinedTimePeriod/HighestPriceValue/Amount, ByUserDefinedTimePeriod/LowestPriceValue/Amount and ByUserDefinedTimePeriod/PriceChange/Amount must be the same as Currency.")]
 public partial class ValuationStatistics2Validator : AbstractValidator<IValuationStatistics2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

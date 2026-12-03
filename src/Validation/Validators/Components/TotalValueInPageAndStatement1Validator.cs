@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Totals for the value of the holdings reported in the statement or page.
 /// </remarks>
+[UncheckedSpecificationRule("TotalEligibleCollateralValueRule", "Total eligible collateral value is only to be used in (I)CSD-participant communication or if bilaterally agreed between the sender and receiver.", "usage guidance: whether the communication is (I)CSD-participant, or bilaterally agreed, is not in the message data")]
 public partial class TotalValueInPageAndStatement1Validator : AbstractValidator<ITotalValueInPageAndStatement1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

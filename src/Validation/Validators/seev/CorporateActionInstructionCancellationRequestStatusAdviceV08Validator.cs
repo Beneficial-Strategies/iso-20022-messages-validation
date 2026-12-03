@@ -16,6 +16,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// - re-send to a third party a copy of a message for information (the sub-function of the message is Copy Duplicate),
 /// using the relevant elements in the business application header (BAH).
 /// </remarks>
+[SpecificationRule("AdditionalInformationRule", "All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed.")]
 public partial class CorporateActionInstructionCancellationRequestStatusAdviceV08Validator : AbstractValidator<ICorporateActionInstructionCancellationRequestStatusAdviceV08>
 {
     /// <summary>Validates with the given validators of its members.</summary>

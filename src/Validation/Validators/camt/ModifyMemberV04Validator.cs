@@ -20,6 +20,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// Based on the criteria received within the Modify Member message, the transaction administrator will execute or reject the requested modifications.
 /// In principle, the transaction administrator may send a Receipt message as a reply to the ModifyMember request. To verify the outcome of the request, the member may submit a GetMember message with the appropriate search criteria.
 /// </remarks>
+[SpecificationRule("MandatoryValueRule", "The NewMemberValueSet consists of a MemberReturnAddress, a CommunicationAddress or a ContactReference. At a minimum, one of these elements must be present.")]
 public partial class ModifyMemberV04Validator : AbstractValidator<IModifyMemberV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

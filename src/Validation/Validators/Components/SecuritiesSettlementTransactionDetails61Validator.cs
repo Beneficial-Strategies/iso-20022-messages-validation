@@ -44,7 +44,7 @@ public partial class SecuritiesSettlementTransactionDetails61Validator : Abstrac
         RuleFor(x => x.CashParties).SetValidator(cashParties41Validator!);
         RuleFor(x => x.SettlementAmount).SetValidator(amountAndDirection95Validator!);
         RuleFor(x => x.OtherAmounts).SetValidator(otherAmounts39Validator!);
-        RuleFor(x => x.DigitalPaymentSettlement).Must(c => c is null || c.Count() <= 2).WithMessage("SecuritiesSettlementTransactionDetails61.DigitalPaymentSettlement may have at most 2 items."); 
+        RuleFor(x => x.DigitalPaymentSettlement).MaximumItems(2).WithMessage("SecuritiesSettlementTransactionDetails61.DigitalPaymentSettlement may have at most 2 items."); 
         RuleForEach(x => x.DigitalPaymentSettlement).SetValidator(digitalPaymentSettlement1Validator!);
         RuleFor(x => x.OtherBusinessParties).SetValidator(otherParties43Validator!);
         RuleFor(x => x.AdditionalPhysicalOrRegistrationDetails).SetValidator(registrationParameters6Validator!);

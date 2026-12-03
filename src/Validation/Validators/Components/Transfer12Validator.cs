@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters applied to the settlement of a security transfer.
 /// </remarks>
+[UncheckedSpecificationRule("TotalUnitsNumberRule", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber else PortfolioTransferOutRate must be present.", "names TotalUnitsNumber and PortfolioTransferOutRate, neither of which is a member of this type (it has Quantity and UnitsDetails), and UnitsDetails/UnitsNumber is not an element of it either: no reading is guessed, a mistake in the specification's text for this type")]
 public partial class Transfer12Validator : AbstractValidator<ITransfer12>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -18,7 +19,7 @@ public partial class Transfer12Validator : AbstractValidator<ITransfer12>
         IValidator<IUnit3> unit3Validator
     )
     {
-        RuleFor(x => x.HoldingsPlanType).Must(c => c is null || c.Count() <= 3).WithMessage("Transfer12.HoldingsPlanType may have at most 3 items."); 
+        RuleFor(x => x.HoldingsPlanType).MaximumItems(3).WithMessage("Transfer12.HoldingsPlanType may have at most 3 items."); 
         RuleFor(x => x.FinancialInstrumentDetails).NotNull().WithMessage("Transfer12.FinancialInstrumentDetails is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentDetails).SetValidator(financialInstrument13Validator!);
         RuleFor(x => x.Quantity).NotNull().WithMessage("Transfer12.Quantity is required (1..1)."); 

@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the frequency of the trade query execution.
 /// </remarks>
+[SpecificationRule("Frequency1Rule", "If FrequencyType is Adhoc (ADHO), then DeliveryDay must be present.")]
+[SpecificationRule("Frequency2Rule", "If FrequencyType is Weekly (WEEK), then DeliveryDay must be present and may occur only once.")]
+[SpecificationRule("Frequency3Rule", "If FrequencyType is Monthly (MNTH), then DayOfMonth must be present and may occur only once.")]
 public partial class TradeQueryExecutionFrequency3Validator : AbstractValidator<ITradeQueryExecutionFrequency3>
 {
     /// <summary>Validates the type.</summary>

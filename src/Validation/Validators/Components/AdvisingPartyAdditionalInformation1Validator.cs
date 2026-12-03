@@ -14,7 +14,7 @@ public partial class AdvisingPartyAdditionalInformation1Validator : AbstractVali
     /// <summary>Validates the type.</summary>
     public AdvisingPartyAdditionalInformation1Validator()
     {
-        RuleFor(x => x.BankToBeneficiaryInformation).Must(c => c is null || c.Count() <= 5).WithMessage("AdvisingPartyAdditionalInformation1.BankToBeneficiaryInformation may have at most 5 items."); 
+        RuleFor(x => x.BankToBeneficiaryInformation).MaximumItems(5).WithMessage("AdvisingPartyAdditionalInformation1.BankToBeneficiaryInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

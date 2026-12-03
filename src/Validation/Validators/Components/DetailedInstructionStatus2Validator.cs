@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Status applying to individual instructions of a MeetingInstruction.
 /// </remarks>
+[SpecificationRule("SubAccount1Rule", "If SubAccountIdentification is present, then AccountIdentification is mandatory.")]
 public partial class DetailedInstructionStatus2Validator : AbstractValidator<IDetailedInstructionStatus2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -19,11 +20,11 @@ public partial class DetailedInstructionStatus2Validator : AbstractValidator<IDe
     {
         RuleFor(x => x.InstructionIdentification).NotDefaultValue().WithMessage("DetailedInstructionStatus2.InstructionIdentification is required (1..1)."); 
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification9ChoiceValidator!);
-        RuleFor(x => x.RightsHolder).Must(c => c is null || c.Count() <= 10).WithMessage("DetailedInstructionStatus2.RightsHolder may have at most 10 items."); 
+        RuleFor(x => x.RightsHolder).MaximumItems(10).WithMessage("DetailedInstructionStatus2.RightsHolder may have at most 10 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification9ChoiceValidator!);
         RuleFor(x => x.StandingInstruction).NotDefaultValue().WithMessage("DetailedInstructionStatus2.StandingInstruction is required (1..1)."); 
         RuleFor(x => x.VotePerResolution).NotEmpty().WithMessage("DetailedInstructionStatus2.VotePerResolution must have at least 1 item(s) (1..200)."); 
-        RuleFor(x => x.VotePerResolution).Must(c => c is null || c.Count() <= 200).WithMessage("DetailedInstructionStatus2.VotePerResolution may have at most 200 items."); 
+        RuleFor(x => x.VotePerResolution).MaximumItems(200).WithMessage("DetailedInstructionStatus2.VotePerResolution may have at most 200 items."); 
         RuleForEach(x => x.VotePerResolution).SetValidator(vote4Validator!);
 
         // ── SubAccount1Rule ── if SubAccountIdentification is present: AccountIdentification is present

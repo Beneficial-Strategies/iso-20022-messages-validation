@@ -9,6 +9,22 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details specific to the individual transaction(s) included in the message.
 /// </remarks>
+[SpecificationRule("InstructedAmountAndExchangeRate1Rule", "If InstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present.")]
+[SpecificationRule("InstructedAmountAndExchangeRate2Rule", "If InstructedAmount is present and the currency is the same as the currency in InterbankSettlementAmount, then ExchangeRate is not allowed.")]
+[SpecificationRule("ChargesInformationAndInstructedAmountRule", "If ChargesInformation is present, then InstructedAmount must be present.")]
+[SpecificationRule("ChargeBearerAndChargesInformationRule", "If ChargeBearer contains DEBT, then ChargesInformation may be present to communicate charges that have been added for (the) InstructedAgent(s). If ChargeBearer contains CRED, then at least one occurrence of ChargesInformation must be present to communicate charges that have been deducted from the InstructedAmount by (the) InstructingAgent(s). If ChargeBearer contains SHAR or SLEV, then ChargesInformation is optional.")]
+[SpecificationRule("InstructionForCreditorAgentRule", "If InstructionForCreditorAgent/Code contains CHQB (PayCreditorByCheque), then CreditorAccount is not allowed.")]
+[SpecificationRule("IntermediaryAgent2Rule", "If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.")]
+[SpecificationRule("IntermediaryAgent3Rule", "If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present.")]
+[SpecificationRule("IntermediaryAgent1AccountRule", "If IntermediaryAgent1Account is present, then IntermediaryAgent1 must be present.")]
+[SpecificationRule("IntermediaryAgent2AccountRule", "If IntermediaryAgent2Account is present, then IntermediaryAgent2 must be present.")]
+[SpecificationRule("IntermediaryAgent3AccountRule", "If IntermediaryAgent3Account is present, then IntermediaryAgent3 must be present.")]
+[SpecificationRule("InstructedAmountAndExchangeRate3Rule", "If InstructedAmount is not present, then ExchangeRate is not allowed.")]
+[SpecificationRule("PreviousInstructingAgent2AccountRule", "If PreviousInstructingAgent2Account is present, then PreviousInstructingAgent2 must be present.")]
+[SpecificationRule("PreviousInstructingAgent3AccountRule", "If PreviousInstructingAgent3Account is present, then PreviousInstructingAgent3 must be present.")]
+[SpecificationRule("PreviousInstructingAgent2Rule", "If PreviousInstructingAgent2 is present, then PreviousInstructingAgent1 must be present.")]
+[SpecificationRule("PreviousInstructingAgent3Rule", "If PreviousInstructingAgent3 is present, then PreviousInstructingAgent2 must be present.")]
+[SpecificationRule("PreviousInstructingAgent1AccountRule", "If PreviousInstructingAgent1Account is present, then PreviousInstructingAgent1 must be present.")]
 public partial class CreditTransferTransaction50Validator : AbstractValidator<ICreditTransferTransaction50>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -74,10 +90,10 @@ public partial class CreditTransferTransaction50Validator : AbstractValidator<IC
         RuleForEach(x => x.InstructionForCreditorAgent).SetValidator(instructionForCreditorAgent3Validator!);
         RuleForEach(x => x.InstructionForNextAgent).SetValidator(instructionForNextAgent1Validator!);
         RuleFor(x => x.Purpose).SetValidator(purpose2ChoiceValidator!);
-        RuleFor(x => x.RegulatoryReporting).Must(c => c is null || c.Count() <= 10).WithMessage("CreditTransferTransaction50.RegulatoryReporting may have at most 10 items."); 
+        RuleFor(x => x.RegulatoryReporting).MaximumItems(10).WithMessage("CreditTransferTransaction50.RegulatoryReporting may have at most 10 items."); 
         RuleForEach(x => x.RegulatoryReporting).SetValidator(regulatoryReporting3Validator!);
         RuleFor(x => x.Tax).SetValidator(taxInformation10Validator!);
-        RuleFor(x => x.RelatedRemittanceInformation).Must(c => c is null || c.Count() <= 10).WithMessage("CreditTransferTransaction50.RelatedRemittanceInformation may have at most 10 items."); 
+        RuleFor(x => x.RelatedRemittanceInformation).MaximumItems(10).WithMessage("CreditTransferTransaction50.RelatedRemittanceInformation may have at most 10 items."); 
         RuleForEach(x => x.RelatedRemittanceInformation).SetValidator(remittanceLocation7Validator!);
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation21Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);

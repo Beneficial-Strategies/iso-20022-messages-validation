@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Value given to a positive or negative price change.
 /// </remarks>
+[SpecificationRule("AmountAndOrRateRule", "If Amount is not present, then Rate is mandatory. If Amount is present, then Rate is optional.")]
+[SpecificationRule("AmountSignRule", "If Amount is present, then AmountSign is optional. If Amount is not present, then AmountSign is not allowed.")]
 public partial class PriceValueChange1Validator : AbstractValidator<IPriceValueChange1>
 {
     /// <summary>Validates the type.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the details of the collateral used in the transaction.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "Following Must be True /NetExposureCollateralisationIndicator Must be present Or /ComponentType Must be present Or /CashCollateralCurrency Must be present Or /PriceCurrency Must be present Or /Quality Must be present Or /Maturity Must be present Or /IssuerJurisdiction Must be present Or /Type Must be present Or /TradeRepository Must be present Or /ReconciliationFlag Must be present Or /ReinvestedCash Must be present")]
 public partial class CollateralData33Validator : AbstractValidator<ICollateralData33>
 {
     /// <summary>Validates with the given validators of its members.</summary>

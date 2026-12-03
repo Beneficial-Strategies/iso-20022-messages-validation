@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the central counterparty and clearing informations.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class ClearingPartyAndTime14Validator : AbstractValidator<IClearingPartyAndTime14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

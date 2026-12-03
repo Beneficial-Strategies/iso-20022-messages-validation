@@ -19,7 +19,7 @@ public partial class Location1Validator : AbstractValidator<ILocation1>
     {
         When(x => x.Country is not null, () => RuleFor(x => x.Country!.Value).SetValidator(countryCodeValidator!));
         RuleFor(x => x.CountrySubDivision).SetValidator(countrySubdivision1ChoiceValidator!);
-        RuleFor(x => x.Text).Must(c => c is null || c.Count() <= 5).WithMessage("Location1.Text may have at most 5 items."); 
+        RuleFor(x => x.Text).MaximumItems(5).WithMessage("Location1.Text may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

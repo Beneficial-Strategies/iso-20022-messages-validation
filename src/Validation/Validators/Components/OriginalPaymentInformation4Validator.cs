@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to provide reference and status information on the original transactions, included in the original instruction, to which the cancellation request message applies.
 /// </remarks>
+[SpecificationRule("PaymentInformationCancellationTrueAndTransactionInformationRule", "If PaymentInformationCancellation is true, then TransactionInformation is not allowed.")]
+[SpecificationRule("PaymentInformationCancellationFalseAndTransactionInformationRule", "If PaymentInformationCancellation is false, then TransactionInformation must be present.")]
+[SpecificationRule("PaymentInformationOrTransactionCaseRule", "Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.")]
 public partial class OriginalPaymentInformation4Validator : AbstractValidator<IOriginalPaymentInformation4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reason for a cancelled status.
 /// </remarks>
+[SpecificationRule("AdditionaInformationRule", "The AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.")]
+[SpecificationRule("CancelledElementRule", "Either Reason or AdditionalInformation must be present. Both may be present.")]
 public partial class CancelledStatusReason16Validator : AbstractValidator<ICancelledStatusReason16>
 {
     /// <summary>Validates with the given validators of its members.</summary>

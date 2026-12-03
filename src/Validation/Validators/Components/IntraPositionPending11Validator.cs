@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the transactions in the report.
 /// </remarks>
+[SpecificationRule("StatusAndReasonRule", "StatusAndReason must be present or Movement(*)/StatusAndReason must be present, but not both.")]
 public partial class IntraPositionPending11Validator : AbstractValidator<IIntraPositionPending11>
 {
     /// <summary>Validates with the given validators of its members.</summary>

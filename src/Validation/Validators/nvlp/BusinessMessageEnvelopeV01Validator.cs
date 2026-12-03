@@ -7,6 +7,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.nvlp;
 /// <remarks>
 /// ISO ID: _C7O-UQJ9Ee2MF-ort1OTzA.
 /// </remarks>
+[UncheckedSpecificationRule("SupplementaryDataAndDocumentRule", "The SupplementaryData can only be used to extend its parent elements and not other elements. Usage: /SupplementaryData may only extends the envelope and /Reference/SupplementaryData may only extend the reference, but cannot extend the Header nor the Document payload.", "Governance and usage guidance about what a SupplementaryData block may extend; it is not a constraint on the data of the message.")]
 public partial class BusinessMessageEnvelopeV01Validator : AbstractValidator<IBusinessMessageEnvelopeV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

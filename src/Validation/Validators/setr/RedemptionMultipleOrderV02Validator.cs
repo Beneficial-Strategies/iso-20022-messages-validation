@@ -14,6 +14,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// The RedemptionMultipleOrder message is used for multiple orders. It may also be used for single orders, ie, a message containing one order for one financial instrument and related to one investment account. For a single redemption order, the RedemptionMultipleOrder message, not the RedemptionBulkOrder message, must be used.
 /// If there are redemption orders for the same financial instrument but for different accounts, then the RedemptionBulkOrder must be used.
 /// </remarks>
+[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleOrderDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
 public partial class RedemptionMultipleOrderV02Validator : AbstractValidator<IRedemptionMultipleOrderV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -30,7 +31,7 @@ public partial class RedemptionMultipleOrderV02Validator : AbstractValidator<IRe
         RuleForEach(x => x.PreviousReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.MultipleOrderDetails).NotNull().WithMessage("RedemptionMultipleOrderV02.MultipleOrderDetails is required (1..1)."); 
         RuleFor(x => x.MultipleOrderDetails).SetValidator(redemptionMultipleOrder2Validator!);
-        RuleFor(x => x.IntermediaryDetails).Must(c => c is null || c.Count() <= 10).WithMessage("RedemptionMultipleOrderV02.IntermediaryDetails may have at most 10 items."); 
+        RuleFor(x => x.IntermediaryDetails).MaximumItems(10).WithMessage("RedemptionMultipleOrderV02.IntermediaryDetails may have at most 10 items."); 
         RuleForEach(x => x.IntermediaryDetails).SetValidator(intermediary4Validator!);
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation1Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);

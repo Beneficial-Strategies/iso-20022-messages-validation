@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the entity to which the financial instruments are pledged.
 /// </remarks>
+[SpecificationRule("PledgeeTypeAndIdentificationOrLEIRule", "PledgeeTypeAndIdentification must be present or LEI must be present.")]
 public partial class Pledgee4Validator : AbstractValidator<IPledgee4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

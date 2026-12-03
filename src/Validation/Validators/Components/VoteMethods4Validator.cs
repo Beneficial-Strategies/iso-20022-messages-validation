@@ -17,11 +17,11 @@ public partial class VoteMethods4Validator : AbstractValidator<IVoteMethods4>
         IValidator<ICommunicationAddress12> communicationAddress12Validator
     )
     {
-        RuleFor(x => x.VoteThroughNetwork).Must(c => c is null || c.Count() <= 5).WithMessage("VoteMethods4.VoteThroughNetwork may have at most 5 items."); 
+        RuleFor(x => x.VoteThroughNetwork).MaximumItems(5).WithMessage("VoteMethods4.VoteThroughNetwork may have at most 5 items."); 
         RuleFor(x => x.VoteByMail).SetValidator(mailAddress1Validator!);
-        RuleFor(x => x.ElectronicVote).Must(c => c is null || c.Count() <= 5).WithMessage("VoteMethods4.ElectronicVote may have at most 5 items."); 
+        RuleFor(x => x.ElectronicVote).MaximumItems(5).WithMessage("VoteMethods4.ElectronicVote may have at most 5 items."); 
         RuleForEach(x => x.ElectronicVote).SetValidator(communicationAddress12Validator!);
-        RuleFor(x => x.VoteByTelephone).Must(c => c is null || c.Count() <= 5).WithMessage("VoteMethods4.VoteByTelephone may have at most 5 items."); 
+        RuleFor(x => x.VoteByTelephone).MaximumItems(5).WithMessage("VoteMethods4.VoteByTelephone may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

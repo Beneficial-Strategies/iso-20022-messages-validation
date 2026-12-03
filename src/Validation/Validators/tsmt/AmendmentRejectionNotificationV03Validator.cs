@@ -37,7 +37,7 @@ public partial class AmendmentRejectionNotificationV03Validator : AbstractValida
         RuleFor(x => x.EstablishedBaselineIdentification).SetValidator(documentIdentification3Validator!);
         RuleFor(x => x.TransactionStatus).NotNull().WithMessage("AmendmentRejectionNotificationV03.TransactionStatus is required (1..1)."); 
         RuleFor(x => x.TransactionStatus).SetValidator(transactionStatus4Validator!);
-        RuleFor(x => x.UserTransactionReference).Must(c => c is null || c.Count() <= 2).WithMessage("AmendmentRejectionNotificationV03.UserTransactionReference may have at most 2 items."); 
+        RuleFor(x => x.UserTransactionReference).MaximumItems(2).WithMessage("AmendmentRejectionNotificationV03.UserTransactionReference may have at most 2 items."); 
         RuleForEach(x => x.UserTransactionReference).SetValidator(documentIdentification5Validator!);
         RuleFor(x => x.DeltaReportReference).NotNull().WithMessage("AmendmentRejectionNotificationV03.DeltaReportReference is required (1..1)."); 
         RuleFor(x => x.DeltaReportReference).SetValidator(messageIdentification1Validator!);

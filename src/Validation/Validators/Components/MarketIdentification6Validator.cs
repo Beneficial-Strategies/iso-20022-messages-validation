@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Context, or geographic environment, in which trading parties may meet in order to negotiate and execute trades among themselves.
 /// </remarks>
+[UncheckedSpecificationRule("Coexistence35to30TextFieldRule", "During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.", "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)")]
 public partial class MarketIdentification6Validator : AbstractValidator<IMarketIdentification6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

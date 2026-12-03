@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the details of the interest calculation.
 /// </remarks>
+[SpecificationRule("CollateralAccountOrBlockChainAddress1Rule", "If CollateralAccountIdentification is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("CollateralAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, CollateralAccountIdentification must be absent.")]
 public partial class InterestCalculation5Validator : AbstractValidator<IInterestCalculation5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

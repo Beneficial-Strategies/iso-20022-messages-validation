@@ -14,6 +14,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// Usage
 /// The TransferInstructionStatusReport message is used to provide the status of a previously received request for holdings information, portfolio transfer or transfer instruction, or in response to a RequestForTransferStatus message. It may also be used to report the status of an event related to the asset being transferred or provide additional information.
 /// </remarks>
+[UncheckedSpecificationRule("OtherReferenceRule", "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked")]
+[SpecificationRule("RelatedReferenceRule", "If Reference/RelatedReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.009, sese.012 or sese.014.")]
 public partial class TransferInstructionStatusReportV09Validator : AbstractValidator<ITransferInstructionStatusReportV09>
 {
     /// <summary>Validates with the given validators of its members.</summary>

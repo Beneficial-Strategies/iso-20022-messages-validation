@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Additional specific modification criteria.
 /// </remarks>
+[UncheckedSpecificationRule("QuantityRule", "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised.", "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.")]
+[UncheckedSpecificationRule("PartyRule", "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified.", "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data")]
+[SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
 public partial class AdditionalInformation3Validator : AbstractValidator<IAdditionalInformation3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

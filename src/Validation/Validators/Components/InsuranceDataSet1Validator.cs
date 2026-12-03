@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Formal document used to record a fact and used as proof of the fact that goods have been insured under an insurance policy.
 /// </remarks>
+[SpecificationRule("IssueDateOrEffectiveDateRule", "At least one of IssueDate or EffectiveDate must be present.")]
 public partial class InsuranceDataSet1Validator : AbstractValidator<IInsuranceDataSet1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

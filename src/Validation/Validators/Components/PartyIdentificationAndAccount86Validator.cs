@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Party and account details.
 /// </remarks>
+[SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
 public partial class PartyIdentificationAndAccount86Validator : AbstractValidator<IPartyIdentificationAndAccount86>
 {
     /// <summary>Validates with the given validators of its members.</summary>

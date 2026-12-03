@@ -15,7 +15,7 @@ public partial class PartyIdentification22Validator : AbstractValidator<IPartyId
     public PartyIdentification22Validator()
     {
         RuleFor(x => x.BICOrBEI).NotDefaultValue().WithMessage("PartyIdentification22.BICOrBEI is required (1..1)."); 
-        RuleFor(x => x.AlternativeIdentifier).Must(c => c is null || c.Count() <= 10).WithMessage("PartyIdentification22.AlternativeIdentifier may have at most 10 items."); 
+        RuleFor(x => x.AlternativeIdentifier).MaximumItems(10).WithMessage("PartyIdentification22.AlternativeIdentifier may have at most 10 items."); 
         AddHandWrittenRules();
     }
 

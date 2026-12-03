@@ -22,7 +22,7 @@ public partial class UndertakingConfirmation1Validator : AbstractValidator<IUnde
         RuleFor(x => x.ReferenceNumber).NotDefaultValue().WithMessage("UndertakingConfirmation1.ReferenceNumber is required (1..1)."); 
         RuleFor(x => x.Date).NotNull().WithMessage("UndertakingConfirmation1.Date is required (1..1)."); 
         RuleFor(x => x.Date).SetValidator(dateAndDateTimeChoiceValidator!);
-        RuleFor(x => x.Confirmation).Must(c => c is null || c.Count() <= 5).WithMessage("UndertakingConfirmation1.Confirmation may have at most 5 items."); 
+        RuleFor(x => x.Confirmation).MaximumItems(5).WithMessage("UndertakingConfirmation1.Confirmation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

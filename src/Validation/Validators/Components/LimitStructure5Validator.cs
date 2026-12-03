@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Limit details of one particular limit set by the member and managed by the transaction administrator.
 /// </remarks>
+[SpecificationRule("OldLimitOrLimitAmendmentPresenceRule", "OldLimitValueSet or LimitValueAmendment must be absent, both can be absent.")]
 public partial class LimitStructure5Validator : AbstractValidator<ILimitStructure5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

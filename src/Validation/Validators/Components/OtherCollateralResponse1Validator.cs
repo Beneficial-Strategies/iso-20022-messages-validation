@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides more details on the response such as the response type, the collateral identification, and optionally further details in case of rejection.
 /// </remarks>
+[SpecificationRule("ProposalRejectionRule", "If Status is rejected then RejectionReason or RejectionInformation must be present or both.")]
 public partial class OtherCollateralResponse1Validator : AbstractValidator<IOtherCollateralResponse1>
 {
     /// <summary>Validates the type.</summary>

@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the transactions in the report.
 /// </remarks>
+[SpecificationRule("ProcessingStatusRule", "ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both.")]
+[SpecificationRule("SafekeepingAccountRule", "SafekeepingAccount must be present or Cancellation(*)/SafekeepingAccount must be present, but not both.")]
+[SpecificationRule("AccountOwnerRule", "AccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both.")]
 public partial class SecuritiesCancellation2Validator : AbstractValidator<ISecuritiesCancellation2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

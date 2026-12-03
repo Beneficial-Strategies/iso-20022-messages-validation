@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Interest rate of the loan.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class Rates3Validator : AbstractValidator<IRates3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

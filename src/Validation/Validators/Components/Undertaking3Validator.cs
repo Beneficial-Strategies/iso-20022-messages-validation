@@ -9,6 +9,14 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Independent undertaking, such as a demand guarantee or standby letter of credit, that provides financial assurance, to be honoured on the presentation of documents that comply with its terms and conditions.
 /// </remarks>
+[SpecificationRule("SecondAdvisingPartyRule", "If SecondAdvisingParty is present, then AdvisingParty must be present.")]
+[SpecificationRule("ConfirmationPartyType1Rule", "If ConfirmationIndicator is \"true', then ConfirmationPartyType must be \"CONF\".")]
+[SpecificationRule("ConfirmationPartyType2Rule", "If ConfirmationPartyType is \"CONF\", then one occurrence of AdditionalParty/Type/Code must be \"CONF\".")]
+[SpecificationRule("AdvisingPartyRule", "If IssuanceType is UndertakingViaAdvisingParty(ISAD) then AdvisingParty must be present.")]
+[UncheckedSpecificationRule("PlaceOfPresentation1Rule", "If PlaceOfPresentation is \"PRES\", then one occurrence of AdditionalParty/TypeCode must be \"PRES\".", "the text names PlaceOfPresentation and AdditionalParty/TypeCode, but this type has no PlaceOfPresentation (it has ConfirmationPartyType and PresentationDetails) and AdditionalParty has Type/Code: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[SpecificationRule("Type1Rule", "Type must present if IssuanceType is ISSU, ISAD, ISCO.")]
+[SpecificationRule("MultipleDemandIndicatorRule", "If MultipleDemandIndicator is \"true\" or \"1\" (Yes), then PartialDemandIndicator cannot be \"false\" or \"0\" (No).")]
+[UncheckedSpecificationRule("PlaceOfIssue1Rule", "Place of Issue must be specified when the address is different from the address specified for the issuer.", "whether the place of issue differs from the address of the issuer needs a comparison of addresses, and the text does not say which issuer address or what makes two addresses different: no meaning is guessed")]
 public partial class Undertaking3Validator : AbstractValidator<IUndertaking3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -54,7 +62,7 @@ public partial class Undertaking3Validator : AbstractValidator<IUndertaking3>
         RuleForEach(x => x.AutomaticAmountVariation).SetValidator(automaticVariation1Validator!);
         RuleFor(x => x.DeliveryChannel).SetValidator(communicationChannel1Validator!);
         RuleForEach(x => x.EnclosedFile).SetValidator(document9Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("Undertaking3.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("Undertaking3.AdditionalInformation may have at most 5 items."); 
         RuleFor(x => x.RequestedLocalUndertaking).SetValidator(undertaking4Validator!);
 
         // ── SecondAdvisingPartyRule ── if SecondAdvisingParty is present: AdvisingParty is present

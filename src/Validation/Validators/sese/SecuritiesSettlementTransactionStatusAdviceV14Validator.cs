@@ -20,6 +20,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - provide a third party with a copy of a message for information,
 /// - re-send to a third party a copy of a message for information using the relevant elements in the Business Application Header.
 /// </remarks>
+[SpecificationRule("ProcessingStatusPresenceRule", "If InferredMatchingStatus, MatchingStatus and SettlementStatus are absent, then ProcessingStatus must be present.")]
+[SpecificationRule("MatchingStatusPresenceRule", "If ProcessingStatus, InferredMatchingStatus and SettlementStatus are absent, then MatchingStatus must be present.")]
+[SpecificationRule("SettlementStatusPresenceRule", "If ProcessingStatus, InferredMatchingStatus and MatchingStatus are absent, then SettlementStatus must be present.")]
+[SpecificationRule("InferredMatchingStatusStatusPresenceRule", "If ProcessingStatus, MatchingStatus and SettlementStatus are absent, then InferredMatchingStatus must be present.")]
+[UncheckedSpecificationRule("SettlementStatusAndMatchedRule", "If settlement status/reason is present alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "States what a combination of elements means (a settlement status reason alone means that the transaction is matched): depends on meaning.")]
 public partial class SecuritiesSettlementTransactionStatusAdviceV14Validator : AbstractValidator<ISecuritiesSettlementTransactionStatusAdviceV14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

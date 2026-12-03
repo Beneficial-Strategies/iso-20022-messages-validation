@@ -9,6 +9,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reference to the collateral management transaction (exposure) or the contract identification of  the sender (collateral taker) or the receiver (triparty agent)
 /// </remarks>
+[SpecificationRule("SenderCollateralTransactionIdentificationPresenceRule", "If Sender Collateral Transaction Identification is absent then Receiver Collateral Transaction Identification or Sender Collateral Contract Identification or Receiver Collateral Contract Identification or Common Transaction Identification must be present.")]
+[SpecificationRule("ReceiverCollateralTransactionIdentificationPresenceRule", "If Receiver Collateral Transaction Identification is absent then Sender Collateral Transaction Identification or Sender Collateral Contract Identification or Receiver Collateral Contract Identification or Common Transaction Identification must be present.")]
+[SpecificationRule("SenderCollateralContractIdentificationPresenceRule", "If Sender Collateral Contract Identification is absent then Sender Collateral Transaction Identification or Receiver Collateral Transaction Identification or Receiver Collateral Contract Identification or Common Transaction Identification must be present.")]
+[SpecificationRule("ReceiverCollateralContractIdentificationPresenceRule", "If Receiver Collateral Contract Identification is absent then Sender Collateral Transaction Identification or Receiver Collateral Transaction Identification or Sender Collateral Contract Identification or Common Transaction Identification must be present.")]
+[SpecificationRule("CommonTransactionIdentificationPresenceRule", "If Common Transaction Identification is absent then Sender Collateral Transaction Identification or Receiver Collateral Transaction Identification or Sender Collateral Contract Identification or Receiver Collateral Contract Identification must be present.")]
 public partial class Reference21Validator : AbstractValidator<IReference21>
 {
     /// <summary>Validates the type.</summary>

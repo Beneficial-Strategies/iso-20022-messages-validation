@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Choice of status.
 /// </remarks>
+[UncheckedSpecificationRule("PendingToFailingRule", "A pending transaction (PEND) becomes a failing transaction (PENF) on the settlement date instructed in the message, during the end of day reporting.", "describes how a status changes over time (PEND becomes PENF on the settlement date, in end of day reporting): a process of the reporting service, not a constraint on the message data")]
+[UncheckedSpecificationRule("SettlementStatusAndMatchedRule", "If SettlementStatus/Reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "gives the meaning of a status used alone (the transaction is matched), and depends on whether a matching process exists in the market: not a constraint on the data")]
 public partial class StatusAndReason52Validator : AbstractValidator<IStatusAndReason52>
 {
     /// <summary>Validates with the given validators of its members.</summary>

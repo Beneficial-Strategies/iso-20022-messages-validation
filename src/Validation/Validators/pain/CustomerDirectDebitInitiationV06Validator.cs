@@ -19,6 +19,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// The CustomerDirectDebitInitiation may or may not contain mandate related information, i.e. extracts from a mandate, such as MandateIdentification or DateOfSignature. The CustomerDirectDebitInitiation message must not be considered as a mandate.
 /// The CustomerDirectDebitInitiation message must not be used by the creditor agent to execute the direct debit instruction(s). The FIToFICustomerDirectDebit message must be used instead.
 /// </remarks>
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class CustomerDirectDebitInitiationV06Validator : AbstractValidator<ICustomerDirectDebitInitiationV06>
 {
     /// <summary>Validates with the given validators of its members.</summary>

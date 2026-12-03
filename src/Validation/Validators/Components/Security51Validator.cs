@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Data specific to securities being subject to the transaction.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "Following Must be True /Identification Must be present Or /ClassificationType Must be present Or /QuantityOrNominalValue Must be present Or /UnitPrice Must be present Or /MarketValue Must be present Or /Quality Must be present Or /Maturity Must be present Or /Issuer Must be present Or /Type Must be present Or /ExclusiveArrangement Must be present Or /AvailableForCollateralReuse Must be present")]
 public partial class Security51Validator : AbstractValidator<ISecurity51>
 {
     /// <summary>Validates with the given validators of its members.</summary>

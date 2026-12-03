@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides a set if identifications to reference to a securities settlement transaction.
 /// </remarks>
+[SpecificationRule("ReferencePresenceRule", "At least one reference must be present.")]
 public partial class References27Validator : AbstractValidator<IReferences27>
 {
     /// <summary>Validates the type.</summary>

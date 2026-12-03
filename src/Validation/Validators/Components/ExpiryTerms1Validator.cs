@@ -9,6 +9,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Expiry conditions.
 /// </remarks>
+[SpecificationRule("DateTimeAndCondition1Rule", "If DateTime and OpenEndedIndicator are not present, Condition must be present.")]
+[SpecificationRule("DateTimeAndCondition2Rule", "If Condition and OpenEndedIndicator are not present, DateTime must be present.")]
+[SpecificationRule("OpenEnded1Rule", "If OpenEndedIndicator is TRUE, then DateTime, and AutoExtension must not be present.")]
+[SpecificationRule("DateTimeAndCondition3Rule", "If DateTime is not present and OpenEndedIndicator is FALSE, Condition must be present.")]
+[SpecificationRule("DateTimeAndCondition4Rule", "If Condition is not present and OpenEndedIndicator is FALSE, DateTime must be present.")]
 public partial class ExpiryTerms1Validator : AbstractValidator<IExpiryTerms1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

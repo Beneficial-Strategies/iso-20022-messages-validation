@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Designates the tax calculation to be applied on a service.
 /// </remarks>
+[SpecificationRule("RegionPresenceRule", "If Region is present, then Code must be equal to ZeroRate or Taxable.")]
 public partial class ServiceTaxDesignation1Validator : AbstractValidator<IServiceTaxDesignation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

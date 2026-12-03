@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a transfer out transaction.
 /// </remarks>
+[SpecificationRule("RequestedSettlementDateRule", "Either TransferDetails\\RequestedSettlementDate or SettlementDetails\\RequestedSettlementDate may be present, but not both.")]
 public partial class TransferOut9Validator : AbstractValidator<ITransferOut9>
 {
     /// <summary>Validates with the given validators of its members.</summary>

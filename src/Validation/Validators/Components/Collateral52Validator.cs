@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the details of the security pledged as collateral.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class Collateral52Validator : AbstractValidator<ICollateral52>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a which classifies the type of the security.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareSecuritiesLendingType3Validator : AbstractValidator<ICompareSecuritiesLendingType3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

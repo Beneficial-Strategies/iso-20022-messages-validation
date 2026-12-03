@@ -9,6 +9,18 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the advice for the issuance of an undertaking.
 /// </remarks>
+[SpecificationRule("Applicant1Rule", "If IssuanceType is \"ISSU\" then Applicant must be present.")]
+[SpecificationRule("Applicant2Rule", "If IssuanceType is \"ISAD\" then Applicant must be present.")]
+[SpecificationRule("Applicant3Rule", "If IssuanceType is \"ISCO\" then Applicant must be present.")]
+[SpecificationRule("Applicant4Rule", "If IssuanceType is \"CRQL\" then Applicant must not be present.")]
+[UncheckedSpecificationRule("Applicant5Rule", "If IssuanceType is \"QRQC\" then Applicant must not be present.", "the text names the code QRQC, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
+[UncheckedSpecificationRule("Applicant6Rule", "If IssuanceType is \"CRQB\" then Applicant must not be present.", "the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
+[SpecificationRule("IssuanceType1Rule", "If IssuanceType is \"CRQL\" then LocalUndertakingDetails must be present.")]
+[SpecificationRule("IssuanceType2Rule", "If IssuanceType is \"QRQC\" then LocalUndertakingDetails must be present.")]
+[UncheckedSpecificationRule("IssuanceType3Rule", "If IssuanceType is \"CRQB\" then LocalUndertakingDetails must be present.", "the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
+[SpecificationRule("IssuanceType4Rule", "If IssuanceType is \"ISSU\" then LocalUndertakingDetails must not be present.")]
+[SpecificationRule("IssuanceType5Rule", "If IssuanceType is \"ISAD\" then LocalUndertakingDetails must not be present.")]
+[SpecificationRule("IssuanceType6Rule", "If IssuanceType is \"ISCO\" then LocalUndertakingDetails must not be present.")]
 public partial class UndertakingAdvice2Validator : AbstractValidator<IUndertakingAdvice2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,7 +35,7 @@ public partial class UndertakingAdvice2Validator : AbstractValidator<IUndertakin
         RuleFor(x => x.UndertakingIssuanceMessage).NotNull().WithMessage("UndertakingAdvice2.UndertakingIssuanceMessage is required (1..1)."); 
         RuleFor(x => x.UndertakingIssuanceMessage).SetValidator(undertakingIssuanceMessageValidator!);
         RuleForEach(x => x.EnclosedFile).SetValidator(document9Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("UndertakingAdvice2.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("UndertakingAdvice2.AdditionalInformation may have at most 5 items."); 
 
         // ── Applicant1Rule ── if UndertakingIssuanceMessage.UndertakingDetails.IssuanceType equals ISSU: UndertakingIssuanceMessage.UndertakingDetails.Applicant[*] is present
         // If IssuanceType is "ISSU" then Applicant must be present.

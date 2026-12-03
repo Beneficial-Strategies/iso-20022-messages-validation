@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Organised structure that is set up for a particular purpose, for example, a business, government body, department, charity, or financial institution.
 /// </remarks>
+[SpecificationRule("OrganisationElementRule", "One of the elements (Name, ShortName, Identification, LegalEntityIdentifier, Purpose, RegistrationCountry, RegistrationDate, ModifiedPostalAddress, TypeOfOrganisation, PlaceOfListing) must be present.")]
 public partial class Organisation40Validator : AbstractValidator<IOrganisation40>
 {
     /// <summary>Validates with the given validators of its members.</summary>

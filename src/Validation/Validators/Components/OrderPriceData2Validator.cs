@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Prices related to an order in financial instruments.
 /// </remarks>
+[SpecificationRule("OneElementPresenceRule", "LimitPrice must be present or StopPrice must be present or AdditionalLimitPrice must be present or PeggedPrice must be present or CurrencySecondLeg must be present.")]
 public partial class OrderPriceData2Validator : AbstractValidator<IOrderPriceData2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

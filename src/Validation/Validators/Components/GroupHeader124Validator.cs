@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides characteristics shared by all individual transactions included in the message.
 /// </remarks>
+[SpecificationRule("ControlSumAndGroupReversalRule", "If GroupReversal is true, then ControlSum is not allowed.")]
 public partial class GroupHeader124Validator : AbstractValidator<IGroupHeader124>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,7 +21,7 @@ public partial class GroupHeader124Validator : AbstractValidator<IGroupHeader124
     {
         RuleFor(x => x.MessageIdentification).NotDefaultValue().WithMessage("GroupHeader124.MessageIdentification is required (1..1)."); 
         RuleFor(x => x.CreationDateTime).NotDefaultValue().WithMessage("GroupHeader124.CreationDateTime is required (1..1)."); 
-        RuleFor(x => x.Authorisation).Must(c => c is null || c.Count() <= 2).WithMessage("GroupHeader124.Authorisation may have at most 2 items."); 
+        RuleFor(x => x.Authorisation).MaximumItems(2).WithMessage("GroupHeader124.Authorisation may have at most 2 items."); 
         RuleForEach(x => x.Authorisation).SetValidator(authorisation1ChoiceValidator!);
         RuleFor(x => x.NumberOfTransactions).NotDefaultValue().WithMessage("GroupHeader124.NumberOfTransactions is required (1..1)."); 
         RuleFor(x => x.InitiatingParty).SetValidator(partyIdentification272Validator!);

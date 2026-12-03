@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Completion of a securities settlement instruction, wherein securities are delivered/debited from a securities account and received/credited to the designated securities account.
 /// </remarks>
+[UncheckedSpecificationRule("TotalUnitsNumberRule", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber.", "Checkable (the sum of UnitsDetails/UnitsNumber equals TotalUnitsNumber), but the reading vocabulary has no sum over members that are choices (TotalUnitsNumber and UnitsNumber are choices of quantity kinds on this type): a follow-up of the area work.")]
+[UncheckedSpecificationRule("SingleAndMultipleTransferConfirmationReferencesGuideline1", "TransferConfirmationReference may each be repeated across multiple instances of the TransferDetails component where the executing party allocates a common reference to several transfers that are being confirmed in the same message.", "a guideline that gives permission (a reference may be repeated across TransferDetails): it forbids nothing, so there is nothing to check")]
 public partial class Transfer18Validator : AbstractValidator<ITransfer18>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -29,7 +31,7 @@ public partial class Transfer18Validator : AbstractValidator<ITransfer18>
         RuleFor(x => x.EffectiveTransferDate).SetValidator(dateAndDateTimeChoiceValidator!);
         RuleFor(x => x.TradeDate).SetValidator(dateAndDateTimeChoiceValidator!);
         RuleFor(x => x.TransferReason).SetValidator(transferReason1Validator!);
-        RuleFor(x => x.HoldingsPlanType).Must(c => c is null || c.Count() <= 3).WithMessage("Transfer18.HoldingsPlanType may have at most 3 items."); 
+        RuleFor(x => x.HoldingsPlanType).MaximumItems(3).WithMessage("Transfer18.HoldingsPlanType may have at most 3 items."); 
         RuleFor(x => x.FinancialInstrumentDetails).NotNull().WithMessage("Transfer18.FinancialInstrumentDetails is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentDetails).SetValidator(financialInstrument13Validator!);
         RuleFor(x => x.TotalUnitsNumber).NotNull().WithMessage("Transfer18.TotalUnitsNumber is required (1..1)."); 

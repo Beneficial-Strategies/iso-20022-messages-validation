@@ -18,6 +18,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pacs;
 /// urn: iso: std: iso: 20022: tech: xsd: pacs.006.001.01
 /// .
 /// </remarks>
+[SpecificationRule("InstructedAgentRule", "If GroupHeader/InstructedAgent is present, then TransactionInformation/InstructedAgent is not allowed.")]
+[SpecificationRule("InstructingAgentRule", "If GroupHeader/InstructingAgent is present, then TransactionInformation/InstructingAgent is not allowed. .")]
+[SpecificationRule("ForwardingAgentRule", "GroupHeader/ForwardingAgent is not allowed. .")]
+[SpecificationRule("InitiatingPartyRule", "GroupHeader/InitiatingParty is not allowed. .")]
+[SpecificationRule("CreditorAgentRule", "GroupHeader/CreditorAgent is not allowed.")]
+[SpecificationRule("DebtorAgentRule", "GroupHeader/DebtorAgent is not allowed. .")]
+[SpecificationRule("GroupCancellation1Rule", "If GroupHeader/GroupCancellation is true, then OriginalGroupInformation/CancellationReasonInformation/CancellationReason must present. .")]
+[SpecificationRule("GroupCancellation2Rule", "If GroupHeader/GroupCancellation is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation.")]
+[SpecificationRule("GroupCancellationAndTransactionInformationRule", "If GroupHeader/GroupCancellation is true, then TransactionInformation is not allowed. If GroupHeader/GroupCancellation is false, then at least one occurrence of TransactionInformation must be present.")]
 public partial class PaymentCancellationRequestV01Validator : AbstractValidator<BeneficialStrategies.Iso20022.pacs.IPaymentCancellationRequestV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

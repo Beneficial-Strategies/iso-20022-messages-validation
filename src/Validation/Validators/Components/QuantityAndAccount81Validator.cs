@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details on a quantity, account and other related information.
 /// </remarks>
+[SpecificationRule("DenominationRule", "Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field.")]
 public partial class QuantityAndAccount81Validator : AbstractValidator<IQuantityAndAccount81>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,13 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the details of the transaction.
 /// </remarks>
+[SpecificationRule("AdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if TransactionAdditionalDetails is present, then it must not contain information that can be provided in a structured field.")]
+[SpecificationRule("PostingAmountRule", "If the instruction is against payment, PostingAmount must be present.")]
+[UncheckedSpecificationRule("LateDeliveryDateRule", "If LateDeliveryDate is used, then the transaction must be a pool trades that result from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late.", "Depends on the meaning of the transaction (a pool trade resulting from an original TBA), which is not in the message data; the closing sentence (a date after the settlement date) is a description of the element, not a condition of the rule")]
+[SpecificationRule("ReceivingParty1Rule", "If the instruction is a delivery, then ReceivingParty 1 must be present.")]
+[SpecificationRule("DeliveringParty1Rule", "If the instruction is a receive, then DeliveringParty1 must be present.")]
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class TransactionDetails8Validator : AbstractValidator<ITransactionDetails8>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a document and type of link.
 /// </remarks>
+[SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
 public partial class DocumentIdentification15Validator : AbstractValidator<IDocumentIdentification15>
 {
     /// <summary>Validates with the given validators of its members.</summary>

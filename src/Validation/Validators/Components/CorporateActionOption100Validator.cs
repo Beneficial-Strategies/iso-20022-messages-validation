@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action option.
 /// </remarks>
+[SpecificationRule("AdditionalTextRule", "If OptionType/Code is OTHR, then AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5).")]
+[SpecificationRule("RevocabilityPeriodRule", "If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.")]
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class CorporateActionOption100Validator : AbstractValidator<ICorporateActionOption100>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -31,9 +31,9 @@ public partial class InvestmentAccount27Validator : AbstractValidator<IInvestmen
         RuleFor(x => x.RoundingDetails).SetValidator(roundingParameters1Validator!);
         RuleFor(x => x.AccountServicer).SetValidator(partyIdentification2ChoiceValidator!);
         RuleForEach(x => x.FundsDetails).SetValidator(financialInstrument10Validator!);
-        RuleFor(x => x.CashAccount).Must(c => c is null || c.Count() <= 10).WithMessage("InvestmentAccount27.CashAccount may have at most 10 items."); 
+        RuleFor(x => x.CashAccount).MaximumItems(10).WithMessage("InvestmentAccount27.CashAccount may have at most 10 items."); 
         RuleForEach(x => x.CashAccount).SetValidator(cashAccount12Validator!);
-        RuleFor(x => x.SecuritiesAccount).Must(c => c is null || c.Count() <= 10).WithMessage("InvestmentAccount27.SecuritiesAccount may have at most 10 items."); 
+        RuleFor(x => x.SecuritiesAccount).MaximumItems(10).WithMessage("InvestmentAccount27.SecuritiesAccount may have at most 10 items."); 
         RuleForEach(x => x.SecuritiesAccount).SetValidator(securitiesAccount4Validator!);
 
         // FundDetailsGuideline: a guideline of the specification, not a rule to check:

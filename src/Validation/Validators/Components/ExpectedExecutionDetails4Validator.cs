@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Expected trade date and expected settlement date of the order execution.
 /// </remarks>
+[SpecificationRule("DateElementRule", "Either ExpectedTradeDateTime or ExpectedCashSettlementDate must be present. Both may be present.")]
 public partial class ExpectedExecutionDetails4Validator : AbstractValidator<IExpectedExecutionDetails4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

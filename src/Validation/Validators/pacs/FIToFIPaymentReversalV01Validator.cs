@@ -15,6 +15,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pacs;
 /// The FIToFIPaymentReversal message refers to the original FIToFICustomerDirectDebit message by means of references only or by means of references and a set of elements from the original instruction.
 /// The FIToFIPaymentReversal message can be used in domestic and cross-border scenarios.
 /// </remarks>
+[SpecificationRule("GroupReversalAndTransactionInformationRule", "If GroupHeader/GroupReversal is true, then TransactionInformation is not allowed. If GroupHeader/GroupReversal is false, then at least one occurrence of TransactionInformation must be present.")]
+[SpecificationRule("ReversalReasonRule", "If GroupHeader/GroupReversal is true, then OriginalGroupInformation/ReversalReasonInformation/ReversalReason must present.")]
+[SpecificationRule("InstructedAgentRule", "If GroupHeader/InstructedAgent is present, then TransactionInformation/InstructedAgent is not allowed.")]
+[SpecificationRule("InstructingAgentRule", "If GroupHeader/InstructingAgent is present, then TransactionInformation/InstructingAgent is not allowed. .")]
+[SpecificationRule("InterbankSettlementDateRule", "If GroupHeader/InterbankSettlementDate is present, then TransactionInformation/InterbankSettlementDate is not allowed. If GroupHeader/InterbankSettlementDate is not present, then TransactionInformation/InterbankSettlementDate must be present.")]
+[SpecificationRule("GroupReversalRule", "If GroupHeader/GroupReversal is false, then GroupHeader/NumberOfTransactions must equal the number of occurrences of TransactionInformation.")]
+[SpecificationRule("TotalReversedInterbankSettlementAmount1Rule", "If GroupHeader/TotalReversedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReversedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReversedInterbankSettlementAmount.")]
+[SpecificationRule("TotalReversedInterbankSettlementAmount2Rule", "GroupHeader/TotalReversedInterbankSettlementAmount must equal the sum of all individual TransactionInformation/ReversedInterbankSettlementAmount when present.")]
+[SpecificationRule("SettlementMethodRule", "GroupHeader/SettlementInformation/SettlementMethod/COVE is not allowed when returning direct debit transactions.")]
 public partial class FIToFIPaymentReversalV01Validator : AbstractValidator<IFIToFIPaymentReversalV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

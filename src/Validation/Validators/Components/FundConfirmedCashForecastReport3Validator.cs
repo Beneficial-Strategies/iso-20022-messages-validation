@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a cash forecast report.
 /// </remarks>
+[SpecificationRule("TradeDate1Rule", "If any occurrence of FundCashForecastDetails is present, then any occurrence of FundOrSubFundDetails/TradeDateTime is not allowed.")]
+[SpecificationRule("PreviousTradeDate1Rule", "If any occurrence of FundCashForecastDetails is present, then any occurrence of FundOrSubFundDetails/PreviousTradeDateTime is not allowed.")]
+[SpecificationRule("TradeDate2Rule", "If FundCashForecastDetails is not present, then at least one occurrence of FundOrSubFundDetails/TradeDateTime must be present.")]
+[SpecificationRule("ConsolidatedNetCashRule", "If ConsolidatedNetCashForecast is present, then at least one occurrence of either FundOrSubFundDetails or FundCashForecastDetails must be present. Both FundOrSubFundDetails and FundCashForecastDetails may be present.")]
 public partial class FundConfirmedCashForecastReport3Validator : AbstractValidator<IFundConfirmedCashForecastReport3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

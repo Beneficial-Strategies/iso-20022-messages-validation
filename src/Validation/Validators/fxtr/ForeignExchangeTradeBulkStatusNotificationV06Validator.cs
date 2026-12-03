@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.fxtr;
 /// Scope
 /// The ForeignExchangeTradeBulkStatusNotification message is sent by a central system to the participant to provide notification of the current status of one or more foreign exchange trades.
 /// </remarks>
+[UncheckedSpecificationRule("SettlementSessionIdentifierRule", "SettlementSessionIdentifier must only be present in StatusDetails if all of the trades within the bulk status report have been generated from a single settlement session.", "whether all the trades of the report were generated from a single settlement session is about how the trades came to be and is not an element; the text does not say which element of a trade identifies its session, nor that it must equal the one in StatusDetails (no meaning is guessed)")]
 public partial class ForeignExchangeTradeBulkStatusNotificationV06Validator : AbstractValidator<IForeignExchangeTradeBulkStatusNotificationV06>
 {
     /// <summary>Validates with the given validators of its members.</summary>

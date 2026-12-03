@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details on the reference and status on the original transactions, included in the original instruction, to which the reversal message applies.
 /// </remarks>
+[SpecificationRule("ReversedInstructedAmountAndExchangeRate1Rule", "If ReversedInstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present.")]
+[SpecificationRule("ReversedInstructedAmountAndExchangeRate2Rule", "If ReversedInstructedAmount is present and the currency is the same as the currency in InterbankSettlementAmount, then ExchangeRate is not allowed.")]
+[SpecificationRule("ChargesInformationAndReversedInstructedAmountRule", "If ChargesInformation is present, then ReversedInstructedAmount must be present.")]
 public partial class PaymentTransaction36Validator : AbstractValidator<IPaymentTransaction36>
 {
     /// <summary>Validates with the given validators of its members.</summary>

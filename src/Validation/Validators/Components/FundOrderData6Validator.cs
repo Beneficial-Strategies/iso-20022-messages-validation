@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Extract of trade data for an investment fund switch order.
 /// </remarks>
+[SpecificationRule("SwitchOrderDataElementRule", "One of the elements (SettlementAmount, SettlementMethod, AdditionalAmount, UnitCurrency, QuotedCurrency) must be present.")]
 public partial class FundOrderData6Validator : AbstractValidator<IFundOrderData6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

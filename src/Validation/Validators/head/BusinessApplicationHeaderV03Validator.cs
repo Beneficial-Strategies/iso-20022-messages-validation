@@ -15,6 +15,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.head;
 /// " A Business Message refers to Business Actors by their Name. Each instance of a Business Actor has one Name. The Business Actor must not be referred to in the Transport Layer.
 /// Specific usage of this BusinessMessageHeader may be defined by the relevant SEG.
 /// </remarks>
+[SpecificationRule("RelatedPresentWhenCopyDupl", "Related MUST contain the relevant BusinessMessageHeader elements of the BusinessMessage to which this BusinessMessage relates. If CopyDuplicate is present, then Related MUST be present.")]
 public partial class BusinessApplicationHeaderV03Validator : AbstractValidator<IBusinessApplicationHeaderV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>

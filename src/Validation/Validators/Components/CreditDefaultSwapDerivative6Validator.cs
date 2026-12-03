@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Credit default swap derivative specific for reporting derivatives on a single name.
 /// </remarks>
+[UncheckedSpecificationRule("ValidISINRule", "ISIN code must pass checksum validation.", "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here")]
 public partial class CreditDefaultSwapDerivative6Validator : AbstractValidator<ICreditDefaultSwapDerivative6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

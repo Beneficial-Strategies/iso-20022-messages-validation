@@ -15,6 +15,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// MeetingInstructionStatus message, a new MeetingInstruction message can be sent.
 /// This message definition is intended for use with the Business Application Header (BAH).
 /// </remarks>
+[SpecificationRule("PaginationRule", "If pagination is present, then MeetingInstructionIdentification must be present.")]
+[UncheckedSpecificationRule("EntitlementFixingDate1Rule", "If Confirmation of Holding Required in MeetingNotification is set to Y, then Entitlement Fixing Date must be provided.", "the condition (Confirmation of Holding Required) is an element of the MeetingNotification, another message, and the text names no element of this type for it or for the Entitlement Fixing Date: not checkable on this message")]
 public partial class MeetingInstructionV11Validator : AbstractValidator<IMeetingInstructionV11>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides additional information regarding the party, for example, the contact unit or person responsible for the transaction identified in the message.
 /// </remarks>
+[SpecificationRule("AdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if DeclarationlDetails and/or PartyContactDetails are present, then they must not contain information that can be provided in a structured field.")]
 public partial class PartyTextInformation2Validator : AbstractValidator<IPartyTextInformation2>
 {
     /// <summary>Validates the type.</summary>

@@ -49,7 +49,7 @@ public partial class EntryTransaction10Validator : AbstractValidator<IEntryTrans
         RuleFor(x => x.RelatedAgents).SetValidator(transactionAgents5Validator!);
         RuleFor(x => x.LocalInstrument).SetValidator(localInstrument2ChoiceValidator!);
         RuleFor(x => x.Purpose).SetValidator(purpose2ChoiceValidator!);
-        RuleFor(x => x.RelatedRemittanceInformation).Must(c => c is null || c.Count() <= 10).WithMessage("EntryTransaction10.RelatedRemittanceInformation may have at most 10 items."); 
+        RuleFor(x => x.RelatedRemittanceInformation).MaximumItems(10).WithMessage("EntryTransaction10.RelatedRemittanceInformation may have at most 10 items."); 
         RuleForEach(x => x.RelatedRemittanceInformation).SetValidator(remittanceLocation7Validator!);
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation16Validator!);
         RuleFor(x => x.RelatedDates).SetValidator(transactionDates3Validator!);

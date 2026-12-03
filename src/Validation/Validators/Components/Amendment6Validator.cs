@@ -18,7 +18,7 @@ public partial class Amendment6Validator : AbstractValidator<IAmendment6>
     {
         RuleFor(x => x.UndertakingAmendmentMessage).NotNull().WithMessage("Amendment6.UndertakingAmendmentMessage is required (1..1)."); 
         RuleFor(x => x.UndertakingAmendmentMessage).SetValidator(undertakingAmendmentMessage1Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("Amendment6.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("Amendment6.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

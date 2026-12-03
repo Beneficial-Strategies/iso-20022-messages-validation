@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the net positions details.
 /// </remarks>
+[SpecificationRule("DepositoryOrPlaceOfListingPresenceRule", "At least Depository or PlaceOfListing must be present.")]
 public partial class NetPosition4Validator : AbstractValidator<INetPosition4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -23,7 +23,7 @@ public partial class Organisation24Validator : AbstractValidator<IOrganisation24
         RuleFor(x => x.Identification).SetValidator(partyIdentification72ChoiceValidator!);
         When(x => x.RegistrationCountry is not null, () => RuleFor(x => x.RegistrationCountry!.Value).SetValidator(countryCodeValidator!));
         RuleFor(x => x.PostalAddress).NotEmpty().WithMessage("Organisation24.PostalAddress must have at least 1 item(s) (1..10)."); 
-        RuleFor(x => x.PostalAddress).Must(c => c is null || c.Count() <= 10).WithMessage("Organisation24.PostalAddress may have at most 10 items."); 
+        RuleFor(x => x.PostalAddress).MaximumItems(10).WithMessage("Organisation24.PostalAddress may have at most 10 items."); 
         RuleForEach(x => x.PostalAddress).SetValidator(postalAddress21Validator!);
         RuleFor(x => x.TypeOfOrganisation).SetValidator(organisationType1ChoiceValidator!);
         AddHandWrittenRules();

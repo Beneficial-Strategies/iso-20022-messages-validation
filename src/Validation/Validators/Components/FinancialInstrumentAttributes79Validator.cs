@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Description of the financial instrument.
 /// </remarks>
+[UncheckedSpecificationRule("PreviousNextFactorRule", "In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption.", "a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks")]
+[UncheckedSpecificationRule("MaturityDateRule", "Maturity date may only provide generic information about the final maturity of the underlying instrument.", "usage guidance on what the date may contain ('generic information about the final maturity'): a meaning, not in the message data")]
 public partial class FinancialInstrumentAttributes79Validator : AbstractValidator<IFinancialInstrumentAttributes79>
 {
     /// <summary>Validates with the given validators of its members.</summary>

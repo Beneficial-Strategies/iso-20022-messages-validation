@@ -16,7 +16,7 @@ public partial class UndertakingAmount1Validator : AbstractValidator<IUndertakin
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("UndertakingAmount1.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("UndertakingAmount1.Amount.Currency is required.")); 
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("UndertakingAmount1.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("UndertakingAmount1.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

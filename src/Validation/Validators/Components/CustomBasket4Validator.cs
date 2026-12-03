@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of constituents for a basket of indexes.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CustomBasket4Validator : AbstractValidator<ICustomBasket4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

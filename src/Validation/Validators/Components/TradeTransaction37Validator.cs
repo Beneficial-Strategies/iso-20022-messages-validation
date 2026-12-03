@@ -35,9 +35,9 @@ public partial class TradeTransaction37Validator : AbstractValidator<ITradeTrans
         RuleFor(x => x.UniqueTransactionIdentifier).SetValidator(uniqueTransactionIdentifier1ChoiceValidator!);
         RuleFor(x => x.PriorUniqueTransactionIdentifier).SetValidator(uniqueTransactionIdentifier1ChoiceValidator!);
         RuleFor(x => x.TransactionPrice).SetValidator(priceData1Validator!);
-        RuleFor(x => x.NotionalAmount).Must(c => c is null || c.Count() <= 2).WithMessage("TradeTransaction37.NotionalAmount may have at most 2 items."); 
+        RuleFor(x => x.NotionalAmount).MaximumItems(2).WithMessage("TradeTransaction37.NotionalAmount may have at most 2 items."); 
         RuleForEach(x => x.NotionalAmount).SetValidator(notionalAmount1Validator!);
-        RuleFor(x => x.NotionalQuantity).Must(c => c is null || c.Count() <= 2).WithMessage("TradeTransaction37.NotionalQuantity may have at most 2 items."); 
+        RuleFor(x => x.NotionalQuantity).MaximumItems(2).WithMessage("TradeTransaction37.NotionalQuantity may have at most 2 items."); 
         RuleForEach(x => x.NotionalQuantity).SetValidator(notionalQuantity1Validator!);
         RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity32ChoiceValidator!);
         RuleFor(x => x.MasterAgreement).SetValidator(masterAgreement7Validator!);

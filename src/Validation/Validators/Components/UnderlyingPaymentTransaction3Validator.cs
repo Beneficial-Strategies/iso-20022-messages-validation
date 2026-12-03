@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reference information concerning the original transaction, to which the investigation message refers.
 /// </remarks>
+[SpecificationRule("OriginalIdentificationRule", "Either OriginalInstructionIdentification, OriginalEndToEndIdentification, OriginalTransactionIdentification or any combination of the three must be present.")]
 public partial class UnderlyingPaymentTransaction3Validator : AbstractValidator<IUnderlyingPaymentTransaction3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

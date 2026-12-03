@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Settlement transaction numbering information.
 /// </remarks>
+[UncheckedSpecificationRule("CurrentInstructionNumberRule", "If the Sender wants to indicate that this instruction is linked to one or more settlement instruction, then the CurrentInstructionNumber must be specified.", "whether the sender wants to indicate a link is not in the message data (and on the choice NumberCount1Choice the chosen variant is that indication)")]
 public partial class TotalNumber1Validator : AbstractValidator<ITotalNumber1>
 {
     /// <summary>Validates the type.</summary>

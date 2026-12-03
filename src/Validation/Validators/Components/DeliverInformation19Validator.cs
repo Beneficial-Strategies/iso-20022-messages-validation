@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters applied to the settlement of a security transfer.
 /// </remarks>
+[SpecificationRule("PhysicalTransferDetailsRule", "If PhysicalTransfer is PHYS (Physical), then PhysicalTransferDetails must be present. If PhysicalTransfer is DEMT (Dematerialised), then PhysicalTransferDetails is not allowed.")]
+[SpecificationRule("DeliverersCustodianDetailsRule", "If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersCustodianDetails is not allowed.")]
+[UncheckedSpecificationRule("DeliverersIntermediaryDetailsRule", "If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersIntermediaryDetails is not allowed.", "on DeliverInformation16, DeliverInformation17, DeliverInformation18, DeliverInformation19 the text names an element or path that the type does not have (IDeliveringPartiesAndAccount13 has no member DeliverersIntermediaryDetails; IDeliveringPartiesAndAccount17 has no member DeliverersIntermediaryDetails): a defect of the specification for these types, whose meaning is not guessed")]
 public partial class DeliverInformation19Validator : AbstractValidator<IDeliverInformation19>
 {
     /// <summary>Validates with the given validators of its members.</summary>

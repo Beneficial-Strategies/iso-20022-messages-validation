@@ -24,7 +24,7 @@ public partial class GuaranteeDetails1Validator : AbstractValidator<IGuaranteeDe
         RuleForEach(x => x.Excess).SetValidator(amountAndPeriod1Validator!);
         RuleForEach(x => x.CoveredPercentage).SetValidator(percentageAndPeriod1Validator!);
         RuleForEach(x => x.AssociatedDocument).SetValidator(qualifiedDocumentInformation1Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("GuaranteeDetails1.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("GuaranteeDetails1.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Type of detailed aggregated position set report between a pair of counterparties.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class NamedPosition3Validator : AbstractValidator<INamedPosition3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,17 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details specific to the individual transaction(s) included in the message.
 /// </remarks>
+[SpecificationRule("IntermediaryAgent2Rule", "If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.")]
+[SpecificationRule("IntermediaryAgent3Rule", "If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present.")]
+[SpecificationRule("IntermediaryAgent1Rule", "If IntermediaryAgent1 is present, then CreditorAgent must be present.")]
+[SpecificationRule("IntermediaryAgent1AccountRule", "If IntermediaryAgent1Account is present, then IntermediaryAgent1 must be present.")]
+[SpecificationRule("IntermediaryAgent2AccountRule", "If IntermediaryAgent2Account is present, then IntermediaryAgent2 must be present.")]
+[SpecificationRule("IntermediaryAgent3AccountRule", "If IntermediaryAgent3Account is present, then IntermediaryAgent3 must be present.")]
+[SpecificationRule("CreditorAgentAccountRule", "If CreditorAgentAccount is present, then CreditorAgent must be present.")]
+[SpecificationRule("TotalInterbankSettlementAmountRule", "If CreditInformation/TotalInterbankSettlementAmount is present, then all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of CreditInformation/TotalInterbankSettlementAmount.")]
+[SpecificationRule("TotalInterbankSettlementAmountAndSumRule", "If TotalInterbankSettlementAmount is present, then it must equal the sum of all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount.")]
+[SpecificationRule("InterbankSettlementDateRule", "If InterbankSettlementDate is present, then DirectDebitTransactionInformation/InterbankSettlementDate is not allowed.")]
+[SpecificationRule("PaymentTypeInformationRule", "If PaymentTypeInformation is present, then DirectDebitTransactionInformation/PaymentTypeInformation is not allowed.")]
 public partial class CreditTransferTransaction47Validator : AbstractValidator<ICreditTransferTransaction47>
 {
     /// <summary>Validates with the given validators of its members.</summary>

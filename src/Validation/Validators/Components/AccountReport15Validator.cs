@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reports to a corporate on the actual set up up of the account, related services and mandates.
 /// </remarks>
+[UncheckedSpecificationRule("ContractDates1Rule", "ContractDates/TargetGoLiveDate and ContractDates/GoLiveDate should not be used as part of an account closing process.", "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process")]
+[UncheckedSpecificationRule("ContractDates2Rule", "ContractDates/ClosingDate should not be used as part of an account opening and maintenance process.", "a recommendation ('should not be used') about the business process the message belongs to (account closing, or account opening and maintenance); the message does not carry the process")]
 public partial class AccountReport15Validator : AbstractValidator<IAccountReport15>
 {
     /// <summary>Validates with the given validators of its members.</summary>

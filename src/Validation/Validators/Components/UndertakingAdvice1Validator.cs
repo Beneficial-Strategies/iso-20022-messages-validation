@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the advice for the issuance of an undertaking.
 /// </remarks>
+[SpecificationRule("IssuanceTypeRule", "Issuance type must be for either 'UndertakingIssuedViaAdvisingParty' (ISAD) or 'UndertakingIsuuedViaConfirmingParty' (ISCO).")]
+[SpecificationRule("Applicant1Rule", "Appplicant must be present.")]
+[SpecificationRule("RequestedLocalUndertakingRule", "Requested local undertaking must not be present.")]
 public partial class UndertakingAdvice1Validator : AbstractValidator<IUndertakingAdvice1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -24,7 +27,7 @@ public partial class UndertakingAdvice1Validator : AbstractValidator<IUndertakin
         RuleFor(x => x.FirstAdvisingPartyAdditionalInformation).SetValidator(advisingPartyAdditionalInformation1Validator!);
         RuleFor(x => x.SecondAdvisingPartyAdditionalInformation).SetValidator(advisingPartyAdditionalInformation1Validator!);
         RuleFor(x => x.ConfirmationDetails).SetValidator(undertakingConfirmation1Validator!);
-        RuleFor(x => x.DigitalSignature).Must(c => c is null || c.Count() <= 3).WithMessage("UndertakingAdvice1.DigitalSignature may have at most 3 items."); 
+        RuleFor(x => x.DigitalSignature).MaximumItems(3).WithMessage("UndertakingAdvice1.DigitalSignature may have at most 3 items."); 
         RuleForEach(x => x.DigitalSignature).SetValidator(partyAndSignature2Validator!);
 
         // ── IssuanceTypeRule ── UndertakingIssuanceMessage.UndertakingDetails.IssuanceType equals UndertakingViaAdvisingParty or UndertakingIssuanceMessage.UndertakingDetails.IssuanceType equals UndertakingIssuedViaConfirmingParty

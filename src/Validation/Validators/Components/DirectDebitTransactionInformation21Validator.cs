@@ -9,6 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details specific to the individual direct debit transaction(s) included in the message.
 /// </remarks>
+[SpecificationRule("ChargesInformationAndInstructedAmountRule", "If ChargesInformation is present, then InstructedAmount must be present.")]
+[SpecificationRule("InstructedAmountAndExchangeRate1Rule", "If InstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present.")]
+[SpecificationRule("InstructedAmountAndExchangeRate2Rule", "If InstructedAmount is present and the currency is the same as the currency in InterbankSettlementAmount, then ExchangeRate is not allowed.")]
+[SpecificationRule("IntermediaryAgent1AccountRule", "If IntermediaryAgent1Account is present, then IntermediaryAgent1 must be present.")]
+[SpecificationRule("IntermediaryAgent2AccountRule", "If IntermediaryAgent2Account is present, then IntermediaryAgent2 must be present.")]
+[SpecificationRule("IntermediaryAgent3AccountRule", "If IntermediaryAgent3Account is present, then IntermediaryAgent3 must be present.")]
+[SpecificationRule("IntermediaryAgent2Rule", "If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.")]
+[SpecificationRule("IntermediaryAgent3Rule", "If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present.")]
+[SpecificationRule("InstructedAmountAndExchangeRate3Rule", "If InstructedAmount is not present, then ExchangeRate is not allowed.")]
 public partial class DirectDebitTransactionInformation21Validator : AbstractValidator<IDirectDebitTransactionInformation21>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -60,9 +69,9 @@ public partial class DirectDebitTransactionInformation21Validator : AbstractVali
         RuleFor(x => x.DebtorAgentAccount).SetValidator(cashAccount24Validator!);
         RuleFor(x => x.UltimateDebtor).SetValidator(partyIdentification43Validator!);
         RuleFor(x => x.Purpose).SetValidator(purpose2ChoiceValidator!);
-        RuleFor(x => x.RegulatoryReporting).Must(c => c is null || c.Count() <= 10).WithMessage("DirectDebitTransactionInformation21.RegulatoryReporting may have at most 10 items."); 
+        RuleFor(x => x.RegulatoryReporting).MaximumItems(10).WithMessage("DirectDebitTransactionInformation21.RegulatoryReporting may have at most 10 items."); 
         RuleForEach(x => x.RegulatoryReporting).SetValidator(regulatoryReporting3Validator!);
-        RuleFor(x => x.RelatedRemittanceInformation).Must(c => c is null || c.Count() <= 10).WithMessage("DirectDebitTransactionInformation21.RelatedRemittanceInformation may have at most 10 items."); 
+        RuleFor(x => x.RelatedRemittanceInformation).MaximumItems(10).WithMessage("DirectDebitTransactionInformation21.RelatedRemittanceInformation may have at most 10 items."); 
         RuleForEach(x => x.RelatedRemittanceInformation).SetValidator(remittanceLocation4Validator!);
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation11Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);

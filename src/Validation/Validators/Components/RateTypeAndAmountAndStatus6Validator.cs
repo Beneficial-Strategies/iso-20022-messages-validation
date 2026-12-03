@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the value expressed as a rate and an amount.
 /// </remarks>
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class RateTypeAndAmountAndStatus6Validator : AbstractValidator<IRateTypeAndAmountAndStatus6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies rates.
 /// </remarks>
+[SpecificationRule("GrossDividendRate1Rule", "If one occurrence of TaxeRelatedRate is present then at least one occurrence of GrossDividendRate must be present. (MT566 NVR C7).")]
+[UncheckedSpecificationRule("TaxCreditRateRule", "If TaxCreditRate is repeated, then: - TaxCreditRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C3 and C4).", "Checkable (the RateType codes of the occurrences of TaxCreditRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work.")]
+[UncheckedSpecificationRule("GrossDividendRate2Rule", "If GrossDividendRate is repeated, then: - GrossDividendRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C3 and C4).", "Checkable (GrossDividendRate/RateTypeAndAmountAndRateStatus is present and the RateType/Code values of the occurrences are all different), but the reading vocabulary has no uniqueness operator: a follow-up of the area work. The first part (the element is present) alone is checkable.")]
+[UncheckedSpecificationRule("NetDividendRateRule", "If NettDividendRate is repeated, then: - NettDividendRate/RateTypeAndAmountAndRateStatus must be present and - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 566 NVR C3 and C4).", "Checkable (NetDividendRate/RateTypeAndAmountAndRateStatus is present and the RateType/Code values of the occurrences are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.")]
+[SpecificationRule("TaxRelatedRateRule", "If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 566 NVR C3 and C4).")]
 public partial class CorporateActionRate4Validator : AbstractValidator<ICorporateActionRate4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

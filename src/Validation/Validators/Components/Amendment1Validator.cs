@@ -38,7 +38,7 @@ public partial class Amendment1Validator : AbstractValidator<IAmendment1>
         RuleFor(x => x.LocalUndertaking).SetValidator(undertaking11Validator!);
         RuleFor(x => x.DeliveryChannel).SetValidator(communicationChannel1Validator!);
         RuleForEach(x => x.EnclosedFile).SetValidator(document9Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("Amendment1.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("Amendment1.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

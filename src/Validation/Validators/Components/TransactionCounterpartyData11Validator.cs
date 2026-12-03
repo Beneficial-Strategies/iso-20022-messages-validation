@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the details related to the parties involved in the securities lending transaction.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "Following Must be True /Beneficiary Must be present Or /TripartyAgent Must be present Or /Broker Must be present Or /ClearingMember Must be present Or /SettlementParties Must be present Or /AgentLender Must be present")]
 public partial class TransactionCounterpartyData11Validator : AbstractValidator<ITransactionCounterpartyData11>
 {
     /// <summary>Validates with the given validators of its members.</summary>

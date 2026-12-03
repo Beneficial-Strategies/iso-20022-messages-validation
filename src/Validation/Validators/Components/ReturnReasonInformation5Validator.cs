@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Further information on the return reason of the transaction.
 /// </remarks>
+[SpecificationRule("ReturnReasonRule", "If ReturnReason/Code is equal to 'NARR', then at least one occurrence of AdditionalReturnReasonInformation must be present.")]
 public partial class ReturnReasonInformation5Validator : AbstractValidator<IReturnReasonInformation5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

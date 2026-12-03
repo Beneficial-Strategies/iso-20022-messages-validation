@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of characteristics related to a cheque instruction, such as cheque type or cheque number.
 /// </remarks>
+[SpecificationRule("ChequeMaturityDateRule", "If ChequeType is present and is DRFT or ELDR, then ChequeMaturityDate is optional. If ChequeType is not present or is different from DRFT or ELDR, then ChequeMaturityDate is not allowed. Rule rationale: ChequeMaturityDate may be present only when ChequeType is DRFT or ELDR.")]
 public partial class Cheque5Validator : AbstractValidator<ICheque5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

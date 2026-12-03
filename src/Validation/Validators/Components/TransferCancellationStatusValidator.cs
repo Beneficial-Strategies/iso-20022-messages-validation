@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Cancellation status.
 /// </remarks>
+[SpecificationRule("PendingAdditionalInformation", "If Status is Pending, then AdditionalInformation is allowed. If Status is not Pending, then AdditionalInformation is not allowed.")]
 public partial class TransferCancellationStatusValidator : AbstractValidator<ITransferCancellationStatus>
 {
     /// <summary>Validates the type.</summary>

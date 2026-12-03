@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the loan data details in case of a securities lending transaction.
 /// </remarks>
+[UncheckedSpecificationRule("OneElementPresentRule", "Following Must be True /ContractType Must be present Or /Cleared Must be present Or /PortfolioCode Must be present Or /TradingVenue Must be present Or /MasterAgreementType Must be present Or /MaturityDate Must be present Or /GeneralCollateral Must be present Or /Term Must be present Or /Rates Must be present Or /ValueDateAmount Must be present Or /PriceCurrency Must be present Or /Security Must be present Or /OutstandingMarginLoanAmount Must be present Or /PrincipalAmountCurrency Must be present", "the text names ValueDateAmount, OutstandingMarginLoanAmount, which LoanData134 does not have (it has OutstandingMarginLoanCurrency): a defect of the specification's text, no meaning is guessed")]
 public partial class LoanData134Validator : AbstractValidator<ILoanData134>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a decimal number.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareDecimalNumber3Validator : AbstractValidator<ICompareDecimalNumber3>
 {
     /// <summary>Validates the type.</summary>

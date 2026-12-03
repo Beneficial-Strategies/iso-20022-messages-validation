@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about the date and location(s) of a general meeting.
 /// </remarks>
+[SpecificationRule("DateStatus1Rule", "If DateAndTime/DateCode is \"UKWN\" (Unknown), then DateStatus must not be present.")]
 public partial class Meeting6Validator : AbstractValidator<IMeeting6>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,7 +22,7 @@ public partial class Meeting6Validator : AbstractValidator<IMeeting6>
         RuleFor(x => x.DateAndTime).NotNull().WithMessage("Meeting6.DateAndTime is required (1..1)."); 
         RuleFor(x => x.DateAndTime).SetValidator(dateFormat58ChoiceValidator!);
         RuleFor(x => x.Location).NotEmpty().WithMessage("Meeting6.Location must have at least 1 item(s) (1..5)."); 
-        RuleFor(x => x.Location).Must(c => c is null || c.Count() <= 5).WithMessage("Meeting6.Location may have at most 5 items."); 
+        RuleFor(x => x.Location).MaximumItems(5).WithMessage("Meeting6.Location may have at most 5 items."); 
         RuleForEach(x => x.Location).SetValidator(locationFormat1ChoiceValidator!);
         RuleFor(x => x.QuorumQuantity).SetValidator(quorumQuantity1ChoiceValidator!);
 

@@ -17,12 +17,12 @@ public partial class VoteMethods2Validator : AbstractValidator<IVoteMethods2>
         IValidator<ICommunicationAddress4> communicationAddress4Validator
     )
     {
-        RuleFor(x => x.VoteThroughNetwork).Must(c => c is null || c.Count() <= 5).WithMessage("VoteMethods2.VoteThroughNetwork may have at most 5 items."); 
-        RuleFor(x => x.VoteByMail).Must(c => c is null || c.Count() <= 5).WithMessage("VoteMethods2.VoteByMail may have at most 5 items."); 
+        RuleFor(x => x.VoteThroughNetwork).MaximumItems(5).WithMessage("VoteMethods2.VoteThroughNetwork may have at most 5 items."); 
+        RuleFor(x => x.VoteByMail).MaximumItems(5).WithMessage("VoteMethods2.VoteByMail may have at most 5 items."); 
         RuleForEach(x => x.VoteByMail).SetValidator(postalAddress1Validator!);
-        RuleFor(x => x.ElectronicVote).Must(c => c is null || c.Count() <= 5).WithMessage("VoteMethods2.ElectronicVote may have at most 5 items."); 
+        RuleFor(x => x.ElectronicVote).MaximumItems(5).WithMessage("VoteMethods2.ElectronicVote may have at most 5 items."); 
         RuleForEach(x => x.ElectronicVote).SetValidator(communicationAddress4Validator!);
-        RuleFor(x => x.VoteByTelephone).Must(c => c is null || c.Count() <= 5).WithMessage("VoteMethods2.VoteByTelephone may have at most 5 items."); 
+        RuleFor(x => x.VoteByTelephone).MaximumItems(5).WithMessage("VoteMethods2.VoteByTelephone may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

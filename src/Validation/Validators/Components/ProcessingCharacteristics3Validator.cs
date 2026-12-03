@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Processing characteristics linked to the instrument, ie, not to the market.
 /// </remarks>
+[SpecificationRule("DealingCutOffTimeFrameRule", "If DealingCutOffTimeFrame is present then OtherTimeFrameDescription or ReferToOrderDesk or TradeMinus must be present.")]
 public partial class ProcessingCharacteristics3Validator : AbstractValidator<IProcessingCharacteristics3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

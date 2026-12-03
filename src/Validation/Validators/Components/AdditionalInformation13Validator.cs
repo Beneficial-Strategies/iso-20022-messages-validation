@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Additional specific modification criteria.
 /// </remarks>
+[UncheckedSpecificationRule("QuantityRule", "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised.", "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.")]
+[UncheckedSpecificationRule("PartyRule", "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified.", "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data")]
 public partial class AdditionalInformation13Validator : AbstractValidator<IAdditionalInformation13>
 {
     /// <summary>Validates with the given validators of its members.</summary>

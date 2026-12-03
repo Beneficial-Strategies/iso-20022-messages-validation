@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the standing settlement instruction to be applied.
 /// </remarks>
+[SpecificationRule("VendorPresenceRule", "If the settlement standing instruction database is a vendor database, then the vendor must be identified.")]
 public partial class StandingSettlementInstruction16Validator : AbstractValidator<IStandingSettlementInstruction16>
 {
     /// <summary>Validates with the given validators of its members.</summary>

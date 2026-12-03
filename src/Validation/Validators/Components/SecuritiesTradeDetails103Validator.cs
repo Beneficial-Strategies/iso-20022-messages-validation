@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the securities trade.
 /// </remarks>
+[UncheckedSpecificationRule("TradeDateTimeUTCRule", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, for example, of the stock exchange, or of the selling broker for OTC.", "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it")]
+[SpecificationRule("AdditionalDetailsRule", "Unless bilaterally agreed between the sender and receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.")]
 public partial class SecuritiesTradeDetails103Validator : AbstractValidator<ISecuritiesTradeDetails103>
 {
     /// <summary>Validates with the given validators of its members.</summary>

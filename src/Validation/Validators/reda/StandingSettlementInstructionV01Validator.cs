@@ -23,6 +23,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.reda;
 /// -	a global custodian (executing broker, prime broker)
 /// •	A vendor’s application communicating on behalf of the account owner or counterparty.
 /// </remarks>
+[SpecificationRule("CashPartiesCurrencyPresenceRule", "If SettlementDetails/CashPartiesDetails is present then SettlementCurrency must be present.")]
 public partial class StandingSettlementInstructionV01Validator : AbstractValidator<IStandingSettlementInstructionV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

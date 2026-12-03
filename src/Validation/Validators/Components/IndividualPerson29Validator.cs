@@ -20,7 +20,7 @@ public partial class IndividualPerson29Validator : AbstractValidator<IIndividual
         RuleFor(x => x.NamePrefix).SetValidator(namePrefix1ChoiceValidator!);
         RuleFor(x => x.Name).NotDefaultValue().WithMessage("IndividualPerson29.Name is required (1..1)."); 
         RuleFor(x => x.PostalAddress).NotEmpty().WithMessage("IndividualPerson29.PostalAddress must have at least 1 item(s) (1..5)."); 
-        RuleFor(x => x.PostalAddress).Must(c => c is null || c.Count() <= 5).WithMessage("IndividualPerson29.PostalAddress may have at most 5 items."); 
+        RuleFor(x => x.PostalAddress).MaximumItems(5).WithMessage("IndividualPerson29.PostalAddress may have at most 5 items."); 
         RuleForEach(x => x.PostalAddress).SetValidator(postalAddress21Validator!);
         AddHandWrittenRules();
     }

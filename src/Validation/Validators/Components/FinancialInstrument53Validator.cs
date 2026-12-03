@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specify the ISIN(s) and / or LEI(s) that are present in a basket.
 /// </remarks>
+[UncheckedSpecificationRule("BasketInstrumentUniquenessRule", "Where an underlying instrument basket is populated, all ISINs or LEIs must be unique.", "Checkable (the ISINs and LEIs of the basket are distinct), but the reading vocabulary has no uniqueness operator yet: a follow-up of the area work.")]
+[SpecificationRule("OneElementPresentRule", "At least one of 5 elements must be present.")]
 public partial class FinancialInstrument53Validator : AbstractValidator<IFinancialInstrument53>
 {
     /// <summary>Validates the type.</summary>

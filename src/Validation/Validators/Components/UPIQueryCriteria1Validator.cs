@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification through a unique product identifier.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class UPIQueryCriteria1Validator : AbstractValidator<IUPIQueryCriteria1>
 {
     /// <summary>Validates the type.</summary>

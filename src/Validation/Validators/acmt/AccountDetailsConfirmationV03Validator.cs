@@ -14,6 +14,14 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.acmt;
 /// When the AccountDetailsConfirmation is used to confirm execution of an AccountModificationInstruction message, it contains the modified subsets of account details that were specified in the AccountModificationInstruction.
 /// When the AccountDetailsConfirmation is used to reply to a GetAccountDetails message, it returns the selected subsets of account details that were specified in the GetAccountDetails message.
 /// </remarks>
+[SpecificationRule("InvestmentAccountRule", "If ConfirmationDetails/ConfirmationType is ACCO, then InvestmentAccount must be present.")]
+[SpecificationRule("UnitRule", "If SavingsInvestmentPlan is present, then SavingsInvestmentPlan\\Quantity\\Unit is not allowed.")]
+[SpecificationRule("DividendPercentageRule1", "CashSettlement\\RedemptionPaymentInstrument\\DividendPercentage is not allowed.")]
+[SpecificationRule("DividendPercentageRule2", "SavingsInvestmentPlan\\CashSettlement\\RedemptionPaymentInstrument\\DividendPercentage is not allowed.")]
+[SpecificationRule("DividendPercentageRule3", "WithdrawalInvestmentPlan\\CashSettlement\\RedemptionPaymentInstrument\\DividendPercentage is not allowed.")]
+[SpecificationRule("DividendPercentageRule4", "CashSettlement\\InterestPaymentInstrument\\DividendPercentage is not allowed.")]
+[SpecificationRule("DividendPercentageRule5", "SavingsInvestmentPlan\\CashSettlement\\InterestPaymentInstrument\\DividendPercentage is not allowed.")]
+[SpecificationRule("DividendPercentageRule6", "WithdrawalInvestmentPlan\\CashSettlement\\InterestPaymentInstrument\\DividendPercentage is not allowed.")]
 public partial class AccountDetailsConfirmationV03Validator : AbstractValidator<IAccountDetailsConfirmationV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -41,17 +49,17 @@ public partial class AccountDetailsConfirmationV03Validator : AbstractValidator<
         RuleFor(x => x.ConfirmationDetails).SetValidator(accountManagementConfirmation1Validator!);
         RuleFor(x => x.InvestmentAccount).SetValidator(investmentAccount35Validator!);
         RuleFor(x => x.AccountParties).SetValidator(accountParties6Validator!);
-        RuleFor(x => x.Intermediaries).Must(c => c is null || c.Count() <= 10).WithMessage("AccountDetailsConfirmationV03.Intermediaries may have at most 10 items."); 
+        RuleFor(x => x.Intermediaries).MaximumItems(10).WithMessage("AccountDetailsConfirmationV03.Intermediaries may have at most 10 items."); 
         RuleForEach(x => x.Intermediaries).SetValidator(intermediary12Validator!);
         RuleFor(x => x.Placement).SetValidator(referredAgent1Validator!);
         RuleFor(x => x.NewIssueAllocation).SetValidator(newIssueAllocation1Validator!);
-        RuleFor(x => x.SavingsInvestmentPlan).Must(c => c is null || c.Count() <= 50).WithMessage("AccountDetailsConfirmationV03.SavingsInvestmentPlan may have at most 50 items."); 
+        RuleFor(x => x.SavingsInvestmentPlan).MaximumItems(50).WithMessage("AccountDetailsConfirmationV03.SavingsInvestmentPlan may have at most 50 items."); 
         RuleForEach(x => x.SavingsInvestmentPlan).SetValidator(investmentPlan6Validator!);
-        RuleFor(x => x.WithdrawalInvestmentPlan).Must(c => c is null || c.Count() <= 10).WithMessage("AccountDetailsConfirmationV03.WithdrawalInvestmentPlan may have at most 10 items."); 
+        RuleFor(x => x.WithdrawalInvestmentPlan).MaximumItems(10).WithMessage("AccountDetailsConfirmationV03.WithdrawalInvestmentPlan may have at most 10 items."); 
         RuleForEach(x => x.WithdrawalInvestmentPlan).SetValidator(investmentPlan6Validator!);
-        RuleFor(x => x.CashSettlement).Must(c => c is null || c.Count() <= 8).WithMessage("AccountDetailsConfirmationV03.CashSettlement may have at most 8 items."); 
+        RuleFor(x => x.CashSettlement).MaximumItems(8).WithMessage("AccountDetailsConfirmationV03.CashSettlement may have at most 8 items."); 
         RuleForEach(x => x.CashSettlement).SetValidator(investmentFundCashSettlementInformation5Validator!);
-        RuleFor(x => x.ServiceLevelAgreement).Must(c => c is null || c.Count() <= 30).WithMessage("AccountDetailsConfirmationV03.ServiceLevelAgreement may have at most 30 items."); 
+        RuleFor(x => x.ServiceLevelAgreement).MaximumItems(30).WithMessage("AccountDetailsConfirmationV03.ServiceLevelAgreement may have at most 30 items."); 
         RuleForEach(x => x.ServiceLevelAgreement).SetValidator(documentToSend1Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 

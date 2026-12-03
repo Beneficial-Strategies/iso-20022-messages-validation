@@ -9,13 +9,14 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reason for a suspended status.
 /// </remarks>
+[SpecificationRule("OtherCodeRule", "If Structured is OTHR, then AdditionalInformation is mandatory.")]
 public partial class SuspendedStatusReason1Validator : AbstractValidator<ISuspendedStatusReason1>
 {
     /// <summary>Validates the type.</summary>
     public SuspendedStatusReason1Validator()
     {
         RuleFor(x => x.Structured).NotEmpty().WithMessage("SuspendedStatusReason1.Structured must have at least 1 item(s) (1..3)."); 
-        RuleFor(x => x.Structured).Must(c => c is null || c.Count() <= 3).WithMessage("SuspendedStatusReason1.Structured may have at most 3 items."); 
+        RuleFor(x => x.Structured).MaximumItems(3).WithMessage("SuspendedStatusReason1.Structured may have at most 3 items."); 
 
         // ── OtherCodeRule ── if Structured equals OTHR: AdditionalInformation is present
         // If Structured is OTHR, then AdditionalInformation is mandatory.

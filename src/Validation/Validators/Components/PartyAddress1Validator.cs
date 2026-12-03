@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides various address types of a party.
 /// </remarks>
+[SpecificationRule("PartyAddressRule", "At least one message element in the list (AnyBic, PostalAddress, EmailAddress, URLAddress) must be present. More than one message element in the list may be present.")]
 public partial class PartyAddress1Validator : AbstractValidator<IPartyAddress1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

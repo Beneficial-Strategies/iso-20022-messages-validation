@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Description of the financial instrument.
 /// </remarks>
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
 public partial class FinancialInstrumentAttributes46Validator : AbstractValidator<IFinancialInstrumentAttributes46>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -21,11 +21,11 @@ public partial class StatementGroup5Validator : AbstractValidator<IStatementGrou
         RuleFor(x => x.GroupIdentification).NotDefaultValue().WithMessage("StatementGroup5.GroupIdentification is required (1..1)."); 
         RuleFor(x => x.Sender).NotNull().WithMessage("StatementGroup5.Sender is required (1..1)."); 
         RuleFor(x => x.Sender).SetValidator(partyIdentification273Validator!);
-        RuleFor(x => x.SenderIndividualContact).Must(c => c is null || c.Count() <= 2).WithMessage("StatementGroup5.SenderIndividualContact may have at most 2 items."); 
+        RuleFor(x => x.SenderIndividualContact).MaximumItems(2).WithMessage("StatementGroup5.SenderIndividualContact may have at most 2 items."); 
         RuleForEach(x => x.SenderIndividualContact).SetValidator(contact13Validator!);
         RuleFor(x => x.Receiver).NotNull().WithMessage("StatementGroup5.Receiver is required (1..1)."); 
         RuleFor(x => x.Receiver).SetValidator(partyIdentification273Validator!);
-        RuleFor(x => x.ReceiverIndividualContact).Must(c => c is null || c.Count() <= 2).WithMessage("StatementGroup5.ReceiverIndividualContact may have at most 2 items."); 
+        RuleFor(x => x.ReceiverIndividualContact).MaximumItems(2).WithMessage("StatementGroup5.ReceiverIndividualContact may have at most 2 items."); 
         RuleForEach(x => x.ReceiverIndividualContact).SetValidator(contact13Validator!);
         RuleFor(x => x.BillingStatement).NotEmpty().WithMessage("StatementGroup5.BillingStatement must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.BillingStatement).SetValidator(billingStatement5Validator!);

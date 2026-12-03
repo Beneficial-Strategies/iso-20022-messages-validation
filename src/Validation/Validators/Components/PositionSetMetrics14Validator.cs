@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Variables used to quantify the different calculations for position sets and currency position sets reports.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class PositionSetMetrics14Validator : AbstractValidator<IPositionSetMetrics14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information that locates and identifies a specific address, as defined by postal services.
 /// </remarks>
+[SpecificationRule("MailingIndicatorRule", "If RegistrationAddressIndicator is \"true\" or \"1\" (Yes), then MailingIndicator must be \"true\" or \"1\".")]
 public partial class PostalAddress3Validator : AbstractValidator<IPostalAddress3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

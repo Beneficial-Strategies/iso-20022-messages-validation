@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.reda;
 ///
 /// The RequestToPayDebtorActivationAmendmentRequest message is sent by the debtor RTP (Request To Pay) provider to the creditor RTP provider and optionally from the debtor to its RTP provider and from the creditor RTP provider to the creditor to request for the amendment of the debtor activation of the RTP service with that specific creditor.
 /// </remarks>
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class RequestToPayDebtorActivationAmendmentRequestV02Validator : AbstractValidator<IRequestToPayDebtorActivationAmendmentRequestV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>

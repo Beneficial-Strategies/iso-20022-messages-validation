@@ -21,7 +21,7 @@ public partial class OpeningConditions1Validator : AbstractValidator<IOpeningCon
         RuleFor(x => x.SettlementCurrency).SetValidator(activeCurrencyCodeValidator!);
         RuleFor(x => x.ValuationDate).NotDefaultValue().WithMessage("OpeningConditions1.ValuationDate is required (1..1)."); 
         RuleFor(x => x.SettlementRateSource).NotEmpty().WithMessage("OpeningConditions1.SettlementRateSource must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.SettlementRateSource).Must(c => c is null || c.Count() <= 2).WithMessage("OpeningConditions1.SettlementRateSource may have at most 2 items."); 
+        RuleFor(x => x.SettlementRateSource).MaximumItems(2).WithMessage("OpeningConditions1.SettlementRateSource may have at most 2 items."); 
         RuleForEach(x => x.SettlementRateSource).SetValidator(settlementRateSource1Validator!);
         AddHandWrittenRules();
     }

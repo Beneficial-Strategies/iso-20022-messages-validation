@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Status of the securities account processed in the system.
 /// </remarks>
+[SpecificationRule("StatusReasonRule", "If Status equals REJT (Rejected) then StatusReason must be present.")]
+[SpecificationRule("PresenceRule", "If Status equals COMP (Completed) then RelatedSecuritiesAccount must be present.")]
 public partial class SecuritiesAccountStatus2Validator : AbstractValidator<ISecuritiesAccountStatus2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

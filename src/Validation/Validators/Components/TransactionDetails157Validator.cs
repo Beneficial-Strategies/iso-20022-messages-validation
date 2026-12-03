@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the details of the transaction.
 /// </remarks>
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress3Rule", "Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.")]
 public partial class TransactionDetails157Validator : AbstractValidator<ITransactionDetails157>
 {
     /// <summary>Validates with the given validators of its members.</summary>

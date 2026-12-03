@@ -17,7 +17,7 @@ public partial class ReorganisationInstructionDetailsSD4Validator : AbstractVali
         IValidator<IContactIdentification5> contactIdentification5Validator
     )
     {
-        RuleFor(x => x.RejectionReason).Must(c => c is null || c.Count() <= 6).WithMessage("ReorganisationInstructionDetailsSD4.RejectionReason may have at most 6 items."); 
+        RuleFor(x => x.RejectionReason).MaximumItems(6).WithMessage("ReorganisationInstructionDetailsSD4.RejectionReason may have at most 6 items."); 
         RuleFor(x => x.ProtectIdentification).NotDefaultValue().WithMessage("ReorganisationInstructionDetailsSD4.ProtectIdentification is required (1..1)."); 
         RuleFor(x => x.SecuritiesQuantityDetails).SetValidator(securitiesQuantityDetailsSD4Validator!);
         RuleFor(x => x.ContactPerson).SetValidator(contactIdentification5Validator!);

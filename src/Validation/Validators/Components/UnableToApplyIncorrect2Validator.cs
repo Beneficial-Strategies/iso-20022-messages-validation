@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the details of incorrect information.
 /// </remarks>
+[SpecificationRule("AdditionalIncorrectInformationRule", "If Code is equal to NARR (Narrative), then AdditionalIncorrectInformation must be present.")]
 public partial class UnableToApplyIncorrect2Validator : AbstractValidator<IUnableToApplyIncorrect2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

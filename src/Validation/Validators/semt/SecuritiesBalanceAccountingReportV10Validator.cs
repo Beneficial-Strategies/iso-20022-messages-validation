@@ -26,6 +26,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// - provide a third party with a copy of a message for information,
 /// - re-send to a third party a copy of a message for information using the relevant elements in the Business Application Header.
 /// </remarks>
+[SpecificationRule("BalanceForAccountOrSubAccountDetailsRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes), then either BalanceForAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is FALSE (No), then BalanceForAccount and SubAccountDetails must be absent.")]
+[SpecificationRule("BalanceForAccountReportingRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is FALSE (NO), then BalanceForAccount must be present and Sub Account Details must be absent.")]
+[SpecificationRule("SubAccountDetailsBalanceForAccountPresenceRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present and BalanceForAccount must be absent.")]
 public partial class SecuritiesBalanceAccountingReportV10Validator : AbstractValidator<ISecuritiesBalanceAccountingReportV10>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -49,7 +52,7 @@ public partial class SecuritiesBalanceAccountingReportV10Validator : AbstractVal
         RuleFor(x => x.AccountServicer).SetValidator(partyIdentification136Validator!);
         RuleFor(x => x.SafekeepingAccount).NotNull().WithMessage("SecuritiesBalanceAccountingReportV10.SafekeepingAccount is required (1..1)."); 
         RuleFor(x => x.SafekeepingAccount).SetValidator(securitiesAccount26Validator!);
-        RuleFor(x => x.IntermediaryInformation).Must(c => c is null || c.Count() <= 10).WithMessage("SecuritiesBalanceAccountingReportV10.IntermediaryInformation may have at most 10 items."); 
+        RuleFor(x => x.IntermediaryInformation).MaximumItems(10).WithMessage("SecuritiesBalanceAccountingReportV10.IntermediaryInformation may have at most 10 items."); 
         RuleForEach(x => x.IntermediaryInformation).SetValidator(intermediary44Validator!);
         RuleForEach(x => x.BalanceForAccount).SetValidator(aggregateBalanceInformation37Validator!);
         RuleForEach(x => x.SubAccountDetails).SetValidator(subAccountIdentification56Validator!);

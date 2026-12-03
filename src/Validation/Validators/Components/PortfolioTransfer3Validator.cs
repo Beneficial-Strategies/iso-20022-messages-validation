@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Type of product and assets to be transferred.
 /// </remarks>
+[SpecificationRule("PaymentDetailsRule", "Either PaymentDetails or one or more occurrences of FinancialInstrumentAssetForTransfer/PaymentDetails may be present, but not both.")]
 public partial class PortfolioTransfer3Validator : AbstractValidator<IPortfolioTransfer3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

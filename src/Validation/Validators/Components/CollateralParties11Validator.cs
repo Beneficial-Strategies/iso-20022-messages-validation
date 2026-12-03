@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the chain of collateral parties of counterparty of Party A.
 /// </remarks>
+[SpecificationRule("CollateralAccountOrBlockChainAddress1Rule", "If CollateralAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("CollateralAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, CollateralAccount must be absent.")]
 public partial class CollateralParties11Validator : AbstractValidator<ICollateralParties11>
 {
     /// <summary>Validates with the given validators of its members.</summary>

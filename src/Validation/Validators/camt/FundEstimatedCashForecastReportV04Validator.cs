@@ -20,6 +20,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// -	to provide cash in and cash out amounts for more than one fund/sub fund, and more than one share classes (two or more FundOrSubFundDetails sequences and two or more EstimatedFundCashForecastDetails sequences and used); however, it should be noted that, in this usage, there is no way to determine which share class belongs to which fund/sub fund from the message content itself, which may not be desirable and the use of this kind of combination should be bilaterally agreed.
 /// This message allows the report provider to report estimated cash movements in or out of a fund, but does not allow the Sender to categorise these movements, for example by country, or to give details of the underlying orders, commission or charges. If the report provider wishes to give detailed information related to estimated cash movements, then the FundDetailedEstimatedCashForecastReport message must be used.
 /// </remarks>
+[SpecificationRule("TradeDate1Rule", "If any occurrence of EstimatedFundCashForecastDetails is present, then any occurrence of FundOrSubFundDetails/TradeDateTime is not allowed.")]
+[SpecificationRule("PreviousTradeDateRule", "If any occurrence of EstimatedFundCashForecastDetails is present, then any occurrence of FundOrSubFundDetails/PreviousDateTime is not allowed.")]
+[SpecificationRule("TradeDate2Rule", "If EstimatedFundCashForecastDetails is not present, then at least one occurrence of FundOrSubFundDetails/TradeDateTime must be present.")]
+[SpecificationRule("ConsolidatedNetCashRule", "If ConsolidatedNetCashForecast is present, then at least one occurrence of either FundOrSubFundDetails or EstimatedFundCashForecastDetails must be present. Both FundOrSubFundDetails and EstimatedFundCashForecastDetails may be present.")]
 public partial class FundEstimatedCashForecastReportV04Validator : AbstractValidator<IFundEstimatedCashForecastReportV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

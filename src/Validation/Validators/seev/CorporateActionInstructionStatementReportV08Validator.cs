@@ -15,6 +15,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// - provide a third party with a copy of a message for information (the sub-function of the message is Copy),
 /// - re-send to a third party a copy of a message for information (the sub-function of the message is Copy Duplicate), using the relevant elements in the business application header (BAH).
 /// </remarks>
+[SpecificationRule("MultipleAccountAndStatementDetailsRule", "If StatementGeneralDetails/ReportingType is MASE (Multiple Accounts) then AccountAndStatementDetails may be repeated and AccountAndStatementDetails/CorporateActionEventAndBalance must not be repeated in any occurrences of AccountAndStatementDetails. If StatementGeneralDetails/ReportingType is SAME (Multiple Events) then AccountAndStatementDetails must not be repeated, and AccountAndStatementDetails/CorporateActionEventAndBalance may be repeated.")]
+[SpecificationRule("CorporateActionEventAndBalanceRule", "If StatementGeneralDetails/ActivityIndicator is 'true' or '1' (Yes) then at least one occurrence of AccountAndStatementDetails/CorporateActionEventAndBalance must be present. If StatementGeneralDetails/ActivityIndicator is 'false' or '0' (No) then AccountAndStatementDetails/CorporateActionEventAndBalance must not be present in any occurrences of AccountAndStatementDetails.")]
 public partial class CorporateActionInstructionStatementReportV08Validator : AbstractValidator<ICorporateActionInstructionStatementReportV08>
 {
     /// <summary>Validates with the given validators of its members.</summary>

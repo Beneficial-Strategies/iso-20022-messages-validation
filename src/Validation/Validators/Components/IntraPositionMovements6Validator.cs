@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the transactions in the response.
 /// </remarks>
+[SpecificationRule("SafekeepingAccountRule", "SafekeepingAccount must be present or Movement(*)/SafekeepingAccount must be present, but not both.")]
+[SpecificationRule("AccountOwnerRule", "AccountOwner must be present or Movement(*)/AccountOwner must be present, but not both.")]
+[SpecificationRule("StatusAndReasonRule", "StatusAndReason must be present or Movement(*)/StatusAndReason must be present, but not both.")]
 public partial class IntraPositionMovements6Validator : AbstractValidator<IIntraPositionMovements6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

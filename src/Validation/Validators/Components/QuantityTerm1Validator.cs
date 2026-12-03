@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Describes the notional quantity frequency.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class QuantityTerm1Validator : AbstractValidator<IQuantityTerm1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

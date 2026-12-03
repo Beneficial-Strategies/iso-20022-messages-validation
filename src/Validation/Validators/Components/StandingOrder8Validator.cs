@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// New standing order values.
 /// </remarks>
+[SpecificationRule("ModifyStandingOrderValueSetRule", "At least one element must be present.")]
 public partial class StandingOrder8Validator : AbstractValidator<IStandingOrder8>
 {
     /// <summary>Validates with the given validators of its members.</summary>

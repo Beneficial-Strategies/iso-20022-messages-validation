@@ -17,6 +17,16 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pacs;
 /// The PaymentReturn message refers to the original instruction(s) by means of references only or by means of references and a set of elements from the original instruction.
 /// .
 /// </remarks>
+[SpecificationRule("GroupReturnAndTransactionInformationRule", "If GroupHeader/GroupReturn is true, then TransactionInformation is not allowed. If GroupHeader/GroupReturn is false, then at least one occurrence of TransactionInformation must be present.")]
+[SpecificationRule("InstructedAgentRule", "If GroupHeader/InstructedAgent is present, then TransactionInformation/InstructedAgent is not allowed.")]
+[SpecificationRule("InstructingAgentRule", "If GroupHeader/InstructingAgent is present, then TransactionInformation/InstructingAgent is not allowed.")]
+[SpecificationRule("InterbankSettlementDateRule", "If GroupHeader/InterbankSettlementDate is present, then TransactionInformation/InterbankSettlementDate is not allowed. If GroupHeader/InterbankSettlementDate is not present, then TransactionInformation/InterbankSettlementDate must be present.")]
+[SpecificationRule("GroupReturnAndNumberOfTransactionsRule", "If GroupHeader/GroupReturn is false, then GroupHeader/NumberOfTransactions must equal the number of occurrences of TransactionInformation.")]
+[SpecificationRule("GroupReturnAndReturnReasonRule", "If GroupHeader/GroupReturn is true, then OriginalGroupInformation/ReturnReasonInformation/ReturnReason must be present.")]
+[SpecificationRule("TotalReturnedInterbankSettlementAmount1Rule", "If GroupHeader/TotalReturnedInterbankSettlementAmount is present, then all occurrences of TransactionInformation/ReturnedInterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalReturnedInterbankSettlementAmount. .")]
+[SpecificationRule("TotalReturnedInterbankSettlementAmount2Rule", "GroupHeader/TotalReturnedInterbankSettlementAmount must equal the sum of all occurrences of TransactionInformation/ReturnedInterbankSettlementAmount when present.")]
+[SpecificationRule("OriginalGroupInformationRule", "If OriginalGroupInformation is present, then TransactionInformation/OriginalGroupInformation is not allowed.")]
+[SpecificationRule("SettlementMethodRule", "GroupHeader/SettlementInformation/SettlementMethod/COVE is not allowed when returning direct debit transactions.")]
 public partial class PaymentReturnV01Validator : AbstractValidator<IPaymentReturnV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

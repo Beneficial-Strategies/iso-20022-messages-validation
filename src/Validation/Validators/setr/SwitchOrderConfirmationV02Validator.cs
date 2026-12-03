@@ -13,6 +13,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// Usage
 /// The SwitchOrderConfirmation message is sent to confirm that all the legs of the switch have been executed.
 /// </remarks>
+[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
 public partial class SwitchOrderConfirmationV02Validator : AbstractValidator<ISwitchOrderConfirmationV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -31,7 +32,7 @@ public partial class SwitchOrderConfirmationV02Validator : AbstractValidator<ISw
         RuleFor(x => x.RelatedReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.SwitchExecutionDetails).NotNull().WithMessage("SwitchOrderConfirmationV02.SwitchExecutionDetails is required (1..1)."); 
         RuleFor(x => x.SwitchExecutionDetails).SetValidator(switchExecution3Validator!);
-        RuleFor(x => x.IntermediaryDetails).Must(c => c is null || c.Count() <= 10).WithMessage("SwitchOrderConfirmationV02.IntermediaryDetails may have at most 10 items."); 
+        RuleFor(x => x.IntermediaryDetails).MaximumItems(10).WithMessage("SwitchOrderConfirmationV02.IntermediaryDetails may have at most 10 items."); 
         RuleForEach(x => x.IntermediaryDetails).SetValidator(intermediary4Validator!);
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation1Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);

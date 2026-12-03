@@ -44,7 +44,7 @@ public partial class RequestedModification11Validator : AbstractValidator<IReque
         RuleFor(x => x.Purpose).SetValidator(purpose2ChoiceValidator!);
         RuleForEach(x => x.InstructionForNextAgent).SetValidator(instructionForNextAgent1Validator!);
         RuleForEach(x => x.InstructionForCreditorAgent).SetValidator(instructionForCreditorAgent3Validator!);
-        RuleFor(x => x.RelatedRemittanceInformation).Must(c => c is null || c.Count() <= 10).WithMessage("RequestedModification11.RelatedRemittanceInformation may have at most 10 items."); 
+        RuleFor(x => x.RelatedRemittanceInformation).MaximumItems(10).WithMessage("RequestedModification11.RelatedRemittanceInformation may have at most 10 items."); 
         RuleForEach(x => x.RelatedRemittanceInformation).SetValidator(remittanceLocation8Validator!);
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation22Validator!);
         AddHandWrittenRules();

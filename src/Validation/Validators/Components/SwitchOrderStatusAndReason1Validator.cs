@@ -31,7 +31,7 @@ public partial class SwitchOrderStatusAndReason1Validator : AbstractValidator<IS
         RuleFor(x => x.ConditionallyAccepted).NotNull().WithMessage("SwitchOrderStatusAndReason1.ConditionallyAccepted is required (1..1)."); 
         RuleFor(x => x.ConditionallyAccepted).SetValidator(conditionallyAcceptedStatus2Validator!);
         RuleFor(x => x.Rejected).NotEmpty().WithMessage("SwitchOrderStatusAndReason1.Rejected must have at least 1 item(s) (1..10)."); 
-        RuleFor(x => x.Rejected).Must(c => c is null || c.Count() <= 10).WithMessage("SwitchOrderStatusAndReason1.Rejected may have at most 10 items."); 
+        RuleFor(x => x.Rejected).MaximumItems(10).WithMessage("SwitchOrderStatusAndReason1.Rejected may have at most 10 items."); 
         RuleForEach(x => x.Rejected).SetValidator(rejectedStatus6Validator!);
         RuleFor(x => x.Suspended).NotNull().WithMessage("SwitchOrderStatusAndReason1.Suspended is required (1..1)."); 
         RuleFor(x => x.Suspended).SetValidator(suspendedStatus2Validator!);

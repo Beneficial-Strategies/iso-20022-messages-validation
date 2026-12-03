@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Subbalances providing additional information on a specific position but that is not to be accounted for in the building of the aggregate balance, for example, registered.
 /// </remarks>
+[SpecificationRule("SubBalanceAdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field.")]
+[SpecificationRule("EligibleForCollateralPurposesRule", "If Subbalance type is EligibleForCollateralPurposes, then QuantityAndAvailability cannot be used.")]
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
 public partial class AdditionalBalanceInformation9Validator : AbstractValidator<IAdditionalBalanceInformation9>
 {
     /// <summary>Validates with the given validators of its members.</summary>

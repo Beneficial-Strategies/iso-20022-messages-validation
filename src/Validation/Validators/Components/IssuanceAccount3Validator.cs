@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines the account to or from which a securities entry is made and the usage type.
 /// </remarks>
+[SpecificationRule("IssuanceAccountOrBlockChainAddress1Rule", "If IssuanceAccount is present, IssuanceBlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("IssuanceAccountOrBlockChainAddress2Rule", "If IssuanceBlockChainAddressOrWallet is present, IssuanceAccount must be absent.")]
+[SpecificationRule("SecuritiesAccountOrBlockChainAddress3Rule", "Either IssuanceAccount or IssuanceBlockChainAddressOrWallet must be present but not both.")]
 public partial class IssuanceAccount3Validator : AbstractValidator<IIssuanceAccount3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

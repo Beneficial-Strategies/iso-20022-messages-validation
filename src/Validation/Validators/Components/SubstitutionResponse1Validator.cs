@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details about the collateral substitution response.
 /// </remarks>
+[SpecificationRule("CollateralSubstitutionAcceptancePresenceRule", "If Response Type equals Accepted then CollateralSubstitutionAcceptanceDetails must be present.")]
+[SpecificationRule("CollateralSubstitutionRejectionPresenceRule", "If Response Type equals Rejected then CollateralSubstitutionRejectionDetails must be present.")]
 public partial class SubstitutionResponse1Validator : AbstractValidator<ISubstitutionResponse1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

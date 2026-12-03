@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Order to invest the investor's principal in an investment fund.
 /// </remarks>
+[SpecificationRule("BulkCashSettlementDetails1Rule", "Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.")]
+[UncheckedSpecificationRule("SettlementCurrency5Rule", "If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same as IndividualOrderDetails/RequestedSettlementCurrency in all occurrences of IndividualOrderDetails.", "the text names IndividualOrderDetails/RequestedSettlementCurrency, which the items of SubscriptionMultipleOrder2 do not have: a defect of the specification's text, no meaning is guessed")]
 public partial class SubscriptionMultipleOrder2Validator : AbstractValidator<ISubscriptionMultipleOrder2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

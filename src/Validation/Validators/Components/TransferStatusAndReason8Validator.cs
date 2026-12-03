@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about the status of a transfer instruction and its reason.
 /// </remarks>
+[UncheckedSpecificationRule("TransferStatusEventType1Rule", "If at least one occurence of TransferEventType is Information (INFO) then TransferStatus/Status/Status must be equal to Received (RECE).", "the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.")]
+[UncheckedSpecificationRule("TransferStatusEventType2Rule", "If at least one occurence of TransferEventType is ConversionStatus (CONV) then TransferStatus/Status/Status must be equal to Received (RECE).", "the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.")]
+[SpecificationRule("ConversionRule", "If at least one occurence of TransferEventType is ConversionStatus (CONV) then Conversion must be present.")]
 public partial class TransferStatusAndReason8Validator : AbstractValidator<ITransferStatusAndReason8>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics of an investment plan.
 /// </remarks>
+[SpecificationRule("InvestmentPlanRule", "If PlanType/Code is not INVP the AdditionalSubscription and AdditionalSubscriptionFunction must not be present.")]
 public partial class InvestmentPlanCharacteristics1Validator : AbstractValidator<IInvestmentPlanCharacteristics1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

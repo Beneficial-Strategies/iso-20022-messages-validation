@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the elements that identify a proxy appointed to represent a party authorised to vote at a shareholders meeting.
 /// </remarks>
+[SpecificationRule("ProxyAppointment1Rule", "If ProxyType is DISC or HLDR, then PersonDetails must be present.")]
 public partial class Proxy2Validator : AbstractValidator<IProxy2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

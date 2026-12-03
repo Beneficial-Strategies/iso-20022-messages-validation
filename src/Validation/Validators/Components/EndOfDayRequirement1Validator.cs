@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Obligations of a clearing member with respect to a central counterparty that are calculated based on end of day positions.
 /// </remarks>
+[SpecificationRule("MarginPresenceRule", "At least one margin (initial or variation) must be present.")]
 public partial class EndOfDayRequirement1Validator : AbstractValidator<IEndOfDayRequirement1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

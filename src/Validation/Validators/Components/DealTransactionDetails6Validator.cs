@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the triparty collateral transaction deal.
 /// </remarks>
+[UncheckedSpecificationRule("OvernightFrequencyRateFixingForFloatingOnly", "The Overnight Frequency Rate Fixing flag can be used only for floating rates.", "the text does not say which element makes a rate floating (PricingRateAndIndex holds a Rate or a RateIndexDetails) and names a flag where the element is a choice: no meaning is guessed; to be ruled on")]
+[SpecificationRule("OptionTypePresenceRule", "If OptionType is present then TerminationOption is not allowed.")]
+[SpecificationRule("TerminationOptionPresenceRule", "If TerminationOption is present then OptionType is not allowed.")]
 public partial class DealTransactionDetails6Validator : AbstractValidator<IDealTransactionDetails6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

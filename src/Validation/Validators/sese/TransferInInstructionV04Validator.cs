@@ -13,6 +13,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// Usage
 /// The TransferInInstruction message is used to instruct the receipt of a financial instrument from another account, either owned by the instructing party or by a third party.
 /// </remarks>
+[SpecificationRule("RequestedSettlementDateRule", "Either TransferDetails\\RequestedSettlementDate or SettlementDetails\\RequestedSettlementDate may be present, but not both.")]
 public partial class TransferInInstructionV04Validator : AbstractValidator<ITransferInInstructionV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

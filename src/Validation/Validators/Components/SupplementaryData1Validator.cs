@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Additional information that can not be captured in the structured fields and/or any other specific block.
 /// </remarks>
+[UncheckedSpecificationRule("SupplementaryDataRule", "This component may not be used without the explicit approval of a SEG and submission to the RA of ISO 20022 compliant structure(s) to be used in the Envelope element.", "a matter of governance (approval of a standards evaluation group), not of the message's data")]
 public partial class SupplementaryData1Validator : AbstractValidator<ISupplementaryData1>
 {
     /// <summary>Validates the type.</summary>

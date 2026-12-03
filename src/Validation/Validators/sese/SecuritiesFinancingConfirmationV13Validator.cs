@@ -19,6 +19,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - provide a third party with a copy of a message for information,
 /// - re-send to a third party a copy of a message for information using the relevant elements in the Business Application Header.
 /// </remarks>
+[SpecificationRule("BuyerSSIRule", "If standing settlement instruction applies and the confirmation is on a delivery, then Buyer must be present.")]
+[SpecificationRule("SellerSSIRule", "If standing settlement instruction applies and the confirmation is on a receive, then Seller must be present.")]
+[SpecificationRule("DeliveringDepositoryAndParty1Rule", "If the confirmation is on a receive and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present.")]
+[SpecificationRule("ReceivingDepositoryAndParty1Rule", "If the confirmation is on a delivery and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present.")]
+[SpecificationRule("SettledAmountRule", "If the instruction is against payment, then SettledAmount must be present.")]
 public partial class SecuritiesFinancingConfirmationV13Validator : AbstractValidator<ISecuritiesFinancingConfirmationV13>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -59,7 +64,7 @@ public partial class SecuritiesFinancingConfirmationV13Validator : AbstractValid
         RuleFor(x => x.CashParties).SetValidator(cashParties41Validator!);
         RuleFor(x => x.SettledAmount).SetValidator(amountAndDirection94Validator!);
         RuleFor(x => x.OtherAmounts).SetValidator(otherAmounts47Validator!);
-        RuleFor(x => x.DigitalPaymentSettlement).Must(c => c is null || c.Count() <= 2).WithMessage("SecuritiesFinancingConfirmationV13.DigitalPaymentSettlement may have at most 2 items."); 
+        RuleFor(x => x.DigitalPaymentSettlement).MaximumItems(2).WithMessage("SecuritiesFinancingConfirmationV13.DigitalPaymentSettlement may have at most 2 items."); 
         RuleForEach(x => x.DigitalPaymentSettlement).SetValidator(digitalPaymentSettlement1Validator!);
         RuleFor(x => x.OtherBusinessParties).SetValidator(otherParties43Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);

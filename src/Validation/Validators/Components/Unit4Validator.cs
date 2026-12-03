@@ -19,7 +19,7 @@ public partial class Unit4Validator : AbstractValidator<IUnit4>
     {
         RuleFor(x => x.TotalUnitsNumber).NotNull().WithMessage("Unit4.TotalUnitsNumber is required (1..1)."); 
         RuleFor(x => x.TotalUnitsNumber).SetValidator(financialInstrumentQuantity1Validator!);
-        RuleFor(x => x.UnitDetails).Must(c => c is null || c.Count() <= 2).WithMessage("Unit4.UnitDetails may have at most 2 items."); 
+        RuleFor(x => x.UnitDetails).MaximumItems(2).WithMessage("Unit4.UnitDetails may have at most 2 items."); 
         RuleForEach(x => x.UnitDetails).SetValidator(unit5Validator!);
         AddHandWrittenRules();
     }

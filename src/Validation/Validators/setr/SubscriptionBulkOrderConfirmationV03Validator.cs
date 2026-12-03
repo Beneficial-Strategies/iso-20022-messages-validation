@@ -16,6 +16,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// A SubscriptionBulkOrder must in all cases be responded to by a SubscriptionBulkOrderConfirmation and in no circumstances by a SubscriptionOrderConfirmation.
 /// If the executing party needs to confirm a SubscriptionOrder instruction, then the SubscriptionOrderConfirmation must be used.
 /// </remarks>
+[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
+[UncheckedSpecificationRule("OrderReferenceRule", "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.", "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated")]
+[SpecificationRule("RelatedPartiesDetailsRule", "Either RelatedPartiesDetails or BulkExecutionDetails/IndividualExecutionDetails/RelatedPartiesDetails may be present, but not both.")]
 public partial class SubscriptionBulkOrderConfirmationV03Validator : AbstractValidator<ISubscriptionBulkOrderConfirmationV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -35,7 +38,7 @@ public partial class SubscriptionBulkOrderConfirmationV03Validator : AbstractVal
         RuleFor(x => x.RelatedReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.BulkExecutionDetails).NotNull().WithMessage("SubscriptionBulkOrderConfirmationV03.BulkExecutionDetails is required (1..1)."); 
         RuleFor(x => x.BulkExecutionDetails).SetValidator(subscriptionBulkExecution3Validator!);
-        RuleFor(x => x.RelatedPartyDetails).Must(c => c is null || c.Count() <= 10).WithMessage("SubscriptionBulkOrderConfirmationV03.RelatedPartyDetails may have at most 10 items."); 
+        RuleFor(x => x.RelatedPartyDetails).MaximumItems(10).WithMessage("SubscriptionBulkOrderConfirmationV03.RelatedPartyDetails may have at most 10 items."); 
         RuleForEach(x => x.RelatedPartyDetails).SetValidator(intermediary9Validator!);
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation2Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);

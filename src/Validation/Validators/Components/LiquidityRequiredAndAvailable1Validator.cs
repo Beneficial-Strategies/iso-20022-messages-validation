@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Obligations of a legal entity or other financial construct that must be met in cash and the resources such legal entity of financial construct has available to meet those obligations.
 /// </remarks>
+[UncheckedSpecificationRule("LiquidityHorizonRule", "In each iteration, the value of LiquidityHorizon must be different.", "Checkable only across the repetitions of the type, which the parent holds (not the type itself): the rule is the parent's.")]
 public partial class LiquidityRequiredAndAvailable1Validator : AbstractValidator<ILiquidityRequiredAndAvailable1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

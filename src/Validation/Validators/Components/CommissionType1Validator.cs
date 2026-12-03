@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specification of the commission type.
 /// </remarks>
+[SpecificationRule("OtherCodeRule", "If Structured is OTHR, then AdditionalInformation is mandatory.")]
 public partial class CommissionType1Validator : AbstractValidator<ICommissionType1>
 {
     /// <summary>Validates the type.</summary>

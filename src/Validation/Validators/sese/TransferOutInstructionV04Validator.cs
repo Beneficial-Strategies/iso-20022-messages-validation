@@ -13,6 +13,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// Usage
 /// The TransferOutInstruction message is used to instruct the withdrawal of a financial instrument from one account and deliver it to either another account or to a third party.
 /// </remarks>
+[SpecificationRule("RequestedSettlementDateRule", "Either TransferDetails\\RequestedSettlementDate or SettlementDetails\\RequestedSettlementDate may be present, but not both.")]
 public partial class TransferOutInstructionV04Validator : AbstractValidator<ITransferOutInstructionV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

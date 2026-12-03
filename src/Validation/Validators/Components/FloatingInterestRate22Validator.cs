@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the index used to define the rate and the basis point spread.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "Following Must be True /ReferenceRate Must be present Or /Term Must be present Or /PaymentFrequency Must be present Or /ResetFrequency Must be present Or /Spread Must be present Or /RateAdjustment Must be present Or /DayCountBasis Must be present")]
 public partial class FloatingInterestRate22Validator : AbstractValidator<IFloatingInterestRate22>
 {
     /// <summary>Validates with the given validators of its members.</summary>

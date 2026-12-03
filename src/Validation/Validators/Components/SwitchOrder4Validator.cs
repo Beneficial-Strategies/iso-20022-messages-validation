@@ -9,6 +9,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Transfer from one investment fund/fund class to another investment fund or investment fund class by the investor. A switch is composed of one or several subscription legs, and one or several redemption legs.
 /// </remarks>
+[SpecificationRule("TotalSubscriptionAmountRule", "If RedemptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalSubscriptionAmount is present, then TotalSubscriptionAmount must be present. If RedemptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalSubscriptionAmount is not present, then TotalSubscriptionAmount is optional.")]
+[SpecificationRule("TotalRedemptionAmountRule", "If SubscriptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalRedemptionAmount is present, then TotalRedemptionAmount must also be present. If SubscriptionLegDetails/FinancialInstrumentQuantityChoice/PercentageOfTotalRedemptionAmount is not present, then TotalRedemptionAmount is optional.")]
+[SpecificationRule("FinancialInstrumentQuantity1Rule", "If SubscriptionLegDetails/FinancialInstrumentQuantityChoice is not present, then RedemptionLegDetails/FinancialInstrumentQuantityChoice is mandatory in each occurrence of RedemptionLegDetails. If SubscriptionLegDetails/FinancialInstrumentQuantityChoice is present, then it must be present in each occurrence of SubscriptionLegDetails.")]
+[SpecificationRule("InvestmentAccountDetailsRule", "Either InvestmentAccountDetails or (all occurrences of SubscriptionLegDetails/InvestmentAccountDetails and of RedemptionLegDetails/InvestmentAccountDetails) must be present, but not both.")]
+[UncheckedSpecificationRule("OrderOriginatorEligibilityRule", "Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present.", "the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed")]
 public partial class SwitchOrder4Validator : AbstractValidator<ISwitchOrder4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -30,7 +35,7 @@ public partial class SwitchOrder4Validator : AbstractValidator<ISwitchOrder4>
         RuleFor(x => x.ExpiryDateTime).SetValidator(dateAndDateTimeChoiceValidator!);
         When(x => x.AdditionalCashIn is not null, () => RuleFor(x => (string)x.AdditionalCashIn!.Currency).NotEmpty().WithMessage("SwitchOrder4.AdditionalCashIn.Currency is required.")); 
         When(x => x.ResultingCashOut is not null, () => RuleFor(x => (string)x.ResultingCashOut!.Currency).NotEmpty().WithMessage("SwitchOrder4.ResultingCashOut.Currency is required.")); 
-        RuleFor(x => x.RelatedPartyDetails).Must(c => c is null || c.Count() <= 10).WithMessage("SwitchOrder4.RelatedPartyDetails may have at most 10 items."); 
+        RuleFor(x => x.RelatedPartyDetails).MaximumItems(10).WithMessage("SwitchOrder4.RelatedPartyDetails may have at most 10 items."); 
         RuleForEach(x => x.RelatedPartyDetails).SetValidator(intermediary8Validator!);
         RuleFor(x => x.RedemptionLegDetails).NotEmpty().WithMessage("SwitchOrder4.RedemptionLegDetails must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.RedemptionLegDetails).SetValidator(switchRedemptionLegOrder3Validator!);

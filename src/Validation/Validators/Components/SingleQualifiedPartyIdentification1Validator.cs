@@ -21,7 +21,7 @@ public partial class SingleQualifiedPartyIdentification1Validator : AbstractVali
     {
         RuleFor(x => x.BaseParty).NotNull().WithMessage("SingleQualifiedPartyIdentification1.BaseParty is required (1..1)."); 
         RuleFor(x => x.BaseParty).SetValidator(tradeParty1Validator!);
-        RuleFor(x => x.RelativeIdentifier).Must(c => c is null || c.Count() <= 5).WithMessage("SingleQualifiedPartyIdentification1.RelativeIdentifier may have at most 5 items."); 
+        RuleFor(x => x.RelativeIdentifier).MaximumItems(5).WithMessage("SingleQualifiedPartyIdentification1.RelativeIdentifier may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

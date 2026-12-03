@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Option or swaption related attributes.
 /// </remarks>
+[SpecificationRule("OptionOrSwaptionAttributePresenceRule", "OptionType or StrikePrice or OptionExerciseStyle must be present.")]
 public partial class OptionOrSwaption7Validator : AbstractValidator<IOptionOrSwaption7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

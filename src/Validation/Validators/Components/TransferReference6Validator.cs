@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reference of a transfer and of a transfer confirmation.
 /// </remarks>
+[SpecificationRule("ReferenceRule", "At least TransferReference or TransferConfirmationReference must be present.")]
 public partial class TransferReference6Validator : AbstractValidator<ITransferReference6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

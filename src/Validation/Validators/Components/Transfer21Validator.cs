@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters applied to the settlement of a security transfer.
 /// </remarks>
+[UncheckedSpecificationRule("MasterAndTransferReferencesGuideline1", "TransferReference, ClientReference and CounterpartyReference may each be repeated across multiple instances of the TransferDetails component where the respective party has allocated only a single reference to all transfers within the instruction. Where the instructing party allocates a master reference to link several transfers together, but does not allocate individual references at transfer level, it should repeat that reference in the MasterReference and each instance of TransferReference.", "a guideline: says when a reference may be repeated across transfers and what the instructing party should do with a master reference; advice, not a constraint on the data")]
 public partial class Transfer21Validator : AbstractValidator<ITransfer21>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -25,7 +26,7 @@ public partial class Transfer21Validator : AbstractValidator<ITransfer21>
         RuleFor(x => x.CounterpartyReference).SetValidator(additionalReference2Validator!);
         RuleFor(x => x.TransferReason).SetValidator(transferReason1Validator!);
         RuleFor(x => x.TransferDate).SetValidator(dateFormat1ChoiceValidator!);
-        RuleFor(x => x.HoldingsPlanType).Must(c => c is null || c.Count() <= 3).WithMessage("Transfer21.HoldingsPlanType may have at most 3 items."); 
+        RuleFor(x => x.HoldingsPlanType).MaximumItems(3).WithMessage("Transfer21.HoldingsPlanType may have at most 3 items."); 
         RuleFor(x => x.FinancialInstrumentDetails).NotNull().WithMessage("Transfer21.FinancialInstrumentDetails is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentDetails).SetValidator(financialInstrument13Validator!);
         RuleFor(x => x.TotalUnitsNumber).NotNull().WithMessage("Transfer21.TotalUnitsNumber is required (1..1)."); 

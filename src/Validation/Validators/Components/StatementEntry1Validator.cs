@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the elements of an entry in the report.
 /// </remarks>
+[SpecificationRule("StatusAndBookingDateRule", "If Status is pending, BookingDate must is not allowed.")]
 public partial class StatementEntry1Validator : AbstractValidator<IStatementEntry1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

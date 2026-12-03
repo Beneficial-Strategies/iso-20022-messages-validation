@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Further information required for the settlement the transaction.
 /// </remarks>
+[SpecificationRule("SettlementMethod1Rule", "If SettlementMethod is equal to INDA or INGA then: - SettlementAccount may be present; - ClearingSystem is not allowed.")]
+[SpecificationRule("SettlementMethod2Rule", "If SettlementMethod is equal to CLRG then: - SettlementAccount is not allowed; - ClearingSystem must be present.")]
 public partial class SettlementInformation2Validator : AbstractValidator<ISettlementInformation2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

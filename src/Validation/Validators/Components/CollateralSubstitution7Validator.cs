@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details about the collateral that will be substituted.
 /// </remarks>
+[SpecificationRule("SubstitutionRequestSequenceRule", "If CollateralSubstitutionRequestSequence equals \"Updated\" (UPDD) then LinkedReferences must be present.")]
 public partial class CollateralSubstitution7Validator : AbstractValidator<ICollateralSubstitution7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

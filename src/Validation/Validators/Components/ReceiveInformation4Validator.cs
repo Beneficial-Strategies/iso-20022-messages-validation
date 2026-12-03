@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Completion of a securities settlement instruction, wherein securities are delivered/debited from a securities account and received/credited to the designated securities account.
 /// </remarks>
+[SpecificationRule("PhysicalTransferDetailsRule", "If PhysicalTransferIndicator is \"true\" or \"1\" (Yes), then PhysicalTransferDetails must be present. If PhysicalTransferIndicator is \"false\" or \"0\" (No), then PhysicalTransferDetails is not allowed.")]
+[SpecificationRule("ReceiversCustodianDetailsRule", "If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversCustodianDetails is not allowed.")]
+[SpecificationRule("ReceiversIntermediaryDetailsRule", "If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversIntermediaryDetails is not allowed.")]
 public partial class ReceiveInformation4Validator : AbstractValidator<IReceiveInformation4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

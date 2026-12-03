@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the demand.
 /// </remarks>
+[SpecificationRule("RequestedExpiryDate1Rule", "Requested expiry date must be present when demand type is Pay or Extend.")]
+[SpecificationRule("RequestedExpiryDate2Rule", "Requested expiry date may only be present when demand type is Pay or Extend.")]
 public partial class Demand1Validator : AbstractValidator<IDemand1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -28,7 +30,7 @@ public partial class Demand1Validator : AbstractValidator<IDemand1>
         RuleForEach(x => x.SettlementAccount).SetValidator(cashAccount27Validator!);
         RuleFor(x => x.PresentationDetails).SetValidator(presentation2Validator!);
         RuleFor(x => x.DemandDocumentation).SetValidator(demandDocumentation1Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("Demand1.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("Demand1.AdditionalInformation may have at most 5 items."); 
 
         // ── RequestedExpiryDate1Rule ── if Type equals PayOrExtend: RequestedExpiryDate is present
         // Requested expiry date must be present when demand type is Pay or Extend.

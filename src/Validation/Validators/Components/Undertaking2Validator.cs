@@ -23,7 +23,7 @@ public partial class Undertaking2Validator : AbstractValidator<IUndertaking2>
         RuleFor(x => x.ExpiryDetails).SetValidator(expiryDetails2Validator!);
         RuleFor(x => x.CounterUndertakingAmount).SetValidator(undertakingAmount1Validator!);
         RuleFor(x => x.GovernanceRulesAndLaw).SetValidator(governanceRules1Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("Undertaking2.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("Undertaking2.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

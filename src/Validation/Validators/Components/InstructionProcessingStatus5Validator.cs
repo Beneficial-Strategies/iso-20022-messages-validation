@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Status advising on the processing of the instruction.
 /// </remarks>
+[SpecificationRule("AttendanceCardNumber1Rule", "If AttendanceCardNumber is present, then Status must be ATTC (AttendanceConfirmed).")]
 public partial class InstructionProcessingStatus5Validator : AbstractValidator<IInstructionProcessingStatus5>
 {
     /// <summary>Validates the type.</summary>

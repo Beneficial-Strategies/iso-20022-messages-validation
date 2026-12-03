@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of a drawdown tranche.
 /// </remarks>
+[SpecificationRule("BeneficiaryDetailsRule", "If RecipientOfDrawdownIndicator is \"false\" or \"0\" (No), then BeneficiaryDetails is not allowed. If RecipientOfDrawdownIndicator is \"true\" or \"1\" (Yes), then BeneficiaryDetails may be present.")]
 public partial class Drawdown04Validator : AbstractValidator<IDrawdown04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

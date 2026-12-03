@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Calculation of the net asset value for an investment fund/fund class.
 /// </remarks>
+[SpecificationRule("PriceDetailsRule", "If SuspendedIndicator is \"false\" or \"0\" (No), then PriceDetails must be present. If SuspendedIndicator is \"true\" or \"1\" (Yes), then PriceDetails is optional.")]
 public partial class PriceValuation2Validator : AbstractValidator<IPriceValuation2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

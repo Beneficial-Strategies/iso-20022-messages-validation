@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a party. The party can be identified by providing the party's name and optionally, the BIC, account number, address, clearing system identification or LEI can also be provided.
 /// </remarks>
+[SpecificationRule("PartyNameOrLEIRule", "PartyName must be present or LegalEntityIdentifier must be present.")]
 public partial class PartyIdentification59Validator : AbstractValidator<IPartyIdentification59>
 {
     /// <summary>Validates with the given validators of its members.</summary>

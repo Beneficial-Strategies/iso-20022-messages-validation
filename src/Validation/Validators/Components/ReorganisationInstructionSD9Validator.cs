@@ -22,9 +22,9 @@ public partial class ReorganisationInstructionSD9Validator : AbstractValidator<I
         IValidator<IPriceFormat57Choice> priceFormat57ChoiceValidator
     )
     {
-        RuleFor(x => x.TransactionSequence).Must(c => c is null || c.Count() <= 99).WithMessage("ReorganisationInstructionSD9.TransactionSequence may have at most 99 items."); 
+        RuleFor(x => x.TransactionSequence).MaximumItems(99).WithMessage("ReorganisationInstructionSD9.TransactionSequence may have at most 99 items."); 
         RuleForEach(x => x.TransactionSequence).SetValidator(instructionsTransactionsSequence1Validator!);
-        RuleFor(x => x.RejectionReason).Must(c => c is null || c.Count() <= 6).WithMessage("ReorganisationInstructionSD9.RejectionReason may have at most 6 items."); 
+        RuleFor(x => x.RejectionReason).MaximumItems(6).WithMessage("ReorganisationInstructionSD9.RejectionReason may have at most 6 items."); 
         RuleFor(x => x.SecuritiesQuantityDetails).SetValidator(securitiesQuantitySD7Validator!);
         RuleFor(x => x.AcknowledgementDetails).SetValidator(corporateActionAcknowledgementSD1Validator!);
         RuleFor(x => x.ContactPerson).SetValidator(contactIdentification5Validator!);

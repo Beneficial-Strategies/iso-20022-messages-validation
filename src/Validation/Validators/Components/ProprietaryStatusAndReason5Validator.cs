@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Proprietary status and reason of an instruction or an instruction cancellation.
 /// </remarks>
+[SpecificationRule("AdditionalReasonInformationRule", "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.")]
 public partial class ProprietaryStatusAndReason5Validator : AbstractValidator<IProprietaryStatusAndReason5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

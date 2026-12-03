@@ -16,6 +16,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// - provide a third party with a copy of a message for information (the sub-function of the message is Copy),
 /// - re-send to a third party a copy of a message for information (the sub-function of the message is Copy Duplicate), using the relevant elements in the business application header (BAH).
 /// </remarks>
+[SpecificationRule("AdditionalInformationRule", "All elements in the AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.")]
+[SpecificationRule("BeneficialOwnerBreakdownRequestRule", "If CorporateActionInstruction/OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT567 NVR C6)")]
+[SpecificationRule("StatusQuantity1Rule", "If CorporateActionInstruction/StatusCashAmount is present, then the InstructionProcessingStatus/Cancelled/CancelledQuantity and InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity and InstructionProcessingStatus/Rejected and InstructionProcessingStatus/Pending must be absent and CorporateActionInstruction/StatusQuantity must be absent. (MT 567 C5 and C7)")]
+[SpecificationRule("StatusQuantity2Rule", "If CorporateActionInstruction/StatusQuantity is present, then the InstructionProcessingStatus/Cancelled/CancelledQuantity and InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity and InstructionProcessingStatus/Rejected and InstructionProcessingStatus/Pending must be absent and CorporateActionInstruction/StatusCashAmount must be absent. (MT 567 C5 and C7)")]
+[SpecificationRule("StatusQuantity3Rule", "If InstructionProcessingStatus/Cancelled/CancelledQuantity or InstructionProcessingStatus/AcceptedForFurtherProcessing/AcceptedQuantity or InstructionProcessingStatus/Rejected or InstructionProcessingStatus/Pending are present, then CorporateActionInstruction/StatusCashAmount and CorporateActionInstruction/StatusQuantity must be absent. (MT 567 C5 and C7)")]
 public partial class CorporateActionInstructionStatusAdvice002V15Validator : AbstractValidator<ICorporateActionInstructionStatusAdvice002V15>
 {
     /// <summary>Validates with the given validators of its members.</summary>

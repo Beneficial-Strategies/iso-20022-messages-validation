@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the details of the collateralised securities.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CollaterisedData12Validator : AbstractValidator<ICollaterisedData12>
 {
     /// <summary>Validates with the given validators of its members.</summary>

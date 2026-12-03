@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action security option.
 /// </remarks>
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
+[UncheckedSpecificationRule("IssuerOfferorTaxabilityIndicatorUsageRule", "The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest.", "usage guidance: whether no tax rate is provided in the message and whether the event is 'such as dividend or interest' depend on the meaning of the event, which no element of this type states")]
 public partial class SecuritiesOption38Validator : AbstractValidator<ISecuritiesOption38>
 {
     /// <summary>Validates with the given validators of its members.</summary>

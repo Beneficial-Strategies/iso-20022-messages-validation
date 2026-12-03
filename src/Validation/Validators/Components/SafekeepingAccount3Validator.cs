@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// A safekeeping account is an account on which a securities entry is made.
 /// </remarks>
+[UncheckedSpecificationRule("BalanceQall1Rule", "If SubAccountDetails/SubAccountIdentification is present, then InstructedBalance/Balance/Code \"QALL\" is not allowed in any occurrence of InstructedBalance.", "the text names SubAccountDetails/SubAccountIdentification, but SubAccountDetails (SubAccount2) has no SubAccountIdentification (its member is Identification): a defect of the specification's text for this type, and the element it means is not guessed (to be ruled on)")]
 public partial class SafekeepingAccount3Validator : AbstractValidator<ISafekeepingAccount3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -22,9 +23,9 @@ public partial class SafekeepingAccount3Validator : AbstractValidator<ISafekeepi
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification9ChoiceValidator!);
         RuleFor(x => x.SubAccountDetails).SetValidator(subAccount2Validator!);
         RuleFor(x => x.InstructedBalance).NotEmpty().WithMessage("SafekeepingAccount3.InstructedBalance must have at least 1 item(s) (1..10)."); 
-        RuleFor(x => x.InstructedBalance).Must(c => c is null || c.Count() <= 10).WithMessage("SafekeepingAccount3.InstructedBalance may have at most 10 items."); 
+        RuleFor(x => x.InstructedBalance).MaximumItems(10).WithMessage("SafekeepingAccount3.InstructedBalance may have at most 10 items."); 
         RuleForEach(x => x.InstructedBalance).SetValidator(holdingBalance4Validator!);
-        RuleFor(x => x.RightsHolder).Must(c => c is null || c.Count() <= 10).WithMessage("SafekeepingAccount3.RightsHolder may have at most 10 items."); 
+        RuleFor(x => x.RightsHolder).MaximumItems(10).WithMessage("SafekeepingAccount3.RightsHolder may have at most 10 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification9ChoiceValidator!);
 
         // RightsHolderMultiplicty1Guideline: a guideline of the specification, not a rule to check:

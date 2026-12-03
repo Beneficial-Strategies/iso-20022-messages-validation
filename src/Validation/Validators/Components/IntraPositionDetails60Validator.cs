@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the intra-position movement.
 /// </remarks>
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress3Rule", "Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.")]
 public partial class IntraPositionDetails60Validator : AbstractValidator<IIntraPositionDetails60>
 {
     /// <summary>Validates with the given validators of its members.</summary>

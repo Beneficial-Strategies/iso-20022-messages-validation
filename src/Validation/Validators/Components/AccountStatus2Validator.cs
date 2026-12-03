@@ -9,6 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Status of an account.
 /// </remarks>
+[SpecificationRule("ClosedStatus1Rule", "If Closed is present then Enabled is not allowed.")]
+[SpecificationRule("EnabledDisabledStatus1Rule", "If Enabled is present, then Disabled is not allowed.")]
+[SpecificationRule("EnabledDisabledStatus2Rule", "If Disabled is present, then Enabled is not allowed.")]
+[SpecificationRule("ClosedStatus3Rule", "If Closed is present then Pending is not allowed.")]
+[SpecificationRule("ClosedStatus2Rule", "If Closed is present then Disabled is not allowed.")]
+[SpecificationRule("ClosedStatus4Rule", "If Closed is present then PendingOpening is not allowed.")]
+[SpecificationRule("ClosedStatus5Rule", "If Closed is present then Proforma is not allowed.")]
+[SpecificationRule("ClosedStatus6Rule", "If Closed is present then ClosurePending is not allowed.")]
+[SpecificationRule("StatusElementRule", "One of the elements (Enabled, Disabled, Pending, PendingOpening, Proforma, Closed, ClosurePending, Other) must be present.")]
 public partial class AccountStatus2Validator : AbstractValidator<IAccountStatus2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

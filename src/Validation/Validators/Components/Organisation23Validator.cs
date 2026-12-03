@@ -18,7 +18,7 @@ public partial class Organisation23Validator : AbstractValidator<IOrganisation23
     {
         RuleFor(x => x.Name).NotDefaultValue().WithMessage("Organisation23.Name is required (1..1)."); 
         RuleFor(x => x.PostalAddress).NotEmpty().WithMessage("Organisation23.PostalAddress must have at least 1 item(s) (1..5)."); 
-        RuleFor(x => x.PostalAddress).Must(c => c is null || c.Count() <= 5).WithMessage("Organisation23.PostalAddress may have at most 5 items."); 
+        RuleFor(x => x.PostalAddress).MaximumItems(5).WithMessage("Organisation23.PostalAddress may have at most 5 items."); 
         RuleForEach(x => x.PostalAddress).SetValidator(postalAddress21Validator!);
         AddHandWrittenRules();
     }

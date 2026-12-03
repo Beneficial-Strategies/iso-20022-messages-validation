@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Compares information related to both sides of a loan.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CounterpartyMatchingCriteria4Validator : AbstractValidator<ICounterpartyMatchingCriteria4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about an investment fund.
 /// </remarks>
+[SpecificationRule("FundIdentification1Rule", "If Identification is not present, then Name or LegalEntityIdentifier must be present. Identification, Name and Legal Entity Identifier may all be present.")]
+[SpecificationRule("FundIdentification2Rule", "If Name is not present, then Identification or Legal Entity Identifier must be present. Identification, Name and Legal Entity Identifier may all be present.")]
+[SpecificationRule("FundIdentification3Rule", "If Legal Entity Identifier is not present, then Identification or Name must be present. Identification, Name and Legal Entity Identifier may all be present.")]
 public partial class Fund3Validator : AbstractValidator<IFund3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

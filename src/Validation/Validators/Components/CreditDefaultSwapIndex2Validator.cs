@@ -16,7 +16,7 @@ public partial class CreditDefaultSwapIndex2Validator : AbstractValidator<ICredi
         IValidator<ActiveOrHistoricCurrencyCode> activeOrHistoricCurrencyCodeValidator
     )
     {
-        RuleFor(x => x.RollMonth).Must(c => c is null || c.Count() <= 12).WithMessage("CreditDefaultSwapIndex2.RollMonth may have at most 12 items."); 
+        RuleFor(x => x.RollMonth).MaximumItems(12).WithMessage("CreditDefaultSwapIndex2.RollMonth may have at most 12 items."); 
         RuleFor(x => x.NotionalCurrency).NotDefaultValue().WithMessage("CreditDefaultSwapIndex2.NotionalCurrency is required (1..1)."); 
         RuleFor(x => x.NotionalCurrency).SetValidator(activeOrHistoricCurrencyCodeValidator!);
         AddHandWrittenRules();

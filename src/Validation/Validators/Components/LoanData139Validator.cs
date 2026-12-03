@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the loan data details in case of a repurchase trade transaction.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "Following Must be True /UniqueTradeIdentifier Must be present Or /EventDate Must be present Or /ExecutionDateTime Must be present Or /ClearingStatus Must be present Or /TradingVenue Must be present Or /MasterAgreement Must be present Or /ValueDate Must be present Or /MinimumNoticePeriod Must be present Or /EarliestCallBackDate Must be present Or /GeneralCollateral Must be present Or /DeliveryByValue Must be present Or /CollateralDeliveryMethod Must be present Or /Term Must be present Or /InterestRate Must be present Or /PrincipalAmount Must be present Or /TerminationDate Must be present")]
 public partial class LoanData139Validator : AbstractValidator<ILoanData139>
 {
     /// <summary>Validates with the given validators of its members.</summary>

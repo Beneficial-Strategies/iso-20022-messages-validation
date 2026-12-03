@@ -26,7 +26,7 @@ public partial class OrderStatusAndReason7Validator : AbstractValidator<IOrderSt
         RuleFor(x => x.ConditionallyAccepted).NotNull().WithMessage("OrderStatusAndReason7.ConditionallyAccepted is required (1..1)."); 
         RuleFor(x => x.ConditionallyAccepted).SetValidator(conditionallyAcceptedStatus2Validator!);
         RuleFor(x => x.Rejected).NotEmpty().WithMessage("OrderStatusAndReason7.Rejected must have at least 1 item(s) (1..10)."); 
-        RuleFor(x => x.Rejected).Must(c => c is null || c.Count() <= 10).WithMessage("OrderStatusAndReason7.Rejected may have at most 10 items."); 
+        RuleFor(x => x.Rejected).MaximumItems(10).WithMessage("OrderStatusAndReason7.Rejected may have at most 10 items."); 
         RuleForEach(x => x.Rejected).SetValidator(rejectedStatus6Validator!);
         RuleFor(x => x.Suspended).NotNull().WithMessage("OrderStatusAndReason7.Suspended is required (1..1)."); 
         RuleFor(x => x.Suspended).SetValidator(suspendedStatus2Validator!);

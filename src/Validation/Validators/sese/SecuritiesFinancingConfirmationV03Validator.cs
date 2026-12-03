@@ -22,6 +22,14 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// ISO 15022 - 20022 Coexistence
 /// This ISO 20022 message is reversed engineered from ISO 15022. Both standards will coexist for a certain number of years. Until this coexistence period ends, the usage of certain data types is restricted to ensure interoperability between ISO 15022 and 20022 users. Compliance to these rules is mandatory in a coexistence environment. The coexistence restrictions are described in a Textual Rule linked to the Message Items they concern. These coexistence textual rules are clearly identified as follows: “CoexistenceXxxxRule”.
 /// </remarks>
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
+[SpecificationRule("CoexistenceCharacterSetXRule", "During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.")]
+[SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
+[SpecificationRule("BuyerSSIRule", "If standing settlement instruction applies and the confirmation is on a delivery, then Buyer must be present.")]
+[SpecificationRule("SellerSSIRule", "If standing settlement instruction applies and the confirmation is on a receive, then Seller must be present.")]
+[SpecificationRule("DeliveringDepositoryAndParty1Rule", "If the confirmation is on a receive and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present.")]
+[SpecificationRule("ReceivingDepositoryAndParty1Rule", "If the confirmation is on a delivery and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present.")]
+[SpecificationRule("SettledAmountRule", "If the instruction is against payment, then SettledAmount must be present. .")]
 public partial class SecuritiesFinancingConfirmationV03Validator : AbstractValidator<ISecuritiesFinancingConfirmationV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>

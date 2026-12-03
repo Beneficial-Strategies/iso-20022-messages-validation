@@ -19,6 +19,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// The deadline and acceptance of a cancellation request is subject to a service level agreement (SLA). This cancellation message is a cancellation request. There is no automatic acceptance of the cancellation request.
 /// The rejection or acceptance of a SwitchOrderCancellationRequest is made using an OrderCancellationStatusReport message.
 /// </remarks>
+[UncheckedSpecificationRule("SwitchRule", "The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed e.g. cancellation of a given leg.", "a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message")]
+[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderDetails/SwitchOrderDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
 public partial class SwitchOrderCancellationRequestV03Validator : AbstractValidator<ISwitchOrderCancellationRequestV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>

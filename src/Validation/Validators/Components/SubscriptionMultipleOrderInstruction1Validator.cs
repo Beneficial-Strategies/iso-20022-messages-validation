@@ -21,7 +21,7 @@ public partial class SubscriptionMultipleOrderInstruction1Validator : AbstractVa
     {
         RuleFor(x => x.MultipleOrderDetails).NotNull().WithMessage("SubscriptionMultipleOrderInstruction1.MultipleOrderDetails is required (1..1)."); 
         RuleFor(x => x.MultipleOrderDetails).SetValidator(subscriptionMultipleOrder2Validator!);
-        RuleFor(x => x.IntermediaryDetails).Must(c => c is null || c.Count() <= 10).WithMessage("SubscriptionMultipleOrderInstruction1.IntermediaryDetails may have at most 10 items."); 
+        RuleFor(x => x.IntermediaryDetails).MaximumItems(10).WithMessage("SubscriptionMultipleOrderInstruction1.IntermediaryDetails may have at most 10 items."); 
         RuleForEach(x => x.IntermediaryDetails).SetValidator(intermediary4Validator!);
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation1Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);

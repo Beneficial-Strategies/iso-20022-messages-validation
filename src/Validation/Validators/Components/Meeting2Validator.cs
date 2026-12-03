@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the physical parameters of a shareholders meeting. Several dates and places can be defined for a meeting.
 /// </remarks>
+[SpecificationRule("DateAndTimeAndDateStatus1Rule", "If DateAndTime is UKWN, then DateStatus must not be present.")]
 public partial class Meeting2Validator : AbstractValidator<IMeeting2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,7 +22,7 @@ public partial class Meeting2Validator : AbstractValidator<IMeeting2>
         RuleFor(x => x.DateAndTime).SetValidator(dateFormat2ChoiceValidator!);
         RuleFor(x => x.QuorumRequired).NotDefaultValue().WithMessage("Meeting2.QuorumRequired is required (1..1)."); 
         RuleFor(x => x.Location).NotEmpty().WithMessage("Meeting2.Location must have at least 1 item(s) (1..5)."); 
-        RuleFor(x => x.Location).Must(c => c is null || c.Count() <= 5).WithMessage("Meeting2.Location may have at most 5 items."); 
+        RuleFor(x => x.Location).MaximumItems(5).WithMessage("Meeting2.Location may have at most 5 items."); 
         RuleForEach(x => x.Location).SetValidator(locationFormat1ChoiceValidator!);
 
         // ── DateAndTimeAndDateStatus1Rule ── if DateAndTime.DateCode equals UKWN: DateStatus is absent

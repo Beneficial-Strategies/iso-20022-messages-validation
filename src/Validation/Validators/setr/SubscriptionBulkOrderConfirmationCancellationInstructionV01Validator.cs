@@ -27,6 +27,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// The message identification of the SubscriptionBulkOrderConfirmation message in which the individual order confirmation was conveyed may also be quoted in PreviousReference.
 /// The rejection or acceptance of a SubscriptionBulkOrderConfirmationCancellationInstruction is made using an OrderConfirmationStatusReport message.
 /// </remarks>
+[UncheckedSpecificationRule("AccountIdentificationRule", "If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderConfirmationDetails/BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN if present.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
 public partial class SubscriptionBulkOrderConfirmationCancellationInstructionV01Validator : AbstractValidator<ISubscriptionBulkOrderConfirmationCancellationInstructionV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

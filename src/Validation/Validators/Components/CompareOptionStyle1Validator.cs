@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a option style.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareOptionStyle1Validator : AbstractValidator<ICompareOptionStyle1>
 {
     /// <summary>Validates the type.</summary>

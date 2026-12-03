@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the mandate, which is being accepted.
 /// </remarks>
+[SpecificationRule("OriginalMandateIdentificationPresenceRule", "When AcceptanceResults/Accepted is \"true\" then OriginalMandate/OriginalMandateIdentification must be present or OriginalMandate/OriginalMandate/OriginalMandateIdentification must be present.")]
 public partial class MandateAcceptance5Validator : AbstractValidator<IMandateAcceptance5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Execution of a subscription order.
 /// </remarks>
+[SpecificationRule("PriceDifferenceReasonRule", "Any occurrence of InformativePriceDetails/PriceDifferenceReason may not be present.")]
+[SpecificationRule("PhysicalDeliveryDetails1Rule", "If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed.")]
+[SpecificationRule("PhysicalDeliveryDetails2Rule", "If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present.")]
+[SpecificationRule("RequestedSettlementCurrencyRule", "If RequestedSettlementCurrency is present, it must be the same Currency as in SettlementAmount, if present.")]
 public partial class SubscriptionExecution14Validator : AbstractValidator<ISubscriptionExecution14>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -39,7 +43,7 @@ public partial class SubscriptionExecution14Validator : AbstractValidator<ISubsc
     {
         RuleFor(x => x.OrderReference).NotDefaultValue().WithMessage("SubscriptionExecution14.OrderReference is required (1..1)."); 
         RuleFor(x => x.DealReference).NotDefaultValue().WithMessage("SubscriptionExecution14.DealReference is required (1..1)."); 
-        RuleFor(x => x.OrderType).Must(c => c is null || c.Count() <= 10).WithMessage("SubscriptionExecution14.OrderType may have at most 10 items."); 
+        RuleFor(x => x.OrderType).MaximumItems(10).WithMessage("SubscriptionExecution14.OrderType may have at most 10 items."); 
         RuleForEach(x => x.OrderType).SetValidator(fundOrderType4ChoiceValidator!);
         RuleFor(x => x.FinancialInstrumentDetails).NotNull().WithMessage("SubscriptionExecution14.FinancialInstrumentDetails is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentDetails).SetValidator(financialInstrument57Validator!);
@@ -51,7 +55,7 @@ public partial class SubscriptionExecution14Validator : AbstractValidator<ISubsc
         RuleFor(x => x.TradeDateTime).SetValidator(dateAndDateTime2ChoiceValidator!);
         RuleFor(x => x.DealingPriceDetails).NotNull().WithMessage("SubscriptionExecution14.DealingPriceDetails is required (1..1)."); 
         RuleFor(x => x.DealingPriceDetails).SetValidator(unitPrice22Validator!);
-        RuleFor(x => x.InformativePriceDetails).Must(c => c is null || c.Count() <= 2).WithMessage("SubscriptionExecution14.InformativePriceDetails may have at most 2 items."); 
+        RuleFor(x => x.InformativePriceDetails).MaximumItems(2).WithMessage("SubscriptionExecution14.InformativePriceDetails may have at most 2 items."); 
         RuleForEach(x => x.InformativePriceDetails).SetValidator(unitPrice22Validator!);
         RuleFor(x => x.SettlementAmount).NotNull().WithMessage("SubscriptionExecution14.SettlementAmount is required (1..1)."); 
         When(x => x.SettlementAmount is not null, () => RuleFor(x => (string)x.SettlementAmount!.Currency).NotEmpty().WithMessage("SubscriptionExecution14.SettlementAmount.Currency is required.")); 
@@ -69,9 +73,9 @@ public partial class SubscriptionExecution14Validator : AbstractValidator<ISubsc
         When(x => x.Refund is not null, () => RuleFor(x => (string)x.Refund!.Currency).NotEmpty().WithMessage("SubscriptionExecution14.Refund.Currency is required.")); 
         When(x => x.SubscriptionInterest is not null, () => RuleFor(x => (string)x.SubscriptionInterest!.Currency).NotEmpty().WithMessage("SubscriptionExecution14.SubscriptionInterest.Currency is required.")); 
         RuleFor(x => x.CashSettlementDetails).SetValidator(paymentTransaction162Validator!);
-        RuleFor(x => x.StaffClientBreakdown).Must(c => c is null || c.Count() <= 4).WithMessage("SubscriptionExecution14.StaffClientBreakdown may have at most 4 items."); 
+        RuleFor(x => x.StaffClientBreakdown).MaximumItems(4).WithMessage("SubscriptionExecution14.StaffClientBreakdown may have at most 4 items."); 
         RuleForEach(x => x.StaffClientBreakdown).SetValidator(investmentFundsOrderBreakdown2Validator!);
-        RuleFor(x => x.RelatedPartyDetails).Must(c => c is null || c.Count() <= 10).WithMessage("SubscriptionExecution14.RelatedPartyDetails may have at most 10 items."); 
+        RuleFor(x => x.RelatedPartyDetails).MaximumItems(10).WithMessage("SubscriptionExecution14.RelatedPartyDetails may have at most 10 items."); 
         RuleForEach(x => x.RelatedPartyDetails).SetValidator(intermediary49Validator!);
         RuleFor(x => x.Equalisation).SetValidator(equalisation4Validator!);
         RuleForEach(x => x.SourceOfCash).SetValidator(sourceOfCash1ChoiceValidator!);

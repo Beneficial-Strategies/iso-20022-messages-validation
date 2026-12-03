@@ -34,7 +34,7 @@ public partial class RequestedModificationValidator : AbstractValidator<IRequest
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation3ChoiceValidator!);
         RuleFor(x => x.Purpose).SetValidator(purposeChoiceValidator!);
         RuleFor(x => x.InstructionForFinalAgent).SetValidator(instructionForFinalAgentValidator!);
-        RuleFor(x => x.SenderToReceiverInformation).Must(c => c is null || c.Count() <= 6).WithMessage("RequestedModification.SenderToReceiverInformation may have at most 6 items."); 
+        RuleFor(x => x.SenderToReceiverInformation).MaximumItems(6).WithMessage("RequestedModification.SenderToReceiverInformation may have at most 6 items."); 
         AddHandWrittenRules();
     }
 

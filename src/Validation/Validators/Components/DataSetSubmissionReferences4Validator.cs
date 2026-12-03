@@ -21,7 +21,7 @@ public partial class DataSetSubmissionReferences4Validator : AbstractValidator<I
         RuleFor(x => x.TransactionIdentification).NotDefaultValue().WithMessage("DataSetSubmissionReferences4.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.PurchaseOrderReference).NotNull().WithMessage("DataSetSubmissionReferences4.PurchaseOrderReference is required (1..1)."); 
         RuleFor(x => x.PurchaseOrderReference).SetValidator(documentIdentification7Validator!);
-        RuleFor(x => x.UserTransactionReference).Must(c => c is null || c.Count() <= 2).WithMessage("DataSetSubmissionReferences4.UserTransactionReference may have at most 2 items."); 
+        RuleFor(x => x.UserTransactionReference).MaximumItems(2).WithMessage("DataSetSubmissionReferences4.UserTransactionReference may have at most 2 items."); 
         RuleForEach(x => x.UserTransactionReference).SetValidator(documentIdentification5Validator!);
         RuleFor(x => x.ForcedMatch).NotDefaultValue().WithMessage("DataSetSubmissionReferences4.ForcedMatch is required (1..1)."); 
         RuleFor(x => x.EstablishedBaselineIdentification).NotNull().WithMessage("DataSetSubmissionReferences4.EstablishedBaselineIdentification is required (1..1)."); 

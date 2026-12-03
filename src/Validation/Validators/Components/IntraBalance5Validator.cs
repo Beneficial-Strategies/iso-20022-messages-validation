@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the intra-balance movement.
 /// </remarks>
+[SpecificationRule("AdditionalDetailsRule", "Unless bilaterally agreed between the sender and the receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.")]
+[SpecificationRule("BalanceFromToRule", "The cash balance type of BalanceFrom must be different from the cash balance type of BalanceTo.")]
 public partial class IntraBalance5Validator : AbstractValidator<IIntraBalance5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Physical representation of a security.
 /// </remarks>
+[UncheckedSpecificationRule("ISO8532AndIssuerSchemeNameRule", "If Number is ISO 8532 (Format for transmission of certificate numbers), then Issuer and SchemeName must not be used.", "whether Number is in the format of ISO 8532 (Format for transmission of certificate numbers) cannot be told from the data: the standard is not in the data")]
+[UncheckedSpecificationRule("CoexistenceIssuerSchemeNameRule", "During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName.", "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names")]
+[SpecificationRule("Coexistence35to30TextFieldRule", "During ISO 15022 – 20022 coexistence, number must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two cons ecutive slashes ‘//’.")]
 public partial class SecuritiesCertificate1Validator : AbstractValidator<ISecuritiesCertificate1>
 {
     /// <summary>Validates the type.</summary>

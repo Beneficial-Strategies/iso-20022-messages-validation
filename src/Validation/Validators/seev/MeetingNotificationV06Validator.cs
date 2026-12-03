@@ -13,6 +13,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// The MeetingNotification message is used to announce a meeting, for example, it provides information on the participation details and requirements for the meeting, the vote parameters and the resolutions. The MeetingNotification message may also be used to announce an update.
 /// This message definition is intended for use with the Business Application Header.
 /// </remarks>
+[SpecificationRule("PreviousNotificationIdentificationRule", "If NotificationGeneralInformation/NotificationType is REPL (Replacement), then NotificationUpdate/PreviousNotificationIdentification must be present.")]
+[SpecificationRule("AgentRole1Rule", "IssuerAgent/Role PRIN (Principal Agent) can only be present in a single occurrence of Issuer Agent.")]
 public partial class MeetingNotificationV06Validator : AbstractValidator<IMeetingNotificationV06>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -39,16 +41,16 @@ public partial class MeetingNotificationV06Validator : AbstractValidator<IMeetin
         RuleFor(x => x.Meeting).NotNull().WithMessage("MeetingNotificationV06.Meeting is required (1..1)."); 
         RuleFor(x => x.Meeting).SetValidator(meetingNotice5Validator!);
         RuleFor(x => x.MeetingDetails).NotEmpty().WithMessage("MeetingNotificationV06.MeetingDetails must have at least 1 item(s) (1..5)."); 
-        RuleFor(x => x.MeetingDetails).Must(c => c is null || c.Count() <= 5).WithMessage("MeetingNotificationV06.MeetingDetails may have at most 5 items."); 
+        RuleFor(x => x.MeetingDetails).MaximumItems(5).WithMessage("MeetingNotificationV06.MeetingDetails may have at most 5 items."); 
         RuleForEach(x => x.MeetingDetails).SetValidator(meeting5Validator!);
         RuleFor(x => x.Issuer).NotNull().WithMessage("MeetingNotificationV06.Issuer is required (1..1)."); 
         RuleFor(x => x.Issuer).SetValidator(issuerInformation3Validator!);
-        RuleFor(x => x.IssuerAgent).Must(c => c is null || c.Count() <= 10).WithMessage("MeetingNotificationV06.IssuerAgent may have at most 10 items."); 
+        RuleFor(x => x.IssuerAgent).MaximumItems(10).WithMessage("MeetingNotificationV06.IssuerAgent may have at most 10 items."); 
         RuleForEach(x => x.IssuerAgent).SetValidator(issuerAgent3Validator!);
         RuleFor(x => x.Security).NotEmpty().WithMessage("MeetingNotificationV06.Security must have at least 1 item(s) (1..200)."); 
-        RuleFor(x => x.Security).Must(c => c is null || c.Count() <= 200).WithMessage("MeetingNotificationV06.Security may have at most 200 items."); 
+        RuleFor(x => x.Security).MaximumItems(200).WithMessage("MeetingNotificationV06.Security may have at most 200 items."); 
         RuleForEach(x => x.Security).SetValidator(securityPosition10Validator!);
-        RuleFor(x => x.Resolution).Must(c => c is null || c.Count() <= 1000).WithMessage("MeetingNotificationV06.Resolution may have at most 1000 items."); 
+        RuleFor(x => x.Resolution).MaximumItems(1000).WithMessage("MeetingNotificationV06.Resolution may have at most 1000 items."); 
         RuleForEach(x => x.Resolution).SetValidator(resolution4Validator!);
         RuleFor(x => x.Vote).SetValidator(voteParameters5Validator!);
         RuleFor(x => x.PowerOfAttorneyRequirements).SetValidator(powerOfAttorneyRequirements4Validator!);

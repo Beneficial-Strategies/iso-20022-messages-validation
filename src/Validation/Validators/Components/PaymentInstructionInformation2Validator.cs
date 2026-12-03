@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of characteristics that apply to the credit side of the payment transactions included in the direct debit transaction initiation.
 /// </remarks>
+[SpecificationRule("ChargeBearerRule", "If ChargeBearer is present, then DirectDebitTransactionInformation/ChargeBearer is not allowed. If DirectDebitTransactionInformation/ChargeBearer is present, then ChargeBearer is not allowed. DirectDebitTransactionInformation/ChargeBearer and ChargeBearer may both be absent.")]
+[SpecificationRule("ChargesAccountAgentRule", "If ChargesAccountAgent is present, it must contain a branch of the CreditorAgent. It must not contain a completely different financial institution.")]
+[SpecificationRule("ChargesAccountRule", "If ChargesAccountAgent is present, then ChargesAccount must be present.")]
+[SpecificationRule("PaymentTypeInformationRule", "If PaymentTypeInformation is present, then DirectDebitTransactionInformation/PaymentTypeInformation is not allowed.")]
 public partial class PaymentInstructionInformation2Validator : AbstractValidator<IPaymentInstructionInformation2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

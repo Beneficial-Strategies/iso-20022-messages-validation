@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the parameters, such as dates, used to calculate the entitlement to vote at a general meeting.
 /// </remarks>
+[SpecificationRule("EntitlementAssesment1Rule", "At least one message element in the list SecuritiesBlockingDeadline, SecuritiesBlockingMarketDeadline, SecuritiesBlockingSTPDeadline, SecuritiesBlockingPeriodEndDate, EntitlementFixingDate, RegistrationSecuritiesDeadline, RegistrationSecuritiesSTPDeadline, RegistrationSecuritiesMarketDeadline, RegistrationParticipationDeadline, RegistrationParticipationSTPDeadline, RegistrationParticipationMarketDeadline must be present. More than one message element in the list may be present.")]
 public partial class EntitlementAssessment1Validator : AbstractValidator<IEntitlementAssessment1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

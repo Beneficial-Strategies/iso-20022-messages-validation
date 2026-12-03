@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Order Instructions.
 /// </remarks>
+[SpecificationRule("OneElementPresenceRule", "BuySellInidicator must be present or OrderValidityStatus must be present or OrderStatus must be present or InitialQuantity must be present or RemainingQuantity must be present or DisplayedQuantity must be present or MinimumAcceptableQuantity must be present or MinimumExecutable must be present or PassiveOnlyIndicator must be present or SelfExecutionPrevention must be present or RoutingStrategy must be present.")]
 public partial class OrderInstructionData2Validator : AbstractValidator<IOrderInstructionData2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about an undertaking.
 /// </remarks>
+[SpecificationRule("MultipleDemandIndicatorRule", "If MultipleDemandIndicator is \"true\" or \"1\" (Yes), then PartialDemandIndicator cannot be \"false\" or \"0\" (No).")]
 public partial class Undertaking4Validator : AbstractValidator<IUndertaking4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -44,7 +45,7 @@ public partial class Undertaking4Validator : AbstractValidator<IUndertaking4>
         RuleFor(x => x.UndertakingWording).SetValidator(undertakingWording1Validator!);
         RuleForEach(x => x.AutomaticAmountVariation).SetValidator(automaticVariation1Validator!);
         RuleFor(x => x.DeliveryChannel).SetValidator(communicationChannel1Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("Undertaking4.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("Undertaking4.AdditionalInformation may have at most 5 items."); 
 
         // ── MultipleDemandIndicatorRule ── if MultipleDemandIndicator equals true: PartialDemandIndicator differs from false
         // If MultipleDemandIndicator is "true" or "1" (Yes), then PartialDemandIndicator cannot be "false" or "0" (No).

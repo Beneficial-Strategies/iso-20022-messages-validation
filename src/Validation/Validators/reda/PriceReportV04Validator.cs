@@ -17,6 +17,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.reda;
 /// - report prices that are used for other purposes than the execution of investment funds orders.
 /// .
 /// </remarks>
+[SpecificationRule("NewPriceReportRule", "If Function is \"NEWP\" then CancellationIdentification must not be present.")]
 public partial class PriceReportV04Validator : AbstractValidator<IPriceReportV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

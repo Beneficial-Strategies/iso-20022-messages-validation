@@ -20,7 +20,7 @@ public partial class ActivityReportItems2Validator : AbstractValidator<IActivity
     )
     {
         RuleFor(x => x.TransactionIdentification).NotDefaultValue().WithMessage("ActivityReportItems2.TransactionIdentification is required (1..1)."); 
-        RuleFor(x => x.UserTransactionReference).Must(c => c is null || c.Count() <= 2).WithMessage("ActivityReportItems2.UserTransactionReference may have at most 2 items."); 
+        RuleFor(x => x.UserTransactionReference).MaximumItems(2).WithMessage("ActivityReportItems2.UserTransactionReference may have at most 2 items."); 
         RuleForEach(x => x.UserTransactionReference).SetValidator(documentIdentification5Validator!);
         RuleFor(x => x.ReportedEntity).NotNull().WithMessage("ActivityReportItems2.ReportedEntity is required (1..1)."); 
         RuleFor(x => x.ReportedEntity).SetValidator(bICIdentification1Validator!);

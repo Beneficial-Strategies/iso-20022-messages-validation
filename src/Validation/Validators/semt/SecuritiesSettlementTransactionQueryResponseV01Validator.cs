@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 ///
 /// The SecuritiesSettlementResponse message is sent from a settlement infrastructure to an account owner/requestor to provide the details of the securities settlement instructions, as selected in the search criteria defined in the request.
 /// </remarks>
+[SpecificationRule("ActivityIndicatorYesRule", "If ActivityIndicator is equal to Yes (true or 1) then Transactions must be present.")]
+[SpecificationRule("ActivityIndicatorNoRule", "If ActivityIndicator is equal to No (false or 0) then Transactions must be absent.")]
+[UncheckedSpecificationRule("QueryTypeAndStatusReasonRule", "If QueryType is equal to Status (STTS) or StatusPeriod (STPD) then Transactions(*)/StatusReaon must be present.", "the text names the element 'StatusReaon' (a misspelling), which the message does not have: a defect of the specification, not guessed")]
 public partial class SecuritiesSettlementTransactionQueryResponseV01Validator : AbstractValidator<ISecuritiesSettlementTransactionQueryResponseV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

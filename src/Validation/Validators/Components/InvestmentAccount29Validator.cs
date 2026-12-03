@@ -23,7 +23,7 @@ public partial class InvestmentAccount29Validator : AbstractValidator<IInvestmen
         RuleFor(x => x.SecurityDetails).SetValidator(financialInstrument10Validator!);
         RuleFor(x => x.IndividualOwnerIdentification).SetValidator(individualPersonIdentificationChoiceValidator!);
         RuleFor(x => x.OrganisationOwnerIdentification).SetValidator(partyIdentification5ChoiceValidator!);
-        RuleFor(x => x.Intermediary).Must(c => c is null || c.Count() <= 10).WithMessage("InvestmentAccount29.Intermediary may have at most 10 items."); 
+        RuleFor(x => x.Intermediary).MaximumItems(10).WithMessage("InvestmentAccount29.Intermediary may have at most 10 items."); 
         RuleForEach(x => x.Intermediary).SetValidator(intermediary7Validator!);
         RuleFor(x => x.AccountServicer).SetValidator(partyIdentification2ChoiceValidator!);
         AddHandWrittenRules();

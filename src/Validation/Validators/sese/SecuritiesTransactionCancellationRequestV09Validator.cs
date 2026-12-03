@@ -28,6 +28,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - provide a third party with a copy of a message for information,
 /// - re-send to a third party a copy of a message for information using the relevant elements in the Business Application Header.
 /// </remarks>
+[SpecificationRule("TransactionIdentificationPresence2Rule", "If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present.")]
+[UncheckedSpecificationRule("NoAccountOwnerTransactionIdentificationRule", "If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.", "whether a reference is available to the sender is not in the message data")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress3Rule", "Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.")]
 public partial class SecuritiesTransactionCancellationRequestV09Validator : AbstractValidator<ISecuritiesTransactionCancellationRequestV09>
 {
     /// <summary>Validates with the given validators of its members.</summary>

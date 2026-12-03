@@ -28,6 +28,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// - No case used in cancellation request message:
 /// The cancellation of a payment instruction can be initiated by either the debtor/creditor or any subsequent agent in the payment instruction processing chain.
 /// </remarks>
+[SpecificationRule("MessageOrGroupCaseRule", "Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.")]
+[SpecificationRule("MessageOrPaymentInformationCaseRule", "Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.")]
+[SpecificationRule("MessageOrTransactionCaseRule", "Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.")]
 public partial class CustomerPaymentCancellationRequestV02Validator : AbstractValidator<ICustomerPaymentCancellationRequestV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>

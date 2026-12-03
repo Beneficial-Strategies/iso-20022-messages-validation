@@ -28,7 +28,7 @@ public partial class ExtendOrPayQuery1Validator : AbstractValidator<IExtendOrPay
         RuleFor(x => x.BankInstructions).SetValidator(bankInstructions1Validator!);
         RuleForEach(x => x.BankContact).SetValidator(contacts3Validator!);
         RuleForEach(x => x.EnclosedFile).SetValidator(document9Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("ExtendOrPayQuery1.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("ExtendOrPayQuery1.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

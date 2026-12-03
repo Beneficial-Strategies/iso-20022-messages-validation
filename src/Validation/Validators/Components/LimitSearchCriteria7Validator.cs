@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines the criteria used to search for a limit.
 /// </remarks>
+[SpecificationRule("BilateralLimitCounterparty3Rule", "If at least one occurrence of CurrentLimitType is present and is MULT, then no occurrence of BilateralLimitCounterpartyIdentification is allowed. If no occurrence of CurrentLimitType is MULT, then any occurrence of BilateralLimitCounterpartyIdentification is optional. If CurrentLimitType is not present, then any occurrence of BilateralLimitCounterpartyIdentification is optional.")]
+[SpecificationRule("BilateralLimitCounterparty4Rule", "If at least one occurrence of DefaultLimitType is present and is MULT, then no occurrence of BilateralLimitCounterpartyIdentification is allowed. If no occurrence of DefaultLimitType is MULT, then any occurrence of BilateralLimitCounterpartyIdentification is optional. If DefaultLimitType is not present, then any occurrence of BilateralLimitCounterpartyIdentification is optional.")]
 public partial class LimitSearchCriteria7Validator : AbstractValidator<ILimitSearchCriteria7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

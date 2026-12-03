@@ -25,6 +25,18 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// ISO 15022 - 20022 Coexistence
 /// This ISO 20022 message is reversed engineered from ISO 15022. Both standards will coexist for a certain number of years. Until this coexistence period ends, the usage of certain data types is restricted to ensure interoperability between ISO 15022 and 20022 users. Compliance to these rules is mandatory in a coexistence environment. The coexistence restrictions are described in a Textual Rule linked to the Message Items they concern. These coexistence textual rules are clearly identified as follows: “CoexistenceXxxxRule”.
 /// </remarks>
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
+[SpecificationRule("CoexistenceCharacterSetXRule", "During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.")]
+[SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
+[SpecificationRule("SettlementAmountRule", "If the Transaction is against payment, then OpeningSettlementAmount must be present.")]
+[SpecificationRule("SellerSSI2Rule", "If standing settlement instruction applies and the transaction is a securities borrowing, then Seller must be present.")]
+[SpecificationRule("BuyerSSI2Rule", "If standing settlement instruction applies and the transaction is a securities lending, then Buyer must be present.")]
+[SpecificationRule("DeliveringDepositoryAndParty1Part1Rule", "If the transaction is a reverse repo and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present.")]
+[SpecificationRule("ReceivingDepositoryAndParty1Part1Rule", "If the transaction is a repo and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present.")]
+[SpecificationRule("DeliveringDepositoryAndParty1Part2Rule", "If the transaction is a securities borrowing and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present.")]
+[SpecificationRule("ReceivingDepositoryAndParty1Part2Rule", "If the transaction is a securities lending and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present.")]
+[SpecificationRule("SellerSSI1Rule", "If standing settlement instruction applies and the transaction is a reverse repo, then Seller must be present.")]
+[SpecificationRule("BuyerSSI1Rule", "If standing settlement instruction applies and the transaction is a repo, then Buyer must be present.")]
 public partial class SecuritiesFinancingInstructionV05Validator : AbstractValidator<ISecuritiesFinancingInstructionV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>

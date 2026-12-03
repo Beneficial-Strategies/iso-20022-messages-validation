@@ -16,6 +16,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pacs;
 /// The FItoFICustomerDirectDebit message may or may not contain mandate related information, i.e. extracts from a mandate, such as the MandateIdentification or DateOfSignature. The FIToFICustomerDirectDebit message must not be considered as a mandate.
 /// The FItoFICustomerDirectDebit message can be used in domestic and cross-border scenarios.
 /// </remarks>
+[SpecificationRule("InstructedAgentRule", "If GroupHeader/InstructedAgent is present, then DirectDebitTransactionInformation/InstructedAgent is not allowed.")]
+[SpecificationRule("InstructingAgentRule", "If GroupHeader/InstructingAgent is present, then DirectDebitTransactionInformation/InstructingAgent is not allowed. .")]
+[SpecificationRule("TotalInterbankSettlementAmount1Rule", "If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount.")]
+[SpecificationRule("TotalInterbankSettlementAmount2Rule", "If GroupHeader/TotalInterbankSettlementAmount is present, then it must be equal to the sum of all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount.")]
+[SpecificationRule("InterbankSettlementDateRule", "If GroupHeader/InterbankSettlementDate is present, then DirectDebitTransactionInformation/InterbankSettlementDate is not allowed. If GroupHeader/InterbankSettlementDate is not present, then DirectDebitTransactionInformation/InterbankSettlementDate must be present.")]
+[SpecificationRule("PaymentTypeInformationRule", "If GroupHeader/PaymentTypeInformation is present, then DirectDebitTransactionInformation/PaymentTypeInformation is not allowed. .")]
 public partial class FIToFICustomerDirectDebitV01Validator : AbstractValidator<IFIToFICustomerDirectDebitV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information like the identification of the party or parties associated with the collateral agreement, the exposure type and the valuation date.
 /// </remarks>
+[SpecificationRule("CollateralAccountOrBlockChainAddress1Rule", "If CollateralAccountIdentification is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("CollateralAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, CollateralAccountIdentification must be absent.")]
 public partial class Obligation9Validator : AbstractValidator<IObligation9>
 {
     /// <summary>Validates with the given validators of its members.</summary>

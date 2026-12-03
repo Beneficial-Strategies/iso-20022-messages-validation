@@ -14,7 +14,7 @@ public partial class PowerOfAttorneyRequirements2Validator : AbstractValidator<I
     /// <summary>Validates the type.</summary>
     public PowerOfAttorneyRequirements2Validator()
     {
-        RuleFor(x => x.LegalRequirement).Must(c => c is null || c.Count() <= 4).WithMessage("PowerOfAttorneyRequirements2.LegalRequirement may have at most 4 items."); 
+        RuleFor(x => x.LegalRequirement).MaximumItems(4).WithMessage("PowerOfAttorneyRequirements2.LegalRequirement may have at most 4 items."); 
 
         // OtherDocumentation1Guideline: a guideline of the specification, not a rule to check:
         //   If PowerOfAttorney specific deadlines are announced, it is recommended that OtherDocumentation be used.

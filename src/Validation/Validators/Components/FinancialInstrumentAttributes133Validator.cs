@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Description of the financial instrument.
 /// </remarks>
+[UncheckedSpecificationRule("PreviousNextFactorRule", "In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption.", "a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks")]
 public partial class FinancialInstrumentAttributes133Validator : AbstractValidator<IFinancialInstrumentAttributes133>
 {
     /// <summary>Validates with the given validators of its members.</summary>

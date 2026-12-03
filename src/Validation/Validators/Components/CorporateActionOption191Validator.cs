@@ -9,6 +9,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action option.
 /// </remarks>
+[SpecificationRule("AdditionalTextRule", "If OptionType/Code is OTHR (Other), then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5).")]
+[SpecificationRule("RevocabilityPeriodRule", "If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.")]
+[UncheckedSpecificationRule("OptionTypeUnknownProceedsUsageRule", "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event.", "a rule on the whole life cycle of the event (the code PRUN is to be maintained throughout), across messages, and a recommendation ('should'): not checkable on one message")]
+[SpecificationRule("AppliedOptionRule", "If DefaultProcessingOrStandingInstruction/DefaultOptionIndicator is present and its value is '1' or 'true' (Yes), then AppliedOptionIndicator value must not be '1' or 'true' (Yes).")]
+[SpecificationRule("InstructCashAmountRule", "If OptionFeatures/Code QCAS (InstructCashAmount) is not present, then any message elements in the list (PriceDetails/MaximumCashToInstruct, PriceDetails/MinimumCashToInstruct, PriceDetails/MinimumMutipleCashToInstruct) must not be present. (MT564 NVR C20).")]
 public partial class CorporateActionOption191Validator : AbstractValidator<ICorporateActionOption191>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the intra-balance movements in the report.
 /// </remarks>
+[SpecificationRule("CashAccountRule", "CashAccount must be present or Movement(*)/CashAccount must be present, but not both.")]
+[UncheckedSpecificationRule("CashAccountOwnerRule", "CashAccountOwner must be present or Movement(*)/AccountOwner must be present, but not both.", "the text names Movement(*)/AccountOwner, but a Movement has CashAccountOwner and no AccountOwner: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[SpecificationRule("StatusAndReasonRule", "StatusAndReason must be present or Movement(*)/StatusAndReason must be present, but not both.")]
+[UncheckedSpecificationRule("CashAccountServicerRule", "CashAccountServicer must be present or Movement(*)/AccountOwner must be present, but not both.", "the text names Movement(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
 public partial class IntraBalanceMovements3Validator : AbstractValidator<IIntraBalanceMovements3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

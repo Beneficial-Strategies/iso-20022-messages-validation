@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Breakdown of the cash movements into a fund by order type, eg, order by quantity of units or amount of money.
 /// </remarks>
+[SpecificationRule("OtherCodeRule", "If Structured is OTHR, then AdditionalInformation is mandatory.")]
 public partial class OriginalOrderQuantityType1Validator : AbstractValidator<IOriginalOrderQuantityType1>
 {
     /// <summary>Validates the type.</summary>

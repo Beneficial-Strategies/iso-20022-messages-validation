@@ -18,7 +18,7 @@ public partial class ReportStatusAndReason2Validator : AbstractValidator<IReport
     {
         RuleFor(x => x.RelatedReference).NotDefaultValue().WithMessage("ReportStatusAndReason2.RelatedReference is required (1..1)."); 
         RuleFor(x => x.Rejected).NotEmpty().WithMessage("ReportStatusAndReason2.Rejected must have at least 1 item(s) (1..100)."); 
-        RuleFor(x => x.Rejected).Must(c => c is null || c.Count() <= 100).WithMessage("ReportStatusAndReason2.Rejected may have at most 100 items."); 
+        RuleFor(x => x.Rejected).MaximumItems(100).WithMessage("ReportStatusAndReason2.Rejected may have at most 100 items."); 
         RuleForEach(x => x.Rejected).SetValidator(rejectedCancellationStatusReason1ChoiceValidator!);
         AddHandWrittenRules();
     }

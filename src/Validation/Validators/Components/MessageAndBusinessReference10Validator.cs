@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information to identify funds order(s).
 /// </remarks>
+[SpecificationRule("ReferenceElementRule", "One of the elements (Reference, RelatedReference, OrderReference) must be present.")]
 public partial class MessageAndBusinessReference10Validator : AbstractValidator<IMessageAndBusinessReference10>
 {
     /// <summary>Validates with the given validators of its members.</summary>

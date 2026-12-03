@@ -25,6 +25,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// - provide a third party with a copy of a message for information (the sub-function of the message is Copy)
 /// - re-send to a third party a copy of a message for information (the sub-function of the message is Copy Duplicate).
 /// </remarks>
+[SpecificationRule("BalancePresenceRule", "If ReportGeneralDetails/ActivityIndicator is TRUE (Yes), then Balances must be present. If ReportGeneralDetails/ActivityIndicator is FALSE (No), then Balances must be absent.")]
+[SpecificationRule("BalanceForAccountReportingRule", "If ReportGeneralDetails/ActivityIndicator is TRUE (Yes) and ReportGeneralDetails/SubAccountIndicator is FALSE (NO), then Balances/BalanceForAccount must be present and Balances/SubAccountDetails must be absent.")]
+[SpecificationRule("SubAccountReportingRule", "If ReportGeneralDetails/ActivityIndicator is TRUE (Yes) and ReportGeneralDetails/SubAccountIndicator is TRUE (YES), then Balances/SubAccountDetails must be present and Balances/BalanceForAccount must be absent.")]
 public partial class SecuritiesAccountPositionResponseV01Validator : AbstractValidator<ISecuritiesAccountPositionResponseV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

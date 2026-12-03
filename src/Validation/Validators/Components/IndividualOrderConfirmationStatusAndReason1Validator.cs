@@ -21,10 +21,10 @@ public partial class IndividualOrderConfirmationStatusAndReason1Validator : Abst
     {
         RuleFor(x => x.OrderReference).NotDefaultValue().WithMessage("IndividualOrderConfirmationStatusAndReason1.OrderReference is required (1..1)."); 
         RuleFor(x => x.ConfirmationRejected).NotEmpty().WithMessage("IndividualOrderConfirmationStatusAndReason1.ConfirmationRejected must have at least 1 item(s) (1..10)."); 
-        RuleFor(x => x.ConfirmationRejected).Must(c => c is null || c.Count() <= 10).WithMessage("IndividualOrderConfirmationStatusAndReason1.ConfirmationRejected may have at most 10 items."); 
+        RuleFor(x => x.ConfirmationRejected).MaximumItems(10).WithMessage("IndividualOrderConfirmationStatusAndReason1.ConfirmationRejected may have at most 10 items."); 
         RuleForEach(x => x.ConfirmationRejected).SetValidator(confirmationRejectedStatus1Validator!);
         RuleFor(x => x.AmendmentRejected).NotEmpty().WithMessage("IndividualOrderConfirmationStatusAndReason1.AmendmentRejected must have at least 1 item(s) (1..10)."); 
-        RuleFor(x => x.AmendmentRejected).Must(c => c is null || c.Count() <= 10).WithMessage("IndividualOrderConfirmationStatusAndReason1.AmendmentRejected may have at most 10 items."); 
+        RuleFor(x => x.AmendmentRejected).MaximumItems(10).WithMessage("IndividualOrderConfirmationStatusAndReason1.AmendmentRejected may have at most 10 items."); 
         RuleForEach(x => x.AmendmentRejected).SetValidator(confirmationRejectedStatus1Validator!);
         RuleFor(x => x.StatusInitiator).SetValidator(partyIdentification2ChoiceValidator!);
         RuleFor(x => x.InvestmentAccountDetails).SetValidator(investmentAccount13Validator!);

@@ -19,7 +19,7 @@ public partial class ProxyAppointmentInformation4Validator : AbstractValidator<I
     {
         RuleFor(x => x.Deadline).SetValidator(dateFormat58ChoiceValidator!);
         RuleFor(x => x.MarketDeadline).SetValidator(dateFormat58ChoiceValidator!);
-        RuleFor(x => x.AuthorisedProxy).Must(c => c is null || c.Count() <= 10).WithMessage("ProxyAppointmentInformation4.AuthorisedProxy may have at most 10 items."); 
+        RuleFor(x => x.AuthorisedProxy).MaximumItems(10).WithMessage("ProxyAppointmentInformation4.AuthorisedProxy may have at most 10 items."); 
         RuleForEach(x => x.AuthorisedProxy).SetValidator(proxy8Validator!);
         AddHandWrittenRules();
     }

@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the calculation and the resulting margin and independent amount needed to cover the risk exposure of one party versus another.
 /// </remarks>
+[SpecificationRule("CollateralAccountOrBlockChainAddress1Rule", "If CollateralAccountIdentification is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("CollateralAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, CollateralAccountIdentification must be absent.")]
 public partial class MarginCall3Validator : AbstractValidator<IMarginCall3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

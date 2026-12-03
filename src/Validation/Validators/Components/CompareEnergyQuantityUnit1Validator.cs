@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for an energy quantity unit.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of the 5 elements must be present.")]
 public partial class CompareEnergyQuantityUnit1Validator : AbstractValidator<ICompareEnergyQuantityUnit1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

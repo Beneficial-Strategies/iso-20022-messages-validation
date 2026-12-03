@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Place where the securities are safe-kept, physically or notionally. This place can be, for example, a local custodian, a Central Securities Depository (CSD) or an International Central Securities Depository (ICSD).
 /// </remarks>
+[SpecificationRule("SafekeepingPlaceFormatOrLEIRule", "SafekeepingPlaceFormat must be present or LEI must be present.")]
 public partial class SafeKeepingPlace5Validator : AbstractValidator<ISafeKeepingPlace5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Execution of a subscription order.
 /// </remarks>
+[SpecificationRule("BulkCashSettlementDetailsRule", "Either one or more occurrences of IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.")]
+[SpecificationRule("SettlementCurrencyRule", "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualExecutionDetails.")]
+[SpecificationRule("OrderOriginatorEligibility3Rule", "Either InvestmentAccountDetails/OrderOriginatorEligibility or one or more occurrences of IndividualExecutionDetails/RelatedPartyDetails/OrderOriginatorEligibility may be present, but not both.")]
+[UncheckedSpecificationRule("TotalSettlementCurrencyRule", "If TotalSettlementAmount is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails.", "on the types (SubscriptionMultipleExecution5, 6, 7) that have IndividualExecutionDetails and not the IndividualOrderDetails the text names: a defect of the specification's text, no meaning is guessed")]
 public partial class SubscriptionMultipleExecution5Validator : AbstractValidator<ISubscriptionMultipleExecution5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

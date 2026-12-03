@@ -26,7 +26,7 @@ public partial class TaxCalculation1Validator : AbstractValidator<ITaxCalculatio
         RuleFor(x => x.TotalTaxableServiceChargeHostAmount).NotNull().WithMessage("TaxCalculation1.TotalTaxableServiceChargeHostAmount is required (1..1)."); 
         RuleFor(x => x.TotalTaxableServiceChargeHostAmount).SetValidator(amountAndDirection34Validator!);
         RuleFor(x => x.TaxIdentification).NotEmpty().WithMessage("TaxCalculation1.TaxIdentification must have at least 1 item(s) (1..3)."); 
-        RuleFor(x => x.TaxIdentification).Must(c => c is null || c.Count() <= 3).WithMessage("TaxCalculation1.TaxIdentification may have at most 3 items."); 
+        RuleFor(x => x.TaxIdentification).MaximumItems(3).WithMessage("TaxCalculation1.TaxIdentification may have at most 3 items."); 
         RuleForEach(x => x.TaxIdentification).SetValidator(billingServicesTax3Validator!);
         RuleFor(x => x.TotalTax).NotNull().WithMessage("TaxCalculation1.TotalTax is required (1..1)."); 
         RuleFor(x => x.TotalTax).SetValidator(amountAndDirection34Validator!);

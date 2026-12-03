@@ -23,6 +23,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// Based on the criteria received within the ModifyStandingOrder message, the transaction administrator will execute or reject the requested modifications.
 /// The transaction administrator may send a Receipt message as a reply to the Modify Standing Order request. To verify the outcome of the request, the member may submit a GetStandingOrder message with the appropriate search criteria.
 /// </remarks>
+[SpecificationRule("ModifyStandingOrderRules", "The NewStandingOrderValueSet can consist on an Amount, a DebitAccount, a CreditAccount, a ValidityPeriod or a Periodicity. At a minimum, one of these elements must be present.")]
 public partial class ModifyStandingOrderV06Validator : AbstractValidator<IModifyStandingOrderV06>
 {
     /// <summary>Validates with the given validators of its members.</summary>

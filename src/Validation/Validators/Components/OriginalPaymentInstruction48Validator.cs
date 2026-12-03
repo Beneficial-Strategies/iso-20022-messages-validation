@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the reference and status of the original transactions, included in the original instruction, to which the cancellation request message applies.
 /// </remarks>
+[SpecificationRule("CancellationStatusReasonInformationRule", "If PaymentInformationCancellationStatus is present and is different from RJCR (RejectedCancellationRequest) or PNCR (PendingCancellationRequest), then CancellationStatusReasonInformation/AdditionalInformation is not allowed.")]
+[SpecificationRule("PaymentInformationOrTransactionResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
 public partial class OriginalPaymentInstruction48Validator : AbstractValidator<IOriginalPaymentInstruction48>
 {
     /// <summary>Validates with the given validators of its members.</summary>

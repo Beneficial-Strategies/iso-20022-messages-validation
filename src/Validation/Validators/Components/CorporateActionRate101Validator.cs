@@ -9,6 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies rates.
 /// </remarks>
+[SpecificationRule("GrossDividendRate2Rule", "If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C4 ).")]
+[SpecificationRule("GrossDividendRate3Rule", "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3).")]
+[SpecificationRule("NettDividendRate1Rule", "If NetDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 566 NVR C4 ).")]
+[UncheckedSpecificationRule("NettDividendRate2Rule", "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3).", "the text names one element only ('either NetDividendRate/Amount') and then says 'both elements': a defect of the specification's text; which elements are meant is not said, and no meaning is guessed")]
+[SpecificationRule("SecondLevelTax3Rule", "If at least one occurrence of SecondLevelTax is present, then at least one occurrence of WithholdingTaxRate must be present. (MT 566 NVR C8).")]
+[SpecificationRule("SecondLevelTax1Rule", "If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 564 NVR C8).")]
+[SpecificationRule("SecondLevelTax2Rule", "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).")]
+[SpecificationRule("WithholdingTaxRate1Rule", "If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 564 NVR C8).")]
+[SpecificationRule("WithholdingTaxRate2Rule", "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 564 NVR C7).")]
 public partial class CorporateActionRate101Validator : AbstractValidator<ICorporateActionRate101>
 {
     /// <summary>Validates with the given validators of its members.</summary>

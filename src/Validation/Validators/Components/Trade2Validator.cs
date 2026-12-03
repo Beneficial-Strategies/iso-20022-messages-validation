@@ -9,6 +9,13 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the foreign exchange trade including spot\forward\NDF\swap that is confirmed.
 /// </remarks>
+[SpecificationRule("ForeignExchangeTradeProductRule", "If Foreign Exchange Trade Product is equal to 'FORW'or'NDFO'or'SPOT', then ForeignExchangeDetails must be present.")]
+[SpecificationRule("ForeignExchangeTradeProductRule1", "If Foreign Exchange Trade Product is equal to 'SWAP', then SwapLeg must be present.")]
+[SpecificationRule("SwapLegRule", "If Foreign ExchangeTradeProduct is equal to 'SWAP', then SwapLeg must be present.")]
+[UncheckedSpecificationRule("FixingCurrencyAndFixingDateRule", "If ForeignExchangeTradeProduct is equal to value 'NDFO', then FixingCurrency and FixingDate must be present.", "names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
+[UncheckedSpecificationRule("DeltaIndicatorRule", "If ForeignExchangeTradeProduct is equal to value 'SPOT'or'FORW', then DeltaIndicator Must be present.", "names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
+[UncheckedSpecificationRule("OptionIndicatiorRule", "If ForeignExchangeTradeProduct is equal to value 'SPOT', then OptionIndicator Must be present.", "the text requires OptionIndicator, which Trade1 and Trade2 do not have: a defect of the specification's text")]
+[UncheckedSpecificationRule("ForwardPointsRule", "If ForeignExchangeTradeProduct is equal to value 'NDFO' or 'FORW', then ForwardPoints Must be present.", "names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
 public partial class Trade2Validator : AbstractValidator<ITrade2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

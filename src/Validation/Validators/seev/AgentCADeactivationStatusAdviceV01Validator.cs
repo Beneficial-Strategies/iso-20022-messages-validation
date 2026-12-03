@@ -12,6 +12,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// Usage
 /// This message is used to provide a status on the deactivation instruction, especially to confirm the deactivation of a Corporate Action event or option.
 /// </remarks>
+[SpecificationRule("DeactivationInstructionStatusRule", "If AgentCADeactivationInstructionIdentification is present, then at least one occurrence of DeactivationInstructionStatus must be present.")]
+[SpecificationRule("DeactivationCancellationRequestStatusRule", "If AgentCADeactivationCancellationRequestIdentification is present, then DeactivationCancellationRequestStatus must be present.")]
 public partial class AgentCADeactivationStatusAdviceV01Validator : AbstractValidator<IAgentCADeactivationStatusAdviceV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

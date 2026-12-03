@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of the status being requested.
 /// </remarks>
+[UncheckedSpecificationRule("ReferenceRule", "The reference used to identify the transaction must be in line with the identification available for the status advice requested by the SecuritiesTransactionStatusQuery. For example, a SecuritiesTransactionStatusQuery must not request a SecuritiesSettlementTransactionStatusAdvice using a CorporateActionEventIdentification.", "Compares the identification of the transaction with that of the status advice requested by another message (the SecuritiesTransactionStatusQuery): a rule about other messages, not checkable.")]
 public partial class DocumentNumber5Validator : AbstractValidator<IDocumentNumber5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

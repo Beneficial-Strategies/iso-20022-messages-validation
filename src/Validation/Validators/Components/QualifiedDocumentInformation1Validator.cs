@@ -17,6 +17,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// The two latter identifiers are independent permitting to identify the same item in several lists.
 /// The element identification is of schema type ID, it can be referenced by IDREF typed elements (composite=false).
 /// </remarks>
+[UncheckedSpecificationRule("CompressedFormatRule", "An attached document MAY be compressed in a self-describing format.", "grants a permission ('MAY') and forbids nothing; whether a document is compressed is not in the message data")]
+[UncheckedSpecificationRule("DigestCalculationRule", "A digest is calculated over the uncompressed version of a document.", "about how the digest is computed (over the uncompressed document): not checkable on the message")]
+[UncheckedSpecificationRule("DigestPresenceRule", "When a referenced document is part of the element signed by a digital signature and the document is not directly present in the message, the digest of the document SHOULD be used to provide integrity protection.", "usage guidance ('SHOULD'), conditional on the document being part of a signed element and not present in the message")]
+[UncheckedSpecificationRule("SelfDefiningRule", "Documents MUST be in a self-defining format; their interpretation MUST NOT depend on external information. Examples are PDF/A or jpeg.", "the format of an attached document (self-defining, e.g. PDF/A or jpeg) is not checkable on the message data: a usage rule (MUST) about the content of an attachment")]
+[UncheckedSpecificationRule("URLRetrievalPolicyRule", "URL retrieval SHOULD NOT be totally automatic.", "usage guidance (SHOULD NOT) about how a receiver retrieves a URL, not a condition on elements")]
+[UncheckedSpecificationRule("XMLNamespaceRule", "Documents in XML format MUST contain a known name space.", "a rule about the content of the attached document (a known name space in an XML document), which is not in the message data")]
 public partial class QualifiedDocumentInformation1Validator : AbstractValidator<IQualifiedDocumentInformation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -29,7 +35,7 @@ public partial class QualifiedDocumentInformation1Validator : AbstractValidator<
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("QualifiedDocumentInformation1.Identification is required (1..1)."); 
         RuleFor(x => x.Issuer).SetValidator(qualifiedPartyIdentification1Validator!);
         RuleFor(x => x.ElectronicOriginal).NotDefaultValue().WithMessage("QualifiedDocumentInformation1.ElectronicOriginal is required (1..1)."); 
-        RuleFor(x => x.Digest).Must(c => c is null || c.Count() <= 2).WithMessage("QualifiedDocumentInformation1.Digest may have at most 2 items."); 
+        RuleFor(x => x.Digest).MaximumItems(2).WithMessage("QualifiedDocumentInformation1.Digest may have at most 2 items."); 
         RuleForEach(x => x.Digest).SetValidator(algorithmAndDigest1Validator!);
         RuleForEach(x => x.AttachedFile).SetValidator(binaryFile1Validator!);
 

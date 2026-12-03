@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money associated with a service.
 /// </remarks>
+[SpecificationRule("CommercialAgreementRule", "If CommercialAgreementReference is present, then NewCommercialAgreementReferenceIndicator must be present too.")]
+[SpecificationRule("FeeElementRule", "One of the elements (Type, RepairedStandardAmount, RepairedStandardRate, RepairedDiscountAmount, RepairedDiscountRate, RepairedRequestedAmount, RepairedRequestedRate, CommercialAgreementReference, NewCommercialAgreementReferenceIndicator) must be present.")]
 public partial class Fee12Validator : AbstractValidator<IFee12>
 {
     /// <summary>Validates with the given validators of its members.</summary>

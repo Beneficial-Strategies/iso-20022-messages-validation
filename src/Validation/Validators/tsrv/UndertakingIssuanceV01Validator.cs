@@ -10,6 +10,18 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.tsrv;
 /// The UndertakingIssuance message is sent (and is thus issued) by the party issuing the undertaking to the beneficiary. The message may be sent either to the beneficiary directly or via an advising party. The undertaking could be a demand guarantee, standby letter of credit, or counter-undertaking (counter-guarantee or counter-standby). It contains details on the applicable rules, expiry date, the amount, required documents, and terms and conditions of the undertaking. The message constitutes an operative financial instrument.
 /// Under the United Nations Convention on Independent Guarantees and Stand-by Letters of Credit (http://www.uncitral.org), 1996, Article 2, "an undertaking is an independent commitment, known in international practice as an independent guarantee or as a standby letter of credit, given by a bank or other institution or person ('guarantor/issuer') to pay to the beneficiary a certain or determinable amount upon simple demand or upon demand accompanied by other documents, in conformity with the terms and any documentary conditions of the undertaking, indicating, or from which it is to be inferred, that payment is due because of a default in the performance of an obligation, or because of another contingency, or for money borrowed or advanced, or on account of any mature indebtedness undertaken by the principal/applicant or another person".
 /// </remarks>
+[SpecificationRule("Applicant1Rule", "If IssuanceType is \"ISSU\" then Applicant must be present.")]
+[SpecificationRule("Applicant2Rule", "If IssuanceType is \"ISAD\" then Applicant must be present.")]
+[SpecificationRule("Applicant3Rule", "If IssuanceType is \"ISCO\" then Applicant must be present.")]
+[SpecificationRule("Applicant4Rule", "If IssuanceType is \"CRQL\" then Applicant must not be present.")]
+[UncheckedSpecificationRule("Applicant5Rule", "If IssuanceType is \"QRQC\" then Applicant must not be present.", "the text names the code QRQC, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
+[UncheckedSpecificationRule("Applicant6Rule", "If IssuanceType is \"CRQB\" then Applicant must not be present.", "the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
+[SpecificationRule("IssuanceType1Rule", "If IssuanceType is \"CRQL\" then LocalUndertakingDetails must be present.")]
+[SpecificationRule("IssuanceType2Rule", "If IssuanceType is \"QRQC\" then LocalUndertakingDetails must be present.")]
+[UncheckedSpecificationRule("IssuanceType3Rule", "If IssuanceType is \"CRQB\" then LocalUndertakingDetails must be present.", "the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
+[SpecificationRule("IssuanceType4Rule", "If IssuanceType is \"ISSU\" then LocalUndertakingDetails must not be present.")]
+[SpecificationRule("IssuanceType5Rule", "If IssuanceType is \"ISAD\" then LocalUndertakingDetails must not be present.")]
+[SpecificationRule("IssuanceType6Rule", "If IssuanceType is \"ISCO\" then LocalUndertakingDetails must not be present.")]
 public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndertakingIssuanceV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,8 +32,8 @@ public partial class UndertakingIssuanceV01Validator : AbstractValidator<IUndert
     {
         RuleFor(x => x.UndertakingIssuanceDetails).NotNull().WithMessage("UndertakingIssuanceV01.UndertakingIssuanceDetails is required (1..1)."); 
         RuleFor(x => x.UndertakingIssuanceDetails).SetValidator(undertaking3Validator!);
-        RuleFor(x => x.BankToBeneficiaryInformation).Must(c => c is null || c.Count() <= 5).WithMessage("UndertakingIssuanceV01.BankToBeneficiaryInformation may have at most 5 items."); 
-        RuleFor(x => x.BankToBankInformation).Must(c => c is null || c.Count() <= 5).WithMessage("UndertakingIssuanceV01.BankToBankInformation may have at most 5 items."); 
+        RuleFor(x => x.BankToBeneficiaryInformation).MaximumItems(5).WithMessage("UndertakingIssuanceV01.BankToBeneficiaryInformation may have at most 5 items."); 
+        RuleFor(x => x.BankToBankInformation).MaximumItems(5).WithMessage("UndertakingIssuanceV01.BankToBankInformation may have at most 5 items."); 
         RuleForEach(x => x.DigitalSignature).SetValidator(partyAndSignature2Validator!);
 
         // ── Applicant1Rule ── if UndertakingIssuanceDetails.IssuanceType equals ISSU: UndertakingIssuanceDetails.Applicant[*] is present

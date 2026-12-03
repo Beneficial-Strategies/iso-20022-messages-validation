@@ -23,7 +23,7 @@ public partial class UndertakingTerminationNotice1Validator : AbstractValidator<
         RuleFor(x => x.TerminationDetails).NotNull().WithMessage("UndertakingTerminationNotice1.TerminationDetails is required (1..1)."); 
         RuleFor(x => x.TerminationDetails).SetValidator(undertakingTermination3Validator!);
         RuleForEach(x => x.EnclosedFile).SetValidator(document9Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("UndertakingTerminationNotice1.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("UndertakingTerminationNotice1.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

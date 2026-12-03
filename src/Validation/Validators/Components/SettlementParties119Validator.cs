@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Chain of parties involved in the settlement of a transaction, including receipts and deliveries, book transfers, treasury deals, or other activities, resulting in the movement of a security or amount of money from one account to another.
 /// </remarks>
+[SpecificationRule("Party3PresenceRule", "If Party3 is present, then Party2 must be present.")]
+[SpecificationRule("Party4PresenceRule", "If Party4 is present, then Party3 must be present.")]
+[SpecificationRule("Party5PresenceRule", "If Party5 is present, then Party4 must be present.")]
 public partial class SettlementParties119Validator : AbstractValidator<ISettlementParties119>
 {
     /// <summary>Validates with the given validators of its members.</summary>

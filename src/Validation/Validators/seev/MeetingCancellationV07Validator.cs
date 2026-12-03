@@ -26,7 +26,7 @@ public partial class MeetingCancellationV07Validator : AbstractValidator<IMeetin
         RuleFor(x => x.MeetingReference).NotNull().WithMessage("MeetingCancellationV07.MeetingReference is required (1..1)."); 
         RuleFor(x => x.MeetingReference).SetValidator(meetingReference10Validator!);
         RuleFor(x => x.Security).NotEmpty().WithMessage("MeetingCancellationV07.Security must have at least 1 item(s) (1..200)."); 
-        RuleFor(x => x.Security).Must(c => c is null || c.Count() <= 200).WithMessage("MeetingCancellationV07.Security may have at most 200 items."); 
+        RuleFor(x => x.Security).MaximumItems(200).WithMessage("MeetingCancellationV07.Security may have at most 200 items."); 
         RuleForEach(x => x.Security).SetValidator(securityPosition12Validator!);
         RuleFor(x => x.Reason).NotNull().WithMessage("MeetingCancellationV07.Reason is required (1..1)."); 
         RuleFor(x => x.Reason).SetValidator(meetingCancellationReason2Validator!);

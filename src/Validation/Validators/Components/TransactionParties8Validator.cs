@@ -9,6 +9,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details on the parties specific to the individual transaction.
 /// </remarks>
+[SpecificationRule("IntermediaryAgent1AccountRule", "If IntermediaryAgent1Account is present, then IntermediaryAgent1 must be present.")]
+[SpecificationRule("IntermediaryAgent2AccountRule", "If IntermediaryAgent2Account is present, then IntermediaryAgent2 must be present.")]
+[SpecificationRule("IntermediaryAgent3AccountRule", "If IntermediaryAgent3Account is present, then IntermediaryAgent3 must be present.")]
+[SpecificationRule("PreviousInstructingAgent1AccountRule", "If PreviousInstructingAgent1Account is present, then PreviousInstructingAgent1 must be present.")]
+[SpecificationRule("PreviousInstructingAgent2AccountRule", "If PreviousInstructingAgent2Account is present, then PreviousInstructingAgent2 must be present.")]
+[SpecificationRule("PreviousInstructingAgent3AccountRule", "If PreviousInstructingAgent3Account is present, then PreviousInstructingAgent3 must be present.")]
 public partial class TransactionParties8Validator : AbstractValidator<ITransactionParties8>
 {
     /// <summary>Validates with the given validators of its members.</summary>

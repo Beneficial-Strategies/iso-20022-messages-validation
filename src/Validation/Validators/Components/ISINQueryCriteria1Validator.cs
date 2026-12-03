@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of the product through ISIN.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class ISINQueryCriteria1Validator : AbstractValidator<IISINQueryCriteria1>
 {
     /// <summary>Validates the type.</summary>

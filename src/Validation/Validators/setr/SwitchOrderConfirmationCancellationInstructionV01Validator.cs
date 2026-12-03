@@ -18,6 +18,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// The message identification of the SwitchOrderConfirmation message may also be quoted in PreviousReference.
 /// It is also possible to instruct the cancellation of the confirmation message by quoting its message identification in PreviousReference, but this is not recommended.
 /// </remarks>
+[UncheckedSpecificationRule("AccountIdentificationRule", "If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in CancellationByOrderConfirmationDetails/SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN if present.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
 public partial class SwitchOrderConfirmationCancellationInstructionV01Validator : AbstractValidator<ISwitchOrderConfirmationCancellationInstructionV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -14,6 +14,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// This message is also used to notify an update or amendment to a previously sent MeetingResultDissemination message.
 /// This message definition is intended for use with the Business Application Header (BAH).
 /// </remarks>
+[SpecificationRule("PreviousMeetingResultsDisseminationIdentificationRule", "If MeetingResultsDisseminationType is REPL (Replacement), then PreviousMeetingResultsDisseminationIdentification must be present.")]
 public partial class MeetingResultDisseminationV09Validator : AbstractValidator<IMeetingResultDisseminationV09>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -31,10 +32,10 @@ public partial class MeetingResultDisseminationV09Validator : AbstractValidator<
         RuleFor(x => x.MeetingReference).NotNull().WithMessage("MeetingResultDisseminationV09.MeetingReference is required (1..1)."); 
         RuleFor(x => x.MeetingReference).SetValidator(meetingReference10Validator!);
         RuleFor(x => x.Security).NotEmpty().WithMessage("MeetingResultDisseminationV09.Security must have at least 1 item(s) (1..200)."); 
-        RuleFor(x => x.Security).Must(c => c is null || c.Count() <= 200).WithMessage("MeetingResultDisseminationV09.Security may have at most 200 items."); 
+        RuleFor(x => x.Security).MaximumItems(200).WithMessage("MeetingResultDisseminationV09.Security may have at most 200 items."); 
         RuleForEach(x => x.Security).SetValidator(securityPosition19Validator!);
         RuleFor(x => x.VoteResult).NotEmpty().WithMessage("MeetingResultDisseminationV09.VoteResult must have at least 1 item(s) (1..1000)."); 
-        RuleFor(x => x.VoteResult).Must(c => c is null || c.Count() <= 1000).WithMessage("MeetingResultDisseminationV09.VoteResult may have at most 1000 items."); 
+        RuleFor(x => x.VoteResult).MaximumItems(1000).WithMessage("MeetingResultDisseminationV09.VoteResult may have at most 1000 items."); 
         RuleForEach(x => x.VoteResult).SetValidator(vote20Validator!);
         RuleFor(x => x.Participation).SetValidator(participation5Validator!);
         RuleFor(x => x.AdditionalInformation).SetValidator(communicationAddress11Validator!);

@@ -17,7 +17,7 @@ public partial class ExpiryDetails2Validator : AbstractValidator<IExpiryDetails2
     )
     {
         RuleFor(x => x.ExpiryTerms).SetValidator(expiryTerms2Validator!);
-        RuleFor(x => x.AdditionalExpiryInformation).Must(c => c is null || c.Count() <= 5).WithMessage("ExpiryDetails2.AdditionalExpiryInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalExpiryInformation).MaximumItems(5).WithMessage("ExpiryDetails2.AdditionalExpiryInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

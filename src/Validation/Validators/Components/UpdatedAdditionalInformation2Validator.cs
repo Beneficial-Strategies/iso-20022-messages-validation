@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Additional information with update description and date.
 /// </remarks>
+[SpecificationRule("AdditionalInforrmationRule", "The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed.")]
+[UncheckedSpecificationRule("CoexistenceCharacterSetZRule", "During ISO 15022 – 20022 coexistence, characters used in AdditionalInformation must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF.", "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message): not checked (a coexistence rule)")]
 public partial class UpdatedAdditionalInformation2Validator : AbstractValidator<IUpdatedAdditionalInformation2>
 {
     /// <summary>Validates the type.</summary>

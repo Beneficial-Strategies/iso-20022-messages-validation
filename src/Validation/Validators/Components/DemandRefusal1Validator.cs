@@ -24,8 +24,8 @@ public partial class DemandRefusal1Validator : AbstractValidator<IDemandRefusal1
         RuleFor(x => x.DemandDetails).SetValidator(demand2Validator!);
         RuleFor(x => x.Status).NotDefaultValue().WithMessage("DemandRefusal1.Status is required (1..1)."); 
         RuleForEach(x => x.Discrepancy).SetValidator(discrepancy1Validator!);
-        RuleFor(x => x.DispositionOfDocuments).Must(c => c is null || c.Count() <= 5).WithMessage("DemandRefusal1.DispositionOfDocuments may have at most 5 items."); 
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("DemandRefusal1.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.DispositionOfDocuments).MaximumItems(5).WithMessage("DemandRefusal1.DispositionOfDocuments may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("DemandRefusal1.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

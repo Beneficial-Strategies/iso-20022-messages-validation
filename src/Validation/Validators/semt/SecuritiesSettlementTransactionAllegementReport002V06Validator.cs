@@ -20,6 +20,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// - re-send to a third party a copy of a message for information
 /// using the relevant elements in the Business Application Header.
 /// </remarks>
+[SpecificationRule("AllegementDetailsActivityRule1", "If StatementGeneralDetails/ActivityIndicator is FALSE (NO), then AllegementDetails is not allowed.")]
+[SpecificationRule("AllegementDetailsActivityRule2", "If StatementGeneralDetails/ActivityIndicator is TRUE (YES), then at least one occurrence of AllegementDetails must be present.")]
 public partial class SecuritiesSettlementTransactionAllegementReport002V06Validator : AbstractValidator<ISecuritiesSettlementTransactionAllegementReport002V06>
 {
     /// <summary>Validates with the given validators of its members.</summary>

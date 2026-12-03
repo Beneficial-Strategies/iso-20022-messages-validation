@@ -28,7 +28,7 @@ public partial class FinancingAgreementItem1Validator : AbstractValidator<IFinan
         RuleFor(x => x.GuaranteeStatus).SetValidator(validationStatusInformation1Validator!);
         RuleFor(x => x.RelatedGuaranteeLetter).SetValidator(qualifiedDocumentInformation1Validator!);
         RuleForEach(x => x.AssociatedDocument).SetValidator(qualifiedDocumentInformation1Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("FinancingAgreementItem1.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("FinancingAgreementItem1.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

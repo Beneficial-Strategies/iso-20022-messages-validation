@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the voting entitlement for rights holders.
 /// </remarks>
+[SpecificationRule("HoldingBalanceTypeRule", "In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible).")]
 public partial class EligiblePosition10Validator : AbstractValidator<IEligiblePosition10>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,9 +21,9 @@ public partial class EligiblePosition10Validator : AbstractValidator<IEligiblePo
     {
         RuleFor(x => x.AccountIdentification).NotDefaultValue().WithMessage("EligiblePosition10.AccountIdentification is required (1..1)."); 
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification241Validator!);
-        RuleFor(x => x.HoldingBalance).Must(c => c is null || c.Count() <= 15).WithMessage("EligiblePosition10.HoldingBalance may have at most 15 items."); 
+        RuleFor(x => x.HoldingBalance).MaximumItems(15).WithMessage("EligiblePosition10.HoldingBalance may have at most 15 items."); 
         RuleForEach(x => x.HoldingBalance).SetValidator(holdingBalance9Validator!);
-        RuleFor(x => x.RightsHolder).Must(c => c is null || c.Count() <= 250).WithMessage("EligiblePosition10.RightsHolder may have at most 250 items."); 
+        RuleFor(x => x.RightsHolder).MaximumItems(250).WithMessage("EligiblePosition10.RightsHolder may have at most 250 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification239Validator!);
 
         // RightsHolderMultiplicity1Guideline: a guideline of the specification, not a rule to check:

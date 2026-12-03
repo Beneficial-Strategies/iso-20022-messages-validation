@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a reporting level type.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareReportingLevelType3Validator : AbstractValidator<ICompareReportingLevelType3>
 {
     /// <summary>Validates the type.</summary>

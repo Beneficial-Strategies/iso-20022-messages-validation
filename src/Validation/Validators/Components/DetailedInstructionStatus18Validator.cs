@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a meeting instruction vote.
 /// </remarks>
+[SpecificationRule("SubAccount1Rule", "If SubAccountIdentification is present, then AccountIdentification must be present.")]
 public partial class DetailedInstructionStatus18Validator : AbstractValidator<IDetailedInstructionStatus18>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,13 +24,13 @@ public partial class DetailedInstructionStatus18Validator : AbstractValidator<ID
     {
         RuleFor(x => x.SingleInstructionIdentification).NotDefaultValue().WithMessage("DetailedInstructionStatus18.SingleInstructionIdentification is required (1..1)."); 
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification231ChoiceValidator!);
-        RuleFor(x => x.RightsHolder).Must(c => c is null || c.Count() <= 250).WithMessage("DetailedInstructionStatus18.RightsHolder may have at most 250 items."); 
+        RuleFor(x => x.RightsHolder).MaximumItems(250).WithMessage("DetailedInstructionStatus18.RightsHolder may have at most 250 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification246ChoiceValidator!);
         RuleFor(x => x.Proxy).SetValidator(partyIdentification232ChoiceValidator!);
         RuleFor(x => x.ModalityOfCounting).NotNull().WithMessage("DetailedInstructionStatus18.ModalityOfCounting is required (1..1)."); 
         RuleFor(x => x.ModalityOfCounting).SetValidator(modalityOfCounting1ChoiceValidator!);
         RuleFor(x => x.VoteReceiptDateTime).SetValidator(dateAndDateTime1ChoiceValidator!);
-        RuleFor(x => x.VotePerResolution).Must(c => c is null || c.Count() <= 1000).WithMessage("DetailedInstructionStatus18.VotePerResolution may have at most 1000 items."); 
+        RuleFor(x => x.VotePerResolution).MaximumItems(1000).WithMessage("DetailedInstructionStatus18.VotePerResolution may have at most 1000 items."); 
         RuleForEach(x => x.VotePerResolution).SetValidator(vote17Validator!);
 
         // RightsHolderMultiplicity1Guideline: a guideline of the specification, not a rule to check:

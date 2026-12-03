@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action option.
 /// </remarks>
+[SpecificationRule("AdditionalTextRule", "If OptionType/Code is OTHR (Other), then AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5).")]
+[SpecificationRule("RevocabilityPeriodRule", "If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.")]
+[SpecificationRule("AppliedOptionRule", "If DefaultProcessingOrStandingInstruction/DefaultOptionIndicator is present and its value is '1' or 'true' (Yes), then AppliedOptionIndicator value must not be '1' or 'true' (Yes).")]
 public partial class CorporateActionOption135Validator : AbstractValidator<ICorporateActionOption135>
 {
     /// <summary>Validates with the given validators of its members.</summary>

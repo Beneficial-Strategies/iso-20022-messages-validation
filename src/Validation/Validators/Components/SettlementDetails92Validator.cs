@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of settlement of a transaction.
 /// </remarks>
+[UncheckedSpecificationRule("SettlementDetailsRule", "If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer.", "the conditions of use must be pre-agreed between account owner and account servicer: a bilateral agreement, not in the data")]
+[UncheckedSpecificationRule("CashClearingSystemRule", "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks.", "Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data")]
 public partial class SettlementDetails92Validator : AbstractValidator<ISettlementDetails92>
 {
     /// <summary>Validates with the given validators of its members.</summary>

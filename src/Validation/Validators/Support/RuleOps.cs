@@ -35,7 +35,7 @@ internal static class RuleOps
 
     /// <summary>The value (a code) is one of the codes of another code set, by name.</summary>
     internal static IRuleBuilderOptions<T, TProperty> NotDefaultValue<T, TProperty>(this IRuleBuilder<T, TProperty> rb) where TProperty : struct =>
-        rb.Must(v => !EqualityComparer<TProperty>.Default.Equals(v, default));
+        rb.SetValidator(new NotDefaultValuePropertyValidator<T, TProperty>());
 
     /// <summary>The part of the text of the value that starts at position <c>start</c> (the first is 1) and is at most <c>length</c> long.</summary>
     internal static string? Substring(object? v, int start, int length)

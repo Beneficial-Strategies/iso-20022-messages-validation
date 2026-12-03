@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Account to or from which a cash entry is made.
 /// </remarks>
+[SpecificationRule("BilateralBalanceRule", "If MultilateralBalance is not present, then at least one occurrence of CurrentBilateralLimit/BilateralBalance must be present. If MultilateralBalance is present, then any occurrence of CurrentBilateralLimit/BilateralBalance is optional.")]
 public partial class CashAccount42Validator : AbstractValidator<ICashAccount42>
 {
     /// <summary>Validates with the given validators of its members.</summary>

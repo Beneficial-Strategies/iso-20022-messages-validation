@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Payment related to elements not reported in dedicated fields.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class OtherPayment6Validator : AbstractValidator<IOtherPayment6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

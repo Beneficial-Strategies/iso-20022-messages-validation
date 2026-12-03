@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies corporate action dates.
 /// </remarks>
+[UncheckedSpecificationRule("EffectiveDateRule", "Effective date is to be used in events where there is no concept of entitlement, for example Name Change (CHAN) or Place of Incorporation (PLAC), and in events where there is a sense of eligibility but with a legal obligation, for example Merger (MRGR).", "usage guidance: says in which events the effective date is to be used; it names no condition on the message data and forbids nothing that can be checked")]
 public partial class CorporateActionDate74Validator : AbstractValidator<ICorporateActionDate74>
 {
     /// <summary>Validates with the given validators of its members.</summary>

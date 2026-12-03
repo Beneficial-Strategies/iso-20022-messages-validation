@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// General information about the corporate action event.
 /// </remarks>
+[SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
+[UncheckedSpecificationRule("OfficialCorporateActionEventReference", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the structure and usage of the Official Corporate Action Event Reference (COAF). Those recommendations are available in the SMPG Global Market Practices Part 1 document on www.smpg.info.", "a recommendation: points to market practice documents of the SMPG; it states no check on the data")]
 public partial class CorporateActionGeneralInformation38Validator : AbstractValidator<ICorporateActionGeneralInformation38>
 {
     /// <summary>Validates with the given validators of its members.</summary>

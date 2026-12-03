@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Percentage of ownership or of beneficial ownership of the shares/units in the account.
 /// </remarks>
+[SpecificationRule("OwnershipBeneficiaryRateRule", "Either Rate or Fraction must be present. Both may be present.")]
 public partial class OwnershipBeneficiaryRate1Validator : AbstractValidator<IOwnershipBeneficiaryRate1>
 {
     /// <summary>Validates the type.</summary>

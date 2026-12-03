@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the trade leg details.
 /// </remarks>
+[SpecificationRule("TradeIdentificationPresenceRule", "TradeIdentification Or TradeExecutionIdentification Or UniqueTransactionIdentifier Must be present.")]
 public partial class TradeLeg14Validator : AbstractValidator<ITradeLeg14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

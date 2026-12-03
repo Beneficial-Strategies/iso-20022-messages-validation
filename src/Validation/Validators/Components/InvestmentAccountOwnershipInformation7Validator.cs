@@ -22,7 +22,7 @@ public partial class InvestmentAccountOwnershipInformation7Validator : AbstractV
         RuleFor(x => x.Party).NotNull().WithMessage("InvestmentAccountOwnershipInformation7.Party is required (1..1)."); 
         RuleFor(x => x.Party).SetValidator(party14ChoiceValidator!);
         RuleFor(x => x.MoneyLaunderingCheck).SetValidator(moneyLaunderingCheck1ChoiceValidator!);
-        RuleFor(x => x.ModifiedInvestorProfileValidation).Must(c => c is null || c.Count() <= 10).WithMessage("InvestmentAccountOwnershipInformation7.ModifiedInvestorProfileValidation may have at most 10 items."); 
+        RuleFor(x => x.ModifiedInvestorProfileValidation).MaximumItems(10).WithMessage("InvestmentAccountOwnershipInformation7.ModifiedInvestorProfileValidation may have at most 10 items."); 
         RuleForEach(x => x.ModifiedInvestorProfileValidation).SetValidator(modificationScope14Validator!);
         RuleFor(x => x.MiFIDClassification).SetValidator(miFIDClassification1Validator!);
         AddHandWrittenRules();

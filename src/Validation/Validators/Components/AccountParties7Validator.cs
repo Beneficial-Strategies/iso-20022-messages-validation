@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Party related to an investment account.
 /// </remarks>
+[UncheckedSpecificationRule("RegistrationAddressIndicator1Rule", "If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Organisation/ModifiedAddress/Address/RegistrationAddressIndicator or of PrimaryOwner/IndividualPerson/ModifiedAddress/Address/RegistrationAddressIndicator must be \"true\" or \"1\" (Yes).", "the text names PrimaryOwner, which AccountParties7 and AccountParties4 do not have (they have PrincipalAccountParty), and paths (Organisation/ModifiedAddress/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed")]
+[UncheckedSpecificationRule("RegistrationAddressIndicator2Rule", "If SecondaryOwner is present, then all occurrences of SecondaryOwner/Organisation/ModifiedAddress/Address/RegistrationAddressIndicator or of SecondaryOwner/IndividualPerson/ModifiedAddress/Address/RegistrationAddressIndicator must be \"false\" or \"0\" (No).", "the text names paths SecondaryOwner/Organisation/ModifiedAddress/Address/..., but under SecondaryOwner the type has Party first (and then Organisation or IndividualPerson): the paths do not exist; a defect of the specification's text, no meaning is guessed")]
+[UncheckedSpecificationRule("AddressRule", "If ModificationScopeIndication is INSE, then at least one occurrence of Organisation/ModifiedAddress or IndividualPerson/ModifiedAddress must be present with Organisation/ModifiedAddress/ModificationScopeIndication being INSE or IndividualPerson/ModifiedAddres/ModificationScopeIndication being INSE respectively.", "the paths (Organisation/ModifiedAddress, IndividualPerson/ModifiedAddres) do not say which party they belong to, and ModifiedAddres is misspelled: which elements the rule means is not said")]
 public partial class AccountParties7Validator : AbstractValidator<IAccountParties7>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -25,11 +28,11 @@ public partial class AccountParties7Validator : AbstractValidator<IAccountPartie
         RuleFor(x => x.LegalGuardian).SetValidator(investmentAccountOwnershipInformation7Validator!);
         RuleFor(x => x.SuccessorOnDeath).SetValidator(investmentAccountOwnershipInformation7Validator!);
         RuleFor(x => x.Administrator).SetValidator(investmentAccountOwnershipInformation7Validator!);
-        RuleFor(x => x.Granter).Must(c => c is null || c.Count() <= 5).WithMessage("AccountParties7.Granter may have at most 5 items."); 
+        RuleFor(x => x.Granter).MaximumItems(5).WithMessage("AccountParties7.Granter may have at most 5 items."); 
         RuleForEach(x => x.Granter).SetValidator(investmentAccountOwnershipInformation7Validator!);
-        RuleFor(x => x.Settler).Must(c => c is null || c.Count() <= 5).WithMessage("AccountParties7.Settler may have at most 5 items."); 
+        RuleFor(x => x.Settler).MaximumItems(5).WithMessage("AccountParties7.Settler may have at most 5 items."); 
         RuleForEach(x => x.Settler).SetValidator(investmentAccountOwnershipInformation7Validator!);
-        RuleFor(x => x.OtherParty).Must(c => c is null || c.Count() <= 5).WithMessage("AccountParties7.OtherParty may have at most 5 items."); 
+        RuleFor(x => x.OtherParty).MaximumItems(5).WithMessage("AccountParties7.OtherParty may have at most 5 items."); 
         RuleForEach(x => x.OtherParty).SetValidator(extendedParty4Validator!);
 
         // RegistrationAddressIndicator1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names PrimaryOwner, which AccountParties7 and AccountParties4 do not have (they have PrincipalAccountParty), and paths (Organisation/ModifiedAddress/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed

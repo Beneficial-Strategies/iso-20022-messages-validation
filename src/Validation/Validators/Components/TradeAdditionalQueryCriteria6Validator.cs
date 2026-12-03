@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Query criteria regarding action type, product classification, venue of execution, asset class, corporate sector nature of counterparty.
 /// </remarks>
+[UncheckedSpecificationRule("OneElementPresentRule", "At least one of the 6 elements must be present.", "the text does not name the six elements it means ('the 6 elements'): no reading is guessed")]
 public partial class TradeAdditionalQueryCriteria6Validator : AbstractValidator<ITradeAdditionalQueryCriteria6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

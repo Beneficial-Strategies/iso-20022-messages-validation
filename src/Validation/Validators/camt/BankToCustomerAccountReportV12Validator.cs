@@ -17,6 +17,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// It is possible that the receiver of the message is not the account owner, but a party entitled by the account owner to receive the account information (also known as recipient).
 /// For a statement, the Bank-to-Customer Account Statement message should be used.
 /// </remarks>
+[SpecificationRule("MessageOrReportPaginationRule", "MessagePagination may be present or ReportPagination may be present, but not both.")]
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class BankToCustomerAccountReportV12Validator : AbstractValidator<IBankToCustomerAccountReportV12>
 {
     /// <summary>Validates with the given validators of its members.</summary>

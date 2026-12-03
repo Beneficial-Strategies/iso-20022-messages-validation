@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about discounts or waivers to charges and commissions.
 /// </remarks>
+[SpecificationRule("DiscountElementRule", "Amount Or Rate Or Basis must be present.")]
 public partial class ChargeOrCommissionDiscount1Validator : AbstractValidator<IChargeOrCommissionDiscount1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

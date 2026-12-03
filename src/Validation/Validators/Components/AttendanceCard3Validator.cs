@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies details related to the attendance card.
 /// </remarks>
+[SpecificationRule("OtherAddressCode1Rule", "If DeliveryMethod is OtherAddress \"OADR\", then OtherAddress must be present.")]
 public partial class AttendanceCard3Validator : AbstractValidator<IAttendanceCard3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

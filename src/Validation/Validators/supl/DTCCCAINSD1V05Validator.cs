@@ -22,7 +22,7 @@ public partial class DTCCCAINSD1V05Validator : AbstractValidator<IDTCCCAINSD1V05
     {
         RuleForEach(x => x.OptionalDividend).SetValidator(optionalDividendAccountQuantitySD3Validator!);
         RuleForEach(x => x.TaxExempt).SetValidator(taxExemptQuantitySD2Validator!);
-        RuleFor(x => x.TaxCategory).Must(c => c is null || c.Count() <= 99).WithMessage("DTCCCAINSD1V05.TaxCategory may have at most 99 items."); 
+        RuleFor(x => x.TaxCategory).MaximumItems(99).WithMessage("DTCCCAINSD1V05.TaxCategory may have at most 99 items."); 
         RuleForEach(x => x.TaxCategory).SetValidator(taxCategory2Validator!);
         RuleForEach(x => x.WireInstruction).SetValidator(wireInstructionSD3Validator!);
         RuleFor(x => x.ReorganisationInstructionDetails).SetValidator(reorganisationInstructionSD5Validator!);

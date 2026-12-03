@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines the criteria to extract the reservation information and the expected reservation report. A name may be given to the new query.
 /// </remarks>
+[SpecificationRule("ReturnCriteriaAndOrSearchCriteriaRule", "If ReturnCriteria is not present, then at least one occurrence of SearchCriteria must be present. If ReturnCriteria is present, then any occurrence of SearchCriteria is optional.")]
 public partial class ReservationCriteria7Validator : AbstractValidator<IReservationCriteria7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

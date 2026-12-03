@@ -17,6 +17,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// A RedemptionOrder must in all cases be responded to by a RedemptionOrderConfirmation message and in no circumstances by a RedemptionBulkOrderConfirmation message.
 /// If the executing party needs to confirm a RedemptionBulkOrder message, then a RedemptionBulkOrderConfirmation message must be used.
 /// </remarks>
+[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
+[UncheckedSpecificationRule("OrderReferenceRule", "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.", "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated")]
+[SpecificationRule("RelatedPartiesDetailsRule", "Either RelatedPartiesDetails or MultipleExecutionDetails/IndividualExecutionDetails/RelatedPartiesDetails may be present, but not both.")]
 public partial class RedemptionOrderConfirmationV03Validator : AbstractValidator<IRedemptionOrderConfirmationV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -36,7 +39,7 @@ public partial class RedemptionOrderConfirmationV03Validator : AbstractValidator
         RuleFor(x => x.RelatedReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.MultipleExecutionDetails).NotNull().WithMessage("RedemptionOrderConfirmationV03.MultipleExecutionDetails is required (1..1)."); 
         RuleFor(x => x.MultipleExecutionDetails).SetValidator(redemptionMultipleExecution3Validator!);
-        RuleFor(x => x.RelatedPartyDetails).Must(c => c is null || c.Count() <= 10).WithMessage("RedemptionOrderConfirmationV03.RelatedPartyDetails may have at most 10 items."); 
+        RuleFor(x => x.RelatedPartyDetails).MaximumItems(10).WithMessage("RedemptionOrderConfirmationV03.RelatedPartyDetails may have at most 10 items."); 
         RuleForEach(x => x.RelatedPartyDetails).SetValidator(intermediary9Validator!);
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation2Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);

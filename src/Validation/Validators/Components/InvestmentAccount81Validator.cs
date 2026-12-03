@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Account between an investor(s) and a fund manager or a fund. The account can contain holdings in any investment fund or investment fund class managed (or distributed) by the fund manager, within the same fund family.
 /// </remarks>
+[UncheckedSpecificationRule("OrderOriginatorEligibility2Rule", "OrderOriginatorEligibility may only be present if one or more of the parties identified in OwnerIdentification is/are the originator of the order.", "whether a party of OwnerIdentification is the originator of the order is not in the message data: nothing to check the presence of OrderOriginatorEligibility against")]
 public partial class InvestmentAccount81Validator : AbstractValidator<IInvestmentAccount81>
 {
     /// <summary>Validates with the given validators of its members.</summary>

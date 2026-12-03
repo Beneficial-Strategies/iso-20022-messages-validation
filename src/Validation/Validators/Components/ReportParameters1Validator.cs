@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters related to the net position.
 /// </remarks>
+[UncheckedSpecificationRule("ReportNumberRule", "If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc.", "its sentences compare separate messages (the pages of a report, and reports sent one after the other): not checkable on one message")]
 public partial class ReportParameters1Validator : AbstractValidator<IReportParameters1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

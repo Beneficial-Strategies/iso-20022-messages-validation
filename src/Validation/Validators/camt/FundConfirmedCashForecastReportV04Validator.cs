@@ -21,6 +21,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// This message allows the report provider to report cash movements in or out of a fund, but does not allow the Sender to categorise these movements, for example by country, or to give details of the underlying orders, commission or charges.
 /// If the report provider wishes to give detailed information related to cash movements, then the FundDetailedConfirmedCashForecastReport message must be used.
 /// </remarks>
+[SpecificationRule("PreviousTradeDateRule", "If any occurrence of FundCashForecastDetails is present, then any occurrence of FundOrSubFundDetails/PreviousTradeDateTime is not allowed.")]
+[SpecificationRule("TradeDate1Rule", "If any occurrence of FundCashForecastDetails is present, then any occurrence of FundOrSubFundDetails/TradeDateTime is not allowed.")]
+[SpecificationRule("TradeDate2Rule", "If FundCashForecastDetails is not present, then at least one occurrence of FundOrSubFundDetails/TradeDateTime must be present.")]
+[SpecificationRule("ConsolidatedNetCashRule", "If ConsolidatedNetCashForecast is present, then at least one occurrence of either FundOrSubFundDetails or FundCashForecastDetails must be present. Both FundOrSubFundDetails and FundCashForecastDetails may be present.")]
 public partial class FundConfirmedCashForecastReportV04Validator : AbstractValidator<IFundConfirmedCashForecastReportV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

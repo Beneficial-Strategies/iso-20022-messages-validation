@@ -22,7 +22,7 @@ public partial class CashMovement3Validator : AbstractValidator<ICashMovement3>
         RuleFor(x => x.PostingAmount).NotNull().WithMessage("CashMovement3.PostingAmount is required (1..1)."); 
         When(x => x.PostingAmount is not null, () => RuleFor(x => (string)x.PostingAmount!.Currency).NotEmpty().WithMessage("CashMovement3.PostingAmount.Currency is required.")); 
         RuleFor(x => x.AccountDetails).NotEmpty().WithMessage("CashMovement3.AccountDetails must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.AccountDetails).Must(c => c is null || c.Count() <= 2).WithMessage("CashMovement3.AccountDetails may have at most 2 items."); 
+        RuleFor(x => x.AccountDetails).MaximumItems(2).WithMessage("CashMovement3.AccountDetails may have at most 2 items."); 
         RuleForEach(x => x.AccountDetails).SetValidator(cashAccount18Validator!);
         AddHandWrittenRules();
     }

@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Financial instruments evidencing moneys owed by the issuer to the holder on terms as specified.
 /// </remarks>
+[SpecificationRule("PutableDateAndPutableIndicatorRule", "If PutableIndicator is present, then PutableDate must be present.")]
+[SpecificationRule("NextCallableDateAndCallableIndicatorRule", "If CallableIndicator is present, then NextCalldate must be present.")]
 public partial class Debt5Validator : AbstractValidator<IDebt5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

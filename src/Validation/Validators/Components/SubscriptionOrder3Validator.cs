@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Order to invest the investor's principal in an investment fund.
 /// </remarks>
+[SpecificationRule("PhysicalDeliveryDetailsRule", "If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present.")]
 public partial class SubscriptionOrder3Validator : AbstractValidator<ISubscriptionOrder3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

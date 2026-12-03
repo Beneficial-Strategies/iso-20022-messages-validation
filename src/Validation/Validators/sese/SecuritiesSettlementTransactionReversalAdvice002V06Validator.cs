@@ -20,6 +20,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - re-send to a third party a copy of a message for information
 /// using the relevant elements in the Business Application Header.
 /// </remarks>
+[SpecificationRule("BuyerSSIRule", "If standing settlement instruction applies and the instruction is a delivery, then Buyer must be present. .")]
+[SpecificationRule("ReceivingDepositoryAndParty1Rule", "If the instruction is a delivery and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present. .")]
+[SpecificationRule("DeliveringDepositoryAndParty1Rule", "If the instruction is a receive and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present.")]
+[SpecificationRule("SettledAmountRule", "If the instruction is against payment, then SettledAmount must be present. .")]
+[SpecificationRule("SellerSSIRule", "If standing settlement instruction applies and the instruction is a receipt, then Seller must be present. .")]
 public partial class SecuritiesSettlementTransactionReversalAdvice002V06Validator : AbstractValidator<ISecuritiesSettlementTransactionReversalAdvice002V06>
 {
     /// <summary>Validates with the given validators of its members.</summary>

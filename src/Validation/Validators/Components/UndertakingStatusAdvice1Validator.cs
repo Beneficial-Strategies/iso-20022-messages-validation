@@ -28,7 +28,7 @@ public partial class UndertakingStatusAdvice1Validator : AbstractValidator<IUnde
         RuleForEach(x => x.ReportedAmount).SetValidator(reportedAmount1Validator!);
         RuleFor(x => x.OriginalMessageDetails).SetValidator(originalMessage1Validator!);
         RuleForEach(x => x.EnclosedFile).SetValidator(document9Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("UndertakingStatusAdvice1.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("UndertakingStatusAdvice1.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a securities account and its characteristics.
 /// </remarks>
+[SpecificationRule("AccountDataElementRule", "One of the elements (Name, Designation, FundType, FundFamilyName, SecurityDetails, AccountOwner, Intermediary, Account Servicer) must be present.")]
 public partial class InvestmentAccount64Validator : AbstractValidator<IInvestmentAccount64>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,7 +22,7 @@ public partial class InvestmentAccount64Validator : AbstractValidator<IInvestmen
     {
         RuleFor(x => x.SecurityDetails).SetValidator(financialInstrument55Validator!);
         RuleFor(x => x.AccountOwner).SetValidator(accountOwner2ChoiceValidator!);
-        RuleFor(x => x.Intermediary).Must(c => c is null || c.Count() <= 10).WithMessage("InvestmentAccount64.Intermediary may have at most 10 items."); 
+        RuleFor(x => x.Intermediary).MaximumItems(10).WithMessage("InvestmentAccount64.Intermediary may have at most 10 items."); 
         RuleForEach(x => x.Intermediary).SetValidator(intermediary33Validator!);
         RuleFor(x => x.AccountServicer).SetValidator(partyIdentification70ChoiceValidator!);
 

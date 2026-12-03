@@ -20,7 +20,7 @@ public partial class ReorganisationInstructionDetailsSD2Validator : AbstractVali
         IValidator<IDeceasedStatusSD1> deceasedStatusSD1Validator
     )
     {
-        RuleFor(x => x.RejectionReason).Must(c => c is null || c.Count() <= 6).WithMessage("ReorganisationInstructionDetailsSD2.RejectionReason may have at most 6 items."); 
+        RuleFor(x => x.RejectionReason).MaximumItems(6).WithMessage("ReorganisationInstructionDetailsSD2.RejectionReason may have at most 6 items."); 
         RuleFor(x => x.ProtectIdentification).NotDefaultValue().WithMessage("ReorganisationInstructionDetailsSD2.ProtectIdentification is required (1..1)."); 
         RuleFor(x => x.ProtectDate).NotDefaultValue().WithMessage("ReorganisationInstructionDetailsSD2.ProtectDate is required (1..1)."); 
         RuleFor(x => x.SecuritiesQuantityDetails).SetValidator(securitiesQuantityDetailsSD4Validator!);

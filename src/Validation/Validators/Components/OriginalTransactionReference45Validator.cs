@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies key elements as defined in the original transaction.
 /// </remarks>
+[UncheckedSpecificationRule("UnderlyingCustomerCreditTransferRule", "The UnderlyingCustomerCreditTransfer element can only be present if present in the original transaction being returned.", "depends on the original transaction that is being returned, which is not in the message")]
+[UncheckedSpecificationRule("UnderlyingFinancialInstitutionCreditTransferRule", "The UnderlyingFinancialInstitutionCreditTransfer element can only be present if present in the original transaction being returned.", "depends on the original transaction that is being returned, which is not in the message")]
 public partial class OriginalTransactionReference45Validator : AbstractValidator<IOriginalTransactionReference45>
 {
     /// <summary>Validates with the given validators of its members.</summary>

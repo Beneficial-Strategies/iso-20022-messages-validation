@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// General information about the corporate action event.
 /// </remarks>
+[UncheckedSpecificationRule("EventTypeRule", "EventType/Code OTHR must only be used in case no other corporate action event code is appropriate. EventType/Code CHAN must only be used in case no other corporate action event code is appropriate and only for an event which relates to a change. EventType/Code REDM must only be used when the redemption is decided by the issuer and not by the securities holders.", "usage guidance: the codes OTHR and CHAN must be used only when no other code is appropriate, and REDM only when the issuer decides the redemption; whether another code is appropriate, and who decides, is not in the message data")]
+[UncheckedSpecificationRule("OfficialCorporateActionEventReference", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the structure and usage of the Official Corporate Action Event Reference (COAF). Those recommendations are available in the SMPG Global Market Practices Part 1 document on www.smpg.info.", "a recommendation: points to market practice documents of the SMPG; it states no check on the data")]
 public partial class CorporateActionGeneralInformation103Validator : AbstractValidator<ICorporateActionGeneralInformation103>
 {
     /// <summary>Validates with the given validators of its members.</summary>

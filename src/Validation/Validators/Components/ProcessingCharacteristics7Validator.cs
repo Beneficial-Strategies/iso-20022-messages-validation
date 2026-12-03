@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Processing characteristics linked to a redemption from an investment fund or alternative/hedge fund.
 /// </remarks>
+[SpecificationRule("DealingCutOffTimeFrameRule", "If DealingCutOffTimeFrame is present, then DealingCutOffTimeFrame/OtherTimeFrameDescription or DealingCutOffTimeFrame/ReferToOrderDesk or DealingCutOffTimeFrame/TradeMinus must be present.")]
 public partial class ProcessingCharacteristics7Validator : AbstractValidator<IProcessingCharacteristics7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

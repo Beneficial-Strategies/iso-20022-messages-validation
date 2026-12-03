@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Transaction Data related to an order.
 /// </remarks>
+[SpecificationRule("OneElementPresenceRule", "TransactionPrice must be present or TradedQuantity must be present or PassiveOrAggressiveIndicator must be present or StrategyLinkedOrderIdentification must be present or TransactionIdentification must be present.")]
 public partial class TransactionData3Validator : AbstractValidator<ITransactionData3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

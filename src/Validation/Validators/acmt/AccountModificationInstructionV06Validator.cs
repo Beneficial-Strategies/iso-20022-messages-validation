@@ -19,6 +19,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.acmt;
 /// The usage of this message may be subject to service level agreement (SLA) between the counterparties.
 /// Execution of the AccountModificationInstruction is confirmed via an AccountDetailsConfirmation message.
 /// </remarks>
+[SpecificationRule("Unit1Rule", "If ModifiedSavingsInvestmentPlan is present, then ModifiedSavingsInvestmentPlan/InvestmentPlan/Quantity/Unit is not allowed.")]
 public partial class AccountModificationInstructionV06Validator : AbstractValidator<IAccountModificationInstructionV06>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -47,19 +48,19 @@ public partial class AccountModificationInstructionV06Validator : AbstractValida
         RuleFor(x => x.InvestmentAccountSelection).NotNull().WithMessage("AccountModificationInstructionV06.InvestmentAccountSelection is required (1..1)."); 
         RuleFor(x => x.InvestmentAccountSelection).SetValidator(accountSelection1ChoiceValidator!);
         RuleFor(x => x.ModifiedInvestmentAccount).SetValidator(investmentAccount51Validator!);
-        RuleFor(x => x.ModifiedAccountParties).Must(c => c is null || c.Count() <= 10).WithMessage("AccountModificationInstructionV06.ModifiedAccountParties may have at most 10 items."); 
+        RuleFor(x => x.ModifiedAccountParties).MaximumItems(10).WithMessage("AccountModificationInstructionV06.ModifiedAccountParties may have at most 10 items."); 
         RuleForEach(x => x.ModifiedAccountParties).SetValidator(accountParties14Validator!);
-        RuleFor(x => x.ModifiedIntermediaries).Must(c => c is null || c.Count() <= 10).WithMessage("AccountModificationInstructionV06.ModifiedIntermediaries may have at most 10 items."); 
+        RuleFor(x => x.ModifiedIntermediaries).MaximumItems(10).WithMessage("AccountModificationInstructionV06.ModifiedIntermediaries may have at most 10 items."); 
         RuleForEach(x => x.ModifiedIntermediaries).SetValidator(modificationScope26Validator!);
         RuleFor(x => x.ModifiedPlacement).SetValidator(modificationScope33Validator!);
         RuleFor(x => x.ModifiedIssueAllocation).SetValidator(modificationScope21Validator!);
-        RuleFor(x => x.ModifiedSavingsInvestmentPlan).Must(c => c is null || c.Count() <= 50).WithMessage("AccountModificationInstructionV06.ModifiedSavingsInvestmentPlan may have at most 50 items."); 
+        RuleFor(x => x.ModifiedSavingsInvestmentPlan).MaximumItems(50).WithMessage("AccountModificationInstructionV06.ModifiedSavingsInvestmentPlan may have at most 50 items."); 
         RuleForEach(x => x.ModifiedSavingsInvestmentPlan).SetValidator(modificationScope28Validator!);
-        RuleFor(x => x.ModifiedWithdrawalInvestmentPlan).Must(c => c is null || c.Count() <= 10).WithMessage("AccountModificationInstructionV06.ModifiedWithdrawalInvestmentPlan may have at most 10 items."); 
+        RuleFor(x => x.ModifiedWithdrawalInvestmentPlan).MaximumItems(10).WithMessage("AccountModificationInstructionV06.ModifiedWithdrawalInvestmentPlan may have at most 10 items."); 
         RuleForEach(x => x.ModifiedWithdrawalInvestmentPlan).SetValidator(modificationScope28Validator!);
-        RuleFor(x => x.ModifiedCashSettlement).Must(c => c is null || c.Count() <= 8).WithMessage("AccountModificationInstructionV06.ModifiedCashSettlement may have at most 8 items."); 
+        RuleFor(x => x.ModifiedCashSettlement).MaximumItems(8).WithMessage("AccountModificationInstructionV06.ModifiedCashSettlement may have at most 8 items."); 
         RuleForEach(x => x.ModifiedCashSettlement).SetValidator(cashSettlement2Validator!);
-        RuleFor(x => x.ModifiedServiceLevelAgreement).Must(c => c is null || c.Count() <= 30).WithMessage("AccountModificationInstructionV06.ModifiedServiceLevelAgreement may have at most 30 items."); 
+        RuleFor(x => x.ModifiedServiceLevelAgreement).MaximumItems(30).WithMessage("AccountModificationInstructionV06.ModifiedServiceLevelAgreement may have at most 30 items."); 
         RuleForEach(x => x.ModifiedServiceLevelAgreement).SetValidator(modificationScope31Validator!);
         RuleForEach(x => x.ModifiedAdditionalInformation).SetValidator(modificationScope30Validator!);
         RuleFor(x => x.MarketPracticeVersion).SetValidator(marketPracticeVersion1Validator!);

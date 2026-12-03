@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on loan and collateral matching criteria.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class MatchingCriteria10Validator : AbstractValidator<IMatchingCriteria10>
 {
     /// <summary>Validates with the given validators of its members.</summary>

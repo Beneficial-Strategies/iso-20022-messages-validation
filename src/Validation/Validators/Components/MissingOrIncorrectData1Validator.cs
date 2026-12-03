@@ -17,9 +17,9 @@ public partial class MissingOrIncorrectData1Validator : AbstractValidator<IMissi
         IValidator<IUnableToApplyIncorrect2> unableToApplyIncorrect2Validator
     )
     {
-        RuleFor(x => x.MissingInformation).Must(c => c is null || c.Count() <= 10).WithMessage("MissingOrIncorrectData1.MissingInformation may have at most 10 items."); 
+        RuleFor(x => x.MissingInformation).MaximumItems(10).WithMessage("MissingOrIncorrectData1.MissingInformation may have at most 10 items."); 
         RuleForEach(x => x.MissingInformation).SetValidator(unableToApplyMissing2Validator!);
-        RuleFor(x => x.IncorrectInformation).Must(c => c is null || c.Count() <= 10).WithMessage("MissingOrIncorrectData1.IncorrectInformation may have at most 10 items."); 
+        RuleFor(x => x.IncorrectInformation).MaximumItems(10).WithMessage("MissingOrIncorrectData1.IncorrectInformation may have at most 10 items."); 
         RuleForEach(x => x.IncorrectInformation).SetValidator(unableToApplyIncorrect2Validator!);
         AddHandWrittenRules();
     }

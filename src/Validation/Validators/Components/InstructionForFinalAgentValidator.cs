@@ -14,7 +14,7 @@ public partial class InstructionForFinalAgentValidator : AbstractValidator<IInst
     /// <summary>Validates the type.</summary>
     public InstructionForFinalAgentValidator()
     {
-        RuleFor(x => x.Code).Must(c => c is null || c.Count() <= 2).WithMessage("InstructionForFinalAgent.Code may have at most 2 items."); 
+        RuleFor(x => x.Code).MaximumItems(2).WithMessage("InstructionForFinalAgent.Code may have at most 2 items."); 
         AddHandWrittenRules();
     }
 

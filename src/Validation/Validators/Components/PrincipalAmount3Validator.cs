@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Indication of the cash values to be settled as of the start and maturity date of the transaction.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class PrincipalAmount3Validator : AbstractValidator<IPrincipalAmount3>
 {
     /// <summary>Validates the type.</summary>

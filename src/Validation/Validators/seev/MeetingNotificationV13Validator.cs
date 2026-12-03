@@ -13,6 +13,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// The MeetingNotification message is used to announce a meeting, for example, it provides information on the participation details and requirements for the meeting, the vote parameters and the resolutions. The MeetingNotification message may also be used to announce an update.
 /// This message definition is intended for use with the Business Application Header (BAH).
 /// </remarks>
+[SpecificationRule("PreviousNotificationIdentificationRule", "If NotificationGeneralInformation/NotificationType is REPL (Replacement) and Pagination/PageNumber is equal to value 1, then NotificationUpdate/PreviousNotificationIdentification must be present.")]
+[SpecificationRule("AgentRole1Rule", "IssuerAgent/Role PRIN (PrincipalAgent) can only be present in a single occurrence of IssuerAgent.")]
+[SpecificationRule("VoteAsPerIntermediary1Rule", "If Vote/VoteMethod/VoteThroughNetwork/VoteChannel code value is VOPI (VoteAsPerIntermediaryInformation), then at least one occurrence of AdditionalInformation/ProcessingTextForNextIntermediary must be present.")]
+[SpecificationRule("PaginationRule", "If pagination is present, then NotificationGeneralInformation/NotificationIdentification must be present.")]
+[UncheckedSpecificationRule("AttendeeEmailRequiredIndicator1Rule", "If participation method is VIRT, then AttendeeEmailRequiredIndicator must be set to Y.", "Checkable (in each item of Meeting/Participation, which holds both ParticipationMethod and AttendeeEmailRequiredIndicator: if the method code is VIRT, the indicator is true), but the reading vocabulary has no each over a path through a component (Meeting/Participation): a follow-up of the area work. The text names no path, and the type has neither element at its top level.")]
+[UncheckedSpecificationRule("AttendeeEmailRequiredIndicator2Rule", "If participation method is VIRT, then the email address of the party who will attend the virtual meeting must be provided in the Meeting Instruction.", "the text names no element of the notification: the participation method and the email address of the attendee are in the Meeting Instruction, another message, so the rule cannot be checked on this one")]
 public partial class MeetingNotificationV13Validator : AbstractValidator<IMeetingNotificationV13>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -41,16 +47,16 @@ public partial class MeetingNotificationV13Validator : AbstractValidator<IMeetin
         RuleFor(x => x.Meeting).NotNull().WithMessage("MeetingNotificationV13.Meeting is required (1..1)."); 
         RuleFor(x => x.Meeting).SetValidator(meetingNotice10Validator!);
         RuleFor(x => x.MeetingDetails).NotEmpty().WithMessage("MeetingNotificationV13.MeetingDetails must have at least 1 item(s) (1..5)."); 
-        RuleFor(x => x.MeetingDetails).Must(c => c is null || c.Count() <= 5).WithMessage("MeetingNotificationV13.MeetingDetails may have at most 5 items."); 
+        RuleFor(x => x.MeetingDetails).MaximumItems(5).WithMessage("MeetingNotificationV13.MeetingDetails may have at most 5 items."); 
         RuleForEach(x => x.MeetingDetails).SetValidator(meeting7Validator!);
         RuleFor(x => x.Issuer).NotNull().WithMessage("MeetingNotificationV13.Issuer is required (1..1)."); 
         RuleFor(x => x.Issuer).SetValidator(issuerInformation3Validator!);
-        RuleFor(x => x.IssuerAgent).Must(c => c is null || c.Count() <= 10).WithMessage("MeetingNotificationV13.IssuerAgent may have at most 10 items."); 
+        RuleFor(x => x.IssuerAgent).MaximumItems(10).WithMessage("MeetingNotificationV13.IssuerAgent may have at most 10 items."); 
         RuleForEach(x => x.IssuerAgent).SetValidator(issuerAgent3Validator!);
         RuleFor(x => x.Security).NotEmpty().WithMessage("MeetingNotificationV13.Security must have at least 1 item(s) (1..200)."); 
-        RuleFor(x => x.Security).Must(c => c is null || c.Count() <= 200).WithMessage("MeetingNotificationV13.Security may have at most 200 items."); 
+        RuleFor(x => x.Security).MaximumItems(200).WithMessage("MeetingNotificationV13.Security may have at most 200 items."); 
         RuleForEach(x => x.Security).SetValidator(securityPosition20Validator!);
-        RuleFor(x => x.Resolution).Must(c => c is null || c.Count() <= 1000).WithMessage("MeetingNotificationV13.Resolution may have at most 1000 items."); 
+        RuleFor(x => x.Resolution).MaximumItems(1000).WithMessage("MeetingNotificationV13.Resolution may have at most 1000 items."); 
         RuleForEach(x => x.Resolution).SetValidator(resolution8Validator!);
         RuleFor(x => x.Vote).SetValidator(voteParameters10Validator!);
         RuleFor(x => x.PowerOfAttorneyRequirements).SetValidator(powerOfAttorneyRequirements4Validator!);

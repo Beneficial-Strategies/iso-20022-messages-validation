@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the breakdown of a reported amount that can be split across a range of assets: agency, cash, corporate, equity, municipal, sovereign, or another asset class.
 /// </remarks>
+[SpecificationRule("DebtIssuerTypeRule", "If ReportingAssetType is equal to value 'BOND', then DebtIssuerType must be present.")]
 public partial class ReportingAssetBreakdown2Validator : AbstractValidator<IReportingAssetBreakdown2>
 {
     /// <summary>Validates the type.</summary>

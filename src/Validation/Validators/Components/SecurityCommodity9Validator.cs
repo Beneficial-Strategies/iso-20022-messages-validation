@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Indication of the type of assets subject of the transaction.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class SecurityCommodity9Validator : AbstractValidator<ISecurityCommodity9>
 {
     /// <summary>Validates with the given validators of its members.</summary>

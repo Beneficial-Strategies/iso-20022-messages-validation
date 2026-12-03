@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about the message reference of the account management instruction message for which the status is requested.
 /// </remarks>
+[SpecificationRule("PreviousOrOtherReferenceOrAccountApplicationIdentificationRule", "At least one message element in the list (PreviousReference, OtherReference, AccountApplicationIdentification) must be present.")]
 public partial class AccountManagementMessageReference1Validator : AbstractValidator<IAccountManagementMessageReference1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

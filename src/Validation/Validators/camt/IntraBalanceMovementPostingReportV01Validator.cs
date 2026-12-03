@@ -13,6 +13,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// -	- provide a third party with a copy of a message being sent by the account owner for information (the sub-function of the message is "Copy")
 /// -	- re-send to a third party a copy of a message being sent by the account owner for information (the sub-function of the message is "Copy Duplicate").
 /// </remarks>
+[SpecificationRule("ActivityIndicatorYesRule", "If ActivityIndicator is equal to Yes (true or 1) then SubBalances must be present.")]
+[SpecificationRule("ActivityIndicatorNoRule", "If ActivityIndicator is equal to No (false or 0) then SubBalances must be absent.")]
 public partial class IntraBalanceMovementPostingReportV01Validator : AbstractValidator<IIntraBalanceMovementPostingReportV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -13,6 +13,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// - provide a third party with a copy of a message being sent by the account owner for information (the sub-function of the message is "Copy")
 /// - re-send to a third party a copy of a message being sent by the account owner for information (the sub-function of the message is "Copy Duplicate").
 /// </remarks>
+[SpecificationRule("ActivityIndicatorYesRule", "If ReportGeneralDetails/ActivityIndicator is equal to Yes (true or 1) then Movements must be present.")]
+[SpecificationRule("ActivityIndicatorNoRule", "If ReportGeneralDetails/ActivityIndicator is equal to No (false or 0) then Movements must be absent.")]
+[SpecificationRule("QueryTypeFullRule", "If ReportGeneralDetails/QueryType is equal to Full, then Movements(*)/Movement/MovementDetails must be present.")]
+[SpecificationRule("QueryTypeStatusRule", "If ReportGeneralDetails/QueryType is equal to Status, then Movements(*)/Movement/MovementDetails must be absent.")]
 public partial class IntraPositionMovementQueryResponseV01Validator : AbstractValidator<IIntraPositionMovementQueryResponseV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

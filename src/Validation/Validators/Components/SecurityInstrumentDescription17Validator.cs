@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the security instrument by its name and typical characteristics.
 /// </remarks>
+[UncheckedSpecificationRule("ValidCFIRule", "The CFI code must be a valid CFI code as defined by 10962.", "validity of the CFI code against ISO 10962 needs the standard's attribute tables, which are not in the specification data or in the message")]
+[UncheckedSpecificationRule("ValidISINRule", "ISIN code must pass checksum validation.", "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here")]
+[UncheckedSpecificationRule("ValidShortNameRule", "ShortName must conform with ISO 18774.", "conformance of the short name to ISO 18774 needs that standard's rules, which are not in the specification data or in the message")]
 public partial class SecurityInstrumentDescription17Validator : AbstractValidator<ISecurityInstrumentDescription17>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the details of missing information.
 /// </remarks>
+[SpecificationRule("AdditionalMissingInformationRule", "If Code is equal to NARR (Narrative), then AdditionalMissingInformation must be present.")]
 public partial class UnableToApplyMissing1Validator : AbstractValidator<IUnableToApplyMissing1>
 {
     /// <summary>Validates the type.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details on the quantity, account and other related information involved in a transaction.
 /// </remarks>
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
 public partial class Quantity7Validator : AbstractValidator<IQuantity7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides additional information on the collateral proposal(s), that is either in cash, securities or other types.
 /// </remarks>
+[SpecificationRule("CollateralResponsePresenceRule", "CashCollateralResponse or SecuritiesCollateralResponse or OtherCollateralResponse must be present at least once.")]
 public partial class CollateralResponse1Validator : AbstractValidator<ICollateralResponse1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

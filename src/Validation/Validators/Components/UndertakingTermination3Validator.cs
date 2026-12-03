@@ -18,7 +18,7 @@ public partial class UndertakingTermination3Validator : AbstractValidator<IUnder
     {
         RuleFor(x => x.EffectiveDate).NotDefaultValue().WithMessage("UndertakingTermination3.EffectiveDate is required (1..1)."); 
         RuleFor(x => x.Reason).SetValidator(terminationReason1ChoiceValidator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("UndertakingTermination3.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("UndertakingTermination3.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

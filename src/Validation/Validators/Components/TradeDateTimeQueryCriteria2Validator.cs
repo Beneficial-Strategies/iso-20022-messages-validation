@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Date and time query criteria.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of the 4 elements must be present.")]
 public partial class TradeDateTimeQueryCriteria2Validator : AbstractValidator<ITradeDateTimeQueryCriteria2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

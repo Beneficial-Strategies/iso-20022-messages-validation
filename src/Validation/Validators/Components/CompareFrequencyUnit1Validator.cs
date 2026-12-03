@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies whether the information on the frequency units are matching or not.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareFrequencyUnit1Validator : AbstractValidator<ICompareFrequencyUnit1>
 {
     /// <summary>Validates the type.</summary>

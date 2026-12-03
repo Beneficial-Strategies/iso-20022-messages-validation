@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 ///
 /// The Net Report message is sent to a participant by a central system to provide details of the of the bi-lateral payment obligations, calculated by the central system per currency.
 /// </remarks>
+[SpecificationRule("CounterpartyIdentificationRule", "NetServiceCounterpartyIdentification must only be used at this level if all of the underlying obligations are with a single counterparty.")]
 public partial class NetReportV03Validator : AbstractValidator<INetReportV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reason to reject the message.
 /// </remarks>
+[UncheckedSpecificationRule("LinkedMessageReferenceRule", "If Reason is InvalidOrUnrecognisedReference, then LinkedMessageReference is mandatory. If Reason is not InvalidOrUnrecognisedReference, then LinkedMessageReference is optional.", "The text names LinkedMessageReference, which the type does not have (it has LinkedMessagePreviousReference, LinkedMessageOtherReference and LinkedMessageRelatedReference): a specification defect, no reading is guessed")]
 public partial class RejectionReason1Validator : AbstractValidator<IRejectionReason1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

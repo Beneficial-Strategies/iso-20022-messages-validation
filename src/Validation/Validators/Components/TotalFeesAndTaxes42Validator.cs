@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money associated with a service.
 /// </remarks>
+[UncheckedSpecificationRule("NonStandardsSLAReferenceRule", "For each value of IndividualFee/Type, NonStandardSLAReference may only be present once.", "Checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.")]
+[SpecificationRule("TransactionOverheadElementRule", "One of the elements (TotalOverheadApplied, TotalFees, TotalTaxes, CommercialAgreementReference, IndividualFee, IndividualTax) must be present.")]
 public partial class TotalFeesAndTaxes42Validator : AbstractValidator<ITotalFeesAndTaxes42>
 {
     /// <summary>Validates with the given validators of its members.</summary>

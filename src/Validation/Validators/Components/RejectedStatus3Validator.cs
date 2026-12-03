@@ -18,10 +18,10 @@ public partial class RejectedStatus3Validator : AbstractValidator<IRejectedStatu
     )
     {
         RuleFor(x => x.Reason).NotEmpty().WithMessage("RejectedStatus3.Reason must have at least 1 item(s) (1..10)."); 
-        RuleFor(x => x.Reason).Must(c => c is null || c.Count() <= 10).WithMessage("RejectedStatus3.Reason may have at most 10 items."); 
+        RuleFor(x => x.Reason).MaximumItems(10).WithMessage("RejectedStatus3.Reason may have at most 10 items."); 
         RuleForEach(x => x.Reason).SetValidator(rejectedStatusReason6Validator!);
         RuleFor(x => x.DataSourceScheme).NotEmpty().WithMessage("RejectedStatus3.DataSourceScheme must have at least 1 item(s) (1..10)."); 
-        RuleFor(x => x.DataSourceScheme).Must(c => c is null || c.Count() <= 10).WithMessage("RejectedStatus3.DataSourceScheme may have at most 10 items."); 
+        RuleFor(x => x.DataSourceScheme).MaximumItems(10).WithMessage("RejectedStatus3.DataSourceScheme may have at most 10 items."); 
         RuleForEach(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);
         AddHandWrittenRules();
     }

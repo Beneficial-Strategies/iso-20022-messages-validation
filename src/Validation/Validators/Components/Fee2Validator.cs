@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money associated with a service.
 /// </remarks>
+[SpecificationRule("AppliedAmountRule", "If InformativeIndicator is \"false\" or \"0\" (No), then AppliedAmount must be present.")]
 public partial class Fee2Validator : AbstractValidator<IFee2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

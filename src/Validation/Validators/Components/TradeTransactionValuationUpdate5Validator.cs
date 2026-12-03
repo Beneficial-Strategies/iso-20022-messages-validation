@@ -20,7 +20,7 @@ public partial class TradeTransactionValuationUpdate5Validator : AbstractValidat
     )
     {
         RuleFor(x => x.CounterpartySpecificData).NotEmpty().WithMessage("TradeTransactionValuationUpdate5.CounterpartySpecificData must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.CounterpartySpecificData).Must(c => c is null || c.Count() <= 2).WithMessage("TradeTransactionValuationUpdate5.CounterpartySpecificData may have at most 2 items."); 
+        RuleFor(x => x.CounterpartySpecificData).MaximumItems(2).WithMessage("TradeTransactionValuationUpdate5.CounterpartySpecificData may have at most 2 items."); 
         RuleForEach(x => x.CounterpartySpecificData).SetValidator(counterpartySpecificData23Validator!);
         RuleFor(x => x.CommonTradeData).SetValidator(commonTradeDataReport36Validator!);
         RuleFor(x => x.TechnicalAttributes).SetValidator(technicalAttributes1Validator!);

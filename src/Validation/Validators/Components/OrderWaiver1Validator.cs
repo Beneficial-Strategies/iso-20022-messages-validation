@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about how an order is to be processed.
 /// </remarks>
+[SpecificationRule("WaiverElementRule", "Either OrderWaiverReason or InformationValue must be present. Both may be present.")]
 public partial class OrderWaiver1Validator : AbstractValidator<IOrderWaiver1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

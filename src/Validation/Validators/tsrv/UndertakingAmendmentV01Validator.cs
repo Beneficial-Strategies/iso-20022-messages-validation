@@ -19,7 +19,7 @@ public partial class UndertakingAmendmentV01Validator : AbstractValidator<IUnder
     {
         RuleFor(x => x.UndertakingAmendmentDetails).NotNull().WithMessage("UndertakingAmendmentV01.UndertakingAmendmentDetails is required (1..1)."); 
         RuleFor(x => x.UndertakingAmendmentDetails).SetValidator(amendment1Validator!);
-        RuleFor(x => x.BankToBankInformation).Must(c => c is null || c.Count() <= 5).WithMessage("UndertakingAmendmentV01.BankToBankInformation may have at most 5 items."); 
+        RuleFor(x => x.BankToBankInformation).MaximumItems(5).WithMessage("UndertakingAmendmentV01.BankToBankInformation may have at most 5 items."); 
         RuleForEach(x => x.DigitalSignature).SetValidator(partyAndSignature2Validator!);
         AddHandWrittenRules();
     }

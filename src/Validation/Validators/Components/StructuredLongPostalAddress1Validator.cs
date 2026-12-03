@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Address of a party expressed in a formal structure, usually according to the country's postal services specifications.
 /// </remarks>
+[SpecificationRule("StreetNameAndOrPostOfficeBoxRule", "If StreetName is not present, then PostOfficeBox is mandatory. If StreetName is present, then PostOfficeBox is optional.")]
 public partial class StructuredLongPostalAddress1Validator : AbstractValidator<IStructuredLongPostalAddress1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

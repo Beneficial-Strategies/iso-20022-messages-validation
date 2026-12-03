@@ -19,7 +19,7 @@ public partial class PostalAddress25Validator : AbstractValidator<IPostalAddress
     {
         RuleFor(x => x.AddressType).SetValidator(addressType3ChoiceValidator!);
         When(x => x.Country is not null, () => RuleFor(x => x.Country!.Value).SetValidator(countryCodeValidator!));
-        RuleFor(x => x.AddressLine).Must(c => c is null || c.Count() <= 7).WithMessage("PostalAddress25.AddressLine may have at most 7 items."); 
+        RuleFor(x => x.AddressLine).MaximumItems(7).WithMessage("PostalAddress25.AddressLine may have at most 7 items."); 
         AddHandWrittenRules();
     }
 

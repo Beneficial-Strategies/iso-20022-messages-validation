@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details related to the status of the order.
 /// </remarks>
+[SpecificationRule("AdditionalReasonInforrmationRule", "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.")]
+[SpecificationRule("UnaffirmedReasonRule", "If AffirmationStatus is Unaffirmed then UnaffirmedReason must be present.")]
 public partial class StatusAndReason46Validator : AbstractValidator<IStatusAndReason46>
 {
     /// <summary>Validates with the given validators of its members.</summary>

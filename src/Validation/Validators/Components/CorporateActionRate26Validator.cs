@@ -9,6 +9,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies rates.
 /// </remarks>
+[SpecificationRule("GrossDividendRate1Rule", "If one occurrence of TaxeRelatedRate is present then at least one occurrence of GrossDividendRate must be present. (MT566 NVR C7).")]
+[SpecificationRule("GrossDividendRate2Rule", "If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C4 ).")]
+[SpecificationRule("TaxRelatedRateRule", "If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 566 NVR C4 ).")]
+[SpecificationRule("GrossDividendRate3Rule", "Only a single occurrence of GrossDividendRate/Amount may be present. (MT 566 NVR C3).")]
+[UncheckedSpecificationRule("NettDividendRate1Rule", "NettDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 566 NVR C4 ).", "Checkable (the RateType codes of the occurrences of NettDividendRate all differ), but the reading vocabulary has no uniqueness over the items of a collection: a follow-up of the area work. The text also names NettDividendRate, which the type spells NetDividendRate.")]
+[UncheckedSpecificationRule("NettDividendRate2Rule", "Only a single occurrence of NettDividendRate/Amount may be present. (MT 566 NVR C3).", "Checkable (at most one occurrence of NettDividendRate is Amount; the occurrences of the other alternative are not limited), but the reading vocabulary has no count of at most one over the occurrences of a collection that are of given alternatives of a choice: a follow-up of the area work. The text names NettDividendRate, which the type spells NetDividendRate.")]
 public partial class CorporateActionRate26Validator : AbstractValidator<ICorporateActionRate26>
 {
     /// <summary>Validates with the given validators of its members.</summary>

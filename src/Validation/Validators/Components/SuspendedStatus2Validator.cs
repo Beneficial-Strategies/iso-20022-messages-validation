@@ -17,7 +17,7 @@ public partial class SuspendedStatus2Validator : AbstractValidator<ISuspendedSta
     )
     {
         RuleFor(x => x.ReasonDetails).NotEmpty().WithMessage("SuspendedStatus2.ReasonDetails must have at least 1 item(s) (1..5)."); 
-        RuleFor(x => x.ReasonDetails).Must(c => c is null || c.Count() <= 5).WithMessage("SuspendedStatus2.ReasonDetails may have at most 5 items."); 
+        RuleFor(x => x.ReasonDetails).MaximumItems(5).WithMessage("SuspendedStatus2.ReasonDetails may have at most 5 items."); 
         RuleForEach(x => x.ReasonDetails).SetValidator(suspendedStatusReason2Validator!);
         AddHandWrittenRules();
     }

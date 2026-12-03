@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of characteristics shared by all individual transactions included in the message.
 /// </remarks>
+[SpecificationRule("ControlSumAndGroupReversalRule", "If GroupReversal is true, then ControlSum is not allowed.")]
+[SpecificationRule("TotalInterbankSettlementAmountAndDateRule", "If TotalReversedInterbankSettlementAmount is present, then InterbankSettlementDate must be present.")]
 public partial class GroupHeader41Validator : AbstractValidator<IGroupHeader41>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,7 +22,7 @@ public partial class GroupHeader41Validator : AbstractValidator<IGroupHeader41>
     {
         RuleFor(x => x.MessageIdentification).NotDefaultValue().WithMessage("GroupHeader41.MessageIdentification is required (1..1)."); 
         RuleFor(x => x.CreationDateTime).NotDefaultValue().WithMessage("GroupHeader41.CreationDateTime is required (1..1)."); 
-        RuleFor(x => x.Authorisation).Must(c => c is null || c.Count() <= 2).WithMessage("GroupHeader41.Authorisation may have at most 2 items."); 
+        RuleFor(x => x.Authorisation).MaximumItems(2).WithMessage("GroupHeader41.Authorisation may have at most 2 items."); 
         RuleForEach(x => x.Authorisation).SetValidator(authorisation1ChoiceValidator!);
         RuleFor(x => x.NumberOfTransactions).NotDefaultValue().WithMessage("GroupHeader41.NumberOfTransactions is required (1..1)."); 
         When(x => x.TotalReversedInterbankSettlementAmount is not null, () => RuleFor(x => (string)x.TotalReversedInterbankSettlementAmount!.Currency).NotEmpty().WithMessage("GroupHeader41.TotalReversedInterbankSettlementAmount.Currency is required.")); 

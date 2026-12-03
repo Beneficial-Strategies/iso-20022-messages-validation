@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of characteristics shared by all individual transactions included in the message.
 /// </remarks>
+[SpecificationRule("TotalInterbankSettlementAmountAndDateRule", "If TotalInterbankSettlementAmount is present, then InterbankSettlementDate must be present.")]
 public partial class GroupHeader50Validator : AbstractValidator<IGroupHeader50>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,7 +22,7 @@ public partial class GroupHeader50Validator : AbstractValidator<IGroupHeader50>
     {
         RuleFor(x => x.MessageIdentification).NotDefaultValue().WithMessage("GroupHeader50.MessageIdentification is required (1..1)."); 
         RuleFor(x => x.CreationDateTime).NotDefaultValue().WithMessage("GroupHeader50.CreationDateTime is required (1..1)."); 
-        RuleFor(x => x.Authorisation).Must(c => c is null || c.Count() <= 2).WithMessage("GroupHeader50.Authorisation may have at most 2 items."); 
+        RuleFor(x => x.Authorisation).MaximumItems(2).WithMessage("GroupHeader50.Authorisation may have at most 2 items."); 
         RuleForEach(x => x.Authorisation).SetValidator(authorisation1ChoiceValidator!);
         RuleFor(x => x.NumberOfTransactions).NotDefaultValue().WithMessage("GroupHeader50.NumberOfTransactions is required (1..1)."); 
         When(x => x.TotalInterbankSettlementAmount is not null, () => RuleFor(x => (string)x.TotalInterbankSettlementAmount!.Currency).NotEmpty().WithMessage("GroupHeader50.TotalInterbankSettlementAmount.Currency is required.")); 

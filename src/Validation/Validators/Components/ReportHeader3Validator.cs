@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides header details on the report.
 /// </remarks>
+[UncheckedSpecificationRule("MessagePaginationRule", "If MessagePagination is present, then ReportIdentification must be identical for all pages.", "compares the ReportIdentification of the pages, which are separate messages")]
 public partial class ReportHeader3Validator : AbstractValidator<IReportHeader3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

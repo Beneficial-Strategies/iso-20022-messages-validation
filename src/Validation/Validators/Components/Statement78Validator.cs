@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics of the statement.
 /// </remarks>
+[SpecificationRule("FutureMarketToMarketPendingRule", "When the report basis is Future Market-to-Market, the status type indicator must be set to confirmed.")]
+[SpecificationRule("DeltaPendingRule", "If the update type is set to Delta then the Status type must be pending.")]
+[UncheckedSpecificationRule("ActivityindicatorUsageRule", "It is present to indicate whether any information is reported in the report or whether it is a blank report with no information present as there is nothing to report. For example, there may not be any transaction present to report, but the report needs to be done as a part of commitment.", "usage guidance on when the indicator is used (to say that a report is blank on purpose); the reason for sending a blank report is not in the message data")]
 public partial class Statement78Validator : AbstractValidator<IStatement78>
 {
     /// <summary>Validates with the given validators of its members.</summary>

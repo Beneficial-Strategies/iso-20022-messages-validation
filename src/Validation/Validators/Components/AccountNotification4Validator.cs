@@ -9,6 +9,19 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the account notification.
 /// </remarks>
+[SpecificationRule("DebtorRule", "Either Debtor or Item/Debtor may be present but not both.")]
+[SpecificationRule("DebtorAgentRule", "Either DebtorAgent or Item/DebtorAgent may be present but not both.")]
+[SpecificationRule("IntermediaryAgentRule", "Either IntermediaryAgent or Item/IntermediaryAgent may be present but not both.")]
+[SpecificationRule("MandatoryDebtorRule", "Either Debtor must be present or Item/Debtor must be present.")]
+[SpecificationRule("IntermediaryAgentAndDebtorAgentRule", "If IntermediaryAgent is present then DebtorAgent must be present.")]
+[SpecificationRule("TotalAmountAndAmount1Rule", "If TotalAmount is present, then all occurrences of Item/Amount must have the same currency as the currency of TotalAmount.")]
+[SpecificationRule("AccountAndCurrencyRule", "If Account is present, then all occurrences of Item/Amount must have the same currency.")]
+[SpecificationRule("TotalAmountAndAmount2Rule", "If TotalAmount is present, then it must equal the sum of all occurrences of Item/Amount.")]
+[SpecificationRule("AccountRule", "Either Account or Item/Account may be present but not both.")]
+[SpecificationRule("AccountOwnerRule", "Either AccountOwner or Item/AccountOwner may be present but not both.")]
+[SpecificationRule("AccountServicerRule", "Either AccountServicer or Item/AccountServicer may be present but not both.")]
+[SpecificationRule("ExpectedValueDateRule", "Either ExpectedValueDate or Item/ExpectedValueDate may be present but not both.")]
+[SpecificationRule("RelatedAccountRule", "Either RelatedAccount or Item/RelatedAccount may be present but not both.")]
 public partial class AccountNotification4Validator : AbstractValidator<IAccountNotification4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

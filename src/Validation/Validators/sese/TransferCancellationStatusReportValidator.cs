@@ -25,7 +25,7 @@ public partial class TransferCancellationStatusReportValidator : AbstractValidat
     )
     {
         RuleFor(x => x.RelatedReference).NotEmpty().WithMessage("TransferCancellationStatusReport.RelatedReference must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.RelatedReference).Must(c => c is null || c.Count() <= 2).WithMessage("TransferCancellationStatusReport.RelatedReference may have at most 2 items."); 
+        RuleFor(x => x.RelatedReference).MaximumItems(2).WithMessage("TransferCancellationStatusReport.RelatedReference may have at most 2 items."); 
         RuleForEach(x => x.RelatedReference).SetValidator(additionalReference2Validator!);
         RuleFor(x => x.OtherReference).NotNull().WithMessage("TransferCancellationStatusReport.OtherReference is required (1..1)."); 
         RuleFor(x => x.OtherReference).SetValidator(additionalReference2Validator!);

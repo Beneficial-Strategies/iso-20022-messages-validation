@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters applied to the settlement of a security transfer.
 /// </remarks>
+[UncheckedSpecificationRule("TotalUnitsNumberRule", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber when UnitsDetails is present.", "Checkable (TotalUnitsNumber equals the sum of the UnitsNumber of the UnitsDetails items, when there are any), but the reading vocabulary has no sum over the value of a variant of a choice (Units of each UnitsDetails and TotalUnitsNumber are choices of Unit1Choice): a follow-up of the area work.")]
 public partial class Transfer38Validator : AbstractValidator<ITransfer38>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -32,7 +33,7 @@ public partial class Transfer38Validator : AbstractValidator<ITransfer38>
         RuleFor(x => x.EffectiveSettlementDate).SetValidator(dateAndDateTime2ChoiceValidator!);
         RuleFor(x => x.TradeDate).SetValidator(dateAndDateTime2ChoiceValidator!);
         RuleFor(x => x.TransferReason).SetValidator(transferReason1ChoiceValidator!);
-        RuleFor(x => x.HoldingsPlanType).Must(c => c is null || c.Count() <= 3).WithMessage("Transfer38.HoldingsPlanType may have at most 3 items."); 
+        RuleFor(x => x.HoldingsPlanType).MaximumItems(3).WithMessage("Transfer38.HoldingsPlanType may have at most 3 items."); 
         RuleFor(x => x.FinancialInstrumentDetails).NotNull().WithMessage("Transfer38.FinancialInstrumentDetails is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentDetails).SetValidator(financialInstrument116Validator!);
         RuleFor(x => x.TotalUnitsNumber).NotNull().WithMessage("Transfer38.TotalUnitsNumber is required (1..1)."); 

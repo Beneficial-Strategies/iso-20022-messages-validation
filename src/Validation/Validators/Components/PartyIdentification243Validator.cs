@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a party.
 /// </remarks>
+[SpecificationRule("LegalPersonOrNaturalPersonRule", "At least one occurrence of either NaturalPerson or LegalPerson must be present.")]
 public partial class PartyIdentification243Validator : AbstractValidator<IPartyIdentification243>
 {
     /// <summary>Validates with the given validators of its members.</summary>

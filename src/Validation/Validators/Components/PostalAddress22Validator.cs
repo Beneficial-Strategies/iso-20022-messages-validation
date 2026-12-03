@@ -14,8 +14,8 @@ public partial class PostalAddress22Validator : AbstractValidator<IPostalAddress
     /// <summary>Validates the type.</summary>
     public PostalAddress22Validator()
     {
-        RuleFor(x => x.AddressLine).Must(c => c is null || c.Count() <= 2).WithMessage("PostalAddress22.AddressLine may have at most 2 items."); 
-        RuleFor(x => x.CountrySubDivision).Must(c => c is null || c.Count() <= 2).WithMessage("PostalAddress22.CountrySubDivision may have at most 2 items."); 
+        RuleFor(x => x.AddressLine).MaximumItems(2).WithMessage("PostalAddress22.AddressLine may have at most 2 items."); 
+        RuleFor(x => x.CountrySubDivision).MaximumItems(2).WithMessage("PostalAddress22.CountrySubDivision may have at most 2 items."); 
         AddHandWrittenRules();
     }
 

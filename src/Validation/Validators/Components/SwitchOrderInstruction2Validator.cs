@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a switch order.
 /// </remarks>
+[SpecificationRule("OrderOriginatorEligibility4Rule", "Either SwitchOrderDetails/InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of SwitchOrderDetails/RelatedPartyDetails/OrderOriginatorEligibility) may be present, but not both.")]
+[UncheckedSpecificationRule("MultipleSwitchOrderRule", "If SwitchOrderDetails is present more than once, then SwitchOrderDetails/RedemptionLegDetails and SwitchOrderDetails/SubscriptionLegDetails may only be present once.", "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.")]
 public partial class SwitchOrderInstruction2Validator : AbstractValidator<ISwitchOrderInstruction2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

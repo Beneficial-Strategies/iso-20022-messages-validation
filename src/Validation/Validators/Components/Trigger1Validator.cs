@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Trigger parameters.
 /// </remarks>
+[SpecificationRule("DateChoiceAndDocumentaryEvent1Rule", "Either DateChoice or at least one occurrence of DocumentaryEvent must be present. Both may be present.")]
+[SpecificationRule("DateChoiceAndDocumentaryEvent2Rule", "Either DateChoice or at least one occurrence of DocumentaryEvent must be present. Both may be present.")]
 public partial class Trigger1Validator : AbstractValidator<ITrigger1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

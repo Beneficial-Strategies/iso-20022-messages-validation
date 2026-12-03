@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Tax related to an investment fund order.
 /// </remarks>
+[SpecificationRule("TaxElementRule", "One of the elements (TaxableIncomePerDividend, EUCapitalGain, EUDividendStatus, PercentageOfDebtClaim, IndividualTax) must be present.")]
 public partial class InformativeTax1Validator : AbstractValidator<IInformativeTax1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

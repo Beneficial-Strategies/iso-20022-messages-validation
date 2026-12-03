@@ -34,7 +34,7 @@ public partial class MeetingEntitlementNotificationV03Validator : AbstractValida
         RuleFor(x => x.NotifyingParty).NotNull().WithMessage("MeetingEntitlementNotificationV03.NotifyingParty is required (1..1)."); 
         RuleFor(x => x.NotifyingParty).SetValidator(partyIdentification9ChoiceValidator!);
         RuleFor(x => x.Security).NotEmpty().WithMessage("MeetingEntitlementNotificationV03.Security must have at least 1 item(s) (1..200)."); 
-        RuleFor(x => x.Security).Must(c => c is null || c.Count() <= 200).WithMessage("MeetingEntitlementNotificationV03.Security may have at most 200 items."); 
+        RuleFor(x => x.Security).MaximumItems(200).WithMessage("MeetingEntitlementNotificationV03.Security may have at most 200 items."); 
         RuleForEach(x => x.Security).SetValidator(securityPosition6Validator!);
         RuleFor(x => x.Eligibility).NotNull().WithMessage("MeetingEntitlementNotificationV03.Eligibility is required (1..1)."); 
         RuleFor(x => x.Eligibility).SetValidator(eligibilityDates1Validator!);

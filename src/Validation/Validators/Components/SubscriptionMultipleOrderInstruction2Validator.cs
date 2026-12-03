@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a subscription multiple order.
 /// </remarks>
+[SpecificationRule("RelatedPartiesDetailsRule", "Either RelatedPartiesDetails or MultipleOrderDetails/IndividualOrderDetails/RelatedPartiesDetails may be present, but not both.")]
 public partial class SubscriptionMultipleOrderInstruction2Validator : AbstractValidator<ISubscriptionMultipleOrderInstruction2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,7 +21,7 @@ public partial class SubscriptionMultipleOrderInstruction2Validator : AbstractVa
     {
         RuleFor(x => x.MultipleOrderDetails).NotNull().WithMessage("SubscriptionMultipleOrderInstruction2.MultipleOrderDetails is required (1..1)."); 
         RuleFor(x => x.MultipleOrderDetails).SetValidator(subscriptionMultipleOrder3Validator!);
-        RuleFor(x => x.RelatedPartyDetails).Must(c => c is null || c.Count() <= 10).WithMessage("SubscriptionMultipleOrderInstruction2.RelatedPartyDetails may have at most 10 items."); 
+        RuleFor(x => x.RelatedPartyDetails).MaximumItems(10).WithMessage("SubscriptionMultipleOrderInstruction2.RelatedPartyDetails may have at most 10 items."); 
         RuleForEach(x => x.RelatedPartyDetails).SetValidator(intermediary8Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 

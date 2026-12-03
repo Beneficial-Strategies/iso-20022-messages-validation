@@ -14,8 +14,8 @@ public partial class MissingOrIncorrectInformation2Validator : AbstractValidator
     /// <summary>Validates the type.</summary>
     public MissingOrIncorrectInformation2Validator()
     {
-        RuleFor(x => x.MissingInformation).Must(c => c is null || c.Count() <= 10).WithMessage("MissingOrIncorrectInformation2.MissingInformation may have at most 10 items."); 
-        RuleFor(x => x.IncorrectInformation).Must(c => c is null || c.Count() <= 10).WithMessage("MissingOrIncorrectInformation2.IncorrectInformation may have at most 10 items."); 
+        RuleFor(x => x.MissingInformation).MaximumItems(10).WithMessage("MissingOrIncorrectInformation2.MissingInformation may have at most 10 items."); 
+        RuleFor(x => x.IncorrectInformation).MaximumItems(10).WithMessage("MissingOrIncorrectInformation2.IncorrectInformation may have at most 10 items."); 
         AddHandWrittenRules();
     }
 

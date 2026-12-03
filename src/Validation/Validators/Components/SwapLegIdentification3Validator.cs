@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the legs of swap transaction.
 /// </remarks>
+[SpecificationRule("SwapInOrSwapOutRule", "SwapIn or SwapOut must be present or both.")]
 public partial class SwapLegIdentification3Validator : AbstractValidator<ISwapLegIdentification3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

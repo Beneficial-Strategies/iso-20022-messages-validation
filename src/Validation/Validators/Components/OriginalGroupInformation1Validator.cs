@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Unique and unambiguous identifier of the group of transactions as assigned by the original instructing party.
 /// </remarks>
+[SpecificationRule("StatusReasonInformationRule", "StatusReasonInformation/AdditionalStatusReasonInformation may only be present when GroupStatus is present and is equal to RJCTor PDNG.")]
 public partial class OriginalGroupInformation1Validator : AbstractValidator<IOriginalGroupInformation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

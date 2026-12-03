@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides for reporting quantitative details of equity instruments as part of transparency calculations.
 /// </remarks>
+[UncheckedSpecificationRule("ValidISINRule", "ISIN code must pass checksum validation.", "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here")]
+[UncheckedSpecificationRule("ValidMICRule", "Market Identification code must be an active market at the time of reporting.", "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data")]
 public partial class TransparencyDataReport13Validator : AbstractValidator<ITransparencyDataReport13>
 {
     /// <summary>Validates with the given validators of its members.</summary>

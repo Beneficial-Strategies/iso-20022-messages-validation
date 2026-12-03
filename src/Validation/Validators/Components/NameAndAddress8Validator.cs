@@ -18,7 +18,7 @@ public partial class NameAndAddress8Validator : AbstractValidator<INameAndAddres
     {
         RuleFor(x => x.Name).NotDefaultValue().WithMessage("NameAndAddress8.Name is required (1..1)."); 
         RuleFor(x => x.Address).SetValidator(postalAddress1Validator!);
-        RuleFor(x => x.AlternativeIdentifier).Must(c => c is null || c.Count() <= 10).WithMessage("NameAndAddress8.AlternativeIdentifier may have at most 10 items."); 
+        RuleFor(x => x.AlternativeIdentifier).MaximumItems(10).WithMessage("NameAndAddress8.AlternativeIdentifier may have at most 10 items."); 
         AddHandWrittenRules();
     }
 

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reason for a pending settlement status.
 /// </remarks>
+[SpecificationRule("OtherStatusRule", "If Structured is Other, then AdditionalInformation is mandatory.")]
 public partial class PendingSettlementStatusReason1Validator : AbstractValidator<IPendingSettlementStatusReason1>
 {
     /// <summary>Validates the type.</summary>

@@ -23,6 +23,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// The AccountingStatementOfHoldings message must not be used for trading purposes.
 /// Since a SWIFT message as sent is restricted to the maximum input message length, several messages may be needed to accommodate all the information.
 /// </remarks>
+[SpecificationRule("BalanceForAccountOrSubAccountDetailsRule", "If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either BalanceForAccount or SubAccountDetails is mandatory. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then BalanceForAccount and SubAccountDetails are not allowed.")]
 public partial class AccountingStatementOfHoldingsValidator : AbstractValidator<IAccountingStatementOfHoldings>
 {
     /// <summary>Validates with the given validators of its members.</summary>

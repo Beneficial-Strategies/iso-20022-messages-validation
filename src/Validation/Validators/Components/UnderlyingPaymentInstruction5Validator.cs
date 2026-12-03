@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details on the original payment initiation, to which the investigation message refers.
 /// </remarks>
+[SpecificationRule("OriginalIdentificationRule", "Either OriginalInstructionIdentification, OriginalEndToEndIdentification or both must be present.")]
+[SpecificationRule("OriginalRequestedDateRule", "Either RequestedExecutionDate or RequestedCollectionDate must be present.")]
 public partial class UnderlyingPaymentInstruction5Validator : AbstractValidator<IUnderlyingPaymentInstruction5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

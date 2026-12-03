@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Additional information with update description and date.
 /// </remarks>
+[UncheckedSpecificationRule("CoexistenceCharacterSetZRule", "During ISO 15022 – 20022 coexistence, characters used in URLAdress must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF.", "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)")]
 public partial class UpdatedURLlnformationValidator : AbstractValidator<IUpdatedURLlnformation>
 {
     /// <summary>Validates the type.</summary>

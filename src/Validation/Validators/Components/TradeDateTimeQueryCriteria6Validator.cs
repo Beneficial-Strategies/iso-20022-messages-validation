@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Date and time query criteria.
 /// </remarks>
+[UncheckedSpecificationRule("OneElementPresentRule", "At least one element must be present.", "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed")]
 public partial class TradeDateTimeQueryCriteria6Validator : AbstractValidator<ITradeDateTimeQueryCriteria6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

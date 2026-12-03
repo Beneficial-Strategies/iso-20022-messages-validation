@@ -15,6 +15,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// Initiator: In central matching the Initiator is the Central Matching Utility.
 /// Respondent: no response is needed by the recipient of the message.
 /// </remarks>
+[SpecificationRule("StatusPresenceRule", "AffirmationStatus or ProcessingStatus or MatchingStatus or ReplacementProcessingStatus or CancellationProcessingStatus must be present.")]
 public partial class SecuritiesTradeConfirmationStatusAdviceV01Validator : AbstractValidator<ISecuritiesTradeConfirmationStatusAdviceV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

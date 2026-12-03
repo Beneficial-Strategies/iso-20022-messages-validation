@@ -16,6 +16,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// - provide a third party with a copy of a message for information (the sub-function of the message is Copy),
 /// - re-send to a third party a copy of a message for information (the sub-function of the message is Copy Duplicate), using the relevant elements in the business application header (BAH).
 /// </remarks>
+[SpecificationRule("InstructionCancellationRequestIdentificationRule", "If ChangeInstructionIndicator is 'true' or '1' (Yes), then InstructionCancellationRequestIdentification must be present.")]
+[UncheckedSpecificationRule("CorporateActionEventIdentificationRule", "If the CorporateActionInstruction message is unsolicited (that is, this instruction has not been preceded by an CorporateActionNotification), then, CorporateActionGeneralInformation/CorporateActionEventIdentification must be NONREF.", "whether the message was solicited by the receiver (preceded by a CorporateActionNotification) is not in the message data (no element says it), so the condition cannot be evaluated")]
+[UncheckedSpecificationRule("AdditionalInformationRule", "Elements in AdditionalInformation and CorporateActionInstruction/AdditionalInformation must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition.", "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)")]
+[SpecificationRule("OptionTypeRule", "If CorporateActionInstruction/OptionType/Code value is TAXI (Tax Instruction), then at least one occurrence of BeneficialOwnerDetails must be present.")]
+[SpecificationRule("BeneficialOwnerBreakdownRequestRule", "If CorporateActionInstruction/OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT565 NVR C8)")]
 public partial class CorporateActionInstruction002V11Validator : AbstractValidator<ICorporateActionInstruction002V11>
 {
     /// <summary>Validates with the given validators of its members.</summary>

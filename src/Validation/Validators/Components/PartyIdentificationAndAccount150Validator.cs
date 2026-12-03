@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Entity involved in an activity.
 /// </remarks>
+[SpecificationRule("IdentificationUsageRule", "The presence of Identification and/or CountryOfResidence is mandatory.")]
 public partial class PartyIdentificationAndAccount150Validator : AbstractValidator<IPartyIdentificationAndAccount150>
 {
     /// <summary>Validates with the given validators of its members.</summary>

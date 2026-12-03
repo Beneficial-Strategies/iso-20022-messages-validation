@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the type of election advice and linked messages.
 /// </remarks>
+[SpecificationRule("ElectionTypeRule", "If ElectionType is CHAN, then PreviousAgentCAElectionAdviceIdentification and AgentCAElectionStatusAdviceIdentification are mandatory.")]
 public partial class ElectionAdviceFunction1Validator : AbstractValidator<IElectionAdviceFunction1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

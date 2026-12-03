@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a termination option.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareTerminationOption3Validator : AbstractValidator<ICompareTerminationOption3>
 {
     /// <summary>Validates the type.</summary>

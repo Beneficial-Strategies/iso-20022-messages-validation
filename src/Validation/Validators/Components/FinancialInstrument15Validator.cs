@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the financial instrument.
 /// </remarks>
+[SpecificationRule("InstrumentDescription1Rule", "InstrumentDescription may be present if either Identification/ISIN or Identification/OtherIdentification or UnderlyingInstrumentIdentification/ISIN or UnderlyingInstrumentIdentification/OtherIdentification is present. InstrumentDescription may not be present if Identification/InstrumentDescription or UnderlyingInstrumentIdentification/InstrumentDescription is present.")]
+[SpecificationRule("InstrumentDescription2Rule", "If InstrumentDescription is present, then InstrumentDescription/Description must be present.")]
 public partial class FinancialInstrument15Validator : AbstractValidator<IFinancialInstrument15>
 {
     /// <summary>Validates with the given validators of its members.</summary>

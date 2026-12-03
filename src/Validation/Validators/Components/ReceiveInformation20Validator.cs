@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters applied to the settlement of a security transfer.
 /// </remarks>
+[SpecificationRule("PhysicalTransferDetails1Rule", "If PhysicalTransfer is PHYS (Physical), then PhysicalTransferDetails must be present.")]
+[SpecificationRule("PhysicalTransferDetails2Rule", "If PhysicalTransfer is DEMT (Dematerialised), then PhysicalTransferDetails is not allowed.")]
 public partial class ReceiveInformation20Validator : AbstractValidator<IReceiveInformation20>
 {
     /// <summary>Validates with the given validators of its members.</summary>

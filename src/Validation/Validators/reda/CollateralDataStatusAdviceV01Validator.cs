@@ -11,6 +11,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.reda;
 /// Usage:
 /// It aims at informing about the status of the request.
 /// </remarks>
+[SpecificationRule("StatusReasonPresenceRule", "If Status Reason is present then Status Reason And Financial Instrument cannot be present")]
+[SpecificationRule("StatusReasonAndFinancialInstrumentPresenceRule", "If Status Reason And Financial Instrument is present then Status Reason cannot be present")]
 public partial class CollateralDataStatusAdviceV01Validator : AbstractValidator<ICollateralDataStatusAdviceV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -19,7 +19,7 @@ public partial class TradeTransactionStatusAndReason2Validator : AbstractValidat
         RuleFor(x => x.RelatedReference).NotDefaultValue().WithMessage("TradeTransactionStatusAndReason2.RelatedReference is required (1..1)."); 
         RuleFor(x => x.TradeReference).NotDefaultValue().WithMessage("TradeTransactionStatusAndReason2.TradeReference is required (1..1)."); 
         RuleFor(x => x.Rejected).NotEmpty().WithMessage("TradeTransactionStatusAndReason2.Rejected must have at least 1 item(s) (1..100)."); 
-        RuleFor(x => x.Rejected).Must(c => c is null || c.Count() <= 100).WithMessage("TradeTransactionStatusAndReason2.Rejected may have at most 100 items."); 
+        RuleFor(x => x.Rejected).MaximumItems(100).WithMessage("TradeTransactionStatusAndReason2.Rejected may have at most 100 items."); 
         RuleForEach(x => x.Rejected).SetValidator(rejectedCancellationStatusReason1ChoiceValidator!);
         AddHandWrittenRules();
     }

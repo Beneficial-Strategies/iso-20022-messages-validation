@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the underlying transaction.
 /// </remarks>
+[SpecificationRule("PaymentTypeOrLocalInstrumentRule", "PaymentTypeInformation or LocalInstrument must be absent, both can be absent.")]
 public partial class EntryTransaction14Validator : AbstractValidator<IEntryTransaction14>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -51,7 +52,7 @@ public partial class EntryTransaction14Validator : AbstractValidator<IEntryTrans
         RuleFor(x => x.LocalInstrument).SetValidator(localInstrument2ChoiceValidator!);
         RuleFor(x => x.PaymentTypeInformation).SetValidator(paymentTypeInformation27Validator!);
         RuleFor(x => x.Purpose).SetValidator(purpose2ChoiceValidator!);
-        RuleFor(x => x.RelatedRemittanceInformation).Must(c => c is null || c.Count() <= 10).WithMessage("EntryTransaction14.RelatedRemittanceInformation may have at most 10 items."); 
+        RuleFor(x => x.RelatedRemittanceInformation).MaximumItems(10).WithMessage("EntryTransaction14.RelatedRemittanceInformation may have at most 10 items."); 
         RuleForEach(x => x.RelatedRemittanceInformation).SetValidator(remittanceLocation8Validator!);
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation22Validator!);
         RuleFor(x => x.RelatedDates).SetValidator(transactionDates3Validator!);

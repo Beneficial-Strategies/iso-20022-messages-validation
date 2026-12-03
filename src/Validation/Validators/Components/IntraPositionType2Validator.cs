@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Intra-position type used to specify pairs of from/to balances.
 /// </remarks>
+[SpecificationRule("BalanceFromToRule", "The cash balance type of BalanceFrom must be different from the cash balance type of BalanceTo.")]
 public partial class IntraPositionType2Validator : AbstractValidator<IIntraPositionType2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

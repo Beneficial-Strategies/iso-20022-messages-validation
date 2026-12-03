@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the transactions reported.
 /// </remarks>
+[SpecificationRule("OptionTypePresenceRule", "If OptionType is present then TerminationOption is not allowed.")]
+[SpecificationRule("TerminationOptionPresenceRule", "If TerminationOption is present then OptionType is not allowed.")]
 public partial class Transaction124Validator : AbstractValidator<ITransaction124>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -41,7 +43,7 @@ public partial class Transaction124Validator : AbstractValidator<ITransaction124
         RuleFor(x => x.ValuationAmounts).SetValidator(collateralAmount17Validator!);
         RuleFor(x => x.PricingRate).SetValidator(rateOrName4ChoiceValidator!);
         RuleFor(x => x.DayCountBasis).SetValidator(interestComputationMethodFormat4ChoiceValidator!);
-        RuleFor(x => x.TransactionStatus).Must(c => c is null || c.Count() <= 2).WithMessage("Transaction124.TransactionStatus may have at most 2 items."); 
+        RuleFor(x => x.TransactionStatus).MaximumItems(2).WithMessage("Transaction124.TransactionStatus may have at most 2 items."); 
         RuleForEach(x => x.TransactionStatus).SetValidator(transactionStatus6Validator!);
         RuleForEach(x => x.SecuritiesBalance).SetValidator(securitiesBalance3Validator!);
         RuleForEach(x => x.CashBalance).SetValidator(cashBalance15Validator!);

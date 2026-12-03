@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Taxonomy for financial and non financial counterparties.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CorporateSectorCriteria6Validator : AbstractValidator<ICorporateSectorCriteria6>
 {
     /// <summary>Validates the type.</summary>

@@ -30,14 +30,14 @@ public partial class IndividualPerson10Validator : AbstractValidator<IIndividual
         When(x => x.TaxationCountry is not null, () => RuleFor(x => x.TaxationCountry!.Value).SetValidator(countryCodeValidator!));
         RuleFor(x => x.CountryAndResidentialStatus).SetValidator(countryAndResidentialStatusType1Validator!);
         RuleFor(x => x.PostalAddress).NotEmpty().WithMessage("IndividualPerson10.PostalAddress must have at least 1 item(s) (1..5)."); 
-        RuleFor(x => x.PostalAddress).Must(c => c is null || c.Count() <= 5).WithMessage("IndividualPerson10.PostalAddress may have at most 5 items."); 
+        RuleFor(x => x.PostalAddress).MaximumItems(5).WithMessage("IndividualPerson10.PostalAddress may have at most 5 items."); 
         RuleForEach(x => x.PostalAddress).SetValidator(postalAddress3Validator!);
         RuleFor(x => x.Citizenship).NotEmpty().WithMessage("IndividualPerson10.Citizenship must have at least 1 item(s) (1..3)."); 
-        RuleFor(x => x.Citizenship).Must(c => c is null || c.Count() <= 3).WithMessage("IndividualPerson10.Citizenship may have at most 3 items."); 
+        RuleFor(x => x.Citizenship).MaximumItems(3).WithMessage("IndividualPerson10.Citizenship may have at most 3 items."); 
         RuleForEach(x => x.Citizenship).SetValidator(citizenshipInformationValidator!);
         RuleFor(x => x.PrimaryCommunicationAddress).SetValidator(communicationAddress3Validator!);
         RuleFor(x => x.SecondaryCommunicationAddress).SetValidator(communicationAddress3Validator!);
-        RuleFor(x => x.OtherIdentification).Must(c => c is null || c.Count() <= 10).WithMessage("IndividualPerson10.OtherIdentification may have at most 10 items."); 
+        RuleFor(x => x.OtherIdentification).MaximumItems(10).WithMessage("IndividualPerson10.OtherIdentification may have at most 10 items."); 
         RuleForEach(x => x.OtherIdentification).SetValidator(genericIdentification9Validator!);
         AddHandWrittenRules();
     }

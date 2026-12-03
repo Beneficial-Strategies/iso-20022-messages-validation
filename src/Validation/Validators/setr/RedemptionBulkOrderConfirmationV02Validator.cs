@@ -16,6 +16,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// A RedemptionBulkOrder must in all cases be responded to by a RedemptionBulkOrderConfirmation and in no circumstances by a RedemptionMultipleOrderConfirmation.
 /// If the executing party needs to confirm a RedemptionMultipleOrder message, then the RedemptionMultipleOrderConfirmation message must be used.
 /// </remarks>
+[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
 public partial class RedemptionBulkOrderConfirmationV02Validator : AbstractValidator<IRedemptionBulkOrderConfirmationV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -34,7 +35,7 @@ public partial class RedemptionBulkOrderConfirmationV02Validator : AbstractValid
         RuleFor(x => x.RelatedReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.BulkExecutionDetails).NotNull().WithMessage("RedemptionBulkOrderConfirmationV02.BulkExecutionDetails is required (1..1)."); 
         RuleFor(x => x.BulkExecutionDetails).SetValidator(redemptionBulkExecution2Validator!);
-        RuleFor(x => x.IntermediaryDetails).Must(c => c is null || c.Count() <= 10).WithMessage("RedemptionBulkOrderConfirmationV02.IntermediaryDetails may have at most 10 items."); 
+        RuleFor(x => x.IntermediaryDetails).MaximumItems(10).WithMessage("RedemptionBulkOrderConfirmationV02.IntermediaryDetails may have at most 10 items."); 
         RuleForEach(x => x.IntermediaryDetails).SetValidator(intermediary4Validator!);
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation1Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);

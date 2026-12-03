@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the penalties for a given party.
 /// </remarks>
+[SpecificationRule("CounterpartyCSDPresenceRule", "Either the CounterpartyCSD or PenaltyPerCounterparty/AccountServicer is informed but not both.")]
 public partial class Penalty4Validator : AbstractValidator<IPenalty4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

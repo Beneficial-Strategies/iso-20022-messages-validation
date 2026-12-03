@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a number of maximum 3 digits.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareNumber5Validator : AbstractValidator<ICompareNumber5>
 {
     /// <summary>Validates the type.</summary>

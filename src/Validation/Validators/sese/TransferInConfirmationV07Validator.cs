@@ -15,6 +15,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// The TransferInConfirmation message is used to confirm receipt of a financial instrument, either from another account owned by the instructing party or from a third party. The reference of the transfer confirmation is identified in TransferConfirmationReference.
 /// The reference of the original transfer instruction is specified in TransferReference. The message identification of the TransferInInstruction message in which the transfer instruction was conveyed may also be quoted in RelatedReference.
 /// </remarks>
+[SpecificationRule("RequestedSettlementDateRule", "Either TransferDetails/RequestedSettlementDate may be present in one or more occurrences of TransferDetails or SettlementDetails/RequestedSettlementDate may be present, but not both.")]
+[SpecificationRule("EffectiveSettlementDateRule", "Either TransferDetails/EffectiveSettlementDate may be present in one or more occurrences of TransferDetails or SettlementDetails/Effective Settlement Date may be present, but not both.")]
+[SpecificationRule("EffectiveTransferDateRule", "If Function is ADVI (Advice) or Function is not present, then EffectiveTransferDate must be present.")]
 public partial class TransferInConfirmationV07Validator : AbstractValidator<ITransferInConfirmationV07>
 {
     /// <summary>Validates with the given validators of its members.</summary>

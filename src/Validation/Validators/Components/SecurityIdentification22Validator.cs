@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Choice between ISIN and an alternative format for the identification of a financial instrument. ISIN is the preferred format.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of the 3 elements must be present.")]
 public partial class SecurityIdentification22Validator : AbstractValidator<ISecurityIdentification22>
 {
     /// <summary>Validates the type.</summary>

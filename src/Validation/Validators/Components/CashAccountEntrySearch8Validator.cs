@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines the criteria used to search for a cash entry.
 /// </remarks>
+[SpecificationRule("EntryAmountCreditDebitIndicator1Rule", "If at least one occurrence of EntryAmount/CurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If EntryAmount/CurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional. If CreditDebitIndicator is present then all occurrences of EntryAmount/CurrencyAndAmountRange/CreditDebitIndicator must be absent and all occurrences of EntryAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator must be absent.")]
+[SpecificationRule("EntryAmountCreditDebitIndicator2Rule", "If at least one occurrence of EntryAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is present, then CreditDebitIndicator is not allowed. If EntryAmount/ImpliedCurrencyAndAmountRange/CreditDebitIndicator is not present, then CreditDebitIndicator is optional.")]
 public partial class CashAccountEntrySearch8Validator : AbstractValidator<ICashAccountEntrySearch8>
 {
     /// <summary>Validates with the given validators of its members.</summary>

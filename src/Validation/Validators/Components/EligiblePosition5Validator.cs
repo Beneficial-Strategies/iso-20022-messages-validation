@@ -18,9 +18,9 @@ public partial class EligiblePosition5Validator : AbstractValidator<IEligiblePos
     )
     {
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification40ChoiceValidator!);
-        RuleFor(x => x.HoldingBalance).Must(c => c is null || c.Count() <= 10).WithMessage("EligiblePosition5.HoldingBalance may have at most 10 items."); 
+        RuleFor(x => x.HoldingBalance).MaximumItems(10).WithMessage("EligiblePosition5.HoldingBalance may have at most 10 items."); 
         RuleForEach(x => x.HoldingBalance).SetValidator(holdingBalance7Validator!);
-        RuleFor(x => x.RightsHolder).Must(c => c is null || c.Count() <= 10).WithMessage("EligiblePosition5.RightsHolder may have at most 10 items."); 
+        RuleFor(x => x.RightsHolder).MaximumItems(10).WithMessage("EligiblePosition5.RightsHolder may have at most 10 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification40ChoiceValidator!);
 
         // RightsHolderMultiplicty1Guideline: a guideline of the specification, not a rule to check:

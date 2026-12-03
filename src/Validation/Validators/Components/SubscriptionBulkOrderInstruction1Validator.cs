@@ -21,7 +21,7 @@ public partial class SubscriptionBulkOrderInstruction1Validator : AbstractValida
     {
         RuleFor(x => x.BulkOrderDetails).NotNull().WithMessage("SubscriptionBulkOrderInstruction1.BulkOrderDetails is required (1..1)."); 
         RuleFor(x => x.BulkOrderDetails).SetValidator(subscriptionBulkOrder2Validator!);
-        RuleFor(x => x.IntermediaryDetails).Must(c => c is null || c.Count() <= 10).WithMessage("SubscriptionBulkOrderInstruction1.IntermediaryDetails may have at most 10 items."); 
+        RuleFor(x => x.IntermediaryDetails).MaximumItems(10).WithMessage("SubscriptionBulkOrderInstruction1.IntermediaryDetails may have at most 10 items."); 
         RuleForEach(x => x.IntermediaryDetails).SetValidator(intermediary4Validator!);
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation1Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);

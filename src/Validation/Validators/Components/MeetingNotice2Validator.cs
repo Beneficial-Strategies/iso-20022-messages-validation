@@ -29,7 +29,7 @@ public partial class MeetingNotice2Validator : AbstractValidator<IMeetingNotice2
         When(x => x.TotalNumberOfSecuritiesOutstanding is not null, () => RuleFor(x => (string)x.TotalNumberOfSecuritiesOutstanding!.Currency).NotEmpty().WithMessage("MeetingNotice2.TotalNumberOfSecuritiesOutstanding.Currency is required.")); 
         RuleFor(x => x.ProxyAppointmentNotificationAddress).SetValidator(postalAddress1Validator!);
         RuleFor(x => x.Proxy).SetValidator(proxyAppointmentInformation1Validator!);
-        RuleFor(x => x.ContactPersonDetails).Must(c => c is null || c.Count() <= 12).WithMessage("MeetingNotice2.ContactPersonDetails may have at most 12 items."); 
+        RuleFor(x => x.ContactPersonDetails).MaximumItems(12).WithMessage("MeetingNotice2.ContactPersonDetails may have at most 12 items."); 
         RuleForEach(x => x.ContactPersonDetails).SetValidator(meetingContactPerson1Validator!);
         RuleFor(x => x.ResultPublicationDate).SetValidator(dateFormat3ChoiceValidator!);
         AddHandWrittenRules();

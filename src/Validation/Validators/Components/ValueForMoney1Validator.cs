@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Additional information about UK Value For Money to complement the UK consumer duty regime.
 /// </remarks>
+[SpecificationRule("AssessmentOfValueRule", "If EMTDataReporting is present, then AssessmentOfValueRequiredUnderCOLLUK must be present.")]
+[SpecificationRule("OutcomeOfPRINValueAssessmentRule", "If AssessmentOfValueRequiredUnderCOLLUK value is NSCO, and OtherReviewRelatedToValueAndOrChargesUK is absent, then OutcomeOfPRINValueAssessmentOrReviewUK must be present.")]
+[SpecificationRule("OutcomeOfCOLLAssessmentOfValueRule", "If AssessmentOfValueRequiredUnderCOLLUK value is YSCO then OutcomeOfCOLLAssessmentOfValueUK must be present.")]
+[SpecificationRule("OtherReviewRelatedToValueAndOrChargesUKRule", "If AssessmentOfValueRequiredUnderCOLLUK value is NSCO, and OutcomeOfPRINValueAssessmentOrReviewUK is absent, then OtherReviewRelatedToValueAndOrChargesUK must be present.")]
 public partial class ValueForMoney1Validator : AbstractValidator<IValueForMoney1>
 {
     /// <summary>Validates the type.</summary>

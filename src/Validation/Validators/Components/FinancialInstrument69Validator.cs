@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a security or other asset.
 /// </remarks>
+[SpecificationRule("Conversion1Rule", "If TransferType/Code/CONV is present, then Conversion must be present.")]
+[SpecificationRule("Conversion2Rule", "If TransferType/Code/CONV is not present, then Conversion is not allowed.")]
 public partial class FinancialInstrument69Validator : AbstractValidator<IFinancialInstrument69>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Performance factors of the investment fund / fund class.
 /// </remarks>
+[SpecificationRule("AccumulationPeriodRule", "AccumulationPeriod must be present if CumulativeCorporateActionFactor is present.")]
 public partial class PerformanceFactors1Validator : AbstractValidator<IPerformanceFactors1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -35,7 +35,7 @@ public partial class StatusChangeRequestRejectionNotificationV03Validator : Abst
         RuleFor(x => x.EstablishedBaselineIdentification).SetValidator(documentIdentification3Validator!);
         RuleFor(x => x.TransactionStatus).NotNull().WithMessage("StatusChangeRequestRejectionNotificationV03.TransactionStatus is required (1..1)."); 
         RuleFor(x => x.TransactionStatus).SetValidator(transactionStatus4Validator!);
-        RuleFor(x => x.UserTransactionReference).Must(c => c is null || c.Count() <= 2).WithMessage("StatusChangeRequestRejectionNotificationV03.UserTransactionReference may have at most 2 items."); 
+        RuleFor(x => x.UserTransactionReference).MaximumItems(2).WithMessage("StatusChangeRequestRejectionNotificationV03.UserTransactionReference may have at most 2 items."); 
         RuleForEach(x => x.UserTransactionReference).SetValidator(documentIdentification5Validator!);
         RuleFor(x => x.RejectedStatusChange).NotNull().WithMessage("StatusChangeRequestRejectionNotificationV03.RejectedStatusChange is required (1..1)."); 
         RuleFor(x => x.RejectedStatusChange).SetValidator(transactionStatus3Validator!);

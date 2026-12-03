@@ -9,6 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the treasury trade captured.
 /// </remarks>
+[SpecificationRule("ForeignExchangeDetailsRule", "If Foreign ExchangeTradeProduct is equal to 'FORW'or'NDFO'or'SPOT', then ForeignExchangeDetails must be present.")]
+[SpecificationRule("SwapLegRule", "If Foreign ExchangeTradeProduct is equal to 'SWAP', then SwapLeg must be present.")]
+[SpecificationRule("ForeignExchangeTradeProductAndOptionRule1", "If ForeignExchangeTradeProduct is present, then Option is not allowed.")]
+[SpecificationRule("ForeignExchangeTradeProductAndOptionRule2", "If ForeignExchangeTradeProduct is not present, then Option must be present.")]
+[UncheckedSpecificationRule("OptionIndicatiorRule", "If ForeignExchangeTradeProduct is equal to value 'SPOT', then OptionIndicator Must be present.", "the text requires OptionIndicator, which Trade1 and Trade2 do not have: a defect of the specification's text")]
+[UncheckedSpecificationRule("DeltaIndicatorRule", "If ForeignExchangeTradeProduct is equal to value 'SPOT' or 'FORW', then DeltaIndicator Must be present.", "names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
+[UncheckedSpecificationRule("FixingCurrencyAndFixingDateRule", "If ForeignExchangeTradeProduct is equal to value 'NDFO', then FixingCurrency and FixingDate must be present.", "names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
+[UncheckedSpecificationRule("ForwardPointsRule", "If ForeignExchangeTradeProduct is equal to value 'NDFO' or 'FORW', then ForwardPoints Must be present.", "names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
+[SpecificationRule("ForeignExchangeTradeProductRule", "If ForeignExchangeTradeProduct is present, then TradingCurrency SettlementCurrency TradingMode and PlaceOfConfirmation must be present.")]
 public partial class Trade1Validator : AbstractValidator<ITrade1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

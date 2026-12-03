@@ -9,6 +9,14 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Attributes of a pension.
 /// </remarks>
+[SpecificationRule("BlockTransferRetirementAgeProtectionRule", "If BlockTransfer is \"false\" or \"0\" (No), then RetirementAgeProtection is not allowed.")]
+[SpecificationRule("RetirementAgeRule", "If RetirementAgeProtection is \"false\" or \"0\" (No), then RetirementAge is not allowed.")]
+[SpecificationRule("BlockTransferTaxFreeCashProtectionRule", "If BlockTransfer is \"false\" or \"0\" (No), then TaxFreeCashProtection is not allowed.")]
+[SpecificationRule("TaxFreeCashAmountRule", "If TaxFreeCashProtection is \"false\" or \"0\" (No), then TaxFreeCashAmount is not allowed.")]
+[SpecificationRule("RingFencedDrawdownAssetsRule", "If DrawdownStatus/Code/NONE is present, then RingFencedDrawdownAssets is not allowed. If DrawdownStatus/Code/PART or FULL is present, then RingFencedDrawdownAssets must be present.")]
+[UncheckedSpecificationRule("TransferScopeTrancheIdentification1Rule", "If TransferScope/Code/SDDT is present, then DrawdownTrancheIdentification may be present.", "Only says that DrawdownTrancheIdentification 'may be present' if TransferScope is SDDT: it forbids nothing, so there is nothing to check.")]
+[SpecificationRule("TaxFreeCashAndValueRule", "If TaxFreeCashProtection is \"true\" or \"1\" (Yes), then TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme must be present.")]
+[SpecificationRule("TransferScopeTrancheIdentification2Rule", "If TransferScope/Code/SDDT is not present, then DrawdownTrancheIdentification is not allowed.")]
 public partial class Pension2Validator : AbstractValidator<IPension2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

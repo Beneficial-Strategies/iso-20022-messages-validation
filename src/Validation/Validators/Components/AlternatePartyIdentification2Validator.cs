@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Alternate identification for a party using an identification type, a country code and a text field.
 /// </remarks>
+[SpecificationRule("Coexistence35to30TextFieldRule", "During ISO 15022 – 20022 coexistence, AlternateIdentification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
 public partial class AlternatePartyIdentification2Validator : AbstractValidator<IAlternatePartyIdentification2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

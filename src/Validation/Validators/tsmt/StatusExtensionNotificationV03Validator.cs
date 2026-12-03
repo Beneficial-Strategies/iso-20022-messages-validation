@@ -33,7 +33,7 @@ public partial class StatusExtensionNotificationV03Validator : AbstractValidator
         RuleFor(x => x.TransactionIdentification).NotNull().WithMessage("StatusExtensionNotificationV03.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(simpleIdentificationInformationValidator!);
         RuleFor(x => x.EstablishedBaselineIdentification).SetValidator(documentIdentification3Validator!);
-        RuleFor(x => x.UserTransactionReference).Must(c => c is null || c.Count() <= 2).WithMessage("StatusExtensionNotificationV03.UserTransactionReference may have at most 2 items."); 
+        RuleFor(x => x.UserTransactionReference).MaximumItems(2).WithMessage("StatusExtensionNotificationV03.UserTransactionReference may have at most 2 items."); 
         RuleForEach(x => x.UserTransactionReference).SetValidator(documentIdentification5Validator!);
         RuleFor(x => x.ExtendedStatus).NotNull().WithMessage("StatusExtensionNotificationV03.ExtendedStatus is required (1..1)."); 
         RuleFor(x => x.ExtendedStatus).SetValidator(transactionStatus5Validator!);

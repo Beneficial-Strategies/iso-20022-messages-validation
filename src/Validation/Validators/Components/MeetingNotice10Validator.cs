@@ -33,12 +33,12 @@ public partial class MeetingNotice10Validator : AbstractValidator<IMeetingNotice
         RuleFor(x => x.AnnouncementDate).SetValidator(dateAndDateTime2ChoiceValidator!);
         RuleForEach(x => x.Participation).SetValidator(participationMethod3Validator!);
         RuleFor(x => x.Attendance).SetValidator(attendance2Validator!);
-        RuleFor(x => x.AdditionalProcedureDetails).Must(c => c is null || c.Count() <= 5).WithMessage("MeetingNotice10.AdditionalProcedureDetails may have at most 5 items."); 
+        RuleFor(x => x.AdditionalProcedureDetails).MaximumItems(5).WithMessage("MeetingNotice10.AdditionalProcedureDetails may have at most 5 items."); 
         RuleForEach(x => x.AdditionalProcedureDetails).SetValidator(additionalRights4Validator!);
         RuleFor(x => x.TotalNumberOfSecuritiesOutstanding).SetValidator(financialInstrumentQuantity18ChoiceValidator!);
         RuleFor(x => x.ProxyAppointmentNotificationAddress).SetValidator(postalAddress1Validator!);
         RuleFor(x => x.ProxyChoice_).SetValidator(proxy5ChoiceValidator!);
-        RuleFor(x => x.ContactPersonDetails).Must(c => c is null || c.Count() <= 12).WithMessage("MeetingNotice10.ContactPersonDetails may have at most 12 items."); 
+        RuleFor(x => x.ContactPersonDetails).MaximumItems(12).WithMessage("MeetingNotice10.ContactPersonDetails may have at most 12 items."); 
         RuleForEach(x => x.ContactPersonDetails).SetValidator(meetingContactPerson3Validator!);
         RuleFor(x => x.ResultPublicationDate).SetValidator(dateFormat3ChoiceValidator!);
         RuleFor(x => x.SecuritiesBlockingPeriodEndDate).SetValidator(dateFormat60ChoiceValidator!);

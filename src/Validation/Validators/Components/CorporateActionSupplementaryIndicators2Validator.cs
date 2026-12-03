@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a supplementary data element.
 /// </remarks>
+[UncheckedSpecificationRule("ConcurrentCallRule", "If ConcurrentCallIndicator is Yes, then Lottery FeatureType must be present.", "the text names 'Lottery FeatureType', an element that the type does not have (it holds only indicators): a defect of the specification's text, no meaning is guessed")]
 public partial class CorporateActionSupplementaryIndicators2Validator : AbstractValidator<ICorporateActionSupplementaryIndicators2>
 {
     /// <summary>Validates the type.</summary>

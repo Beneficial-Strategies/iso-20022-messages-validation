@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money due to a party as compensation for a service.
 /// </remarks>
+[SpecificationRule("TypeAmountRateRule", "If Type or ExtendedType is present, then either Amount or Rate must be present. If Amount or Rate is present, then either Type or Extended Type must be present.")]
+[SpecificationRule("CommercialAgreementRule", "If CommercialAgreementReference is present, then NewCommercialAgreementReferenceIndicator must be present too.")]
 public partial class Commission11Validator : AbstractValidator<ICommission11>
 {
     /// <summary>Validates the type.</summary>

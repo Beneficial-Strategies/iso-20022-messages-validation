@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a statement of investment fund transactions.
 /// </remarks>
+[SpecificationRule("TransactionOnAccountOrSubAccountDetailsRule", "If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either TransactionOnAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnAccount and SubAccountDetails are not allowed.")]
 public partial class StatementOfInvestmentFundTransactions2Validator : AbstractValidator<IStatementOfInvestmentFundTransactions2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

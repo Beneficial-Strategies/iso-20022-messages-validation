@@ -43,10 +43,10 @@ public partial class DirectDebitTransactionInformation23Validator : AbstractVali
         RuleFor(x => x.DebtorAccount).SetValidator(cashAccount38Validator!);
         RuleFor(x => x.UltimateDebtor).SetValidator(partyIdentification135Validator!);
         RuleFor(x => x.Purpose).SetValidator(purpose2ChoiceValidator!);
-        RuleFor(x => x.RegulatoryReporting).Must(c => c is null || c.Count() <= 10).WithMessage("DirectDebitTransactionInformation23.RegulatoryReporting may have at most 10 items."); 
+        RuleFor(x => x.RegulatoryReporting).MaximumItems(10).WithMessage("DirectDebitTransactionInformation23.RegulatoryReporting may have at most 10 items."); 
         RuleForEach(x => x.RegulatoryReporting).SetValidator(regulatoryReporting3Validator!);
         RuleFor(x => x.Tax).SetValidator(taxInformation8Validator!);
-        RuleFor(x => x.RelatedRemittanceInformation).Must(c => c is null || c.Count() <= 10).WithMessage("DirectDebitTransactionInformation23.RelatedRemittanceInformation may have at most 10 items."); 
+        RuleFor(x => x.RelatedRemittanceInformation).MaximumItems(10).WithMessage("DirectDebitTransactionInformation23.RelatedRemittanceInformation may have at most 10 items."); 
         RuleForEach(x => x.RelatedRemittanceInformation).SetValidator(remittanceLocation7Validator!);
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation16Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies a payment instruction by a simple set of characteristics which provides an unambiguous identification of the instruction.
 /// </remarks>
+[SpecificationRule("TransactionIdentificationPresenceRule", "TransactionIdentification or UETR must be present. Both may be present")]
 public partial class ShortPaymentIdentification3Validator : AbstractValidator<IShortPaymentIdentification3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

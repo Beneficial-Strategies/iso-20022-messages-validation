@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.reda;
 /// The RequestToPayCreditorEnrolmentCancellationRequest message is sent by the creditor RTP (Request To Pay) provider to an RTP directory provider and optionally by the creditor to a creditor RTP provider to request for the cancellation of the creditor registration in the RTP directory.
 /// The message may also be forwarded to any authorised third party, as defined in the local scheme
 /// </remarks>
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class RequestToPayCreditorEnrolmentCancellationRequestV02Validator : AbstractValidator<IRequestToPayCreditorEnrolmentCancellationRequestV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to provide information on the original group, to which the message refers.
 /// </remarks>
+[SpecificationRule("CancellationStatusReasonInformationRule", "If GroupCancellationStatus is present and is different from RJCR or PNCR, then CancellationStatusReasonInformation/AdditionalInformation is not allowed.")]
 public partial class OriginalGroupInformation24Validator : AbstractValidator<IOriginalGroupInformation24>
 {
     /// <summary>Validates with the given validators of its members.</summary>

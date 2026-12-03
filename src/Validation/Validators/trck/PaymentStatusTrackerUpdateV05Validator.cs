@@ -11,6 +11,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.trck;
 /// Usage:
 /// Multiple business transaction statuses may be reported in a single message, and each status may include all relevant information of a single transaction or multiple transactions of the tracked payment(s) exchanged.
 /// </remarks>
+[SpecificationRule("TrackerInformingPartyRule", "GroupHeader/TrackerInformingParty or TrackerStatusAndTransaction/TrackerInformingParty must be present.")]
+[SpecificationRule("TrackerInformedPartyRule", "GroupHeader/TrackerInformedParty must be absent or TrackerStatusAndTransaction/Transaction/TrackerInformedParty must be absent.")]
+[SpecificationRule("TrackerInformingParty2Rule", "If GroupHeader/TrackerInformingParty is present, then TrackerStatusAndTransaction/TrackerInformingParty is not allowed.")]
 public partial class PaymentStatusTrackerUpdateV05Validator : AbstractValidator<IPaymentStatusTrackerUpdateV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>

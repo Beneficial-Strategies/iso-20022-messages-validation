@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provide information on the status reason of the record.
 /// </remarks>
+[SpecificationRule("StatusReasonRule", "If Reason/Code is equal to NARR (Narrative), then AdditionalInformation must be present.")]
 public partial class ValidationStatusReason3Validator : AbstractValidator<IValidationStatusReason3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

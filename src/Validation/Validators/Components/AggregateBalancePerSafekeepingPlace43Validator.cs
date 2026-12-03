@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Net position of a segregated holding, in a single security, within the overall position held in a securities account at a specified place of safekeeping.
 /// </remarks>
+[SpecificationRule("HoldingAdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.")]
 public partial class AggregateBalancePerSafekeepingPlace43Validator : AbstractValidator<IAggregateBalancePerSafekeepingPlace43>
 {
     /// <summary>Validates with the given validators of its members.</summary>

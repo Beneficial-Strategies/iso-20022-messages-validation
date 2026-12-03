@@ -17,7 +17,7 @@ public partial class Option14Validator : AbstractValidator<IOption14>
     )
     {
         RuleFor(x => x.ExpirationStyle).NotEmpty().WithMessage("Option14.ExpirationStyle must have at least 1 item(s) (1..4)."); 
-        RuleFor(x => x.ExpirationStyle).Must(c => c is null || c.Count() <= 4).WithMessage("Option14.ExpirationStyle may have at most 4 items."); 
+        RuleFor(x => x.ExpirationStyle).MaximumItems(4).WithMessage("Option14.ExpirationStyle may have at most 4 items."); 
         RuleFor(x => x.EventType).SetValidator(optionEvent2Validator!);
         AddHandWrittenRules();
     }

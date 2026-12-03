@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Communication channel information.
 /// </remarks>
+[SpecificationRule("DeliverToPartyTypeSPECAddressRule", "If DeliverToPartyType is SpecifiedAddress (SPEC), then DeliverToAddress must be present.")]
 public partial class CommunicationChannel1Validator : AbstractValidator<ICommunicationChannel1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

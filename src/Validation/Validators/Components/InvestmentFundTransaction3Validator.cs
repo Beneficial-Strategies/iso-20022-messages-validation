@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Creation/cancellation of investment units on the books of the fund or its designated agent, as a result of executing an investment fund order.
 /// </remarks>
+[SpecificationRule("TransactionTypeLegIdentificationRule", "If TransactionType is SWII or SWIO, then LegIdentification is optional. If TransactionType is neither SWII nor SWIO, then LegIdentification is not allowed.")]
+[SpecificationRule("TransactionTypeLegExecutionIdentificationRule", "If TransactionType is SWII or SWIO, then LegExecutionIdentification is optional. If TransactionType is neither SWII nor SWIO, then LegExecutionIdentification is not allowed.")]
 public partial class InvestmentFundTransaction3Validator : AbstractValidator<IInvestmentFundTransaction3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

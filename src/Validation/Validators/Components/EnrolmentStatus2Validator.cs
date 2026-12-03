@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the status of a creditor enrolment.
 /// </remarks>
+[SpecificationRule("OriginalEnrolmentPresenceRule", "When Status/Code is \"Accepted\" then OriginalEnrolmentReference must be present.")]
 public partial class EnrolmentStatus2Validator : AbstractValidator<IEnrolmentStatus2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

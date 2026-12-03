@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the securities trade.
 /// </remarks>
+[UncheckedSpecificationRule("PlaceOfTradeRule", "If PlaceOfTrade is used and an ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used.", "Depends on the register of ISO 10383 market identifier codes (whether a MIC exists for the market), which is not in the data: not checkable.")]
+[UncheckedSpecificationRule("TradeDateTimeUTCRule", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, for example, of the stock exchange, or of the selling broker for OTC.", "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it")]
+[UncheckedSpecificationRule("LateDeliveryDateRule", "If LateDeliveryDate is used, then the transaction must be a pool trade that results from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late.", "Depends on the nature of the transaction (a pool trade resulting from an original TBA) and on the meaning of the date: not checkable on the message.")]
 public partial class SecuritiesTradeDetails94Validator : AbstractValidator<ISecuritiesTradeDetails94>
 {
     /// <summary>Validates with the given validators of its members.</summary>

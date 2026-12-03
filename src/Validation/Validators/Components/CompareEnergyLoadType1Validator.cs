@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a energy load type.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareEnergyLoadType1Validator : AbstractValidator<ICompareEnergyLoadType1>
 {
     /// <summary>Validates the type.</summary>

@@ -9,6 +9,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies rates related to a corporate action option.
 /// </remarks>
+[SpecificationRule("GrossDividendRate2Rule", "If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8).")]
+[SpecificationRule("GrossDividendRate3Rule", "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, only one of those elements may be present. (MT 564 NVR C7).")]
+[SpecificationRule("NetDividendRate1Rule", "NetDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 564 NVR C8).")]
+[SpecificationRule("NetDividendRate2Rule", "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7).")]
+[SpecificationRule("SecondLevelTax1Rule", "If at least one occurrence of SecondLevelTax is present, then at least one occurrence of WithholdingTaxRate must be present.")]
 public partial class CorporateActionRate76Validator : AbstractValidator<ICorporateActionRate76>
 {
     /// <summary>Validates with the given validators of its members.</summary>

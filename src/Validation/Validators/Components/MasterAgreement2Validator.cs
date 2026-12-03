@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to a master agreement.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of the 2 elements must be present.")]
 public partial class MasterAgreement2Validator : AbstractValidator<IMasterAgreement2>
 {
     /// <summary>Validates the type.</summary>

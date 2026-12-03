@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reason for a rejected status.
 /// </remarks>
+[SpecificationRule("OtherCodeRule", "If Structured is OTHR, then AdditionalInformation is mandatory.")]
 public partial class RejectedStatusReason4Validator : AbstractValidator<IRejectedStatusReason4>
 {
     /// <summary>Validates the type.</summary>

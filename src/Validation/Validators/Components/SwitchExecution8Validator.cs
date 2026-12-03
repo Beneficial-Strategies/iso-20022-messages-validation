@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Execution of a switch order.
 /// </remarks>
+[SpecificationRule("InvestmentAccountDetailsRule", "Either InvestmentAccountDetails or all occurrences of SubscriptionLegDetails/InvestmentAccountDetails and RedemptionLegDetails/InvestmentAccountDetails must be present, but not both.")]
+[UncheckedSpecificationRule("OrderOriginatorEligibility3Rule", "Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present.", "the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed")]
 public partial class SwitchExecution8Validator : AbstractValidator<ISwitchExecution8>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -32,7 +34,7 @@ public partial class SwitchExecution8Validator : AbstractValidator<ISwitchExecut
         RuleFor(x => x.DealReference).NotDefaultValue().WithMessage("SwitchExecution8.DealReference is required (1..1)."); 
         RuleFor(x => x.OrderReference).NotDefaultValue().WithMessage("SwitchExecution8.OrderReference is required (1..1)."); 
         RuleFor(x => x.InvestmentAccountDetails).SetValidator(investmentAccount81Validator!);
-        RuleFor(x => x.RelatedPartyDetails).Must(c => c is null || c.Count() <= 10).WithMessage("SwitchExecution8.RelatedPartyDetails may have at most 10 items."); 
+        RuleFor(x => x.RelatedPartyDetails).MaximumItems(10).WithMessage("SwitchExecution8.RelatedPartyDetails may have at most 10 items."); 
         RuleForEach(x => x.RelatedPartyDetails).SetValidator(intermediary49Validator!);
         RuleFor(x => x.CancellationRight).SetValidator(cancellationRight1ChoiceValidator!);
         When(x => x.SettlementAmount is not null, () => RuleFor(x => (string)x.SettlementAmount!.Currency).NotEmpty().WithMessage("SwitchExecution8.SettlementAmount.Currency is required.")); 

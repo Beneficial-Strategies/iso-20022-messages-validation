@@ -36,6 +36,10 @@ jobs:
           ISO20022_MESSAGES_REPO: ${{ github.workspace }}/_models/iso-20022-messages
           ISO20022_PRIMITIVES_REPO: ${{ github.workspace }}/_models/iso-20022-primitives
 
+      # The pages of docs/MessageCoverage.md are written from the validators: a validator that changed and a page that did not fails here.
+      - name: The coverage pages are what the validators give
+        run: python3 tools/generate_message_coverage.py --messages "$GITHUB_WORKSPACE/_models/iso-20022-messages" --primitives "$GITHUB_WORKSPACE/_models/iso-20022-primitives" --check
+
       - name: Test the validator generator (prototype)
         run: python3 -m unittest -q test_generator
         working-directory: src/Validation/tools/generator

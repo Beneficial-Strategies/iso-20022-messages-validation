@@ -23,6 +23,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - re-send to a third party a copy of a message for information
 /// using the relevant elements in the Business Application Header.
 /// </remarks>
+[SpecificationRule("SettlementAmountRule", "If the Transaction is against payment, then OpeningSettlementAmount must be present.")]
+[SpecificationRule("SellerSSI2Rule", "If standing settlement instruction applies and the transaction is a securities borrowing, then Seller must be present.")]
+[SpecificationRule("BuyerSSI2Rule", "If standing settlement instruction applies and the transaction is a securities lending, then Buyer must be present.")]
+[SpecificationRule("DeliveringDepositoryAndParty1Part1Rule", "If the transaction is a reverse repo and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present.")]
+[SpecificationRule("ReceivingDepositoryAndParty1Part1Rule", "If the transaction is a repo and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present.")]
+[SpecificationRule("DeliveringDepositoryAndParty1Part2Rule", "If the transaction is a securities borrowing and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present.")]
+[SpecificationRule("ReceivingDepositoryAndParty1Part2Rule", "If the transaction is a securities lending and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present.")]
+[SpecificationRule("SellerSSI1Rule", "If standing settlement instruction applies and the transaction is a reverse repo, then Seller must be present.")]
+[SpecificationRule("BuyerSSI1Rule", "If standing settlement instruction applies and the transaction is a repo, then Buyer must be present.")]
 public partial class SecuritiesFinancingInstruction002V07Validator : AbstractValidator<ISecuritiesFinancingInstruction002V07>
 {
     /// <summary>Validates with the given validators of its members.</summary>

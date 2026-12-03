@@ -22,6 +22,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// In the case of a failed settlement, the message contains details of the movement, such as account details, securities or cash information and the reason of the failure.
 /// This message should not be used to provide the confirmation of the settlement; the Agent Corporate Action Movement Confirmation message should be used instead.
 /// </remarks>
+[SpecificationRule("MovementStatusDetailsRule", "If AgentCAElectionStatusAdviceIdentification, AgentCAGlobalDistributionStatusAdviceIdentification or AgentCAMovementInstructionIdentification is present, then MovementStatusDetails must be present.")]
+[SpecificationRule("MovementCancellationStatusDetailsRule", "If AgentCAMovementCancellationRequestIdentification is present then MovementCancellationStatusDetails must be present.")]
 public partial class AgentCAMovementStatusAdviceV01Validator : AbstractValidator<IAgentCAMovementStatusAdviceV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about the references of an account management instruction message.
 /// </remarks>
+[SpecificationRule("LinkedReferenceOrAccountApplicationIdentificationRule", "Either LinkedReference or AccountApplicationIdentification must be present.")]
 public partial class AccountManagementMessageReference5Validator : AbstractValidator<IAccountManagementMessageReference5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

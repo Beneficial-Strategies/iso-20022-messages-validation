@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Investment fund transactions that result in cash movements out of a fund, eg, redemption, switch-out.
 /// </remarks>
+[SpecificationRule("OtherCodeRule", "If Structured is OTHR, then AdditionalInformation is mandatory.")]
 public partial class InvestmentFundTransactionOutType1Validator : AbstractValidator<IInvestmentFundTransactionOutType1>
 {
     /// <summary>Validates the type.</summary>

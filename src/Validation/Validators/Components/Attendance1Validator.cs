@@ -17,7 +17,7 @@ public partial class Attendance1Validator : AbstractValidator<IAttendance1>
         IValidator<IDateFormat58Choice> dateFormat58ChoiceValidator
     )
     {
-        RuleFor(x => x.AdmissionConditions).Must(c => c is null || c.Count() <= 7).WithMessage("Attendance1.AdmissionConditions may have at most 7 items."); 
+        RuleFor(x => x.AdmissionConditions).MaximumItems(7).WithMessage("Attendance1.AdmissionConditions may have at most 7 items."); 
         RuleForEach(x => x.AdmissionConditions).SetValidator(attendanceAdmissionConditions1Validator!);
         RuleFor(x => x.ConfirmationDeadline).SetValidator(dateFormat58ChoiceValidator!);
         RuleFor(x => x.ConfirmationMarketDeadline).SetValidator(dateFormat58ChoiceValidator!);

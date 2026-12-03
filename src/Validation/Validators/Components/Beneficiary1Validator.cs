@@ -18,7 +18,7 @@ public partial class Beneficiary1Validator : AbstractValidator<IBeneficiary1>
     {
         RuleFor(x => x.NewAddressOrNewBeneficiary).NotNull().WithMessage("Beneficiary1.NewAddressOrNewBeneficiary is required (1..1)."); 
         RuleFor(x => x.NewAddressOrNewBeneficiary).SetValidator(addressOrParty1ChoiceValidator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("Beneficiary1.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("Beneficiary1.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the details of the transaction.
 /// </remarks>
+[SpecificationRule("TransactionIdentificationPresenceRule", "If AccountOwnerTransactionIdentification is NONREF then AccountServicerTransactionIdentification or MarketInfrastructureTransactionIdentification must be present.")]
 public partial class TransactionDetails41Validator : AbstractValidator<ITransactionDetails41>
 {
     /// <summary>Validates with the given validators of its members.</summary>

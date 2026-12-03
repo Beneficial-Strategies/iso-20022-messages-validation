@@ -18,7 +18,7 @@ public partial class ReorganisationInstructionSD14Validator : AbstractValidator<
     )
     {
         RuleFor(x => x.SecuritiesQuantityDetails).SetValidator(securitiesQuantitySD6Validator!);
-        RuleFor(x => x.RejectionReason).Must(c => c is null || c.Count() <= 6).WithMessage("ReorganisationInstructionSD14.RejectionReason may have at most 6 items."); 
+        RuleFor(x => x.RejectionReason).MaximumItems(6).WithMessage("ReorganisationInstructionSD14.RejectionReason may have at most 6 items."); 
         RuleFor(x => x.ContactPerson).SetValidator(contactIdentification5Validator!);
 
         // ContactPersonGuideline: a guideline of the specification, not a rule to check:

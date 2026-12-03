@@ -13,6 +13,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.colr;
 /// Usage:
 /// This message provides the status of the Triparty collateral transaction or instruction.
 /// </remarks>
+[SpecificationRule("MatchingStatusPresenceRule", "If matching status is absent then instruction processing status or cancellation processing status must be present.")]
+[SpecificationRule("InstructionProcessingStatusPresenceRule", "If instruction process allocation status is absent then matching status or cancellation processing status must be present.")]
+[SpecificationRule("CancellationProcessingStatusPresenceRule", "If cancellation processing status is absent then instruction processing status or matching status must be present.")]
 public partial class TripartyCollateralTransactionInstructionProcessingStatusAdviceV01Validator : AbstractValidator<ITripartyCollateralTransactionInstructionProcessingStatusAdviceV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

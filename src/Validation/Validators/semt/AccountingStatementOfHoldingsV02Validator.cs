@@ -19,6 +19,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// This message can be used to report where the financial instruments are safe-kept, physically or notionally. If a security is held in more than one safekeeping place, this can also be indicated.
 /// The AccountingStatementOfHoldings message should not be used for trading purposes.
 /// </remarks>
+[SpecificationRule("BalanceForAccountOrSubAccountDetailsRule", "If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either BalanceForAccount or SubAccountDetails is mandatory. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then BalanceForAccount and SubAccountDetails may be present.")]
 public partial class AccountingStatementOfHoldingsV02Validator : AbstractValidator<IAccountingStatementOfHoldingsV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>

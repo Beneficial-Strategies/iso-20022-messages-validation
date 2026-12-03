@@ -19,6 +19,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.reda;
 /// The request is sent when the instructing party needs to see data of a security data within the executing/servicing party system.
 /// Initiator: instructing party.
 /// </remarks>
+[UncheckedSpecificationRule("FullSetRules", "If SmallSetReturnCriteria is not present then the full set of security reference data is expected.", "states what the responder is expected to return when the criteria are absent (the full set of reference data), not a condition on the message's own elements")]
 public partial class SecurityQueryV01Validator : AbstractValidator<ISecurityQueryV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

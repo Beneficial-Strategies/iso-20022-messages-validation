@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Balance details for a cash account.
 /// </remarks>
+[SpecificationRule("CounterpartyIdentification1Rule", "If at least one occurrence of CounterpartyType is present and is equal to Multilateral (MULT), then no occurrence of CounterpartyIdentification is allowed. If CounterpartyType is not present, then any occurrence of CounterpartyIdentification is optional.")]
+[SpecificationRule("CounterpartyIdentification2Rule", "If at least one occurrence of CounterpartyType is present and is equal to Bilateral (BILA), then at least one occurrence of CounterpartyIdentification must be present. If CounterpartyType is not present, then any occurrence of CounterpartyIdentification is optional.")]
 public partial class CashBalance14Validator : AbstractValidator<ICashBalance14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

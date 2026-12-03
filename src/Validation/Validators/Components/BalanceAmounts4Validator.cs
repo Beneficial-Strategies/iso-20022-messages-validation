@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amounts linked to a securities balance, for example, holding value.
 /// </remarks>
+[UncheckedSpecificationRule("EligibleCollateralValueRule", "EligibleCollateralValue is only to be used in (I)CSD-participant communication or if bilaterally agreed between the sender and receiver.", "Guideline on who may use the element ((I)CSD-participant communication or bilaterally agreed): the kind of communication is not in the message data")]
 public partial class BalanceAmounts4Validator : AbstractValidator<IBalanceAmounts4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

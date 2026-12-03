@@ -17,7 +17,7 @@ public partial class Unit9Validator : AbstractValidator<IUnit9>
     )
     {
         RuleFor(x => x.TotalUnitsNumber).NotDefaultValue().WithMessage("Unit9.TotalUnitsNumber is required (1..1)."); 
-        RuleFor(x => x.UnitDetails).Must(c => c is null || c.Count() <= 2).WithMessage("Unit9.UnitDetails may have at most 2 items."); 
+        RuleFor(x => x.UnitDetails).MaximumItems(2).WithMessage("Unit9.UnitDetails may have at most 2 items."); 
         RuleForEach(x => x.UnitDetails).SetValidator(unit10Validator!);
         AddHandWrittenRules();
     }

@@ -33,7 +33,7 @@ public partial class PaymentComplementaryInformationValidator : AbstractValidato
         RuleFor(x => x.IntermediarySettlementAgent).SetValidator(branchAndFinancialInstitutionIdentificationValidator!);
         RuleFor(x => x.Creditor).SetValidator(partyIdentification1Validator!);
         RuleFor(x => x.CreditorAccount).SetValidator(cashAccount3Validator!);
-        RuleFor(x => x.SenderToReceiverInformation).Must(c => c is null || c.Count() <= 6).WithMessage("PaymentComplementaryInformation.SenderToReceiverInformation may have at most 6 items."); 
+        RuleFor(x => x.SenderToReceiverInformation).MaximumItems(6).WithMessage("PaymentComplementaryInformation.SenderToReceiverInformation may have at most 6 items."); 
         AddHandWrittenRules();
     }
 

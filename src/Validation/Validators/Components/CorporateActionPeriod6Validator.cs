@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies periods of a corporate action.
 /// </remarks>
+[UncheckedSpecificationRule("InterestPeriodRule", "InterestPeriod must be used only if it is different from a normal accrued interest period.", "usage guidance: InterestPeriod is to be used only if it differs from a normal accrued interest period; what a normal period is is not in the message data")]
 public partial class CorporateActionPeriod6Validator : AbstractValidator<ICorporateActionPeriod6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

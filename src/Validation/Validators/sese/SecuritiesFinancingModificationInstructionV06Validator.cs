@@ -27,6 +27,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - re-send to a third party a copy of a message for information
 /// using the relevant elements in the Business Application Header.
 /// </remarks>
+[SpecificationRule("SettlementAmountRule", "If the Transaction is against payment, then OpeningSettlementAmount must be present.")]
 public partial class SecuritiesFinancingModificationInstructionV06Validator : AbstractValidator<ISecuritiesFinancingModificationInstructionV06>
 {
     /// <summary>Validates with the given validators of its members.</summary>

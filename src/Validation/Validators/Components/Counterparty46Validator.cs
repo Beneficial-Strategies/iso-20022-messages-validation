@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to counterparty identification.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class Counterparty46Validator : AbstractValidator<ICounterparty46>
 {
     /// <summary>Validates with the given validators of its members.</summary>

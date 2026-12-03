@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about the modification of an account.
 /// </remarks>
+[SpecificationRule("InstructionDetailsElementRule", "One of the elements (ModificationReason, AccountApplicationIdentification, ClientReference, CounterpartyReference, ExistingAccountIdentification) must be present.")]
 public partial class InvestmentAccountModification3Validator : AbstractValidator<IInvestmentAccountModification3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

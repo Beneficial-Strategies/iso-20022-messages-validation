@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the removal type, the reason, the exclusion period, the extension date and the termination date.
 /// </remarks>
+[SpecificationRule("ExclusionPeriodPresence", "Exclusion Period must be present if Removal Type is REMO or EXTN. If the Removal Type is TERM then Exclusion Period is optional.")]
 public partial class RemovalTypeAndReason1Validator : AbstractValidator<IRemovalTypeAndReason1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

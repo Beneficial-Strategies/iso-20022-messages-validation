@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies a payment instruction by a set of characteristics (as per EBA system requirements) which provides an unambiguous identification of the instruction.
 /// </remarks>
+[SpecificationRule("TransactionIdentificationPresenceRule", "TransactionIdentification or UETR must be present. Both may be present")]
 public partial class LongPaymentIdentification2Validator : AbstractValidator<ILongPaymentIdentification2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

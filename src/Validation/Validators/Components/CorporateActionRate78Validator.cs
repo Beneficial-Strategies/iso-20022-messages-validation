@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies rates of a corporate action.
 /// </remarks>
+[UncheckedSpecificationRule("DeclaredRateRule", "The DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one.", "usage guidance: whether the dividend or interest is actually paid in a currency other than the declared one is not in the message data")]
 public partial class CorporateActionRate78Validator : AbstractValidator<ICorporateActionRate78>
 {
     /// <summary>Validates with the given validators of its members.</summary>

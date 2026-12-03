@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Describes the amount, direction and parties involved in a payment obligation between two participants (and their netting group or trading party) of a netting service.
 /// </remarks>
+[UncheckedSpecificationRule("CounterpartySettlementInstructionRule", "The CounterpartySettlementInstructions must not be present when the obligation direction value is DBIT.", "the text names DBIT, which is not a value of ObligationDirection (PAYM, RECE, NONE): a mistake in the specification's text, and which value is meant (PAYM is the likely one) has to be ruled on")]
+[UncheckedSpecificationRule("CounterpartyIdentificationRule", "NetServiceCounterpartyIdentification must be present at this level in all obligations if one or more counterparties are involved in the calculation of the net report, i.e.NetServiceCounterpartyIdentification is not used in NetReport level.", "checkable, but the condition is on NetServiceCounterpartyIdentification of the NetReport, the parent of NetObligation4, which this type cannot see: the rule is of the message that contains it")]
 public partial class NetObligation1Validator : AbstractValidator<INetObligation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

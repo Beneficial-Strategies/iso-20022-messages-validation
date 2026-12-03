@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Chain of parties involved in the settlement of a transaction, including receipts and deliveries, book transfers, treasury deals, or other activities, resulting in the movement of a security or amount of money from one account to another.
 /// </remarks>
+[SpecificationRule("ReceiversCustodianDetailsRule", "If ReceiversIntermediaryDetails is present, then ReceiversCustodianDetails must also be present.")]
+[UncheckedSpecificationRule("SettlementPlaceRule", "PlaceOfSettlementDetails/AccountIdentification is not allowed.", "The text names PlaceOfSettlementDetails/AccountIdentification, which the type does not have (PlaceOfSettlementDetails is a party identification without AccountIdentification): a defect of the specification; no reading is guessed.")]
 public partial class ReceivingPartiesAndAccount4Validator : AbstractValidator<IReceivingPartiesAndAccount4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

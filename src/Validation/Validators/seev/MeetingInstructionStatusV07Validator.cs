@@ -18,6 +18,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// Fourth, it is used to confirm that the related vote instruction has been confirmed as cast by the issuer or its agent.
 /// This message definition is intended for use with the Business Application Header (BAH).
 /// </remarks>
+[SpecificationRule("Status1Rule", "If InstructionType/InstructionIdentification is present, then InstructionTypeStatus/InstructionStatus must be present.")]
+[SpecificationRule("Status2Rule", "If InstructionType/InstructionCancellationIdentification is present, then InstructionTypeStatus/CancellationStatus must be present.")]
 public partial class MeetingInstructionStatusV07Validator : AbstractValidator<IMeetingInstructionStatusV07>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -43,7 +45,7 @@ public partial class MeetingInstructionStatusV07Validator : AbstractValidator<IM
         RuleFor(x => x.ConfirmingParty).SetValidator(partyIdentification226ChoiceValidator!);
         RuleFor(x => x.VoteCastingParty).NotNull().WithMessage("MeetingInstructionStatusV07.VoteCastingParty is required (1..1)."); 
         RuleFor(x => x.VoteCastingParty).SetValidator(partyIdentification226ChoiceValidator!);
-        RuleFor(x => x.RightsHolder).Must(c => c is null || c.Count() <= 250).WithMessage("MeetingInstructionStatusV07.RightsHolder may have at most 250 items."); 
+        RuleFor(x => x.RightsHolder).MaximumItems(250).WithMessage("MeetingInstructionStatusV07.RightsHolder may have at most 250 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification233ChoiceValidator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 

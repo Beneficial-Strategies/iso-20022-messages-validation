@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the cash option.
 /// </remarks>
+[UncheckedSpecificationRule("ExemptionTypeUsageRule", "The lists of exemption type codes to be used in ExemptionType are provided in the document \"ETYP-ITYP Exemption & Income Type Codes\" available on the SMPG website at www.smpg.info.", "the allowed exemption type codes are in a document of the SMPG (ETYP-ITYP Exemption & Income Type Codes), a register that is not in the data of the message")]
+[UncheckedSpecificationRule("IncomeTypeUsageRule", "The lists of income type codes to be used in IncomeType are provided in the document \"ETYP-ITYP Exemption & Income Type Codes\" available on the SMPG website at www.smpg.info.", "the lists of income type codes are in an external document of the SMPG (ETYP-ITYP Exemption & Income Type Codes), which is not in the data")]
+[SpecificationRule("IncomeType2Rule", "If at least one occurrence of OtherIncomeType is present, then IncomeType must be present.")]
 public partial class CashOption115Validator : AbstractValidator<ICashOption115>
 {
     /// <summary>Validates with the given validators of its members.</summary>

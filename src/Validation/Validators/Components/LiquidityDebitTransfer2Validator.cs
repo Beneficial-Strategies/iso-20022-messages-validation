@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details specific to the liquidity debit transfer, used to transfer an amount of money from the debtor to the creditor, where both are financial institutions.
 /// </remarks>
+[SpecificationRule("DebtorAccountRule", "At least DebitAccount or DebitAccountOwner must be present, or both.")]
 public partial class LiquidityDebitTransfer2Validator : AbstractValidator<ILiquidityDebitTransfer2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
