@@ -50,7 +50,7 @@ def qualified(name):
 def load_validators():
     """interface -> dict(file, rules, gaps, structural, children)"""
     out = {}
-    for dirpath, _, files in os.walk(VAL):
+    for dirpath, _, files in message_rules.sorted_walk(VAL):
         for name in files:
             if not name.endswith("Validator.cs") and not name.endswith("Validator_.cs"):
                 continue
@@ -87,7 +87,7 @@ def load_messages(messages_dir):
     """(interface name, identifier, name) for each message of the model; two areas may have an interface of the same name"""
     out = []
     base = os.path.join(messages_dir, "src", "Messages", "MessageDefinitions")
-    for dirpath, _, files in os.walk(base):
+    for dirpath, _, files in message_rules.sorted_walk(base):
         for name in files:
             if not (name.startswith("I") and name.endswith(".cs")):
                 continue
