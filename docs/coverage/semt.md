@@ -103,67 +103,67 @@ a message with a link has them written out.
 | ✅ | `semt.016.002.07` | Intra Position Movement Posting Report002 | 413 | 12 | 24 |
 | ✅ | `semt.016.002.08` | Intra Position Movement Posting Report002 | 413 | 12 | 24 |
 | ✅ | `semt.016.002.09` **latest** | Intra Position Movement Posting Report002 | 440 | 15 | 24 |
-| ✅ | `semt.017.001.01` | Securities Transaction Posting Report | 1,665 | 59 | 109 |
-| ✅ | `semt.017.001.02` | Securities Transaction Posting Report | 1,618 | 67 | 113 |
-| ✅ | `semt.017.001.03` | Securities Transaction Posting Report | 1,618 | 67 | 113 |
-| ✅ | `semt.017.001.04` | Securities Transaction Posting Report | 1,622 | 67 | 113 |
-| ✅ | `semt.017.001.05` | Securities Transaction Posting Report | 1,624 | 69 | 111 |
-| ✅ | `semt.017.001.06` | Securities Transaction Posting Report | 1,629 | 38 | 80 |
-| ✅ | `semt.017.001.07` | Securities Transaction Posting Report | 1,633 | 38 | 80 |
-| ✅ | `semt.017.001.08` | Securities Transaction Posting Report | 1,633 | 38 | 80 |
-| ✅ | `semt.017.001.09` | Securities Transaction Posting Report | 1,765 | 38 | 81 |
-| ✅ | `semt.017.001.10` | Securities Transaction Posting Report | 1,765 | 38 | 81 |
-| ✅ | `semt.017.001.11` | Securities Transaction Posting Report | 1,765 | 38 | 81 |
-| ✅ | `semt.017.001.12` | Securities Transaction Posting Report | 2,009 | 83 | 82 |
-| ✅ | `semt.017.001.13` | Securities Transaction Posting Report | 2,047 | 83 | 84 |
-| ✅ | `semt.017.001.14` **latest** | Securities Transaction Posting Report | 2,099 | 91 | 86 |
-| ✅ | `semt.017.002.06` | Securities Transaction Posting Report002 | 1,525 | 38 | 80 |
-| ✅ | `semt.017.002.07` | Securities Transaction Posting Report002 | 1,529 | 38 | 80 |
-| ✅ | `semt.017.002.08` | Securities Transaction Posting Report002 | 1,529 | 38 | 80 |
-| ✅ | `semt.017.002.09` | Securities Transaction Posting Report002 | 1,656 | 38 | 81 |
-| ✅ | `semt.017.002.10` | Securities Transaction Posting Report002 | 1,656 | 38 | 81 |
-| ✅ | `semt.017.002.11` | Securities Transaction Posting Report002 | 1,656 | 38 | 81 |
-| ✅ | `semt.017.002.12` **latest** | Securities Transaction Posting Report002 | 1,947 | 83 | 82 |
-| ✅ | `semt.018.001.01` | Securities Transaction Pending Report | 1,746 | 68 | 148 |
-| ✅ | `semt.018.001.02` | Securities Transaction Pending Report | 1,718 | 76 | 154 |
-| ✅ | `semt.018.001.03` | Securities Transaction Pending Report | 1,758 | 76 | 156 |
-| ✅ | `semt.018.001.04` | Securities Transaction Pending Report | 1,762 | 76 | 156 |
-| ✅ | `semt.018.001.05` | Securities Transaction Pending Report | 1,764 | 78 | 154 |
-| ✅ | `semt.018.001.06` | Securities Transaction Pending Report | 1,764 | 78 | 154 |
-| ✅ | `semt.018.001.07` | Securities Transaction Pending Report | 1,763 | 45 | 103 |
-| ✅ | `semt.018.001.08` | Securities Transaction Pending Report | 1,767 | 45 | 103 |
-| ✅ | `semt.018.001.09` | Securities Transaction Pending Report | 1,767 | 45 | 103 |
-| ✅ | `semt.018.001.10` | Securities Transaction Pending Report | 1,767 | 45 | 103 |
-| ✅ | `semt.018.001.11` | Securities Transaction Pending Report | 1,767 | 45 | 103 |
-| ✅ | `semt.018.001.12` | Securities Transaction Pending Report | 1,767 | 45 | 103 |
-| ✅ | `semt.018.001.13` | Securities Transaction Pending Report | 2,013 | 88 | 103 |
-| ✅ | `semt.018.001.14` | Securities Transaction Pending Report | 2,039 | 88 | 103 |
-| ✅ | `semt.018.001.15` **latest** | Securities Transaction Pending Report | 2,109 | 100 | 105 |
-| ✅ | `semt.018.002.07` | Securities Transaction Pending Report002 | 1,689 | 45 | 103 |
-| ✅ | `semt.018.002.08` | Securities Transaction Pending Report002 | 1,693 | 45 | 103 |
-| ✅ | `semt.018.002.09` | Securities Transaction Pending Report002 | 1,693 | 45 | 103 |
-| ✅ | `semt.018.002.10` | Securities Transaction Pending Report002 | 1,693 | 45 | 103 |
-| ✅ | `semt.018.002.11` | Securities Transaction Pending Report002 | 1,693 | 45 | 103 |
-| ✅ | `semt.018.002.12` | Securities Transaction Pending Report002 | 1,693 | 45 | 103 |
-| ✅ | `semt.018.002.13` **latest** | Securities Transaction Pending Report002 | 1,983 | 88 | 103 |
-| ✅ | `semt.019.001.01` | Securities Settlement Transaction Allegement Report | 2,156 | 120 | 92 |
-| ✅ | `semt.019.001.02` | Securities Settlement Transaction Allegement Report | 1,492 | 86 | 82 |
-| ✅ | `semt.019.001.03` | Securities Settlement Transaction Allegement Report | 1,462 | 86 | 78 |
-| ✅ | `semt.019.001.04` | Securities Settlement Transaction Allegement Report | 1,463 | 87 | 77 |
-| ✅ | `semt.019.001.05` | Securities Settlement Transaction Allegement Report | 1,430 | 27 | 63 |
-| ✅ | `semt.019.001.06` | Securities Settlement Transaction Allegement Report | 1,430 | 27 | 63 |
-| ✅ | `semt.019.001.07` | Securities Settlement Transaction Allegement Report | 1,430 | 27 | 63 |
-| ✅ | `semt.019.001.08` | Securities Settlement Transaction Allegement Report | 1,430 | 27 | 63 |
-| ✅ | `semt.019.001.09` | Securities Settlement Transaction Allegement Report | 1,430 | 27 | 63 |
-| ✅ | `semt.019.001.10` | Securities Settlement Transaction Allegement Report | 1,549 | 50 | 63 |
-| ✅ | `semt.019.001.11` | Securities Settlement Transaction Allegement Report | 1,571 | 50 | 63 |
-| ✅ | `semt.019.001.12` **latest** | Securities Settlement Transaction Allegement Report | 1,602 | 54 | 64 |
-| ✅ | `semt.019.002.05` | Securities Settlement Transaction Allegement Report002 | 1,392 | 27 | 63 |
-| ✅ | `semt.019.002.06` | Securities Settlement Transaction Allegement Report002 | 1,392 | 27 | 63 |
-| ✅ | `semt.019.002.07` | Securities Settlement Transaction Allegement Report002 | 1,392 | 27 | 63 |
-| ✅ | `semt.019.002.08` | Securities Settlement Transaction Allegement Report002 | 1,392 | 27 | 63 |
-| ✅ | `semt.019.002.09` | Securities Settlement Transaction Allegement Report002 | 1,392 | 27 | 63 |
-| ✅ | `semt.019.002.10` **latest** | Securities Settlement Transaction Allegement Report002 | 1,534 | 50 | 63 |
+| ✅ | `semt.017.001.01` | Securities Transaction Posting Report | 1,667 | 61 | 107 |
+| ✅ | `semt.017.001.02` | Securities Transaction Posting Report | 1,620 | 69 | 111 |
+| ✅ | `semt.017.001.03` | Securities Transaction Posting Report | 1,620 | 69 | 111 |
+| ✅ | `semt.017.001.04` | Securities Transaction Posting Report | 1,624 | 69 | 111 |
+| ✅ | `semt.017.001.05` | Securities Transaction Posting Report | 1,626 | 71 | 109 |
+| ✅ | `semt.017.001.06` | Securities Transaction Posting Report | 1,631 | 40 | 78 |
+| ✅ | `semt.017.001.07` | Securities Transaction Posting Report | 1,635 | 40 | 78 |
+| ✅ | `semt.017.001.08` | Securities Transaction Posting Report | 1,635 | 40 | 78 |
+| ✅ | `semt.017.001.09` | Securities Transaction Posting Report | 1,767 | 40 | 79 |
+| ✅ | `semt.017.001.10` | Securities Transaction Posting Report | 1,767 | 40 | 79 |
+| ✅ | `semt.017.001.11` | Securities Transaction Posting Report | 1,767 | 40 | 79 |
+| ✅ | `semt.017.001.12` | Securities Transaction Posting Report | 2,011 | 85 | 80 |
+| ✅ | `semt.017.001.13` | Securities Transaction Posting Report | 2,049 | 85 | 82 |
+| ✅ | `semt.017.001.14` **latest** | Securities Transaction Posting Report | 2,101 | 93 | 84 |
+| ✅ | `semt.017.002.06` | Securities Transaction Posting Report002 | 1,527 | 40 | 78 |
+| ✅ | `semt.017.002.07` | Securities Transaction Posting Report002 | 1,531 | 40 | 78 |
+| ✅ | `semt.017.002.08` | Securities Transaction Posting Report002 | 1,531 | 40 | 78 |
+| ✅ | `semt.017.002.09` | Securities Transaction Posting Report002 | 1,658 | 40 | 79 |
+| ✅ | `semt.017.002.10` | Securities Transaction Posting Report002 | 1,658 | 40 | 79 |
+| ✅ | `semt.017.002.11` | Securities Transaction Posting Report002 | 1,658 | 40 | 79 |
+| ✅ | `semt.017.002.12` **latest** | Securities Transaction Posting Report002 | 1,949 | 85 | 80 |
+| ✅ | `semt.018.001.01` | Securities Transaction Pending Report | 1,748 | 70 | 146 |
+| ✅ | `semt.018.001.02` | Securities Transaction Pending Report | 1,720 | 78 | 152 |
+| ✅ | `semt.018.001.03` | Securities Transaction Pending Report | 1,760 | 78 | 154 |
+| ✅ | `semt.018.001.04` | Securities Transaction Pending Report | 1,764 | 78 | 154 |
+| ✅ | `semt.018.001.05` | Securities Transaction Pending Report | 1,766 | 80 | 152 |
+| ✅ | `semt.018.001.06` | Securities Transaction Pending Report | 1,766 | 80 | 152 |
+| ✅ | `semt.018.001.07` | Securities Transaction Pending Report | 1,765 | 47 | 101 |
+| ✅ | `semt.018.001.08` | Securities Transaction Pending Report | 1,769 | 47 | 101 |
+| ✅ | `semt.018.001.09` | Securities Transaction Pending Report | 1,769 | 47 | 101 |
+| ✅ | `semt.018.001.10` | Securities Transaction Pending Report | 1,769 | 47 | 101 |
+| ✅ | `semt.018.001.11` | Securities Transaction Pending Report | 1,769 | 47 | 101 |
+| ✅ | `semt.018.001.12` | Securities Transaction Pending Report | 1,769 | 47 | 101 |
+| ✅ | `semt.018.001.13` | Securities Transaction Pending Report | 2,015 | 90 | 101 |
+| ✅ | `semt.018.001.14` | Securities Transaction Pending Report | 2,041 | 90 | 101 |
+| ✅ | `semt.018.001.15` **latest** | Securities Transaction Pending Report | 2,111 | 102 | 103 |
+| ✅ | `semt.018.002.07` | Securities Transaction Pending Report002 | 1,691 | 47 | 101 |
+| ✅ | `semt.018.002.08` | Securities Transaction Pending Report002 | 1,695 | 47 | 101 |
+| ✅ | `semt.018.002.09` | Securities Transaction Pending Report002 | 1,695 | 47 | 101 |
+| ✅ | `semt.018.002.10` | Securities Transaction Pending Report002 | 1,695 | 47 | 101 |
+| ✅ | `semt.018.002.11` | Securities Transaction Pending Report002 | 1,695 | 47 | 101 |
+| ✅ | `semt.018.002.12` | Securities Transaction Pending Report002 | 1,695 | 47 | 101 |
+| ✅ | `semt.018.002.13` **latest** | Securities Transaction Pending Report002 | 1,985 | 90 | 101 |
+| ✅ | `semt.019.001.01` | Securities Settlement Transaction Allegement Report | 2,157 | 121 | 91 |
+| ✅ | `semt.019.001.02` | Securities Settlement Transaction Allegement Report | 1,493 | 87 | 81 |
+| ✅ | `semt.019.001.03` | Securities Settlement Transaction Allegement Report | 1,463 | 87 | 77 |
+| ✅ | `semt.019.001.04` | Securities Settlement Transaction Allegement Report | 1,464 | 88 | 76 |
+| ✅ | `semt.019.001.05` | Securities Settlement Transaction Allegement Report | 1,431 | 28 | 62 |
+| ✅ | `semt.019.001.06` | Securities Settlement Transaction Allegement Report | 1,431 | 28 | 62 |
+| ✅ | `semt.019.001.07` | Securities Settlement Transaction Allegement Report | 1,431 | 28 | 62 |
+| ✅ | `semt.019.001.08` | Securities Settlement Transaction Allegement Report | 1,431 | 28 | 62 |
+| ✅ | `semt.019.001.09` | Securities Settlement Transaction Allegement Report | 1,431 | 28 | 62 |
+| ✅ | `semt.019.001.10` | Securities Settlement Transaction Allegement Report | 1,550 | 51 | 62 |
+| ✅ | `semt.019.001.11` | Securities Settlement Transaction Allegement Report | 1,572 | 51 | 62 |
+| ✅ | `semt.019.001.12` **latest** | Securities Settlement Transaction Allegement Report | 1,603 | 55 | 63 |
+| ✅ | `semt.019.002.05` | Securities Settlement Transaction Allegement Report002 | 1,393 | 28 | 62 |
+| ✅ | `semt.019.002.06` | Securities Settlement Transaction Allegement Report002 | 1,393 | 28 | 62 |
+| ✅ | `semt.019.002.07` | Securities Settlement Transaction Allegement Report002 | 1,393 | 28 | 62 |
+| ✅ | `semt.019.002.08` | Securities Settlement Transaction Allegement Report002 | 1,393 | 28 | 62 |
+| ✅ | `semt.019.002.09` | Securities Settlement Transaction Allegement Report002 | 1,393 | 28 | 62 |
+| ✅ | `semt.019.002.10` **latest** | Securities Settlement Transaction Allegement Report002 | 1,535 | 51 | 62 |
 | ✅ | `semt.020.001.01` | Securities Message Cancellation Advice | 102 | 3 | 1 |
 | ✅ | `semt.020.001.02` | Securities Message Cancellation Advice | 58 | 2 | 10 |
 | ✅ | `semt.020.001.03` | Securities Message Cancellation Advice | 58 | 2 | 10 |
@@ -201,11 +201,11 @@ a message with a link has them written out.
 | ✅ | `semt.024.001.01` **latest** | Total Portfolio Valuation Report | 245 | 4 | 14 |
 | ✅ | `semt.025.001.01` **latest** | Securities Account Position Query | 172 | 7 | 5 |
 | ✅ | `semt.026.001.01` **latest** | Securities Settlement Transaction Query | 1,184 | 17 | 11 |
-| ✅ | `semt.027.001.01` **latest** | Securities Settlement Transaction Query Response | 1,411 | 34 | 81 |
+| ✅ | `semt.027.001.01` **latest** | Securities Settlement Transaction Query Response | 1,412 | 35 | 80 |
 | ✅ | `semt.028.001.01` **latest** | Intra Position Movement Query | 584 | 6 | 7 |
 | ✅ | `semt.029.001.01` **latest** | Intra Position Movement Query Response | 785 | 22 | 48 |
 | ✅ | `semt.030.001.01` **latest** | Securities Settlement Conditions Modification Request Query | 142 | 0 | 4 |
-| ✅ | `semt.031.001.01` **latest** | Securities Settlement Conditions Modification Request Report | 953 | 25 | 40 |
+| ✅ | `semt.031.001.01` **latest** | Securities Settlement Conditions Modification Request Report | 954 | 26 | 39 |
 | ✅ | `semt.032.001.01` **latest** | Securities Transaction Cancellation Request Query | 142 | 0 | 4 |
 | ✅ | `semt.033.001.01` **latest** | Securities Transaction Cancellation Request Report | 855 | 24 | 34 |
 | ✅ | `semt.034.001.01` **latest** | Intra Position Movement Pending Report | 701 | 17 | 44 |

@@ -311,10 +311,10 @@ a message with a link has them written out.
 | ✅ | `camt.071.001.03` | Delete Standing Order | 192 | 0 | 13 |
 | ✅ | `camt.071.001.04` | Delete Standing Order | 192 | 2 | 13 |
 | ✅ | `camt.071.001.05` **latest** | Delete Standing Order | 202 | 2 | 13 |
-| ✅ | `camt.072.001.01` | Intra Balance Movement Modification Request | 346 | 3 | 12 |
-| ✅ | `camt.072.001.02` **latest** | Intra Balance Movement Modification Request | 350 | 4 | 12 |
-| ✅ | `camt.073.001.01` | Intra Balance Movement Modification Request Status Advice | 429 | 4 | 22 |
-| ✅ | `camt.073.001.02` **latest** | Intra Balance Movement Modification Request Status Advice | 432 | 5 | 22 |
+| ✅ | `camt.072.001.01` | Intra Balance Movement Modification Request | 347 | 4 | 11 |
+| ✅ | `camt.072.001.02` **latest** | Intra Balance Movement Modification Request | 351 | 5 | 11 |
+| ✅ | `camt.073.001.01` | Intra Balance Movement Modification Request Status Advice | 430 | 5 | 21 |
+| ✅ | `camt.073.001.02` **latest** | Intra Balance Movement Modification Request Status Advice | 433 | 6 | 21 |
 | ✅ | `camt.074.001.01` | Intra Balance Movement Cancellation Request | 281 | 2 | 9 |
 | ✅ | `camt.074.001.02` **latest** | Intra Balance Movement Cancellation Request | 285 | 3 | 9 |
 | ✅ | `camt.075.001.01` | Intra Balance Movement Cancellation Request Status Advice | 371 | 3 | 21 |
@@ -327,8 +327,8 @@ a message with a link has them written out.
 | ✅ | `camt.079.001.02` **latest** | Intra Balance Movement Query Response | 774 | 14 | 46 |
 | ✅ | `camt.080.001.01` | Intra Balance Movement Modification Query | 268 | 0 | 7 |
 | ✅ | `camt.080.001.02` **latest** | Intra Balance Movement Modification Query | 272 | 0 | 7 |
-| ✅ | `camt.081.001.01` | Intra Balance Movement Modification Report | 699 | 10 | 41 |
-| ✅ | `camt.081.001.02` **latest** | Intra Balance Movement Modification Report | 710 | 12 | 45 |
+| ✅ | `camt.081.001.01` | Intra Balance Movement Modification Report | 700 | 11 | 40 |
+| ✅ | `camt.081.001.02` **latest** | Intra Balance Movement Modification Report | 711 | 13 | 44 |
 | ✅ | `camt.082.001.01` | Intra Balance Movement Cancellation Query | 268 | 0 | 7 |
 | ✅ | `camt.082.001.02` **latest** | Intra Balance Movement Cancellation Query | 272 | 0 | 7 |
 | ✅ | `camt.083.001.01` | Intra Balance Movement Cancellation Report | 646 | 9 | 42 |

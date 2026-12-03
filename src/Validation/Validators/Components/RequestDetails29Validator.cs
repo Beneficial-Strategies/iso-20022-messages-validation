@@ -10,7 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Details of the settlement condition modification request.
 /// </remarks>
 [UncheckedSpecificationRule("ModificationRequestPresenceRule", "At least one securities settlement conditions modification request type must be present.", "The text does not say which members are the 'modification request types' (the type mixes request types with references and settings): a specification defect, no reading is guessed")]
-[UncheckedSpecificationRule("OtherProcessingRule", "If OtherProcessing is used, then its usage must be pre-agreed between the sender and receiver.", "Whether the use of OtherProcessing was pre-agreed between sender and receiver is not in the message data (usage guidance)")]
+[SpecificationRule("OtherProcessingRule", "If OtherProcessing is used, then its usage must be pre-agreed between the sender and receiver.")]
 [UncheckedSpecificationRule("SettlementConditionModificationApplicabilityRule", "All settlement condition modification request types do not apply to all account servicers.", "states that not every request type applies to every account servicer: a matter between the parties and not in the message data (and it names no element)")]
 public partial class RequestDetails29Validator : AbstractValidator<IRequestDetails29>
 {

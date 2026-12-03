@@ -82,11 +82,11 @@ a message with a link has them written out.
 | ✅ | `setr.018.001.03` | Request For Order Status Report | 168 | 0 | 1 |
 | ✅ | `setr.018.001.04` | Request For Order Status Report | 194 | 2 | 2 |
 | ✅ | `setr.018.001.05` **latest** | Request For Order Status Report | 208 | 2 | 2 |
-| ✅ | `setr.027.001.01` | Securities Trade Confirmation | 4,700 | 47 | 159 |
-| ✅ | `setr.027.001.02` | Securities Trade Confirmation | 4,756 | 48 | 160 |
-| ✅ | `setr.027.001.03` | Securities Trade Confirmation | 4,759 | 51 | 157 |
-| ✅ | `setr.027.001.04` | Securities Trade Confirmation | 4,759 | 51 | 157 |
-| ✅ | `setr.027.001.05` **latest** | Securities Trade Confirmation | 4,761 | 51 | 157 |
+| ✅ | `setr.027.001.01` | Securities Trade Confirmation | 4,701 | 48 | 158 |
+| ✅ | `setr.027.001.02` | Securities Trade Confirmation | 4,757 | 49 | 159 |
+| ✅ | `setr.027.001.03` | Securities Trade Confirmation | 4,760 | 52 | 156 |
+| ✅ | `setr.027.001.04` | Securities Trade Confirmation | 4,760 | 52 | 156 |
+| ✅ | `setr.027.001.05` **latest** | Securities Trade Confirmation | 4,762 | 52 | 156 |
 | ✅ | `setr.029.001.01` | Securities Trade Confirmation Cancellation | 240 | 1 | 8 |
 | ✅ | `setr.029.001.02` **latest** | Securities Trade Confirmation Cancellation | 240 | 1 | 8 |
 | ✅ | `setr.030.001.01` | Securities Trade Confirmation Response | 433 | 2 | 22 |
