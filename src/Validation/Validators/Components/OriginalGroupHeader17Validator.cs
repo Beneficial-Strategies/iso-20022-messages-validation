@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the original group, to which the message refers.
 /// </remarks>
+[SpecificationRule("StatusReasonInformationRule", "If GroupStatus is present and is different from RJCT or PDNG then StatusReasonInformation/AdditionalInformation must be absent.")]
 public partial class OriginalGroupHeader17Validator : AbstractValidator<IOriginalGroupHeader17>
 {
     /// <summary>Validates with the given validators of its members.</summary>

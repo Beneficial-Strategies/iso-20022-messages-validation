@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Year in which the ISA plan is issued.
 /// </remarks>
+[SpecificationRule("CurrentYearTypeRule", "If CurrentYearType or ExtendedCurrentYearType is not present then PreviousYears is mandatory. If CurrentYearType or ExtendedCurrentYearType is present then PreviousYears is optional.")]
 public partial class ISAYearsOfIssue3Validator : AbstractValidator<IISAYearsOfIssue3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

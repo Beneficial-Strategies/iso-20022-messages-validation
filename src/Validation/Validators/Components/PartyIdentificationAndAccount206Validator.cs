@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Party and account details.
 /// </remarks>
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.")]
 public partial class PartyIdentificationAndAccount206Validator : AbstractValidator<IPartyIdentificationAndAccount206>
 {
     /// <summary>Validates with the given validators of its members.</summary>

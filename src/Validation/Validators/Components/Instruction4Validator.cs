@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a meeting vote instruction.
 /// </remarks>
+[SpecificationRule("ProxyRule", "If Proxy is present, then SpecificInstructionRequest/ParticipationMethod/Code must be PRXY (Proxy).")]
+[SpecificationRule("MeetingAttendeeRule", "If at least one occurrence of MeetingAttendee is present, then SpecificInstructionRequest/ParticipationMethod/Code must be PHYS (InPerson).")]
 public partial class Instruction4Validator : AbstractValidator<IInstruction4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

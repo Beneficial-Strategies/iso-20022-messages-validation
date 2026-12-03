@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Investment fund transactions that result in cash movements into a fund, eg, subscription, switch-in.
 /// </remarks>
+[SpecificationRule("OtherCodeRule", "If Structured is OTHR, then AdditionalInformation is mandatory.")]
 public partial class InvestmentFundTransactionInType1Validator : AbstractValidator<IInvestmentFundTransactionInType1>
 {
     /// <summary>Validates the type.</summary>

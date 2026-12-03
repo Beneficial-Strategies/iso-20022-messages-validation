@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Goods or services that are part of a commercial trade agreement.
 /// </remarks>
+[UncheckedSpecificationRule("ProductOriginBPORule", "ProductOrigin is mandatory if PaymentObligation (BPO) is used in this transaction.", "the text names PaymentObligation (BPO), which LineItemDetails does not have (it is of the message, 'in this transaction'): a defect of the specification's text for this type, no meaning is guessed")]
 public partial class LineItemDetails13Validator : AbstractValidator<ILineItemDetails13>
 {
     /// <summary>Validates with the given validators of its members.</summary>

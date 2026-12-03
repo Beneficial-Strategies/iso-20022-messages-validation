@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Execution of a redemption order.
 /// </remarks>
+[SpecificationRule("PhysicalDeliveryDetailsRule", "If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed. If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present.")]
+[SpecificationRule("OrderOriginatorEligibility3Rule", "Either InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of RelatedPartiesDetails/OrderOriginatorEligibility) may be present, but not both.")]
+[SpecificationRule("PriceDifferenceReasonRule", "Any occurrence of InformativePriceDetails/PriceDifferenceReason may not be present.")]
 public partial class RedemptionExecution5Validator : AbstractValidator<IRedemptionExecution5>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -34,7 +37,7 @@ public partial class RedemptionExecution5Validator : AbstractValidator<IRedempti
     {
         RuleFor(x => x.OrderReference).NotDefaultValue().WithMessage("RedemptionExecution5.OrderReference is required (1..1)."); 
         RuleFor(x => x.DealReference).NotDefaultValue().WithMessage("RedemptionExecution5.DealReference is required (1..1)."); 
-        RuleFor(x => x.OrderType).Must(c => c is null || c.Count() <= 10).WithMessage("RedemptionExecution5.OrderType may have at most 10 items."); 
+        RuleFor(x => x.OrderType).MaximumItems(10).WithMessage("RedemptionExecution5.OrderType may have at most 10 items."); 
         RuleForEach(x => x.OrderType).SetValidator(fundOrderType3Validator!);
         RuleFor(x => x.BeneficiaryDetails).SetValidator(individualPerson12Validator!);
         RuleFor(x => x.UnitsNumber).NotNull().WithMessage("RedemptionExecution5.UnitsNumber is required (1..1)."); 
@@ -49,7 +52,7 @@ public partial class RedemptionExecution5Validator : AbstractValidator<IRedempti
         When(x => x.SettlementAmount is not null, () => RuleFor(x => (string)x.SettlementAmount!.Currency).NotEmpty().WithMessage("RedemptionExecution5.SettlementAmount.Currency is required.")); 
         RuleFor(x => x.DealingPriceDetails).NotNull().WithMessage("RedemptionExecution5.DealingPriceDetails is required (1..1)."); 
         RuleFor(x => x.DealingPriceDetails).SetValidator(unitPrice10Validator!);
-        RuleFor(x => x.InformativePriceDetails).Must(c => c is null || c.Count() <= 2).WithMessage("RedemptionExecution5.InformativePriceDetails may have at most 2 items."); 
+        RuleFor(x => x.InformativePriceDetails).MaximumItems(2).WithMessage("RedemptionExecution5.InformativePriceDetails may have at most 2 items."); 
         RuleForEach(x => x.InformativePriceDetails).SetValidator(unitPrice10Validator!);
         RuleFor(x => x.PartiallyExecutedIndicator).NotDefaultValue().WithMessage("RedemptionExecution5.PartiallyExecutedIndicator is required (1..1)."); 
         RuleFor(x => x.CumDividendIndicator).NotDefaultValue().WithMessage("RedemptionExecution5.CumDividendIndicator is required (1..1)."); 
@@ -57,7 +60,7 @@ public partial class RedemptionExecution5Validator : AbstractValidator<IRedempti
         RuleForEach(x => x.ForeignExchangeDetails).SetValidator(foreignExchangeTerms7Validator!);
         RuleFor(x => x.ChargeGeneralDetails).SetValidator(totalCharges3Validator!);
         RuleFor(x => x.CommissionGeneralDetails).SetValidator(totalCommissions3Validator!);
-        RuleFor(x => x.StaffClientBreakdown).Must(c => c is null || c.Count() <= 4).WithMessage("RedemptionExecution5.StaffClientBreakdown may have at most 4 items."); 
+        RuleFor(x => x.StaffClientBreakdown).MaximumItems(4).WithMessage("RedemptionExecution5.StaffClientBreakdown may have at most 4 items."); 
         RuleForEach(x => x.StaffClientBreakdown).SetValidator(investmentFundsOrderBreakdown1Validator!);
         RuleFor(x => x.TaxGeneralDetails).SetValidator(totalTaxes3Validator!);
         RuleFor(x => x.SettlementAndCustodyDetails).SetValidator(fundSettlementParameters4Validator!);
@@ -65,7 +68,7 @@ public partial class RedemptionExecution5Validator : AbstractValidator<IRedempti
         RuleFor(x => x.PhysicalDeliveryDetails).SetValidator(deliveryParameters3Validator!);
         RuleFor(x => x.CashSettlementDetails).SetValidator(paymentTransaction22Validator!);
         When(x => x.PartialRedemptionWithholdingAmount is not null, () => RuleFor(x => (string)x.PartialRedemptionWithholdingAmount!.Currency).NotEmpty().WithMessage("RedemptionExecution5.PartialRedemptionWithholdingAmount.Currency is required.")); 
-        RuleFor(x => x.RelatedPartyDetails).Must(c => c is null || c.Count() <= 10).WithMessage("RedemptionExecution5.RelatedPartyDetails may have at most 10 items."); 
+        RuleFor(x => x.RelatedPartyDetails).MaximumItems(10).WithMessage("RedemptionExecution5.RelatedPartyDetails may have at most 10 items."); 
         RuleForEach(x => x.RelatedPartyDetails).SetValidator(intermediary9Validator!);
         RuleFor(x => x.Equalisation).SetValidator(equalisation1Validator!);
 

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Numeric variables calculated on market exposures.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class ExposureMetrics5Validator : AbstractValidator<IExposureMetrics5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

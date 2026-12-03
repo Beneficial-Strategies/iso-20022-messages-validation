@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information which describes the organisation.
 /// </remarks>
+[UncheckedSpecificationRule("OrganisationIdentificationRule", "In case of conflict between the Organisation Identification and the Full Legal Name, it is recommended that the account servicer ask for clarification by means of an AdditionalInformationRequest message.", "a recommendation ('it is recommended') about what the account servicer does on a conflict, with another message; not a condition on the elements")]
 public partial class Organisation14Validator : AbstractValidator<IOrganisation14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

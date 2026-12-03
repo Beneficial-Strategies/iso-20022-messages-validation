@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Eligible and not eligible balance of securities for a corporate action event.
 /// </remarks>
+[UncheckedSpecificationRule("AffectedAndUnaffectedBalanceRule", "UnaffectedBalance and AffectedBalance should only be mentioned as a result of the process that was run through the event. For instance lottery results, Dutch auction results or tender offer results.", "usage guidance ('should only be mentioned as a result of the process that was run through the event'): which process produced the balances is not in the message data, and the text gives no condition on the elements")]
 public partial class CorporateActionBalanceDetails46Validator : AbstractValidator<ICorporateActionBalanceDetails46>
 {
     /// <summary>Validates with the given validators of its members.</summary>

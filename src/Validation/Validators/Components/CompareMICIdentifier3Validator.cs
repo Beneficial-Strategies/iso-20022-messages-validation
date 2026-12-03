@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a MIC (Market Identifier Code-ISO10383) identifier.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareMICIdentifier3Validator : AbstractValidator<ICompareMICIdentifier3>
 {
     /// <summary>Validates the type.</summary>

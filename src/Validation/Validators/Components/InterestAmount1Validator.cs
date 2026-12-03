@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the elements related to the interest amount calculation.
 /// </remarks>
+[SpecificationRule("InterestRequestSequenceRule", "If InterestRequestSequence equals updated, then ReferenceDetails must be present.")]
 public partial class InterestAmount1Validator : AbstractValidator<IInterestAmount1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

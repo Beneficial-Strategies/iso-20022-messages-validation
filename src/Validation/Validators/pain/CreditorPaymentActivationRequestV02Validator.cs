@@ -11,6 +11,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// This message is sent by the Creditor sending party to the Debtor receiving party, directly or through agents.
 /// It is used to initiate a creditor payment activation request.
 /// </remarks>
+[UncheckedSpecificationRule("Grouping1Rule", "If GroupHeader/Grouping is present and equals GRPD, then one and only one occurrence of PaymentInformation must be present.", "it never applies to this type: its condition is about an element the type does not have")]
+[UncheckedSpecificationRule("Grouping2Rule", "If GroupHeader/Grouping is present and equals SNGL, then each occurrence of PaymentInformation must contain one and only one occurrence of PaymentInformation/CreditTransferTransactionInformation.", "it never applies to this type: its condition is about an element the type does not have")]
 public partial class CreditorPaymentActivationRequestV02Validator : AbstractValidator<ICreditorPaymentActivationRequestV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>

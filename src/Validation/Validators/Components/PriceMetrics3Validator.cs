@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Numeric variables consisting in interest rates, lending fees or haircuts, calculated as weighted averages.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class PriceMetrics3Validator : AbstractValidator<IPriceMetrics3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money debited or credited on the books of an account servicer.
 /// </remarks>
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class AmountAndDirection10Validator : AbstractValidator<IAmountAndDirection10>
 {
     /// <summary>Validates with the given validators of its members.</summary>

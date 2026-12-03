@@ -13,6 +13,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.secl;
 /// Usage
 /// The buy in process is a process by which the CCP buys in stocks to cover failed transactions; the clearing member is notified that this process has started. Depending on each CCP internal rules, this message can also be sent, as a warning, by the central counterparty to the clearing member some days before the buy in process starts.
 /// </remarks>
+[SpecificationRule("TransactionIdentificationPresenceRule", "If NotificationDetails/WarningIndicator is \"false\" or \"0\" (No), then TransactionIdentification must be present.")]
 public partial class BuyInNotificationV03Validator : AbstractValidator<IBuyInNotificationV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>

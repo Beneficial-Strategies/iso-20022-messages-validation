@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Order confirmation details.
 /// </remarks>
+[UncheckedSpecificationRule("OrderReferenceRule", "If the confirmation message was not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.", "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated")]
+[SpecificationRule("RelatedPartiesDetailsRule", "Either RelatedPartiesDetails or MultipleExecutionDetails/IndividualExecutionDetails/RelatedPartiesDetails may be present, but not both.")]
 public partial class SubscriptionOrderConfirmation1Validator : AbstractValidator<ISubscriptionOrderConfirmation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,7 +23,7 @@ public partial class SubscriptionOrderConfirmation1Validator : AbstractValidator
         RuleFor(x => x.AmendmentIndicator).NotDefaultValue().WithMessage("SubscriptionOrderConfirmation1.AmendmentIndicator is required (1..1)."); 
         RuleFor(x => x.MultipleExecutionDetails).NotNull().WithMessage("SubscriptionOrderConfirmation1.MultipleExecutionDetails is required (1..1)."); 
         RuleFor(x => x.MultipleExecutionDetails).SetValidator(subscriptionMultipleExecution3Validator!);
-        RuleFor(x => x.RelatedPartyDetails).Must(c => c is null || c.Count() <= 10).WithMessage("SubscriptionOrderConfirmation1.RelatedPartyDetails may have at most 10 items."); 
+        RuleFor(x => x.RelatedPartyDetails).MaximumItems(10).WithMessage("SubscriptionOrderConfirmation1.RelatedPartyDetails may have at most 10 items."); 
         RuleForEach(x => x.RelatedPartyDetails).SetValidator(intermediary9Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 

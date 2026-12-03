@@ -16,6 +16,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// - provide a third party with a copy of a message for information (the sub-function of the message is Copy),
 /// - re-send to a third party a copy of a message for information (the sub-function of the message is Copy Duplicate), using the relevant elements in the business application header (BAH).
 /// </remarks>
+[SpecificationRule("AdditionalInformationRule", "All elements in the AdditionalInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.")]
+[SpecificationRule("BeneficialOwnerBreakdownRequestRule", "If CorporateActionInstruction/OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT567 NVR C6)")]
 public partial class CorporateActionInstructionStatusAdviceV13Validator : AbstractValidator<ICorporateActionInstructionStatusAdviceV13>
 {
     /// <summary>Validates with the given validators of its members.</summary>

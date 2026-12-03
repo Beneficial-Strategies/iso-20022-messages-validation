@@ -31,6 +31,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// - Rate: the part of the portfolio to be redeemed, for example, the redemption of 10% of the holdings in financial instrument ISIN LU1234567890, or
 /// - Percentage of the total subscription amount: when the switch transaction is subscription driven, it is the part of the subscription amount that must be the result of the redemption of a specific financial instrument, for example, the redemption quantity in financial instrument ABC represents 50% of the subscription amount of the financial instrument ISIN LU4444444444.
 /// </remarks>
+[UncheckedSpecificationRule("MultipleSwitchOrderRule", "If SwitchOrderDetails is present more than once, then SwitchOrderDetails/RedemptionLegDetails and SwitchOrderDetails/SubscriptionLegDetails must only be present once.", "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.")]
 public partial class SwitchOrderV05Validator : AbstractValidator<ISwitchOrderV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>

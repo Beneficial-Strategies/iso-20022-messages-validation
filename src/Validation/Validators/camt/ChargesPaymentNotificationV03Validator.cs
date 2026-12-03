@@ -9,6 +9,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 ///
 /// The ChargesPaymentNotification message is sent by the account servicing institution to the account owner to advise charges, interest or other adjustments to the owner's account.  It provides details of charges which were previously unknown to the Receiver.
 /// </remarks>
+[SpecificationRule("ChargesAccountHeaderOrSingle2Rule", "When Charges/Single/ChargesAccount is present or Charges/Single/ChargesAccountOwner is present then GroupHeader/ChargesAccount must be absent and GroupHeader/ChargesAccountOwner must be absent.")]
+[SpecificationRule("ChargesAccountHeaderOrSingle1Rule", "When GroupHeader/ChargesAccount is present or GroupHeader/ChargesAccountOwner is present then Charges/Single/ChargesAccount must be absent and Charges/Single/ChargesAccountOwner must be absent.")]
+[SpecificationRule("ChargesAccountHeaderOrTransaction2Rule", "When Charges/PerTransaction/ChargesAccount is present or Charges/PerTransaction/ChargesAccountOwner is present or Charges/PerTransaction/Record/ChargesAccount is present or Charges/PerTransaction/Record/ChargesAccountOwner then GroupHeader/ChargesAccount must be absent and GroupHeader/ChargesAccountOwner must be absent.")]
+[SpecificationRule("ChargesAccountHeaderOrTransaction1Rule", "When GroupHeader/ChargesAccount is present or GroupHeader/ChargesAccountOwner is present then Charges/PerTransaction/ChargesAccount must be absent and Charges/PerTransaction/ChargesAccountOwner must be absent and Charges/PerTransaction/Record/ChargesAccount must be absent and Charges/PerTransaction/Record/ChargesAccountOwner must be absent.")]
+[SpecificationRule("ChargesAccountHeaderOrType2Rule", "When Charges/PerType/ChargesAccount is present or Charges/PerType/ChargesAccountOwner is present or Charges/PerType/Record/ChargesAccount is present or Charges/PerType/Record/ChargesAccountOwner then GroupHeader/ChargesAccount must be absent and GroupHeader/ChargesAccountOwner must be absent.")]
+[SpecificationRule("ChargesAccountHeaderOrType1Rule", "When GroupHeader/ChargesAccount is present or GroupHeader/ChargesAccountOwner is present then Charges/PerType/ChargesAccount must be absent and Charges/PerType/ChargesAccountOwner must be absent and Charges/PerType/Record/ChargesAccount must be absent and Charges/PerType/Record/ChargesAccountOwner must be absent.")]
 public partial class ChargesPaymentNotificationV03Validator : AbstractValidator<IChargesPaymentNotificationV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a collateral quality type.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareCollateralQualityType3Validator : AbstractValidator<ICompareCollateralQualityType3>
 {
     /// <summary>Validates the type.</summary>

@@ -21,7 +21,7 @@ public partial class Derivative3Validator : AbstractValidator<IDerivative3>
         RuleFor(x => x.DerivativeClassification).NotNull().WithMessage("Derivative3.DerivativeClassification is required (1..1)."); 
         RuleFor(x => x.DerivativeClassification).SetValidator(derivativeClassification1Validator!);
         RuleFor(x => x.DerivativeUnderlyingLeg).NotEmpty().WithMessage("Derivative3.DerivativeUnderlyingLeg must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.DerivativeUnderlyingLeg).Must(c => c is null || c.Count() <= 2).WithMessage("Derivative3.DerivativeUnderlyingLeg may have at most 2 items."); 
+        RuleFor(x => x.DerivativeUnderlyingLeg).MaximumItems(2).WithMessage("Derivative3.DerivativeUnderlyingLeg may have at most 2 items."); 
         RuleForEach(x => x.DerivativeUnderlyingLeg).SetValidator(derivativeUnderlyingLeg1Validator!);
         RuleFor(x => x.OptionAttributes).SetValidator(option14Validator!);
         AddHandWrittenRules();

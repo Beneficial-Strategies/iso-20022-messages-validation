@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Context, or geographic environment, in which trading parties may meet in order to negotiate and execute trades among themselves.
 /// </remarks>
+[SpecificationRule("MarketTypeAndIdentificationRule", "If Type/Code is OverTheCounter (OTCO) and if Identification is present, then Identification/Description must specify a system. If Type/Code is Exchange (EXCH) and if Identification is present, then Identification/MarketIdentifierCode must be present.")]
 public partial class MarketIdentification84Validator : AbstractValidator<IMarketIdentification84>
 {
     /// <summary>Validates with the given validators of its members.</summary>

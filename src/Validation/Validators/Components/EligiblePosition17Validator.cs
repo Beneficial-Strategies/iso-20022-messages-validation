@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a securities position and rights holders.
 /// </remarks>
+[SpecificationRule("HoldingBalanceTypeRule", "In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible).")]
+[SpecificationRule("AccountIdentificationOrBlockChainAddress1Rule", "Either AccountIdentification or BlockChainAddressOrWallet must be present but not both.")]
+[SpecificationRule("AccountIdentificationOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present then AccountIdentification must be absent.")]
+[SpecificationRule("AccountIdentificationOrBlockChainAddress3Rule", "If AccountIdentification is present, then BlockChainAddressOrWallet must be absent.")]
 public partial class EligiblePosition17Validator : AbstractValidator<IEligiblePosition17>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -19,7 +23,7 @@ public partial class EligiblePosition17Validator : AbstractValidator<IEligiblePo
     {
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification231ChoiceValidator!);
         RuleFor(x => x.HoldingBalance).NotEmpty().WithMessage("EligiblePosition17.HoldingBalance must have at least 1 item(s) (1..3)."); 
-        RuleFor(x => x.HoldingBalance).Must(c => c is null || c.Count() <= 3).WithMessage("EligiblePosition17.HoldingBalance may have at most 3 items."); 
+        RuleFor(x => x.HoldingBalance).MaximumItems(3).WithMessage("EligiblePosition17.HoldingBalance may have at most 3 items."); 
         RuleForEach(x => x.HoldingBalance).SetValidator(holdingBalance13Validator!);
 
         // ── HoldingBalanceTypeRule ── at most one of HoldingBalance[*].BalanceType=ELIG  is there

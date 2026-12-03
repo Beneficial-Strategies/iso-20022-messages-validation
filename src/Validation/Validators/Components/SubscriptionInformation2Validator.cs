@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about cumulative subscriptions.
 /// </remarks>
+[UncheckedSpecificationRule("TotalAmountYearToDateRule", "TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present.", "Checkable (the total equals the sum of EquityComponent and CashComponent, when present), but the reading vocabulary has no sum of two different elements, only of the occurrences of one: a follow-up of the area work.")]
 public partial class SubscriptionInformation2Validator : AbstractValidator<ISubscriptionInformation2>
 {
     /// <summary>Validates the type.</summary>

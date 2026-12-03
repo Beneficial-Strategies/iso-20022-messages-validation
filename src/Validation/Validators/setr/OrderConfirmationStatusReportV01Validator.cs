@@ -40,9 +40,9 @@ public partial class OrderConfirmationStatusReportV01Validator : AbstractValidat
     {
         RuleFor(x => x.MessageIdentification).NotNull().WithMessage("OrderConfirmationStatusReportV01.MessageIdentification is required (1..1)."); 
         RuleFor(x => x.MessageIdentification).SetValidator(messageIdentification1Validator!);
-        RuleFor(x => x.OtherReference).Must(c => c is null || c.Count() <= 2).WithMessage("OrderConfirmationStatusReportV01.OtherReference may have at most 2 items."); 
+        RuleFor(x => x.OtherReference).MaximumItems(2).WithMessage("OrderConfirmationStatusReportV01.OtherReference may have at most 2 items."); 
         RuleForEach(x => x.OtherReference).SetValidator(additionalReference3Validator!);
-        RuleFor(x => x.RelatedReference).Must(c => c is null || c.Count() <= 2).WithMessage("OrderConfirmationStatusReportV01.RelatedReference may have at most 2 items."); 
+        RuleFor(x => x.RelatedReference).MaximumItems(2).WithMessage("OrderConfirmationStatusReportV01.RelatedReference may have at most 2 items."); 
         RuleForEach(x => x.RelatedReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.IndividualOrderConfirmationDetailsReport).NotEmpty().WithMessage("OrderConfirmationStatusReportV01.IndividualOrderConfirmationDetailsReport must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.IndividualOrderConfirmationDetailsReport).SetValidator(individualOrderConfirmationStatusAndReason1Validator!);

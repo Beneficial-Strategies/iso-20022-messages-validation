@@ -4,17 +4,23 @@
 
 FluentValidation validators for the interfaces of the ISO 20022 messages, components and choices: the rules the type system alone cannot express, such as cross-field rules and the check of a code against a registry.
 
-**The rules the C# type system alone cannot express**: cross-field rules ("a case identification may appear in at most one of three possible locations") and the check of a code against a registry. The package is in **alpha**: it covers a part of the model (see "What is covered" below), not all of it.
+**The rules the C# type system alone cannot express**: cross-field rules ("a case identification may appear in at most one of three possible locations") and the check of a code against a registry. The package is in **alpha**, but **every message of the model has a validator**.
 
 The validators are written for the **interfaces** of the model (`IValidator<IGroupHeader131>`), not for any particular class, so they validate whatever implements the interface: a class of your own, the ready-made records, or an object built at run time. The format of each member is already enforced by its type; the validators add what a type cannot say. Three examples follow, each a step further.
 
 ## What is covered
 
-* **44 message definitions** in three business areas, one version of each family (chosen by the policy in `docs/Validators.md`): **pacs** (9: customer and institution credit transfer, direct debit, return, reversal, status report and request, multilateral settlement), **pain** (12: customer credit transfer and direct debit initiation, status report, reversal, payment activation, and the mandate messages) and **camt** (23: case management and investigations, limits, reservations, standing orders, liquidity transfers, currency exchange rate and general business information). Of the 3,339 message definitions of the model, the rest have no validator yet.
-* **1,184 components and 62 choices**, the ones those messages use, and 8 validators for code sets.
-* A message without a validator is still checked for the **format of each member** by its type (the primitives), so a wrong IBAN, a malformed date or a text that is too long is refused when the object is made. What is missing is the cross-field rules and the registry checks of that message.
+**✅ All of ISO 20022: every one of the 3,339 message definitions of the model, in 35 business areas, with all the components and choices beneath them.**
+**More than 4.2 million checks across those messages: about 1,300 for a typical message, and more than 23,000 for the largest (`caaa.026.001.03`).** Every message resolves; none is missing. The counts are not asserted, they are proved: a test asks each of the 3,339 compiled validators what it enforces, by reflection (`validator.DescribeRules()`, [described here](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/DescribingRules.md)), and it must agree with the published number for every message.
+Each validator checks what the definition requires (mandatory members, multiplicity, patterns, lengths, code sets) and the rules the specification adds on top, written as the specification states them.
 
-The validators of more areas (for example reda, acmt, admi, sese and semt) follow; the order depends on what people ask for, so open an issue for the message you need.
+* **[The coverage of every message](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/MessageCoverage.md)**: a table for each area, one row for each message with its ✅ and **how many checks it makes**
+  on an instance, however deep: a mandatory member, a multiplicity, a length, a format, a code set, the choice of a variant, a rule of the specification. The number is found by walking the definition of the message down through
+  everything it contains (one item for each collection, every variant of a choice), and one message is [written out in full](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/coverage/rules/caam.001.001.05.md), so that you can see what a number is made of.
+* About **three quarters of the rules of the specification are checked** (the counts are in [KnownRuleChallenges](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/KnownRuleChallenges.md)). The rest are **not guessed**: each is documented with its reason (it depends on
+  an agreement between the parties, on another message, on the meaning of a text, or the specification itself is defective), and where the application knows the answer, the validation asks it: whether an agreement exists, what counts as
+  the same occurrence, whether the coexistence with ISO 15022 is in force, and validations of your own ([CustomizingValidation](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/CustomizingValidation.md)).
+* Every message, component and choice has its validator, and a code set its own; you name the versions of the messages you validate (below), and nothing else is loaded.
 
 ## How to use
 

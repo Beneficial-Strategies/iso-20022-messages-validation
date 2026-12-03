@@ -17,7 +17,7 @@ public partial class FinancialInstrumentAttributes88Validator : AbstractValidato
     )
     {
         RuleFor(x => x.ContractTerm).SetValidator(interestRateContractTerm1Validator!);
-        RuleFor(x => x.Standardisation).Must(c => c is null || c.Count() <= 3).WithMessage("FinancialInstrumentAttributes88.Standardisation may have at most 3 items."); 
+        RuleFor(x => x.Standardisation).MaximumItems(3).WithMessage("FinancialInstrumentAttributes88.Standardisation may have at most 3 items."); 
         AddHandWrittenRules();
     }
 

@@ -15,6 +15,14 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pacs;
 /// The FIToFIPaymentStatusReport message refers to the original instruction(s) by means of references only or by means of references and a set of elements from the original instruction.
 /// The FIToFIPaymentStatusReport message can be used in domestic and cross-border scenarios.
 /// </remarks>
+[SpecificationRule("GroupStatusAcceptedRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC (AcceptedTechnicalValidation), ACCP (AcceptedCustomerProfile), ACSP (AcceptedSettlementInProcess), ACSC (AcceptedSettlementCompleted) or ACWC (AcceptedWithChange), then TransactionInformationAndStatus/TransactionStatus must be different from RJCT (Rejected).")]
+[SpecificationRule("GroupStatusPendingRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG (Pending), then TransactionInformationAndStatus/TransactionStatus must be different from RJCT (Rejected).")]
+[SpecificationRule("GroupStatusRejectedRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT (Rejected), then TransactionInformationAndStatus/TransactionStatus, if present, must be equal to RJCT (Rejected).")]
+[SpecificationRule("GroupStatusReceivedRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD (Received), then TransactionInformationAndStatus/TransactionStatus is not allowed.")]
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
+[SpecificationRule("OriginalGroupInformationAbsenceRule", "If OriginalGroupInformationAndStatus is absent, then TransactionInformationAndStatus[*]/OriginalGroupInformation must be present.")]
+[SpecificationRule("OriginalGroupInformationSinglePresenceRule", "If OriginalGroupInformationAndStatus is present and only once, then TransactionInformationAndStatus[*]/OriginalGroupInformation must be absent.")]
+[SpecificationRule("OriginalGroupInformationMultiplePresenceRule", "If OriginalGroupInformationAndStatus is present and multiple times (Occurrence > 1), then TransactionInformationAndStatus[*]/OriginalGroupInformation must be present.")]
 public partial class FIToFIPaymentStatusReportV07Validator : AbstractValidator<IFIToFIPaymentStatusReportV07>
 {
     /// <summary>Validates with the given validators of its members.</summary>

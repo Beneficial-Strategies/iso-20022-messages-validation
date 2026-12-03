@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Cash movements into a fund as a result of investment funds transactions, eg, subscriptions or switch-in.
 /// </remarks>
+[SpecificationRule("AdditionalBalanceRule", "If AdditionalBalance is present, then at least one or more elements in the list (AdditionalBalance/TotalUnitsFromUnitOrders, AdditionalBalance/TotalUnitsFromCashOrders, AdditionalBalance/TotalCashFromUnitOrders, AdditionalBalance/TotalCashFromCashOrders) must be present.")]
 public partial class CashInForecast5Validator : AbstractValidator<ICashInForecast5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

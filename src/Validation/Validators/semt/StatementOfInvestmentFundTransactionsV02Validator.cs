@@ -14,6 +14,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// This message should be used at a frequency agreed bi-laterally between the account servicer and the account owner.
 /// This message must not be used in place of confirmation messages.
 /// </remarks>
+[SpecificationRule("TransactionOnAccountOrSubAccountDetailsRule", "If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either TransactionOnAccount or SubAccountDetails is mandatory. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnAccount and SubAccountDetails are not allowed.")]
 public partial class StatementOfInvestmentFundTransactionsV02Validator : AbstractValidator<IStatementOfInvestmentFundTransactionsV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>

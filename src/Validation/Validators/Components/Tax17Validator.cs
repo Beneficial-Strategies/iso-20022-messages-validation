@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Tax related to an investment fund order.
 /// </remarks>
+[SpecificationRule("AmountAndOrRateRule", "If Amount is not present, then Rate is mandatory. If Amount is present, then Rate is optional.")]
 public partial class Tax17Validator : AbstractValidator<ITax17>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -18,7 +19,7 @@ public partial class Tax17Validator : AbstractValidator<ITax17>
     )
     {
         RuleFor(x => x.ExtendedType).NotDefaultValue().WithMessage("Tax17.ExtendedType is required (1..1)."); 
-        RuleFor(x => x.Amount).Must(c => c is null || c.Count() <= 7).WithMessage("Tax17.Amount may have at most 7 items."); 
+        RuleFor(x => x.Amount).MaximumItems(7).WithMessage("Tax17.Amount may have at most 7 items."); 
         RuleFor(x => x.Country).NotDefaultValue().WithMessage("Tax17.Country is required (1..1)."); 
         RuleFor(x => x.Country).SetValidator(countryCodeValidator!);
         RuleFor(x => x.TaxCalculationDetails).SetValidator(taxCalculationInformation4Validator!);

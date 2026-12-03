@@ -24,6 +24,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// - be forwarded by all subsequent case assignee(s) until it reaches the case creator;
 /// The ResolutionOfInvestigation message should be the sole message to respond to a cancellation request. Details of the underlying transactions and the related statuses for which the cancellation request has been issued may be provided in the CancellationDetails component.
 /// </remarks>
+[SpecificationRule("PartialOrRejectedCancellationRule", "If Status/Confirmation is present and equal to PECR or RJCR then CancellationDetails must be present.")]
+[SpecificationRule("MessageOrGroupResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
+[SpecificationRule("MessageOrPaymentInformationResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
+[SpecificationRule("MessageOrInitiationTransactionResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
+[SpecificationRule("MessageOrInterbankTransactionResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
 public partial class ResolutionOfInvestigationV14Validator : AbstractValidator<IResolutionOfInvestigationV14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

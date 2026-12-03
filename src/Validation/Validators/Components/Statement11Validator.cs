@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics of the statement.
 /// </remarks>
+[SpecificationRule("ReportNumberRule", "If Long number (Exact5NumericTest) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc.")]
+[SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
 public partial class Statement11Validator : AbstractValidator<IStatement11>
 {
     /// <summary>Validates with the given validators of its members.</summary>

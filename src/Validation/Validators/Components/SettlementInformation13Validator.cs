@@ -9,6 +9,14 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to provide information on the settlement of the instruction.
 /// </remarks>
+[SpecificationRule("ThirdReimbursementAgentRule", "If ThirdReimbursementAgent is present, then InstructingReimbursementAgent and InstructedReimbursementAgent must both be present.")]
+[SpecificationRule("SettlementMethodAgentRule", "If SettlementMethod is equal to INDA or INGA, then ReimbursementAgent(s) and ClearingSystem are not allowed.")]
+[SpecificationRule("SettlementMethodCoverRule", "If SettlementMethod is equal to COVE, then SettlementAccount and ClearingSystem are not allowed.")]
+[SpecificationRule("SettlementMethodCoverAgentRule", "If SettlementMethod is equal to COVE, then InstructedReimbursementAgent or InstructingReimbursementAgent must be present.")]
+[SpecificationRule("SettlementMethodClearingRule", "If SettlementMethod is equal to CLRG, then SettlementAccount and ReimbursementAgent(s) are not allowed.")]
+[SpecificationRule("InstructingReimbursementAgentAccountRule", "If InstructingReimbursementAgentAccount is present, then InstructingReimbursementAgent must be present.")]
+[SpecificationRule("InstructedReimbursementAgentAccountRule", "If InstructedReimbursementAgentAccount is present, then InstructedReimbursementAgent must be present.")]
+[SpecificationRule("ThirdReimbursementAgentAccountRule", "If ThirdReimbursementAgentAccount is present, then ThirdReimbursementAgent must be present.")]
 public partial class SettlementInformation13Validator : AbstractValidator<ISettlementInformation13>
 {
     /// <summary>Validates with the given validators of its members.</summary>

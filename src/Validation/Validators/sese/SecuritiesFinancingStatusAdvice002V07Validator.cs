@@ -21,6 +21,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - re-send to a third party a copy of a message for information
 /// using the relevant elements in the Business Application Header.
 /// </remarks>
+[UncheckedSpecificationRule("SettlementStatusAndMatchedRule", "If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data")]
 public partial class SecuritiesFinancingStatusAdvice002V07Validator : AbstractValidator<ISecuritiesFinancingStatusAdvice002V07>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Tax related to an investment fund order.
 /// </remarks>
+[SpecificationRule("AmountAndOrRateRule", "If Amount is not present, then Rate is mandatory. If Amount is present, then Rate is optional.")]
 public partial class Tax8Validator : AbstractValidator<ITax8>
 {
     /// <summary>Validates with the given validators of its members.</summary>

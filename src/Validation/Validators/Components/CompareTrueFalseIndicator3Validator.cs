@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a true false indicator.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareTrueFalseIndicator3Validator : AbstractValidator<ICompareTrueFalseIndicator3>
 {
     /// <summary>Validates the type.</summary>

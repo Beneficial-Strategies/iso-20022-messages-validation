@@ -57,7 +57,7 @@ public partial class FundReferenceDataReport5Validator : AbstractValidator<IFund
         RuleForEach(x => x.LocalMarketAnnex).SetValidator(localMarketAnnex6Validator!);
         RuleFor(x => x.TargetMarket).SetValidator(targetMarket4Validator!);
         RuleFor(x => x.DistributionStrategy).SetValidator(distributionStrategy1Validator!);
-        RuleFor(x => x.CostsAndCharges).Must(c => c is null || c.Count() <= 2).WithMessage("FundReferenceDataReport5.CostsAndCharges may have at most 2 items."); 
+        RuleFor(x => x.CostsAndCharges).MaximumItems(2).WithMessage("FundReferenceDataReport5.CostsAndCharges may have at most 2 items."); 
         RuleForEach(x => x.CostsAndCharges).SetValidator(costsAndCharges2Validator!);
         RuleFor(x => x.AdditionalInformationUKMarket).SetValidator(additionalProductInformation3Validator!);
         RuleFor(x => x.ValueForMoney).SetValidator(valueForMoney1Validator!);

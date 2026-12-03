@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Signed face amount and amortised value.
 /// </remarks>
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class OriginalAndCurrentQuantities2Validator : AbstractValidator<IOriginalAndCurrentQuantities2>
 {
     /// <summary>Validates the type.</summary>

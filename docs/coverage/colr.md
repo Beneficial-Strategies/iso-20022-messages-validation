@@ -1,0 +1,68 @@
+# colr: Collateral Management
+
+56 messages, every one with a validator. *Checks* are everything enforced on an instance of the message, by its validator or by the types of what it holds, down through every component
+and choice beneath it (a choice counts every variant, a collection one item): mandatory members, multiplicities, lengths, formats, code sets, the choice of a variant, and the rules of the specification.
+*Of them rules* are the rules of the specification among the checks. *Not enforced* are the rules of the specification that cannot be checked on the message, each with its reason in
+[KnownRuleChallenges](../KnownRuleChallenges.md). The newest version of each message is marked **latest**. `tools/message_rules.py <interface>` lists the checks of any message one by one;
+a message with a link has them written out.
+
+| | Message | Name | Checks | Of them rules | Not enforced |
+|:-:|---|---|--:|--:|--:|
+| ✅ | `colr.001.001.01` | Collateral Value Query | 234 | 4 | 8 |
+| ✅ | `colr.001.001.02` **latest** | Collateral Value Query | 239 | 4 | 8 |
+| ✅ | `colr.002.001.01` | Collateral Value Report | 319 | 4 | 13 |
+| ✅ | `colr.002.001.02` **latest** | Collateral Value Report | 325 | 5 | 13 |
+| ✅ | `colr.003.001.03` | Margin Call Request | 373 | 0 | 21 |
+| ✅ | `colr.003.001.04` | Margin Call Request | 665 | 0 | 64 |
+| ✅ | `colr.003.001.05` **latest** | Margin Call Request | 689 | 4 | 66 |
+| ✅ | `colr.004.001.03` | Margin Call Response | 358 | 0 | 22 |
+| ✅ | `colr.004.001.04` | Margin Call Response | 358 | 0 | 22 |
+| ✅ | `colr.004.001.05` **latest** | Margin Call Response | 370 | 2 | 23 |
+| ✅ | `colr.005.001.03` | Collateral Management Cancellation Request | 135 | 0 | 3 |
+| ✅ | `colr.005.001.04` | Collateral Management Cancellation Request | 135 | 0 | 3 |
+| ✅ | `colr.005.001.05` | Collateral Management Cancellation Request | 174 | 0 | 5 |
+| ✅ | `colr.005.001.06` **latest** | Collateral Management Cancellation Request | 195 | 2 | 7 |
+| ✅ | `colr.006.001.03` | Collateral Management Cancellation Status | 110 | 1 | 4 |
+| ✅ | `colr.006.001.04` | Collateral Management Cancellation Status | 110 | 1 | 4 |
+| ✅ | `colr.006.001.05` **latest** | Collateral Management Cancellation Status | 122 | 3 | 5 |
+| ✅ | `colr.007.001.03` | Collateral Proposal | 3,812 | 36 | 103 |
+| ✅ | `colr.007.001.04` | Collateral Proposal | 3,776 | 36 | 103 |
+| ✅ | `colr.007.001.05` | Collateral Proposal | 3,776 | 36 | 103 |
+| ✅ | `colr.007.001.06` **latest** | Collateral Proposal | 4,112 | 146 | 104 |
+| ✅ | `colr.008.001.03` | Collateral Proposal Response | 203 | 12 | 17 |
+| ✅ | `colr.008.001.04` | Collateral Proposal Response | 203 | 12 | 17 |
+| ✅ | `colr.008.001.05` | Collateral Proposal Response | 203 | 12 | 17 |
+| ✅ | `colr.008.001.06` **latest** | Collateral Proposal Response | 215 | 14 | 18 |
+| ✅ | `colr.009.001.03` | Margin Call Dispute Notification | 149 | 0 | 5 |
+| ✅ | `colr.009.001.04` | Margin Call Dispute Notification | 149 | 0 | 5 |
+| ✅ | `colr.009.001.05` **latest** | Margin Call Dispute Notification | 161 | 2 | 6 |
+| ✅ | `colr.010.001.03` | Collateral Substitution Request | 945 | 10 | 29 |
+| ✅ | `colr.010.001.04` | Collateral Substitution Request | 937 | 10 | 29 |
+| ✅ | `colr.010.001.05` **latest** | Collateral Substitution Request | 1,021 | 36 | 30 |
+| ✅ | `colr.011.001.03` | Collateral Substitution Response | 130 | 2 | 5 |
+| ✅ | `colr.011.001.04` | Collateral Substitution Response | 130 | 2 | 5 |
+| ✅ | `colr.011.001.05` **latest** | Collateral Substitution Response | 142 | 4 | 6 |
+| ✅ | `colr.012.001.03` | Collateral Substitution Confirmation | 121 | 0 | 4 |
+| ✅ | `colr.012.001.04` | Collateral Substitution Confirmation | 121 | 0 | 4 |
+| ✅ | `colr.012.001.05` **latest** | Collateral Substitution Confirmation | 133 | 2 | 5 |
+| ✅ | `colr.013.001.03` | Interest Payment Request | 234 | 2 | 10 |
+| ✅ | `colr.013.001.04` | Interest Payment Request | 234 | 2 | 10 |
+| ✅ | `colr.013.001.05` **latest** | Interest Payment Request | 246 | 4 | 11 |
+| ✅ | `colr.014.001.03` | Interest Payment Response | 224 | 0 | 9 |
+| ✅ | `colr.014.001.04` | Interest Payment Response | 224 | 0 | 9 |
+| ✅ | `colr.014.001.05` **latest** | Interest Payment Response | 236 | 2 | 10 |
+| ✅ | `colr.015.001.03` | Interest Payment Statement | 174 | 0 | 4 |
+| ✅ | `colr.015.001.04` | Interest Payment Statement | 181 | 0 | 5 |
+| ✅ | `colr.015.001.05` **latest** | Interest Payment Statement | 205 | 4 | 7 |
+| ✅ | `colr.016.001.02` | Collateral And Exposure Report | 435 | 4 | 17 |
+| ✅ | `colr.016.001.03` | Collateral And Exposure Report | 435 | 4 | 17 |
+| ✅ | `colr.016.001.04` | Collateral And Exposure Report | 450 | 4 | 17 |
+| ✅ | `colr.016.001.05` **latest** | Collateral And Exposure Report | 502 | 13 | 19 |
+| ✅ | `colr.019.001.01` **latest** | Triparty Collateral Transaction Instruction | 688 | 23 | 24 |
+| ✅ | `colr.020.001.01` **latest** | Triparty Collateral Transaction Instruction Processing Status Advice | 703 | 20 | 28 |
+| ✅ | `colr.021.001.01` **latest** | Triparty Collateral Allegement Notification | 460 | 13 | 20 |
+| ✅ | `colr.022.001.01` **latest** | Triparty Collateral And Exposure Report | 994 | 32 | 34 |
+| ✅ | `colr.023.001.01` **latest** | Triparty Collateral Status Advice | 694 | 20 | 14 |
+| ✅ | `colr.024.001.01` **latest** | Triparty Collateral Allegement Notification Cancellation Advice | 286 | 4 | 10 |
+
+[All areas](../MessageCoverage.md)

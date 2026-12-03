@@ -9,6 +9,14 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Attributes of a pension.
 /// </remarks>
+[SpecificationRule("BlockTransferRetirementAgeProtectionRule", "If BlockTransfer is \"false\" or \"0\" (No), then RetirementAgeProtection is not allowed. If BlockTransfer is \"true\" or \"1\" (Yes), then RetirementAgeProtection may be present.")]
+[SpecificationRule("RetirementAgeRule", "If RetirementAgeProtection is \"false\" or \"0\" (No), then RetirementAge is not allowed. If RetirementAgeProtection is \"true\" or \"1\" (Yes), then RetirementAge may be present.")]
+[SpecificationRule("BlockTransferTaxFreeCashProtectionRule", "If BlockTransfer is \"false\" or \"0\" (No), then TaxFreeCashProtection is not allowed. If BlockTransfer is \"true\" or \"1\" (Yes), then TaxFreeCashProtection may be present.")]
+[SpecificationRule("TaxFreeCashAmountRule", "If TaxFreeCashProtection is \"false\" or \"0\" (No), then TaxFreeCashAmount is not allowed. If TaxFreeCashProtection is \"true\" or \"1\" (Yes), then TaxFreeCashAmount may be present.")]
+[SpecificationRule("RingFencedDrawdownAssets1Rule", "If DrawdownStatus/Code/NONE (None) is present, then RingFencedDrawdownAssets is not allowed.")]
+[SpecificationRule("TaxFreeCashAndValueRule", "If TaxFreeCashProtection is \"true\" or \"1\" (Yes), then TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme must be present. If TaxFreeCashProtection is \"false\" or \"0\" (Yes), then TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme may be present.")]
+[SpecificationRule("TransferScopeTrancheIdentification1Rule", "If TransferScope/Code/SDDT (DrawdownTranche) is not present, then DrawdownTrancheIdentification is not allowed. If TransferScope/Code/SDDT (DrawdownTranche) is present, then DrawdownTrancheIdentification may be present.")]
+[SpecificationRule("RingFencedDrawdownAssets2Rule", "If DrawdownStatus/Code/PART (Partial) or FULL (Full) is present, then RingFencedDrawdownAssets must be present.")]
 public partial class Pension3Validator : AbstractValidator<IPension3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

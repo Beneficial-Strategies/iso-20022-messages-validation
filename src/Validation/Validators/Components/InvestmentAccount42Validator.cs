@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Account between an investor(s) and a fund manager or a fund. The account can contain holdings in any investment fund or investment fund class managed (or distributed) by the fund manager, within the same fund family.
 /// </remarks>
+[SpecificationRule("AccountOrOwner1Rule", "If AccountIdentification is not present, then OwnerIdentification must be present. Both AccountIdentification and OwnerIdentification may be present.")]
+[SpecificationRule("AccountOrOwner2Rule", "If OwnerIdentification is not present, then AccountIdentification must be present. Both OwnerIdentification and AccountIdentification may be present.")]
 public partial class InvestmentAccount42Validator : AbstractValidator<IInvestmentAccount42>
 {
     /// <summary>Validates with the given validators of its members.</summary>

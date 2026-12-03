@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the process type used for the trade repository reconciliation.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "Following Must be True /ReportType Must be present Or /BothCounterpartiesReporting Must be present Or /PairedStatus Must be present Or /LoanReconciliationStatus Must be present Or /CollateralReconciliationStatus Must be present Or /ModificationStatus Must be present")]
 public partial class ReconciliationFlag2Validator : AbstractValidator<IReconciliationFlag2>
 {
     /// <summary>Validates the type.</summary>

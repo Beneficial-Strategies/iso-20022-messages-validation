@@ -26,6 +26,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// - provide a third party with a copy of a message for information,
 /// - re-send to a third party a copy of a message for information using the relevant elements in the Business Application Header.
 /// </remarks>
+[SpecificationRule("BalanceForAccountOrSubAccountDetailsRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes), then either BalanceForAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is FALSE (No), then BalanceForAccount and SubAccountDetails must be absent.")]
+[SpecificationRule("BalanceForAccountReportingRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is FALSE (NO), then BalanceForAccount must be present and Sub Account Details must be absent.")]
+[SpecificationRule("SubAccountDetailsBalanceForAccountPresenceRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present and BalanceForAccount must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress3Rule", "Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.")]
 public partial class SecuritiesBalanceAccountingReport002V11Validator : AbstractValidator<ISecuritiesBalanceAccountingReport002V11>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -50,7 +56,7 @@ public partial class SecuritiesBalanceAccountingReport002V11Validator : Abstract
         RuleFor(x => x.AccountServicer).SetValidator(partyIdentification157Validator!);
         RuleFor(x => x.SafekeepingAccount).SetValidator(securitiesAccount42Validator!);
         RuleFor(x => x.BlockChainAddressOrWallet).SetValidator(blockChainAddressWallet10Validator!);
-        RuleFor(x => x.IntermediaryInformation).Must(c => c is null || c.Count() <= 10).WithMessage("SecuritiesBalanceAccountingReport002V11.IntermediaryInformation may have at most 10 items."); 
+        RuleFor(x => x.IntermediaryInformation).MaximumItems(10).WithMessage("SecuritiesBalanceAccountingReport002V11.IntermediaryInformation may have at most 10 items."); 
         RuleForEach(x => x.IntermediaryInformation).SetValidator(intermediary45Validator!);
         RuleForEach(x => x.BalanceForAccount).SetValidator(aggregateBalanceInformation43Validator!);
         RuleForEach(x => x.SubAccountDetails).SetValidator(subAccountIdentification68Validator!);

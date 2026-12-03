@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for an ISIN (International Securities Identification Number-ISO 6166) Identifier.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareISINIdentifier4Validator : AbstractValidator<ICompareISINIdentifier4>
 {
     /// <summary>Validates the type.</summary>

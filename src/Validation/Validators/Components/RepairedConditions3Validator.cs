@@ -17,9 +17,9 @@ public partial class RepairedConditions3Validator : AbstractValidator<IRepairedC
         IValidator<ICommission11> commission11Validator
     )
     {
-        RuleFor(x => x.RepairedCharge).Must(c => c is null || c.Count() <= 10).WithMessage("RepairedConditions3.RepairedCharge may have at most 10 items."); 
+        RuleFor(x => x.RepairedCharge).MaximumItems(10).WithMessage("RepairedConditions3.RepairedCharge may have at most 10 items."); 
         RuleForEach(x => x.RepairedCharge).SetValidator(charge19Validator!);
-        RuleFor(x => x.RepairedCommission).Must(c => c is null || c.Count() <= 10).WithMessage("RepairedConditions3.RepairedCommission may have at most 10 items."); 
+        RuleFor(x => x.RepairedCommission).MaximumItems(10).WithMessage("RepairedConditions3.RepairedCommission may have at most 10 items."); 
         RuleForEach(x => x.RepairedCommission).SetValidator(commission11Validator!);
         AddHandWrittenRules();
     }

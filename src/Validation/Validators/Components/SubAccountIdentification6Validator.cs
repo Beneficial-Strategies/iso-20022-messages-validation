@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Account to or from which a securities entry is made.
 /// </remarks>
+[SpecificationRule("TransactionOnSubAccountRule", "If ActivityIndicator is \"true\" or \"1\" (Yes), then TransactionOnSubAccount must be present. If ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnSubAccount is not allowed.")]
 public partial class SubAccountIdentification6Validator : AbstractValidator<ISubAccountIdentification6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

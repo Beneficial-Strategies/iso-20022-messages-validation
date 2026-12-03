@@ -26,7 +26,7 @@ public partial class BillingMethod1Validator : AbstractValidator<IBillingMethod1
         RuleFor(x => x.TotalCharge).NotNull().WithMessage("BillingMethod1.TotalCharge is required (1..1)."); 
         RuleFor(x => x.TotalCharge).SetValidator(billingServicesAmount2Validator!);
         RuleFor(x => x.TaxIdentification).NotEmpty().WithMessage("BillingMethod1.TaxIdentification must have at least 1 item(s) (1..3)."); 
-        RuleFor(x => x.TaxIdentification).Must(c => c is null || c.Count() <= 3).WithMessage("BillingMethod1.TaxIdentification may have at most 3 items."); 
+        RuleFor(x => x.TaxIdentification).MaximumItems(3).WithMessage("BillingMethod1.TaxIdentification may have at most 3 items."); 
         RuleForEach(x => x.TaxIdentification).SetValidator(billingServicesTax1Validator!);
         AddHandWrittenRules();
     }

@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Possible valuation factors.
 /// </remarks>
+[SpecificationRule("ValuationFactorPresenceRule", "If inflation factor, haircut and pool factor are absent then valuation factor must be present.")]
+[SpecificationRule("InflationFactorPresenceRule", "If valuation inflation factor, haircut and pool factor are absent then inflation factor must be present.")]
+[SpecificationRule("HaircutFactorPresenceRule", "If valuation factor, inflation factor and pool factor are absent then haircut must be present.")]
+[SpecificationRule("PoolFactorPresenceRule", "If valuation factor, inflation factor and haircut are absent then pool factor must be present.")]
 public partial class ValuationFactorBreakdown1Validator : AbstractValidator<IValuationFactorBreakdown1>
 {
     /// <summary>Validates the type.</summary>

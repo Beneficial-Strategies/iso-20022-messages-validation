@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// TimeFrame elements that define a period as number of days before or after a activity.
 /// </remarks>
+[SpecificationRule("TradeMinusRule", "If TradeMinus element is present then NonWorkingDayAdjustment element must also be present.")]
+[SpecificationRule("NonWorkingDayAdjustmentRule", "If NonWorkingDayAdjustment element is present then TradeMinus element must also be present.")]
 public partial class TimeFrame3Validator : AbstractValidator<ITimeFrame3>
 {
     /// <summary>Validates the type.</summary>

@@ -9,6 +9,13 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of characteristics that apply to the debit side of the payment transactions included in the credit transfer transaction initiation.
 /// </remarks>
+[SpecificationRule("PaymentTypeInformationRule", "If PaymentTypeInformation is present, then CreditTransferTransactionInformation/PaymentTypeInformation is not allowed.")]
+[SpecificationRule("ChequeInstructionRule", "If PaymentMethod is CHK, then CreditTransferTransactionInformation/ChequeInstruction is optional. If PaymentMethod is different from CHK, then CreditTransferTransactionInformation/ChequeInstruction is not allowed. Rule rationale: ChequeInstructionDetails may be present if the payment method is Cheque. It must not be present if the payment method is 'Transfer'.")]
+[SpecificationRule("ChargesAccountRule", "If ChargesAccountAgent is present, then ChargesAccount must be present.")]
+[SpecificationRule("ChargesAccountAgentRule", "If ChargesAccountAgent is present, it must contain a branch of the DebtorAgent. It must not contain a completely different financial institution.")]
+[SpecificationRule("CreditorAndOrCreditorAccountRule", "If PaymentMethod is CHK, then CreditTransferTransactionInformation/CreditorAccount is not allowed. If PaymentMethod is different from CHK and if CreditTransferTransactionInformation/Creditor is not present, then CreditTransferTransactionInformation/CreditorAccount is mandatory. If PaymentMethod is different from CHK and if CreditTransferTransactionInformation/Creditor is present, then CreditTransferTransactionInformation/CreditorAccount is optional.")]
+[SpecificationRule("CreditorAgentRule", "If PaymentMethod is CHK and if CreditTransferTransactionInformation/ ChequeInstruction/DeliveryMethod is present and is equal to MLFA, CRFA, RGFA or PUFA, then CreditTransferTransactionInformation/CreditorAgent is mandatory. If PaymentMethod is CHK and if CreditTransferTransactionInformation/ ChequeInstruction/DeliveryMethod is not present or is not equal to MLFA, CRFA, RGFA or PUFA, then CreditTransferTransactionInformation/CreditorAgent is not allowed.")]
+[SpecificationRule("ChargeBearerRule", "If ChargeBearer is present, then CreditTransferTransactionInformation/ChargeBearer is not allowed. If CreditTransferTransactionInformation/ChargeBearer is present, then ChargeBearer is not allowed. CreditTransferTransactionInformation/ChargeBearer and ChargeBearer may both be absent.")]
 public partial class PaymentInstructionInformation1Validator : AbstractValidator<IPaymentInstructionInformation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Describes how interest rates are reported.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of the 2 elements must be present.")]
 public partial class InterestRateContractTerm3Validator : AbstractValidator<IInterestRateContractTerm3>
 {
     /// <summary>Validates the type.</summary>

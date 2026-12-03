@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a security.
 /// </remarks>
+[SpecificationRule("DescriptionPresenceRule", "If Description is not present then either ISIN or at least one occurrence of OtherIdentification must be present.")]
+[SpecificationRule("OtherIdentificationPresenceRule", "If OtherIdentification is not present then either ISIN or Description must be present.")]
+[SpecificationRule("ISINPresenceRule", "If ISIN is not present then either Description or at least one occurrence of OtherIdentification must be present.")]
+[SpecificationRule("DescriptionUsageRule", "Description must be used alone as the last resort.")]
 public partial class SecurityIdentification15Validator : AbstractValidator<ISecurityIdentification15>
 {
     /// <summary>Validates with the given validators of its members.</summary>

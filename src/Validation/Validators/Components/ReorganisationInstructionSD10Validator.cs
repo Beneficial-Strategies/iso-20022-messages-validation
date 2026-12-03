@@ -21,7 +21,7 @@ public partial class ReorganisationInstructionSD10Validator : AbstractValidator<
         IValidator<IDeceasedStatusSD1> deceasedStatusSD1Validator
     )
     {
-        RuleFor(x => x.TransactionSequence).Must(c => c is null || c.Count() <= 99).WithMessage("ReorganisationInstructionSD10.TransactionSequence may have at most 99 items."); 
+        RuleFor(x => x.TransactionSequence).MaximumItems(99).WithMessage("ReorganisationInstructionSD10.TransactionSequence may have at most 99 items."); 
         RuleForEach(x => x.TransactionSequence).SetValidator(instructionsTransactionsSequence1Validator!);
         RuleFor(x => x.TotalOversubscriptionQuantity).SetValidator(financialInstrumentQuantity4Validator!);
         RuleFor(x => x.AcknowledgementDetails).SetValidator(corporateActionAcknowledgementSD1Validator!);

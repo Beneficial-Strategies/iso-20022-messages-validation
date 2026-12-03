@@ -33,6 +33,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// When grouping is set to Mixed, the PaymentInformation block may be present once or may be repeated. Each sequence
 /// of the PaymentInformation block may contain one or several CreditTransferTransactionInformation block(s).
 /// </remarks>
+[SpecificationRule("Grouping1Rule", "If GroupHeader/Grouping is present and equals GRPD, then one and only one occurrence of PaymentInformation must be present.")]
+[SpecificationRule("Grouping2Rule", "If GroupHeader/Grouping is present and equals SNGL, then each occurrence of PaymentInformation must contain one and only one occurrence of PaymentInformation/CreditTransferTransactionInformation.")]
 public partial class CustomerCreditTransferInitiationV02Validator : AbstractValidator<ICustomerCreditTransferInitiationV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>

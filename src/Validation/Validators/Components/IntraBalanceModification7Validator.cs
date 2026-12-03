@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the modification requests data in the report.
 /// </remarks>
+[UncheckedSpecificationRule("CashAccountRule", "CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both.", "the text names Cancellation(*)/CashAccount in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[UncheckedSpecificationRule("CashAccountOwnerRule", "CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both.", "the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[UncheckedSpecificationRule("ProcessingStatusRule", "ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both.", "the text names Cancellation(*)/ProcessingStatus in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[UncheckedSpecificationRule("CashAccountServicerRule", "CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both.", "the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
 public partial class IntraBalanceModification7Validator : AbstractValidator<IIntraBalanceModification7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

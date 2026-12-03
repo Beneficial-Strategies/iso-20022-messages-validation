@@ -24,7 +24,7 @@ public partial class IndividualOrderStatusAndReason7Validator : AbstractValidato
         RuleFor(x => x.OrderReference).NotDefaultValue().WithMessage("IndividualOrderStatusAndReason7.OrderReference is required (1..1)."); 
         RuleFor(x => x.OrderStatus).NotNull().WithMessage("IndividualOrderStatusAndReason7.OrderStatus is required (1..1)."); 
         RuleFor(x => x.OrderStatus).SetValidator(orderStatus5ChoiceValidator!);
-        RuleFor(x => x.RepairedFee).Must(c => c is null || c.Count() <= 10).WithMessage("IndividualOrderStatusAndReason7.RepairedFee may have at most 10 items."); 
+        RuleFor(x => x.RepairedFee).MaximumItems(10).WithMessage("IndividualOrderStatusAndReason7.RepairedFee may have at most 10 items."); 
         RuleForEach(x => x.RepairedFee).SetValidator(fee3Validator!);
         RuleFor(x => x.StatusInitiator).SetValidator(partyIdentification113Validator!);
         RuleFor(x => x.OrderData).SetValidator(fundOrderData5Validator!);

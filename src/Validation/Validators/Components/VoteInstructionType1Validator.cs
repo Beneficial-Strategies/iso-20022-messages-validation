@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Vote options for a resolution.
 /// </remarks>
+[SpecificationRule("AdditionalInformationRule", "If AdditionalInformation is present, then VoteInstructionTypeCode/Proprietary/Identification must be present.")]
 public partial class VoteInstructionType1Validator : AbstractValidator<IVoteInstructionType1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

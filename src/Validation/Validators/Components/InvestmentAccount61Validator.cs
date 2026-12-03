@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a securities account and its characteristics.
 /// </remarks>
+[SpecificationRule("ReinvestmentPercentage1Rule", "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100.")]
+[SpecificationRule("IncomePreferenceReinvestment1Rule", "If IncomePreference is CASH (Cash), then ReinvestmentDetails is not allowed.")]
 public partial class InvestmentAccount61Validator : AbstractValidator<IInvestmentAccount61>
 {
     /// <summary>Validates with the given validators of its members.</summary>

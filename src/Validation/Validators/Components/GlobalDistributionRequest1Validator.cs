@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the global distribution.
 /// </remarks>
+[SpecificationRule("MovementRule", "At least one occurrence of either CashMovement or SecuritiesMovement must be present. Both may be present.")]
 public partial class GlobalDistributionRequest1Validator : AbstractValidator<IGlobalDistributionRequest1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

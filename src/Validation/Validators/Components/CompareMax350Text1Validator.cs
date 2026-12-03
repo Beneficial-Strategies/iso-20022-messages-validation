@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a text field of 350 characters.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareMax350Text1Validator : AbstractValidator<ICompareMax350Text1>
 {
     /// <summary>Validates the type.</summary>

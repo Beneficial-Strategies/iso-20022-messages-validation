@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information on the charges related to the payment transaction.
 /// </remarks>
+[SpecificationRule("ChargesAccountTransactionOrRecord2Rule", "When Record/ChargesAccount is present or Record/ChargesAccountOwner is present then ChargesAccount must be absent and ChargesAccountOwner must be absent.")]
+[SpecificationRule("ChargesAccountTransactionOrRecord1Rule", "When ChargesAccount is present or ChargesAccountOwner is present then Record/ChargesAccount must be absent and Record/ChargesAccountOwner must be absent.")]
 public partial class ChargesPerTransaction5Validator : AbstractValidator<IChargesPerTransaction5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

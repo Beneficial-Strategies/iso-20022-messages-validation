@@ -33,7 +33,7 @@ public partial class SecuritiesBalanceTransparencyReportStatusAdviceV01Validator
         RuleFor(x => x.RelatedStatement).SetValidator(statementReference1Validator!);
         RuleFor(x => x.Status).NotNull().WithMessage("SecuritiesBalanceTransparencyReportStatusAdviceV01.Status is required (1..1)."); 
         RuleFor(x => x.Status).SetValidator(reportItemStatus1ChoiceValidator!);
-        RuleFor(x => x.NumberOfItemsPerStatus).Must(c => c is null || c.Count() <= 2).WithMessage("SecuritiesBalanceTransparencyReportStatusAdviceV01.NumberOfItemsPerStatus may have at most 2 items."); 
+        RuleFor(x => x.NumberOfItemsPerStatus).MaximumItems(2).WithMessage("SecuritiesBalanceTransparencyReportStatusAdviceV01.NumberOfItemsPerStatus may have at most 2 items."); 
         RuleForEach(x => x.NumberOfItemsPerStatus).SetValidator(numberOfItemsPerStatus1Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
         AddHandWrittenRules();

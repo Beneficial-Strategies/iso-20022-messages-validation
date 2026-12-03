@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the details reason for the investigation request.
 /// </remarks>
+[SpecificationRule("InvestigationReasonAndAdditionalRequestDataRule", "If Reason/Code is Narrative (NARR), then AdditionalRequestData must be present.")]
 public partial class InvestigationReason2Validator : AbstractValidator<IInvestigationReason2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -32,7 +32,7 @@ public partial class VoteParameters3Validator : AbstractValidator<IVoteParameter
         RuleFor(x => x.RevocabilitySTPDeadline).SetValidator(dateFormat2ChoiceValidator!);
         RuleFor(x => x.RevocabilityMarketDeadline).SetValidator(dateFormat2ChoiceValidator!);
         RuleFor(x => x.BeneficialOwnerDisclosure).NotDefaultValue().WithMessage("VoteParameters3.BeneficialOwnerDisclosure is required (1..1)."); 
-        RuleFor(x => x.VoteInstructionType).Must(c => c is null || c.Count() <= 8).WithMessage("VoteParameters3.VoteInstructionType may have at most 8 items."); 
+        RuleFor(x => x.VoteInstructionType).MaximumItems(8).WithMessage("VoteParameters3.VoteInstructionType may have at most 8 items."); 
         RuleFor(x => x.IncentivePremium).SetValidator(incentivePremium3Validator!);
         RuleFor(x => x.VoteWithPremiumDeadline).SetValidator(dateFormat2ChoiceValidator!);
         RuleFor(x => x.VoteWithPremiumSTPDeadline).SetValidator(dateFormat2ChoiceValidator!);

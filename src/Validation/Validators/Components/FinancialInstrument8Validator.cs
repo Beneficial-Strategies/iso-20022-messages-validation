@@ -18,7 +18,7 @@ public partial class FinancialInstrument8Validator : AbstractValidator<IFinancia
     )
     {
         RuleFor(x => x.Identification).NotEmpty().WithMessage("FinancialInstrument8.Identification must have at least 1 item(s) (1..10)."); 
-        RuleFor(x => x.Identification).Must(c => c is null || c.Count() <= 10).WithMessage("FinancialInstrument8.Identification may have at most 10 items."); 
+        RuleFor(x => x.Identification).MaximumItems(10).WithMessage("FinancialInstrument8.Identification may have at most 10 items."); 
         RuleForEach(x => x.Identification).SetValidator(securityIdentification3ChoiceValidator!);
         When(x => x.DenominationCurrency is not null, () => RuleFor(x => x.DenominationCurrency!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
         RuleFor(x => x.DualFundIndicator).NotDefaultValue().WithMessage("FinancialInstrument8.DualFundIndicator is required (1..1)."); 

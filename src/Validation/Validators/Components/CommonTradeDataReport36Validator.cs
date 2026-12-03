@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to contract and transaction details.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of the 2 elements must be present.")]
 public partial class CommonTradeDataReport36Validator : AbstractValidator<ICommonTradeDataReport36>
 {
     /// <summary>Validates with the given validators of its members.</summary>

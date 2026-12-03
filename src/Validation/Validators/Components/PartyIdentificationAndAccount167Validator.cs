@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Party and account details.
 /// </remarks>
+[SpecificationRule("IdentificationNationalityOfInvestorRule", "Identification and/or Nationality must be present.")]
 public partial class PartyIdentificationAndAccount167Validator : AbstractValidator<IPartyIdentificationAndAccount167>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics that apply to the credit side of the payment transactions included in the direct debit initiation.
 /// </remarks>
+[SpecificationRule("ChargeBearerRule", "If ChargeBearer is present, then DirectDebitTransactionInformation/ChargeBearer is not allowed. If DirectDebitTransactionInformation/ChargeBearer is present, then ChargeBearer is not allowed. DirectDebitTransactionInformation/ChargeBearer and ChargeBearer may both be absent.")]
+[SpecificationRule("ChargesAccountRule", "If ChargesAccountAgent is present, then ChargesAccount must be present.")]
+[SpecificationRule("PaymentTypeInformationRule", "If PaymentTypeInformation is present, then DirectDebitTransactionInformation/PaymentTypeInformation is not allowed.")]
+[SpecificationRule("CreditorSchemeIdentificationRule", "If CreditorSchemeIdentification is present, then DirectDebitTransactionInformation/CreditorSchemeIdentification is not allowed. If DirectDebitTransactionInformation/CreditorSchemeIdentification is present, then CreditorSchemeIdentification is not allowed. DirectDebitTransactionInformation/CreditorSchemeIdentification and CreditorSchemeIdentification may both be absent.")]
+[SpecificationRule("UltimateCreditorRule", "If UltimateCreditor is present, then DirectDebitTransactionInformation/UltimateCreditor is not allowed. If DirectDebitTransactionInformation/UltimateCreditor is present, then UltimateCreditor is not allowed. DirectDebitTransactionInformation/UltimateCreditor and UltimateCreditor may both be absent.")]
+[SpecificationRule("ChargesAccountAgentRule", "If ChargesAccountAgent is present, then it must contain a branch of the CreditorAgent. It must not contain a completely different agent.")]
 public partial class PaymentInstruction7Validator : AbstractValidator<IPaymentInstruction7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

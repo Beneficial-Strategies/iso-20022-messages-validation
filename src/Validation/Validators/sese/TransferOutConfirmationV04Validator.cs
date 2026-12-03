@@ -14,6 +14,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// The TransferOutConfirmation message is used to confirm the withdrawal of a financial instrument from the owner's account and its delivery to another own account, or to a third party, has taken place.
 /// The reference of the transfer confirmation is identified in TransferConfirmationReference. The reference of the original transfer instruction is specified in TransferReference. The message identification of the TransferOutInstruction message in which the transfer instruction was conveyed may also be quoted in RelatedReference.
 /// </remarks>
+[SpecificationRule("RequestedSettlementDateRule", "Either TransferDetails\\RequestedSettlementDate or SettlementDetails\\RequestedSettlementDate may be present, but not both.")]
+[SpecificationRule("EffectiveSettlementDateRule", "Either TransferDetails\\EffectiveSettlementDate or SettlementDetails\\Effective Settlement Date may be present, but not both.")]
 public partial class TransferOutConfirmationV04Validator : AbstractValidator<ITransferOutConfirmationV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

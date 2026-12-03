@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the securities trade.
 /// </remarks>
+[UncheckedSpecificationRule("TradeDateRule", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.", "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it")]
+[SpecificationRule("SettlementAmountRule", "If the instruction is against payment, then SettlementAmount must be present.")]
+[SpecificationRule("ReceivingParty1Rule", "If the instruction is a delivery, then ReceivingParty 1 must be present.")]
+[SpecificationRule("DeliveringParty1Rule", "If the instruction is a receive, then DeliveringParty1 must be present.")]
 public partial class SecuritiesTradeDetails57Validator : AbstractValidator<ISecuritiesTradeDetails57>
 {
     /// <summary>Validates with the given validators of its members.</summary>

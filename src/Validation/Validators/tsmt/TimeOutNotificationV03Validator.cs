@@ -35,7 +35,7 @@ public partial class TimeOutNotificationV03Validator : AbstractValidator<ITimeOu
         RuleFor(x => x.EstablishedBaselineIdentification).SetValidator(documentIdentification3Validator!);
         RuleFor(x => x.TransactionStatus).NotNull().WithMessage("TimeOutNotificationV03.TransactionStatus is required (1..1)."); 
         RuleFor(x => x.TransactionStatus).SetValidator(transactionStatus4Validator!);
-        RuleFor(x => x.UserTransactionReference).Must(c => c is null || c.Count() <= 2).WithMessage("TimeOutNotificationV03.UserTransactionReference may have at most 2 items."); 
+        RuleFor(x => x.UserTransactionReference).MaximumItems(2).WithMessage("TimeOutNotificationV03.UserTransactionReference may have at most 2 items."); 
         RuleForEach(x => x.UserTransactionReference).SetValidator(documentIdentification5Validator!);
         RuleFor(x => x.TimeOutDescription).NotNull().WithMessage("TimeOutNotificationV03.TimeOutDescription is required (1..1)."); 
         RuleFor(x => x.TimeOutDescription).SetValidator(timeOutResult2Validator!);

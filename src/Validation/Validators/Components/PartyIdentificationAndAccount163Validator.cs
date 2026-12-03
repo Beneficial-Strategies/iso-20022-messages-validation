@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about identification and account of the party.
 /// </remarks>
+[UncheckedSpecificationRule("AdditionalInforrmationRule", "The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.", "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)")]
 public partial class PartyIdentificationAndAccount163Validator : AbstractValidator<IPartyIdentificationAndAccount163>
 {
     /// <summary>Validates with the given validators of its members.</summary>

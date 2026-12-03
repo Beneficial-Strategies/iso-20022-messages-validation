@@ -22,7 +22,7 @@ public partial class DTCCCAINSD1V04Validator : AbstractValidator<IDTCCCAINSD1V04
         RuleForEach(x => x.OptionalDividend).SetValidator(optionalDividendAccountQuantitySD3Validator!);
         RuleForEach(x => x.TaxExempt).SetValidator(taxExemptQuantitySD2Validator!);
         RuleForEach(x => x.WireInstruction).SetValidator(wireInstructionSD3Validator!);
-        RuleFor(x => x.ReorganisationInstructionDetails).Must(c => c is null || c.Count() <= 12).WithMessage("DTCCCAINSD1V04.ReorganisationInstructionDetails may have at most 12 items."); 
+        RuleFor(x => x.ReorganisationInstructionDetails).MaximumItems(12).WithMessage("DTCCCAINSD1V04.ReorganisationInstructionDetails may have at most 12 items."); 
         RuleForEach(x => x.ReorganisationInstructionDetails).SetValidator(reorganisationInstructionDetailsSD1Validator!);
         AddHandWrittenRules();
     }

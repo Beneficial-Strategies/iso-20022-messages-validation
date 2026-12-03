@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a date and time.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareDateTime3Validator : AbstractValidator<ICompareDateTime3>
 {
     /// <summary>Validates the type.</summary>

@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Account to or from which a securities entry is made.
 /// </remarks>
+[UncheckedSpecificationRule("SubSafekeepingReportingRule", "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver.", "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data")]
+[SpecificationRule("ActivityAndBalanceForSubAccount1Rule", "If the ActivityIndicator is \"true\" (Yes), then at least one occurrence of BalanceForSubAccount must be present.")]
+[SpecificationRule("ActivityAndBalanceForSubAccount2Rule", "If the ActivityIndicator is \"false\" (No), then BalanceForSubAccount must be absent.")]
 public partial class SubAccountIdentification75Validator : AbstractValidator<ISubAccountIdentification75>
 {
     /// <summary>Validates with the given validators of its members.</summary>

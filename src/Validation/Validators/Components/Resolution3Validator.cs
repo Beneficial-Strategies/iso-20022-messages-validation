@@ -18,7 +18,7 @@ public partial class Resolution3Validator : AbstractValidator<IResolution3>
     {
         RuleFor(x => x.IssuerLabel).NotDefaultValue().WithMessage("Resolution3.IssuerLabel is required (1..1)."); 
         RuleFor(x => x.ForInformationOnly).NotDefaultValue().WithMessage("Resolution3.ForInformationOnly is required (1..1)."); 
-        RuleFor(x => x.VoteInstructionType).Must(c => c is null || c.Count() <= 8).WithMessage("Resolution3.VoteInstructionType may have at most 8 items."); 
+        RuleFor(x => x.VoteInstructionType).MaximumItems(8).WithMessage("Resolution3.VoteInstructionType may have at most 8 items."); 
         RuleFor(x => x.Entitlement).SetValidator(entitlement1ChoiceValidator!);
         AddHandWrittenRules();
     }

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reason for a rejected cancellation status.
 /// </remarks>
+[SpecificationRule("AdditionalReasonInforrmationRule", "AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.")]
 public partial class RejectedStatusReason28Validator : AbstractValidator<IRejectedStatusReason28>
 {
     /// <summary>Validates with the given validators of its members.</summary>

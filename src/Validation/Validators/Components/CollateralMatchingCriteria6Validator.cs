@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Compares information related to both sides of a collateral.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CollateralMatchingCriteria6Validator : AbstractValidator<ICollateralMatchingCriteria6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

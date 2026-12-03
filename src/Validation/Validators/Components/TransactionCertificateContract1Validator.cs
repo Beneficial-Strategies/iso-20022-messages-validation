@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Certificate and contract reference of a transaction.
 /// </remarks>
+[SpecificationRule("TransactionAmountInContractCurrencyPresenceRule", "If ContractReference/RegisteredContractIdentification is absent then TransactionAmountInContractCurrency must be absent.")]
 public partial class TransactionCertificateContract1Validator : AbstractValidator<ITransactionCertificateContract1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

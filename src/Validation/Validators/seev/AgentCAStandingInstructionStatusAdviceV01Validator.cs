@@ -13,6 +13,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// When this message is used to report the status of a standing instruction request, the building block Standing Instruction Request Identification must be present.
 /// When this message is used to report the status of a standing instruction cancellation request, the building block Standing Instruction Cancellation Request Identification must be present.
 /// </remarks>
+[SpecificationRule("StandingInstructionCancellationRequestStatusRule", "If AgentCAStandingInstructionCancellationRequestIdentification is present, then StandingInstructionCancellationRequestStatus must be present.")]
+[SpecificationRule("StandingInstructionRequestStatusRule", "If AgentCAStandingInstructionRequestIdentification is present, then StandingInstructionRequestStatus must be present.")]
 public partial class AgentCAStandingInstructionStatusAdviceV01Validator : AbstractValidator<IAgentCAStandingInstructionStatusAdviceV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

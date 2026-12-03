@@ -16,6 +16,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// - re-send to a third party a copy of a message for information (the sub-function of the message is Copy Duplicate),
 /// using the relevant elements in the business application header (BAH).
 /// </remarks>
+[UncheckedSpecificationRule("CorporateActionEventIdentificationRule", "If the CorporateActionInstruction message was unsolicited (that is, this instruction has not been preceded by a CorporateActionNotification), then, CorporateActionGeneralInformation/CorporateActionEventIdentification must be NONREF.", "whether the instruction was unsolicited (not preceded by a CorporateActionNotification) is a relation to another message and is not in the message data, so the condition cannot be evaluated")]
 public partial class CorporateActionInstructionCancellationRequestV06Validator : AbstractValidator<ICorporateActionInstructionCancellationRequestV06>
 {
     /// <summary>Validates with the given validators of its members.</summary>

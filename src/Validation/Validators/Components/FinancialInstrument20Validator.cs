@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Security that is a sub-set of an investment fund, and is governed by the same investment fund policy, eg, dividend option or valuation currency.
 /// </remarks>
+[UncheckedSpecificationRule("ISINIdentificationRule", "If CountryOfDomicile is AT, BE, CH, DE, ES, FR, GB, IE, IT, LU or NL then Identification\\ISIN must be present.", "names CountryOfDomicile and Identification/ISIN, elements that the type (FinancialInstrument20) does not have: a defect of the specification for this type")]
 public partial class FinancialInstrument20Validator : AbstractValidator<IFinancialInstrument20>
 {
     /// <summary>Validates the type.</summary>

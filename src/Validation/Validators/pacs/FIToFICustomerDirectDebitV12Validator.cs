@@ -16,6 +16,14 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pacs;
 /// The FItoFICustomerDirectDebit message may or may not contain mandate related information, that is extracts from a mandate, such as the MandateIdentification or DateOfSignature. The FIToFICustomerDirectDebit message must not be considered as a mandate.
 /// The FItoFICustomerDirectDebit message can be used in domestic and cross-border scenarios.
 /// </remarks>
+[SpecificationRule("InstructedAgentRule", "If GroupHeader/InstructedAgent is present, then DirectDebitTransactionInformation/InstructedAgent is not allowed.")]
+[SpecificationRule("InstructingAgentRule", "If GroupHeader/InstructingAgent is present, then DirectDebitTransactionInformation/InstructingAgent is not allowed.")]
+[SpecificationRule("TotalInterbankSettlementAmountRule", "If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount.")]
+[SpecificationRule("TotalInterbankSettlementAmountAndSumRule", "If GroupHeader/TotalInterbankSettlementAmount is present, then it must equal the sum of all occurrences of DirectDebitTransactionInformation/InterbankSettlementAmount.")]
+[SpecificationRule("GroupHeaderInterbankSettlementDateRule", "If GroupHeader/InterbankSettlementDate is present, then DirectDebitTransactionInformation/InterbankSettlementDate is not allowed.")]
+[SpecificationRule("TransactionInterbankSettlementDateRule", "If GroupHeader/InterbankSettlementDate is not present, then DirectDebitTransactionInformation/InterbankSettlementDate must be present.")]
+[SpecificationRule("PaymentTypeInformationRule", "If GroupHeader/PaymentTypeInformation is present, then DirectDebitTransactionInformation/PaymentTypeInformation is not allowed.")]
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class FIToFICustomerDirectDebitV12Validator : AbstractValidator<IFIToFICustomerDirectDebitV12>
 {
     /// <summary>Validates with the given validators of its members.</summary>

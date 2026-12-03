@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specification of the EU capital gain.
 /// </remarks>
+[SpecificationRule("OtherCodeRule", "If Structured is OTHR, then AdditionalInformation is mandatory.")]
 public partial class EUCapitalGain1Validator : AbstractValidator<IEUCapitalGain1>
 {
     /// <summary>Validates the type.</summary>

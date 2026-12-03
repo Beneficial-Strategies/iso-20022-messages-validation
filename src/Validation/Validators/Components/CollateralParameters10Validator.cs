@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters which explicitly state the conditions that must be fulfilled before a particular triparty collateral instruction/transaction  can be confirmed. These parameters are defined by the instructing party in compliance with triparty collateral rules in the market the instruction/transaction will take place.
 /// </remarks>
+[SpecificationRule("MainTradingAccountCollateralisationProviderRule", "The Main Trading Account Collateralisation indicator can be present only if the collateral side is the provider of collateral.")]
+[SpecificationRule("MainTradingAccountCollateralisationTransactionTypeRule", "The Main Trading Account Collateralisation Indicator can be present only if the Collateral Transaction Type is an initiation, a collateral adjustment, a principal adjustment or a margin adjustment.")]
 public partial class CollateralParameters10Validator : AbstractValidator<ICollateralParameters10>
 {
     /// <summary>Validates with the given validators of its members.</summary>

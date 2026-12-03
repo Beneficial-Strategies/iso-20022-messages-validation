@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Variables related to derivatives that are used to group derivatives together into positions for position sets and currency position sets reports.
 /// </remarks>
+[UncheckedSpecificationRule("OneElementPresentRule", "At least one element must be present.", "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed")]
 public partial class PositionSetDimensions16Validator : AbstractValidator<IPositionSetDimensions16>
 {
     /// <summary>Validates with the given validators of its members.</summary>

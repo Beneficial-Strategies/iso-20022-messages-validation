@@ -9,6 +9,18 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics that apply to the debit side of the payment transactions included in the credit transfer initiation.
 /// </remarks>
+[SpecificationRule("PaymentTypeInformationRule", "If PaymentTypeInformation is present, then CreditTransferTransactionInformation/PaymentTypeInformation is not allowed.")]
+[SpecificationRule("ChequeInstructionRule", "If PaymentMethod is different from CHK (Cheque), then CreditTransferTransactionInformation/ChequeInstruction is not allowed.")]
+[SpecificationRule("ChargesAccountRule", "If ChargesAccountAgent is present, then ChargesAccount must be present.")]
+[SpecificationRule("ChargesAccountAgentRule", "If ChargesAccountAgent is present, then it must contain a branch of the DebtorAgent. It must not contain a completely different agent.")]
+[SpecificationRule("ChargeBearerRule", "If ChargeBearer is present, then CreditTransferTransactionInformation/ChargeBearer is not allowed. If CreditTransferTransactionInformation/ChargeBearer is present, then ChargeBearer is not allowed. CreditTransferTransactionInformation/ChargeBearer and ChargeBearer may both be absent.")]
+[SpecificationRule("UltimateDebtorRule", "If UltimateDebtor is present, then CreditTransferTransactionInformation/UltimateDebtor is not allowed. If CreditTransferTransactionInformation/UltimateDebtor is present, then UltimateDebtor is not allowed. CreditTransferTransactionInformation/UltimateDebtor and UltimateDebtor may both be absent.")]
+[SpecificationRule("ChequeAndCreditorAccountRule", "If PaymentMethod is CHK (Cheque), then CreditTransferTransactionInformation/CreditorAccount is not allowed.")]
+[SpecificationRule("ChequeDeliveryAndCreditorAgentRule", "If PaymentMethod is CHK (Cheque) and CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod/Code is present and is equal to MLFA (MailToFinalAgent), CRFA (CourierToFinalAgent), RGFA (RegisteredMailToFinalAgent) or PUFA (PickUpByFinalAgent), then CreditTransferTransactionInformation/CreditorAgent must be present.")]
+[SpecificationRule("ChequeDeliveryAndNoCreditorAgentRule", "If PaymentMethod is CHK (Cheque) and CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod/Code is present and different from MLFA (MailToFinalAgent), CRFA (CourierToFinalAgent), RGFA (RegisteredMailToFinalAgent) or PUFA (PickUpByFinalAgent), then CreditTransferTransactionInformation/CreditorAgent is not allowed.")]
+[SpecificationRule("NonChequePaymentMethodRule", "If PaymentMethod is different from CHK (Cheque) and CreditTransferTransactionInformation/Creditor is not present, then CreditTransferTransactionInformation/CreditorAccount must be present.")]
+[SpecificationRule("ChequeNoDeliveryAndNoCreditorAgentRule", "If PaymentMethod is CHK (Cheque) and CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod is not present, then CreditTransferTransactionInformation/CreditorAgent is not allowed.")]
+[SpecificationRule("InstructionForDebtorAgentRule", "If InstructionForDebtorAgent is present, then CreditTransferTransactionInformation/InstructionForDebtorAgent is not allowed. If CreditTransferTransactionInformation/InstructionForDebtorAgent is present, then InstructionForDebtorAgent is not allowed. CreditTransferTransactionInformation/InstructionForDebtorAgent and InstructionForDebtorAgent may both be absent.")]
 public partial class PaymentInstruction30Validator : AbstractValidator<IPaymentInstruction30>
 {
     /// <summary>Validates with the given validators of its members.</summary>

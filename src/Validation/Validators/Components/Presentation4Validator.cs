@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information for the presentation of documents.
 /// </remarks>
+[SpecificationRule("ElectronicDetailsRule", "If /Medium/Code is equal to 'PAPR', then /Document[*]/ElectronicDetails[*] must be absent.")]
 public partial class Presentation4Validator : AbstractValidator<IPresentation4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -19,7 +20,7 @@ public partial class Presentation4Validator : AbstractValidator<IPresentation4>
     {
         RuleFor(x => x.Medium).SetValidator(presentationMedium1ChoiceValidator!);
         RuleForEach(x => x.Document).SetValidator(document11Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("Presentation4.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("Presentation4.AdditionalInformation may have at most 5 items."); 
 
         // ── ElectronicDetailsRule ── if Medium.Code equals Paper: Document[*].ElectronicDetails[*] is absent
         // If /Medium/Code is equal to 'PAPR', then /Document[*]/ElectronicDetails[*] must be absent.

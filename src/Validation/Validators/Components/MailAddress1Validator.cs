@@ -16,9 +16,9 @@ public partial class MailAddress1Validator : AbstractValidator<IMailAddress1>
         IValidator<IPostalAddress1> postalAddress1Validator
     )
     {
-        RuleFor(x => x.Correspondence).Must(c => c is null || c.Count() <= 5).WithMessage("MailAddress1.Correspondence may have at most 5 items."); 
+        RuleFor(x => x.Correspondence).MaximumItems(5).WithMessage("MailAddress1.Correspondence may have at most 5 items."); 
         RuleForEach(x => x.Correspondence).SetValidator(postalAddress1Validator!);
-        RuleFor(x => x.EmailAddress).Must(c => c is null || c.Count() <= 5).WithMessage("MailAddress1.EmailAddress may have at most 5 items."); 
+        RuleFor(x => x.EmailAddress).MaximumItems(5).WithMessage("MailAddress1.EmailAddress may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

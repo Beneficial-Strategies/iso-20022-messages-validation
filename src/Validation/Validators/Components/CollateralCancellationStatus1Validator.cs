@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the status (that is accept or reject) of the CollateralManagementCancellationRequest message.
 /// </remarks>
+[SpecificationRule("StatusRejectionReasonRule", "If Collateral StatusCode equals Rejected then RejectionDetails must be present.")]
 public partial class CollateralCancellationStatus1Validator : AbstractValidator<ICollateralCancellationStatus1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

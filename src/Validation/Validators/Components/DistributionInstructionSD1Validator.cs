@@ -16,7 +16,7 @@ public partial class DistributionInstructionSD1Validator : AbstractValidator<IDi
         IValidator<ITaxCategory2> taxCategory2Validator
     )
     {
-        RuleFor(x => x.TaxCategory).Must(c => c is null || c.Count() <= 99).WithMessage("DistributionInstructionSD1.TaxCategory may have at most 99 items."); 
+        RuleFor(x => x.TaxCategory).MaximumItems(99).WithMessage("DistributionInstructionSD1.TaxCategory may have at most 99 items."); 
         RuleForEach(x => x.TaxCategory).SetValidator(taxCategory2Validator!);
         AddHandWrittenRules();
     }

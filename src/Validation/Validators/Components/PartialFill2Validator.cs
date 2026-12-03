@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Intention to transfer an ownership of a financial instrument.
 /// </remarks>
+[UncheckedSpecificationRule("PartialFillsRule", "A SecuritiesTradeConfirmation should not be used as a TradeExecution report. PartialFills aims at providing a for information summary of the different executions that the confirmation consisted of.", "usage guidance (a confirmation should not be used as a TradeExecution report), not a condition on elements")]
 public partial class PartialFill2Validator : AbstractValidator<IPartialFill2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

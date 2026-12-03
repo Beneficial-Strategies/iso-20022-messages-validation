@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of collateral calculated pre-haircut and/or post-haircut.
 /// </remarks>
+[SpecificationRule("PrePostHaircutPresence", "At least one of the haircut must be present.")]
 public partial class PrePostHaircut1Validator : AbstractValidator<IPrePostHaircut1>
 {
     /// <summary>Validates the type.</summary>

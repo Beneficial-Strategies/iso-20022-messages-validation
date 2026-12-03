@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides detailed information on the transaction and its status to be updated in the tracker.
 /// </remarks>
+[SpecificationRule("RejectReturnReasonRule", "TransactionStatus/RejectReturnReason must be absent or Transaction/RejectReturnReason must be absent.")]
 public partial class TrackerStatusAndTransaction22Validator : AbstractValidator<ITrackerStatusAndTransaction22>
 {
     /// <summary>Validates with the given validators of its members.</summary>

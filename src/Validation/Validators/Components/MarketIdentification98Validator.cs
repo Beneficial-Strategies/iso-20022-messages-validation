@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Context, or geographic environment, in which trading parties may meet in order to negotiate and execute trades among themselves.
 /// </remarks>
+[UncheckedSpecificationRule("SmartContractAutomatedPricingRule", "When Type/Code does not equal SmartContractAutomatedPricingSystem (SCAS) then Identification/Description length must be maximum 35 characters.", "Checkable (Identification/Description is at most 35 characters when Type/Code is not SCAS), but the reading vocabulary has no length operator: a follow-up of the area work.")]
 public partial class MarketIdentification98Validator : AbstractValidator<IMarketIdentification98>
 {
     /// <summary>Validates with the given validators of its members.</summary>

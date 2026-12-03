@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the reason why the corporate action reversal occurs.
 /// </remarks>
+[SpecificationRule("AdditionalReasonInforrmationRule", "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.")]
 public partial class CorporateActionReversalReason6Validator : AbstractValidator<ICorporateActionReversalReason6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

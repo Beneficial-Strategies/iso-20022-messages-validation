@@ -9,6 +9,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action event.
 /// </remarks>
+[SpecificationRule("DissenterRights1UGRule", "If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27)")]
+[SpecificationRule("DissenterRights2UGRule", "If OfferType/Code value is equal to NDIS (DissenterRightsNotApplicable), then OfferType/Code value equal to DISS (DissenterRights) is not allowed in any occurrence of OfferType. (MT 564 NVR C27)")]
+[SpecificationRule("DissenterRights1Rule", "If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27)")]
+[SpecificationRule("DissenterRights2Rule", "If OfferType/Code value is equal to NDISS (DissenterRightsNotApplicable), then OfferType/Code value equal to DISS (DissenterRights) is not allowed in any occurrence of OfferType. (MT 564 NVR C27)")]
+[SpecificationRule("AcceptancePriorityLevelUGRule", "If OfferType/Code is equal to AcceptancePriority (ACPR), then AcceptancePriorityLevel must be present.")]
 public partial class CorporateAction87Validator : AbstractValidator<ICorporateAction87>
 {
     /// <summary>Validates with the given validators of its members.</summary>

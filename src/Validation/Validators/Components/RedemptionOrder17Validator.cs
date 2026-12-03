@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Instruction from an investor to sell investment fund units back to the fund.
 /// </remarks>
+[SpecificationRule("OrderOriginatorEligibility3Rule", "Either InvestmentAccountDetails/OrderOriginatorEligibility or one or more occurrences of RelatedPartyDetails/OrderOriginatorEligibility may be present, but not both.")]
+[SpecificationRule("PhysicalDeliveryDetails1Rule", "If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed.")]
+[SpecificationRule("PhysicalDeliveryDetails2Rule", "If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present.")]
 public partial class RedemptionOrder17Validator : AbstractValidator<IRedemptionOrder17>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -35,7 +38,7 @@ public partial class RedemptionOrder17Validator : AbstractValidator<IRedemptionO
         RuleFor(x => x.OrderReference).NotDefaultValue().WithMessage("RedemptionOrder17.OrderReference is required (1..1)."); 
         RuleFor(x => x.InvestmentAccountDetails).NotNull().WithMessage("RedemptionOrder17.InvestmentAccountDetails is required (1..1)."); 
         RuleFor(x => x.InvestmentAccountDetails).SetValidator(investmentAccount81Validator!);
-        RuleFor(x => x.OrderType).Must(c => c is null || c.Count() <= 10).WithMessage("RedemptionOrder17.OrderType may have at most 10 items."); 
+        RuleFor(x => x.OrderType).MaximumItems(10).WithMessage("RedemptionOrder17.OrderType may have at most 10 items."); 
         RuleForEach(x => x.OrderType).SetValidator(fundOrderType4ChoiceValidator!);
         RuleForEach(x => x.BeneficiaryDetails).SetValidator(individualPerson32Validator!);
         RuleFor(x => x.AmountOrUnitsOrPercentage).NotNull().WithMessage("RedemptionOrder17.AmountOrUnitsOrPercentage is required (1..1)."); 
@@ -48,9 +51,9 @@ public partial class RedemptionOrder17Validator : AbstractValidator<IRedemptionO
         RuleFor(x => x.PhysicalDeliveryDetails).SetValidator(deliveryParameters3Validator!);
         RuleFor(x => x.CashSettlementDetails).SetValidator(paymentTransaction167Validator!);
         RuleFor(x => x.DigitalAssetSettlement).SetValidator(digitalPaymentSettlement3Validator!);
-        RuleFor(x => x.StaffClientBreakdown).Must(c => c is null || c.Count() <= 4).WithMessage("RedemptionOrder17.StaffClientBreakdown may have at most 4 items."); 
+        RuleFor(x => x.StaffClientBreakdown).MaximumItems(4).WithMessage("RedemptionOrder17.StaffClientBreakdown may have at most 4 items."); 
         RuleForEach(x => x.StaffClientBreakdown).SetValidator(investmentFundsOrderBreakdown2Validator!);
-        RuleFor(x => x.RelatedPartyDetails).Must(c => c is null || c.Count() <= 10).WithMessage("RedemptionOrder17.RelatedPartyDetails may have at most 10 items."); 
+        RuleFor(x => x.RelatedPartyDetails).MaximumItems(10).WithMessage("RedemptionOrder17.RelatedPartyDetails may have at most 10 items."); 
         RuleForEach(x => x.RelatedPartyDetails).SetValidator(intermediary49Validator!);
         RuleFor(x => x.Equalisation).SetValidator(equalisation1Validator!);
         RuleFor(x => x.CustomerConductClassification).SetValidator(customerConductClassification1ChoiceValidator!);

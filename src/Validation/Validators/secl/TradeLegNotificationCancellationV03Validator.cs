@@ -13,6 +13,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.secl;
 /// Usage
 /// The previously sent message must be the Trade Leg Notification message.
 /// </remarks>
+[SpecificationRule("DepositoryOrPlaceOfListingPresenceRule", "Depository or PlaceOfListing must be present.")]
 public partial class TradeLegNotificationCancellationV03Validator : AbstractValidator<ITradeLegNotificationCancellationV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>

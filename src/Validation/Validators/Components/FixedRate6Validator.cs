@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Fixed rate related information.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of the 3 elements must be present.")]
 public partial class FixedRate6Validator : AbstractValidator<IFixedRate6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

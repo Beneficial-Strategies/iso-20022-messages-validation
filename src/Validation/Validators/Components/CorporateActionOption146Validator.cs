@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action option.
 /// </remarks>
+[SpecificationRule("InstructionAdditionalInformationRule", "If OptionType/Code is SPLI (Split Instruction), then at least one occurrence of AdditionalInformation/InstructionAdditionalInformation must be present.")]
+[UncheckedSpecificationRule("OptionNumber1Rule", "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option.", "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)")]
+[UncheckedSpecificationRule("OptionNumber2Rule", "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by a Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited).", "whether the instruction is unsolicited, that is, has not been preceded by a Corporate Action Notification, depends on another message and is not in the message data")]
 public partial class CorporateActionOption146Validator : AbstractValidator<ICorporateActionOption146>
 {
     /// <summary>Validates with the given validators of its members.</summary>

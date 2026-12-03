@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Business relationship between two entities; one entity is the account owner, the other entity is the account servicer.
 /// </remarks>
+[UncheckedSpecificationRule("TransactionOnSubAccountRule", "If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either TransactionOnAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnAccount and SubAccountDetails are not allowed.", "the text is that of another type: it names StatementGeneralDetails/ActivityIndicator, TransactionOnAccount and SubAccountDetails, which SubAccountIdentification4 does not have (it has Identification, ActivityIndicator and TransactionOnSubAccount): a defect of the specification, not guessed")]
 public partial class SubAccountIdentification4Validator : AbstractValidator<ISubAccountIdentification4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

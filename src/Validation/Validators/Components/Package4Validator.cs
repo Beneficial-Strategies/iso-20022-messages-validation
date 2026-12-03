@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Combination of two or more transactions that are reported separately but that are negotiated together as the product of a single economic agreement.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class Package4Validator : AbstractValidator<IPackage4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

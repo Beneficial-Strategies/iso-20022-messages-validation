@@ -26,6 +26,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// For subscription and redemption orders, the OrderInstructionStatusReport message covers both bulk and multiple categories of orders, and this message may provide the status either at the bulk or at the individual level.
 /// For a switch order, this message provides the status of the whole order, ie, it is not possible to accept one leg and to reject the other leg, the entire switch order has to be rejected. In order to identify which leg within the switch is causing a problem, the redemption or subscription leg identification is used.
 /// </remarks>
+[SpecificationRule("MessageNameRule", "If MasterReference is present, then MasterReference/MessageName is not allowed.")]
 public partial class OrderInstructionStatusReportV02Validator : AbstractValidator<IOrderInstructionStatusReportV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -36,10 +37,10 @@ public partial class OrderInstructionStatusReportV02Validator : AbstractValidato
     )
     {
         RuleFor(x => x.OtherReference).NotEmpty().WithMessage("OrderInstructionStatusReportV02.OtherReference must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.OtherReference).Must(c => c is null || c.Count() <= 2).WithMessage("OrderInstructionStatusReportV02.OtherReference may have at most 2 items."); 
+        RuleFor(x => x.OtherReference).MaximumItems(2).WithMessage("OrderInstructionStatusReportV02.OtherReference may have at most 2 items."); 
         RuleForEach(x => x.OtherReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.RelatedReference).NotEmpty().WithMessage("OrderInstructionStatusReportV02.RelatedReference must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.RelatedReference).Must(c => c is null || c.Count() <= 2).WithMessage("OrderInstructionStatusReportV02.RelatedReference may have at most 2 items."); 
+        RuleFor(x => x.RelatedReference).MaximumItems(2).WithMessage("OrderInstructionStatusReportV02.RelatedReference may have at most 2 items."); 
         RuleForEach(x => x.RelatedReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.MasterReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.OrderDetailsReport).NotNull().WithMessage("OrderInstructionStatusReportV02.OrderDetailsReport is required (1..1)."); 

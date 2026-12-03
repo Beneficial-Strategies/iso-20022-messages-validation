@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details specific to the liquidity credit transfer, used to transfer an amount of money from the debtor to the creditor, where both are financial institutions.
 /// </remarks>
+[SpecificationRule("CreditAccountRule", "At least CreditAccount or Creditor must be present, or both.")]
 public partial class LiquidityCreditTransfer4Validator : AbstractValidator<ILiquidityCreditTransfer4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

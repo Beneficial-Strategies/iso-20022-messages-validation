@@ -19,7 +19,7 @@ public partial class CashMovement2Validator : AbstractValidator<ICashMovement2>
         RuleFor(x => x.Amount).NotNull().WithMessage("CashMovement2.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("CashMovement2.Amount.Currency is required.")); 
         RuleFor(x => x.AccountDetails).NotEmpty().WithMessage("CashMovement2.AccountDetails must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.AccountDetails).Must(c => c is null || c.Count() <= 2).WithMessage("CashMovement2.AccountDetails may have at most 2 items."); 
+        RuleFor(x => x.AccountDetails).MaximumItems(2).WithMessage("CashMovement2.AccountDetails may have at most 2 items."); 
         RuleForEach(x => x.AccountDetails).SetValidator(cashAccount19Validator!);
         AddHandWrittenRules();
     }

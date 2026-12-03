@@ -20,7 +20,7 @@ public partial class TradeData23Validator : AbstractValidator<ITradeData23>
     )
     {
         RuleFor(x => x.CounterpartySpecificData).NotEmpty().WithMessage("TradeData23.CounterpartySpecificData must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.CounterpartySpecificData).Must(c => c is null || c.Count() <= 2).WithMessage("TradeData23.CounterpartySpecificData may have at most 2 items."); 
+        RuleFor(x => x.CounterpartySpecificData).MaximumItems(2).WithMessage("TradeData23.CounterpartySpecificData may have at most 2 items."); 
         RuleForEach(x => x.CounterpartySpecificData).SetValidator(counterpartySpecificData29Validator!);
         RuleFor(x => x.CommonTradeData).NotNull().WithMessage("TradeData23.CommonTradeData is required (1..1)."); 
         RuleFor(x => x.CommonTradeData).SetValidator(commonTradeDataReport49Validator!);

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the original group, to which the message refers.
 /// </remarks>
+[SpecificationRule("GroupCancellationAndReasonRule", "If GroupCancellation is true, then CancellationReasonInformation/Reason must present.")]
 public partial class OriginalGroupHeader21Validator : AbstractValidator<IOriginalGroupHeader21>
 {
     /// <summary>Validates with the given validators of its members.</summary>

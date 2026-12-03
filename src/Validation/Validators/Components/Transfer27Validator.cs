@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters applied to the settlement of a security transfer.
 /// </remarks>
+[UncheckedSpecificationRule("TotalUnitsNumberRule", "Quantity/TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber when UnitsDetails is present.", "Checkable (Quantity/TotalUnitsNumber equals the sum of UnitsDetails/Units/UnitsNumber), but the reading vocabulary has a sum only over the occurrences of one collection and one element, not through the choice Units: a follow-up of the area work.")]
+[UncheckedSpecificationRule("MasterAndTransferReferencesGuideline1", "TransferReference, ClientReference and CounterpartyReference may each be repeated across multiple instances of the TransferDetails component where the respective party has allocated only a single reference to all transfers within the instruction. Where the instructing party allocates a master reference to link several transfers together, but does not allocate individual references at transfer level, it should repeat that reference in the MasterReference and each instance of TransferReference.", "a guideline: says when a reference may be repeated across transfers and what the instructing party should do with a master reference; advice, not a constraint on the data")]
 public partial class Transfer27Validator : AbstractValidator<ITransfer27>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -26,7 +28,7 @@ public partial class Transfer27Validator : AbstractValidator<ITransfer27>
         RuleFor(x => x.TransferReference).NotDefaultValue().WithMessage("Transfer27.TransferReference is required (1..1)."); 
         RuleFor(x => x.CounterpartyReference).SetValidator(additionalReference2Validator!);
         RuleFor(x => x.TransferReason).SetValidator(transferReason1Validator!);
-        RuleFor(x => x.HoldingsPlanType).Must(c => c is null || c.Count() <= 3).WithMessage("Transfer27.HoldingsPlanType may have at most 3 items."); 
+        RuleFor(x => x.HoldingsPlanType).MaximumItems(3).WithMessage("Transfer27.HoldingsPlanType may have at most 3 items."); 
         RuleFor(x => x.FinancialInstrumentDetails).NotNull().WithMessage("Transfer27.FinancialInstrumentDetails is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentDetails).SetValidator(financialInstrument13Validator!);
         RuleFor(x => x.Quantity).NotNull().WithMessage("Transfer27.Quantity is required (1..1)."); 

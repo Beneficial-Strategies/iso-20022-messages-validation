@@ -20,7 +20,7 @@ public partial class GroupHeader62Validator : AbstractValidator<IGroupHeader62>
     {
         RuleFor(x => x.MessageIdentification).NotDefaultValue().WithMessage("GroupHeader62.MessageIdentification is required (1..1)."); 
         RuleFor(x => x.CreationDateTime).NotDefaultValue().WithMessage("GroupHeader62.CreationDateTime is required (1..1)."); 
-        RuleFor(x => x.Authorisation).Must(c => c is null || c.Count() <= 2).WithMessage("GroupHeader62.Authorisation may have at most 2 items."); 
+        RuleFor(x => x.Authorisation).MaximumItems(2).WithMessage("GroupHeader62.Authorisation may have at most 2 items."); 
         RuleForEach(x => x.Authorisation).SetValidator(authorisation1ChoiceValidator!);
         RuleFor(x => x.InitiatingParty).NotNull().WithMessage("GroupHeader62.InitiatingParty is required (1..1)."); 
         RuleFor(x => x.InitiatingParty).SetValidator(partyIdentification43Validator!);

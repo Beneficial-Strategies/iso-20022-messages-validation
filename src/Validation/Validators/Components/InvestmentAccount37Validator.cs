@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Account between an investor(s) and a fund manager or a fund. The account can contain holdings in any investment fund or investment fund class managed (or distributed) by the fund manager, within the same fund family.
 /// </remarks>
+[SpecificationRule("ReinvestmentPercentage1Rule", "Sum of all occurrences of Reinvestment Details/ReinvestmentPercentage must not be greater than 100.")]
+[SpecificationRule("IncomePreferenceReinvestment1Rule", "If IncomePreference is CASH, then ReinvestmentDetails is not allowed.")]
 public partial class InvestmentAccount37Validator : AbstractValidator<IInvestmentAccount37>
 {
     /// <summary>Validates with the given validators of its members.</summary>

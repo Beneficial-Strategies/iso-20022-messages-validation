@@ -18,6 +18,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// The MandateAmendmentRequest message can be used in domestic and cross-border scenarios.
 /// If all elements in the existing Mandate need to be amended or the underlying contract is different, then the MandateAmendmentRequest message should not be used. The existing Mandate has to be cancelled and a new Mandate has to be initiated.
 /// </remarks>
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class MandateAmendmentRequestV07Validator : AbstractValidator<IMandateAmendmentRequestV07>
 {
     /// <summary>Validates with the given validators of its members.</summary>

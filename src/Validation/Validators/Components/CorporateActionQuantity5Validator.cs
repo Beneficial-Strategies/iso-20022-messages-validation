@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies corporate action quantities.
 /// </remarks>
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
+[UncheckedSpecificationRule("MinimumExercisableQuantityRule", "MinimumExercisableQuantity and MinimumExercisableMultipleQuantity are different from MinimumExercisableQuantity and MinimumExercisableMultipleQuantity used in the CorporateActionGeneralIndformation/UnderlyingSecurity financial instrument attributes as they give indication on quantity of financial instrument in the precise context of the described corporate actions for a given account servicer. In CorporateActionGeneralIndformation/UnderlyingSecurity, the quantity given are the quantity pertaining to the financial instrument in general, not specifics to the corporate action processing.", "explains how two elements differ from elements of the same name in the underlying security (a definition of meaning), not a constraint on the data; the text also names CorporateActionGeneralIndformation, which is misspelled")]
+[SpecificationRule("MaximumAndMinimumQuantitySoughtUsageRule", "When MaximumQuantity is present, MinimumQuantitySought must be present too. When MinimumQuantitySought is present, MaximumQuantity must be present too. When MinimumQuantitySought/Code is AnyAndAll, then MaximumQuantity/Code must not be AnyAndAll. When MaximumQuantity/Code is AnyAndAll, MinimumQuantitySought/code must not be used with the value AnyAndAll.")]
 public partial class CorporateActionQuantity5Validator : AbstractValidator<ICorporateActionQuantity5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

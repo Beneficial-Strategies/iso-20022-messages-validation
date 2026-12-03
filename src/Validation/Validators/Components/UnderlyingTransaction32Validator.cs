@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the underlying (group of) transaction(s) to which the resolution of investigation applies.
 /// </remarks>
+[SpecificationRule("GroupOrPaymentInformationResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
+[SpecificationRule("GroupOrInitiationTransactionResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
+[SpecificationRule("GroupOrInterbankTransactionResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
 public partial class UnderlyingTransaction32Validator : AbstractValidator<IUnderlyingTransaction32>
 {
     /// <summary>Validates with the given validators of its members.</summary>

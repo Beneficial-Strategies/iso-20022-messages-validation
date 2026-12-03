@@ -19,7 +19,7 @@ public partial class SecurityPosition9Validator : AbstractValidator<ISecurityPos
     {
         RuleFor(x => x.FinancialInstrumentIdentification).NotNull().WithMessage("SecurityPosition9.FinancialInstrumentIdentification is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentIdentification).SetValidator(securityIdentification14Validator!);
-        RuleFor(x => x.Position).Must(c => c is null || c.Count() <= 1000).WithMessage("SecurityPosition9.Position may have at most 1000 items."); 
+        RuleFor(x => x.Position).MaximumItems(1000).WithMessage("SecurityPosition9.Position may have at most 1000 items."); 
         RuleForEach(x => x.Position).SetValidator(eligiblePosition6Validator!);
         AddHandWrittenRules();
     }

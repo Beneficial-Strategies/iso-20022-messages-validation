@@ -13,6 +13,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// When this message is used to report the status of a notification advice then the building block Agent Corporate Action Notification Advice Identification must be present.
 /// When this message is used to provide the status of a notification cancellation request then the building block Notification Cancellation Request Identification must be present.
 /// </remarks>
+[SpecificationRule("NotificationAdviceStatusRule", "If AgentCANotificationAdviceIdentification is present then NotificationAdviceStatus must be present.")]
+[SpecificationRule("NotificationCancellationRequestStatusRule", "If AgentCANotificationCancellationRequestIdentification is present then NotificationCancellationRequestStatus must be present.")]
 public partial class AgentCANotificationStatusAdviceV01Validator : AbstractValidator<IAgentCANotificationStatusAdviceV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

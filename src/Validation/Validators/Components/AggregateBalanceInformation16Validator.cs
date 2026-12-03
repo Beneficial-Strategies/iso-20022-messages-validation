@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Overall position, in a single security, held in a securities account at a specified place of safekeeping.
 /// </remarks>
+[SpecificationRule("BalanceAtSafekeepingPlaceRule", "If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed.")]
+[UncheckedSpecificationRule("HoldingAdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.", "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text")]
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
+[SpecificationRule("FinancialInstrumentAttributesRule", "If InvestmentFundsFinancialInstrumentAttributes is present, then FinancialInstrumentAttributes is not allowed.")]
 public partial class AggregateBalanceInformation16Validator : AbstractValidator<IAggregateBalanceInformation16>
 {
     /// <summary>Validates with the given validators of its members.</summary>

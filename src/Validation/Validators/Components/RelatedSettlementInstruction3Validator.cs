@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a related settlement instruction.
 /// </remarks>
+[SpecificationRule("MarketInfrastructureOrProcessorTransactionIdentificationRule", "Either MarketInfrastructureTransactionIdentification or ProcessorTransactionIdentification must be present, both may be present.")]
 public partial class RelatedSettlementInstruction3Validator : AbstractValidator<IRelatedSettlementInstruction3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

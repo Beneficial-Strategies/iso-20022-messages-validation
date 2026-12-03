@@ -9,6 +9,16 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the treasury trade captured.
 /// </remarks>
+[SpecificationRule("ForeignExchangeDetailsRule", "If ForeignExchangeTradeProduct is equal to 'FORW' (Foreign Exchange Forward) or'NDFO' (Foreign Exchange Non Deliverable Forward) or 'SPOT' (Foreign Exchange Spot), then ForeignExchangeDetails must be present.")]
+[SpecificationRule("SwapLegRule", "If Foreign ExchangeTradeProduct is equal to 'SWAP', then SwapLeg must be present.")]
+[SpecificationRule("ForeignExchangeTradeProductAndOption1Rule", "If ForeignExchangeTradeProduct is present, then Option is not allowed.")]
+[SpecificationRule("ForeignExchangeTradeProductAndOption2Rule", "If ForeignExchangeTradeProduct is not present, then Option must be present.")]
+[SpecificationRule("OptionIndicatorRule", "If ForeignExchangeTradeProduct is equal to 'SWAP' (Foreign Exchange Swap), then SwapLeg must be present.")]
+[UncheckedSpecificationRule("DeltaIndicatorRule", "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot) or'FORW' (Foreign Exchange Forward), then DeltaIndicator must be present.", "names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
+[UncheckedSpecificationRule("FixingCurrencyAndFixingDateRule", "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward), then FixingCurrency and FixingDate must be present.", "names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
+[UncheckedSpecificationRule("ForwardPointsRule", "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward) or 'FORW' (Foreign Exchange Forward), then ForwardPoints must be present.", "names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
+[SpecificationRule("ForeignExchangeTradeProductRule", "If ForeignExchangeTradeProduct is present, then TradingCurrency, SettlementCurrency, TradingMode and PlaceOfConfirmation must be present.")]
+[SpecificationRule("BaseAndTargetAmountRule", "If ForeignExchangeTradeProduct is equal to 'SWAP' (Foreign Exchange Swap), then BaseCurrencyOrAmount/Amount and TargetCurrencyOrAmount/Amount must be absent.")]
 public partial class Trade7Validator : AbstractValidator<ITrade7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

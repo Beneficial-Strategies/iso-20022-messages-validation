@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Status applying to individual instructions of a MeetingInstruction.
 /// </remarks>
+[SpecificationRule("SubAccount1Rule", "If SubAccountIdentification is present, then AccountIdentification must be present.")]
 public partial class DetailedInstructionStatus8Validator : AbstractValidator<IDetailedInstructionStatus8>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -44,7 +44,7 @@ public partial class DataSetMatchReportV03Validator : AbstractValidator<IDataSet
         RuleFor(x => x.EstablishedBaselineIdentification).SetValidator(documentIdentification3Validator!);
         RuleFor(x => x.TransactionStatus).NotNull().WithMessage("DataSetMatchReportV03.TransactionStatus is required (1..1)."); 
         RuleFor(x => x.TransactionStatus).SetValidator(transactionStatus4Validator!);
-        RuleFor(x => x.UserTransactionReference).Must(c => c is null || c.Count() <= 2).WithMessage("DataSetMatchReportV03.UserTransactionReference may have at most 2 items."); 
+        RuleFor(x => x.UserTransactionReference).MaximumItems(2).WithMessage("DataSetMatchReportV03.UserTransactionReference may have at most 2 items."); 
         RuleForEach(x => x.UserTransactionReference).SetValidator(documentIdentification5Validator!);
         RuleFor(x => x.Buyer).NotNull().WithMessage("DataSetMatchReportV03.Buyer is required (1..1)."); 
         RuleFor(x => x.Buyer).SetValidator(partyIdentification26Validator!);
@@ -54,7 +54,7 @@ public partial class DataSetMatchReportV03Validator : AbstractValidator<IDataSet
         RuleFor(x => x.BuyerBank).SetValidator(bICIdentification1Validator!);
         RuleFor(x => x.SellerBank).NotNull().WithMessage("DataSetMatchReportV03.SellerBank is required (1..1)."); 
         RuleFor(x => x.SellerBank).SetValidator(bICIdentification1Validator!);
-        RuleFor(x => x.ComparedDocumentReference).Must(c => c is not null && c.Count() >= 2).WithMessage("DataSetMatchReportV03.ComparedDocumentReference must have at least 2 item(s) (2..n)."); 
+        RuleFor(x => x.ComparedDocumentReference).MinimumItems(2).WithMessage("DataSetMatchReportV03.ComparedDocumentReference must have at least 2 item(s) (2..n)."); 
         RuleForEach(x => x.ComparedDocumentReference).SetValidator(documentIdentification10Validator!);
         RuleFor(x => x.SubmissionType).NotNull().WithMessage("DataSetMatchReportV03.SubmissionType is required (1..1)."); 
         RuleFor(x => x.SubmissionType).SetValidator(reportType3Validator!);

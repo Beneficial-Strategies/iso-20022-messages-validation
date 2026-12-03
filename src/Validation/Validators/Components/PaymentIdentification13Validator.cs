@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further means of referencing a payment transaction.
 /// </remarks>
+[SpecificationRule("TransactionIdentificationPresenceRule", "TransactionIdentification or UETR must be present. Both may be present")]
 public partial class PaymentIdentification13Validator : AbstractValidator<IPaymentIdentification13>
 {
     /// <summary>Validates the type.</summary>

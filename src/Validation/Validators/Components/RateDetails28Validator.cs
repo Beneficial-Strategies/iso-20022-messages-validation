@@ -9,6 +9,13 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the rates related to securities movement.
 /// </remarks>
+[SpecificationRule("NetDividendRate1Rule", "If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 564 NVR C8).")]
+[SpecificationRule("TaxCreditRate1Rule", "If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C8).")]
+[SpecificationRule("GrossDividendRate2Rule", "If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C8).")]
+[SpecificationRule("GrossDividendRate3Rule", "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus or GrossDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7).")]
+[SpecificationRule("NetDividendRate2Rule", "Only a single occurrence of either NetDividendRate/Amount or NetDividendRate/AmountAndRateStatus or NetDividendRate/NotSpecifiedRate may be present, and only one of those elements may be present. (MT 564 NVR C7).")]
+[SpecificationRule("TaxCreditRate2Rule", "Only a single occurrence of either TaxCreditRate/Rate or TaxCreditRate/Amount or TaxCreditRate/NotSpecifiedRate may be present and only one of those elements may be present. (MT 564 NVR C7).")]
+[SpecificationRule("SecondLevelTax1Rule", "If at least one occurrence of SecondLevelTax is present, then at least one occurrence of WithholdingTaxRate must be present. (MT 564 NVR C19).")]
 public partial class RateDetails28Validator : AbstractValidator<IRateDetails28>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the underlying (group of) transaction(s) to which the investigation applies.
 /// </remarks>
+[SpecificationRule("GroupCancellationAndNumberOfTransactionsRule", "If OriginalGroupInformationAndCancellation/GroupCancellation is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation.")]
+[SpecificationRule("GroupCancellationTrueAndPaymentInformationRule", "If OriginalGroupInformationAndCancellation/GroupCancellation is true, then OriginalPaymentInformationAndCancellation is not allowed.")]
+[SpecificationRule("GroupCancellationFalseAndPaymentInformationRule", "If OriginalGroupInformationAndCancellation/GroupCancellation is false, then OriginalPaymentInformationAndCancellation must be present.")]
+[SpecificationRule("GroupOrPaymentInformationCaseRule", "Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.")]
+[SpecificationRule("GroupOrTransactionCaseRule", "Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.")]
 public partial class UnderlyingTransaction33Validator : AbstractValidator<IUnderlyingTransaction33>
 {
     /// <summary>Validates with the given validators of its members.</summary>

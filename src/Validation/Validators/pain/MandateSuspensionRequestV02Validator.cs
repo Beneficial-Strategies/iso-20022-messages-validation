@@ -15,6 +15,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// The messages can be exchanged between creditor and creditor agent or debtor and debtor agent and between creditor agent and debtor agent.
 /// The MandateSuspensionRequest message can be used in domestic and cross-border scenarios.
 /// </remarks>
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class MandateSuspensionRequestV02Validator : AbstractValidator<IMandateSuspensionRequestV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>

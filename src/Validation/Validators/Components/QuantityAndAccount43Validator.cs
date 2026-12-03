@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details on the quantity, account and other related information involved in a transaction.
 /// </remarks>
+[SpecificationRule("DenominationRule", "Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field.")]
+[UncheckedSpecificationRule("SafekeepingPlaceRule", "The SafekeepingPlace functionality in the settlement instructions is only to be used for global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD.", "usage guidance: who may use the SafekeepingPlace functionality (global custodians that let clients choose where securities are held) is not in the message data")]
 public partial class QuantityAndAccount43Validator : AbstractValidator<IQuantityAndAccount43>
 {
     /// <summary>Validates with the given validators of its members.</summary>

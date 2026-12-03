@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a payment against a purchase order.
 /// </remarks>
+[UncheckedSpecificationRule("TransactionAndPurchaseOrderRule", "The transaction identification and purchase order must match, that is, the purchase order must be the one contained in the baseline/transaction, identified by the transaction identification.", "the purchase order must be the one contained in the baseline/transaction identified by the transaction identification: that is a rule about another message (the baseline), not in this one")]
 public partial class ReportLine1Validator : AbstractValidator<IReportLine1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

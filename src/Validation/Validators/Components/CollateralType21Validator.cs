@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information for the first side of the transaction on the type of collateral.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CollateralType21Validator : AbstractValidator<ICollateralType21>
 {
     /// <summary>Validates with the given validators of its members.</summary>

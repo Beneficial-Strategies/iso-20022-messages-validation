@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a number field represented as a 19 decimals.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of the 5 elements must be present.")]
 public partial class CompareLongFraction19DecimalNumber1Validator : AbstractValidator<ICompareLongFraction19DecimalNumber1>
 {
     /// <summary>Validates the type.</summary>

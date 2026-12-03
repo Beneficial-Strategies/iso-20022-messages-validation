@@ -18,6 +18,16 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pacs;
 /// - If more than two financial institutions are involved in the payment chain and if the FIToFICustomerCreditTransfer is sent from one financial institution to the next financial institution in the payment chain, then the payment method is called the Serial method.
 /// The FIToFICustomerCreditTransfer message can be used in domestic and cross-border scenarios.
 /// </remarks>
+[SpecificationRule("InstructedAgentRule", "If GroupHeader/InstructedAgent is present, then CreditTransferTransactionInformation/InstructedAgent is not allowed.")]
+[SpecificationRule("InstructingAgentRule", "If GroupHeader/InstructingAgent is present, then CreditTransferTransactionInformation/InstructingAgent is not allowed.")]
+[SpecificationRule("TotalInterbankSettlementAmountRule", "If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount.")]
+[SpecificationRule("TotalInterbankSettlementAmountAndSumRule", "If GroupHeader/TotalInterbankSettlementAmount is present, then it must equal the sum of all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount.")]
+[SpecificationRule("GroupHeaderInterbankSettlementDateRule", "If GroupHeader/InterbankSettlementDate is present, then CreditTransferTransactionInformation/InterbankSettlementDate is not allowed.")]
+[SpecificationRule("TransactionInterbankSettlementDateRule", "If GroupHeader/InterbankSettlementDate is not present, then CreditTransferTransactionInformation/InterbankSettlementDate must be present.")]
+[SpecificationRule("PaymentTypeInformationRule", "If GroupHeader/PaymentTypeInformation is present, then CreditTransferTransactionInformation/PaymentTypeInformation is not allowed.")]
+[SpecificationRule("NumberOfTransactionsAndCreditTransfersRule", "GroupHeader/NumberOfTransactions must equal the number of occurrences of CreditTransferTransactionInformation.")]
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
+[SpecificationRule("GroupHeaderExpiryDateTimeRule", "If GroupHeader/ExpiryDateTime is present, then CreditTransferTransactionInformation/AdditionalDateTime/ExpiryDateTime is not allowed.")]
 public partial class FIToFICustomerCreditTransferV14Validator : AbstractValidator<IFIToFICustomerCreditTransferV14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

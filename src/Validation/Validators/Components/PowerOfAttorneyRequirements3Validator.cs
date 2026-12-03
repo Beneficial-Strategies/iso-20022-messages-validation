@@ -16,7 +16,7 @@ public partial class PowerOfAttorneyRequirements3Validator : AbstractValidator<I
         IValidator<IDateFormat29Choice> dateFormat29ChoiceValidator
     )
     {
-        RuleFor(x => x.LegalRequirement).Must(c => c is null || c.Count() <= 4).WithMessage("PowerOfAttorneyRequirements3.LegalRequirement may have at most 4 items."); 
+        RuleFor(x => x.LegalRequirement).MaximumItems(4).WithMessage("PowerOfAttorneyRequirements3.LegalRequirement may have at most 4 items."); 
         RuleFor(x => x.DocumentSubmissionDeadline).SetValidator(dateFormat29ChoiceValidator!);
 
         // OtherDocumentation1Guideline: a guideline of the specification, not a rule to check:

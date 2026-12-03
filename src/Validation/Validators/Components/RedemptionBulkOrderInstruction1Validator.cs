@@ -21,7 +21,7 @@ public partial class RedemptionBulkOrderInstruction1Validator : AbstractValidato
     {
         RuleFor(x => x.BulkOrderDetails).NotNull().WithMessage("RedemptionBulkOrderInstruction1.BulkOrderDetails is required (1..1)."); 
         RuleFor(x => x.BulkOrderDetails).SetValidator(redemptionBulkOrder2Validator!);
-        RuleFor(x => x.IntermediaryDetails).Must(c => c is null || c.Count() <= 10).WithMessage("RedemptionBulkOrderInstruction1.IntermediaryDetails may have at most 10 items."); 
+        RuleFor(x => x.IntermediaryDetails).MaximumItems(10).WithMessage("RedemptionBulkOrderInstruction1.IntermediaryDetails may have at most 10 items."); 
         RuleForEach(x => x.IntermediaryDetails).SetValidator(intermediary4Validator!);
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation1Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);

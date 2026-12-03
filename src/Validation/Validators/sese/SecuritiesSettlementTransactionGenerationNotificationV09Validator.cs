@@ -19,6 +19,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - provide a third party with a copy of a message for information,
 /// - re-send to a third party a copy of a message for information using the relevant elements in the Business Application Header.
 /// </remarks>
+[SpecificationRule("SettlementAmountRule", "If the TransactionIdentificationDetails/Payment equal to \"Against Payment Settlement\" (APMT) then SettlementAmount must be present.")]
+[SpecificationRule("ReceivingDepositoryAndParty1Rule", "If the TransactionIdentificationDetails/SecuritiesMovementType is equal to \"Delivery\" (DELI) then ReceivingSettlementParties/DeliveringDepository and ReceivingSettlementParties/Party1 must be present.")]
+[SpecificationRule("AdditionalPhysicalOrRegistrationDetailsRule", "If AdditionalPhysicalOrRegistrationDetails is present then the transaction must be free of payment.")]
+[SpecificationRule("DeliveringDepositoryAndParty1Rule", "If the TransactionIdentificationDetails/SecuritiesMovementType is equal to \"Receive\" (RECE) then DeliveringSettlementParties/DeliveringDepository and DeliveringSettlementParties/Party1 must be present.")]
+[SpecificationRule("CurrencyToSellRule", "If CurrencyToSell is present, then the transaction must be a receive.")]
+[SpecificationRule("CurrencyToBuyRule", "If CurrencyToBuy is present, then the transaction must be a delivery.")]
 public partial class SecuritiesSettlementTransactionGenerationNotificationV09Validator : AbstractValidator<ISecuritiesSettlementTransactionGenerationNotificationV09>
 {
     /// <summary>Validates with the given validators of its members.</summary>

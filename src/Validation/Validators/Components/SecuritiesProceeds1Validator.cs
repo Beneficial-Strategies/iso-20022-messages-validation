@@ -23,7 +23,7 @@ public partial class SecuritiesProceeds1Validator : AbstractValidator<ISecuritie
         RuleFor(x => x.PostingQuantity).NotNull().WithMessage("SecuritiesProceeds1.PostingQuantity is required (1..1)."); 
         RuleFor(x => x.PostingQuantity).SetValidator(unitOrFaceAmount1ChoiceValidator!);
         RuleFor(x => x.AccountDetails).NotEmpty().WithMessage("SecuritiesProceeds1.AccountDetails must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.AccountDetails).Must(c => c is null || c.Count() <= 2).WithMessage("SecuritiesProceeds1.AccountDetails may have at most 2 items."); 
+        RuleFor(x => x.AccountDetails).MaximumItems(2).WithMessage("SecuritiesProceeds1.AccountDetails may have at most 2 items."); 
         RuleForEach(x => x.AccountDetails).SetValidator(securitiesAccount10Validator!);
         AddHandWrittenRules();
     }

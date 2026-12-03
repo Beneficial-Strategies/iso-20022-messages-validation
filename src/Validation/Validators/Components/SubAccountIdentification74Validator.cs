@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides all sub-account details.
 /// </remarks>
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.")]
 public partial class SubAccountIdentification74Validator : AbstractValidator<ISubAccountIdentification74>
 {
     /// <summary>Validates with the given validators of its members.</summary>

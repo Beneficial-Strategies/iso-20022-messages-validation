@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the details on the margin calculation per financial instrument or per currency.
 /// </remarks>
+[SpecificationRule("MarginTypePresenceRule", "")]
 public partial class MarginCalculation2Validator : AbstractValidator<IMarginCalculation2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

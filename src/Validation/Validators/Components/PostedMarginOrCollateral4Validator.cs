@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information on the posted margin or collateral of the transaction.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class PostedMarginOrCollateral4Validator : AbstractValidator<IPostedMarginOrCollateral4>
 {
     /// <summary>Validates the type.</summary>

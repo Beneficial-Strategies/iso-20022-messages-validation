@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specification of the identification type.
 /// </remarks>
+[SpecificationRule("OtherCodeRule", "If Structured is OTHR, then AdditionalInformation is mandatory.")]
 public partial class IdentificationType1Validator : AbstractValidator<IIdentificationType1>
 {
     /// <summary>Validates the type.</summary>

@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money associated with a service.
 /// </remarks>
+[UncheckedSpecificationRule("NonStandardSLAReferenceRule", "For each value of IndividualFee/Type, NonStandardSLAReference may only be present once.", "Checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.")]
+[SpecificationRule("TransactionOverheadElementRule", "One of the elements (TotalOverheadApplied, TotalFees, TotalTaxes, CommercialAgreementReference, IndividualFee, IndividualTax) must be present.")]
 public partial class TotalFeesAndTaxes44Validator : AbstractValidator<ITotalFeesAndTaxes44>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,7 +25,7 @@ public partial class TotalFeesAndTaxes44Validator : AbstractValidator<ITotalFees
         When(x => x.TotalTaxes is not null, () => RuleFor(x => (string)x.TotalTaxes!.Currency).NotEmpty().WithMessage("TotalFeesAndTaxes44.TotalTaxes.Currency is required.")); 
         RuleForEach(x => x.IndividualFee).SetValidator(fee11Validator!);
         RuleForEach(x => x.IndividualTax).SetValidator(tax35Validator!);
-        RuleFor(x => x.DigitalNetworkFee).Must(c => c is null || c.Count() <= 2).WithMessage("TotalFeesAndTaxes44.DigitalNetworkFee may have at most 2 items."); 
+        RuleFor(x => x.DigitalNetworkFee).MaximumItems(2).WithMessage("TotalFeesAndTaxes44.DigitalNetworkFee may have at most 2 items."); 
         RuleForEach(x => x.DigitalNetworkFee).SetValidator(digitalPaymentSettlement3Validator!);
 
         // NonStandardSLAReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.

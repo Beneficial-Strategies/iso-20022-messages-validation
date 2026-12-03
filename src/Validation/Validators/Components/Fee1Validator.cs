@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money associated with a service.
 /// </remarks>
+[SpecificationRule("FeeElementRule", "One of the elements (Basis, StandardAmount, StandardRate, DiscountDetails, RequestedAmount, RequestedRate, NonStandardSLAReference, RecipientIdentification) must be present.")]
+[UncheckedSpecificationRule("StandardFeeAmountCalculation", "If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount.", "Checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.")]
+[UncheckedSpecificationRule("StandardFeeRateCalculation", "If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate.", "Checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work.")]
 public partial class Fee1Validator : AbstractValidator<IFee1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

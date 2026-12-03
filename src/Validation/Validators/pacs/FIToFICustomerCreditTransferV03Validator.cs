@@ -18,6 +18,14 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pacs;
 /// - If more than two financial institutions are involved in the payment chain and if the FIToFICustomerCreditTransfer is sent from one financial institution to the next financial institution in the payment chain, then the payment method is called the Serial method.
 /// The FIToFICustomerCreditTransfer message can be used in domestic and cross-border scenarios.
 /// </remarks>
+[SpecificationRule("InstructedAgentRule", "If GroupHeader/InstructedAgent is present, then CreditTransferTransactionInformation/InstructedAgent is not allowed.")]
+[SpecificationRule("InstructingAgentRule", "If GroupHeader/InstructingAgent is present, then CreditTransferTransactionInformation/InstructingAgent is not allowed.")]
+[SpecificationRule("TotalInterbankSettlementAmountRule", "If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount.")]
+[SpecificationRule("TotalInterbankSettlementAmountAndSumRule", "If GroupHeader/TotalInterbankSettlementAmount is present, then it must equal the sum of all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount.")]
+[SpecificationRule("GroupHeaderInterbankSettlementDateRule", "If GroupHeader/InterbankSettlementDate is present, then CreditTransferTransactionInformation/InterbankSettlementDate is not allowed.")]
+[SpecificationRule("TransactionInterbankSettlementDateRule", "If GroupHeader/InterbankSettlementDate is not present, then CreditTransferTransactionInformation/InterbankSettlementDate must be present.")]
+[SpecificationRule("PaymentTypeInformationRule", "If GroupHeader/PaymentTypeInformation is present, then CreditTransferTransactionInformation/PaymentTypeInformation is not allowed.")]
+[SpecificationRule("NumberOfTransactionsAndCreditTransfersRule", "GroupHeader/NumberOfTransactions must equal the number of occurrences of CreditTransferTransactionInformation.")]
 public partial class FIToFICustomerCreditTransferV03Validator : AbstractValidator<IFIToFICustomerCreditTransferV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>

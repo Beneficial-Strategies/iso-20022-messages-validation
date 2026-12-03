@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Explains the status of the related request.
 /// </remarks>
+[SpecificationRule("DescriptionRule", "If Description is present, then Status/Code is not allowed.")]
 public partial class RequestHandling4Validator : AbstractValidator<IRequestHandling4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

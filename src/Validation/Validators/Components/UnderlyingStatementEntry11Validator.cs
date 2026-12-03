@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details on the underlying statement entry to which the investigation message refers.
 /// </remarks>
+[SpecificationRule("OriginalStatementIdentificationOrEntryReferencePresenceRule", "OriginalStatementIdentification or OriginalEntryReference must be present, both may be present.")]
 public partial class UnderlyingStatementEntry11Validator : AbstractValidator<IUnderlyingStatementEntry11>
 {
     /// <summary>Validates with the given validators of its members.</summary>

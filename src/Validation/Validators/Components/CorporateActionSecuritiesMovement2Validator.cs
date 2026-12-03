@@ -25,7 +25,7 @@ public partial class CorporateActionSecuritiesMovement2Validator : AbstractValid
         RuleFor(x => x.PostingQuantity).NotNull().WithMessage("CorporateActionSecuritiesMovement2.PostingQuantity is required (1..1)."); 
         RuleFor(x => x.PostingQuantity).SetValidator(unitOrFaceAmount1ChoiceValidator!);
         RuleFor(x => x.AccountDetails).NotEmpty().WithMessage("CorporateActionSecuritiesMovement2.AccountDetails must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.AccountDetails).Must(c => c is null || c.Count() <= 2).WithMessage("CorporateActionSecuritiesMovement2.AccountDetails may have at most 2 items."); 
+        RuleFor(x => x.AccountDetails).MaximumItems(2).WithMessage("CorporateActionSecuritiesMovement2.AccountDetails may have at most 2 items."); 
         RuleForEach(x => x.AccountDetails).SetValidator(securitiesAccount9Validator!);
         AddHandWrittenRules();
     }

@@ -18,6 +18,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// - Agent Corporation Action Election Cancellation Request to provide the status of the cancellation request, in which case, the building blocks Election Cancellation Request Identification and the Election Cancellation Request Status must be present.
 /// - Agent Corporation Action Election Amendment Request to provide the status of the amendment request, in which case, the building blocks Election Amendment Request Identification and the Election Amendment Request Status must be present.
 /// </remarks>
+[SpecificationRule("ElectionAdviceStatusRule", "If AgentCAElectionAdviceIdentification is present, then ElectionAdviceStatus must be present.")]
+[SpecificationRule("ElectionAmendmentRequestStatusRule", "If AgentCAElectionAmendmentRequestIdentification is present, then ElectionAmendmentRequestStatus must be present.")]
+[SpecificationRule("ElectionCancellationRequestStatusRule", "If AgentCAElectionCancellationRequestIdentification is present, then ElectionCancellationRequestStatus must be present.")]
 public partial class AgentCAElectionStatusAdviceV01Validator : AbstractValidator<IAgentCAElectionStatusAdviceV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

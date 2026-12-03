@@ -13,6 +13,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// The PortfolioTransferCompletion message is used to confirm one or more portfolio transfers for one client.
 /// The reference of each portfolio transfer completion is identified in ProductTransfer/TransferCompletionIdentification. The reference of the original portfolio transfer as assigned by the instructing party is specified in TransferInstructionReference. The message identification of the PortfolioTransferInstruction message in which the portfolio transfers were conveyed may also be quoted in RelatedReference but this is not recommended.
 /// </remarks>
+[SpecificationRule("Investor1Rule", "If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present.")]
+[SpecificationRule("Corporate1Rule", "If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present.")]
+[SpecificationRule("NomineeAccountServicerRule", "NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer.")]
+[SpecificationRule("Investor2Rule", "If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present.")]
+[SpecificationRule("Corporate2Rule", "If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present.")]
 public partial class PortfolioTransferCompletionV01Validator : AbstractValidator<IPortfolioTransferCompletionV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -35,7 +35,7 @@ public partial class MisMatchRejectionNotificationV03Validator : AbstractValidat
         RuleFor(x => x.EstablishedBaselineIdentification).SetValidator(documentIdentification3Validator!);
         RuleFor(x => x.TransactionStatus).NotNull().WithMessage("MisMatchRejectionNotificationV03.TransactionStatus is required (1..1)."); 
         RuleFor(x => x.TransactionStatus).SetValidator(transactionStatus4Validator!);
-        RuleFor(x => x.UserTransactionReference).Must(c => c is null || c.Count() <= 2).WithMessage("MisMatchRejectionNotificationV03.UserTransactionReference may have at most 2 items."); 
+        RuleFor(x => x.UserTransactionReference).MaximumItems(2).WithMessage("MisMatchRejectionNotificationV03.UserTransactionReference may have at most 2 items."); 
         RuleForEach(x => x.UserTransactionReference).SetValidator(documentIdentification5Validator!);
         RuleFor(x => x.DataSetMatchReportReference).NotNull().WithMessage("MisMatchRejectionNotificationV03.DataSetMatchReportReference is required (1..1)."); 
         RuleFor(x => x.DataSetMatchReportReference).SetValidator(messageIdentification1Validator!);

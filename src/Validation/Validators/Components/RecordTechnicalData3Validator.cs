@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Instrument specific technical data to support identification.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of the 5 elements must be present.")]
 public partial class RecordTechnicalData3Validator : AbstractValidator<IRecordTechnicalData3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a meeting vote instruction.
 /// </remarks>
+[SpecificationRule("MeetingAttendeeRule", "If at least one occurrence of MeetingAttendee is present, then SpecificInstructionRequest/ParticipationMethod/Code must be PHYS (InPerson).")]
 public partial class Instruction5Validator : AbstractValidator<IInstruction5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -27,9 +27,9 @@ public partial class IndividualPerson37Validator : AbstractValidator<IIndividual
         RuleFor(x => x.Name).NotDefaultValue().WithMessage("IndividualPerson37.Name is required (1..1)."); 
         When(x => x.CountryOfBirth is not null, () => RuleFor(x => x.CountryOfBirth!.Value).SetValidator(countryCodeValidator!));
         RuleFor(x => x.PostalAddress).NotEmpty().WithMessage("IndividualPerson37.PostalAddress must have at least 1 item(s) (1..10)."); 
-        RuleFor(x => x.PostalAddress).Must(c => c is null || c.Count() <= 10).WithMessage("IndividualPerson37.PostalAddress may have at most 10 items."); 
+        RuleFor(x => x.PostalAddress).MaximumItems(10).WithMessage("IndividualPerson37.PostalAddress may have at most 10 items."); 
         RuleForEach(x => x.PostalAddress).SetValidator(postalAddress21Validator!);
-        RuleFor(x => x.Citizenship).Must(c => c is null || c.Count() <= 3).WithMessage("IndividualPerson37.Citizenship may have at most 3 items."); 
+        RuleFor(x => x.Citizenship).MaximumItems(3).WithMessage("IndividualPerson37.Citizenship may have at most 3 items."); 
         RuleForEach(x => x.Citizenship).SetValidator(citizenshipInformation2Validator!);
         RuleFor(x => x.PoliticallyExposedPerson).SetValidator(politicallyExposedPerson1Validator!);
         RuleFor(x => x.CivilStatus).SetValidator(civilStatus1ChoiceValidator!);

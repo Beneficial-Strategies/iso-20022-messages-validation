@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Ratio expressed as amount per quantity.
 /// </remarks>
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class AmountAndQuantityRatio2Validator : AbstractValidator<IAmountAndQuantityRatio2>
 {
     /// <summary>Validates the type.</summary>

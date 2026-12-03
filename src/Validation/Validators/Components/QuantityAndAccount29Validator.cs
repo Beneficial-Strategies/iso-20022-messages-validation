@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details on the quantity, account and other related information involved in a transaction.
 /// </remarks>
+[SpecificationRule("DenominationRule", "Unless bilaterally agreed between the account owner and servicer, if DenominationChoice is used, it must not contain information that can be provided in a structured field.")]
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
 public partial class QuantityAndAccount29Validator : AbstractValidator<IQuantityAndAccount29>
 {
     /// <summary>Validates with the given validators of its members.</summary>

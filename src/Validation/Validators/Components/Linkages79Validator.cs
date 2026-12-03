@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to a linked transaction.
 /// </remarks>
+[UncheckedSpecificationRule("LinkedQuantityRule", "If linked quantity for partial pair-off and turned quantity for partial turns is used, then its usage must be pre-agreed between the message account owner and account servicer.", "the usage is to be pre-agreed between the account owner and the account servicer: the agreement is not in the message data (usage guidance)")]
 public partial class Linkages79Validator : AbstractValidator<ILinkages79>
 {
     /// <summary>Validates with the given validators of its members.</summary>

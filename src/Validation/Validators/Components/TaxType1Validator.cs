@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specification of the tax type.
 /// </remarks>
+[SpecificationRule("OtherCodeRule", "If Structured is OTHR, then AdditionalInformation is mandatory.")]
 public partial class TaxType1Validator : AbstractValidator<ITaxType1>
 {
     /// <summary>Validates the type.</summary>

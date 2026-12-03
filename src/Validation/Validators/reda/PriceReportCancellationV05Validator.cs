@@ -16,6 +16,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.reda;
 /// Technically, it is possible to cancel all the prices individually by using the PriceDetailsToBeCancelled sequence, but this is not recommended.
 /// The cancellation should not contain the cancellation of prices for more than one NAV date.
 /// </remarks>
+[SpecificationRule("CompletePriceCancellation1Rule", "If CompletePriceCancellation is \"false\" or \"0\" (No), then one or more instances of CancelledPriceValuationDetails must be present.")]
+[SpecificationRule("CompletePriceCancellation2Rule", "If CompletePriceCancellation is \"true\" or \"1\" (Yes), then CancelledPriceValuationDetails must not be present.")]
 public partial class PriceReportCancellationV05Validator : AbstractValidator<IPriceReportCancellationV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>

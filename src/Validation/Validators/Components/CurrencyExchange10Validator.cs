@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Describes the details of the currency exchange.
 /// </remarks>
+[SpecificationRule("ExchangeRatePresenceRule", "ExchangeRate must be present or ForwardExchangeRate must be present.")]
 public partial class CurrencyExchange10Validator : AbstractValidator<ICurrencyExchange10>
 {
     /// <summary>Validates with the given validators of its members.</summary>

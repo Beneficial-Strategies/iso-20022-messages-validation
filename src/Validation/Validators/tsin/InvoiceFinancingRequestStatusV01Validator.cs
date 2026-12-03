@@ -24,6 +24,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.tsin;
 /// - In a relay scenario, the message is sent first by the First Agent to the Intermediary Agent, who forwards it to the Financing Requestor.
 /// The InvoiceFinancingRequestStatus message refers to the original request(s) by means of references and a set of data elements included into the original request.
 /// </remarks>
+[UncheckedSpecificationRule("Request1Rule", "If the status message refers to the technical validation result related to a financing request, then only Status Identification and Original Request Information blocks must be present. If the status message refers to the business status related to a financing request, then the FinancingInformationAndStatus block is mandatory.", "Depends on meaning: what the status refers to (the technical validation result or the business status of a financing request) is not an element of the type, so the condition cannot be checked on the message.")]
+[UncheckedSpecificationRule("Cancellation1Rule", "If the status message refers to the business status of cancellation request, then only Status Identification and Original Request Information must be present.", "Depends on meaning: which request the status refers to (a business status of a cancellation request) is not an element of the type, so the condition cannot be checked on the message.")]
+[UncheckedSpecificationRule("Multiplicity1Rule", "The status message must contain one occurrence of the InvoiceFinancingDetails block for every single invoice request present into the original bulk invoice financing request message.", "A rule about another message: it counts the invoice requests of the original bulk request, which is not in the status message.")]
 public partial class InvoiceFinancingRequestStatusV01Validator : AbstractValidator<IInvoiceFinancingRequestStatusV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

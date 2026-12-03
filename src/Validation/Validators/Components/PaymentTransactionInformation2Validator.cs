@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reference and status information concerning the original transactions, included in the original instruction, to which the return message applies.
 /// </remarks>
+[SpecificationRule("ReturnedInstructedAmountAndExchangeRate1Rule", "If ReturnedInstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present.")]
+[SpecificationRule("ReturnedInstructedAmountAndExchangeRate2Rule", "If ReturnedInstructedAmount is present and the currency is the same as the currency in InterbankSettlementAmount, then ExchangeRate is not allowed.")]
+[SpecificationRule("ChargesInformationAndReturnedInstructedAmountRule", "If ChargesInformation/ChargesAmount is present at least once, then ReturnedInstructedAmount must be present.")]
 public partial class PaymentTransactionInformation2Validator : AbstractValidator<IPaymentTransactionInformation2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Individual cost or charge associated with the distribution or selling of a financial instrument. It may be one-off or recurring charge. It may be intended (ex ante) or actual (ex post).
 /// </remarks>
+[SpecificationRule("SignAmount2Rule", "Sign must only be used to express a negative value for Amount.")]
+[SpecificationRule("SignAmount1Rule", "If Amount is not present, then Sign is not allowed.")]
 public partial class IndividualCostOrCharge2Validator : AbstractValidator<IIndividualCostOrCharge2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

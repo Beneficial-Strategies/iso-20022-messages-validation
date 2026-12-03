@@ -18,6 +18,16 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pacs;
 /// urn:iso:std:iso:20022:tech:xsd:pacs.002.001.02
 /// .
 /// </remarks>
+[SpecificationRule("GroupAndTransactionStatus1Rule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC, ACCP, ACSP or ACSC, ACCR or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. .")]
+[SpecificationRule("GroupAndTransactionStatus2Rule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT. .")]
+[SpecificationRule("GroupAndTransactionStatus3Rule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus must be different from ACTC, ACCP, ACSP, ACSC, ACCR, ACWC or PDNG. .")]
+[SpecificationRule("GroupAndTransactionStatus4Rule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed. .")]
+[SpecificationRule("InstructedAgentRule", "If GroupHeader/InstructedAgent is present, then TransactionInformationAndStatus/InstructedAgent is not allowed. .")]
+[SpecificationRule("InstructingAgentRule", "If GroupHeader/InstructingAgent is present, then TransactionInformationAndStatus/InstructingAgent is not allowed. .")]
+[SpecificationRule("ForwardingAgentRule", "GroupHeader/ForwardingAgent is not allowed. .")]
+[SpecificationRule("InitiatingPartyRule", "GroupHeader/InitiatingParty is not allowed. .")]
+[SpecificationRule("CreditorAgentRule", "GroupHeader/CreditorAgent is not allowed.")]
+[SpecificationRule("DebtorAgentRule", "GroupHeader/DebtorAgent is not allowed. .")]
 public partial class PaymentStatusReportV02Validator : AbstractValidator<BeneficialStrategies.Iso20022.pacs.IPaymentStatusReportV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>

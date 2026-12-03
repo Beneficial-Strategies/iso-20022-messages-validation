@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Trading phase and indicative auction price and volume.
 /// </remarks>
+[SpecificationRule("AuctionDataPresenceRule", "TradingPhase or IndicativeAuctionPrice or IndicativeAuctionVolume must be present.")]
 public partial class AuctionData2Validator : AbstractValidator<IAuctionData2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

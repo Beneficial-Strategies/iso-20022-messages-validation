@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a custody statement of holdings.
 /// </remarks>
+[SpecificationRule("BalanceForAccountOrSubAccountDetailsRule", "If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either BalanceForAccount or SubAccountDetails is mandatory. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then BalanceForAccount and SubAccountDetails are not allowed.")]
 public partial class CustodyStatementOfHoldings1Validator : AbstractValidator<ICustodyStatementOfHoldings1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

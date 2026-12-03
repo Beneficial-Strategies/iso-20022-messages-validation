@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a party's account.
 /// </remarks>
+[UncheckedSpecificationRule("AddressRule", "If ModificationScopeIndication is INSE (InsertNewDataSet), then one of the following must be present: PrincipalAccountParty/./Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) CustodianForMinor/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) SecondaryOwner/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Beneficiary/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) PowerOfAttorney/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) LegalGuardian/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) SuccessorOnDeath/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Administrator/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) OtherParty/OtherPartyDetails/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Granter/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Settlor/Party/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) SeniorManagingOfficial/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet) Protector/./ModifiedPostalAddress/ModificationScopeIndication/INSE (InsertNewDataSet).", "the paths contain '.' (as in Party/./ModifiedPostalAddress), which does not name an element, so which elements the rule means is not said")]
 public partial class AccountParties16Validator : AbstractValidator<IAccountParties16>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -25,13 +26,13 @@ public partial class AccountParties16Validator : AbstractValidator<IAccountParti
         RuleForEach(x => x.PowerOfAttorney).SetValidator(investmentAccountOwnershipInformation15Validator!);
         RuleForEach(x => x.LegalGuardian).SetValidator(investmentAccountOwnershipInformation15Validator!);
         RuleFor(x => x.CustodianForMinor).SetValidator(investmentAccountOwnershipInformation15Validator!);
-        RuleFor(x => x.SuccessorOnDeath).Must(c => c is null || c.Count() <= 5).WithMessage("AccountParties16.SuccessorOnDeath may have at most 5 items."); 
+        RuleFor(x => x.SuccessorOnDeath).MaximumItems(5).WithMessage("AccountParties16.SuccessorOnDeath may have at most 5 items."); 
         RuleForEach(x => x.SuccessorOnDeath).SetValidator(investmentAccountOwnershipInformation15Validator!);
         RuleForEach(x => x.Administrator).SetValidator(investmentAccountOwnershipInformation15Validator!);
         RuleForEach(x => x.OtherParty).SetValidator(extendedParty12Validator!);
-        RuleFor(x => x.Granter).Must(c => c is null || c.Count() <= 5).WithMessage("AccountParties16.Granter may have at most 5 items."); 
+        RuleFor(x => x.Granter).MaximumItems(5).WithMessage("AccountParties16.Granter may have at most 5 items."); 
         RuleForEach(x => x.Granter).SetValidator(investmentAccountOwnershipInformation15Validator!);
-        RuleFor(x => x.Settlor).Must(c => c is null || c.Count() <= 5).WithMessage("AccountParties16.Settlor may have at most 5 items."); 
+        RuleFor(x => x.Settlor).MaximumItems(5).WithMessage("AccountParties16.Settlor may have at most 5 items."); 
         RuleForEach(x => x.Settlor).SetValidator(investmentAccountOwnershipInformation15Validator!);
         RuleForEach(x => x.SeniorManagingOfficial).SetValidator(investmentAccountOwnershipInformation15Validator!);
         RuleForEach(x => x.Protector).SetValidator(investmentAccountOwnershipInformation15Validator!);

@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Party and account details.
 /// </remarks>
+[SpecificationRule("IdentificationNationalityOfInvestorRule", "Identification and/or Nationality must be present.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.")]
 public partial class PartyIdentificationAndAccount208Validator : AbstractValidator<IPartyIdentificationAndAccount208>
 {
     /// <summary>Validates with the given validators of its members.</summary>

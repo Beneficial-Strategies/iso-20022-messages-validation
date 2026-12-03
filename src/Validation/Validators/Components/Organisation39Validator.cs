@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Organised structure that is set up for a particular purpose, for example, a business, government body, department, charity, or financial institution.
 /// </remarks>
+[SpecificationRule("OrganisationElementRule", "One of the elements (Name, ShortName, Identification, LegalEntityIdentifier, Purpose, RegistrationCountry, RegistrationDate, PostalAddress, TypeOfOrganisation, PlaceOfListing) must be present.")]
 public partial class Organisation39Validator : AbstractValidator<IOrganisation39>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,7 +22,7 @@ public partial class Organisation39Validator : AbstractValidator<IOrganisation39
     {
         RuleFor(x => x.Identification).SetValidator(partyIdentification177ChoiceValidator!);
         When(x => x.RegistrationCountry is not null, () => RuleFor(x => x.RegistrationCountry!.Value).SetValidator(countryCodeValidator!));
-        RuleFor(x => x.PostalAddress).Must(c => c is null || c.Count() <= 10).WithMessage("Organisation39.PostalAddress may have at most 10 items."); 
+        RuleFor(x => x.PostalAddress).MaximumItems(10).WithMessage("Organisation39.PostalAddress may have at most 10 items."); 
         RuleForEach(x => x.PostalAddress).SetValidator(postalAddress21Validator!);
         RuleFor(x => x.TypeOfOrganisation).SetValidator(organisationType1ChoiceValidator!);
 

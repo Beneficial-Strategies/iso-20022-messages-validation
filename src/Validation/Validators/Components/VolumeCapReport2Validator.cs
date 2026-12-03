@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Double volume cap report.
 /// </remarks>
+[UncheckedSpecificationRule("ValidISINRule", "ISIN code must pass checksum validation.", "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here")]
 public partial class VolumeCapReport2Validator : AbstractValidator<IVolumeCapReport2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

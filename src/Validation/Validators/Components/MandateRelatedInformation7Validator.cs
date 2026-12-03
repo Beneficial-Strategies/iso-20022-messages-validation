@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to provide further details related to a direct debit mandate signed between the creditor and the debtor.
 /// </remarks>
+[SpecificationRule("AmendmentIndicatorTrueRule", "If AmendmentIndicator is true, then AmendmentInformationDetails must be present.")]
+[SpecificationRule("AmendmentIndicatorFalseRule", "If AmendmentIndicator is false, then AmendmentInformationDetails is not allowed.")]
 public partial class MandateRelatedInformation7Validator : AbstractValidator<IMandateRelatedInformation7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Part of an investor's subscription amount that is held by the fund in order to pay incentive / performance fees at the end of the fiscal year.
 /// </remarks>
+[SpecificationRule("ContingentLiquidationMethodologyTypeRule", "Contingent Liquidation per Unit can only be used with Contingent Liquidation Methodology Type.")]
+[SpecificationRule("DepreciationDepositMethodologyTypeRule", "Depreciation Deposit per Unit can only be used with Depreciation Deposit Methodology Type.")]
+[SpecificationRule("EqualisationCreditMethodologyTypeRule", "Equalisation Credit per Unit can only be used with Equalisation Credit Methodology Type.")]
 public partial class Equalisation4Validator : AbstractValidator<IEqualisation4>
 {
     /// <summary>Validates the type.</summary>

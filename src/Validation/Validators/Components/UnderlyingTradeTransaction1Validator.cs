@@ -19,7 +19,7 @@ public partial class UnderlyingTradeTransaction1Validator : AbstractValidator<IU
         RuleFor(x => x.Type).NotNull().WithMessage("UnderlyingTradeTransaction1.Type is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(underlyingTradeTransactionType1ChoiceValidator!);
         When(x => x.TransactionAmount is not null, () => RuleFor(x => (string)x.TransactionAmount!.Currency).NotEmpty().WithMessage("UnderlyingTradeTransaction1.TransactionAmount.Currency is required.")); 
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("UnderlyingTradeTransaction1.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("UnderlyingTradeTransaction1.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

@@ -18,7 +18,7 @@ public partial class Narrative1Validator : AbstractValidator<INarrative1>
     {
         RuleFor(x => x.Type).SetValidator(narrativeType1ChoiceValidator!);
         RuleFor(x => x.Text).NotEmpty().WithMessage("Narrative1.Text must have at least 1 item(s) (1..5)."); 
-        RuleFor(x => x.Text).Must(c => c is null || c.Count() <= 5).WithMessage("Narrative1.Text may have at most 5 items."); 
+        RuleFor(x => x.Text).MaximumItems(5).WithMessage("Narrative1.Text may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

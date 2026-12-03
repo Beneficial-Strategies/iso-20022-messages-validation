@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Order to invest the investor's principal in an investment fund.
 /// </remarks>
+[SpecificationRule("SettlementCurrency2Rule", "If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same in all occurrences of IndividualOrderDetails.")]
+[SpecificationRule("BulkCashSettlementDetails3Rule", "Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.")]
 public partial class SubscriptionBulkOrder2Validator : AbstractValidator<ISubscriptionBulkOrder2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

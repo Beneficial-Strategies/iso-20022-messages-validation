@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of collateral agreement between counterparties.
 /// </remarks>
+[SpecificationRule("CounterpartyRatingThresholdPresenceRule", "CounterpartyRatingThresholdIndicator must be False or not present if CounterpartyRatingTriggerIndicator is False or not present.")]
 public partial class TradeCollateralReport5Validator : AbstractValidator<ITradeCollateralReport5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

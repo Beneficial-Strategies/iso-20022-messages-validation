@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Business status of the party for processing in the system.
 /// </remarks>
+[SpecificationRule("StatusReasonRule", "If Status equals 'Rejected' then StatusReason must be present.")]
+[UncheckedSpecificationRule("PartyPresenceRule", "If Status equals 'Completed' then RelatedPartyIdentification must be present and ResponsiblePartyIdentification must be present.", "the text names RelatedPartyIdentification and ResponsiblePartyIdentification, which PartyStatus2 does not have (it has SystemPartyIdentification): a defect of the specification's text, no meaning is guessed")]
 public partial class PartyStatus2Validator : AbstractValidator<IPartyStatus2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

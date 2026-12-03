@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Execution of a subscription order.
 /// </remarks>
+[SpecificationRule("SettlementCurrencyRule", "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualExecutionDetails.")]
+[SpecificationRule("BulkCashSettlementDetailsRule", "Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.")]
+[SpecificationRule("RequestedSettlementCurrencyRule", "If RequestedSettlementCurrency is present, it must be the same Currency as in all occurrences of IndividualExecutionDetails/SettlementAmount.")]
 public partial class SubscriptionBulkExecution4Validator : AbstractValidator<ISubscriptionBulkExecution4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

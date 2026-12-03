@@ -9,6 +9,19 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further additional details on the underlying payment instruction that cannot be transferred in a regular statement message.
 /// </remarks>
+[SpecificationRule("IntermediaryAgent2Rule", "If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.")]
+[SpecificationRule("IntermediaryAgent3Rule", "If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present.")]
+[SpecificationRule("IntermediaryAgent1Rule", "If IntermediaryAgent1 is present, then CreditorAgent must be present.")]
+[SpecificationRule("IntermediaryAgent1AccountRule", "If IntermediaryAgent1Account is present, then IntermediaryAgent1 must be present.")]
+[SpecificationRule("IntermediaryAgent2AccountRule", "If IntermediaryAgent2Account is present, then IntermediaryAgent2 must be present.")]
+[SpecificationRule("IntermediaryAgent3AccountRule", "If IntermediaryAgent3Account is present, then IntermediaryAgent3 must be present.")]
+[SpecificationRule("DebtorAgentAccountRule", "If DebtorAgentAccount is present, then DebtorAgent must be present.")]
+[SpecificationRule("CreditorAgentAccountRule", "If CreditorAgentAccount is present, then CreditorAgent must be present.")]
+[SpecificationRule("PreviousInstructingAgent1AccountRule", "If PreviousInstructingAgent1Account is present, then PreviousInstructingAgent1 must be present.")]
+[SpecificationRule("PreviousInstructingAgent2AccountRule", "If PreviousInstructingAgent2Account is present, then PreviousInstructingAgent2 must be present.")]
+[SpecificationRule("PreviousInstructingAgent3AccountRule", "If PreviousInstructingAgent3Account is present, then PreviousInstructingAgent3 must be present.")]
+[SpecificationRule("PreviousInstructingAgent2Rule", "If PreviousInstructingAgent2 is present, then PreviousInstructingAgent1 must be present.")]
+[SpecificationRule("PreviousInstructingAgent3Rule", "If PreviousInstructingAgent3 is present, then PreviousInstructingAgent2 must be present.")]
 public partial class PaymentComplementaryInformation10Validator : AbstractValidator<IPaymentComplementaryInformation10>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -57,7 +70,7 @@ public partial class PaymentComplementaryInformation10Validator : AbstractValida
         RuleFor(x => x.PreviousInstructingAgent3Account).SetValidator(cashAccount40Validator!);
         RuleForEach(x => x.InstructionForNextAgent).SetValidator(instructionForNextAgent1Validator!);
         RuleForEach(x => x.InstructionForCreditorAgent).SetValidator(instructionForCreditorAgent3Validator!);
-        RuleFor(x => x.RelatedRemittanceInformation).Must(c => c is null || c.Count() <= 10).WithMessage("PaymentComplementaryInformation10.RelatedRemittanceInformation may have at most 10 items."); 
+        RuleFor(x => x.RelatedRemittanceInformation).MaximumItems(10).WithMessage("PaymentComplementaryInformation10.RelatedRemittanceInformation may have at most 10 items."); 
         RuleForEach(x => x.RelatedRemittanceInformation).SetValidator(remittanceLocation7Validator!);
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation21Validator!);
 

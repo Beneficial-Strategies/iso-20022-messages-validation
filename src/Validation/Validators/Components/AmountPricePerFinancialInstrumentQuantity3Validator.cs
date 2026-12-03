@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies a ratio: amount price per financial instrument quantity.
 /// </remarks>
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
 public partial class AmountPricePerFinancialInstrumentQuantity3Validator : AbstractValidator<IAmountPricePerFinancialInstrumentQuantity3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -18,6 +18,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// The blocking of securities should be confirmed via an MT 508 (Intra-Position Advice).
 /// Fourth, it is used as a reminder to request voting instructions. This is done by indicating NONREF in the Identification element of the InstructionIdentification component and by using the status code NotReceived in the ProcessingStatus.
 /// </remarks>
+[SpecificationRule("Status1Rule", "If InstructionType/InstructionIdentification is present, then InstructionTypeStatus/InstructionStatus must be present.")]
+[SpecificationRule("Status2Rule", "If InstructionType/InstructionCancellationIdentification is present, then InstructionTypeStatus/CancellationStatus must be present.")]
+[SpecificationRule("Reminder1Rule", "If InstructionType/InstructionIdentification/Identification is \"NONREF\", then InstructionTypeStatus/InstructionStatus/GlobalInstructionStatus/ProcessingStatus/Status must be NOIN.")]
 public partial class MeetingInstructionStatusV04Validator : AbstractValidator<IMeetingInstructionStatusV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

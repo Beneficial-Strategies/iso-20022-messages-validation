@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the clearing details.
 /// </remarks>
+[SpecificationRule("NonGuaranteedTradePresenceRule", "If GuaranteedTrade Indicator is No then NonGuaranteed trade details must be present.")]
 public partial class Clearing7Validator : AbstractValidator<IClearing7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

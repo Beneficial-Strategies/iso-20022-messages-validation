@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare related to payment data attributes not reported in dedicated fields.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareOtherPayment1Validator : AbstractValidator<ICompareOtherPayment1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

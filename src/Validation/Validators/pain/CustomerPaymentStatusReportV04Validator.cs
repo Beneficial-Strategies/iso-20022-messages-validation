@@ -15,6 +15,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// The CustomerPaymentStatusReport message refers to the original instruction(s) by means of references only or by means of references and a set of elements from the original instruction.
 /// The CustomerPaymentStatusReport message can be used in domestic and cross-border scenarios.
 /// </remarks>
+[SpecificationRule("GroupStatusAcceptedRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC, ACCP, ACSP, ACSC or ACWC, then OriginalPaymentInformationAndStatus/PaymentInformationStatus must be different from RJCT.")]
+[SpecificationRule("GroupStatusPendingRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then OriginalPaymentInformationAndStatus/PaymentInformationStatus must be different from RJCT.")]
+[SpecificationRule("GroupStatusRejectedRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT, then OriginalPaymentInformationAndStatus/PaymentInformationStatus, if present, must be equal to RJCT.")]
+[SpecificationRule("GroupStatusReceivedRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then OriginalPaymentInformationAndStatus/PaymentInformationStatus is not allowed.")]
 public partial class CustomerPaymentStatusReportV04Validator : AbstractValidator<ICustomerPaymentStatusReportV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

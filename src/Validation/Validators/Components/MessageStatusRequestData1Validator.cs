@@ -19,7 +19,7 @@ public partial class MessageStatusRequestData1Validator : AbstractValidator<IMes
         RuleFor(x => x.ExchangeIdentification).NotDefaultValue().WithMessage("MessageStatusRequestData1.ExchangeIdentification is required (1..1)."); 
         RuleFor(x => x.InitiatingParty).NotNull().WithMessage("MessageStatusRequestData1.InitiatingParty is required (1..1)."); 
         RuleFor(x => x.InitiatingParty).SetValidator(genericIdentification171Validator!);
-        RuleFor(x => x.DocumentQualifier).Must(c => c is null || c.Count() <= 2).WithMessage("MessageStatusRequestData1.DocumentQualifier may have at most 2 items."); 
+        RuleFor(x => x.DocumentQualifier).MaximumItems(2).WithMessage("MessageStatusRequestData1.DocumentQualifier may have at most 2 items."); 
         AddHandWrittenRules();
     }
 

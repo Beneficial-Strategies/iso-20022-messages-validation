@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Numeric variables calculated on market exposures.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "Following Must be True /PrincipalAmount Must be present Or /LoanValue Must be present Or /MarketValue Must be present Or /OutstandingMarginLoanAmount Must be present Or /ShortMarketValueAmount Must be present Or /MarginLoan Must be present Or /CashCollateralAmount Must be present Or /CollateralMarketValue Must be present")]
 public partial class ExposureMetrics4Validator : AbstractValidator<IExposureMetrics4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

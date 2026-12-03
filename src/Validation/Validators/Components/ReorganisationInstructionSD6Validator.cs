@@ -20,7 +20,7 @@ public partial class ReorganisationInstructionSD6Validator : AbstractValidator<I
         IValidator<IDeceasedStatusSD1> deceasedStatusSD1Validator
     )
     {
-        RuleFor(x => x.RejectionReason).Must(c => c is null || c.Count() <= 6).WithMessage("ReorganisationInstructionSD6.RejectionReason may have at most 6 items."); 
+        RuleFor(x => x.RejectionReason).MaximumItems(6).WithMessage("ReorganisationInstructionSD6.RejectionReason may have at most 6 items."); 
         RuleFor(x => x.SecuritiesQuantityDetails).SetValidator(securitiesQuantitySD5Validator!);
         RuleFor(x => x.AcknowledgementDetails).SetValidator(corporateActionAcknowledgementSD1Validator!);
         RuleFor(x => x.ContactPerson).SetValidator(contactIdentification5Validator!);

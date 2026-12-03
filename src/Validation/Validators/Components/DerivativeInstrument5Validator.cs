@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the derivative instrument.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of 5 elements must be present.")]
 public partial class DerivativeInstrument5Validator : AbstractValidator<IDerivativeInstrument5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

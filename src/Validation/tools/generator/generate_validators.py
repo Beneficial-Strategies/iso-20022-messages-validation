@@ -597,6 +597,34 @@ def cs_str(s):
 
 
 # ----------------------------------------------------------------------------- emitting
+def spec_rule_attributes(rule_lines):
+    """the rules of the specification a validator checks and those it does not, as attributes of its class, which reflection can read (a rule is a lambda, which it cannot).
+    They are read from the lines the generator wrote for each rule, so what the class says is what the code does."""
+    out = []
+    i = 0
+    while i < len(rule_lines):
+        line = rule_lines[i]
+        nxt = rule_lines[i + 1] if i + 1 < len(rule_lines) else ""
+        m = re.match(r"^// \u2500\u2500 (\w+) \u2500\u2500", line)
+        if m:
+            out.append(f'[SpecificationRule("{m.group(1)}", "{cs_str(nxt[3:].strip())}")]')
+        else:
+            m = re.match(r"^// (\w+): (a known issue .*?, not checked: (.*)|never applies to this type: (.*?)(?: \(docs.*)?\.?|implemented by hand .*|NOT IMPLEMENTED.*)$", line)
+            if m:
+                name, rest = m.group(1), m.group(2)
+                text = cs_str(nxt[3:].strip()) if nxt.startswith("//") else ""
+                if rest.startswith("implemented by hand"):
+                    out.append(f'[SpecificationRule("{name}", "{text}")]')
+                elif rest.startswith("a known issue"):
+                    out.append(f'[UncheckedSpecificationRule("{name}", "{text}", "{cs_str(m.group(3))}")]')
+                elif rest.startswith("never applies"):
+                    out.append(f'[UncheckedSpecificationRule("{name}", "{text}", "it never applies to this type: {cs_str(m.group(4) or "")}")]')
+                elif rest.startswith("NOT IMPLEMENTED"):
+                    out.append(f'[UncheckedSpecificationRule("{name}", "{text}", "not implemented: {cs_str(rest)}")]')
+        i += 1
+    return out
+
+
 def header(what="from the ISO 20022 specification"):
     """the first lines of a generated file"""
     if PACKAGE:
@@ -742,9 +770,9 @@ def emit_type(g, e, report):
             if mn == 1:
                 lines.append(f'RuleFor(x => x.{mem}).NotEmpty().WithMessage({w} must have at least {mn} item(s) ({mn}..{mxs or "n"})."); ')
             elif mn > 1:
-                lines.append(f'RuleFor(x => x.{mem}).Must(c => c is not null && c.Count() >= {mn}).WithMessage({w} must have at least {mn} item(s) ({mn}..{mxs or "n"})."); ')
+                lines.append(f'RuleFor(x => x.{mem}).MinimumItems({mn}).WithMessage({w} must have at least {mn} item(s) ({mn}..{mxs or "n"})."); ')
             if mx is not None and mx > 1:
-                lines.append(f'RuleFor(x => x.{mem}).Must(c => c is null || c.Count() <= {mx}).WithMessage({w} may have at most {mx} items."); ')
+                lines.append(f'RuleFor(x => x.{mem}).MaximumItems({mx}).WithMessage({w} may have at most {mx} items."); ')
         else:
             if mn >= 1:
                 if k in ("iface", "class", "choice"):
@@ -1237,6 +1265,7 @@ def emit_type(g, e, report):
     out.append("")
     out.append(f"/// <summary>Validates <see cref=\"{itype_cs}\"/> per the ISO 20022 specification.</summary>")
     out.extend(remarks(e))
+    out.extend(spec_rule_attributes(rule_lines))
     # in the package every validator of a type is partial with the hook, so a rule written by hand can be added later (in
     # <Type>Validator.Rules.cs) without changing the generated file; the prototype has it only where a rule needs it
     hook = needs_hand or PACKAGE
@@ -1397,7 +1426,7 @@ internal static class RuleOps
 
     /// <summary>The value (a code) is one of the codes of another code set, by name.</summary>
     internal static IRuleBuilderOptions<T, TProperty> NotDefaultValue<T, TProperty>(this IRuleBuilder<T, TProperty> rb) where TProperty : struct =>
-        rb.Must(v => !EqualityComparer<TProperty>.Default.Equals(v, default));
+        rb.SetValidator(new NotDefaultValuePropertyValidator<T, TProperty>());
 
     /// <summary>The part of the text of the value that starts at position <c>start</c> (the first is 1) and is at most <c>length</c> long.</summary>
     internal static string? Substring(object? v, int start, int length)

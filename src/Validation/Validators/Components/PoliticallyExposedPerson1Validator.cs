@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Politically exposed person checks.
 /// </remarks>
+[SpecificationRule("PoliticallyExposedPersonTypeRule", "If PoliticallyExposedPersonType/Code is 'NoPoliticalExposure' (NPEX) then PoliticallyExposedPersonStatus is not allowed.")]
 public partial class PoliticallyExposedPerson1Validator : AbstractValidator<IPoliticallyExposedPerson1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Status applying to individual cancellation instructions of a meeting instruction cancellation request message.
 /// </remarks>
+[SpecificationRule("SubAccount1Rule", "If SubAccountIdentification is present, then AccountIdentification must be present.")]
 public partial class DetailedInstructionCancellationStatus14Validator : AbstractValidator<IDetailedInstructionCancellationStatus14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

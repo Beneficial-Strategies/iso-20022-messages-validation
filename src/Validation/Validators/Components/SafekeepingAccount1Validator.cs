@@ -21,7 +21,7 @@ public partial class SafekeepingAccount1Validator : AbstractValidator<ISafekeepi
         RuleFor(x => x.Identification).NotNull().WithMessage("SafekeepingAccount1.Identification is required (1..1)."); 
         RuleFor(x => x.Identification).SetValidator(accountIdentificationFormatChoiceValidator!);
         RuleFor(x => x.FungibleIndicator).NotDefaultValue().WithMessage("SafekeepingAccount1.FungibleIndicator is required (1..1)."); 
-        RuleFor(x => x.IntermediaryInformation).Must(c => c is null || c.Count() <= 10).WithMessage("SafekeepingAccount1.IntermediaryInformation may have at most 10 items."); 
+        RuleFor(x => x.IntermediaryInformation).MaximumItems(10).WithMessage("SafekeepingAccount1.IntermediaryInformation may have at most 10 items."); 
         RuleForEach(x => x.IntermediaryInformation).SetValidator(intermediary1Validator!);
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification1ChoiceValidator!);
         RuleFor(x => x.AccountServicer).SetValidator(partyIdentification1ChoiceValidator!);

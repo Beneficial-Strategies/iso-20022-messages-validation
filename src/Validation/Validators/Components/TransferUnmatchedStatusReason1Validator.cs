@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reason for an unmatched status.
 /// </remarks>
+[SpecificationRule("OtherStatusRule", "If Structured is Other, then AdditionalInformation is mandatory.")]
 public partial class TransferUnmatchedStatusReason1Validator : AbstractValidator<ITransferUnmatchedStatusReason1>
 {
     /// <summary>Validates the type.</summary>

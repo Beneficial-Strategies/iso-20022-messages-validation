@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of the place of safekeeping expressed as a code and a BIC.
 /// </remarks>
+[SpecificationRule("Party1Rule", "If PlaceSafekeeping is not SHHE, then Party is mandatory. If PlaceSafekeeping is SHHE, then Party is optional.")]
 public partial class SafekeepingPlaceAsCodeAndPartyIdentificationValidator : AbstractValidator<ISafekeepingPlaceAsCodeAndPartyIdentification>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action security option.
 /// </remarks>
+[UncheckedSpecificationRule("ExemptionTypeUsageRule", "The lists of exemption type codes to be used in ExemptionType are provided in the document \"ETYP-ITYP Exemption & Income Type Codes\" available on the SMPG website at www.smpg.info.", "the allowed exemption type codes are in a document of the SMPG (ETYP-ITYP Exemption & Income Type Codes), a register that is not in the data of the message")]
+[UncheckedSpecificationRule("IncomeTypeUsageRule", "The lists of income type codes to be used in IncomeType are provided in the document \"ETYP-ITYP Exemption & Income Type Codes\" available on the SMPG website at www.smpg.info.", "the lists of income type codes are in an external document of the SMPG (ETYP-ITYP Exemption & Income Type Codes), which is not in the data")]
+[UncheckedSpecificationRule("IssuerOfferorTaxabilityIndicatorUsageRule", "The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest. The list of proprietary IssuerOfferorTaxabilityIndicator codes that may be used are provided in the document \" TXAP Taxability Codes\" available on the SMPG website at www.smpg.info.", "usage guidance (may only be used when no tax rate is given, not in events such as dividend or interest) and a list of proprietary codes kept in an external document of the SMPG: depends on the meaning of the event and on a register that is not in the data")]
+[SpecificationRule("IncomeType1Rule", "If at least one occurrence of OtherIncomeType is present, then IncomeType must be present.")]
 public partial class SecuritiesOption78Validator : AbstractValidator<ISecuritiesOption78>
 {
     /// <summary>Validates with the given validators of its members.</summary>

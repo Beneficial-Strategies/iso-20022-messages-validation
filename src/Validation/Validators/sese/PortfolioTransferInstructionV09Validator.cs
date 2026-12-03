@@ -13,6 +13,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// The PortfolioTransferInstruction message is used to instruct one or more portfolio transfers for one client. Each portfolio transfer is for delivery to the same account. The account may be owned by one or more individual investors or one or more corporate investors.
 /// If the instructing party does not have enough information to instruct the portfolio transfer, then it must first send an AccountHoldingInformationRequest message to the executing party in order to receive an AccountHoldingInformation message.
 /// </remarks>
+[SpecificationRule("NomineeAccountServicerRule", "NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer.")]
+[SpecificationRule("InvestorRule", "If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed.")]
+[SpecificationRule("CorporateRule", "If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed.")]
 public partial class PortfolioTransferInstructionV09Validator : AbstractValidator<IPortfolioTransferInstructionV09>
 {
     /// <summary>Validates with the given validators of its members.</summary>

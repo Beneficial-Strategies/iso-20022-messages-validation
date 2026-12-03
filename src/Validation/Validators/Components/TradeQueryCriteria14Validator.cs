@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Query criteria on a trade transaction.
 /// </remarks>
+[SpecificationRule("TimeCriteriaReportingDateTimeRule", "If TradeLifeCycleHistory equals false, then TimeCriteria/ReportingDateTime must be absent.")]
 public partial class TradeQueryCriteria14Validator : AbstractValidator<ITradeQueryCriteria14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

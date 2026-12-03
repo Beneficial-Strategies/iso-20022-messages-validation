@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a party's account.
 /// </remarks>
+[SpecificationRule("BeneficiaryRule", "If PrincipalAccountParty/CustodianForMinor is present, then at least one occurrence of Beneficiary must be present.")]
 public partial class AccountParties13Validator : AbstractValidator<IAccountParties13>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -26,13 +27,13 @@ public partial class AccountParties13Validator : AbstractValidator<IAccountParti
         RuleForEach(x => x.PowerOfAttorney).SetValidator(investmentAccountOwnershipInformation12Validator!);
         RuleForEach(x => x.LegalGuardian).SetValidator(investmentAccountOwnershipInformation12Validator!);
         RuleFor(x => x.CustodianForMinor).SetValidator(investmentAccountOwnershipInformation12Validator!);
-        RuleFor(x => x.SuccessorOnDeath).Must(c => c is null || c.Count() <= 5).WithMessage("AccountParties13.SuccessorOnDeath may have at most 5 items."); 
+        RuleFor(x => x.SuccessorOnDeath).MaximumItems(5).WithMessage("AccountParties13.SuccessorOnDeath may have at most 5 items."); 
         RuleForEach(x => x.SuccessorOnDeath).SetValidator(investmentAccountOwnershipInformation12Validator!);
         RuleForEach(x => x.Administrator).SetValidator(investmentAccountOwnershipInformation12Validator!);
         RuleForEach(x => x.OtherParty).SetValidator(extendedParty9Validator!);
-        RuleFor(x => x.Granter).Must(c => c is null || c.Count() <= 5).WithMessage("AccountParties13.Granter may have at most 5 items."); 
+        RuleFor(x => x.Granter).MaximumItems(5).WithMessage("AccountParties13.Granter may have at most 5 items."); 
         RuleForEach(x => x.Granter).SetValidator(investmentAccountOwnershipInformation12Validator!);
-        RuleFor(x => x.Settlor).Must(c => c is null || c.Count() <= 5).WithMessage("AccountParties13.Settlor may have at most 5 items."); 
+        RuleFor(x => x.Settlor).MaximumItems(5).WithMessage("AccountParties13.Settlor may have at most 5 items."); 
         RuleForEach(x => x.Settlor).SetValidator(investmentAccountOwnershipInformation12Validator!);
         RuleFor(x => x.RegisteredShareholderName).SetValidator(registeredShareholderName1ChoiceValidator!);
 

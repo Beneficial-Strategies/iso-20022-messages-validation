@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a meeting vote instruction.
 /// </remarks>
+[SpecificationRule("MeetingAttendeeRule", "If at least one occurrence of MeetingAttendee is present, then SpecificInstructionRequest/ParticipationMethod/Code must be PHYS (InPerson).")]
 public partial class Instruction9Validator : AbstractValidator<IInstruction9>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -29,7 +30,7 @@ public partial class Instruction9Validator : AbstractValidator<IInstruction9>
         RuleFor(x => x.VoteDetails).SetValidator(voteDetails7Validator!);
         RuleForEach(x => x.MeetingAttendee).SetValidator(individualPerson41Validator!);
         RuleFor(x => x.SpecificInstructionRequest).SetValidator(specificInstructionRequest4Validator!);
-        RuleFor(x => x.AdditionalDisclosureInformation).Must(c => c is null || c.Count() <= 250).WithMessage("Instruction9.AdditionalDisclosureInformation may have at most 250 items."); 
+        RuleFor(x => x.AdditionalDisclosureInformation).MaximumItems(250).WithMessage("Instruction9.AdditionalDisclosureInformation may have at most 250 items."); 
         RuleForEach(x => x.AdditionalDisclosureInformation).SetValidator(partyIdentification338Validator!);
 
         // ── MeetingAttendeeRule ── if MeetingAttendee[*] is present: SpecificInstructionRequest.ParticipationMethod.Code equals InPerson

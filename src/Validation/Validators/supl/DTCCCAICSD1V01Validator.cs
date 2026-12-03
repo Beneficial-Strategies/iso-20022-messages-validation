@@ -16,7 +16,7 @@ public partial class DTCCCAICSD1V01Validator : AbstractValidator<IDTCCCAICSD1V01
         IValidator<IReorganisationInstructionDetailsSD3> reorganisationInstructionDetailsSD3Validator
     )
     {
-        RuleFor(x => x.ReorganisationInstructionCancellationDetails).Must(c => c is null || c.Count() <= 12).WithMessage("DTCCCAICSD1V01.ReorganisationInstructionCancellationDetails may have at most 12 items."); 
+        RuleFor(x => x.ReorganisationInstructionCancellationDetails).MaximumItems(12).WithMessage("DTCCCAICSD1V01.ReorganisationInstructionCancellationDetails may have at most 12 items."); 
         RuleForEach(x => x.ReorganisationInstructionCancellationDetails).SetValidator(reorganisationInstructionDetailsSD3Validator!);
         AddHandWrittenRules();
     }

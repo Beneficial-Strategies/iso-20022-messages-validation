@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines a signing party and a digital signature made by this party.
 /// </remarks>
+[UncheckedSpecificationRule("IDRule", "When a signature is created for a message component that contains IDREFs or IDs, these elements MUST not be excluded from the signature.", "about how a signature is created (IDREFs and IDs not excluded from the signature): not checkable on the message data")]
+[UncheckedSpecificationRule("ManifestRule", "When a signature is created for a message component that contains IDREFs or IDs, a manifest must be used to include the referenced data.", "about how a signature is created (a manifest includes the referenced data): not checkable on the message data")]
 public partial class QualifiedPartyAndXMLSignature1Validator : AbstractValidator<IQualifiedPartyAndXMLSignature1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

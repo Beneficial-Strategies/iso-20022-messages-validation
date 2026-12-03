@@ -12,6 +12,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.fxtr;
 /// Usage
 /// The notification is sent by a central settlement system to the two trading parties after it has received foreign exchange trade instructions from both.
 /// </remarks>
+[SpecificationRule("SplitTradeFalsePresenceRule", "If TradeInformation\\SplitTradeIndicator is NO (‘false’), the SplitTradeInformation is not allowed.")]
+[SpecificationRule("SplitTradeTruePresenceRule", "If TradeInformation\\SplitTradeIndicator is YES (‘true’), the SplitTradeInformation must be present.")]
 public partial class ForeignExchangeTradeStatusAndDetailsNotificationV05Validator : AbstractValidator<IForeignExchangeTradeStatusAndDetailsNotificationV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>

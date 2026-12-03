@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the derogation related data of settlement fails instructions.
 /// </remarks>
+[SpecificationRule("JustificationPresenceRule", "If EligibilityIndicator is equal to true, then Justification must be present.")]
 public partial class SettlementFailsDerogation1Validator : AbstractValidator<ISettlementFailsDerogation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

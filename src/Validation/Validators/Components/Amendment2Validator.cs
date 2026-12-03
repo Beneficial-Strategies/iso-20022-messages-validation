@@ -24,7 +24,7 @@ public partial class Amendment2Validator : AbstractValidator<IAmendment2>
         RuleFor(x => x.FirstAdvisingPartyAdditionalInformation).SetValidator(advisingPartyAdditionalInformation1Validator!);
         RuleFor(x => x.SecondAdvisingPartyAdditionalInformation).SetValidator(advisingPartyAdditionalInformation1Validator!);
         RuleFor(x => x.ConfirmationDetails).SetValidator(undertakingConfirmation1Validator!);
-        RuleFor(x => x.DigitalSignature).Must(c => c is null || c.Count() <= 3).WithMessage("Amendment2.DigitalSignature may have at most 3 items."); 
+        RuleFor(x => x.DigitalSignature).MaximumItems(3).WithMessage("Amendment2.DigitalSignature may have at most 3 items."); 
         RuleForEach(x => x.DigitalSignature).SetValidator(partyAndSignature2Validator!);
         AddHandWrittenRules();
     }

@@ -33,7 +33,7 @@ public partial class RoleAndBaselineRejectionNotificationV01Validator : Abstract
         RuleFor(x => x.EstablishedBaselineIdentification).SetValidator(documentIdentification3Validator!);
         RuleFor(x => x.TransactionStatus).NotNull().WithMessage("RoleAndBaselineRejectionNotificationV01.TransactionStatus is required (1..1)."); 
         RuleFor(x => x.TransactionStatus).SetValidator(transactionStatus4Validator!);
-        RuleFor(x => x.UserTransactionReference).Must(c => c is null || c.Count() <= 2).WithMessage("RoleAndBaselineRejectionNotificationV01.UserTransactionReference may have at most 2 items."); 
+        RuleFor(x => x.UserTransactionReference).MaximumItems(2).WithMessage("RoleAndBaselineRejectionNotificationV01.UserTransactionReference may have at most 2 items."); 
         RuleForEach(x => x.UserTransactionReference).SetValidator(documentIdentification5Validator!);
         RuleFor(x => x.Initiator).NotNull().WithMessage("RoleAndBaselineRejectionNotificationV01.Initiator is required (1..1)."); 
         RuleFor(x => x.Initiator).SetValidator(bICIdentification1Validator!);

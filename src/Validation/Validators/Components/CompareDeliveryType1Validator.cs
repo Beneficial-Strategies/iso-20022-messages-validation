@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a delivery type.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of the 5 elements must be present.")]
 public partial class CompareDeliveryType1Validator : AbstractValidator<ICompareDeliveryType1>
 {
     /// <summary>Validates the type.</summary>

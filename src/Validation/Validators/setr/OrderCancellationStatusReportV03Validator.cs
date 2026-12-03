@@ -34,9 +34,9 @@ public partial class OrderCancellationStatusReportV03Validator : AbstractValidat
     {
         RuleFor(x => x.MessageIdentification).NotNull().WithMessage("OrderCancellationStatusReportV03.MessageIdentification is required (1..1)."); 
         RuleFor(x => x.MessageIdentification).SetValidator(messageIdentification1Validator!);
-        RuleFor(x => x.RelatedReference).Must(c => c is null || c.Count() <= 2).WithMessage("OrderCancellationStatusReportV03.RelatedReference may have at most 2 items."); 
+        RuleFor(x => x.RelatedReference).MaximumItems(2).WithMessage("OrderCancellationStatusReportV03.RelatedReference may have at most 2 items."); 
         RuleForEach(x => x.RelatedReference).SetValidator(additionalReference3Validator!);
-        RuleFor(x => x.OtherReference).Must(c => c is null || c.Count() <= 2).WithMessage("OrderCancellationStatusReportV03.OtherReference may have at most 2 items."); 
+        RuleFor(x => x.OtherReference).MaximumItems(2).WithMessage("OrderCancellationStatusReportV03.OtherReference may have at most 2 items."); 
         RuleForEach(x => x.OtherReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.CancellationStatusReport).NotNull().WithMessage("OrderCancellationStatusReportV03.CancellationStatusReport is required (1..1)."); 
         RuleFor(x => x.CancellationStatusReport).SetValidator(orderStatusAndReason8Validator!);

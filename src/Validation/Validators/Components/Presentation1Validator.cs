@@ -21,7 +21,7 @@ public partial class Presentation1Validator : AbstractValidator<IPresentation1>
         RuleFor(x => x.Medium).SetValidator(presentationMedium1ChoiceValidator!);
         RuleFor(x => x.PlaceOfPresentationOrUnderConfirmationChoice_).SetValidator(placeOrUnderConfirmationChoice1Validator!);
         RuleForEach(x => x.Document).SetValidator(document8Validator!);
-        RuleFor(x => x.AdditionalInformation).Must(c => c is null || c.Count() <= 5).WithMessage("Presentation1.AdditionalInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("Presentation1.AdditionalInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

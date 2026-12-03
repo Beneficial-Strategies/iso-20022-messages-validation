@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about the message reference of the message for which the status is requested and the business reference of the transfer instruction.
 /// </remarks>
+[UncheckedSpecificationRule("OtherReferenceRule", "OtherReference should be used for transfers sent by proprietary way or for system references. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', for example.", "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked")]
+[UncheckedSpecificationRule("PreviousReferenceRule", "If PreviousReference/MessageName is present, it must contain 540 or 542 or must start with sese.001 or sese.002 or sese.005 or sese.006 and Reference must contain the MessageReference from the Application Header.", "Checkable in part (MessageName contains 540 or 542, or starts with the given message identifiers), but the reading vocabulary has no text contains or starts-with; and Reference must hold a reference of another message (the Application Header or a message in the list), which is not in this message: a follow-up of the area work.")]
 public partial class MessageAndBusinessReference1Validator : AbstractValidator<IMessageAndBusinessReference1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

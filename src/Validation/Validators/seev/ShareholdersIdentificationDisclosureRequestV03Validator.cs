@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 ///
 /// The ShareholdersIdentificationDisclosureRequest message is sent by an issuer or by a third party nominated by the issuer (such as an issuer's agent) to the first intermediaries in a custody chain or is sent by any intermediaries in a custody chain to the next intermediary down the chain of intermediaries (towards the investor side of the chain) in order to request the disclosure of shareholders identity and provides information on the receiving party to whom responses must be sent, on the financial instrument concerned and on the deadline to respond.
 /// </remarks>
+[SpecificationRule("PreviousDisclosureRequestIdentificationRule", "If DisclosureRequestType is REPL (Replacement), then PreviousDisclosureRequestIdentification must be present.")]
 public partial class ShareholdersIdentificationDisclosureRequestV03Validator : AbstractValidator<IShareholdersIdentificationDisclosureRequestV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>

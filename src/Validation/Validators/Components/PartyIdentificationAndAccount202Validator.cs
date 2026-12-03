@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parties involved in the triparty collateral transaction.
 /// </remarks>
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.")]
 public partial class PartyIdentificationAndAccount202Validator : AbstractValidator<IPartyIdentificationAndAccount202>
 {
     /// <summary>Validates with the given validators of its members.</summary>

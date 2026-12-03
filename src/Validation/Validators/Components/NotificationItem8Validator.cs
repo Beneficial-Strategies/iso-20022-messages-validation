@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further means of referencing a payment transaction.
 /// </remarks>
+[SpecificationRule("IntermediaryAgentAndDebtorAgentRule", "If IntermediaryAgent is present then DebtorAgent must be present.")]
 public partial class NotificationItem8Validator : AbstractValidator<INotificationItem8>
 {
     /// <summary>Validates with the given validators of its members.</summary>

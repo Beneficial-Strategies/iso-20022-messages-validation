@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Traded venue related fields.
 /// </remarks>
+[SpecificationRule("ValidateAdmissionIssuerRule", "When IssuerRequest is equal to true, then AdmissionApprovalDateByIssuer must be present.")]
+[UncheckedSpecificationRule("ValidMICRule", "Market Identification code must be an active market at the time of reporting.", "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data")]
+[UncheckedSpecificationRule("ValidTerminationDateRule", "TerminationDate cannot be a date earlier than FirstTradeDate, RequestForAdmissionDate or AdmissionApprovalDate.", "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.")]
 public partial class TradingVenueAttributes2Validator : AbstractValidator<ITradingVenueAttributes2>
 {
     /// <summary>Validates the type.</summary>

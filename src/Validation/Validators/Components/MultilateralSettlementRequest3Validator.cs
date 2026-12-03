@@ -19,7 +19,7 @@ public partial class MultilateralSettlementRequest3Validator : AbstractValidator
     {
         RuleFor(x => x.InstructionIdentification).NotDefaultValue().WithMessage("MultilateralSettlementRequest3.InstructionIdentification is required (1..1)."); 
         RuleFor(x => x.SettlementTimeRequest).SetValidator(settlementTimeRequest2Validator!);
-        RuleFor(x => x.MovementRecord).Must(c => c is not null && c.Count() >= 2).WithMessage("MultilateralSettlementRequest3.MovementRecord must have at least 2 item(s) (2..n)."); 
+        RuleFor(x => x.MovementRecord).MinimumItems(2).WithMessage("MultilateralSettlementRequest3.MovementRecord must have at least 2 item(s) (2..n)."); 
         RuleForEach(x => x.MovementRecord).SetValidator(movementRecord2Validator!);
         AddHandWrittenRules();
     }

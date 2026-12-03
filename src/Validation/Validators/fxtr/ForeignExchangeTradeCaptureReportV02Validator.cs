@@ -15,6 +15,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.fxtr;
 /// Note that multiple reports can be sent to respond one inquiry message.
 /// The message may contains trade details and trading parties' information.
 /// </remarks>
+[SpecificationRule("RequestRejectedRule", "If Request Rejected is \"true\" or \"1\" (Yes), then Query Reject Reason must be present. If Request Rejected is \"false\" or \"0\" (No), then Total Number Trades and Last Report Requested must be present.")]
+[SpecificationRule("RequestResponderRule", "If RequestResponder is \"true\" or \"1\" (Yes), then Reference and Request Rejected must be present. If RequestResponder is \"false\" or \"0\" (No), then TradeDetail and TradingSideIdentification and CounterpartySideIdentification must be present.")]
+[UncheckedSpecificationRule("TotalNumberTradesRule", "If TotalNumberTrades is not equal to 0, then Trade Information and TradingSideIdentification and CounterpartySideIdentification must be present.", "the text requires 'Trade Information', which the type does not have (it has TradeDetail): a defect of the specification's text, no meaning is guessed")]
 public partial class ForeignExchangeTradeCaptureReportV02Validator : AbstractValidator<IForeignExchangeTradeCaptureReportV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>

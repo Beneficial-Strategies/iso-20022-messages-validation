@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Commercial details of a trade transaction between a buyer and a seller.
 /// </remarks>
+[UncheckedSpecificationRule("LatestShipmentDateRule", "If LatestShipmentDate is present, then LatestShipmentDate is not allowed within each occurrence of LineItemDetails. If LatestShipmentDate is not present, then LatestShipmentDate is allowed within each occurrence of LineItemDetails.", "text names LatestShipmentDate, which is not an element of the type (it is in ShipmentDateRange, and in each line in a choice variant of ShipmentSchedule) and does not say which: a defect of the specification's text for this type")]
+[SpecificationRule("RoutingSummaryRule", "If RoutingSummary is present, then RoutingSummary is not allowed within each occurrence of LineItemDetails. If RoutingSummary is not present, then RoutingSummary is allowed within each occurrence of LineItemDetails.")]
+[SpecificationRule("IncotermsRule", "If Incoterms is present, then Incoterms is not allowed within each occurrence of LineItemDetails. If Incoterms is not present, then Incoterms is allowed within each occurrence of LineItemDetails.")]
+[UncheckedSpecificationRule("AdjustmentFreightChargesAndTaxRule", "Adjustments, freight charges and taxes must be entered at this level, or adjustments, freight charges and taxes must be entered at line item level.", "ambiguous: without 'only' the text does not forbid both levels, and read literally it would make adjustments, freight charges or taxes mandatory on every message; the sibling text of the same rule on other types (AdjustmentFreightChargesAndTaxRule.6cbfb6ea) says 'only'. No meaning is guessed")]
 public partial class LineItem7Validator : AbstractValidator<ILineItem7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

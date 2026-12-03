@@ -30,7 +30,7 @@ public partial class Vote14Validator : AbstractValidator<IVote14>
         RuleFor(x => x.ThreeYears).SetValidator(quantityOrCode1ChoiceValidator!);
         RuleFor(x => x.NoAction).SetValidator(quantityOrCode1ChoiceValidator!);
         RuleFor(x => x.Blank).SetValidator(quantityOrCode1ChoiceValidator!);
-        RuleFor(x => x.Proprietary).Must(c => c is null || c.Count() <= 4).WithMessage("Vote14.Proprietary may have at most 4 items."); 
+        RuleFor(x => x.Proprietary).MaximumItems(4).WithMessage("Vote14.Proprietary may have at most 4 items."); 
         RuleForEach(x => x.Proprietary).SetValidator(proprietaryVote1Validator!);
         AddHandWrittenRules();
     }

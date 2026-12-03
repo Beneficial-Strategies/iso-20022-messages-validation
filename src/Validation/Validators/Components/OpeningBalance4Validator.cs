@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Opening balance for the statement period (first opening balance) or of this page (intermediary opening balance).
 /// </remarks>
+[UncheckedSpecificationRule("ShortLongDefaultRule", "If Shortlong is absent, then the default is long, that is, balance is positive.", "gives the meaning of an absent 'Shortlong' (a default of long, balance positive), but the element of the type is ShortLongIndicator and it is mandatory (1..1), so the case cannot occur: a defect of the specification, not guessed")]
 public partial class OpeningBalance4Validator : AbstractValidator<IOpeningBalance4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

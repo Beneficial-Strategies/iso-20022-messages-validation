@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specification of the cancellation right.
 /// </remarks>
+[SpecificationRule("OtherCodeRule", "If Structured is OTHR, then AdditionalInformation is mandatory.")]
 public partial class CancellationRight1Validator : AbstractValidator<ICancellationRight1>
 {
     /// <summary>Validates the type.</summary>

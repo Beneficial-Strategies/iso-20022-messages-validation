@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to the clearing of the contract.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class TradeClearing11Validator : AbstractValidator<ITradeClearing11>
 {
     /// <summary>Validates with the given validators of its members.</summary>

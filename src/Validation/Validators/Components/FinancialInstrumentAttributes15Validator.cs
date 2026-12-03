@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Elements characterising a financial instrument.
 /// </remarks>
+[UncheckedSpecificationRule("PlaceOfListingRule", "If PlaceOfListing is used and a ISO 10383 MIC exists for the market to be identified, the ISO 10383 Market Identifier Code (MIC) must be used.", "whether an ISO 10383 MIC exists for the market needs the MIC register (ISO 10383), which is not in the data")]
+[SpecificationRule("AdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if FinancialInstrumentAttributeAdditionalDetails is present, then it must not contain information that can be provided in a structured field.")]
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
 public partial class FinancialInstrumentAttributes15Validator : AbstractValidator<IFinancialInstrumentAttributes15>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides transaction type and identification information.
 /// </remarks>
+[UncheckedSpecificationRule("NoAccountOwnerTransactionIdentificationRule", "If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF.", "whether a reference is available to the sender is not in the message data")]
 public partial class TransactionIdentifications35Validator : AbstractValidator<ITransactionIdentifications35>
 {
     /// <summary>Validates the type.</summary>

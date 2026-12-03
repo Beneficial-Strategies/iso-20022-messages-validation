@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details information on the original transactions, to which the status report message refers.
 /// </remarks>
+[SpecificationRule("PaymentInformationStatusAcceptedRule", "If OriginalPaymentInformationAndStatus/PaymentInformationStatus is present and is equal to ACTC (AcceptedTechnicalValidation), ACCP (AcceptedCustomerProfile), ACSP (AcceptedSettlementInProcess), ACSC (AcceptedSettlementCompleted) or ACWC (AcceptedWithChange), then TransactionInformationAndStatus/TransactionStatus must be different from RJCT (Rejected).")]
+[SpecificationRule("PaymentInformationStatusPendingRule", "If OriginalPaymentInformationAndStatus/PaymentInformationStatus is present and is equal to PDNG (Pending), then TransactionInformationAndStatus/TransactionStatus must be different from RJCT (Rejected).")]
+[SpecificationRule("PaymentInformationStatusRejectedRule", "If OriginalPaymentInformationAndStatus/PaymentInformationStatus is present and is equal to RJCT (Rejceted), then TransactionInformationAndStatus/TransactionStatus, if present, must be equal to RJCT (Rejected).")]
+[SpecificationRule("PaymentInformationStatusReceivedRule", "If OriginalPaymentInformationAndStatus/PaymentInformationStatus is present and is equal to RCVD (Received), then TransactionInformationAndStatus/TransactionStatus is not allowed.")]
 public partial class OriginalPaymentInstruction27Validator : AbstractValidator<IOriginalPaymentInstruction27>
 {
     /// <summary>Validates with the given validators of its members.</summary>

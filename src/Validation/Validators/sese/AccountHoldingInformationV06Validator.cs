@@ -12,6 +12,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// Usage
 /// The AccountHoldingInformation message is used to provide information about one or more ISA or portfolio products held in a client's account.
 /// </remarks>
+[UncheckedSpecificationRule("PortfolioRule", "If ProductTransfer/Portfolio is present, then one or more message elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present. If ProductTransfer/Portfolio is present, then one or more message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.", "only says what may be present ('may be present'); it forbids nothing, so there is nothing to check")]
+[SpecificationRule("InvestorRule", "If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed.")]
+[SpecificationRule("CorporateRule", "If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed.")]
+[SpecificationRule("NomineeAccountServicerRule", "NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer.")]
+[SpecificationRule("DesignationRule", "If ProductTransfer/Portfolio/ISA is present, then TransferorAccount/Designation is not allowed. If ProductTransfer/Portfolio/Portfolio is present, then TransferorAccount/Designation is allowed.")]
+[SpecificationRule("ISARule", "If any occurrence of ProductTransfer/Portfolio/ISA is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If any occurrence of ProductTransfer/Portfolio/ISA is present, then the message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed.")]
 public partial class AccountHoldingInformationV06Validator : AbstractValidator<IAccountHoldingInformationV06>
 {
     /// <summary>Validates with the given validators of its members.</summary>

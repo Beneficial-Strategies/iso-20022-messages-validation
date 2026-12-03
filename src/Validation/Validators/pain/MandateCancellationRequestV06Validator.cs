@@ -17,6 +17,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// The message can also be used by an initiating party that has authority to send the message on behalf of the creditor or debtor.
 /// The MandateCancellationRequest message can be used in domestic and cross-border scenarios.
 /// </remarks>
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class MandateCancellationRequestV06Validator : AbstractValidator<IMandateCancellationRequestV06>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details specific to a market including which market identification and average number of transactions on the venue.
 /// </remarks>
+[UncheckedSpecificationRule("ValidMICRule", "Market Identification code must be an active market at the time of reporting.", "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data")]
 public partial class MarketDetail2Validator : AbstractValidator<IMarketDetail2>
 {
     /// <summary>Validates the type.</summary>

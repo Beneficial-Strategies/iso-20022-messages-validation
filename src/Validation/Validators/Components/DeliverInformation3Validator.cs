@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters applied to the settlement of a security transfer.
 /// </remarks>
+[SpecificationRule("PhysicalTransferDetailsRule", "If PhysicalTransferIndicator is \"true\" or \"1\" (Yes), then PhysicalTransferDetails must be present. If PhysicalTransferIndicator is \"false\" or \"0\" (No), then PhysicalTransferDetails is not allowed.")]
+[SpecificationRule("DeliverersCustodianDetailsRule", "If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersCustodianDetails is not allowed.")]
+[SpecificationRule("DeliverersIntermediaryDetailsRule", "If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersIntermediaryDetails is not allowed.")]
 public partial class DeliverInformation3Validator : AbstractValidator<IDeliverInformation3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

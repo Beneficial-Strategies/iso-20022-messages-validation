@@ -14,6 +14,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// This messages is sent if the Sender of the MeetingInstruction message has requested such a confirmation or if market practice or regulation stipulates the need for a full audit trail.
 /// This message definition is intended for use with the Business Application Header (BAH).
 /// </remarks>
+[SpecificationRule("PaginationRule", "If pagination is present, then VoteExecutionConfirmationIdentification must be present.")]
 public partial class MeetingVoteExecutionConfirmationV11Validator : AbstractValidator<IMeetingVoteExecutionConfirmationV11>
 {
     /// <summary>Validates with the given validators of its members.</summary>

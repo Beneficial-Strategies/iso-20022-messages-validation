@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies an interest payment schedule, that is an amount that must be paid no sooner than the expected payment date and no later than the due date.
 /// </remarks>
+[SpecificationRule("InterestSchedulePresenceRule", "At least on element must be present in the InterestPaymentSchedule.")]
 public partial class InterestPaymentSchedule1Validator : AbstractValidator<IInterestPaymentSchedule1>
 {
     /// <summary>Validates the type.</summary>

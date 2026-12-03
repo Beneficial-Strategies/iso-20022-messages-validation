@@ -43,7 +43,7 @@ public partial class ActionReminderV03Validator : AbstractValidator<IActionRemin
         RuleFor(x => x.EstablishedBaselineIdentification).SetValidator(documentIdentification3Validator!);
         RuleFor(x => x.TransactionStatus).NotNull().WithMessage("ActionReminderV03.TransactionStatus is required (1..1)."); 
         RuleFor(x => x.TransactionStatus).SetValidator(transactionStatus4Validator!);
-        RuleFor(x => x.UserTransactionReference).Must(c => c is null || c.Count() <= 2).WithMessage("ActionReminderV03.UserTransactionReference may have at most 2 items."); 
+        RuleFor(x => x.UserTransactionReference).MaximumItems(2).WithMessage("ActionReminderV03.UserTransactionReference may have at most 2 items."); 
         RuleForEach(x => x.UserTransactionReference).SetValidator(documentIdentification5Validator!);
         RuleFor(x => x.MessageRequiringAction).NotNull().WithMessage("ActionReminderV03.MessageRequiringAction is required (1..1)."); 
         RuleFor(x => x.MessageRequiringAction).SetValidator(messageIdentification1Validator!);

@@ -15,6 +15,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// MeetingInstructionStatus message, a new MeetingInstruction message can be sent.
 /// This message definition is intended for use with the Business Application Header (BAH).
 /// </remarks>
+[SpecificationRule("PaginationRule", "If pagination is present, then MeetingInstructionIdentification must be present.")]
 public partial class MeetingInstructionV10Validator : AbstractValidator<IMeetingInstructionV10>
 {
     /// <summary>Validates with the given validators of its members.</summary>

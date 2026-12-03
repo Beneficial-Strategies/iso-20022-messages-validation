@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Plan that allows investors to schedule periodical investments or divestments, according to pre-defined criteria.
 /// </remarks>
+[SpecificationRule("AmountRule", "If AmountOrUnit\\Amount is not present, then GrossAmountIndicator is not allowed.")]
 public partial class InvestmentPlan7Validator : AbstractValidator<IInvestmentPlan7>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -25,9 +26,9 @@ public partial class InvestmentPlan7Validator : AbstractValidator<IInvestmentPla
         RuleFor(x => x.Quantity).NotNull().WithMessage("InvestmentPlan7.Quantity is required (1..1)."); 
         RuleFor(x => x.Quantity).SetValidator(unitsOrAmount1ChoiceValidator!);
         RuleFor(x => x.SecurityDetails).NotEmpty().WithMessage("InvestmentPlan7.SecurityDetails must have at least 1 item(s) (1..50)."); 
-        RuleFor(x => x.SecurityDetails).Must(c => c is null || c.Count() <= 50).WithMessage("InvestmentPlan7.SecurityDetails may have at most 50 items."); 
+        RuleFor(x => x.SecurityDetails).MaximumItems(50).WithMessage("InvestmentPlan7.SecurityDetails may have at most 50 items."); 
         RuleForEach(x => x.SecurityDetails).SetValidator(repartition2Validator!);
-        RuleFor(x => x.ModifiedCashSettlement).Must(c => c is null || c.Count() <= 8).WithMessage("InvestmentPlan7.ModifiedCashSettlement may have at most 8 items."); 
+        RuleFor(x => x.ModifiedCashSettlement).MaximumItems(8).WithMessage("InvestmentPlan7.ModifiedCashSettlement may have at most 8 items."); 
         RuleForEach(x => x.ModifiedCashSettlement).SetValidator(investmentFundCashSettlementInformation6Validator!);
         RuleFor(x => x.InsuranceCover).SetValidator(insuranceType1ChoiceValidator!);
 

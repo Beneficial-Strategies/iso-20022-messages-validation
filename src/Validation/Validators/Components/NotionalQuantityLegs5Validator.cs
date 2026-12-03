@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Indicates the notional quantity of the underlying assets.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class NotionalQuantityLegs5Validator : AbstractValidator<INotionalQuantityLegs5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

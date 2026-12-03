@@ -18,6 +18,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// An Agent Corporate Action Notification Status Advice is sent in reply to the Agent Corporate Action Notification Advice.
 /// Note: The amendment of a corporate action notification is done through a replacement mechanism in line with both the ISO 15022 messages used in the flow between the CSD and its clients, and the ISO 20022 proxy voting messages.
 /// </remarks>
+[SpecificationRule("DefaultOptionRule", "If the value of CorporateActionGeneralInformation/MandatoryVoluntaryEventType is Mandatory, then CorporateActionDetails/DefaultOptionNumber and CorporateActionDetails/DefaultOptionType must be present. .")]
 public partial class AgentCANotificationAdviceV01Validator : AbstractValidator<IAgentCANotificationAdviceV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

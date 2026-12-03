@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification and information about a securities account and balance.
 /// </remarks>
+[SpecificationRule("BalanceQall1Rule", "If SubAccountIdentification is present, then InstructedBalance/Balance/Code \"QALL\" (AllSecurities) is not allowed in any occurrence of InstructedBalance.")]
 public partial class SafekeepingAccount14Validator : AbstractValidator<ISafekeepingAccount14>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -22,9 +23,9 @@ public partial class SafekeepingAccount14Validator : AbstractValidator<ISafekeep
         RuleFor(x => x.AccountIdentification).NotDefaultValue().WithMessage("SafekeepingAccount14.AccountIdentification is required (1..1)."); 
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification231ChoiceValidator!);
         RuleFor(x => x.InstructedBalance).NotEmpty().WithMessage("SafekeepingAccount14.InstructedBalance must have at least 1 item(s) (1..15)."); 
-        RuleFor(x => x.InstructedBalance).Must(c => c is null || c.Count() <= 15).WithMessage("SafekeepingAccount14.InstructedBalance may have at most 15 items."); 
+        RuleFor(x => x.InstructedBalance).MaximumItems(15).WithMessage("SafekeepingAccount14.InstructedBalance may have at most 15 items."); 
         RuleForEach(x => x.InstructedBalance).SetValidator(holdingBalance10Validator!);
-        RuleFor(x => x.RightsHolder).Must(c => c is null || c.Count() <= 250).WithMessage("SafekeepingAccount14.RightsHolder may have at most 250 items."); 
+        RuleFor(x => x.RightsHolder).MaximumItems(250).WithMessage("SafekeepingAccount14.RightsHolder may have at most 250 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification237ChoiceValidator!);
         RuleFor(x => x.PledgeDetails).SetValidator(pledgeInformation1Validator!);
 

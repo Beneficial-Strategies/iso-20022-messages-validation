@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the chain of collateral parties on the instruction side.
 /// </remarks>
+[SpecificationRule("PartyAPresenceRule", "If party A is absent then client of party A or triparty agent must be present.")]
+[SpecificationRule("ClientOfPartAPresenceRule", "If client of party A is absent then party A or triparty agent must be present.")]
+[SpecificationRule("TripartyAgentPresenceRule", "If triparty agent is absent then party A or client of party A must be present.")]
 public partial class CollateralParties9Validator : AbstractValidator<ICollateralParties9>
 {
     /// <summary>Validates with the given validators of its members.</summary>

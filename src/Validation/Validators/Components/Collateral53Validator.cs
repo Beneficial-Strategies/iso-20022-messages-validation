@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides for each collateral account the report summary and the valuation of each piece of collateral.
 /// </remarks>
+[SpecificationRule("AccountIdentificationOrBlockChainAddress1Rule", "If CollateralAccountIdentification is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("AccountIdentificationOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, CollateralAccountIdentification must be absent.")]
+[SpecificationRule("AccountIdentificationOrBlockChainAddress3Rule", "Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.")]
 public partial class Collateral53Validator : AbstractValidator<ICollateral53>
 {
     /// <summary>Validates with the given validators of its members.</summary>

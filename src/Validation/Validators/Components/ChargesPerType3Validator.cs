@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides a detailed breakdown of the charges per type of charges.
 /// </remarks>
+[SpecificationRule("ChargesAccountAgent2Rule", "When Record/ChargesAccountAgent is present or Record/ChargesAccountAgentAccount is present then ChargesAccountAgent must be absent and ChargesAccountAgentAccount must be absent.")]
+[SpecificationRule("ChargesAccountAgentRule", "When ChargesAccountAgent is present or ChargesAccountAgentAccount is present then Record/ChargesAccountAgent must be absent and Record/ChargesAccountAgentAccount must be absent.")]
 public partial class ChargesPerType3Validator : AbstractValidator<IChargesPerType3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

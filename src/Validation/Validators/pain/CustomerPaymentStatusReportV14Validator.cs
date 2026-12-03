@@ -16,6 +16,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// The CustomerPaymentStatusReport message can be used in domestic and cross-border scenarios.
 /// The CustomerPaymentStatusReport may also be sent to the receiver of the payment in a real time payment scenario, as both sides of the transactions must be informed of the status of the transaction (that is either the beneficiary is credited, or the transaction is rejected).
 /// </remarks>
+[SpecificationRule("GroupStatusAcceptedRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC (AcceptedTechnicalValidation), ACCP (AcceptedCustomerProfile), ACSP (AcceptedSettlementInProcess), ACSC (AcceptedSettlementCompleted) or ACWC (AcceptedWithChange), then OriginalPaymentInformationAndStatus/PaymentInformationStatus must be different from RJCT (Rejected).")]
+[SpecificationRule("GroupStatusPendingRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG (Pending), then OriginalPaymentInformationAndStatus/PaymentInformationStatus must be different from RJCT (Rejected).")]
+[SpecificationRule("GroupStatusRejectedRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT (Rejected), then OriginalPaymentInformationAndStatus/PaymentInformationStatus, if present, must be equal to RJCT (Rejected).")]
+[SpecificationRule("GroupStatusReceivedRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD (Received), then OriginalPaymentInformationAndStatus/PaymentInformationStatus is not allowed.")]
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class CustomerPaymentStatusReportV14Validator : AbstractValidator<ICustomerPaymentStatusReportV14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

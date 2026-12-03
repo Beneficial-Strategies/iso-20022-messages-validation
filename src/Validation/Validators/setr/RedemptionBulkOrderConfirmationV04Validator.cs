@@ -17,6 +17,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// If the executing party needs to confirm a RedemptionOrder instruction, then the RedemptionOrderConfirmation must be used.
 /// When the message is used to convey a confirmation amendment/s, the AmendmentIndicator must be present with the value ‘true’ or ‘1’. When this is the case, the message must only contain a confirmation amendment/s and not contain both a confirmation amendment/s and a ‘new’ confirmation/s.
 /// </remarks>
+[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkExecutionDetails/IndividualExecutionDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
+[UncheckedSpecificationRule("OrderReferenceRule", "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.", "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated")]
 public partial class RedemptionBulkOrderConfirmationV04Validator : AbstractValidator<IRedemptionBulkOrderConfirmationV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

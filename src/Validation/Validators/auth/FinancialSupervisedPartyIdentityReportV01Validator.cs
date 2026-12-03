@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.auth;
 ///
 /// This FinancialSupervisedPartyIdentityReport message is sent by the competent institution to report parties used for the purpose of the local regulation.
 /// </remarks>
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide any information about a party. The SupplementaryData element at party level should be used for that purpose.", "usage guidance on what the message-level SupplementaryData must not carry (information about a party); the meaning of free supplementary content is not in the message data")]
 public partial class FinancialSupervisedPartyIdentityReportV01Validator : AbstractValidator<IFinancialSupervisedPartyIdentityReportV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

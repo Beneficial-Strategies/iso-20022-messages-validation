@@ -10,6 +10,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Provides the details of each individual un
 /// secured market transaction.
 /// </remarks>
+[SpecificationRule("FloatingRateNotePresenceRule", "When InstrumentType is equal to FloatingRateNote (FRNT) then FloatingRateNote must be present.")]
+[SpecificationRule("DealRatePresenceRule", "When RateType is equal to Fixed (FIXE), then DealRate must be present.")]
 public partial class UnsecuredMarketTransaction4Validator : AbstractValidator<IUnsecuredMarketTransaction4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -32,7 +34,7 @@ public partial class UnsecuredMarketTransaction4Validator : AbstractValidator<IU
         When(x => x.TransactionNominalAmount is not null, () => RuleFor(x => (string)x.TransactionNominalAmount!.Currency).NotEmpty().WithMessage("UnsecuredMarketTransaction4.TransactionNominalAmount.Currency is required.")); 
         RuleFor(x => x.DealPrice).NotDefaultValue().WithMessage("UnsecuredMarketTransaction4.DealPrice is required (1..1)."); 
         RuleFor(x => x.FloatingRateNote).SetValidator(floatingRateNote2Validator!);
-        RuleFor(x => x.CallPutOption).Must(c => c is null || c.Count() <= 2).WithMessage("UnsecuredMarketTransaction4.CallPutOption may have at most 2 items."); 
+        RuleFor(x => x.CallPutOption).MaximumItems(2).WithMessage("UnsecuredMarketTransaction4.CallPutOption may have at most 2 items."); 
         RuleForEach(x => x.CallPutOption).SetValidator(option12Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 

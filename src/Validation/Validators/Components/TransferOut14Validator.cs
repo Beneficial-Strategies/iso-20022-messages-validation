@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about the confirmation of a transfer out transaction.
 /// </remarks>
+[SpecificationRule("RequestedSettlementDateRule", "Either TransferDetails/RequestedSettlementDate may be present in one or more occurrences of TransferDetails or SettlementDetails/RequestedSettlementDate may be present, but not both.")]
+[SpecificationRule("EffectiveSettlementDateRule", "Either TransferDetails/EffectiveSettlementDate may be present in one or more occurrences of TransferDetails or SettlementDetails/EffectiveSettlementDate may be present, but not both.")]
 public partial class TransferOut14Validator : AbstractValidator<ITransferOut14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

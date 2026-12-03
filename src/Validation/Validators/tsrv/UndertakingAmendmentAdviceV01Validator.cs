@@ -24,7 +24,7 @@ public partial class UndertakingAmendmentAdviceV01Validator : AbstractValidator<
         RuleFor(x => x.DateOfAdvice).NotDefaultValue().WithMessage("UndertakingAmendmentAdviceV01.DateOfAdvice is required (1..1)."); 
         RuleFor(x => x.UndertakingAmendmentAdviceDetails).NotNull().WithMessage("UndertakingAmendmentAdviceV01.UndertakingAmendmentAdviceDetails is required (1..1)."); 
         RuleFor(x => x.UndertakingAmendmentAdviceDetails).SetValidator(amendment2Validator!);
-        RuleFor(x => x.BankToBankInformation).Must(c => c is null || c.Count() <= 5).WithMessage("UndertakingAmendmentAdviceV01.BankToBankInformation may have at most 5 items."); 
+        RuleFor(x => x.BankToBankInformation).MaximumItems(5).WithMessage("UndertakingAmendmentAdviceV01.BankToBankInformation may have at most 5 items."); 
         RuleFor(x => x.DigitalSignature).SetValidator(partyAndSignature2Validator!);
         AddHandWrittenRules();
     }

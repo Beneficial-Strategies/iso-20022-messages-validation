@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Execution of a switch order.
 /// </remarks>
+[SpecificationRule("InvestmentAccountDetailsRule", "Either InvestmentAccountDetails or (all occurrences of SubscriptionLegDetails/InvestmentAccountDetails and of RedemptionLegDetails/InvestmentAccountDetails) must be present, but not both.")]
+[UncheckedSpecificationRule("OrderOriginatorEligibilityRule", "Either InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of RedemptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility or a single occurrence of SubscriptionLegDetails/InvestmentAccountDetails/OrderOriginatorEligibility should be only present.", "the text says 'should be only present', a recommendation, and its 'single occurrence' of the leg collections (RedemptionLegDetails, SubscriptionLegDetails are 1..n) does not say which leg: no reading is guessed")]
 public partial class SwitchExecution4Validator : AbstractValidator<ISwitchExecution4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -26,7 +28,7 @@ public partial class SwitchExecution4Validator : AbstractValidator<ISwitchExecut
         RuleFor(x => x.OrderReference).NotDefaultValue().WithMessage("SwitchExecution4.OrderReference is required (1..1)."); 
         When(x => x.TotalRedemptionAmount is not null, () => RuleFor(x => (string)x.TotalRedemptionAmount!.Currency).NotEmpty().WithMessage("SwitchExecution4.TotalRedemptionAmount.Currency is required.")); 
         When(x => x.TotalSubscriptionAmount is not null, () => RuleFor(x => (string)x.TotalSubscriptionAmount!.Currency).NotEmpty().WithMessage("SwitchExecution4.TotalSubscriptionAmount.Currency is required.")); 
-        RuleFor(x => x.RelatedPartyDetails).Must(c => c is null || c.Count() <= 10).WithMessage("SwitchExecution4.RelatedPartyDetails may have at most 10 items."); 
+        RuleFor(x => x.RelatedPartyDetails).MaximumItems(10).WithMessage("SwitchExecution4.RelatedPartyDetails may have at most 10 items."); 
         RuleForEach(x => x.RelatedPartyDetails).SetValidator(intermediary9Validator!);
         When(x => x.AdditionalCashIn is not null, () => RuleFor(x => (string)x.AdditionalCashIn!.Currency).NotEmpty().WithMessage("SwitchExecution4.AdditionalCashIn.Currency is required.")); 
         When(x => x.ResultingCashOut is not null, () => RuleFor(x => (string)x.ResultingCashOut!.Currency).NotEmpty().WithMessage("SwitchExecution4.ResultingCashOut.Currency is required.")); 

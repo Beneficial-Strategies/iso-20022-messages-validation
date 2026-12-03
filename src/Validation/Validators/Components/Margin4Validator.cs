@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the type of margin amounts.
 /// </remarks>
+[UncheckedSpecificationRule("VariationMarginTextualRule", "If the margin amount calculation is to be shown in more details (with for example, the MarkToMarketNetted or MarkToMarketGross amounts), then it is recommended to use the element variation margin that is present at a higher level in the message.", "a recommendation ('it is recommended') about using another element at a higher level of the message, with no condition on the data")]
 public partial class Margin4Validator : AbstractValidator<IMargin4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

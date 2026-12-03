@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Other parties information.
 /// </remarks>
+[UncheckedSpecificationRule("InvestorCountryCodeRule", "If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.", "Explains what a country code means (the nationality of the investor); it states no check on the data")]
 public partial class OtherParties3Validator : AbstractValidator<IOtherParties3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

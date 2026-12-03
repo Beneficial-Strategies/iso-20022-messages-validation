@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines how the securities account is linked to the cash account.
 /// </remarks>
+[SpecificationRule("SecuritiesAccountOrBlockChainAddress1Rule", "If SecuritiesAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("SecuritiesAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, SecuritiesAccount must be absent.")]
+[SpecificationRule("SecuritiesAccountOrBlockChainAddress3Rule", "Either SecuritiesAccount or BlockChainAddressOrWallet must be present but not both.")]
 public partial class AccountLink7Validator : AbstractValidator<IAccountLink7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

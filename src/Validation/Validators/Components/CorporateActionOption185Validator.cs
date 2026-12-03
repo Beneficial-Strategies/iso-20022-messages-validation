@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action option.
 /// </remarks>
+[SpecificationRule("MovementDetailsRule", "At least one occurrence of SecuritiesMovementDetails or CashMovementDetails must be present.")]
 public partial class CorporateActionOption185Validator : AbstractValidator<ICorporateActionOption185>
 {
     /// <summary>Validates with the given validators of its members.</summary>

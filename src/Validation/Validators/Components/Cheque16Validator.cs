@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics of a cheque instruction, such as cheque type or cheque number.
 /// </remarks>
+[SpecificationRule("ChequeMaturityDateRule", "If ChequeMaturityDate is present, then ChequeType must be present and equal to DRFT or ELDR.")]
 public partial class Cheque16Validator : AbstractValidator<ICheque16>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,8 +21,8 @@ public partial class Cheque16Validator : AbstractValidator<ICheque16>
         RuleFor(x => x.ChequeFrom).SetValidator(nameAndAddress16Validator!);
         RuleFor(x => x.DeliveryMethod).SetValidator(chequeDeliveryMethod1ChoiceValidator!);
         RuleFor(x => x.DeliverTo).SetValidator(nameAndAddress16Validator!);
-        RuleFor(x => x.MemoField).Must(c => c is null || c.Count() <= 2).WithMessage("Cheque16.MemoField may have at most 2 items."); 
-        RuleFor(x => x.Signature).Must(c => c is null || c.Count() <= 5).WithMessage("Cheque16.Signature may have at most 5 items."); 
+        RuleFor(x => x.MemoField).MaximumItems(2).WithMessage("Cheque16.MemoField may have at most 2 items."); 
+        RuleFor(x => x.Signature).MaximumItems(5).WithMessage("Cheque16.Signature may have at most 5 items."); 
 
         // ── ChequeMaturityDateRule ── if ChequeMaturityDate is present: ChequeType is present and ChequeType is in ChequeType3Code
         // If ChequeMaturityDate is present, then ChequeType must be present and equal to DRFT or ELDR.

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Variables related to derivatives that are used to group derivatives together into positions for position sets.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class PositionSetDimensions14Validator : AbstractValidator<IPositionSetDimensions14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

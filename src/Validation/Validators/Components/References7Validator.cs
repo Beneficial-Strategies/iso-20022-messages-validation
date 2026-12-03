@@ -9,6 +9,13 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides a set if identifications to reference to a securities settlement transaction.
 /// </remarks>
+[SpecificationRule("ReferencePresence1Rule", "If used, then at least one reference must be present.")]
+[SpecificationRule("ReferencePresence2Rule", "If used, then at least one reference must be present.")]
+[SpecificationRule("ReferencePresence3Rule", "If used, then at least one reference must be present.")]
+[SpecificationRule("ReferencePresence4Rule", "If used, then at least one reference must be present.")]
+[SpecificationRule("ReferencePresence5Rule", "If used, then at least one reference must be present.")]
+[SpecificationRule("ReferencePresence6Rule", "If used, then at least one reference must be present.")]
+[SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
 public partial class References7Validator : AbstractValidator<IReferences7>
 {
     /// <summary>Validates the type.</summary>

@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action option.
 /// </remarks>
+[UncheckedSpecificationRule("OptionNumber1Rule", "For differentiation between options, the OptionNumber must be used (preferred rather than the OptionType for example in the case where two or more offers can be described by the same corporate action option code). Therefore, the OptionNumber value must be different for each option.", "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)")]
+[UncheckedSpecificationRule("OptionNumber2Rule", "When the CorporateActionInstruction is unsolicited, that is, the instruction has not been preceded by an Corporate ActionNotification, then OptionNumber/code must be UNSO (unsolicited).", "whether the instruction is unsolicited (not preceded by a notification) is a relation to another message and not in the message data; the text also names OptionNumber/code, and OptionNumber is not a code")]
 public partial class CorporateActionOption181Validator : AbstractValidator<ICorporateActionOption181>
 {
     /// <summary>Validates with the given validators of its members.</summary>

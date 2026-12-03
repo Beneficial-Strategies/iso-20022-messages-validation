@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a blocked holding.
 /// </remarks>
+[SpecificationRule("PartialHoldingUnits1Rule", "If BlockHolding is NPRH (NonPartialHolding) then PartialHoldingUnits must not be present.")]
+[SpecificationRule("PartialHoldingUnits2Rule", "If BlockHolding is PRTH (PartialHolding) then PartialHoldingUnits is mandatory.")]
+[SpecificationRule("PartialHoldingUnits3Rule", "If BlockHolding is CERT (Certificate) then PartialHoldingUnits must not be present.")]
+[SpecificationRule("HoldingCertificateNumberRule", "If BlockHolding is CERT (Certificate) then HoldingCertificateNumber is mandatory.")]
 public partial class BlockedHoldingDetails2Validator : AbstractValidator<IBlockedHoldingDetails2>
 {
     /// <summary>Validates the type.</summary>

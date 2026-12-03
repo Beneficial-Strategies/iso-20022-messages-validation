@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Context in which the transaction is performed (payment and sale).
 /// </remarks>
+[UncheckedSpecificationRule("OneElementPresenceRule", "At least one of these subelements mut be present.", "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.")]
 public partial class PaymentContext30Validator : AbstractValidator<IPaymentContext30>
 {
     /// <summary>Validates with the given validators of its members.</summary>

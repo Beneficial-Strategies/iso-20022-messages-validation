@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Indicates the reference quantity of the transaction and the schedule applicable to the quantity computation.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class NotionalQuantity9Validator : AbstractValidator<INotionalQuantity9>
 {
     /// <summary>Validates with the given validators of its members.</summary>

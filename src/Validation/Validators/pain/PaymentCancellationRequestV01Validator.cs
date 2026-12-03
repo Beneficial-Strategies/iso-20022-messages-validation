@@ -16,6 +16,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// The PaymentCancellationRequest message refers to the original instruction(s) by means of references only or by means of references and a set of elements from the original instruction.
 /// The PaymentCancellationRequest message exchanged between non-financial institution customers and agents is identified in the schema as follows: urn:iso:std:iso:20022:tech:xsd:pain.006.001.01.
 /// </remarks>
+[SpecificationRule("InstructedAgentRule", "GroupHeader/InstructedAgent is not allowed.")]
+[SpecificationRule("InstructingAgentRule", "GroupHeader/InstructingAgent is not allowed.")]
+[SpecificationRule("OriginalInterbankSettlementAmountRule", "TransactionInformation/OriginalInterbankSettlementAmount is not allowed.")]
+[SpecificationRule("GroupCancellation1Rule", "If GroupHeader/GroupCancellation is true, then TransactionInformation is not allowed. If GroupHeader/GroupCancellation is false, then at least one occurrence of TransactionInformation must be present.")]
+[SpecificationRule("GroupCancellation2Rule", "If GroupHeader/GroupCancellation is true, then OriginalGroupInformation/CancellationReasonInformation/CancellationReason must present.")]
+[SpecificationRule("GroupCancellation3Rule", "If GroupHeader/GroupCancellation is false, then GroupHeader/NumberOfTransactions specifies the number of occurrences of TransactionInformation. .")]
 public partial class PaymentCancellationRequestV01Validator : AbstractValidator<BeneficialStrategies.Iso20022.pain.IPaymentCancellationRequestV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// List of elements which provide the parameters of an option trade.
 /// </remarks>
+[UncheckedSpecificationRule("EarliestExerciseDateRule", "If ExerciseStyle is AMER, then EarliestExerciseDate must be present.", "the text requires EarliestExerciseDate, an element that the type (Option16, Option10) does not have: a defect of the specification")]
 public partial class Option16Validator : AbstractValidator<IOption16>
 {
     /// <summary>Validates with the given validators of its members.</summary>

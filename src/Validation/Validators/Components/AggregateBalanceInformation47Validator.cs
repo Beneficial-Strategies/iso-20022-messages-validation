@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Overall position, in a single security, held in a securities account at a specified place of safekeeping.
 /// </remarks>
+[SpecificationRule("BalanceAtSafekeepingPlaceRule", "If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed.")]
+[SpecificationRule("FinancialInstrumentAttributesRule", "If InvestmentFundsFinancialInstrumentAttributes is present, then FinancialInstrumentAttributes is not allowed.")]
 public partial class AggregateBalanceInformation47Validator : AbstractValidator<IAggregateBalanceInformation47>
 {
     /// <summary>Validates with the given validators of its members.</summary>

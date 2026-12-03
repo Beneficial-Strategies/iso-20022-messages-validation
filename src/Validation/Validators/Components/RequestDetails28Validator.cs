@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the financial instrument removal request.
 /// </remarks>
+[SpecificationRule("FinancialInstrumentAndAttributesPresenceRule", "If removal type is REMO then Financial Instrument And Attributes must be present.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.")]
 public partial class RequestDetails28Validator : AbstractValidator<IRequestDetails28>
 {
     /// <summary>Validates with the given validators of its members.</summary>

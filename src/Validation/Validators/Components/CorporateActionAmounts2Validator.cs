@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies amounts in the framework of a corporate action event.
 /// </remarks>
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class CorporateActionAmounts2Validator : AbstractValidator<ICorporateActionAmounts2>
 {
     /// <summary>Validates the type.</summary>

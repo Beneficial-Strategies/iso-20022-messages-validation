@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides additional information regarding corporate action general information details.
 /// </remarks>
+[UncheckedSpecificationRule("EDSMessagingEligibilityRule", "Applies only to distribution events that may be eligible for EDS ISO 20022 messaging services. It will not be present for Redemption or Reorganisation events.", "the text does not say which elements show that the event is a distribution (or a redemption or reorganisation), so the condition is not in the message data; no meaning is guessed")]
 public partial class CorporateActionGeneralInformationSD13Validator : AbstractValidator<ICorporateActionGeneralInformationSD13>
 {
     /// <summary>Validates the type.</summary>

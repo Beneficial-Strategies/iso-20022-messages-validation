@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Net position of a segregated holding of a single security within the overall position held in the securities account, eg, sub-balance per status.
 /// </remarks>
+[SpecificationRule("SubBalanceAdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is used, them it must not contain information that can be provided in a structured field.")]
+[SpecificationRule("AvailableWithNoStatusRule", "If Subbalance type is AvailableWithNoStatus, then QuantityAndAvailability cannot be used.")]
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
 public partial class SubBalanceInformation11Validator : AbstractValidator<ISubBalanceInformation11>
 {
     /// <summary>Validates with the given validators of its members.</summary>

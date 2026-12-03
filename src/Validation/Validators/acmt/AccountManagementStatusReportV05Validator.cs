@@ -28,7 +28,7 @@ public partial class AccountManagementStatusReportV05Validator : AbstractValidat
         RuleFor(x => x.MessageIdentification).NotNull().WithMessage("AccountManagementStatusReportV05.MessageIdentification is required (1..1)."); 
         RuleFor(x => x.MessageIdentification).SetValidator(messageIdentification1Validator!);
         RuleFor(x => x.RelatedReference).NotEmpty().WithMessage("AccountManagementStatusReportV05.RelatedReference must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.RelatedReference).Must(c => c is null || c.Count() <= 2).WithMessage("AccountManagementStatusReportV05.RelatedReference may have at most 2 items."); 
+        RuleFor(x => x.RelatedReference).MaximumItems(2).WithMessage("AccountManagementStatusReportV05.RelatedReference may have at most 2 items."); 
         RuleForEach(x => x.RelatedReference).SetValidator(additionalReference6Validator!);
         RuleFor(x => x.StatusReport).NotNull().WithMessage("AccountManagementStatusReportV05.StatusReport is required (1..1)."); 
         RuleFor(x => x.StatusReport).SetValidator(accountManagementStatusAndReason4Validator!);

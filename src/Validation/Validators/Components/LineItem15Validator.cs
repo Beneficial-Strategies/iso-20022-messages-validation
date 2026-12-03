@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Commercial details of a trade transaction between a buyer and a seller.
 /// </remarks>
+[SpecificationRule("AdjustmentFreightChargesAndTaxRule", "Either all adjustments, freight charges and taxes must be entered at this level only, or all adjustments, freight charges and taxes must be entered at line item level only.")]
 public partial class LineItem15Validator : AbstractValidator<ILineItem15>
 {
     /// <summary>Validates with the given validators of its members.</summary>

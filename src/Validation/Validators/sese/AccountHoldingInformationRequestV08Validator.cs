@@ -12,6 +12,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// Usage
 /// The AccountHoldingInformationRequest message is used to request information about assets held on behalf of the client for which it intends to instruct a portfolio transfer at a later time.
 /// </remarks>
+[SpecificationRule("NomineeAccountServicerRule", "NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer.")]
+[SpecificationRule("Investor1Rule", "If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present.")]
+[SpecificationRule("Investor2Rule", "If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present.")]
+[SpecificationRule("Corporate2Rule", "If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present.")]
+[SpecificationRule("Corporate1Rule", "If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present.")]
 public partial class AccountHoldingInformationRequestV08Validator : AbstractValidator<IAccountHoldingInformationRequestV08>
 {
     /// <summary>Validates with the given validators of its members.</summary>

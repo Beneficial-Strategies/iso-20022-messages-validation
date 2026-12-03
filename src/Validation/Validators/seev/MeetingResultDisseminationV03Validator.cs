@@ -35,10 +35,10 @@ public partial class MeetingResultDisseminationV03Validator : AbstractValidator<
         RuleFor(x => x.ReportingParty).NotNull().WithMessage("MeetingResultDisseminationV03.ReportingParty is required (1..1)."); 
         RuleFor(x => x.ReportingParty).SetValidator(partyIdentification9ChoiceValidator!);
         RuleFor(x => x.Security).NotEmpty().WithMessage("MeetingResultDisseminationV03.Security must have at least 1 item(s) (1..200)."); 
-        RuleFor(x => x.Security).Must(c => c is null || c.Count() <= 200).WithMessage("MeetingResultDisseminationV03.Security may have at most 200 items."); 
+        RuleFor(x => x.Security).MaximumItems(200).WithMessage("MeetingResultDisseminationV03.Security may have at most 200 items."); 
         RuleForEach(x => x.Security).SetValidator(securityPosition6Validator!);
         RuleFor(x => x.VoteResult).NotEmpty().WithMessage("MeetingResultDisseminationV03.VoteResult must have at least 1 item(s) (1..1000)."); 
-        RuleFor(x => x.VoteResult).Must(c => c is null || c.Count() <= 1000).WithMessage("MeetingResultDisseminationV03.VoteResult may have at most 1000 items."); 
+        RuleFor(x => x.VoteResult).MaximumItems(1000).WithMessage("MeetingResultDisseminationV03.VoteResult may have at most 1000 items."); 
         RuleForEach(x => x.VoteResult).SetValidator(vote5Validator!);
         RuleFor(x => x.Participation).SetValidator(participation3Validator!);
         RuleFor(x => x.AdditionalInformation).SetValidator(communicationAddress4Validator!);

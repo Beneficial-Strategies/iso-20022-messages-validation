@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies time and type of contract confirmation.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class TradeConfirmation4Validator : AbstractValidator<ITradeConfirmation4>
 {
     /// <summary>Validates the type.</summary>

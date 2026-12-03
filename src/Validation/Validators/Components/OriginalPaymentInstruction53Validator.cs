@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides detailed information on the original transaction, to which the status report message refers.
 /// </remarks>
+[SpecificationRule("PaymentInformationReversalAndTransactionInformationNotPresentRule", "If PaymentInformationReversal is true, then TransactionInformation is not allowed.")]
+[SpecificationRule("PaymentInformationReversalAndTransactionInformationPresentRule", "If PaymentInformationReversal is false, then at least one occurrence of TransactionInformation must be present.")]
+[SpecificationRule("PaymentInformationReversalAndReasonRule", "If PaymentInformationReversal is true, then ReversalReasonInformation/ReversalReason must present.")]
 public partial class OriginalPaymentInstruction53Validator : AbstractValidator<IOriginalPaymentInstruction53>
 {
     /// <summary>Validates with the given validators of its members.</summary>

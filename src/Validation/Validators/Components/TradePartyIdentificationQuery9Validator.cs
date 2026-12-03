@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Query of a trade party based on the identification.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of the 3 elements must be present.")]
 public partial class TradePartyIdentificationQuery9Validator : AbstractValidator<ITradePartyIdentificationQuery9>
 {
     /// <summary>Validates with the given validators of its members.</summary>

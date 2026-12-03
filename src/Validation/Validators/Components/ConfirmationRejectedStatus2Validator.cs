@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Rejection of a confirmation.
 /// </remarks>
+[SpecificationRule("ReasonElementRule", "Either Reason or AdditionalInformation must be present. Both may be present.")]
 public partial class ConfirmationRejectedStatus2Validator : AbstractValidator<IConfirmationRejectedStatus2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies tax vouchers in the framework of a corporate action event.
 /// </remarks>
+[SpecificationRule("TaxVoucherPresenceRule", "At least one of TaxVoucherReference Or TaxReclaimDocumentationReference Or BeneficialOwnerReference must be present.")]
+[SpecificationRule("TaxReclaimDocumentationReferencePresenceRule", "If TaxReclaimDocumentationReference is present then BeneficialOwnerReference must be absent.")]
+[SpecificationRule("BeneficialOwnerReferencePresenceRule", "If BeneficialOwnerReference is present then TaxReclaimDocumentationReference must be absent.")]
 public partial class TaxVoucher6Validator : AbstractValidator<ITaxVoucher6>
 {
     /// <summary>Validates the type.</summary>

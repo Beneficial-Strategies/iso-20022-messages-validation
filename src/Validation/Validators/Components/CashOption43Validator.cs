@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the cash option.
 /// </remarks>
+[UncheckedSpecificationRule("IssuerOfferorTaxabilityIndicatorUsageRule", "The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest. The list of IssuerOfferorTaxabilityIndicator codes to be used are provided in the document titled \" TXAP Taxability Codes\" that is available on the SMPG website at www.smpg.info.", "usage guidance and an external list: whether a tax rate is provided is checkable, but 'events such as dividend or interest' is not a list of events, and the codes are in an external SMPG document (TXAP Taxability Codes) that is not in the data")]
+[UncheckedSpecificationRule("ExemptionTypeUsageRule", "The lists of exemption type codes to be used in ExemptionType are provided in the document titled \"ETYP-ITYP Exemption & Income Type Codes\" that is available on the SMPG website at www.smpg.info.", "usage guidance: says where the lists of exemption type codes are published (a document on the SMPG website); it states no check on the data")]
+[UncheckedSpecificationRule("IncomeTypeUsageRule", "The lists of income type codes to be used in IncomeType are provided in the document titled \"ETYP-ITYP Exemption & Income Type Codes\" that is available on the SMPG website at www.smpg.info.", "names a list of codes kept in an external document (ETYP-ITYP Exemption & Income Type Codes of the SMPG), a register that is not in the data")]
 public partial class CashOption43Validator : AbstractValidator<ICashOption43>
 {
     /// <summary>Validates with the given validators of its members.</summary>

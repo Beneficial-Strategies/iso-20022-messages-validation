@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Indicates the monetary or converted amount for the derivatives transaction.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class NotionalAmountLegs6Validator : AbstractValidator<INotionalAmountLegs6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

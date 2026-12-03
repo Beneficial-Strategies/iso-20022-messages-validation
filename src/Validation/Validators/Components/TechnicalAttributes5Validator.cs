@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies technical attributes of the message.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class TechnicalAttributes5Validator : AbstractValidator<ITechnicalAttributes5>
 {
     /// <summary>Validates the type.</summary>

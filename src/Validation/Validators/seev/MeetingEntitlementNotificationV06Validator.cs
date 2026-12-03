@@ -15,6 +15,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// The message may also be used in place of an attendance card or to confirm entitlements in case of bearer shares.
 /// This message definition is intended for use with the Business Application Header.
 /// </remarks>
+[SpecificationRule("PreviousEntitlementNotificationIdentificationRule", "If NotificationType is REPL (Replacement), then PreviousEntitlementNotificationIdentification must be present.")]
 public partial class MeetingEntitlementNotificationV06Validator : AbstractValidator<IMeetingEntitlementNotificationV06>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -32,7 +33,7 @@ public partial class MeetingEntitlementNotificationV06Validator : AbstractValida
         RuleFor(x => x.Issuer).NotNull().WithMessage("MeetingEntitlementNotificationV06.Issuer is required (1..1)."); 
         RuleFor(x => x.Issuer).SetValidator(partyIdentification129ChoiceValidator!);
         RuleFor(x => x.Security).NotEmpty().WithMessage("MeetingEntitlementNotificationV06.Security must have at least 1 item(s) (1..200)."); 
-        RuleFor(x => x.Security).Must(c => c is null || c.Count() <= 200).WithMessage("MeetingEntitlementNotificationV06.Security may have at most 200 items."); 
+        RuleFor(x => x.Security).MaximumItems(200).WithMessage("MeetingEntitlementNotificationV06.Security may have at most 200 items."); 
         RuleForEach(x => x.Security).SetValidator(securityPosition11Validator!);
         RuleFor(x => x.Eligibility).NotNull().WithMessage("MeetingEntitlementNotificationV06.Eligibility is required (1..1)."); 
         RuleFor(x => x.Eligibility).SetValidator(eligibilityDates1Validator!);

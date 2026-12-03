@@ -9,6 +9,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 ///
 /// The CreditorPaymentActivationRequestStatusReport message is sent by a party to the next party in the creditor payment activation request chain. It is used to inform the latter about the positive or negative status of a creditor payment activation request (either single or file).
 /// </remarks>
+[SpecificationRule("GroupAndTransactionStatus1Rule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC, ACCP, ACSP or ACSC, ACCR or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT.")]
+[SpecificationRule("GroupAndTransactionStatus2Rule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT.")]
+[SpecificationRule("GroupAndTransactionStatus3Rule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus must be different from ACTC, ACCP, ACSP, ACSC, ACCR, ACWC or PDNG.")]
+[SpecificationRule("GroupAndTransactionStatus4Rule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed.")]
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class CreditorPaymentActivationRequestStatusReportV08Validator : AbstractValidator<ICreditorPaymentActivationRequestStatusReportV08>
 {
     /// <summary>Validates with the given validators of its members.</summary>

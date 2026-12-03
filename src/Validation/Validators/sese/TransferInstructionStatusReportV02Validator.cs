@@ -27,6 +27,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - a cancelled status and the reason for the status, or,
 /// - a cancellation pending status and the reason for the status.
 /// </remarks>
+[UncheckedSpecificationRule("OtherReferenceRule", "OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "Usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', etc.) of the contents of MessageName: not checkable.")]
+[UncheckedSpecificationRule("RelatedReferenceRule", "If RelatedReference/MessageName is present, it must contain 540 or 542 or must start with sese.001, sese.002, sese.005, sese.006 or sese.009 and the RelatedReference/Reference must contain the reference of a message in this list.", "Checkable in part (MessageName contains 540 or 542, or starts with the given message identifiers), but the reading vocabulary has no text contains or starts-with; and Reference must hold a reference of another message (the Application Header or a message in the list), which is not in this message: a follow-up of the area work.")]
 public partial class TransferInstructionStatusReportV02Validator : AbstractValidator<ITransferInstructionStatusReportV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -39,9 +41,9 @@ public partial class TransferInstructionStatusReportV02Validator : AbstractValid
     {
         RuleFor(x => x.MessageIdentification).NotNull().WithMessage("TransferInstructionStatusReportV02.MessageIdentification is required (1..1)."); 
         RuleFor(x => x.MessageIdentification).SetValidator(messageIdentification1Validator!);
-        RuleFor(x => x.RelatedReference).Must(c => c is null || c.Count() <= 2).WithMessage("TransferInstructionStatusReportV02.RelatedReference may have at most 2 items."); 
+        RuleFor(x => x.RelatedReference).MaximumItems(2).WithMessage("TransferInstructionStatusReportV02.RelatedReference may have at most 2 items."); 
         RuleForEach(x => x.RelatedReference).SetValidator(additionalReference3Validator!);
-        RuleFor(x => x.OtherReference).Must(c => c is null || c.Count() <= 2).WithMessage("TransferInstructionStatusReportV02.OtherReference may have at most 2 items."); 
+        RuleFor(x => x.OtherReference).MaximumItems(2).WithMessage("TransferInstructionStatusReportV02.OtherReference may have at most 2 items."); 
         RuleForEach(x => x.OtherReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.StatusReport).NotNull().WithMessage("TransferInstructionStatusReportV02.StatusReport is required (1..1)."); 
         RuleFor(x => x.StatusReport).SetValidator(transferStatusAndReason2Validator!);

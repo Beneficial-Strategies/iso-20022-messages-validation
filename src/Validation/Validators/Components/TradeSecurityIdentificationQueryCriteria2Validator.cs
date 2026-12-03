@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the query criteria related to securities.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of Identification or UnderlyingInstrumentIdentification must be present.")]
 public partial class TradeSecurityIdentificationQueryCriteria2Validator : AbstractValidator<ITradeSecurityIdentificationQueryCriteria2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

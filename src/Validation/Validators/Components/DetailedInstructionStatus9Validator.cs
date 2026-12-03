@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Status applying to individual instructions of a MeetingInstruction.
 /// </remarks>
+[SpecificationRule("SubAccount1Rule", "If SubAccountIdentification is present, then AccountIdentification must be present.")]
 public partial class DetailedInstructionStatus9Validator : AbstractValidator<IDetailedInstructionStatus9>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -19,11 +20,11 @@ public partial class DetailedInstructionStatus9Validator : AbstractValidator<IDe
     {
         RuleFor(x => x.InstructionIdentification).NotDefaultValue().WithMessage("DetailedInstructionStatus9.InstructionIdentification is required (1..1)."); 
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification9ChoiceValidator!);
-        RuleFor(x => x.RightsHolder).Must(c => c is null || c.Count() <= 10).WithMessage("DetailedInstructionStatus9.RightsHolder may have at most 10 items."); 
+        RuleFor(x => x.RightsHolder).MaximumItems(10).WithMessage("DetailedInstructionStatus9.RightsHolder may have at most 10 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification9ChoiceValidator!);
         RuleFor(x => x.StandingInstruction).NotDefaultValue().WithMessage("DetailedInstructionStatus9.StandingInstruction is required (1..1)."); 
         RuleFor(x => x.VotePerResolution).NotEmpty().WithMessage("DetailedInstructionStatus9.VotePerResolution must have at least 1 item(s) (1..1000)."); 
-        RuleFor(x => x.VotePerResolution).Must(c => c is null || c.Count() <= 1000).WithMessage("DetailedInstructionStatus9.VotePerResolution may have at most 1000 items."); 
+        RuleFor(x => x.VotePerResolution).MaximumItems(1000).WithMessage("DetailedInstructionStatus9.VotePerResolution may have at most 1000 items."); 
         RuleForEach(x => x.VotePerResolution).SetValidator(vote4Validator!);
 
         // RightsHolderMultiplicty1Guideline: a guideline of the specification, not a rule to check:

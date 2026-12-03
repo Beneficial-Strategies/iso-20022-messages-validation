@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the priority of an order
 /// </remarks>
+[SpecificationRule("OneElementPresenceRule", "TimeStamp must be present or Size must be present.")]
 public partial class OrderPriority1Validator : AbstractValidator<IOrderPriority1>
 {
     /// <summary>Validates the type.</summary>

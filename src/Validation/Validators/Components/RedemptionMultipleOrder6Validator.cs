@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Instruction from an investor to sell investment fund units back to the fund.
 /// </remarks>
+[SpecificationRule("BulkCashSettlementDetailsRule", "Either one or more occurrences of IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.")]
+[SpecificationRule("SettlementCurrencyRule", "If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails.")]
+[SpecificationRule("OrderOriginatorEligibility3Rule", "Either InvestmentAccountDetails/OrderOriginatorEligibility or one or more occurrences of IndividualOrderDetails/RelatedPartyDetails/OrderOriginatorEligibility may be present, but not both.")]
+[SpecificationRule("TotalSettlementCurrencyRule", "If TotalSettlementAmount is present, then Currency in IndividualOrderDetails/SettlementAmount, if present, must be the same in all occurrences of IndividualOrderDetails.")]
 public partial class RedemptionMultipleOrder6Validator : AbstractValidator<IRedemptionMultipleOrder6>
 {
     /// <summary>Validates with the given validators of its members.</summary>

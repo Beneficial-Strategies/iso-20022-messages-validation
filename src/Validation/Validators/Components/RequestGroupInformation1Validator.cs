@@ -22,7 +22,7 @@ public partial class RequestGroupInformation1Validator : AbstractValidator<IRequ
     {
         RuleFor(x => x.GroupIdentification).NotDefaultValue().WithMessage("RequestGroupInformation1.GroupIdentification is required (1..1)."); 
         RuleFor(x => x.CreationDateTime).NotDefaultValue().WithMessage("RequestGroupInformation1.CreationDateTime is required (1..1)."); 
-        RuleFor(x => x.Authorisation).Must(c => c is null || c.Count() <= 2).WithMessage("RequestGroupInformation1.Authorisation may have at most 2 items."); 
+        RuleFor(x => x.Authorisation).MaximumItems(2).WithMessage("RequestGroupInformation1.Authorisation may have at most 2 items."); 
         When(x => x.TotalBulkInvoiceAmount is not null, () => RuleFor(x => (string)x.TotalBulkInvoiceAmount!.Currency).NotEmpty().WithMessage("RequestGroupInformation1.TotalBulkInvoiceAmount.Currency is required.")); 
         RuleFor(x => x.Currency).NotDefaultValue().WithMessage("RequestGroupInformation1.Currency is required (1..1)."); 
         RuleFor(x => x.Currency).SetValidator(currencyCodeValidator!);

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Closing balance for the statement period (final closing balance) or of this page (intermediary closing balance).
 /// </remarks>
+[UncheckedSpecificationRule("ShortLongDefaultRule", "If Shortlong is absent, then the default is long, that is, balance is positive.", "gives the meaning of an absent 'Shortlong' (a default of long, balance positive), but the element of the type is ShortLongIndicator and it is mandatory (1..1), so the case cannot occur: a defect of the specification, not guessed")]
 public partial class ClosingBalance3Validator : AbstractValidator<IClosingBalance3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

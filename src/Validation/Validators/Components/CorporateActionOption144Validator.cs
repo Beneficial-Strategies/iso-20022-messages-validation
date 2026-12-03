@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action option.
 /// </remarks>
+[UncheckedSpecificationRule("OptionNumberRule", "For differentiation between options, the OptionNumber rather than the OptionType must be used, for example, in the case where two or more offers can be described by the same corporate action option code. Therefore, the OptionNumber value must be different for each option.", "the text is about the options of an event, which a notification lists as a collection; in this message the option is a single member (CorporateActionInstruction is not a collection), so there is no other option of the message to compare its OptionNumber with and the rule never applies here: the rule is of the messages that list the options (a text shared with them)")]
+[UncheckedSpecificationRule("SafekeepingPlaceRule", "SafekeepingPlace must only be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD.", "usage guidance: SafekeepingPlace is only for global custodians that let clients choose where the securities are held; the role of the sender is not in the message data")]
+[SpecificationRule("StatusQuantityOrStatusCashAmount1Rule", "If StatusQuantity is present, then StatusCashAmount is not allowed. (MT 567 C5).")]
+[SpecificationRule("StatusQuantityOrStatusCashAmount2Rule", "If StatusCashAmount is present, then StatusQuantity is not allowed. (MT 567 C5).")]
 public partial class CorporateActionOption144Validator : AbstractValidator<ICorporateActionOption144>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -25,6 +25,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// This message cannot be used to request the modification of trade or event details.
 /// The use of AdditionalInformation and its fields must be pre-agreed between account servicer and account owner. The fields in that sequence cannot be used to amend a trade or event detail unless authorised by country market practice.
 /// </remarks>
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress3Rule", "Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.")]
 public partial class SecuritiesSettlementConditionsModificationRequest002V09Validator : AbstractValidator<ISecuritiesSettlementConditionsModificationRequest002V09>
 {
     /// <summary>Validates with the given validators of its members.</summary>

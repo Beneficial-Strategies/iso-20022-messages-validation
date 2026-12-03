@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the details of a notification, including identification and type.
 /// </remarks>
+[SpecificationRule("NotificationNarrativeOrEnclosedFilePresenceRule", "NotificationNarrative must be present or EnclosedFile must be present. Both may be present.")]
 public partial class CorrespondenceNotification1Validator : AbstractValidator<ICorrespondenceNotification1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

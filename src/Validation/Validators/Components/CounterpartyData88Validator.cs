@@ -21,7 +21,7 @@ public partial class CounterpartyData88Validator : AbstractValidator<ICounterpar
         RuleFor(x => x.ReportSubmittingEntity).NotNull().WithMessage("CounterpartyData88.ReportSubmittingEntity is required (1..1)."); 
         RuleFor(x => x.ReportSubmittingEntity).SetValidator(organisationIdentification15ChoiceValidator!);
         RuleFor(x => x.Counterparty).NotEmpty().WithMessage("CounterpartyData88.Counterparty must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.Counterparty).Must(c => c is null || c.Count() <= 2).WithMessage("CounterpartyData88.Counterparty may have at most 2 items."); 
+        RuleFor(x => x.Counterparty).MaximumItems(2).WithMessage("CounterpartyData88.Counterparty may have at most 2 items."); 
         RuleForEach(x => x.Counterparty).SetValidator(counterpartyData89Validator!);
         AddHandWrittenRules();
     }

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details on the queried trade parties.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of ReportingCounterparty,OtherCounterparty, Beneficiary, SubmittingAgent, Broker or CCP must be present.")]
 public partial class TradePartyQueryCriteria5Validator : AbstractValidator<ITradePartyQueryCriteria5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

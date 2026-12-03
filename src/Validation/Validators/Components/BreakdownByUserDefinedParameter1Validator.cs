@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the cash-in and cash-out flows by a user defined parameter/s.
 /// </remarks>
+[SpecificationRule("UserDefinedRule", "At least one message element in the list (Party, Country, Currency, UserDefined) must be present. More than one element in the list (Party, Country, Currency, UserDefined) may be present.")]
 public partial class BreakdownByUserDefinedParameter1Validator : AbstractValidator<IBreakdownByUserDefinedParameter1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

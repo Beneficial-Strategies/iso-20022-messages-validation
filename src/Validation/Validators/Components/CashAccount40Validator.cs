@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the details to identify an account.
 /// </remarks>
+[SpecificationRule("IdentificationOrProxyPresenceRule", "Identification must be present or Proxy must be present. Both may be present.")]
 public partial class CashAccount40Validator : AbstractValidator<ICashAccount40>
 {
     /// <summary>Validates with the given validators of its members.</summary>

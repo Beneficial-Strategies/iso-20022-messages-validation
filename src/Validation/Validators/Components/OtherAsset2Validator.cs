@@ -20,7 +20,7 @@ public partial class OtherAsset2Validator : AbstractValidator<IOtherAsset2>
         RuleFor(x => x.OtherAssetType).NotNull().WithMessage("OtherAsset2.OtherAssetType is required (1..1)."); 
         RuleFor(x => x.OtherAssetType).SetValidator(otherAsset2ChoiceValidator!);
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("OtherAsset2.Identification is required (1..1)."); 
-        RuleFor(x => x.OtherIdentification).Must(c => c is null || c.Count() <= 5).WithMessage("OtherAsset2.OtherIdentification may have at most 5 items."); 
+        RuleFor(x => x.OtherIdentification).MaximumItems(5).WithMessage("OtherAsset2.OtherIdentification may have at most 5 items."); 
         RuleForEach(x => x.AdditionalInformation).SetValidator(additionalInformation15Validator!);
         AddHandWrittenRules();
     }

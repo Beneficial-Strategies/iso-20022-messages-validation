@@ -27,7 +27,7 @@ public partial class Organisation16Validator : AbstractValidator<IOrganisation16
         When(x => x.RegistrationCountry is not null, () => RuleFor(x => x.RegistrationCountry!.Value).SetValidator(countryCodeValidator!));
         RuleForEach(x => x.TaxIdentification).SetValidator(taxIdentification2Validator!);
         RuleFor(x => x.PostalAddress).NotEmpty().WithMessage("Organisation16.PostalAddress must have at least 1 item(s) (1..5)."); 
-        RuleFor(x => x.PostalAddress).Must(c => c is null || c.Count() <= 5).WithMessage("Organisation16.PostalAddress may have at most 5 items."); 
+        RuleFor(x => x.PostalAddress).MaximumItems(5).WithMessage("Organisation16.PostalAddress may have at most 5 items."); 
         RuleForEach(x => x.PostalAddress).SetValidator(postalAddress3Validator!);
         RuleFor(x => x.PrimaryCommunicationAddress).SetValidator(communicationAddress3Validator!);
         RuleFor(x => x.SecondaryCommunicationAddress).SetValidator(communicationAddress3Validator!);

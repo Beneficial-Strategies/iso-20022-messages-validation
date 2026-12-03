@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Further information on the status reason of the transaction.
 /// </remarks>
+[SpecificationRule("StatusReasonRule", "If StatusReason/Code is equal to 'NARR', then at least one occurrence of AddititionalStatusReasonInformation must be present.")]
 public partial class StatusReasonInformation1Validator : AbstractValidator<IStatusReasonInformation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specification of the tax exemption reason.
 /// </remarks>
+[SpecificationRule("OtherCodeRule", "If Structured is OTHR, then AdditionalInformation is mandatory.")]
 public partial class TaxExemptionReason1Validator : AbstractValidator<ITaxExemptionReason1>
 {
     /// <summary>Validates the type.</summary>

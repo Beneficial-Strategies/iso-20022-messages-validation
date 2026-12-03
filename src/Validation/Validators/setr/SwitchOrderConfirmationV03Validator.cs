@@ -18,6 +18,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// If SwitchOrderConfirmationDetails\InvestmentAccount is used, then the InvestmentAccountDetails sequences in SubscriptionLegDetails and RedemptionLegDetails are not allowed. This functionality is to be used by institutions that set up two accounts per investor, rather than one investment account.
 /// .
 /// </remarks>
+[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
+[SpecificationRule("OrderOriginatorEligibility4Rule", "Either SwitchExecutionDetails/InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of SwitchExecutionDetails/RelatedPartyDetails/OrderOriginatorEligibility) may be present, but not both.")]
+[UncheckedSpecificationRule("MultipleSwitchExecutionRule", "If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails may only be present once.", "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.")]
 public partial class SwitchOrderConfirmationV03Validator : AbstractValidator<ISwitchOrderConfirmationV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>

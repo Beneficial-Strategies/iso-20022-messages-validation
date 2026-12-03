@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a series.
 /// </remarks>
+[SpecificationRule("SeriesElementRule", "Either SeriesDate or SeriesName must be present. Both may be present.")]
 public partial class Series1Validator : AbstractValidator<ISeries1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

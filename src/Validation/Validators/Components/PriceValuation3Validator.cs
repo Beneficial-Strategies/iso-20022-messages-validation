@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Calculation of the net asset value for an investment fund/fund class.
 /// </remarks>
+[UncheckedSpecificationRule("PriceDetailsRule", "If SuspendedIndicator is \"true\" or \"1\" (Yes), then PriceDetails is optional. If SuspendedIndicator is \"false\" or \"0\" (No), and if FinancialInstrumentDetails /DualFundIndicator is \"false\" or \"0\" (No), then PriceDetails must be present at least once. If SuspendedIndicator is \"false\" or \"0\" (No), and if FinancialInstrumentDetails /DualFundIndicator is \"true\" or \"1\" (Yes), then PriceDetails must be present two or more times and PriceDetails/Type must be present with the values \"BIDE\" and \"OFFR\".", "One branch needs 'two or more occurrences' and 'BIDE and OFFR both present', which the vocabulary cannot say (a count is exact only): a follow-up of the area work.")]
 public partial class PriceValuation3Validator : AbstractValidator<IPriceValuation3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

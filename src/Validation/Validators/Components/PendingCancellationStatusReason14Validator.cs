@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reason for a pending cancellation status.
 /// </remarks>
+[SpecificationRule("AdditionalReasonInforrmationRule", "AdditionalReasonInformation must not contain information that can be provided in a structured field unless bilaterally agreed.")]
 public partial class PendingCancellationStatusReason14Validator : AbstractValidator<IPendingCancellationStatusReason14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

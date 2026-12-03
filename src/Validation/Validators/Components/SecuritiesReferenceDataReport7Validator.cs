@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the securities reference data for the required financial instruments.
 /// </remarks>
+[UncheckedSpecificationRule("ValidDebtMaturityDateRule", "DebtInstrumentAttributes/MaturityDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate.", "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.")]
+[UncheckedSpecificationRule("ValidDerivativeExpiryDateRule", "DerivativesInstrumentAttributes/ExpiryDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate.", "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.")]
 public partial class SecuritiesReferenceDataReport7Validator : AbstractValidator<ISecuritiesReferenceDataReport7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

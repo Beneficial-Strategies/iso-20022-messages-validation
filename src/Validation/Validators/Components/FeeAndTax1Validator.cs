@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money associated with a service.
 /// </remarks>
+[SpecificationRule("FeeTaxElementRule", "One of the elements (CommercialAgreementReference, IndividualFee, IndividualTax) must be present.")]
 public partial class FeeAndTax1Validator : AbstractValidator<IFeeAndTax1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

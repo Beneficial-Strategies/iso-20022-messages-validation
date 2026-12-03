@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the security instrument by its name and typical characteristics.
 /// </remarks>
+[UncheckedSpecificationRule("MultiplierRule", "Multiplier cannot be equal to zero.", "Checkable (the number is not zero), but the vocabulary compares a non-code value as text, so 0, 0.0 and 0.00 would not be told apart: a numeric comparison is a follow-up of the area work.")]
 public partial class SecurityInstrumentDescription2Validator : AbstractValidator<ISecurityInstrumentDescription2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

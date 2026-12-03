@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the trade leg details.
 /// </remarks>
+[SpecificationRule("DepositoryOrPlaceOfListingPresenceRule", "Depository or PlaceOfListing must be present.")]
 public partial class TradeLeg9Validator : AbstractValidator<ITradeLeg9>
 {
     /// <summary>Validates with the given validators of its members.</summary>

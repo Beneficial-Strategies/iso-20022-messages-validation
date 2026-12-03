@@ -15,6 +15,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pacs;
 /// The FinancialInstitutionCreditTransfer message does not allow for grouping: a CreditTransferTransactionInformation block must be present for each credit transfer transaction.
 /// The FinancialInstitutionCreditTransfer message can be used in domestic and cross-border scenarios.
 /// </remarks>
+[SpecificationRule("InstructedAgentRule", "If GroupHeader/InstructedAgent is present, then CreditTransferTransactionInformation/InstructedAgent is not allowed.")]
+[SpecificationRule("InstructingAgentRule", "If GroupHeader/InstructingAgent is present, then CreditTransferTransactionInformation/InstructingAgent is not allowed. .")]
+[SpecificationRule("TotalInterbankSettlementAmount1Rule", "If GroupHeader/TotalInterbankSettlementAmount is present, then all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount must have the same currency as the currency of GroupHeader/TotalInterbankSettlementAmount. .")]
+[SpecificationRule("TotalInterbankSettlementAmount2Rule", "If GroupHeader/TotalInterbankSettlementAmount is present, then it must equal to the sum of all occurrences of CreditTransferTransactionInformation/InterbankSettlementAmount.")]
+[SpecificationRule("InterbankSettlementDateRule", "If GroupHeader/InterbankSettlementDate is present, then CreditTransferTransactionInformation/InterbankSettlementDate is not allowed. If GroupHeader/InterbankSettlementDate is not present, then CreditTransferTransactionInformation/InterbankSettlementDate must be present.")]
+[SpecificationRule("PaymentTypeInformationRule", "If GroupHeader/PaymentTypeInformation is present, then CreditTransferTransactionInformation/PaymentTypeInformation is not allowed.")]
 public partial class FinancialInstitutionCreditTransferV01Validator : AbstractValidator<IFinancialInstitutionCreditTransferV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

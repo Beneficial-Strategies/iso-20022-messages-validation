@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of characteristics shared by all individual transactions included in the message.
 /// </remarks>
+[SpecificationRule("TotalInterbankSettlementAmountAndDateRule", "If TotalInterbankSettlementAmount is present, then InterbankSettlementDate must be present.")]
 public partial class GroupHeader51Validator : AbstractValidator<IGroupHeader51>
 {
     /// <summary>Validates with the given validators of its members.</summary>

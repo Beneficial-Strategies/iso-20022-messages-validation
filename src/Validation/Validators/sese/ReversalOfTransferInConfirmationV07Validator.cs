@@ -17,6 +17,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// The message identification of the TransferInConfirmation message in which the transfer confirmation was conveyed may also be quoted in PreviousReference.
 /// The message reference (MessageIdentification) of the TransferInInstruction message in which the transfer instruction was conveyed may also be quoted in RelatedReference.
 /// </remarks>
+[UncheckedSpecificationRule("EffectiveTradeDateRule", "If Function is ADVI (Advice) or Function is not present, and Reversal/TransferInConfirmationDetails is present, then EffectiveTransferDate must be present.", "The text requires EffectiveTransferDate, an element that the message does not have (the confirmation details carry EffectiveSettlementDate): a defect of the specification; no reading is guessed.")]
 public partial class ReversalOfTransferInConfirmationV07Validator : AbstractValidator<IReversalOfTransferInConfirmationV07>
 {
     /// <summary>Validates with the given validators of its members.</summary>

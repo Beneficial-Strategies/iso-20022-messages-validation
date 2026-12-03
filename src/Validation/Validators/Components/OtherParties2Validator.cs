@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Other parties information.
 /// </remarks>
+[UncheckedSpecificationRule("InvestorCountryCodeRule", "If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.", "Explains what a country code means (the nationality of the investor); it states no check on the data")]
+[UncheckedSpecificationRule("QualifiedForeignIntermediaryRule", "If Qualified Foreign Intermediary is used, then the instruction must be a delivery.", "'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed")]
+[UncheckedSpecificationRule("CoexistencePartyProprietaryIdentificationRule", "During ISO 15022 – 20022 coexistence, Party ProprietaryIdentification must be 34 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.", "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)")]
 public partial class OtherParties2Validator : AbstractValidator<IOtherParties2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

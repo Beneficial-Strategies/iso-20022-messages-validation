@@ -27,7 +27,7 @@ public partial class TradeCounterpartyReport14Validator : AbstractValidator<ITra
         RuleFor(x => x.SubmittingAgent).SetValidator(organisationIdentification10ChoiceValidator!);
         RuleFor(x => x.ClearingMember).SetValidator(organisationIdentification10ChoiceValidator!);
         RuleFor(x => x.Beneficiary).NotEmpty().WithMessage("TradeCounterpartyReport14.Beneficiary must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.Beneficiary).Must(c => c is null || c.Count() <= 2).WithMessage("TradeCounterpartyReport14.Beneficiary may have at most 2 items."); 
+        RuleFor(x => x.Beneficiary).MaximumItems(2).WithMessage("TradeCounterpartyReport14.Beneficiary may have at most 2 items."); 
         RuleForEach(x => x.Beneficiary).SetValidator(partyIdentification235ChoiceValidator!);
         AddHandWrittenRules();
     }

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Additional information that can not be captured in the structured fields and/or any other specific block.
 /// </remarks>
+[UncheckedSpecificationRule("ExtensionRule", "This component may not be used without the explicit approval of the Registration Authority and without strict usage rules published by the Registration Authority.", "a matter of governance (approval of the Registration Authority), not of the message's data")]
 public partial class Extension1Validator : AbstractValidator<IExtension1>
 {
     /// <summary>Validates the type.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money for which goods or services are offered, sold, or bought.
 /// </remarks>
+[SpecificationRule("ValueRule", "If Type is not MRKT, then Value may not be expressed with UnknownIndicator.")]
 public partial class PriceInformation1Validator : AbstractValidator<IPriceInformation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

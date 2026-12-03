@@ -21,6 +21,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// The processing of a Customer Payment Cancellation Request message case may lead to a Debit Authorisation Request message sent to the creditor by its account servicing institution.
 /// The Customer Payment Cancellation Request message may be used to escalate a case after an unsuccessful request to modify the payment. In this scenario, the case identification remains the same as in the original Customer Payment Cancellation Request message and the element ReopenCaseIndication is set to 'Yes' or 'true'.
 /// </remarks>
+[SpecificationRule("MessageOrGroupCaseRule", "Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.")]
+[SpecificationRule("MessageOrPaymentInformationCaseRule", "Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.")]
+[SpecificationRule("MessageOrTransactionCaseRule", "Case may be present at either Case, OriginalGroupInformationAndCancellation, OriginalPaymentInformationAndCancellation or TransactionInformation level.")]
 public partial class CustomerPaymentCancellationRequestV01Validator : AbstractValidator<ICustomerPaymentCancellationRequestV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

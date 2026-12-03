@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Business status of the party for processing in the system.
 /// </remarks>
+[SpecificationRule("StatusReasonRule", "If Status equals \"Rejected\" then StatusReason must be present.")]
 public partial class AccountLinkStatus1Validator : AbstractValidator<IAccountLinkStatus1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

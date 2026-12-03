@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reason for a rejected status.
 /// </remarks>
+[SpecificationRule("ReasonElementRule", "Either Reason or AdditionalInformation must be present. Both may be present.")]
 public partial class RejectedStatus13Validator : AbstractValidator<IRejectedStatus13>
 {
     /// <summary>Validates with the given validators of its members.</summary>

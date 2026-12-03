@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters of a physical delivery.
 /// </remarks>
+[SpecificationRule("NameAndAddress1Rule", "If RegisteredAddressIndicator is \"true\" or \"1\" (Yes), then NameAndAddress is not allowed. If RegisteredAddressIndicator is \"false\" or \"0\" (No), then NameAndAddress must be present.")]
 public partial class DeliveryParameters4Validator : AbstractValidator<IDeliveryParameters4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

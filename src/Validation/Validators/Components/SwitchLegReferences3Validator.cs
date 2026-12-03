@@ -21,7 +21,7 @@ public partial class SwitchLegReferences3Validator : AbstractValidator<ISwitchLe
     {
         RuleFor(x => x.LegIdentification).NotNull().WithMessage("SwitchLegReferences3.LegIdentification is required (1..1)."); 
         RuleFor(x => x.LegIdentification).SetValidator(legIdentification1ChoiceValidator!);
-        RuleFor(x => x.RepairedFee).Must(c => c is null || c.Count() <= 10).WithMessage("SwitchLegReferences3.RepairedFee may have at most 10 items."); 
+        RuleFor(x => x.RepairedFee).MaximumItems(10).WithMessage("SwitchLegReferences3.RepairedFee may have at most 10 items."); 
         RuleForEach(x => x.RepairedFee).SetValidator(fee12Validator!);
         RuleFor(x => x.InvestmentAccountDetails).SetValidator(investmentAccount81Validator!);
         RuleFor(x => x.FinancialInstrumentDetails).SetValidator(financialInstrument107Validator!);

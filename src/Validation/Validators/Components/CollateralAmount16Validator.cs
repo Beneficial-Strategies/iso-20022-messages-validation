@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the collateral valuation.
 /// </remarks>
+[UncheckedSpecificationRule("CashFailAmountUsageRule", "Whenever any cash is present in the Transaction not by intent of the provider but because the provider is unable to provide eligible securities to cover the exposure, then it should be reported in Cash Fail Amount (TCFA) and not as a part of Cash Movement Block. Whenever any cash is present in the Trade as intended by provider acting as cash collateral then it should be reported in the Cash Movement block and not as Cash Fail Amount.", "usage guidance on where cash is reported (cash fail amount or cash movement); the provider's intent is not in the message data, and the text names no element condition")]
 public partial class CollateralAmount16Validator : AbstractValidator<ICollateralAmount16>
 {
     /// <summary>Validates with the given validators of its members.</summary>

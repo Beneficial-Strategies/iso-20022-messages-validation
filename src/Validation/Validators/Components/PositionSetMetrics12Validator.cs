@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Variables used to quantify the different calculations for position sets.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class PositionSetMetrics12Validator : AbstractValidator<IPositionSetMetrics12>
 {
     /// <summary>Validates with the given validators of its members.</summary>

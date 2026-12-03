@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Context, or geographic environment, in which trading parties may meet in order to negotiate and execute trades among themselves.
 /// </remarks>
+[UncheckedSpecificationRule("PlaceOfTradeRule", "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used.", "whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated")]
+[SpecificationRule("IdentificationPresenceRule", "If Type/Code is not Various (VARI) OR Over The Counter (OTCO) then Identification must be present.")]
+[SpecificationRule("MarketTypeAndIdentificationRule", "If Type/Code is OverTheCounter (OTCO) and if Identification is present, then Identification/Description must specify a system. If Type/Code is Exchange (EXCH) and if Identification is present, then Identification/MarketIdentifierCode must be present.")]
 public partial class MarketIdentification93Validator : AbstractValidator<IMarketIdentification93>
 {
     /// <summary>Validates with the given validators of its members.</summary>

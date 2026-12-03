@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money for which goods or services are offered, sold, or bought.
 /// </remarks>
+[UncheckedSpecificationRule("ValueRule", "If TypeOfPriceCode is not MRKT, then Value may not be expressed with UnknownIndicator.", "the text names the element 'TypeOfPriceCode', which the type (PriceInformation30) does not have (it has Type, a choice): a defect of the specification, not guessed")]
 public partial class PriceInformation18Validator : AbstractValidator<IPriceInformation18>
 {
     /// <summary>Validates with the given validators of its members.</summary>

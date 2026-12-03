@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a reference party.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareReferenceParty1Validator : AbstractValidator<ICompareReferenceParty1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

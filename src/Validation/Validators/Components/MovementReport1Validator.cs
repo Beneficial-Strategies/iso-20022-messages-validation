@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics of the report.
 /// </remarks>
+[UncheckedSpecificationRule("ReportIdentificationRule", "If Long number (Exact5NumericText) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc.", "the type has neither the long number nor UpdateType the text names, and the rest (same on all pages, unique across reports) compares separate messages")]
 public partial class MovementReport1Validator : AbstractValidator<IMovementReport1>
 {
     /// <summary>Validates the type.</summary>

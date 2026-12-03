@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Party that provides services to investors relating to financial products.
 /// </remarks>
+[SpecificationRule("OrderOriginatorEligibility1Rule", "OrderOriginatorEligibility may only be present if Role is either UCL1 or UCL2.")]
 public partial class Intermediary8Validator : AbstractValidator<IIntermediary8>
 {
     /// <summary>Validates with the given validators of its members.</summary>

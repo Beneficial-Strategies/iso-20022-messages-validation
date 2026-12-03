@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Execution of the subscription part, in a switch between investment funds or investment fund classes.
 /// </remarks>
+[SpecificationRule("PhysicalDeliveryDetails1Rule", "If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed.")]
+[SpecificationRule("PhysicalDeliveryDetails2Rule", "If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present.")]
 public partial class SwitchSubscriptionLegExecution5Validator : AbstractValidator<ISwitchSubscriptionLegExecution5>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -40,7 +42,7 @@ public partial class SwitchSubscriptionLegExecution5Validator : AbstractValidato
         RuleFor(x => x.TradeDateTime).SetValidator(dateAndDateTime2ChoiceValidator!);
         RuleFor(x => x.PriceDetails).NotNull().WithMessage("SwitchSubscriptionLegExecution5.PriceDetails is required (1..1)."); 
         RuleFor(x => x.PriceDetails).SetValidator(unitPrice22Validator!);
-        RuleFor(x => x.InformativePriceDetails).Must(c => c is null || c.Count() <= 2).WithMessage("SwitchSubscriptionLegExecution5.InformativePriceDetails may have at most 2 items."); 
+        RuleFor(x => x.InformativePriceDetails).MaximumItems(2).WithMessage("SwitchSubscriptionLegExecution5.InformativePriceDetails may have at most 2 items."); 
         RuleForEach(x => x.InformativePriceDetails).SetValidator(unitPrice22Validator!);
         RuleFor(x => x.CumDividendIndicator).NotDefaultValue().WithMessage("SwitchSubscriptionLegExecution5.CumDividendIndicator is required (1..1)."); 
         RuleFor(x => x.InterimProfitAmount).SetValidator(profitAndLoss2ChoiceValidator!);

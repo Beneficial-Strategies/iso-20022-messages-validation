@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Redemption leg, or switch-out, of a switch transaction.
 /// </remarks>
+[SpecificationRule("PhysicalDeliveryDetails1Rule", "If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed.")]
+[SpecificationRule("PhysicalDeliveryDetails2Rule", "If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present.")]
 public partial class SwitchRedemptionLegOrder7Validator : AbstractValidator<ISwitchRedemptionLegOrder7>
 {
     /// <summary>Validates with the given validators of its members.</summary>

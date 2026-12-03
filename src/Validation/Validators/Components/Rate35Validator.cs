@@ -9,6 +9,17 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the rates related to securities movement.
 /// </remarks>
+[SpecificationRule("GrossDividendRate2Rule", "If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 566 NVR C4 ).")]
+[SpecificationRule("NetDividendRate1Rule", "If NetDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NetDividendRate. (MT 566 NVR C4 ).")]
+[SpecificationRule("GrossDividendRate3Rule", "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/AmountAndRateStatus may be present. Both elements may not be present together. (MT 566 NVR C3).")]
+[UncheckedSpecificationRule("NetDividendRate2Rule", "Only a single occurrence of either NetDividendRate/Amount may be present. Both elements may not be present together. (MT 566 NVR C3).", "the text names only NetDividendRate/Amount, yet says 'both elements may not be present together': the second element is not named, a defect of the specification's text, and which element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.")]
+[SpecificationRule("SecondLevelTax3Rule", "If at least one occurrence of SecondLevelTax is present, then at least one occurrence of WithholdingTaxRate must be present. (MT 566 NVR C8).")]
+[SpecificationRule("SecondLevelTax1Rule", "If SecondLevelTax is repeated, then SecondLevelTax/RateTypeAndRate/RateType/Code values must all be different in each occurrence of SecondLevelTax. (MT 566 NVR C4).")]
+[SpecificationRule("SecondLevelTax2Rule", "Only a single occurrence of either SecondLevelTax/Amount or SecondLevelTax/Rate or SecondLevelTax/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3).")]
+[SpecificationRule("WithholdingTaxRate1Rule", "If WithholdingTaxRate is repeated, then WithholdingTaxRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of WithholdingTaxRate. (MT 566 NVR C4).")]
+[SpecificationRule("WithholdingTaxRate2Rule", "Only a single occurrence of either WithholdingTaxRate/Amount or WithholdingTaxRate/Rate or WithholdingTaxRate/NotSpecifiedRate may be present, only one of these elements may be present. (MT 566 NVR C3).")]
+[SpecificationRule("DeemedRate1Rule", "If DeemedRate is repeated, then DeemedRate/RateTypeAndAmountAndRateStatus/RateType/Code values and DeemedRate/RateTypeAndRate/RateType/Code values must all be different in each occurrence of DeemedRate. (MT 566 NVR C4).")]
+[SpecificationRule("DeemedRate2Rule", "Only a single occurrence of either DeemedRate/Amount or DeemedRate/Rate may be present, only one of those elements may be present. (MT 566 NVR C3).")]
 public partial class Rate35Validator : AbstractValidator<IRate35>
 {
     /// <summary>Validates with the given validators of its members.</summary>

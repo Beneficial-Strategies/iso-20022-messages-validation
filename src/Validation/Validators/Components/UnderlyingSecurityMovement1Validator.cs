@@ -23,7 +23,7 @@ public partial class UnderlyingSecurityMovement1Validator : AbstractValidator<IU
         RuleFor(x => x.SecuritiesQuantity).NotNull().WithMessage("UnderlyingSecurityMovement1.SecuritiesQuantity is required (1..1)."); 
         RuleFor(x => x.SecuritiesQuantity).SetValidator(unitOrFaceAmount1ChoiceValidator!);
         RuleFor(x => x.AccountDetails).NotEmpty().WithMessage("UnderlyingSecurityMovement1.AccountDetails must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.AccountDetails).Must(c => c is null || c.Count() <= 2).WithMessage("UnderlyingSecurityMovement1.AccountDetails may have at most 2 items."); 
+        RuleFor(x => x.AccountDetails).MaximumItems(2).WithMessage("UnderlyingSecurityMovement1.AccountDetails may have at most 2 items."); 
         RuleForEach(x => x.AccountDetails).SetValidator(securitiesAccount8Validator!);
         AddHandWrittenRules();
     }

@@ -14,6 +14,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// The CustomerPaymentReversal message refers to the original CustomerDirectDebitInitiation message by means of references only or by means of references and a set of elements from the original instruction.
 /// The CustomerPaymentReversal message can be used in domestic and cross-border scenarios.
 /// </remarks>
+[SpecificationRule("GroupReversalAndPaymentInformationNotPresentRule", "If GroupHeader/GroupReversal is true, then OriginalPaymentInformationAndReversal is not allowed.")]
+[SpecificationRule("GroupReversalAndReasonRule", "If GroupHeader/GroupReversal is true, then OriginalGroupInformation/ReversalReasonInformation/ReversalReason must present.")]
+[SpecificationRule("GroupReversalAndNumberOfTransactionsRule", "If GroupHeader/GroupReversal is false, then NumberOfTransactions must equal the number of occurrences of TransactionInformation.")]
+[SpecificationRule("GroupReversalAndPaymentInformationPresentRule", "If GroupHeader/GroupReversal is false, then at least one occurrence of OriginalPaymentInformationAndReversal must be present.")]
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class CustomerPaymentReversalV04Validator : AbstractValidator<ICustomerPaymentReversalV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

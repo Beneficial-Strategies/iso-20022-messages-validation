@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to provide information on the reason of the return of the transaction.
 /// </remarks>
+[SpecificationRule("ReturnReasonRule", "If Reason/Code is equal to NARR, then AdditionalInformation must be present.")]
 public partial class ReturnReasonInformation10Validator : AbstractValidator<IReturnReasonInformation10>
 {
     /// <summary>Validates with the given validators of its members.</summary>

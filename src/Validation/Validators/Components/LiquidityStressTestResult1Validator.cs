@@ -20,8 +20,8 @@ public partial class LiquidityStressTestResult1Validator : AbstractValidator<ILi
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("LiquidityStressTestResult1.Identification is required (1..1)."); 
         RuleFor(x => x.ScenarioDefaulters).NotNull().WithMessage("LiquidityStressTestResult1.ScenarioDefaulters is required (1..1)."); 
         RuleFor(x => x.ScenarioDefaulters).SetValidator(coverTwoDefaulters1Validator!);
-        RuleFor(x => x.LiquidityRequiredAndAvailable).Must(c => c is not null && c.Count() >= 6).WithMessage("LiquidityStressTestResult1.LiquidityRequiredAndAvailable must have at least 6 item(s) (6..6)."); 
-        RuleFor(x => x.LiquidityRequiredAndAvailable).Must(c => c is null || c.Count() <= 6).WithMessage("LiquidityStressTestResult1.LiquidityRequiredAndAvailable may have at most 6 items."); 
+        RuleFor(x => x.LiquidityRequiredAndAvailable).MinimumItems(6).WithMessage("LiquidityStressTestResult1.LiquidityRequiredAndAvailable must have at least 6 item(s) (6..6)."); 
+        RuleFor(x => x.LiquidityRequiredAndAvailable).MaximumItems(6).WithMessage("LiquidityStressTestResult1.LiquidityRequiredAndAvailable may have at most 6 items."); 
         RuleForEach(x => x.LiquidityRequiredAndAvailable).SetValidator(liquidityRequiredAndAvailable1Validator!);
         AddHandWrittenRules();
     }

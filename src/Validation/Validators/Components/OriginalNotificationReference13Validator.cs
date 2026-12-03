@@ -9,6 +9,19 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the account notification.
 /// </remarks>
+[SpecificationRule("DebtorRule", "Either Debtor or OriginalItem/Debtor may be present but not both.")]
+[SpecificationRule("DebtorAgentRule", "Either DebtorAgent or OriginalItem/DebtorAgent may be present but not both.")]
+[SpecificationRule("IntermediaryAgentRule", "Either IntermediaryAgent or OriginalItem/IntermediaryAgent may be present but not both.")]
+[SpecificationRule("MandatoryDebtorRule", "Either Debtor must be present or OriginalItem/Debtor must be present.")]
+[SpecificationRule("IntermediaryAgentAndDebtorAgentRule", "If IntermediaryAgent is present then DebtorAgent must be present.")]
+[SpecificationRule("TotalAmountAndAmount1Rule", "If TotalAmount is present, then all occurrences of OriginalItem/Amount must have the same currency as the currency of TotalAmount.")]
+[SpecificationRule("AccountAndCurrencyRule", "If Account is present, then all occurrences of OriginalItem/Amount must have the same currency.")]
+[UncheckedSpecificationRule("TotalAmountAndAmount2Rule", "If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount.", "the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[SpecificationRule("AccountRule", "Either Account or OriginalItem/Account may be present but not both.")]
+[SpecificationRule("AccountOwnerRule", "Either AccountOwner or OriginalItem/AccountOwner may be present but not both.")]
+[SpecificationRule("AccountServicerRule", "Either AccountServicer or OriginalItem/AccountServicer may be present but not both.")]
+[SpecificationRule("ExpectedValueDateRule", "Either ExpectedValueDate or OriginalItem/ExpectedValueDate may be present but not both.")]
+[SpecificationRule("RelatedAccountRule", "Either RelatedAccount or OriginalItem/RelatedAccount may be present but not both.")]
 public partial class OriginalNotificationReference13Validator : AbstractValidator<IOriginalNotificationReference13>
 {
     /// <summary>Validates with the given validators of its members.</summary>

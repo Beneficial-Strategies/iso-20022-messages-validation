@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Cash movements from or to a fund as a result of investment funds transactions, eg, subscriptions or redemptions.
 /// </remarks>
+[SpecificationRule("ExceptionalCashFlowIndicatorRule", "If Exceptional NetCashFlow Indicator is \"true\" or \"1\" (Yes), then CashInForecastDetails/ExceptionalCashFlowIndicator and CashOutForecastDetails/ ExceptionalCashFlowIndicator must be present.")]
 public partial class FundCashForecast3Validator : AbstractValidator<IFundCashForecast3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

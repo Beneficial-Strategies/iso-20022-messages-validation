@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies rate details.
 /// </remarks>
+[SpecificationRule("TaxCreditRate1Rule", "If TaxCreditRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of TaxCreditRate. (MT 566 NVR C4 ).")]
+[SpecificationRule("TaxCreditRate2Rule", "Only a single occurrence of TaxCreditRate/Amount may be present. (MT 566 NVR C3).")]
 public partial class CorporateActionRate29Validator : AbstractValidator<ICorporateActionRate29>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -15,6 +15,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pacs;
 /// The FIToFIPaymentStatusReport message refers to the original instruction(s) by means of references only or by means of references and a set of elements from the original instruction.
 /// The FIToFIPaymentStatusReport message can be used in domestic and cross-border scenarios.
 /// </remarks>
+[SpecificationRule("GroupStatusAcceptedRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC, ACCP, ACSP, ACSC or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT.")]
+[SpecificationRule("GroupStatusPendingRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT.")]
+[SpecificationRule("GroupStatusRejectedRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus, if present, must be equal to RJCT.")]
+[SpecificationRule("GroupStatusReceivedRule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed.")]
 public partial class FIToFIPaymentStatusReportV04Validator : AbstractValidator<IFIToFIPaymentStatusReportV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

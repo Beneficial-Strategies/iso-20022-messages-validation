@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to provide information on the settlement of the instruction.
 /// </remarks>
+[SpecificationRule("InstructingReimbursementAgentAccountRule", "If InstructingReimbursementAgentAcount is present, then InstructingReimbursementAgent must be present.")]
+[SpecificationRule("InstructedReimbursementAgentAccountRule", "If InstructedReimbursementAgentAccount is present, then InstructedReimbursementAgent must be present.")]
 public partial class SettlementInformation15Validator : AbstractValidator<ISettlementInformation15>
 {
     /// <summary>Validates with the given validators of its members.</summary>

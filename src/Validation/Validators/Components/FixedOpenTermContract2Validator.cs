@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the terms of the contract in case of fixed or open interest rates.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class FixedOpenTermContract2Validator : AbstractValidator<IFixedOpenTermContract2>
 {
     /// <summary>Validates the type.</summary>

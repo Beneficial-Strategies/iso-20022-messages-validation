@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Type of order in financial instruments.
 /// </remarks>
+[SpecificationRule("OrderClassificationPresenceRule", "OrderType or OrderTypeClassification must be present.")]
 public partial class OrderClassification2Validator : AbstractValidator<IOrderClassification2>
 {
     /// <summary>Validates the type.</summary>

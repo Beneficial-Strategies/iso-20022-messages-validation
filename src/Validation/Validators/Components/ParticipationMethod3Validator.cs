@@ -23,7 +23,7 @@ public partial class ParticipationMethod3Validator : AbstractValidator<IParticip
         RuleFor(x => x.IssuerDeadlineForVoting).NotNull().WithMessage("ParticipationMethod3.IssuerDeadlineForVoting is required (1..1)."); 
         RuleFor(x => x.IssuerDeadlineForVoting).SetValidator(dateFormat58ChoiceValidator!);
         RuleFor(x => x.ResponseDeadlineForVoting).SetValidator(dateFormat58ChoiceValidator!);
-        RuleFor(x => x.InvestorTypeIdentification).Must(c => c is null || c.Count() <= 5).WithMessage("ParticipationMethod3.InvestorTypeIdentification may have at most 5 items."); 
+        RuleFor(x => x.InvestorTypeIdentification).MaximumItems(5).WithMessage("ParticipationMethod3.InvestorTypeIdentification may have at most 5 items."); 
         RuleForEach(x => x.InvestorTypeIdentification).SetValidator(investorTypeIdentification1Validator!);
         AddHandWrittenRules();
     }

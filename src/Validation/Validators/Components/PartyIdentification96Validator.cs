@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a person or an organisation.
 /// </remarks>
+[SpecificationRule("OrganisationIdentificationRule", "Either Identification or Legal Entity Identifier must be present. Both Identification and Legal Entity Identifier may be present.")]
 public partial class PartyIdentification96Validator : AbstractValidator<IPartyIdentification96>
 {
     /// <summary>Validates with the given validators of its members.</summary>

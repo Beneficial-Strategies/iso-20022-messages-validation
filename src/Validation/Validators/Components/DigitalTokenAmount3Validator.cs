@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the amount for a digital token identifier.
 /// </remarks>
+[SpecificationRule("IdentifierOrDescriptionRule", "Identifier must be present or Description must be present.")]
 public partial class DigitalTokenAmount3Validator : AbstractValidator<IDigitalTokenAmount3>
 {
     /// <summary>Validates the type.</summary>

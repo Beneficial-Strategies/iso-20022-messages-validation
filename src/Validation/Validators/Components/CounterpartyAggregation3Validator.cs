@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the valuation details per counterparty aggregation.
 /// </remarks>
+[SpecificationRule("OptionTypePresenceRule", "If OptionType is present then TerminationOption is not allowed.")]
+[SpecificationRule("TerminationOptionPresenceRule", "If TerminationOption is present then OptionType is not allowed.")]
 public partial class CounterpartyAggregation3Validator : AbstractValidator<ICounterpartyAggregation3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

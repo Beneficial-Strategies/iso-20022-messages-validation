@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Series of additional dates related to the payment.
 /// </remarks>
+[SpecificationRule("AdditionalDateTimePresenceRule", "AcceptanceDateTime or PoolingAdjustmentDate or ExpiryDateTime must be present. All can be present.")]
 public partial class AdditionalDateTime1Validator : AbstractValidator<IAdditionalDateTime1>
 {
     /// <summary>Validates the type.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a CFI (Classification of Financial Instruments-ISO 10962) identifier.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareCFIIdentifier3Validator : AbstractValidator<ICompareCFIIdentifier3>
 {
     /// <summary>Validates the type.</summary>

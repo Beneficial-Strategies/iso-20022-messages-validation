@@ -14,7 +14,7 @@ public partial class BankInstructions1Validator : AbstractValidator<IBankInstruc
     /// <summary>Validates the type.</summary>
     public BankInstructions1Validator()
     {
-        RuleFor(x => x.Text).Must(c => c is null || c.Count() <= 5).WithMessage("BankInstructions1.Text may have at most 5 items."); 
+        RuleFor(x => x.Text).MaximumItems(5).WithMessage("BankInstructions1.Text may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

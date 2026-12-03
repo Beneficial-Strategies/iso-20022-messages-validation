@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the intra-position movement.
 /// </remarks>
+[SpecificationRule("AdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.")]
+[SpecificationRule("BalanceFromToRule", "The SecuritiesBalanceType of BalanceFrom must be different from the SecuritiesBalanceType of BalanceTo.")]
 public partial class IntraPositionDetails55Validator : AbstractValidator<IIntraPositionDetails55>
 {
     /// <summary>Validates with the given validators of its members.</summary>

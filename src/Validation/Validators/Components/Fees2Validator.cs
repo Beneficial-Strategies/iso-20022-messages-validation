@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money associated with a service.
 /// </remarks>
+[UncheckedSpecificationRule("FeeTaxElementRule", "One of the elements (CommercialAgreementReference, IndividualFee, IndividualTax) must be present.", "on Fees1, Fees2 the text names an element or path that the type does not have (IFees1 has no member IndividualTax; IFees2 has no member IndividualTax): a defect of the specification for these types, whose meaning is not guessed")]
 public partial class Fees2Validator : AbstractValidator<IFees2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

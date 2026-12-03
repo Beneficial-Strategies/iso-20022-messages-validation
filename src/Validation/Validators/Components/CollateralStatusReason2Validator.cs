@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Business status of the collateral data management request for processing in the system.
 /// </remarks>
+[SpecificationRule("StatusReasonRule", "If Status equals 'Rejected' then Reason must be present.")]
 public partial class CollateralStatusReason2Validator : AbstractValidator<ICollateralStatusReason2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

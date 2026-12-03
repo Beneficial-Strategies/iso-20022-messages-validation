@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the CA option.
 /// </remarks>
+[UncheckedSpecificationRule("ChangeAllowedRule", "If the value of ChangeAllowedIndicator is true, then PerdioDetails/RevocabilityPeriod is Mandatory.", "the text names 'PerdioDetails/RevocabilityPeriod', a misspelling of PeriodDetails that the type does not have: a defect of the specification's text, no meaning is guessed")]
+[SpecificationRule("WithdrawalAllowedRule", "If the value of WithdrawalAllowedIndicator is true, then PeriodDetails/RevocabilityPeriod is Mandatory.")]
 public partial class CorporateActionOption1Validator : AbstractValidator<ICorporateActionOption1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

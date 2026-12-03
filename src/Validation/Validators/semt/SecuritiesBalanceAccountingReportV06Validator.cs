@@ -29,6 +29,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// ISO 15022 - 20022 Coexistence
 /// This ISO 20022 message is reversed engineered from ISO 15022. Both standards will coexist for a certain number of years. Until this coexistence period ends, the usage of certain data types is restricted to ensure interoperability between ISO 15022 and 20022 users. Compliance to these rules is mandatory in a coexistence environment. The coexistence restrictions are described in a Textual Rule linked to the Message Items they concern. These coexistence textual rules are clearly identified as follows: “CoexistenceXxxxRule”.
 /// </remarks>
+[SpecificationRule("BalanceForAccountOrSubAccountDetailsRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes), then either BalanceForAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is FALSE (No), then BalanceForAccount and SubAccountDetails must be absent.")]
+[SpecificationRule("SubAccountReportingRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present.")]
+[SpecificationRule("BalanceForAccountReportingRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is FALSE (NO), then BalanceForAccount must be present.")]
+[SpecificationRule("CoexistenceCharacterSetXRule", "During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.")]
+[SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
 public partial class SecuritiesBalanceAccountingReportV06Validator : AbstractValidator<ISecuritiesBalanceAccountingReportV06>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -52,7 +57,7 @@ public partial class SecuritiesBalanceAccountingReportV06Validator : AbstractVal
         RuleFor(x => x.AccountServicer).SetValidator(partyIdentification49ChoiceValidator!);
         RuleFor(x => x.SafekeepingAccount).NotNull().WithMessage("SecuritiesBalanceAccountingReportV06.SafekeepingAccount is required (1..1)."); 
         RuleFor(x => x.SafekeepingAccount).SetValidator(securitiesAccount11Validator!);
-        RuleFor(x => x.IntermediaryInformation).Must(c => c is null || c.Count() <= 10).WithMessage("SecuritiesBalanceAccountingReportV06.IntermediaryInformation may have at most 10 items."); 
+        RuleFor(x => x.IntermediaryInformation).MaximumItems(10).WithMessage("SecuritiesBalanceAccountingReportV06.IntermediaryInformation may have at most 10 items."); 
         RuleForEach(x => x.IntermediaryInformation).SetValidator(intermediary23Validator!);
         RuleForEach(x => x.BalanceForAccount).SetValidator(aggregateBalanceInformation22Validator!);
         RuleForEach(x => x.SubAccountDetails).SetValidator(subAccountIdentification29Validator!);

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a rejected status.
 /// </remarks>
+[UncheckedSpecificationRule("OtherRule", "If Reason/Code/OTHE (Other) is present, then AdditionReasonInformation must be present and the reason for the rejection status must be provided.", "the text names the code OTHE, which is not a value of RejectedStatusReason12Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
 public partial class RejectionReason50Validator : AbstractValidator<IRejectionReason50>
 {
     /// <summary>Validates with the given validators of its members.</summary>

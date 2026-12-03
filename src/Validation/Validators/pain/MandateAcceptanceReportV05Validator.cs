@@ -15,6 +15,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// The messages can be exchanged between debtor agent and creditor agent and between debtor agent and debtor and creditor agent and creditor.
 /// The MandateAcceptanceReport message can be used in domestic and cross-border scenarios.
 /// </remarks>
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class MandateAcceptanceReportV05Validator : AbstractValidator<IMandateAcceptanceReportV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a party.
 /// </remarks>
+[SpecificationRule("IdentificationPresenceRule", "If AnyBIC is absent or NameAndAddress is absent then ProprietaryIdentification must be present.")]
 public partial class PartyIdentification64Validator : AbstractValidator<IPartyIdentification64>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information that locates and identifies a specific address, as defined by postal services.
 /// </remarks>
+[SpecificationRule("MailingIndicatorRule", "If RegistrationAddressIndicator is \"true\" or \"1\" (Yes), then MailingIndicator must be \"true\" or \"1\".")]
 public partial class PostalAddress21Validator : AbstractValidator<IPostalAddress21>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -18,7 +19,7 @@ public partial class PostalAddress21Validator : AbstractValidator<IPostalAddress
     )
     {
         RuleFor(x => x.AddressType).SetValidator(addressType2ChoiceValidator!);
-        RuleFor(x => x.AddressLine).Must(c => c is null || c.Count() <= 5).WithMessage("PostalAddress21.AddressLine may have at most 5 items."); 
+        RuleFor(x => x.AddressLine).MaximumItems(5).WithMessage("PostalAddress21.AddressLine may have at most 5 items."); 
         RuleFor(x => x.Country).NotDefaultValue().WithMessage("PostalAddress21.Country is required (1..1)."); 
         RuleFor(x => x.Country).SetValidator(countryCodeValidator!);
 

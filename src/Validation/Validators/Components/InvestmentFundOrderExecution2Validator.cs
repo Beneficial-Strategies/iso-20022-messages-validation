@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reference of an order, client or deal reference.
 /// </remarks>
+[SpecificationRule("ReferenceRule", "At least OrderReference or DealReference must be present.")]
 public partial class InvestmentFundOrderExecution2Validator : AbstractValidator<IInvestmentFundOrderExecution2>
 {
     /// <summary>Validates the type.</summary>

@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the type of action requested and reason for action.
 /// </remarks>
+[SpecificationRule("ObjectionActionReasonRule", "If Action/Code is equal to RQOB for Request Objection, ActionReason must be present.")]
+[UncheckedSpecificationRule("ObjectionActionRule", "External code RQOB for Request Objection can only be populated in Action/Code when Requestor has already received a response from the Responder.", "depends on whether the requestor has already received a response, a fact of the exchange between the parties and not of the message")]
 public partial class InvestigationRequestAction1Validator : AbstractValidator<IInvestigationRequestAction1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

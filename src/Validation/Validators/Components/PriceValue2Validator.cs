@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Value given to a price.
 /// </remarks>
+[SpecificationRule("AmountAndOrRateRule", "If Amount is not present, then Rate is mandatory. If Amount is present, then Rate is optional.")]
 public partial class PriceValue2Validator : AbstractValidator<IPriceValue2>
 {
     /// <summary>Validates the type.</summary>

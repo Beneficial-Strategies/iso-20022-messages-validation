@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a securities account and its characteristics.
 /// </remarks>
+[SpecificationRule("AccountDataElementRule", "One of the elements (Name, Designation, FundType, FundFamilyName, SecurityDetails, AccountOwner, Intermediary, Account Servicer) must be present.")]
 public partial class InvestmentAccount76Validator : AbstractValidator<IInvestmentAccount76>
 {
     /// <summary>Validates with the given validators of its members.</summary>

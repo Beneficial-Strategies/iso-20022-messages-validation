@@ -19,7 +19,7 @@ public partial class TradingParameters2Validator : AbstractValidator<ITradingPar
     {
         RuleFor(x => x.RoundLot).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
         RuleFor(x => x.TradeLotSize).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
-        RuleFor(x => x.SecondaryPlaceOfListing).Must(c => c is null || c.Count() <= 5).WithMessage("TradingParameters2.SecondaryPlaceOfListing may have at most 5 items."); 
+        RuleFor(x => x.SecondaryPlaceOfListing).MaximumItems(5).WithMessage("TradingParameters2.SecondaryPlaceOfListing may have at most 5 items."); 
         RuleFor(x => x.MinimumTradedNominalQuantity).SetValidator(unitOrFaceAmount1ChoiceValidator!);
         RuleFor(x => x.MaximumTradedNominalQuantity).SetValidator(unitOrFaceAmount1ChoiceValidator!);
         AddHandWrittenRules();

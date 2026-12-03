@@ -19,7 +19,7 @@ public partial class NonFinancialRequestContentComponent4Validator : AbstractVal
     {
         RuleFor(x => x.NonFinancialRequestType).NotEmpty().WithMessage("NonFinancialRequestContentComponent4.NonFinancialRequestType must have at least 1 item(s) (1..n)."); 
         RuleFor(x => x.Transaction).SetValidator(cardPaymentTransaction134Validator!);
-        RuleFor(x => x.AdditionalRequest).Must(c => c is null || c.Count() <= 8).WithMessage("NonFinancialRequestContentComponent4.AdditionalRequest may have at most 8 items."); 
+        RuleFor(x => x.AdditionalRequest).MaximumItems(8).WithMessage("NonFinancialRequestContentComponent4.AdditionalRequest may have at most 8 items."); 
         RuleForEach(x => x.AdditionalRequest).SetValidator(externallyDefinedData5Validator!);
         AddHandWrittenRules();
     }

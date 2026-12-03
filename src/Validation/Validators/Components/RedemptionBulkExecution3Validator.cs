@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Execution of a redemption order.
 /// </remarks>
+[UncheckedSpecificationRule("SettlementCurrency1Rule", "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails.", "the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed")]
+[SpecificationRule("BulkCashSettlementDetails6Rule", "Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.")]
+[SpecificationRule("CashSettlementDateRule", "Either CashSettlementDate is present or all occurrences of IndividualExecutionDetails/CashSettlementDate are present, but not both.")]
+[SpecificationRule("RequestedSettlementCurrencyRule", "If RequestedSettlementCurrency is present, it must be the same Currency as in all occurrences of IndividualExecutionDetails/SettlementAmount.")]
 public partial class RedemptionBulkExecution3Validator : AbstractValidator<IRedemptionBulkExecution3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

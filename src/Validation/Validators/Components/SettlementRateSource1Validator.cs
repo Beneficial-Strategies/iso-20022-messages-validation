@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the components of a settlement rate source for a non delvierable trade.
 /// </remarks>
+[SpecificationRule("TimeCountryLocationRule", "Time, Country and Location must be present together or not present at all.")]
 public partial class SettlementRateSource1Validator : AbstractValidator<ISettlementRateSource1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

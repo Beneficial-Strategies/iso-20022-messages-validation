@@ -20,7 +20,7 @@ public partial class BillingMethod3Validator : AbstractValidator<IBillingMethod3
         RuleFor(x => x.ServiceTaxPriceAmount).NotNull().WithMessage("BillingMethod3.ServiceTaxPriceAmount is required (1..1)."); 
         RuleFor(x => x.ServiceTaxPriceAmount).SetValidator(amountAndDirection34Validator!);
         RuleFor(x => x.TaxIdentification).NotEmpty().WithMessage("BillingMethod3.TaxIdentification must have at least 1 item(s) (1..3)."); 
-        RuleFor(x => x.TaxIdentification).Must(c => c is null || c.Count() <= 3).WithMessage("BillingMethod3.TaxIdentification may have at most 3 items."); 
+        RuleFor(x => x.TaxIdentification).MaximumItems(3).WithMessage("BillingMethod3.TaxIdentification may have at most 3 items."); 
         RuleForEach(x => x.TaxIdentification).SetValidator(billingServicesTax2Validator!);
         AddHandWrittenRules();
     }

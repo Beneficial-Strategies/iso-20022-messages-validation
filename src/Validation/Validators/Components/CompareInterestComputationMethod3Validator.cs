@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for the method used to compute accruing interest of a financial instrument.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareInterestComputationMethod3Validator : AbstractValidator<ICompareInterestComputationMethod3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

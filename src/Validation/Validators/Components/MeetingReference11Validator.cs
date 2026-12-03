@@ -23,7 +23,7 @@ public partial class MeetingReference11Validator : AbstractValidator<IMeetingRef
         RuleFor(x => x.MeetingDateAndTime).NotDefaultValue().WithMessage("MeetingReference11.MeetingDateAndTime is required (1..1)."); 
         RuleFor(x => x.EntitlementFixingDate).SetValidator(dateFormat1Validator!);
         RuleFor(x => x.Classification).SetValidator(meetingTypeClassification2ChoiceValidator!);
-        RuleFor(x => x.Location).Must(c => c is null || c.Count() <= 5).WithMessage("MeetingReference11.Location may have at most 5 items."); 
+        RuleFor(x => x.Location).MaximumItems(5).WithMessage("MeetingReference11.Location may have at most 5 items."); 
         RuleForEach(x => x.Location).SetValidator(postalAddress1Validator!);
         RuleFor(x => x.Issuer).SetValidator(partyIdentification129ChoiceValidator!);
         AddHandWrittenRules();

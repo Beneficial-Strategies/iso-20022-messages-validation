@@ -39,7 +39,7 @@ public partial class BaselineMatchReportV03Validator : AbstractValidator<IBaseli
         RuleFor(x => x.EstablishedBaselineIdentification).SetValidator(documentIdentification3Validator!);
         RuleFor(x => x.TransactionStatus).NotNull().WithMessage("BaselineMatchReportV03.TransactionStatus is required (1..1)."); 
         RuleFor(x => x.TransactionStatus).SetValidator(transactionStatus4Validator!);
-        RuleFor(x => x.UserTransactionReference).Must(c => c is null || c.Count() <= 2).WithMessage("BaselineMatchReportV03.UserTransactionReference may have at most 2 items."); 
+        RuleFor(x => x.UserTransactionReference).MaximumItems(2).WithMessage("BaselineMatchReportV03.UserTransactionReference may have at most 2 items."); 
         RuleForEach(x => x.UserTransactionReference).SetValidator(documentIdentification5Validator!);
         RuleFor(x => x.Buyer).NotNull().WithMessage("BaselineMatchReportV03.Buyer is required (1..1)."); 
         RuleFor(x => x.Buyer).SetValidator(partyIdentification26Validator!);
@@ -51,8 +51,8 @@ public partial class BaselineMatchReportV03Validator : AbstractValidator<IBaseli
         RuleFor(x => x.SellerBank).SetValidator(bICIdentification1Validator!);
         RuleFor(x => x.BaselineEstablishmentTrials).NotNull().WithMessage("BaselineMatchReportV03.BaselineEstablishmentTrials is required (1..1)."); 
         RuleFor(x => x.BaselineEstablishmentTrials).SetValidator(limit1Validator!);
-        RuleFor(x => x.ComparedDocumentReference).Must(c => c is not null && c.Count() >= 2).WithMessage("BaselineMatchReportV03.ComparedDocumentReference must have at least 2 item(s) (2..2)."); 
-        RuleFor(x => x.ComparedDocumentReference).Must(c => c is null || c.Count() <= 2).WithMessage("BaselineMatchReportV03.ComparedDocumentReference may have at most 2 items."); 
+        RuleFor(x => x.ComparedDocumentReference).MinimumItems(2).WithMessage("BaselineMatchReportV03.ComparedDocumentReference must have at least 2 item(s) (2..2)."); 
+        RuleFor(x => x.ComparedDocumentReference).MaximumItems(2).WithMessage("BaselineMatchReportV03.ComparedDocumentReference may have at most 2 items."); 
         RuleForEach(x => x.ComparedDocumentReference).SetValidator(documentIdentification4Validator!);
         RuleFor(x => x.Report).NotNull().WithMessage("BaselineMatchReportV03.Report is required (1..1)."); 
         RuleFor(x => x.Report).SetValidator(misMatchReport3Validator!);

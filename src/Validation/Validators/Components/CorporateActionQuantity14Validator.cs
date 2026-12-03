@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies corporate action quantities.
 /// </remarks>
+[SpecificationRule("MaximumAndMinimumQuantitySoughtUsageRule", "When MaximumQuantity is present, MinimumQuantitySought must be present too. When MinimumQuantitySought is present, MaximumQuantity must be present too. When MinimumQuantitySought/Code is AnyAndAll, then MaximumQuantity/Code must not be AnyAndAll. When MaximumQuantity/Code is AnyAndAll, MinimumQuantitySought/code must not be used with the value AnyAndAll.")]
 public partial class CorporateActionQuantity14Validator : AbstractValidator<ICorporateActionQuantity14>
 {
     /// <summary>Validates with the given validators of its members.</summary>

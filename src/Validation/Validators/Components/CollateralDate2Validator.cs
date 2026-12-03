@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Dates related to the triparty collateral instruction or transactions.
 /// </remarks>
+[SpecificationRule("RequestedExecutionDatePresenceRule", "If requested execution date is not present then trade date or settlement date must be present.")]
+[SpecificationRule("TradeDatePresenceRule", "If trade date is not present than requested execution date or settlement date must be present.")]
+[SpecificationRule("SettlementDatePresenceRule", "If settlement date is not present than trade date or requested execution date must be present.")]
 public partial class CollateralDate2Validator : AbstractValidator<ICollateralDate2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

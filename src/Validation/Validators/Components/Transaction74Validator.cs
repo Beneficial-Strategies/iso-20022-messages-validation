@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to the payment transaction.
 /// </remarks>
+[SpecificationRule("TransactionCreditDebitIndicatorRule", "If CreditDebitIndicator is present, then AccountEntry/Entry/Amount or Payment/InstructedAmount or Payment/InterbankSettlementAmount must be present. If CreditDebitIndicator is not present, then any Message Elements in the list (AccountEntry/Entry/Amount, Payment/InstructedAmount, Payment/InterbankSettlementAmount) is optional.")]
 public partial class Transaction74Validator : AbstractValidator<ITransaction74>
 {
     /// <summary>Validates with the given validators of its members.</summary>

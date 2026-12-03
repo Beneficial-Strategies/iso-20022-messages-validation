@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the cancellation requests data in the report.
 /// </remarks>
+[SpecificationRule("CashAccountRule", "CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both.")]
+[UncheckedSpecificationRule("CashAccountOwnerRule", "CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both.", "the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[SpecificationRule("ProcessingStatusRule", "ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both.")]
+[UncheckedSpecificationRule("CashAccountServicerRule", "CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both.", "the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
 public partial class IntraBalanceCancellation5Validator : AbstractValidator<IIntraBalanceCancellation5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

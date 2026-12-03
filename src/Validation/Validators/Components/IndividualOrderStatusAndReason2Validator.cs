@@ -31,7 +31,7 @@ public partial class IndividualOrderStatusAndReason2Validator : AbstractValidato
         RuleFor(x => x.ConditionallyAccepted).NotNull().WithMessage("IndividualOrderStatusAndReason2.ConditionallyAccepted is required (1..1)."); 
         RuleFor(x => x.ConditionallyAccepted).SetValidator(conditionallyAcceptedStatus2Validator!);
         RuleFor(x => x.Rejected).NotEmpty().WithMessage("IndividualOrderStatusAndReason2.Rejected must have at least 1 item(s) (1..10)."); 
-        RuleFor(x => x.Rejected).Must(c => c is null || c.Count() <= 10).WithMessage("IndividualOrderStatusAndReason2.Rejected may have at most 10 items."); 
+        RuleFor(x => x.Rejected).MaximumItems(10).WithMessage("IndividualOrderStatusAndReason2.Rejected may have at most 10 items."); 
         RuleForEach(x => x.Rejected).SetValidator(rejectedStatus6Validator!);
         RuleFor(x => x.Suspended).NotNull().WithMessage("IndividualOrderStatusAndReason2.Suspended is required (1..1)."); 
         RuleFor(x => x.Suspended).SetValidator(suspendedStatus2Validator!);

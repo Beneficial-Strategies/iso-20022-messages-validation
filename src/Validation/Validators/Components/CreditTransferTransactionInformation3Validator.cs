@@ -9,6 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements providing information specific to the individual transaction(s) included in the message.
 /// </remarks>
+[SpecificationRule("IntermediaryAgent2Rule", "If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.")]
+[SpecificationRule("IntermediaryAgent3Rule", "If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present.")]
+[SpecificationRule("IntermediaryAgent1Rule", "If IntermediaryAgent1 is present, then CreditorAgent must be present.")]
+[SpecificationRule("IntermediaryAgent1AccountRule", "If IntermediaryAgent1 is not present, then IntermediaryAgent1Account is not allowed.")]
+[SpecificationRule("IntermediaryAgent2AccountRule", "If IntermediaryAgent2 is not present, then IntermediaryAgent2Account is not allowed.")]
+[SpecificationRule("IntermediaryAgent3AccountRule", "If IntermediaryAgent3 is not present, then IntermediaryAgent3Account is not allowed.")]
+[SpecificationRule("PreviousInstructingAgentAccountRule", "If PreviousInstructingAgent is not present, then PreviousInstructingAgentAccount is not allowed.")]
+[SpecificationRule("DebtorAgentAccountRule", "If DebtorAgent is not present, then DebtorAgentAccount is not allowed.")]
+[SpecificationRule("CreditorAgentAccountRule", "If CreditorAgent is not present, then CreditorAgentAccount is not allowed.")]
 public partial class CreditTransferTransactionInformation3Validator : AbstractValidator<ICreditTransferTransactionInformation3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

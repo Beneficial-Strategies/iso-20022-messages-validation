@@ -13,6 +13,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.colr;
 /// Usage:
 /// This message provides valuation results as well as the status of the  proposed collateral movements (cash and securities).
 /// </remarks>
+[SpecificationRule("SettlementStatusPresenceRule", "If settlement status is absent then allocation status or collateral status must be present.")]
+[SpecificationRule("CollateralStatusPresenceRule", "If collateral status is absent then allocation status or settlement status must be present.")]
+[SpecificationRule("AllocationStatusPresenceRule", "If allocation status is absent then settlement status or collateral status must be present.")]
 public partial class TripartyCollateralStatusAdviceV01Validator : AbstractValidator<ITripartyCollateralStatusAdviceV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

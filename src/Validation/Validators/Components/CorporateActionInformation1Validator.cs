@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// General information about the corporate action event.
 /// </remarks>
+[UncheckedSpecificationRule("CorporateActionIdentificationRule", "At least one element in the list (IssuerCorporateActionReference, OfficialCorporateActionReference, CorporateActionProcessingIdentifier) must be present. They may all be may be present.", "the text lists IssuerCorporateActionReference, OfficialCorporateActionReference and CorporateActionProcessingIdentifier, but CorporateActionInformation1 has IssuerCorporateActionIdentification and CorporateActionProcessingIdentification and no official reference: the names of the text are not the members of the type, a defect of the specification's text, and which elements it means is not guessed (to be ruled on)")]
 public partial class CorporateActionInformation1Validator : AbstractValidator<ICorporateActionInformation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

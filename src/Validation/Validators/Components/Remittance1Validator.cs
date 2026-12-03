@@ -18,7 +18,7 @@ public partial class Remittance1Validator : AbstractValidator<IRemittance1>
     )
     {
         RuleForEach(x => x.Structured).SetValidator(structuredRemittanceInformation16Validator!);
-        RuleFor(x => x.Related).Must(c => c is null || c.Count() <= 10).WithMessage("Remittance1.Related may have at most 10 items."); 
+        RuleFor(x => x.Related).MaximumItems(10).WithMessage("Remittance1.Related may have at most 10 items."); 
         RuleForEach(x => x.Related).SetValidator(remittanceLocation7Validator!);
         AddHandWrittenRules();
     }

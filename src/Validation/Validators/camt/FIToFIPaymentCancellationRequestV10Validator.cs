@@ -32,6 +32,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// Cancellation request initiators:
 /// The cancellation of a payment instruction can be initiated by either the debtor/creditor or any subsequent agent in the payment instruction processing chain.
 /// </remarks>
+[SpecificationRule("MessageOrGroupCaseRule", "Case may be present at either Case, OriginalGroupInformationAndCancellation or TransactionInformation level.")]
+[SpecificationRule("MessageOrTransactionCaseRule", "Case may be present at either Case, OriginalGroupInformationAndCancellation or TransactionInformation level.")]
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class FIToFIPaymentCancellationRequestV10Validator : AbstractValidator<IFIToFIPaymentCancellationRequestV10>
 {
     /// <summary>Validates with the given validators of its members.</summary>

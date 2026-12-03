@@ -9,13 +9,14 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reason for a conditionally accepted status.
 /// </remarks>
+[SpecificationRule("OtherCodeRule", "If Structured is OTHR, then AdditionalInformation is mandatory.")]
 public partial class ConditionallyAcceptedStatusReason1Validator : AbstractValidator<IConditionallyAcceptedStatusReason1>
 {
     /// <summary>Validates the type.</summary>
     public ConditionallyAcceptedStatusReason1Validator()
     {
         RuleFor(x => x.Structured).NotEmpty().WithMessage("ConditionallyAcceptedStatusReason1.Structured must have at least 1 item(s) (1..4)."); 
-        RuleFor(x => x.Structured).Must(c => c is null || c.Count() <= 4).WithMessage("ConditionallyAcceptedStatusReason1.Structured may have at most 4 items."); 
+        RuleFor(x => x.Structured).MaximumItems(4).WithMessage("ConditionallyAcceptedStatusReason1.Structured may have at most 4 items."); 
 
         // ── OtherCodeRule ── if Structured equals OTHR: AdditionalInformation is present
         // If Structured is OTHR, then AdditionalInformation is mandatory.

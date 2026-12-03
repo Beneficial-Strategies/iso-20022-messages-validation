@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Unique identifier of a document, message or transaction.
 /// </remarks>
+[UncheckedSpecificationRule("NoAccountOwnerTransactionIdentificationRule", "If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.", "whether a reference is available to the sender is not in the message data")]
+[SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
+[SpecificationRule("AccountOwnerTransactionIdentificationRule", "If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present.")]
 public partial class TransactionIdentifications25Validator : AbstractValidator<ITransactionIdentifications25>
 {
     /// <summary>Validates the type.</summary>

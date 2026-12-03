@@ -9,6 +9,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies rates related to a corporate action option.
 /// </remarks>
+[SpecificationRule("GrossDividendRate1Rule", "If one occurrence of TaxeRelatedRate is present then at least one occurrence of GrossDividendRate must be present. (MT564 NVR C6).")]
+[SpecificationRule("GrossDividendRate2Rule", "If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C9).")]
+[SpecificationRule("TaxRelatedRateRule", "If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 564 NVR C9).")]
+[SpecificationRule("GrossDividendRate3Rule", "Only a single occurrence of either GrossDividendRate/Amount or GrossDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8).")]
+[UncheckedSpecificationRule("NetDividendRate1Rule", "NettDividendRate is repeated, then RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of Nett DividendRate. (MT 564 NVR C9).", "Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.")]
+[UncheckedSpecificationRule("NetDividendRate2Rule", "Only a single occurrence of either NettDividendRate/Amount or NettDividendRate/NotSpecifiedRate may be present, both elements may not be present together. (MT 564 NVR C8).", "the text names NettDividendRate/Amount and NettDividendRate/NotSpecifiedRate, but CorporateActionRate44 has NetDividendRate and no NettDividendRate: a defect of the specification's text, and the element it means is not guessed (to be ruled on). The count of the occurrences is also not in the reading vocabulary.")]
 public partial class CorporateActionRate45Validator : AbstractValidator<ICorporateActionRate45>
 {
     /// <summary>Validates with the given validators of its members.</summary>

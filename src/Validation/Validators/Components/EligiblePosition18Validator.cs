@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a securities position and rights holders.
 /// </remarks>
+[SpecificationRule("HoldingBalanceTypeRule", "In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible).")]
+[SpecificationRule("AccountIdentificationOrBlockChainAddress1Rule", "Either AccountIdentification or BlockChainAddressOrWallet must be present but not both.")]
+[SpecificationRule("AccountIdentificationOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present then AccountIdentification must be absent.")]
+[SpecificationRule("AccountIdentificationOrBlockChainAddress3Rule", "If AccountIdentification is present, then BlockChainAddressOrWallet must be absent.")]
 public partial class EligiblePosition18Validator : AbstractValidator<IEligiblePosition18>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -19,9 +23,9 @@ public partial class EligiblePosition18Validator : AbstractValidator<IEligiblePo
     )
     {
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification231ChoiceValidator!);
-        RuleFor(x => x.HoldingBalance).Must(c => c is null || c.Count() <= 15).WithMessage("EligiblePosition18.HoldingBalance may have at most 15 items."); 
+        RuleFor(x => x.HoldingBalance).MaximumItems(15).WithMessage("EligiblePosition18.HoldingBalance may have at most 15 items."); 
         RuleForEach(x => x.HoldingBalance).SetValidator(holdingBalance14Validator!);
-        RuleFor(x => x.RightsHolder).Must(c => c is null || c.Count() <= 250).WithMessage("EligiblePosition18.RightsHolder may have at most 250 items."); 
+        RuleFor(x => x.RightsHolder).MaximumItems(250).WithMessage("EligiblePosition18.RightsHolder may have at most 250 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification246ChoiceValidator!);
 
         // RightsHolderMultiplicity1Guideline: a guideline of the specification, not a rule to check:

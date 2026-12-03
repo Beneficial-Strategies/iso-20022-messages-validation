@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Loan offered by a group of lenders (called a syndicate) who work together to lend an amount of money to a single borrower.
 /// </remarks>
+[SpecificationRule("AmountOrShareRule", "Amount must be present or Share must be present.")]
 public partial class SyndicatedLoan2Validator : AbstractValidator<ISyndicatedLoan2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

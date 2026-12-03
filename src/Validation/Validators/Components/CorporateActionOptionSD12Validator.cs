@@ -16,7 +16,7 @@ public partial class CorporateActionOptionSD12Validator : AbstractValidator<ICor
         IValidator<ITaxCategory1> taxCategory1Validator
     )
     {
-        RuleFor(x => x.TaxCategory).Must(c => c is null || c.Count() <= 99).WithMessage("CorporateActionOptionSD12.TaxCategory may have at most 99 items."); 
+        RuleFor(x => x.TaxCategory).MaximumItems(99).WithMessage("CorporateActionOptionSD12.TaxCategory may have at most 99 items."); 
         RuleForEach(x => x.TaxCategory).SetValidator(taxCategory1Validator!);
         AddHandWrittenRules();
     }

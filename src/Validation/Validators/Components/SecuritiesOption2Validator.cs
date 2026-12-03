@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the security option of a corporate event.
 /// </remarks>
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
 public partial class SecuritiesOption2Validator : AbstractValidator<ISecuritiesOption2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

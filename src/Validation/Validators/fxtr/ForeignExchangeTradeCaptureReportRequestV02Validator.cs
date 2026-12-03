@@ -13,6 +13,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.fxtr;
 /// The request is sent by the trading member to the trading system to inquire trade capture report.
 /// Note a capture request could be rejected.
 /// </remarks>
+[SpecificationRule("QueryPeriodAndTradeIdentification1Rule", "Either QueryTradeIdentification or QueryPeriod may be present, but not both.")]
+[SpecificationRule("QueryPeriodAndTradeIdentification2Rule", "If QueryByPeriod is \"false\" or \"0\" (No), then QueryTradeIdentification must be present. If QueryByPeriod is \"true\" or \"1\" (Yes), then QueryPeriod must be present.")]
 public partial class ForeignExchangeTradeCaptureReportRequestV02Validator : AbstractValidator<IForeignExchangeTradeCaptureReportRequestV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>

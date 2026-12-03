@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a post trade risk reduction.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of the 5 elements must be present.")]
 public partial class ComparePostTradeRiskReduction2Validator : AbstractValidator<IComparePostTradeRiskReduction2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

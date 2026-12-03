@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies other amounts pertaining to the transaction.
 /// </remarks>
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class OtherAmounts4Validator : AbstractValidator<IOtherAmounts4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

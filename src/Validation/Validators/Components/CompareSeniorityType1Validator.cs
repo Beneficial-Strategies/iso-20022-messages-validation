@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies two values to compare for a seniority type.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareSeniorityType1Validator : AbstractValidator<ICompareSeniorityType1>
 {
     /// <summary>Validates the type.</summary>

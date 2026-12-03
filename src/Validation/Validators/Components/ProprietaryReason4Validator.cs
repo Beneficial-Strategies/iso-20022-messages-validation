@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Proprietary identification of the reason related to a status.
 /// </remarks>
+[SpecificationRule("AdditionalReasonInforrmationRule", "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.")]
 public partial class ProprietaryReason4Validator : AbstractValidator<IProprietaryReason4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

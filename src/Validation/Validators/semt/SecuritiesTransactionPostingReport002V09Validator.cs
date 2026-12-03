@@ -20,6 +20,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// - provide a third party with a copy of a message for information,
 /// - re-send to a third party a copy of a message for information using the relevant elements in the Business Application Header.
 /// </remarks>
+[SpecificationRule("FinancialInstrumentDetailsReportingRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is FALSE (No), then FinancialInstrumentDetails must be present and Sub Account Details must be absent.")]
+[SpecificationRule("SubAccountDetailsFinancialInstrumentPresenceRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present and FinancialInstrumentDetails must be absent.")]
+[SpecificationRule("FinancialInstrumentDetailsOrSubAccountDetailsRule", "If StatementGeneralDetails/ActivityIndicator is FALSE (No), then FinancialInstrumentDetails and SubAccountDetails must be absent.")]
 public partial class SecuritiesTransactionPostingReport002V09Validator : AbstractValidator<ISecuritiesTransactionPostingReport002V09>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -40,7 +43,7 @@ public partial class SecuritiesTransactionPostingReport002V09Validator : Abstrac
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification156Validator!);
         RuleFor(x => x.SafekeepingAccount).NotNull().WithMessage("SecuritiesTransactionPostingReport002V09.SafekeepingAccount is required (1..1)."); 
         RuleFor(x => x.SafekeepingAccount).SetValidator(securitiesAccount40Validator!);
-        RuleFor(x => x.IntermediaryInformation).Must(c => c is null || c.Count() <= 10).WithMessage("SecuritiesTransactionPostingReport002V09.IntermediaryInformation may have at most 10 items."); 
+        RuleFor(x => x.IntermediaryInformation).MaximumItems(10).WithMessage("SecuritiesTransactionPostingReport002V09.IntermediaryInformation may have at most 10 items."); 
         RuleForEach(x => x.IntermediaryInformation).SetValidator(intermediary45Validator!);
         RuleForEach(x => x.FinancialInstrumentDetails).SetValidator(financialInstrumentDetails33Validator!);
         RuleForEach(x => x.SubAccountDetails).SetValidator(subAccountIdentification59Validator!);

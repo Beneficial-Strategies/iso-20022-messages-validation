@@ -16,6 +16,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// The message is exchanged as defined between the account servicer and the account owner. It provides information on items that have been booked to the account and also balance information. Depending on services and schedule agreed between banks and their customers, statements may be generated and exchanged accordingly, for example for intraday or prior day periods.
 /// It is possible that the receiver of the message is not the account owner, but a party entitled through arrangement with the account owner to receive the account information (also known as recipient).
 /// </remarks>
+[SpecificationRule("MessageOrStatementPaginationRule", "MessagePagination may be present or StatementPagination may be present, but not both.")]
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class BankToCustomerStatementV11Validator : AbstractValidator<IBankToCustomerStatementV11>
 {
     /// <summary>Validates with the given validators of its members.</summary>

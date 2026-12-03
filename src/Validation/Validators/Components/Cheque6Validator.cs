@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of characteristics related to a cheque instruction, such as cheque type or cheque number.
 /// </remarks>
+[SpecificationRule("ChequeMaturityDateRule", "If ChequeMaturityDate is present, then ChequeType must be present and equal to DRFT or ELDR.")]
 public partial class Cheque6Validator : AbstractValidator<ICheque6>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,7 +21,7 @@ public partial class Cheque6Validator : AbstractValidator<ICheque6>
         RuleFor(x => x.ChequeFrom).SetValidator(nameAndAddress10Validator!);
         RuleFor(x => x.DeliveryMethod).SetValidator(chequeDeliveryMethod1ChoiceValidator!);
         RuleFor(x => x.DeliverTo).SetValidator(nameAndAddress10Validator!);
-        RuleFor(x => x.MemoField).Must(c => c is null || c.Count() <= 2).WithMessage("Cheque6.MemoField may have at most 2 items."); 
+        RuleFor(x => x.MemoField).MaximumItems(2).WithMessage("Cheque6.MemoField may have at most 2 items."); 
 
         // ── ChequeMaturityDateRule ── if ChequeType is present and ChequeType is in ChequeType3Code: ChequeMaturityDate is absent
         // If ChequeMaturityDate is present, then ChequeType must be present and equal to DRFT or ELDR.

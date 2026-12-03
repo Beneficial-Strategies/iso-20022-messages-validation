@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Net cash movement to a fund as a result of investment funds transactions.
 /// </remarks>
+[SpecificationRule("AdditionalBalanceRule", "If AdditionalBalance is present, then at least one or more elements in the list (AdditionalBalance/TotalUnitsFromUnitOrders, AdditionalBalance/TotalUnitsFromCashOrders, AdditionalBalance/TotalCashFromUnitOrders, AdditionalBalance/TotalCashFromCashOrders) must be present.")]
 public partial class NetCashForecast4Validator : AbstractValidator<INetCashForecast4>
 {
     /// <summary>Validates with the given validators of its members.</summary>

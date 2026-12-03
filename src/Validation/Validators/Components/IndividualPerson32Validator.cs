@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Human entity, as distinguished from a corporate entity (which is sometimes referred to as an 'artificial person').
 /// </remarks>
+[SpecificationRule("PersonElementRule", "One of the elements (Name, BirthDate, CountryAndResidentialStatus, OtherIdentification) must be present.")]
 public partial class IndividualPerson32Validator : AbstractValidator<IIndividualPerson32>
 {
     /// <summary>Validates with the given validators of its members.</summary>

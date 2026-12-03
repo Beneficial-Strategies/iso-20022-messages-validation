@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information on the corrective interbank transaction, to which the resolution message refers.
 /// </remarks>
+[SpecificationRule("IdentificationRule", "Either InstructionIdentification, EndToEndIdentification, TransactionIdentification or UETR must be present.")]
 public partial class CorrectiveInterbankTransaction3Validator : AbstractValidator<ICorrectiveInterbankTransaction3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

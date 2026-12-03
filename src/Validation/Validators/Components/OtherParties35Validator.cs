@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Other parties' information.
 /// </remarks>
+[UncheckedSpecificationRule("InvestorCountryCodeRule", "If Investor is used with a country code, then the country code specifies the nationality of the investor, for example, for the settlement of certain securities (that is, airlines, defence manufacturers) under the EU legislation.", "Explains what a country code means (the nationality of the investor); it states no check on the data")]
+[UncheckedSpecificationRule("QualifiedForeignIntermediaryRule", "If Qualified Foreign Intermediary is used, then the instruction must be a delivery.", "'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed")]
 public partial class OtherParties35Validator : AbstractValidator<IOtherParties35>
 {
     /// <summary>Validates with the given validators of its members.</summary>

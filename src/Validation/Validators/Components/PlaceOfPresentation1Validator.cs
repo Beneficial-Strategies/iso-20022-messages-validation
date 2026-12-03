@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Location of a presentation.
 /// </remarks>
+[SpecificationRule("PlaceOfPresentation2Rule", "If PlaceOfPresentation is \"ANYB\", Country must be present.")]
 public partial class PlaceOfPresentation1Validator : AbstractValidator<IPlaceOfPresentation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

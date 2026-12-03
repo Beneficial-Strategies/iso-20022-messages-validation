@@ -14,6 +14,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.colr;
 /// The triparty collateral management service is used by two trading parties at the agreement of a business transaction (for example, a repo, a securities loan, ... ) when they want to secure the transaction with collateral. The management of this collateral (that is, agreeing on quantity and type, marking to market, ... ) is done by a third party, the triparty collateral manager.
 /// Before starting to use these services, the three parties will first sign a contract in which they stipulate the rules of the agreement.
 /// </remarks>
+[SpecificationRule("SecuritiesLendingAndTransactionAmount", "If deal transaction details is present and that collateral exposure is securities lending or borrowing then transaction amount is optional otherwise it is mandatory.")]
 public partial class TripartyCollateralTransactionInstructionV01Validator : AbstractValidator<ITripartyCollateralTransactionInstructionV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

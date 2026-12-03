@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Unique identifier of a document, message or transaction.
 /// </remarks>
+[UncheckedSpecificationRule("NoAccountOwnerTransactionIdentificationRule", "If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.", "whether a reference is available to the sender is not in the message data")]
+[SpecificationRule("AccountOwnerTransactionIdentificationRule", "If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present.")]
 public partial class TransactionIdentifications37Validator : AbstractValidator<ITransactionIdentifications37>
 {
     /// <summary>Validates the type.</summary>

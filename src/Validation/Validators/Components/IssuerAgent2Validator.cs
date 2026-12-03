@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the role of the issuer agent.
 /// </remarks>
+[UncheckedSpecificationRule("AgentRole1Rule", "PRIN can only be present in a single occurrence of Role.", "Role has at most one occurrence in the types that carry the rule (IssuerAgent1 and IssuerAgent2: Role is 0..1 and a single code), so 'PRIN in a single occurrence of Role' cannot be broken: nothing to check")]
 public partial class IssuerAgent2Validator : AbstractValidator<IIssuerAgent2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

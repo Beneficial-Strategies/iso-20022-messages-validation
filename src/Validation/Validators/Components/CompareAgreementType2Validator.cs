@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies whether the infromation on the type of the master agrement is matching or not.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class CompareAgreementType2Validator : AbstractValidator<ICompareAgreementType2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

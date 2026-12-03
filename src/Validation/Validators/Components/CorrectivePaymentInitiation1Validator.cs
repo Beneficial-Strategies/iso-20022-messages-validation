@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to provide information on the corrective payment initiation transaction, to which the resolution message refers.
 /// </remarks>
+[SpecificationRule("IdentificationRule", "Either InstructionIdentification or EndToEndIdentification or both must be present.")]
+[SpecificationRule("RequestedDateRule", "Either RequestedExecutionDate or RequestedCollectionDate must be present.")]
 public partial class CorrectivePaymentInitiation1Validator : AbstractValidator<ICorrectivePaymentInitiation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

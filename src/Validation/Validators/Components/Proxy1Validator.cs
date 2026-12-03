@@ -17,7 +17,7 @@ public partial class Proxy1Validator : AbstractValidator<IProxy1>
     )
     {
         RuleFor(x => x.ProxyType).NotEmpty().WithMessage("Proxy1.ProxyType must have at least 1 item(s) (1..2)."); 
-        RuleFor(x => x.ProxyType).Must(c => c is null || c.Count() <= 2).WithMessage("Proxy1.ProxyType may have at most 2 items."); 
+        RuleFor(x => x.ProxyType).MaximumItems(2).WithMessage("Proxy1.ProxyType may have at most 2 items."); 
         RuleFor(x => x.PreassignedProxy).SetValidator(individualPerson14Validator!);
         AddHandWrittenRules();
     }

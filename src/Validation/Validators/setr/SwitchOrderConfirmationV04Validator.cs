@@ -14,6 +14,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// The reference of the original switch order is specified in OrderReference. The message identification of the SwitchOrder message in which the switch order was conveyed may also be quoted in RelatedReference but this is not recommended.
 /// When the message is used to convey a confirmation amendment/s, the AmendmentIndicator must be present with the value ‘true’ or ‘1’. When this is the case, the message must only contain a confirmation amendment/s and not contain both a confirmation amendment/s and a ‘new’ confirmation/s.
 /// </remarks>
+[UncheckedSpecificationRule("MultipleSwitchExecutionRule", "If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails must only be present once.", "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.")]
 public partial class SwitchOrderConfirmationV04Validator : AbstractValidator<ISwitchOrderConfirmationV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

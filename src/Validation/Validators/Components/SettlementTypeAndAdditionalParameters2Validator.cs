@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides transaction type and identification information.
 /// </remarks>
+[SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
 public partial class SettlementTypeAndAdditionalParameters2Validator : AbstractValidator<ISettlementTypeAndAdditionalParameters2>
 {
     /// <summary>Validates the type.</summary>

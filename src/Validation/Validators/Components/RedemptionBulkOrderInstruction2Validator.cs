@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a redemption bulk order.
 /// </remarks>
+[SpecificationRule("RelatedPartiesDetailsRule", "Either RelatedPartiesDetails or BulkOrderDetails/IndividualOrderDetails/RelatedPartiesDetails may be present, but not both.")]
 public partial class RedemptionBulkOrderInstruction2Validator : AbstractValidator<IRedemptionBulkOrderInstruction2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,7 +21,7 @@ public partial class RedemptionBulkOrderInstruction2Validator : AbstractValidato
     {
         RuleFor(x => x.BulkOrderDetails).NotNull().WithMessage("RedemptionBulkOrderInstruction2.BulkOrderDetails is required (1..1)."); 
         RuleFor(x => x.BulkOrderDetails).SetValidator(redemptionBulkOrder3Validator!);
-        RuleFor(x => x.RelatedPartyDetails).Must(c => c is null || c.Count() <= 10).WithMessage("RedemptionBulkOrderInstruction2.RelatedPartyDetails may have at most 10 items."); 
+        RuleFor(x => x.RelatedPartyDetails).MaximumItems(10).WithMessage("RedemptionBulkOrderInstruction2.RelatedPartyDetails may have at most 10 items."); 
         RuleForEach(x => x.RelatedPartyDetails).SetValidator(intermediary8Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Variables used to quantify the different calculations for collateral position sets and currency collateral position sets reports.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one element must be present.")]
 public partial class PositionSetCollateralMetrics2Validator : AbstractValidator<IPositionSetCollateralMetrics2>
 {
     /// <summary>Validates with the given validators of its members.</summary>

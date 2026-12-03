@@ -44,9 +44,9 @@ public partial class InvestmentAccount35Validator : AbstractValidator<IInvestmen
         RuleFor(x => x.RoundingDetails).SetValidator(roundingParameters1Validator!);
         RuleFor(x => x.AccountServicer).SetValidator(partyIdentification2ChoiceValidator!);
         RuleForEach(x => x.FundsDetails).SetValidator(financialInstrument29Validator!);
-        RuleFor(x => x.CashAccount).Must(c => c is null || c.Count() <= 10).WithMessage("InvestmentAccount35.CashAccount may have at most 10 items."); 
+        RuleFor(x => x.CashAccount).MaximumItems(10).WithMessage("InvestmentAccount35.CashAccount may have at most 10 items."); 
         RuleForEach(x => x.CashAccount).SetValidator(cashAccount12Validator!);
-        RuleFor(x => x.SecuritiesAccount).Must(c => c is null || c.Count() <= 10).WithMessage("InvestmentAccount35.SecuritiesAccount may have at most 10 items."); 
+        RuleFor(x => x.SecuritiesAccount).MaximumItems(10).WithMessage("InvestmentAccount35.SecuritiesAccount may have at most 10 items."); 
         RuleForEach(x => x.SecuritiesAccount).SetValidator(securitiesAccount4Validator!);
         RuleFor(x => x.BlockedStatus).SetValidator(blocked1Validator!);
         RuleFor(x => x.AccountUsageType).SetValidator(accountUsageType1ChoiceValidator!);

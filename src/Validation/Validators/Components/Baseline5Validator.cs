@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the commercial details of the underlying transaction.
 /// </remarks>
+[SpecificationRule("TransShipmentRule", "If TransportDataSetRequired is present, then Goods/TransShipment is mandatory. If TransportDataSetRequired is absent, then Goods/TransShipment is optional.")]
 public partial class Baseline5Validator : AbstractValidator<IBaseline5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics of the statement.
 /// </remarks>
+[UncheckedSpecificationRule("StatementTypeRule", "If StatementType is used, then the statement requested must be a SecuritiesBalanceAccountingReport, a SecuritiesBalanceCustodyReport or a SecuritiesTransactionPostingReport.", "depends on which statement is requested (a SecuritiesBalanceAccountingReport, a SecuritiesBalanceCustodyReport or a SecuritiesTransactionPostingReport), which is the kind of message and not an element of this type")]
+[UncheckedSpecificationRule("StatementBasisRule", "If StatementBasis is used, then the statement requested must be a SecuritiesBalanceAccountingReport or a SecuritiesBalanceCustodyReport.", "depends on which statement is requested (a SecuritiesBalanceAccountingReport or a SecuritiesBalanceCustodyReport), which is the kind of message and not an element of this type")]
 public partial class Statement42Validator : AbstractValidator<IStatement42>
 {
     /// <summary>Validates with the given validators of its members.</summary>

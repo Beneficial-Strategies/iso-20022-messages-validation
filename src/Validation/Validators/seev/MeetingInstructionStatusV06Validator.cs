@@ -18,6 +18,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// Fourth, it is used to confirm that the related vote instruction has been confirmed as cast by the issuer or its agent.
 /// This message definition is intended for use with the Business Application Header.
 /// </remarks>
+[SpecificationRule("Status1Rule", "If InstructionType/InstructionIdentification is present, then InstructionTypeStatus/InstructionStatus must be present.")]
+[SpecificationRule("Status2Rule", "If InstructionType/InstructionCancellationIdentification is present, then InstructionTypeStatus/CancellationStatus must be present.")]
 public partial class MeetingInstructionStatusV06Validator : AbstractValidator<IMeetingInstructionStatusV06>
 {
     /// <summary>Validates with the given validators of its members.</summary>

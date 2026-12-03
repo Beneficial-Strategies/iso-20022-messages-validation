@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines the criteria which are used to search for a standing order and to report on standing orders. A name may be given to the new query.
 /// </remarks>
+[SpecificationRule("ReturnCriteriaAndOrSearchCriteriaRule", "If ReturnCriteria is not present, then at least one occurrence of SearchCriteria must be present. If ReturnCriteria is present, then any occurrence of SearchCriteria is optional.")]
 public partial class StandingOrderCriteria5Validator : AbstractValidator<IStandingOrderCriteria5>
 {
     /// <summary>Validates with the given validators of its members.</summary>

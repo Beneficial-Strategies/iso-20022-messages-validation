@@ -9,6 +9,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the corporate action option.
 /// </remarks>
+[SpecificationRule("AdditionalTextRule", "If OptionType/Code is OTHR, then AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5).")]
+[UncheckedSpecificationRule("OptionTypeRule", "If for an exercise of warrants or an exercise of rights, the proceeds are known, the more precise OptionType/Code values like CASH, SECU, CASE or NOAC must be used. If the proceeds are at issuer choice, ie, the proceeds are not known upfront, then OptionType/Code EXER must be used.", "depends on whether the proceeds of the exercise are known or at the issuer's choice, which is not in the message data")]
+[UncheckedSpecificationRule("RevocabilityPeriodRule", "If WithdrawalIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.", "the text names WithdrawalIndicator, which is not an element of the type (it has WithdrawalAllowedIndicator): a defect of the specification's text; which element is meant is not said, so no meaning is guessed")]
+[SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
+[SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class CorporateActionOption3Validator : AbstractValidator<ICorporateActionOption3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

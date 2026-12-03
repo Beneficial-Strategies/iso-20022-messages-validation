@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the beneficial owner of the securities.
 /// </remarks>
+[UncheckedSpecificationRule("DeclarationDetailsRule", "Unless bilaterally agreed, DeclarionDetails must not contain information that can be provided in a structured field.", "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)")]
 public partial class PartyIdentification142Validator : AbstractValidator<IPartyIdentification142>
 {
     /// <summary>Validates with the given validators of its members.</summary>

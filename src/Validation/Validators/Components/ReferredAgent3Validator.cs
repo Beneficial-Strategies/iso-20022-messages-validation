@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the placement agent identification for a hedge fund if the investor was referred by one.
 /// </remarks>
+[SpecificationRule("ReferredPlacementAgentRule", "ReferredPlacementAgent may only be present if Referred is REFR (Referred).")]
 public partial class ReferredAgent3Validator : AbstractValidator<IReferredAgent3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

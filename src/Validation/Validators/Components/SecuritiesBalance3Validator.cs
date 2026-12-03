@@ -9,6 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Quantity of securities assigned as collateral position.
 /// </remarks>
+[SpecificationRule("CollateralFlagYesSettlementDateRule", "If collateral indicator is set to Y the settlement date in the valuations details must be present.")]
+[SpecificationRule("CollateralFlagNoSettlementDateRule", "If collateral flag is set to N, the settlement date in the valuation details cannot be present.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "If SafekeepingAccount is present, BlockChainAddressOrWallet must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present, SafekeepingAccount must be absent.")]
 public partial class SecuritiesBalance3Validator : AbstractValidator<ISecuritiesBalance3>
 {
     /// <summary>Validates with the given validators of its members.</summary>

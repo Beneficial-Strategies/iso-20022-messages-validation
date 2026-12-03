@@ -13,6 +13,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.secl;
 /// Usage
 /// The CCP reports both sides of the trade from the clearing member perspective. The CCP sends a message to the global clearing member of the seller and a message to the global clearing member of the buyer. Note: An individual clearing member only clear its own trades.
 /// </remarks>
+[SpecificationRule("DepositoryOrPlaceOfListingPresenceRule", "Depository or PlaceOfListing must be present.")]
 public partial class TradeLegNotificationV04Validator : AbstractValidator<ITradeLegNotificationV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>

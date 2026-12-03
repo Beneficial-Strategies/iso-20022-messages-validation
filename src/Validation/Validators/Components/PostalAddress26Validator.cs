@@ -16,7 +16,7 @@ public partial class PostalAddress26Validator : AbstractValidator<IPostalAddress
         IValidator<CountryCode> countryCodeValidator
     )
     {
-        RuleFor(x => x.AddressLine).Must(c => c is null || c.Count() <= 5).WithMessage("PostalAddress26.AddressLine may have at most 5 items."); 
+        RuleFor(x => x.AddressLine).MaximumItems(5).WithMessage("PostalAddress26.AddressLine may have at most 5 items."); 
         RuleFor(x => x.Country).NotDefaultValue().WithMessage("PostalAddress26.Country is required (1..1)."); 
         RuleFor(x => x.Country).SetValidator(countryCodeValidator!);
         AddHandWrittenRules();

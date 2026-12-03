@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Part of an investor's subscription amount that is held by the fund in order to pay incentive / performance fees at the end of the fiscal year.
 /// </remarks>
+[SpecificationRule("RedemptionEqualisationMethodologyTypes1Rule", "Contingent Liquidation and Depreciation Deposit are mutually exclusive.")]
+[SpecificationRule("RedemptionEqualisationMethodologyTypes2Rule", "Contingent Liquidation and Depreciation Deposit are mutually exclusive.")]
 public partial class Equalisation3Validator : AbstractValidator<IEqualisation3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -17,7 +19,7 @@ public partial class Equalisation3Validator : AbstractValidator<IEqualisation3>
     )
     {
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("Equalisation3.Amount.Currency is required.")); 
-        RuleFor(x => x.EqualisationMethodologyType).Must(c => c is null || c.Count() <= 2).WithMessage("Equalisation3.EqualisationMethodologyType may have at most 2 items."); 
+        RuleFor(x => x.EqualisationMethodologyType).MaximumItems(2).WithMessage("Equalisation3.EqualisationMethodologyType may have at most 2 items."); 
         RuleForEach(x => x.EqualisationMethodologyType).SetValidator(equalisationMethodologyType2Validator!);
         When(x => x.HighWatermark is not null, () => RuleFor(x => (string)x.HighWatermark!.Currency).NotEmpty().WithMessage("Equalisation3.HighWatermark.Currency is required.")); 
         When(x => x.GrossAssetValue is not null, () => RuleFor(x => (string)x.GrossAssetValue!.Currency).NotEmpty().WithMessage("Equalisation3.GrossAssetValue.Currency is required.")); 

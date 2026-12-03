@@ -23,6 +23,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.tsin;
 /// - In a direct scenario, the message is sent directly to the First Agent. The First Agent is the account servicer of the Financing Requestor;
 /// - In a relay scenario, the message is sent to an Intermediary Agent. The Intermediary Agent acts as an access point that will forward the InvoiceFinancingRequest message to the First Agent.
 /// </remarks>
+[UncheckedSpecificationRule("Mandatory1Rule", "If financing requester is not the same physical person of the supplier, then InvoiceRequestInformation/Supplier must be present.", "Depends on meaning: whether the financing requester is 'the same physical person' as the supplier is a judgment about identity, not a comparison of elements. The type names the requester FinancingRequestor, which the text spells differently: no reading is guessed.")]
+[UncheckedSpecificationRule("Mandatory2Rule", "If RequestGroupInformation/FinancingRequester/IBAN is not present, then InvoiceRequestInformation/Supplier/IBAN must be present. .", "The text names RequestGroupInformation/FinancingRequester/IBAN, but the type has FinancingRequestor (a misspelling in the specification): a defect whose meaning is not guessed, so the rule is not checked.")]
+[UncheckedSpecificationRule("Homogeneity1Rule", "The bulk invoice financing request must be homogeneous for account IBAN identifier.", "The text names no element ('homogeneous for account IBAN identifier' does not say which IBAN of the request, or how items are compared): no reading is guessed, so the rule is not checked.")]
 public partial class InvoiceFinancingRequestV01Validator : AbstractValidator<IInvoiceFinancingRequestV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

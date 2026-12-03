@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines the identification details to uniquely identify a limit within the system.
 /// </remarks>
+[SpecificationRule("BilateralLimitCounterparty1Rule", "If Type is MULT, then BilateralLimitCounterpartyIdentification is not allowed.")]
+[SpecificationRule("BilateralLimitCounterparty2Rule", "If Type is BILI or NELI or INBI, then BilateralLimitCounterpartyIdentification must be present.")]
 public partial class LimitIdentification8Validator : AbstractValidator<ILimitIdentification8>
 {
     /// <summary>Validates with the given validators of its members.</summary>

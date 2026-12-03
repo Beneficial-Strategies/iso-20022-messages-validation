@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Independent undertaking, such as a demand guarantee or standby letter of credit, that provides financial assurance, to be honoured on the presentation of documents that comply with its terms and conditions.
 /// </remarks>
+[SpecificationRule("SecondAdvisingPartyRule", "If SecondAdvisingParty is present, then AdvisingParty must be present.")]
+[SpecificationRule("CounterUndertakingYesRule", "If CounterUndertakingIndicator is \"true\" or \"1\" (Yes), then CounterUndertakingDetails must be present.")]
+[SpecificationRule("CounterUndertakingNoRule", "If CounterUndertakingIndicator is \"false\" or \"0\" (No), then CounterUndertakingDetails must not be present.")]
 public partial class Undertaking1Validator : AbstractValidator<IUndertaking1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -63,7 +66,7 @@ public partial class Undertaking1Validator : AbstractValidator<IUndertaking1>
         RuleFor(x => x.ObligorChargeAccount).SetValidator(cashAccount28Validator!);
         RuleFor(x => x.ObligorSettlementAccount).SetValidator(cashAccount28Validator!);
         RuleForEach(x => x.EnclosedFile).SetValidator(document9Validator!);
-        RuleFor(x => x.AdditionalApplicationInformation).Must(c => c is null || c.Count() <= 5).WithMessage("Undertaking1.AdditionalApplicationInformation may have at most 5 items."); 
+        RuleFor(x => x.AdditionalApplicationInformation).MaximumItems(5).WithMessage("Undertaking1.AdditionalApplicationInformation may have at most 5 items."); 
 
         // ── SecondAdvisingPartyRule ── if SecondAdvisingParty is present: AdvisingParty is present
         // If SecondAdvisingParty is present, then AdvisingParty must be present.

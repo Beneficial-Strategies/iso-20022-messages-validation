@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters applied to the settlement of a security transfer.
 /// </remarks>
+[SpecificationRule("ReceiversCustodianRule", "If ReceiversIntermediary1Details is present, then ReceiversCustodianDetails must be present. If ReceiversIntermediary1Details is not present, then ReceiversCustodianDetails is optional.")]
+[SpecificationRule("ReceiversIntermediary1DetailsRule", "If ReceiversIntermediary2Details is present, then ReceiversIntermediary1Details must be present. If ReceiversIntermediary2Details is not present, then ReceiversIntermediary1Details is optional.")]
 public partial class ReceivingPartiesAndAccount24Validator : AbstractValidator<IReceivingPartiesAndAccount24>
 {
     /// <summary>Validates with the given validators of its members.</summary>

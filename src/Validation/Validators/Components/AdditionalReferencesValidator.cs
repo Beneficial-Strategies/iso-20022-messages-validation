@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Business reference(s) to one or more relevant messages previously sent by other parties, or by the same party issuing this message.
 /// </remarks>
+[SpecificationRule("IssuerAndOrMessageNameRule", "If MessageName is not present, then ReferenceIssuer is mandatory. If MessageName is present, then ReferenceIssuer is optional.")]
 public partial class AdditionalReferencesValidator : AbstractValidator<IAdditionalReferences>
 {
     /// <summary>Validates with the given validators of its members.</summary>

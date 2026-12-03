@@ -13,6 +13,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.reda;
 /// Usage
 /// The PriceReportCorrection message is used to correct information in a PriceReport message that was previously sent by the fund accountant. If an entire PriceReport message must be corrected, eg, due to an incorrect trade date, it is recommended that a PriceReportCancellation message is used to cancel the entire PriceReport message and a new PriceReport message is sent.
 /// </remarks>
+[UncheckedSpecificationRule("PriceCorrectionRepeatRule", "All information that was sent in a Price Report message should be repeated in the Price Report Correction message. Only price information that has been corrected should be quoted in CorrectedPriceDetails.", "'should' about what the correction repeats from the earlier Price Report message, which is another message and not in this one")]
 public partial class PriceReportCorrectionV02Validator : AbstractValidator<IPriceReportCorrectionV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>

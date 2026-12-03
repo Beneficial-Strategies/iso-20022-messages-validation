@@ -14,7 +14,7 @@ public partial class Portfolio1Validator : AbstractValidator<IPortfolio1>
     /// <summary>Validates the type.</summary>
     public Portfolio1Validator()
     {
-        RuleFor(x => x.PortfolioInformation).Must(c => c is null || c.Count() <= 5).WithMessage("Portfolio1.PortfolioInformation may have at most 5 items."); 
+        RuleFor(x => x.PortfolioInformation).MaximumItems(5).WithMessage("Portfolio1.PortfolioInformation may have at most 5 items."); 
         AddHandWrittenRules();
     }
 

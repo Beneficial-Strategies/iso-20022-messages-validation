@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Price with notation.
 /// </remarks>
+[SpecificationRule("OneElementPresentRule", "At least one of the 2 elements must be present.")]
 public partial class SecuritiesTransactionPrice5Validator : AbstractValidator<ISecuritiesTransactionPrice5>
 {
     /// <summary>Validates the type.</summary>

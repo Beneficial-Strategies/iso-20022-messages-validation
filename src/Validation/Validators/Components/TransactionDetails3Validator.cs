@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the transaction.
 /// </remarks>
+[SpecificationRule("ClientRule", "If Capacity is Agent (AGEN), then Client must be present.")]
 public partial class TransactionDetails3Validator : AbstractValidator<ITransactionDetails3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -29,7 +30,7 @@ public partial class TransactionDetails3Validator : AbstractValidator<ITransacti
         RuleFor(x => x.TradeDateTime).NotDefaultValue().WithMessage("TransactionDetails3.TradeDateTime is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentDetails).NotNull().WithMessage("TransactionDetails3.FinancialInstrumentDetails is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentDetails).SetValidator(financialInstrument15Validator!);
-        RuleFor(x => x.TransactionReportMarker).Must(c => c is null || c.Count() <= 10).WithMessage("TransactionDetails3.TransactionReportMarker may have at most 10 items."); 
+        RuleFor(x => x.TransactionReportMarker).MaximumItems(10).WithMessage("TransactionDetails3.TransactionReportMarker may have at most 10 items."); 
         RuleForEach(x => x.TransactionReportMarker).SetValidator(partyIdentification24ChoiceValidator!);
         RuleFor(x => x.Counterparty).NotNull().WithMessage("TransactionDetails3.Counterparty is required (1..1)."); 
         RuleFor(x => x.Counterparty).SetValidator(partyIdentification11ChoiceValidator!);

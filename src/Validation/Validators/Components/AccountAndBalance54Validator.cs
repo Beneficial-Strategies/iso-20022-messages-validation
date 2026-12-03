@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides account and balance information.
 /// </remarks>
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present then SafekeepingAccount must be absent.")]
+[SpecificationRule("SafekeepingAccountOrBlockChainAddress3Rule", "If SafekeepingAccount is present, then BlockChainAddressOrWallet must be absent.")]
 public partial class AccountAndBalance54Validator : AbstractValidator<IAccountAndBalance54>
 {
     /// <summary>Validates with the given validators of its members.</summary>

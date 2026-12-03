@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements defining the balance details.
 /// </remarks>
+[SpecificationRule("AvailabilityAndTypeRule", "If Type is equal to ForwardAvailable, Availability is not allowed.")]
 public partial class CashBalance1Validator : AbstractValidator<ICashBalance1>
 {
     /// <summary>Validates with the given validators of its members.</summary>

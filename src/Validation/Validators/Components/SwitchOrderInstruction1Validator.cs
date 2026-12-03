@@ -21,7 +21,7 @@ public partial class SwitchOrderInstruction1Validator : AbstractValidator<ISwitc
     {
         RuleFor(x => x.SwitchOrderDetails).NotNull().WithMessage("SwitchOrderInstruction1.SwitchOrderDetails is required (1..1)."); 
         RuleFor(x => x.SwitchOrderDetails).SetValidator(switchOrder2Validator!);
-        RuleFor(x => x.IntermediaryDetails).Must(c => c is null || c.Count() <= 10).WithMessage("SwitchOrderInstruction1.IntermediaryDetails may have at most 10 items."); 
+        RuleFor(x => x.IntermediaryDetails).MaximumItems(10).WithMessage("SwitchOrderInstruction1.IntermediaryDetails may have at most 10 items."); 
         RuleForEach(x => x.IntermediaryDetails).SetValidator(intermediary4Validator!);
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation1Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);

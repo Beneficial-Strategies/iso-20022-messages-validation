@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.reda;
 ///
 /// The RequestToPayCreditorEnrolmentStatusReport message is sent from the RTP (Request To Pay) directory provider to the creditor RTP provider and optionally from the creditor RTP provider to the creditor or any of the forwarding agent to provide the status of the initial creation, amendment or cancellation request.
 /// </remarks>
+[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
 public partial class RequestToPayCreditorEnrolmentStatusReportV01Validator : AbstractValidator<IRequestToPayCreditorEnrolmentStatusReportV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>

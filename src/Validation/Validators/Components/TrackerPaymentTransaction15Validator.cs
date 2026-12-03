@@ -93,10 +93,10 @@ public partial class TrackerPaymentTransaction15Validator : AbstractValidator<IT
         RuleForEach(x => x.InstructionForCreditorAgent).SetValidator(instructionForCreditorAgent3Validator!);
         RuleForEach(x => x.InstructionForNextAgent).SetValidator(instructionForNextAgent1Validator!);
         RuleFor(x => x.Purpose).SetValidator(purpose2ChoiceValidator!);
-        RuleFor(x => x.RegulatoryReporting).Must(c => c is null || c.Count() <= 10).WithMessage("TrackerPaymentTransaction15.RegulatoryReporting may have at most 10 items."); 
+        RuleFor(x => x.RegulatoryReporting).MaximumItems(10).WithMessage("TrackerPaymentTransaction15.RegulatoryReporting may have at most 10 items."); 
         RuleForEach(x => x.RegulatoryReporting).SetValidator(regulatoryReporting10Validator!);
         RuleFor(x => x.Tax).SetValidator(taxInformation8Validator!);
-        RuleFor(x => x.RelatedRemittanceInformation).Must(c => c is null || c.Count() <= 10).WithMessage("TrackerPaymentTransaction15.RelatedRemittanceInformation may have at most 10 items."); 
+        RuleFor(x => x.RelatedRemittanceInformation).MaximumItems(10).WithMessage("TrackerPaymentTransaction15.RelatedRemittanceInformation may have at most 10 items."); 
         RuleForEach(x => x.RelatedRemittanceInformation).SetValidator(remittanceLocation7Validator!);
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation16Validator!);
         RuleForEach(x => x.RejectReturnReason).SetValidator(paymentRejectReturnReason1Validator!);

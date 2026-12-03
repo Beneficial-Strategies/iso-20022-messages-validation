@@ -16,6 +16,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// The PaymentStatusReport message can be used in domestic and cross-border scenarios.
 /// The PaymentStatusReport message exchanged between agents and non-financial institution customers is identified in the schema as follows: urn:iso:std:iso:20022:tech:xsd:pain.002.001.02.
 /// </remarks>
+[SpecificationRule("GroupAndTransactionStatus1Rule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC, ACCP, ACSP or ACSC, ACCR or ACWC, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT.")]
+[SpecificationRule("GroupAndTransactionStatus2Rule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG, then TransactionInformationAndStatus/TransactionStatus must be different from RJCT.")]
+[SpecificationRule("GroupAndTransactionStatus3Rule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT, then TransactionInformationAndStatus/TransactionStatus must be different from ACTC, ACCP, ACSP, ACSC, ACCR, ACWC or PDNG.")]
+[SpecificationRule("GroupAndTransactionStatus4Rule", "If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD, then TransactionInformationAndStatus/TransactionStatus is not allowed.")]
+[SpecificationRule("InstructedAgentRule", "GroupHeader/InstructedAgent is not allowed.")]
+[SpecificationRule("InstructingAgentRule", "GroupHeader/InstructingAgent is not allowed.")]
 public partial class PaymentStatusReportV02Validator : AbstractValidator<BeneficialStrategies.Iso20022.pain.IPaymentStatusReportV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>

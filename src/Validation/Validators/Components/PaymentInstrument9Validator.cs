@@ -21,7 +21,7 @@ public partial class PaymentInstrument9Validator : AbstractValidator<IPaymentIns
         RuleFor(x => x.SettlementCurrency).NotDefaultValue().WithMessage("PaymentInstrument9.SettlementCurrency is required (1..1)."); 
         RuleFor(x => x.SettlementCurrency).SetValidator(activeCurrencyCodeValidator!);
         RuleFor(x => x.CashAccountDetails).NotEmpty().WithMessage("PaymentInstrument9.CashAccountDetails must have at least 1 item(s) (1..3)."); 
-        RuleFor(x => x.CashAccountDetails).Must(c => c is null || c.Count() <= 3).WithMessage("PaymentInstrument9.CashAccountDetails may have at most 3 items."); 
+        RuleFor(x => x.CashAccountDetails).MaximumItems(3).WithMessage("PaymentInstrument9.CashAccountDetails may have at most 3 items."); 
         RuleForEach(x => x.CashAccountDetails).SetValidator(cashAccount4Validator!);
         RuleFor(x => x.ChequeDetails).NotNull().WithMessage("PaymentInstrument9.ChequeDetails is required (1..1)."); 
         RuleFor(x => x.ChequeDetails).SetValidator(cheque4Validator!);

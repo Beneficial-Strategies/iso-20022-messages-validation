@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements qualifying the interest rate.
 /// </remarks>
+[SpecificationRule("SignRule", "When Sign is present, rate must not be zero.")]
 public partial class Rate2Validator : AbstractValidator<IRate2>
 {
     /// <summary>Validates the type.</summary>

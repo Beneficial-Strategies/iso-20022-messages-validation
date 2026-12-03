@@ -16,7 +16,7 @@ public partial class AmountOrPercentageRangeValidator : AbstractValidator<IAmoun
         IValidator<ITerm1> term1Validator
     )
     {
-        RuleFor(x => x.Term).Must(c => c is null || c.Count() <= 10).WithMessage("AmountOrPercentageRange.Term may have at most 10 items."); 
+        RuleFor(x => x.Term).MaximumItems(10).WithMessage("AmountOrPercentageRange.Term may have at most 10 items."); 
         RuleForEach(x => x.Term).SetValidator(term1Validator!);
         AddHandWrittenRules();
     }

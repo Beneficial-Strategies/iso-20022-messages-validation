@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Subscription leg, or switch-in, of a switch order.
 /// </remarks>
+[SpecificationRule("PhysicalDeliveryDetails1Rule", "If PhysicalDeliveryIndicator is \"false\" or \"0\" (No), then PhysicalDeliveryDetails is not allowed.")]
+[SpecificationRule("PhysicalDeliveryDetails2Rule", "If PhysicalDeliveryIndicator is \"true\" or \"1\" (Yes), then PhysicalDeliveryDetails must be present.")]
 public partial class SwitchSubscriptionLegOrder7Validator : AbstractValidator<ISwitchSubscriptionLegOrder7>
 {
     /// <summary>Validates with the given validators of its members.</summary>
