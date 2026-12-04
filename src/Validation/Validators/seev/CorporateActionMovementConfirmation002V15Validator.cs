@@ -77,6 +77,8 @@ public partial class CorporateActionMovementConfirmation002V15Validator : Abstra
         // (the rule is read from the prose (translations/ScripOrDividendReinvestment1Rule.fb83d93e.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().ScripOrDividendReinvestment1Rule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("ScripOrDividendReinvestment1Rule", "CorporateActionMovementConfirmation002V15: If CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/CashAmountCarriedForward or CorporateActionConfirmationDetails/CashMovementDetails/AmountDetails/CashAmountBroughtForward is present, then CorporateActionGeneralInformation/EventType/Code value must be either DVSC (ScripDividend) or DRIP (DividendReinvestment). (ScripOrDividendReinvestment1Rule).", property, expected);
             if (((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i3 => i3?.AmountDetails?.CashAmountCarriedForward is not null)) || ((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i4 => i4?.AmountDetails?.CashAmountBroughtForward is not null)))
@@ -95,6 +97,8 @@ public partial class CorporateActionMovementConfirmation002V15Validator : Abstra
         // (the rule is read from the prose (translations/ScripOrDividendReinvestment3Rule.be7794ef.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().ScripOrDividendReinvestment3Rule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("ScripOrDividendReinvestment3Rule", "CorporateActionMovementConfirmation002V15: If CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainDate or CorporateActionConfirmationDetails/CashMovementDetails/TaxVoucherDetails/BargainSettlementDate is present, then CorporateActionGeneralInformation/EventType/Code value must be DRIP (DividendReinvestment). (ScripOrDividendReinvestment3Rule).", property, expected);
             if (((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i3 => i3?.TaxVoucherDetails?.BargainDate is not null)) || ((x?.CorporateActionConfirmationDetails?.CashMovementDetails ?? []).Any(i4 => i4?.TaxVoucherDetails?.BargainSettlementDate is not null)))

@@ -19,6 +19,8 @@ public partial class TradeConfirmation4Validator : AbstractValidator<ITradeConfi
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "TradeConfirmation4: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Type is not null) || (x?.TimeStamp is not null)))

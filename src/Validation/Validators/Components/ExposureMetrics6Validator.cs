@@ -23,6 +23,8 @@ public partial class ExposureMetrics6Validator : AbstractValidator<IExposureMetr
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "ExposureMetrics6: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!(x?.PostedMarginOrCollateral is not null))

@@ -27,9 +27,26 @@ internal static class AgreementChecks
                 continue;
             }
             var typeName = member.DeclaringType is { } declaring ? declaring.Name.TrimStart('I') : type.Name;  // the interface of the model that declares the element, not the class of the object
-            if (!settings.IsAgreed(new AgreementCandidate(rule, typeName, member.Name, value)))
-                yield return new CoexistenceChecks.TextFieldFinding(member.Name, "is used and no agreement for its use is known");
+            foreach (var error in settings.CheckAgreement(new AgreementCandidate(rule, typeName, member.Name, value)) ?? Array.Empty<string>())
+                yield return new CoexistenceChecks.TextFieldFinding(member.Name, error);
         }
+    }
+
+    /// <summary>
+    /// For a rule that says the use of the component itself must be agreed (the component is the element): where bilateral agreements are not enabled, its use is a failure; where they are, the caller is
+    /// given the component (<see cref="AgreementCandidate.Element"/> is the name of its type) and returns what is wrong with it.
+    /// </summary>
+    internal static IEnumerable<CoexistenceChecks.TextFieldFinding> ComponentIsAgreed(object? component, IAgreementChangesRuleBehavior settings, string rule)
+    {
+        if (component is null) yield break;
+        var typeName = component.GetType().GetInterfaces().FirstOrDefault(i => i.Name.StartsWith("I", StringComparison.Ordinal) && i.Namespace?.StartsWith("BeneficialStrategies.Iso20022", StringComparison.Ordinal) == true)?.Name.Substring(1) ?? component.GetType().Name;
+        if (!settings.BilateralAgreementsEnabled)
+        {
+            yield return new CoexistenceChecks.TextFieldFinding(string.Empty, "Data not allowed when bilateral agreements not enabled");
+            yield break;
+        }
+        foreach (var error in settings.CheckAgreement(new AgreementCandidate(rule, typeName, typeName, component)) ?? Array.Empty<string>())
+            yield return new CoexistenceChecks.TextFieldFinding(string.Empty, error);
     }
 
     private static bool IsUsed(object? value) =>

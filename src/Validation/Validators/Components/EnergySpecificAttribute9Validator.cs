@@ -26,6 +26,8 @@ public partial class EnergySpecificAttribute9Validator : AbstractValidator<IEner
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "EnergySpecificAttribute9: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((((x?.DeliveryPointOrZone ?? []).All(i1 => i1 is not null)) && ((x?.DeliveryPointOrZone?.Any() ?? false))) || (x?.InterConnectionPoint is not null) || (x?.LoadType is not null) || (((x?.DeliveryAttribute ?? []).All(i2 => i2 is not null)) && ((x?.DeliveryAttribute?.Any() ?? false)))))

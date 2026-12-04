@@ -29,6 +29,8 @@ public partial class OrderInstructionData2Validator : AbstractValidator<IOrderIn
         // (the rule is read from the prose (translations/OneElementPresenceRule.c3b8724c.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresenceRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresenceRule", "OrderInstructionData2: BuySellInidicator must be present or OrderValidityStatus must be present or OrderStatus must be present or InitialQuantity must be present or RemainingQuantity must be present or DisplayedQuantity must be present or MinimumAcceptableQuantity must be present or MinimumExecutable must be present or PassiveOnlyIndicator must be present or SelfExecutionPrevention must be present or RoutingStrategy must be present. (OneElementPresenceRule).", property, expected);
             if (!((x?.BuySellIndicator is not null) || (x?.OrderValidityStatus is not null) || ((x?.OrderStatus?.Any() ?? false)) || (x?.InitialQuantity is not null) || (x?.RemainingQuantity is not null) || (x?.DisplayedQuantity is not null) || (x?.MinimumAcceptableQuantity is not null) || (x?.MinimumExecutable is not null) || (x?.PassiveOnlyIndicator is not null) || (x?.SelfExecutionPrevention is not null) || (x?.RoutingStrategy is not null)))

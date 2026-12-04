@@ -38,6 +38,8 @@ public partial class AccountParties8Validator : AbstractValidator<IAccountPartie
         // (the rule is read from the prose (translations/RegistrationAddressIndicator2Rule.36ebf7a1.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().RegistrationAddressIndicator2Rule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("RegistrationAddressIndicator2Rule", "AccountParties8: If SecondaryOwner is present, then all occurrences of SecondaryOwner/Party/Organisation/ ModifiedPostalAddress/PostalAddress/RegistrationAddressIndicator or of SecondaryOwner/Party/IndividualPerson/ ModifiedPostalAddress/PostalAddress/RegistrationAddressIndicator must be \"false\" or \"0\" (No). (RegistrationAddressIndicator2Rule).", property, expected);
             if ((x?.SecondaryOwner?.Any() ?? false))

@@ -28,6 +28,8 @@ public partial class OtherPayment5Validator : AbstractValidator<IOtherPayment5>
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "OtherPayment5: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.PaymentAmount is not null) || (x?.PaymentType is not null) || (x?.PaymentDate is not null) || (x?.PaymentPayer is not null) || (x?.PaymentReceiver is not null)))

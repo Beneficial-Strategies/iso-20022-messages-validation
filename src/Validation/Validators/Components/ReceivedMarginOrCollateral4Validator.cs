@@ -23,6 +23,8 @@ public partial class ReceivedMarginOrCollateral4Validator : AbstractValidator<IR
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "ReceivedMarginOrCollateral4: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.InitialMarginReceived is not null) || (x?.VariationMarginReceived is not null) || (x?.ExcessCollateralReceived is not null)))

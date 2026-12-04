@@ -25,6 +25,8 @@ public partial class Package4Validator : AbstractValidator<IPackage4>
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "Package4: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.ComplexTradeIdentification is not null) || (x?.FXSwapLinkIdentification is not null) || (x?.Price is not null) || (x?.Spread is not null)))

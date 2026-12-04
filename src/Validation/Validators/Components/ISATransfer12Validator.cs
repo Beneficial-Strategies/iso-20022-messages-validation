@@ -50,6 +50,8 @@ public partial class ISATransfer12Validator : AbstractValidator<IISATransfer12>
         // (the rule is read from the prose (translations/ISARule.43d1d80f.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().ISARule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("ISARule", "ISATransfer12: If ProductTransfer/Portfolio/ISA or ProductTransfer/Portfolio/Portfolio is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If ProductTransfer/Portfolio/ISA or ProductTransfer/Portfolio/Portfolio is present then the message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed. (ISARule).", property, expected);
             if ((((x?.ProductTransferAndReference?.ProductTransfer ?? []).All(i1 => (i1?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null)) && ((x?.ProductTransferAndReference?.ProductTransfer ?? []).Any(i2 => (i2?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null))) || (((x?.ProductTransferAndReference?.ProductTransfer ?? []).All(i3 => (i3?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IPortfolio) is not null)) && ((x?.ProductTransferAndReference?.ProductTransfer ?? []).Any(i4 => (i4?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IPortfolio) is not null))))
@@ -112,6 +114,8 @@ public partial class ISATransfer12Validator : AbstractValidator<IISATransfer12>
         // (the rule is read from the prose (translations/NomineeAccountServicerRule.be277fa4.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().NomineeAccountServicerRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("NomineeAccountServicerRule", "ISATransfer12: NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer. (NomineeAccountServicerRule).", property, expected);
             if (x?.NomineeAccount?.Servicer is not null)

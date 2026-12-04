@@ -332,6 +332,8 @@ public partial class CorporateActionNotificationV10Validator : AbstractValidator
         // If CorporateActionOptionDetails/RateAndAmountDetails/IssuerDeclaredExchangeRate is present, then CorporateActionDetails/RateAndAmountDetails/DeclaredRate must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().DeclaredRateRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("DeclaredRateRule", "CorporateActionNotificationV10: If CorporateActionOptionDetails/RateAndAmountDetails/IssuerDeclaredExchangeRate is present, then CorporateActionDetails/RateAndAmountDetails/DeclaredRate must be present. (DeclaredRateRule).", property, expected);
             if ((((x?.CorporateActionOptionDetails ?? []).All(i1 => i1 is not null)) && ((x?.CorporateActionOptionDetails?.Any() ?? false))) && (((x?.CorporateActionOptionDetails ?? []).All(i2 => i2?.RateAndAmountDetails is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i3 => i3?.RateAndAmountDetails is not null))) && (((x?.CorporateActionOptionDetails ?? []).All(i4 => i4?.RateAndAmountDetails?.IssuerDeclaredExchangeRate is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i5 => i5?.RateAndAmountDetails?.IssuerDeclaredExchangeRate is not null))))

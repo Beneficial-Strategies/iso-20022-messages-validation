@@ -6,7 +6,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation;
 
 /// <summary>
 /// A rule of the specification that a validator checks. The generated validators carry one of these for each, so that the validator can tell what it enforces
-/// (<see cref="ValidatorDescriptionExtensions.DescribeRules"/>): a rule is a lambda, which reflection cannot read.
+/// (<see cref="ValidatorDescriptionExtensions.DescribeRules(FluentValidation.IValidator)"/>): a rule is a lambda, which reflection cannot read.
 /// </summary>
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true, Inherited = false)]
 public sealed class SpecificationRuleAttribute(string name, string text) : Attribute

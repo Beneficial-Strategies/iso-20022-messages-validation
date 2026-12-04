@@ -8,7 +8,7 @@ injection. Every example of the worked part is compiled and run by `tests/Valida
 
 | You want to | You use | Where it is told |
 |---|---|---|
-| Know whether a rule that depends on an agreement applies ("the use must be pre-agreed") | `iso.WithAgreement(use => ...)`, or the member of one rule | `docs/Validators.md`, issue #110 |
+| Know whether a rule that depends on an agreement applies ("the use must be pre-agreed") | `iso.WithBilateralAgreements(...)` and `iso.WithAgreement(use => errors)`, or the member of one rule | `docs/Validators.md`, issue #110 |
 | Judge what the supplementary data of a message holds ("must not be used for information about a transaction") | `iso.WithSupplementaryDataCheck(block => errors)`, or the member of one rule | `docs/Validators.md` |
 | Judge any rule the message cannot decide (a meaning, another message, a role), or a guideline | `iso.WithRuleJudgement(candidate => errors)` and `iso.WithGuidelineCheck(candidate => violations)`, or the members `JudgeRule` and `CheckGuideline` of one rule: they are given the object being examined, the object that holds it, the rule and its text | `docs/Validators.md` |
 | Turn a rule off, or make its failures warnings | `iso.SetAllSeverity(...)`, or `iso with { SomeRule = new RuleSettings { Severity = RuleSeverity.Warning } }` | `docs/Validators.md` |
@@ -98,7 +98,7 @@ services.ConfigureIsoValidationContext((provider, iso) =>
             // the convention of this company: the identification of a message starts with the code of the sender
             var sender = ((ICustomerCreditTransferInitiationV13)message).GroupHeader.MessageIdentification.ToString()![..4];
             return partners.Find(sender) is { } partner
-                ? state.SetCustomProperty("partner", partner).WithAgreement(use => partner.AgreedElements.Contains(use.Element))
+                ? state.SetCustomProperty("partner", partner).WithAgreement(use => partner.AgreedElements.Contains(use.Element) ? [] : [$"{use.Element} is not agreed with {partner.Name}"])
                 : state;
         });
 });

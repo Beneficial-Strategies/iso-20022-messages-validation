@@ -93,6 +93,8 @@ public partial class AgentCANotificationAdviceV03Validator : AbstractValidator<I
         // (the rule is read from the prose (translations/BeneficialOwnerBreakdownRequestUGRule.5d2f27a7.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().BeneficialOwnerBreakdownRequestUGRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("BeneficialOwnerBreakdownRequestUGRule", "AgentCANotificationAdviceV03: If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code/PlainCorporateEventType value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23). (BeneficialOwnerBreakdownRequestUGRule).", property, expected);
             if ((x?.CorporateActionOptionDetails ?? []).Any(i1 => (i1?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.BeneficialOwnerBreakdownRequest))
@@ -137,6 +139,8 @@ public partial class AgentCANotificationAdviceV03Validator : AbstractValidator<I
         // If CorporateActionOptionDetails/RateAndAmountDetails/IssuerDeclaredExchangeRate is present, then CorporateActionDetails/RateAndAmountDetails/DeclaredRate must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().DeclaredRateRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("DeclaredRateRule", "AgentCANotificationAdviceV03: If CorporateActionOptionDetails/RateAndAmountDetails/IssuerDeclaredExchangeRate is present, then CorporateActionDetails/RateAndAmountDetails/DeclaredRate must be present. (DeclaredRateRule).", property, expected);
             if ((((x?.CorporateActionOptionDetails ?? []).All(i1 => i1 is not null)) && ((x?.CorporateActionOptionDetails?.Any() ?? false))) && (((x?.CorporateActionOptionDetails ?? []).All(i2 => i2?.RateAndAmountDetails is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i3 => i3?.RateAndAmountDetails is not null))) && (((x?.CorporateActionOptionDetails ?? []).All(i4 => i4?.RateAndAmountDetails?.IssuerDeclaredExchangeRate is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i5 => i5?.RateAndAmountDetails?.IssuerDeclaredExchangeRate is not null))))
@@ -462,6 +466,8 @@ public partial class AgentCANotificationAdviceV03Validator : AbstractValidator<I
         // (the rule is read from the prose (translations/RateAndCorporateActionEventRule.5e4a246e.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().RateAndCorporateActionEventRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("RateAndCorporateActionEventRule", "AgentCANotificationAdviceV03: If CorporateActionOptionDetails/RateAndAmountDetails/GrossDistributionRate/NotSpecifiedRate Code value or CorporateActionOptionDetails/RateAndAmountDetails/GrossInterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code/PlainCorporateEventType must be either DVCA (CashDividend) or INTR (InterestPayment). If CorporateActionOptionDetails/CashMovementDetails/RateAndAmountDetails/GrossDistributionRate/NotSpecifiedRate Code value or CorporateActionOptionDetails/CashMovementDetails/RateAndAmountDetails/GrossInterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code/PlainCorporateEventType must be either DVCA (CashDividend) or INTR (InterestPayment). (RateAndCorporateActionEventRule).", property, expected);
             if (((x?.CorporateActionOptionDetails ?? []).Any(i1 => (i1?.RateAndAmountDetails?.GrossDistributionRate ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat43Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))) || ((x?.CorporateActionOptionDetails ?? []).Any(i3 => (i3?.RateAndAmountDetails?.GrossInterestRateUsedForPayment ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat11Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))))

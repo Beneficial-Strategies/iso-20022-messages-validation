@@ -40,6 +40,8 @@ public partial class AccountParties12Validator : AbstractValidator<IAccountParti
         // (the rule is read from the prose (translations/BeneficiaryRule.5d099fc2.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().BeneficiaryRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("BeneficiaryRule", "AccountParties12: If PrincipalAccountParty/CustodianForMinor is present, then at least one occurrence of Beneficiary must be present. (BeneficiaryRule).", property, expected);
             if ((x?.PrincipalAccountParty as BeneficialStrategies.Iso20022.Choices.AccountParties7Choice.ICustodianForMinor) is not null)
@@ -54,6 +56,8 @@ public partial class AccountParties12Validator : AbstractValidator<IAccountParti
         // (the rule is read from the prose (translations/RegistrationAddressIndicator2Rule.9b2aa881.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().RegistrationAddressIndicator2Rule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("RegistrationAddressIndicator2Rule", "AccountParties12: If SecondaryOwner is present, then all occurrences of SecondaryOwner/Party/Organisation/PostalAddress/RegistrationAddressIndicator must be \"false\" or \"0\" (No), or, all occurrences of SecondaryOwner/Party/IndividualPerson/PostalAddress/RegistrationAddressIndicator must be \"false\" or \"0\" (No). (RegistrationAddressIndicator2Rule).", property, expected);
             if ((x?.SecondaryOwner?.Any() ?? false))

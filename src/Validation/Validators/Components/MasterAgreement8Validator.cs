@@ -23,6 +23,8 @@ public partial class MasterAgreement8Validator : AbstractValidator<IMasterAgreem
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "MasterAgreement8: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Type is not null) || (x?.Version is not null) || (x?.OtherMasterAgreementDetails is not null)))

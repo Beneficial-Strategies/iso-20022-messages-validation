@@ -105,6 +105,8 @@ public partial class SubscriptionMultipleOrder3Validator : AbstractValidator<ISu
         // (the rule is read from the prose (translations/OrderOriginatorEligibility3Rule.e9ee51da.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OrderOriginatorEligibility3Rule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OrderOriginatorEligibility3Rule", "SubscriptionMultipleOrder3: Either InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of IndividualOrderDetails/RelatedPartiesDetails/OrderOriginatorEligibility) may be present, but not both. (OrderOriginatorEligibility3Rule).", property, expected);
             if (x?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null)

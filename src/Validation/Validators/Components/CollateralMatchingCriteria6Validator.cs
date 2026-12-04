@@ -30,6 +30,8 @@ public partial class CollateralMatchingCriteria6Validator : AbstractValidator<IC
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "CollateralMatchingCriteria6: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.UncollateralisedFlag is not null) || (x?.NetExposureCollateralisationIndicator is not null) || (x?.CollateralValueDate is not null) || (x?.AssetType is not null) || (x?.BasketIdentifier is not null)))

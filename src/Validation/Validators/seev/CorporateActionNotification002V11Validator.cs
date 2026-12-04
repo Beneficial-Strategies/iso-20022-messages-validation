@@ -278,6 +278,8 @@ public partial class CorporateActionNotification002V11Validator : AbstractValida
         // (the rule is read from the prose (translations/RateAndCorporateActionEventRule.4f6a7c1f.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().RateAndCorporateActionEventRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("RateAndCorporateActionEventRule", "CorporateActionNotification002V11: If CorporateActionOptionDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionOptionDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment). If CorporateActionOptionDetails/CashMovementDetails/RateAndAmountDetails/GrossDividendRate/NotSpecifiedRate Code value or CorporateActionOptionDetails/CashMovementDetails/RateAndAmountDetails/InterestRateUsedForPayment/NotSpecifiedRate Code value is NILP (Nil Payment), then CorporateActionGeneralInformation/EventType/Code must be either DVCA (CashDividend) or INTR (InterestPayment). (RateAndCorporateActionEventRule).", property, expected);
             if (((x?.CorporateActionOptionDetails ?? []).Any(i1 => (i1?.RateAndAmountDetails?.GrossDividendRate ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat41Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))) || ((x?.CorporateActionOptionDetails ?? []).Any(i3 => (i3?.RateAndAmountDetails?.InterestRateUsedForPayment ?? []).Any(i4 => (i4 as BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat10Choice.INotSpecifiedRate)?.Value == RateType13Code.NilPayment))))
@@ -333,6 +335,8 @@ public partial class CorporateActionNotification002V11Validator : AbstractValida
         // If CorporateActionOptionDetails/RateAndAmountDetails/IssuerDeclaredExchangeRate is present, then CorporateActionDetails/RateAndAmountDetails/DeclaredRate must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().DeclaredRateRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("DeclaredRateRule", "CorporateActionNotification002V11: If CorporateActionOptionDetails/RateAndAmountDetails/IssuerDeclaredExchangeRate is present, then CorporateActionDetails/RateAndAmountDetails/DeclaredRate must be present. (DeclaredRateRule).", property, expected);
             if ((((x?.CorporateActionOptionDetails ?? []).All(i1 => i1 is not null)) && ((x?.CorporateActionOptionDetails?.Any() ?? false))) && (((x?.CorporateActionOptionDetails ?? []).All(i2 => i2?.RateAndAmountDetails is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i3 => i3?.RateAndAmountDetails is not null))) && (((x?.CorporateActionOptionDetails ?? []).All(i4 => i4?.RateAndAmountDetails?.IssuerDeclaredExchangeRate is not null)) && ((x?.CorporateActionOptionDetails ?? []).Any(i5 => i5?.RateAndAmountDetails?.IssuerDeclaredExchangeRate is not null))))

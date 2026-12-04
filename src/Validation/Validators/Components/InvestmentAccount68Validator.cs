@@ -33,6 +33,8 @@ public partial class InvestmentAccount68Validator : AbstractValidator<IInvestmen
         // (the rule is read from the prose (translations/AccountIdentificationRule.de051432.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().AccountIdentificationRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("AccountIdentificationRule", "InvestmentAccount68: At least one occurrence of one message element in the list (OwnerIdentification, AccountIdentification, AccountName) must be present. If an element in the list is repetitive, more than one occurrence of this message element may be present. More than one message element in the list may be present. (AccountIdentificationRule).", property, expected);
             if (!(((x?.OwnerIdentification?.Any() ?? false)) || (x?.AccountIdentification is not null) || (x?.AccountName is not null)))

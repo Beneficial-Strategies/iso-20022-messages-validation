@@ -44,6 +44,8 @@ public partial class LineItem15Validator : AbstractValidator<ILineItem15>
         // (the rule is read from the prose (translations/AdjustmentFreightChargesAndTaxRule.6cbfb6ea.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().AdjustmentFreightChargesAndTaxRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("AdjustmentFreightChargesAndTaxRule", "LineItem15: Either all adjustments, freight charges and taxes must be entered at this level only, or all adjustments, freight charges and taxes must be entered at line item level only. (AdjustmentFreightChargesAndTaxRule).", property, expected);
             if (((x?.Adjustment?.Any() ?? false)) || (x?.FreightCharges is not null) || ((x?.Tax?.Any() ?? false)))

@@ -39,12 +39,18 @@ foreach (var rule in rules)
 By reflection alone, on a validator that is already made: nothing is validated and no data is read.
 
 * **The validator**: its rules (`CreateDescriptor()` of FluentValidation) and the validators it holds for the members that are components and choices, the very instances it was made with. A rule that
-  is a lambda cannot be read, so the generated validators carry the rules of the specification as attributes (`[SpecificationRule]`, `[UncheckedSpecificationRule]`), and the rules a reader needs to see (the
+  is a lambda cannot be read, so the generated validators carry the rules of the specification as attributes (`[SpecificationRule]`, `[DelegatedSpecificationRule]`, `[UncheckedSpecificationRule]`), and the rules a reader needs to see (the
   number of items, a member that is not its default value) are components of FluentValidation of their own (`ItemCountPropertyValidator`, `NotDefaultValuePropertyValidator`).
 * **The types**: the length, characters, pattern and digits that the primitives refuse, and the codes of a code set.
 
 A **choice** lists every variant: an instance has one of them, and each is enforced when it is. A **collection** is listed once, as for one item, whether it has none or a hundred. A component that contains
 itself is walked once. The same component used in two places is listed in both: they are different members of the message.
+
+## In a context
+
+`validator.DescribeRules(iso)` describes the validator in a given state of the validation (`IsoValidationContext.Default`, or the one the caller configured): each row has the **severity** its rule has there
+(`Severity`), a rule that is turned off is `TurnedOff`, a rule that is delegated to the caller says whether the caller supplied its delegate (`CallerSupplied`; without one it enforces nothing), a
+guideline says so (`Guideline`), and each custom validation of the state is a row of its own (`EnforcedBy.CustomValidation`). A state that a message updater changes for each message is described as it is given.
 
 A validator you write yourself, or a custom validation added to the state (`docs/CustomizingValidation.md`), is described by what FluentValidation shows of it.
 

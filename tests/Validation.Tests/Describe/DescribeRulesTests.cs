@@ -96,6 +96,50 @@ public class DescribeRulesTests(Xunit.Abstractions.ITestOutputHelper output)
         Assert.Contains("first code", row.Description);
     }
 
+    // ── in a context ──
+    private static IReadOnlyList<EnforcedRule> Statement(IsoValidationContext iso) => new camt.BankToCustomerStatementV10Validator().DescribeRules(iso);
+
+    [Fact]
+    public void InTheDefaultContext_ADelegatedRuleIsNotSupplied_AndAGuidelineIsAWarning()
+    {
+        var rows = Statement(IsoValidationContext.Default);
+
+        Assert.All(rows.Where(r => r.Status == EnforcementStatus.Delegated), r => Assert.False(r.CallerSupplied));
+        var guideline = rows.First(r => r.Guideline);
+        Assert.Equal(RuleSeverity.Warning, guideline.Severity);
+        Assert.Equal(RuleSeverity.Error, rows.First(r => r.Status == EnforcementStatus.Delegated && !r.Guideline).Severity);
+    }
+
+    [Fact]
+    public void WhereTheCallerSuppliesTheDelegate_TheRulesItJudgesAreSaidToBeSupplied()
+    {
+        var rows = Statement(IsoValidationContext.Default.WithRuleJudgement(_ => []));
+
+        Assert.All(rows.Where(r => r.Status == EnforcementStatus.Delegated && !r.Guideline), r => Assert.True(r.CallerSupplied));
+        Assert.All(rows.Where(r => r.Guideline), r => Assert.False(r.CallerSupplied));
+    }
+
+    [Fact]
+    public void ARuleTurnedOff_IsSaidToBeTurnedOff()
+    {
+        var rows = Statement(IsoValidationContext.Default.SetAllSeverity(RuleSeverity.None));
+
+        Assert.Contains(rows, r => r.Status == EnforcementStatus.TurnedOff);
+        Assert.All(rows.Where(r => r.Severity == RuleSeverity.None), r => Assert.Equal(EnforcementStatus.TurnedOff, r.Status));
+        Assert.DoesNotContain(rows, r => r.Status == EnforcementStatus.Delegated);  // every delegated rule has a setting, so every one is off
+        Assert.Contains(rows, r => r.Kind == EnforcedKind.Required && r.Status == EnforcementStatus.Enforced);  // what the types and the validators require is not a rule that can be turned off
+    }
+
+    [Fact]
+    public void TheValidationsOfTheCaller_AreListed()
+    {
+        var rows = Statement(IsoValidationContext.Default.WithCustomValidations(new InlineValidator<object>()));
+
+        var custom = Assert.Single(rows, r => r.EnforcedBy == EnforcedBy.CustomValidation);
+        Assert.Equal("InlineValidator`1", custom.RuleName);
+        Assert.Contains("supplied by the caller", custom.Description);
+    }
+
     // ── the published counts ──
     private static string DocsFolder()
     {

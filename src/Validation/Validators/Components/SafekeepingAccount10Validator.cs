@@ -36,6 +36,8 @@ public partial class SafekeepingAccount10Validator : AbstractValidator<ISafekeep
         // If SubAccountIdentification is present, then InstructedBalance/Balance/Code "QALL" (AllSecurities) is not allowed in any occurrence of InstructedBalance.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().BalanceQall1Rule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("BalanceQall1Rule", "SafekeepingAccount10: If SubAccountIdentification is present, then InstructedBalance/Balance/Code \"QALL\" (AllSecurities) is not allowed in any occurrence of InstructedBalance. (BalanceQall1Rule).", property, expected);
             if (x?.SubAccountIdentification is not null)

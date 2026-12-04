@@ -71,6 +71,8 @@ public partial class DeliverInformation11Validator : AbstractValidator<IDeliverI
         // (the rule is read from the prose (translations/DeliverersIntermediaryDetailsRule.4a51c812.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().DeliverersIntermediaryDetailsRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("DeliverersIntermediaryDetailsRule", "DeliverInformation11: If PhysicalTransferDetails is present, then SettlementPartiesDetails/DeliverersIntermediaryDetails is not allowed. (DeliverersIntermediaryDetailsRule).", property, expected);
             if (x?.PhysicalTransferDetails is not null)

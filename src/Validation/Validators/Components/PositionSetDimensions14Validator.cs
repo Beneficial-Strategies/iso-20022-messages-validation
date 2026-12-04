@@ -27,6 +27,8 @@ public partial class PositionSetDimensions14Validator : AbstractValidator<IPosit
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "PositionSetDimensions14: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.CounterpartyData is not null) || (x?.LoanData is not null) || (x?.CollateralData is not null) || (x?.OutliersIncluded is not null)))

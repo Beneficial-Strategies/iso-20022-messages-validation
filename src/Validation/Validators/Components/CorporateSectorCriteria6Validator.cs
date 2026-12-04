@@ -19,6 +19,8 @@ public partial class CorporateSectorCriteria6Validator : AbstractValidator<ICorp
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "CorporateSectorCriteria6: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((((x?.FinancialInstitutionSector ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.FinancialInstitutionSector?.Any() ?? false))) || (((x?.NonFinancialInstitutionSector ?? []).All(i2 => RuleOps.Has(i2))) && ((x?.NonFinancialInstitutionSector?.Any() ?? false))) || (x?.NotReported is not null)))

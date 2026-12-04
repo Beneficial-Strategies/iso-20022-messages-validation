@@ -143,7 +143,7 @@ public enum OccurrenceKind
 public record OccurrenceCandidate(string Rule, string Collection, OccurrenceKind Kind, object Item);
 
 /// <summary>
-/// An element in use whose use the specification says must be agreed, as <see cref="IAgreementChangesRuleBehavior.IsAgreed"/> is asked about it. It carries no text of the message.
+/// An element in use whose use the specification says must be agreed, as <see cref="IAgreementChangesRuleBehavior.CheckAgreement"/> is asked about it. It carries no text of the message.
 /// Like the context, it is not sealed.
 /// </summary>
 /// <param name="Rule">The name of the rule (<c>InvestorCapacityRule</c>), which is also the member of the context that holds its settings.</param>

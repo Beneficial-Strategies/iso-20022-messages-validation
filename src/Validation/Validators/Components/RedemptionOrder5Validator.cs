@@ -83,6 +83,8 @@ public partial class RedemptionOrder5Validator : AbstractValidator<IRedemptionOr
         // (the rule is read from the prose (translations/OrderOriginatorEligibility3Rule.4881b18e.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OrderOriginatorEligibility3Rule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OrderOriginatorEligibility3Rule", "RedemptionOrder5: Either InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of RelatedPartiesDetails/OrderOriginatorEligibility) may be present, but not both. (OrderOriginatorEligibility3Rule).", property, expected);
             if (x?.InvestmentAccountDetails?.OrderOriginatorEligibility is not null)

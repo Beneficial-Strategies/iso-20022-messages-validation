@@ -29,6 +29,43 @@ public static class ValidatorDescriptionExtensions
         new RuleDescriber(rows).Walk(validator, validated, string.Empty, string.Empty, [validated]);
         return rows;
     }
+
+    /// <summary>
+    /// What <paramref name="validator"/> enforces in the context <paramref name="iso"/>: the rows of <see cref="DescribeRules(IValidator)"/> with what the context says of each rule: its severity
+    /// (<see cref="EnforcedRule.Severity"/>), whether it is turned off (<see cref="EnforcementStatus.TurnedOff"/>), whether the caller supplied the delegate that a delegated rule calls
+    /// (<see cref="EnforcedRule.CallerSupplied"/>), and a row for each validation the caller supplied (<see cref="IsoValidationContext.CustomValidations"/>). The context is not used to validate anything:
+    /// a context that a message updater changes for each message is described as it is given.
+    /// </summary>
+    /// <param name="validator">A validator of a message, a component or a choice.</param>
+    /// <param name="iso">The context to describe the validator in, for example <see cref="IsoValidationContext.Default"/> or the one the caller configured.</param>
+    /// <returns>The rules, in order, then the validations of the caller.</returns>
+    public static IReadOnlyList<EnforcedRule> DescribeRules(this IValidator validator, IsoValidationContext iso)
+    {
+        if (iso is null) throw new ArgumentNullException(nameof(iso));
+        var plain = new RuleSettings();
+        var rows = new List<EnforcedRule>();
+        foreach (var row in validator.DescribeRules())
+        {
+            if (row.RuleName is null) { rows.Add(row); continue; }
+            var settings = iso.SettingsOf(row.RuleName);
+            var severity = settings?.Severity ?? RuleSeverity.Error;
+            var described = row with { Severity = severity };
+            if (severity == RuleSeverity.None) described = described with { Status = EnforcementStatus.TurnedOff };
+            else if (row.Status == EnforcementStatus.Delegated && settings is not null)
+                described = described with { CallerSupplied = row.Guideline ? settings.CheckGuideline != plain.CheckGuideline : settings.JudgeRule != plain.JudgeRule };
+            rows.Add(described);
+        }
+        foreach (var custom in iso.CustomValidations ?? [])
+        {
+            var count = custom.CreateDescriptor().Rules.Count();
+            rows.Add(new EnforcedRule
+            {
+                DeclaringType = custom.GetType().Name, EnforcedBy = EnforcedBy.CustomValidation, Kind = EnforcedKind.CustomValidation, RuleName = custom.GetType().Name,
+                Description = $"a validation supplied by the caller, with {count} rule{(count == 1 ? string.Empty : "s")}", Status = EnforcementStatus.Enforced,
+            });
+        }
+        return rows;
+    }
 }
 
 internal sealed class RuleDescriber(List<EnforcedRule> rows)
@@ -69,7 +106,7 @@ internal sealed class RuleDescriber(List<EnforcedRule> rows)
             rows.Add(new EnforcedRule
             {
                 Path = path, ReadablePath = readable, DeclaringType = ownerName, EnforcedBy = EnforcedBy.SpecificationRule, Kind = EnforcedKind.SpecificationRule,
-                RuleName = rule.Name, Description = rule.Text, Status = EnforcementStatus.Delegated, Reason = rule.Reason,
+                RuleName = rule.Name, Description = rule.Text, Status = EnforcementStatus.Delegated, Reason = rule.Reason, Guideline = rule.Guideline,
             });
 
         if (typeof(IIsoChoice).IsAssignableFrom(validated) && !typeof(IIsoChoiceVariant).IsAssignableFrom(validated))

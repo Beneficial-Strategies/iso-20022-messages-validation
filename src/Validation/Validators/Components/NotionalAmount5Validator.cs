@@ -25,6 +25,8 @@ public partial class NotionalAmount5Validator : AbstractValidator<INotionalAmoun
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "NotionalAmount5: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Amount is not null) || (((x?.SchedulePeriod ?? []).All(i1 => i1 is not null)) && ((x?.SchedulePeriod?.Any() ?? false)))))

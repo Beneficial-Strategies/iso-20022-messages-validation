@@ -32,6 +32,8 @@ public partial class Statement49Validator : AbstractValidator<IStatement49>
         // (the rule is read from the prose (translations/ReportNumberRule.81c6fd94.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().ReportNumberRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("ReportNumberRule", "Statement49: If Long number (Exact5NumericTest) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc. (ReportNumberRule).", property, expected);
             if ((x?.ReportNumber as BeneficialStrategies.Iso20022.Choices.Number3Choice.ILong) is not null)

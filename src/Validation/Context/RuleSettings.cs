@@ -115,15 +115,16 @@ public record MisplacedValueRuleSettings : RuleSettings, IMisplacedValueReportin
 public interface IAgreementChangesRuleBehavior
 {
     /// <summary>
-    /// Says whether the use of an element was agreed. It is asked once for each element of the message that the rule finds in use, with the rule, the type that holds the element and the
-    /// element (<see cref="AgreementCandidate"/>), and a <see langword="false"/> is a failure that names the element. The default is that every use was agreed, so that a rule of this kind
-    /// fails only where the caller says an agreement does not exist (a counterparty without one: set it in the updater of the message, <see cref="IsoValidationContext.UpdateContextForMessage"/>).
+    /// Checks the use of an element against the agreement, once for each element of the message that the rule finds in use (<see cref="AgreementCandidate"/>: the rule, the type that holds the element, the
+    /// element and what the message provides there), and returns what is wrong with it, as the text of each; each text is a failure that names the element, and an empty result means the use was agreed.
+    /// The default returns an empty array, so that a rule of this kind fails only where the caller says an agreement does not exist (a counterparty without one: set it in the updater of the message,
+    /// <see cref="IsoValidationContext.UpdateContextForMessage"/>).
     /// </summary>
-    Func<AgreementCandidate, bool> IsAgreed { get; init; }
+    Func<AgreementCandidate, IEnumerable<string>> CheckAgreement { get; init; }
 
     /// <summary>
     /// Whether bilateral agreements are in force between the parties of the message (the first of two steps). When they are not, data that the specification allows only by agreement is not allowed:
-    /// each element in use is a failure, "Data not allowed when bilateral agreements not enabled", and <see cref="IsAgreed"/> is not asked. When they are, <see cref="IsAgreed"/> is asked about what the message provides.
+    /// each element in use is a failure, "Data not allowed when bilateral agreements not enabled", and <see cref="CheckAgreement"/> is not asked. When they are, <see cref="CheckAgreement"/> is given what the message provides.
     /// The default is <see langword="true"/>, so that a caller who says nothing is not refused for data that an agreement may well allow.
     /// </summary>
     bool BilateralAgreementsEnabled { get; init; }
@@ -133,7 +134,7 @@ public interface IAgreementChangesRuleBehavior
 public record AgreementRuleSettings : RuleSettings, IAgreementChangesRuleBehavior
 {
     /// <inheritdoc/>
-    public Func<AgreementCandidate, bool> IsAgreed { get; init; } = static _ => true;
+    public Func<AgreementCandidate, IEnumerable<string>> CheckAgreement { get; init; } = static _ => Array.Empty<string>();
 
     /// <inheritdoc/>
     public bool BilateralAgreementsEnabled { get; init; } = true;

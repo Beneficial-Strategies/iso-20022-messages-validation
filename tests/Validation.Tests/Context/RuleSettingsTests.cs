@@ -34,6 +34,7 @@ public class RuleSettingsTests
         ["misplaced"] = typeof(MisplacedValueRuleSettings),
         ["supplementary"] = typeof(SupplementaryDataRuleSettings),
         ["guideline"] = typeof(GuidelineRuleSettings),
+        ["delegated"] = typeof(RuleSettings),
         ["agreement"] = typeof(AgreementRuleSettings),
     };
 

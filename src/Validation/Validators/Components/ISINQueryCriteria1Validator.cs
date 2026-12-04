@@ -19,6 +19,8 @@ public partial class ISINQueryCriteria1Validator : AbstractValidator<IISINQueryC
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "ISINQueryCriteria1: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((((x?.Identifier ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.Identifier?.Any() ?? false))) || (x?.NotReported is not null)))

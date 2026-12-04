@@ -161,6 +161,8 @@ public partial class OriginalNotificationReference16Validator : AbstractValidato
         // (the rule is read from the prose (translations/TotalAmountAndAmount2Rule.b0becc06.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().TotalAmountAndAmount2Rule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("TotalAmountAndAmount2Rule", "OriginalNotificationReference16: If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount. (TotalAmountAndAmount2Rule).", property, expected);
             if (x?.TotalAmount is not null)

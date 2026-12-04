@@ -25,6 +25,8 @@ public partial class TransactionData3Validator : AbstractValidator<ITransactionD
         // TransactionPrice must be present or TradedQuantity must be present or PassiveOrAggressiveIndicator must be present or StrategyLinkedOrderIdentification must be present or TransactionIdentification must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresenceRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresenceRule", "TransactionData3: TransactionPrice must be present or TradedQuantity must be present or PassiveOrAggressiveIndicator must be present or StrategyLinkedOrderIdentification must be present or TransactionIdentification must be present. (OneElementPresenceRule).", property, expected);
             if (!((x?.TransactionPrice is not null) || (x?.TradedQuantity is not null) || (x?.PassiveOrAggressiveIndicator is not null) || (x?.StrategyLinkedOrderIdentification is not null) || (x?.TransactionIdentification is not null)))

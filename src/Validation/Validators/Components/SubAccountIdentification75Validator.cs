@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Account to or from which a securities entry is made.
 /// </remarks>
-[DelegatedSpecificationRule("SubSafekeepingReportingRule", "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver.", "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data")]
+[SpecificationRule("SubSafekeepingReportingRule", "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver.")]
 [SpecificationRule("ActivityAndBalanceForSubAccount1Rule", "If the ActivityIndicator is \"true\" (Yes), then at least one occurrence of BalanceForSubAccount must be present.")]
 [SpecificationRule("ActivityAndBalanceForSubAccount2Rule", "If the ActivityIndicator is \"false\" (No), then BalanceForSubAccount must be absent.")]
 public partial class SubAccountIdentification75Validator : AbstractValidator<ISubAccountIdentification75>
@@ -27,9 +27,16 @@ public partial class SubAccountIdentification75Validator : AbstractValidator<ISu
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("SubAccountIdentification75.ActivityIndicator is required (1..1)."); 
         RuleForEach(x => x.BalanceForSubAccount).SetValidator(aggregateBalanceInformation47Validator!);
 
-        // SubSafekeepingReportingRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data
-        //   Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver.
-        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SubSafekeepingReportingRule", "SubAccountIdentification75", "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver."));
+        // ── SubSafekeepingReportingRule ── the use of the component is allowed only where bilateral agreements are in force, and the caller says whether the agreement allows it (a failure for each error it returns)
+        // Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver.
+        // (the rule is read from the prose (translations/SubSafekeepingReportingRule.b70480d1.json), and checked by AgreementChecks.ComponentIsAgreed, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            var rule = ctx.Iso().SubSafekeepingReportingRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in AgreementChecks.ComponentIsAgreed(x, rule, "SubSafekeepingReportingRule"))
+                ctx.Report("SubSafekeepingReportingRule", "SubAccountIdentification75: Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver. (SubSafekeepingReportingRule).", finding.Property, finding.Detail);
+        });
 
         // ── ActivityAndBalanceForSubAccount1Rule ── if ActivityIndicator equals true: BalanceForSubAccount is present
         // If the ActivityIndicator is "true" (Yes), then at least one occurrence of BalanceForSubAccount must be present.

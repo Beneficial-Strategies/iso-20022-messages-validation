@@ -29,6 +29,8 @@ public partial class MatchingCriteria16Validator : AbstractValidator<IMatchingCr
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "MatchingCriteria16: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.CounterpartyMatchingCriteria is not null) || (x?.ValuationMatchingCriteria is not null) || (x?.ContractMatchingCriteria is not null) || (x?.TransactionMatchingCriteria is not null)))

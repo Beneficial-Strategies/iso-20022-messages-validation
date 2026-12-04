@@ -83,6 +83,8 @@ public partial class CorporateActionInstruction002V10Validator : AbstractValidat
         // (the rule is read from the prose (translations/OptionTypeRule.fe059fe0.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OptionTypeRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OptionTypeRule", "CorporateActionInstruction002V10: If CorporateActionInstruction/OptionType/Code value is TAXI (Tax Instruction), then at least one occurrence of BeneficialOwnerDetails must be present. (OptionTypeRule).", property, expected);
             if ((x?.CorporateActionInstruction?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption35Choice.ICode)?.Value == CorporateActionOption13Code.TaxInstruction)

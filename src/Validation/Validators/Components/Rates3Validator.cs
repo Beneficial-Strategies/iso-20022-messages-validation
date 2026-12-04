@@ -23,6 +23,8 @@ public partial class Rates3Validator : AbstractValidator<IRates3>
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "Rates3: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Fixed is not null) || (x?.Floating is not null) || (x?.BuySellBack is not null)))

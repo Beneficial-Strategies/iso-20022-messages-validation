@@ -23,6 +23,8 @@ public partial class PostedMarginOrCollateral4Validator : AbstractValidator<IPos
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "PostedMarginOrCollateral4: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.InitialMarginPosted is not null) || (x?.VariationMarginPosted is not null) || (x?.ExcessCollateralPosted is not null)))

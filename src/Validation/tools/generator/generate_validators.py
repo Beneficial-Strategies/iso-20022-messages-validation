@@ -180,6 +180,7 @@ SEVERITY = "ISeverityChangesRuleBehavior"
 DELEGATES = ["IDelegatedRuleChangesRuleBehavior", "IGuidelineChangesRuleBehavior"]  # every rule can be given to the caller, so every settings record has them (they are members of RuleSettings)
 RULE_SETTINGS = {
     "rule": ("RuleSettings", [SEVERITY, *DELEGATES]),
+    "delegated": ("RuleSettings", [SEVERITY, *DELEGATES]),
     "coexistence": ("CoexistenceRuleSettings", [SEVERITY, "ICoexistenceWith15022ChangesRuleBehavior", *DELEGATES]),
     "occurrence": ("OccurrenceRuleSettings", [SEVERITY, "IOccurrenceKeyChangesRuleBehavior", *DELEGATES]),
     "misplaced": ("MisplacedValueRuleSettings", [SEVERITY, "IMisplacedValueReportingChangesRuleBehavior", *DELEGATES]),
@@ -198,8 +199,8 @@ SWEEPS = [
      "<paramref name=\"key\"/> says when two items are the same occurrence, for every rule that implements <see cref=\"IOccurrenceKeyChangesRuleBehavior\"/>"),
     ("WithMisplacedValueFilter", "Func<MisplacedValueCandidate, bool> report", "IMisplacedValueReportingChangesRuleBehavior", "ReportMisplacedValue = report",
      "a misplaced value is reported only where <paramref name=\"report\"/> says so, for every rule that implements <see cref=\"IMisplacedValueReportingChangesRuleBehavior\"/>"),
-    ("WithAgreement", "Func<AgreementCandidate, bool> isAgreed", "IAgreementChangesRuleBehavior", "IsAgreed = isAgreed",
-     "<paramref name=\"isAgreed\"/> says whether the use of an element was agreed, for every rule that implements <see cref=\"IAgreementChangesRuleBehavior\"/>"),
+    ("WithAgreement", "Func<AgreementCandidate, IEnumerable<string>> check", "IAgreementChangesRuleBehavior", "CheckAgreement = check",
+     "<paramref name=\"check\"/> returns what is wrong with the use of an element that must be agreed (nothing when it was), for every rule that implements <see cref=\"IAgreementChangesRuleBehavior\"/>"),
     ("WithRuleJudgement", "Func<DelegatedRuleCandidate, IEnumerable<string>> judge", "IDelegatedRuleChangesRuleBehavior", "JudgeRule = judge",
      "<paramref name=\"judge\"/> judges the object of every rule that the message cannot decide and returns what is wrong with it, for every rule that implements <see cref=\"IDelegatedRuleChangesRuleBehavior\"/>"),
     ("WithGuidelineCheck", "Func<GuidelineCandidate, IEnumerable<GuidelineViolation>> check", "IGuidelineChangesRuleBehavior", "CheckGuideline = check",
@@ -242,26 +243,20 @@ def inject_rule_settings(lines):
     return out
 
 
-SUBSUMED = {}  # a kind whose settings do everything another kind's do, so that the rule may be read as either
+RANK = {"rule": 0, "guideline": 1, "delegated": 2}  # the kinds that have only what every rule has: a rule that is delegated to the caller has a member, a rule that has nothing to control has none
 
 
 def note_kind(cname, kind):
-    """a rule reads the settings of a kind (see RULE_KINDS); a rule that reads none beyond the severity is "rule", and gives way to any other"""
+    """a rule reads the settings of a kind (see RULE_KINDS). The kinds of RANK give way to a kind of settings of their own, and to one another in that order (a rule that is a guideline
+    in one type and delegated in another is delegated: its default is an error); two kinds of settings of their own for one name are a conflict."""
     old = RULE_KINDS.get(cname)
-    if kind == "guideline":
-        if old is None:
-            RULE_KINDS[cname] = kind  # a guideline is a warning by default, unless the name is also a rule of the specification
-        return
-    if old == "guideline":
+    if old is None or old == kind:
         RULE_KINDS[cname] = kind
-        return
-    if old is None or old == "rule":
+    elif old in RANK and kind in RANK:
+        RULE_KINDS[cname] = max(old, kind, key=RANK.get)
+    elif old in RANK:
         RULE_KINDS[cname] = kind
-    elif kind in SUBSUMED.get(old, ()):
-        pass  # the settings of the rule already do what this kind does
-    elif old in SUBSUMED.get(kind, ()):
-        RULE_KINDS[cname] = kind
-    elif kind not in ("rule", old):
+    elif kind not in RANK:
         RULE_CONFLICTS.append((cname, old, kind))
 
 
@@ -1176,7 +1171,7 @@ def emit_type(g, e, report):
             rule_lines.append(f"//   {prose}")
             rule_lines.append(f'RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "{cname}", "{name}", "{cs_str(prose)}"));')
             rule_lines.append("")
-            note_kind(cname, "rule")
+            note_kind(cname, "delegated")
             continue
         if rules is None and tr is not None and tr.get("hand"):
             why = tr["hand"]  # a rule that is to be written in C#, and why it cannot be a reading
@@ -1839,7 +1834,11 @@ def write_rule_settings(outdir, written, write, own_file=None):
         if kind == "rule":
             continue
         old = merged.get(cname)
-        if old not in (None, kind) and cname not in own:
+        if old in RANK and kind in RANK:
+            kind = max(old, kind, key=RANK.get)
+        elif old is not None and kind in RANK:
+            kind = old  # the kind of settings of its own wins over one that has only what every rule has
+        elif old not in (None, kind) and old not in RANK and cname not in own:
             RULE_CONFLICTS.append((cname, old, kind))
         merged[cname] = kind
     for cname in own:

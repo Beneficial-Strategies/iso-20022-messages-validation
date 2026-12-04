@@ -1,7 +1,9 @@
 {
  "rule": "SubSafekeepingReportingRule",
  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver.",
- "reading": "",
- "known_issue": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
- "rules": []
+ "reading": "the use of the component is allowed only where bilateral agreements are in force, and the caller says whether the agreement allows it (a failure for each error it returns)",
+ "rules": [],
+ "check": "AgreementChecks.ComponentIsAgreed",
+ "context": true,
+ "rule_name": true
 }

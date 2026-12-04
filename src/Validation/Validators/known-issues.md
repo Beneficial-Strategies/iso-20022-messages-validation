@@ -2,7 +2,7 @@
 
 # Rules of the specification that the message cannot decide
 
-3,495 rules of the types that have a generated validator cannot be decided on the message. By default they raise no error and no warning: a message the standard
+3,443 rules of the types that have a generated validator cannot be decided on the message. By default they raise no error and no warning: a message the standard
 would accept is not refused for a rule we do not understand. Each is **delegated to the caller**: the object it is about is given to `JudgeRule` of the rule in the validation context
 (`iso.WithRuleJudgement(...)`, or the member of the rule), which returns what is wrong with it, and each text is a failure. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
@@ -424,14 +424,6 @@ Not checked because only says what may be present ('may be present'); it forbids
 
 Types: `AccountHoldingInformationRequestV02`, `AccountHoldingInformationV02`, `AccountHoldingInformationV03`, `ISATransfer9`, `PEPISATransfer11`, `PEPISATransfer7`, `PEPOrISAOrPortfolioInformationV01`, `PEPOrISAOrPortfolioTransferConfirmationV02`, `PEPOrISAOrPortfolioTransferInstructionV02`, `PortfolioTransferConfirmationV03`, `PortfolioTransferConfirmationV04`, `PortfolioTransferConfirmationV05`, `PortfolioTransferInstructionV03`, `PortfolioTransferInstructionV04`, `PortfolioTransferInstructionV05`, `RequestForPEPOrISAOrPortfolioInformationV01`
 
-## SettlementDetailsElementsUsageRule (16)
-
-> Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer.
-
-Not checked because the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data
-
-Types: `SettlementDetails113`, `SettlementDetails122`, `SettlementDetails138`, `SettlementDetails146`, `SettlementDetails158`, `SettlementDetails165`, `SettlementDetails179`, `SettlementDetails189`, `SettlementDetails195`, `SettlementDetails200`, `SettlementDetails208`, `SettlementDetails218`, `SettlementDetails230`, `SettlementDetails50`, `SettlementDetails68`, `SettlementDetails94`
-
 ## TwoLegTransactionOpeningClosing1Rule (16)
 
 > For settlement of two part transactions (Securities Financing), the opening/initiation and closing/return of the transaction is confirmed by sending the following combination of TransactionIdentificationDetails/SecuritiesMovementType codes and SettlementParameters/SecuritiesTransactionType codes: Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: Repo (REPU) Reverse Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) Reverse Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: ReverseRepo (RVPO) TriParty Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Lending Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Receive (RECE) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return SettlementTypeAndAdditionalParameters/SecuritiesMovementType: Delivery (DELI) SettlementParameters/SecuritiesTransactionType: SecuritiesBorrowing (SECB).
@@ -495,14 +487,6 @@ Types: `OtherParties12`, `OtherParties18`, `OtherParties19`, `OtherParties2`, `O
 Not checked because states that not every request type applies to every account servicer: a matter between the parties and not in the message data (and it names no element)
 
 Types: `RequestDetails1`, `RequestDetails11`, `RequestDetails13`, `RequestDetails15`, `RequestDetails16`, `RequestDetails20`, `RequestDetails21`, `RequestDetails27`, `RequestDetails29`, `RequestDetails31`, `RequestDetails32`, `RequestDetails33`, `RequestDetails6`, `RequestDetails8`
-
-## SubSafekeepingReportingRule (14)
-
-> Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver.
-
-Not checked because use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data
-
-Types: `SubAccountIdentification10`, `SubAccountIdentification11`, `SubAccountIdentification16`, `SubAccountIdentification17`, `SubAccountIdentification22`, `SubAccountIdentification23`, `SubAccountIdentification28`, `SubAccountIdentification29`, `SubAccountIdentification37`, `SubAccountIdentification38`, `SubAccountIdentification42`, `SubAccountIdentification43`, `SubAccountIdentification45`, `SubAccountIdentification46`
 
 ## ValueRule (14)
 
@@ -703,22 +687,6 @@ Types: `AdditionalInformation11`, `AdditionalInformation12`, `AdditionalInformat
 Not checked because names PhysicalInstructionDetails and the free of payment instruction, neither of which is a member of this type (it holds only ModifiedTransactionDetails and UpdateType): the rule is of the transaction details nested in the update, and the specification's text does not say where; no reading is guessed
 
 Types: `SecuritiesSettlementTransactionModificationRequest002V04`, `SecuritiesSettlementTransactionModificationRequest002V05`, `SecuritiesSettlementTransactionModificationRequest002V06`, `SecuritiesSettlementTransactionModificationRequest002V07`, `SecuritiesSettlementTransactionModificationRequestV01`, `SecuritiesSettlementTransactionModificationRequestV02`, `SecuritiesSettlementTransactionModificationRequestV03`, `SecuritiesSettlementTransactionModificationRequestV04`, `SecuritiesSettlementTransactionModificationRequestV05`, `SecuritiesSettlementTransactionModificationRequestV06`, `SecuritiesSettlementTransactionModificationRequestV07`
-
-## QuantityRule (11)
-
-> If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised.
-
-Not checked because depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.
-
-Types: `AdditionalInformation11`, `AdditionalInformation12`, `AdditionalInformation13`, `AdditionalInformation14`, `AdditionalInformation16`, `AdditionalInformation17`, `AdditionalInformation26`, `AdditionalInformation28`, `AdditionalInformation3`, `AdditionalInformation7`, `AdditionalInformation9`
-
-## SubSafekeepingReportingRule (11)
-
-> Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver.
-
-Not checked because use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data
-
-Types: `SubAccountIdentification55`, `SubAccountIdentification56`, `SubAccountIdentification57`, `SubAccountIdentification58`, `SubAccountIdentification65`, `SubAccountIdentification67`, `SubAccountIdentification68`, `SubAccountIdentification69`, `SubAccountIdentification71`, `SubAccountIdentification72`, `SubAccountIdentification75`
 
 ## TotalUnitsNumberRule (11)
 

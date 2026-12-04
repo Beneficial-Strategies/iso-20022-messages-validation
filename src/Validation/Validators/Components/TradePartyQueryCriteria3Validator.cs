@@ -29,6 +29,8 @@ public partial class TradePartyQueryCriteria3Validator : AbstractValidator<ITrad
         // (the rule is read from the prose (translations/OneElementPresentRule.8216ed1a.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "TradePartyQueryCriteria3: At least one of ReportingCounterparty,OtherCounterparty, Beneficiary, SubmittingAgent, Broker or CCP must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.ReportingCounterparty is not null) || (x?.OtherCounterparty is not null) || (x?.Beneficiary is not null) || (x?.SubmittingAgent is not null) || (x?.Broker is not null) || (x?.CCP is not null)))
