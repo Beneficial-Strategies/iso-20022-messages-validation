@@ -126,6 +126,9 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>SubBalanceAdditionalDetailsRule</c>, the rule of that name of the specification (<see cref="MisplacedValueRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public MisplacedValueRuleSettings SubBalanceAdditionalDetailsRule { get; init; } = new();
 
+    /// <summary>The settings of <c>SupplementaryDataRule</c>, the rule of that name of the specification (<see cref="SupplementaryDataRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public SupplementaryDataRuleSettings SupplementaryDataRule { get; init; } = new();
+
     /// <summary>The settings of <c>TaxCreditRate1Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings TaxCreditRate1Rule { get; init; } = new();
 
@@ -187,6 +190,7 @@ public partial record IsoValidationContext
         "SettlementCurrencyRule" => SettlementCurrencyRule,
         "SettlementDetailsRule" => SettlementDetailsRule,
         "SubBalanceAdditionalDetailsRule" => SubBalanceAdditionalDetailsRule,
+        "SupplementaryDataRule" => SupplementaryDataRule,
         "TaxCreditRate1Rule" => TaxCreditRate1Rule,
         "TaxCreditRate2Rule" => TaxCreditRate2Rule,
         "TaxRelatedRateRule" => TaxRelatedRateRule,
@@ -196,7 +200,7 @@ public partial record IsoValidationContext
         _ => null,
     };
 
-    /// <summary>A copy in which every rule that has settings has <paramref name="severity"/>: <see cref="RuleSeverity.None"/> turns them all off, <see cref="RuleSeverity.Warning"/> makes every failure a warning: 46 rules of the specification.</summary>
+    /// <summary>A copy in which every rule that has settings has <paramref name="severity"/>: <see cref="RuleSeverity.None"/> turns them all off, <see cref="RuleSeverity.Warning"/> makes every failure a warning: 47 rules of the specification.</summary>
     public IsoValidationContext SetAllSeverity(RuleSeverity severity)
     {
         return this with
@@ -241,6 +245,7 @@ public partial record IsoValidationContext
             SettlementCurrencyRule = SettlementCurrencyRule with { Severity = severity },
             SettlementDetailsRule = SettlementDetailsRule with { Severity = severity },
             SubBalanceAdditionalDetailsRule = SubBalanceAdditionalDetailsRule with { Severity = severity },
+            SupplementaryDataRule = SupplementaryDataRule with { Severity = severity },
             TaxCreditRate1Rule = TaxCreditRate1Rule with { Severity = severity },
             TaxCreditRate2Rule = TaxCreditRate2Rule with { Severity = severity },
             TaxRelatedRateRule = TaxRelatedRateRule with { Severity = severity },
@@ -331,6 +336,16 @@ public partial record IsoValidationContext
         };
     }
 
+    /// <summary>A copy in which <paramref name="check"/> judges each block of supplementary data and returns its errors, for every rule that implements <see cref="ISupplementaryDataChangesRuleBehavior"/>: 1 rules of the specification.</summary>
+    public IsoValidationContext WithSupplementaryDataCheck(Func<SupplementaryDataCandidate, IEnumerable<string>> check)
+    {
+        if (check is null) throw new ArgumentNullException(nameof(check));
+        return this with
+        {
+            SupplementaryDataRule = SupplementaryDataRule with { CheckSupplementaryData = check },
+        };
+    }
+
     /// <summary>A copy in which <paramref name="change"/> is applied to the settings of every rule whose name <paramref name="include"/> accepts (<c>name =&gt; name.StartsWith("Coexistence")</c>); <paramref name="change"/> returns the kind of settings it was given (<c>settings with { ... }</c>, or a pattern match on the type that it wants).</summary>
     public IsoValidationContext WithRules(Func<string, bool> include, Func<RuleSettings, RuleSettings> change)
     {
@@ -374,12 +389,13 @@ public partial record IsoValidationContext
         var c37 = include("SettlementCurrencyRule") ? (OccurrenceRuleSettings)change(SettlementCurrencyRule) : SettlementCurrencyRule;
         var c38 = include("SettlementDetailsRule") ? (AgreementRuleSettings)change(SettlementDetailsRule) : SettlementDetailsRule;
         var c39 = include("SubBalanceAdditionalDetailsRule") ? (MisplacedValueRuleSettings)change(SubBalanceAdditionalDetailsRule) : SubBalanceAdditionalDetailsRule;
-        var c40 = include("TaxCreditRate1Rule") ? (OccurrenceRuleSettings)change(TaxCreditRate1Rule) : TaxCreditRate1Rule;
-        var c41 = include("TaxCreditRate2Rule") ? (OccurrenceRuleSettings)change(TaxCreditRate2Rule) : TaxCreditRate2Rule;
-        var c42 = include("TaxRelatedRateRule") ? (OccurrenceRuleSettings)change(TaxRelatedRateRule) : TaxRelatedRateRule;
-        var c43 = include("TotalSettlementCurrencyRule") ? (OccurrenceRuleSettings)change(TotalSettlementCurrencyRule) : TotalSettlementCurrencyRule;
-        var c44 = include("WithholdingTaxRate1Rule") ? (OccurrenceRuleSettings)change(WithholdingTaxRate1Rule) : WithholdingTaxRate1Rule;
-        var c45 = include("WithholdingTaxRate2Rule") ? (OccurrenceRuleSettings)change(WithholdingTaxRate2Rule) : WithholdingTaxRate2Rule;
-        return this with { AdditionaInformationRule = c0, AdditionalDetailsRule = c1, AdditionalInformationRule = c2, AdditionalInforrmationRule = c3, AdditionalReasonInformationRule = c4, AdditionalReasonInforrmationRule = c5, AgentRole1Rule = c6, ChargesAmountRule = c7, Coexistence35to30TextFieldRule = c8, CoexistenceAmountRule = c9, CoexistenceCharacterSetXRule = c10, CoexistenceIdentificationRule = c11, CoexistenceQuantityRule = c12, CounterpartyIdentificationRule = c13, CurrencyUserDefinedPeriodsRule = c14, DeemedRate1Rule = c15, DeemedRate2Rule = c16, DenominationRule = c17, GrossDistributionRate2Rule = c18, GrossDistributionRate3Rule = c19, GrossDividendRate2Rule = c20, GrossDividendRate3Rule = c21, HoldingAdditionalDetailsRule = c22, HoldingBalanceTypeRule = c23, InvestorCapacityRule = c24, LinkedQuantityRule = c25, NetDistributionRate1Rule = c26, NetDistributionRate2Rule = c27, NetDividendRate1Rule = c28, NetDividendRate2Rule = c29, NettDividendRate1Rule = c30, OtherProcessingRule = c31, SecondLevelTax1Rule = c32, SecondLevelTax2Rule = c33, SettlementCurrency1Rule = c34, SettlementCurrency2Rule = c35, SettlementCurrency5Rule = c36, SettlementCurrencyRule = c37, SettlementDetailsRule = c38, SubBalanceAdditionalDetailsRule = c39, TaxCreditRate1Rule = c40, TaxCreditRate2Rule = c41, TaxRelatedRateRule = c42, TotalSettlementCurrencyRule = c43, WithholdingTaxRate1Rule = c44, WithholdingTaxRate2Rule = c45 };
+        var c40 = include("SupplementaryDataRule") ? (SupplementaryDataRuleSettings)change(SupplementaryDataRule) : SupplementaryDataRule;
+        var c41 = include("TaxCreditRate1Rule") ? (OccurrenceRuleSettings)change(TaxCreditRate1Rule) : TaxCreditRate1Rule;
+        var c42 = include("TaxCreditRate2Rule") ? (OccurrenceRuleSettings)change(TaxCreditRate2Rule) : TaxCreditRate2Rule;
+        var c43 = include("TaxRelatedRateRule") ? (OccurrenceRuleSettings)change(TaxRelatedRateRule) : TaxRelatedRateRule;
+        var c44 = include("TotalSettlementCurrencyRule") ? (OccurrenceRuleSettings)change(TotalSettlementCurrencyRule) : TotalSettlementCurrencyRule;
+        var c45 = include("WithholdingTaxRate1Rule") ? (OccurrenceRuleSettings)change(WithholdingTaxRate1Rule) : WithholdingTaxRate1Rule;
+        var c46 = include("WithholdingTaxRate2Rule") ? (OccurrenceRuleSettings)change(WithholdingTaxRate2Rule) : WithholdingTaxRate2Rule;
+        return this with { AdditionaInformationRule = c0, AdditionalDetailsRule = c1, AdditionalInformationRule = c2, AdditionalInforrmationRule = c3, AdditionalReasonInformationRule = c4, AdditionalReasonInforrmationRule = c5, AgentRole1Rule = c6, ChargesAmountRule = c7, Coexistence35to30TextFieldRule = c8, CoexistenceAmountRule = c9, CoexistenceCharacterSetXRule = c10, CoexistenceIdentificationRule = c11, CoexistenceQuantityRule = c12, CounterpartyIdentificationRule = c13, CurrencyUserDefinedPeriodsRule = c14, DeemedRate1Rule = c15, DeemedRate2Rule = c16, DenominationRule = c17, GrossDistributionRate2Rule = c18, GrossDistributionRate3Rule = c19, GrossDividendRate2Rule = c20, GrossDividendRate3Rule = c21, HoldingAdditionalDetailsRule = c22, HoldingBalanceTypeRule = c23, InvestorCapacityRule = c24, LinkedQuantityRule = c25, NetDistributionRate1Rule = c26, NetDistributionRate2Rule = c27, NetDividendRate1Rule = c28, NetDividendRate2Rule = c29, NettDividendRate1Rule = c30, OtherProcessingRule = c31, SecondLevelTax1Rule = c32, SecondLevelTax2Rule = c33, SettlementCurrency1Rule = c34, SettlementCurrency2Rule = c35, SettlementCurrency5Rule = c36, SettlementCurrencyRule = c37, SettlementDetailsRule = c38, SubBalanceAdditionalDetailsRule = c39, SupplementaryDataRule = c40, TaxCreditRate1Rule = c41, TaxCreditRate2Rule = c42, TaxRelatedRateRule = c43, TotalSettlementCurrencyRule = c44, WithholdingTaxRate1Rule = c45, WithholdingTaxRate2Rule = c46 };
     }
 }

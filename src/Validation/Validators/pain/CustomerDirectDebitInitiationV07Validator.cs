@@ -19,7 +19,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// The CustomerDirectDebitInitiation may or may not contain mandate related information, i.e. extracts from a mandate, such as MandateIdentification or DateOfSignature. The CustomerDirectDebitInitiation message must not be considered as a mandate.
 /// The CustomerDirectDebitInitiation message must not be used by the creditor agent to execute the direct debit instruction(s). The FIToFICustomerDirectDebit message must be used instead.
 /// </remarks>
-[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
+[SpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.")]
 public partial class CustomerDirectDebitInitiationV07Validator : AbstractValidator<ICustomerDirectDebitInitiationV07>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -35,8 +35,16 @@ public partial class CustomerDirectDebitInitiationV07Validator : AbstractValidat
         RuleForEach(x => x.PaymentInformation).SetValidator(paymentInstruction21Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
-        //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
+        // ── SupplementaryDataRule ── each block of the message's SupplementaryData is given to the caller to judge, whose errors are the failures of the rule (the default finds none)
+        // The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
+        // (the rule is read from the prose (translations/SupplementaryDataRule.7b54d5a4.json), and checked by SupplementaryDataChecks.BlocksAreAccepted, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            var rule = ctx.Iso().SupplementaryDataRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in SupplementaryDataChecks.BlocksAreAccepted(x, rule, "SupplementaryDataRule"))
+                ctx.Report("SupplementaryDataRule", "CustomerDirectDebitInitiationV07: The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose. (SupplementaryDataRule).", finding.Property, finding.Detail);
+        });
 
         AddHandWrittenRules();
     }

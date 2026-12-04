@@ -84,20 +84,20 @@ a message with a link has them written out.
 | ✅ | `reda.065.001.02` **latest** | Calendar Report | 53 | 0 | 7 |
 | ✅ | `reda.066.001.01` | Request To Pay Creditor Enrolment Request | 469 | 0 | 23 |
 | ✅ | `reda.066.001.02` **latest** | Request To Pay Creditor Enrolment Request | 499 | 0 | 23 |
-| ✅ | `reda.067.001.01` | Request To Pay Creditor Enrolment Amendment Request | 733 | 0 | 37 |
-| ✅ | `reda.067.001.02` **latest** | Request To Pay Creditor Enrolment Amendment Request | 781 | 0 | 37 |
-| ✅ | `reda.068.001.01` | Request To Pay Creditor Enrolment Cancellation Request | 473 | 0 | 24 |
-| ✅ | `reda.068.001.02` **latest** | Request To Pay Creditor Enrolment Cancellation Request | 506 | 0 | 24 |
-| ✅ | `reda.069.001.01` | Request To Pay Creditor Enrolment Status Report | 483 | 1 | 25 |
-| ✅ | `reda.069.001.02` **latest** | Request To Pay Creditor Enrolment Status Report | 516 | 1 | 25 |
+| ✅ | `reda.067.001.01` | Request To Pay Creditor Enrolment Amendment Request | 734 | 1 | 36 |
+| ✅ | `reda.067.001.02` **latest** | Request To Pay Creditor Enrolment Amendment Request | 782 | 1 | 36 |
+| ✅ | `reda.068.001.01` | Request To Pay Creditor Enrolment Cancellation Request | 474 | 1 | 23 |
+| ✅ | `reda.068.001.02` **latest** | Request To Pay Creditor Enrolment Cancellation Request | 507 | 1 | 23 |
+| ✅ | `reda.069.001.01` | Request To Pay Creditor Enrolment Status Report | 484 | 2 | 24 |
+| ✅ | `reda.069.001.02` **latest** | Request To Pay Creditor Enrolment Status Report | 517 | 2 | 24 |
 | ✅ | `reda.070.001.01` | Request To Pay Debtor Activation Request | 653 | 0 | 33 |
 | ✅ | `reda.070.001.02` **latest** | Request To Pay Debtor Activation Request | 700 | 0 | 33 |
-| ✅ | `reda.071.001.01` | Request To Pay Debtor Activation Amendment Request | 1,203 | 0 | 63 |
-| ✅ | `reda.071.001.02` **latest** | Request To Pay Debtor Activation Amendment Request | 1,290 | 0 | 63 |
-| ✅ | `reda.072.001.01` | Request To Pay Debtor Activation Cancellation Request | 758 | 0 | 40 |
-| ✅ | `reda.072.001.02` **latest** | Request To Pay Debtor Activation Cancellation Request | 813 | 0 | 40 |
-| ✅ | `reda.073.001.01` | Request To Pay Debtor Activation Status Report | 768 | 1 | 41 |
-| ✅ | `reda.073.001.02` **latest** | Request To Pay Debtor Activation Status Report | 823 | 1 | 41 |
+| ✅ | `reda.071.001.01` | Request To Pay Debtor Activation Amendment Request | 1,204 | 1 | 62 |
+| ✅ | `reda.071.001.02` **latest** | Request To Pay Debtor Activation Amendment Request | 1,291 | 1 | 62 |
+| ✅ | `reda.072.001.01` | Request To Pay Debtor Activation Cancellation Request | 759 | 1 | 39 |
+| ✅ | `reda.072.001.02` **latest** | Request To Pay Debtor Activation Cancellation Request | 814 | 1 | 39 |
+| ✅ | `reda.073.001.01` | Request To Pay Debtor Activation Status Report | 769 | 2 | 40 |
+| ✅ | `reda.073.001.02` **latest** | Request To Pay Debtor Activation Status Report | 824 | 2 | 40 |
 | ✅ | `reda.074.001.01` **latest** | Triparty Collateral Unilateral Removal Request | 238 | 9 | 8 |
 | ✅ | `reda.075.001.01` **latest** | Eligible Securities Deletion Request | 96 | 4 | 2 |
 | ✅ | `reda.077.001.01` **latest** | Close Link Deletion Request | 159 | 4 | 2 |

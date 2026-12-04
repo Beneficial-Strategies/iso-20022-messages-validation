@@ -193,70 +193,70 @@ a message with a link has them written out.
 | ✅ | `camt.052.001.01` | Bank To Customer Account Report | 2,064 | 12 | 27 |
 | ✅ | `camt.052.001.02` | Bank To Customer Account Report | 1,764 | 6 | 73 |
 | ✅ | `camt.052.001.03` | Bank To Customer Account Report | 1,965 | 11 | 84 |
-| ✅ | `camt.052.001.04` | Bank To Customer Account Report | 1,974 | 11 | 88 |
-| ✅ | `camt.052.001.05` | Bank To Customer Account Report | 2,170 | 11 | 101 |
-| ✅ | `camt.052.001.06` | Bank To Customer Account Report | 2,210 | 11 | 103 |
-| ✅ | `camt.052.001.07` | Bank To Customer Account Report | 2,624 | 11 | 112 |
-| ✅ | `camt.052.001.08` | Bank To Customer Account Report | 3,525 | 11 | 177 |
-| ✅ | `camt.052.001.09` | Bank To Customer Account Report | 3,525 | 17 | 177 |
-| ✅ | `camt.052.001.10` | Bank To Customer Account Report | 3,541 | 18 | 180 |
-| ✅ | `camt.052.001.11` | Bank To Customer Account Report | 3,551 | 18 | 180 |
-| ✅ | `camt.052.001.12` | Bank To Customer Account Report | 3,712 | 18 | 179 |
-| ✅ | `camt.052.001.13` | Bank To Customer Account Report | 3,781 | 19 | 185 |
-| ✅ | `camt.052.001.14` **latest** | Bank To Customer Account Report | 3,788 | 19 | 185 |
+| ✅ | `camt.052.001.04` | Bank To Customer Account Report | 1,975 | 12 | 87 |
+| ✅ | `camt.052.001.05` | Bank To Customer Account Report | 2,171 | 12 | 100 |
+| ✅ | `camt.052.001.06` | Bank To Customer Account Report | 2,211 | 12 | 102 |
+| ✅ | `camt.052.001.07` | Bank To Customer Account Report | 2,625 | 12 | 111 |
+| ✅ | `camt.052.001.08` | Bank To Customer Account Report | 3,526 | 12 | 176 |
+| ✅ | `camt.052.001.09` | Bank To Customer Account Report | 3,526 | 18 | 176 |
+| ✅ | `camt.052.001.10` | Bank To Customer Account Report | 3,542 | 19 | 179 |
+| ✅ | `camt.052.001.11` | Bank To Customer Account Report | 3,552 | 19 | 179 |
+| ✅ | `camt.052.001.12` | Bank To Customer Account Report | 3,713 | 19 | 178 |
+| ✅ | `camt.052.001.13` | Bank To Customer Account Report | 3,782 | 20 | 184 |
+| ✅ | `camt.052.001.14` **latest** | Bank To Customer Account Report | 3,789 | 20 | 184 |
 | ✅ | `camt.053.001.01` | Bank To Customer Statement | 2,065 | 12 | 27 |
 | ✅ | `camt.053.001.02` | Bank To Customer Statement | 1,765 | 6 | 73 |
 | ✅ | `camt.053.001.03` | Bank To Customer Statement | 1,962 | 11 | 84 |
-| ✅ | `camt.053.001.04` | Bank To Customer Statement | 1,971 | 11 | 88 |
-| ✅ | `camt.053.001.05` | Bank To Customer Statement | 2,171 | 11 | 101 |
-| ✅ | `camt.053.001.06` | Bank To Customer Statement | 2,211 | 11 | 103 |
-| ✅ | `camt.053.001.07` | Bank To Customer Statement | 2,625 | 11 | 112 |
-| ✅ | `camt.053.001.08` | Bank To Customer Statement | 3,526 | 11 | 177 |
-| ✅ | `camt.053.001.09` | Bank To Customer Statement | 3,526 | 17 | 177 |
-| ✅ | `camt.053.001.10` | Bank To Customer Statement | 3,542 | 18 | 180 |
-| ✅ | `camt.053.001.11` | Bank To Customer Statement | 3,552 | 18 | 180 |
-| ✅ | `camt.053.001.12` | Bank To Customer Statement | 3,713 | 18 | 179 |
-| ✅ | `camt.053.001.13` | Bank To Customer Statement | 3,782 | 19 | 185 |
-| ✅ | `camt.053.001.14` **latest** | Bank To Customer Statement | 3,789 | 19 | 185 |
+| ✅ | `camt.053.001.04` | Bank To Customer Statement | 1,972 | 12 | 87 |
+| ✅ | `camt.053.001.05` | Bank To Customer Statement | 2,172 | 12 | 100 |
+| ✅ | `camt.053.001.06` | Bank To Customer Statement | 2,212 | 12 | 102 |
+| ✅ | `camt.053.001.07` | Bank To Customer Statement | 2,626 | 12 | 111 |
+| ✅ | `camt.053.001.08` | Bank To Customer Statement | 3,527 | 12 | 176 |
+| ✅ | `camt.053.001.09` | Bank To Customer Statement | 3,527 | 18 | 176 |
+| ✅ | `camt.053.001.10` | Bank To Customer Statement | 3,543 | 19 | 179 |
+| ✅ | `camt.053.001.11` | Bank To Customer Statement | 3,553 | 19 | 179 |
+| ✅ | `camt.053.001.12` | Bank To Customer Statement | 3,714 | 19 | 178 |
+| ✅ | `camt.053.001.13` | Bank To Customer Statement | 3,783 | 20 | 184 |
+| ✅ | `camt.053.001.14` **latest** | Bank To Customer Statement | 3,790 | 20 | 184 |
 | ✅ | `camt.054.001.01` | Bank To Customer Debit Credit Notification | 1,993 | 11 | 23 |
 | ✅ | `camt.054.001.02` | Bank To Customer Debit Credit Notification | 1,730 | 5 | 69 |
 | ✅ | `camt.054.001.03` | Bank To Customer Debit Credit Notification | 1,927 | 10 | 80 |
-| ✅ | `camt.054.001.04` | Bank To Customer Debit Credit Notification | 1,936 | 10 | 84 |
-| ✅ | `camt.054.001.05` | Bank To Customer Debit Credit Notification | 2,136 | 10 | 97 |
-| ✅ | `camt.054.001.06` | Bank To Customer Debit Credit Notification | 2,175 | 10 | 99 |
-| ✅ | `camt.054.001.07` | Bank To Customer Debit Credit Notification | 2,579 | 10 | 108 |
-| ✅ | `camt.054.001.08` | Bank To Customer Debit Credit Notification | 3,480 | 10 | 173 |
-| ✅ | `camt.054.001.09` | Bank To Customer Debit Credit Notification | 3,480 | 16 | 173 |
-| ✅ | `camt.054.001.10` | Bank To Customer Debit Credit Notification | 3,496 | 17 | 176 |
-| ✅ | `camt.054.001.11` | Bank To Customer Debit Credit Notification | 3,506 | 17 | 176 |
-| ✅ | `camt.054.001.12` | Bank To Customer Debit Credit Notification | 3,667 | 17 | 175 |
-| ✅ | `camt.054.001.13` | Bank To Customer Debit Credit Notification | 3,736 | 18 | 181 |
-| ✅ | `camt.054.001.14` **latest** | Bank To Customer Debit Credit Notification | 3,743 | 18 | 181 |
+| ✅ | `camt.054.001.04` | Bank To Customer Debit Credit Notification | 1,937 | 11 | 83 |
+| ✅ | `camt.054.001.05` | Bank To Customer Debit Credit Notification | 2,137 | 11 | 96 |
+| ✅ | `camt.054.001.06` | Bank To Customer Debit Credit Notification | 2,176 | 11 | 98 |
+| ✅ | `camt.054.001.07` | Bank To Customer Debit Credit Notification | 2,580 | 11 | 107 |
+| ✅ | `camt.054.001.08` | Bank To Customer Debit Credit Notification | 3,481 | 11 | 172 |
+| ✅ | `camt.054.001.09` | Bank To Customer Debit Credit Notification | 3,481 | 17 | 172 |
+| ✅ | `camt.054.001.10` | Bank To Customer Debit Credit Notification | 3,497 | 18 | 175 |
+| ✅ | `camt.054.001.11` | Bank To Customer Debit Credit Notification | 3,507 | 18 | 175 |
+| ✅ | `camt.054.001.12` | Bank To Customer Debit Credit Notification | 3,668 | 18 | 174 |
+| ✅ | `camt.054.001.13` | Bank To Customer Debit Credit Notification | 3,737 | 19 | 180 |
+| ✅ | `camt.054.001.14` **latest** | Bank To Customer Debit Credit Notification | 3,744 | 19 | 180 |
 | ✅ | `camt.055.001.01` | Customer Payment Cancellation Request | 1,659 | 22 | 81 |
 | ✅ | `camt.055.001.02` | Customer Payment Cancellation Request | 1,683 | 22 | 84 |
-| ✅ | `camt.055.001.03` | Customer Payment Cancellation Request | 1,686 | 22 | 86 |
-| ✅ | `camt.055.001.04` | Customer Payment Cancellation Request | 1,852 | 22 | 95 |
-| ✅ | `camt.055.001.05` | Customer Payment Cancellation Request | 1,888 | 22 | 98 |
-| ✅ | `camt.055.001.06` | Customer Payment Cancellation Request | 1,904 | 22 | 100 |
-| ✅ | `camt.055.001.07` | Customer Payment Cancellation Request | 2,076 | 22 | 105 |
-| ✅ | `camt.055.001.08` | Customer Payment Cancellation Request | 2,985 | 22 | 170 |
-| ✅ | `camt.055.001.09` | Customer Payment Cancellation Request | 3,019 | 20 | 177 |
-| ✅ | `camt.055.001.10` | Customer Payment Cancellation Request | 3,019 | 31 | 177 |
-| ✅ | `camt.055.001.11` | Customer Payment Cancellation Request | 3,019 | 31 | 177 |
-| ✅ | `camt.055.001.12` | Customer Payment Cancellation Request | 3,193 | 33 | 176 |
-| ✅ | `camt.055.001.13` **latest** | Customer Payment Cancellation Request | 3,197 | 33 | 176 |
+| ✅ | `camt.055.001.03` | Customer Payment Cancellation Request | 1,687 | 23 | 85 |
+| ✅ | `camt.055.001.04` | Customer Payment Cancellation Request | 1,853 | 23 | 94 |
+| ✅ | `camt.055.001.05` | Customer Payment Cancellation Request | 1,889 | 23 | 97 |
+| ✅ | `camt.055.001.06` | Customer Payment Cancellation Request | 1,905 | 23 | 99 |
+| ✅ | `camt.055.001.07` | Customer Payment Cancellation Request | 2,077 | 23 | 104 |
+| ✅ | `camt.055.001.08` | Customer Payment Cancellation Request | 2,986 | 23 | 169 |
+| ✅ | `camt.055.001.09` | Customer Payment Cancellation Request | 3,020 | 21 | 176 |
+| ✅ | `camt.055.001.10` | Customer Payment Cancellation Request | 3,020 | 32 | 176 |
+| ✅ | `camt.055.001.11` | Customer Payment Cancellation Request | 3,020 | 32 | 176 |
+| ✅ | `camt.055.001.12` | Customer Payment Cancellation Request | 3,194 | 34 | 175 |
+| ✅ | `camt.055.001.13` **latest** | Customer Payment Cancellation Request | 3,198 | 34 | 175 |
 | ✅ | `camt.056.001.01` | FI To FI Payment Cancellation Request | 1,594 | 17 | 77 |
 | ✅ | `camt.056.001.02` | FI To FI Payment Cancellation Request | 1,618 | 17 | 80 |
-| ✅ | `camt.056.001.03` | FI To FI Payment Cancellation Request | 1,621 | 17 | 82 |
-| ✅ | `camt.056.001.04` | FI To FI Payment Cancellation Request | 1,787 | 17 | 91 |
-| ✅ | `camt.056.001.05` | FI To FI Payment Cancellation Request | 1,823 | 17 | 94 |
-| ✅ | `camt.056.001.06` | FI To FI Payment Cancellation Request | 1,835 | 17 | 96 |
-| ✅ | `camt.056.001.07` | FI To FI Payment Cancellation Request | 2,007 | 17 | 101 |
-| ✅ | `camt.056.001.08` | FI To FI Payment Cancellation Request | 2,902 | 17 | 166 |
-| ✅ | `camt.056.001.09` | FI To FI Payment Cancellation Request | 2,936 | 15 | 173 |
-| ✅ | `camt.056.001.10` | FI To FI Payment Cancellation Request | 2,936 | 26 | 173 |
-| ✅ | `camt.056.001.11` | FI To FI Payment Cancellation Request | 3,102 | 28 | 172 |
-| ✅ | `camt.056.001.12` **latest** | FI To FI Payment Cancellation Request | 3,106 | 28 | 172 |
+| ✅ | `camt.056.001.03` | FI To FI Payment Cancellation Request | 1,622 | 18 | 81 |
+| ✅ | `camt.056.001.04` | FI To FI Payment Cancellation Request | 1,788 | 18 | 90 |
+| ✅ | `camt.056.001.05` | FI To FI Payment Cancellation Request | 1,824 | 18 | 93 |
+| ✅ | `camt.056.001.06` | FI To FI Payment Cancellation Request | 1,836 | 18 | 95 |
+| ✅ | `camt.056.001.07` | FI To FI Payment Cancellation Request | 2,008 | 18 | 100 |
+| ✅ | `camt.056.001.08` | FI To FI Payment Cancellation Request | 2,903 | 18 | 165 |
+| ✅ | `camt.056.001.09` | FI To FI Payment Cancellation Request | 2,937 | 16 | 172 |
+| ✅ | `camt.056.001.10` | FI To FI Payment Cancellation Request | 2,937 | 27 | 172 |
+| ✅ | `camt.056.001.11` | FI To FI Payment Cancellation Request | 3,103 | 29 | 171 |
+| ✅ | `camt.056.001.12` **latest** | FI To FI Payment Cancellation Request | 3,107 | 29 | 171 |
 | ✅ | `camt.057.001.02` | Notification To Receive | 909 | 14 | 36 |
 | ✅ | `camt.057.001.03` | Notification To Receive | 926 | 14 | 39 |
 | ✅ | `camt.057.001.04` | Notification To Receive | 1,074 | 14 | 45 |

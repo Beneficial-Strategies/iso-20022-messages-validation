@@ -139,8 +139,8 @@ a message with a link has them written out.
 | ✅ | `auth.071.001.01` | Securities Financing Reporting Transaction Reused Collateral Data Report | 203 | 0 | 12 |
 | ✅ | `auth.071.001.02` **latest** | Securities Financing Reporting Transaction Reused Collateral Data Report | 272 | 3 | 12 |
 | ✅ | `auth.072.001.01` **latest** | Settlement Internaliser Report | 1,047 | 0 | 2 |
-| ✅ | `auth.076.001.01` **latest** | Financial Supervised Party Identity Report | 142 | 0 | 6 |
-| ✅ | `auth.077.001.01` **latest** | Financial Benchmark Report | 242 | 16 | 11 |
+| ✅ | `auth.076.001.01` **latest** | Financial Supervised Party Identity Report | 143 | 1 | 5 |
+| ✅ | `auth.077.001.01` **latest** | Financial Benchmark Report | 243 | 17 | 10 |
 | ✅ | `auth.078.001.01` | Securities Financing Reporting Pairing Request | 42 | 0 | 2 |
 | ✅ | `auth.078.001.02` **latest** | Securities Financing Reporting Pairing Request | 71 | 0 | 2 |
 | ✅ | `auth.079.001.01` | Securities Financing Reporting Transaction State Report | 1,175 | 0 | 438 |
