@@ -19,6 +19,8 @@ public partial class SecuritiesTransactionPrice4Validator : AbstractValidator<IS
         // At least one of the 2 elements must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "SecuritiesTransactionPrice4: At least one of the 2 elements must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Value is not null) || (x?.Type is not null)))

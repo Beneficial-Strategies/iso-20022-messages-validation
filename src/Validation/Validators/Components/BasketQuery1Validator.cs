@@ -19,6 +19,8 @@ public partial class BasketQuery1Validator : AbstractValidator<IBasketQuery1>
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "BasketQuery1: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Structurer is not null) || (x?.Identifier is not null) || (x?.ISIN is not null)))

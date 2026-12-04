@@ -23,6 +23,8 @@ public partial class QuantityTerm1Validator : AbstractValidator<IQuantityTerm1>
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "QuantityTerm1: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Quantity is not null) || (x?.UnitOfMeasure is not null) || (x?.Value is not null) || (x?.TimeUnit is not null)))

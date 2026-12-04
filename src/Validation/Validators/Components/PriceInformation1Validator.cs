@@ -29,6 +29,8 @@ public partial class PriceInformation1Validator : AbstractValidator<IPriceInform
         // (the rule is read from the prose (translations/ValueRule.a193faa7.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().ValueRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("ValueRule", "PriceInformation1: If Type is not MRKT, then Value may not be expressed with UnknownIndicator. (ValueRule).", property, expected);
             if (x?.Type != TypeOfPrice5Code.Market)

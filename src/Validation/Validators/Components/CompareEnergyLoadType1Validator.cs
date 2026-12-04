@@ -19,6 +19,8 @@ public partial class CompareEnergyLoadType1Validator : AbstractValidator<ICompar
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "CompareEnergyLoadType1: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Value1 is not null) || (x?.Value2 is not null)))

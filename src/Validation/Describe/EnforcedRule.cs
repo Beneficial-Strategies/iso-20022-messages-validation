@@ -13,6 +13,9 @@ public enum EnforcedBy
 
     /// <summary>A rule of the specification that a validator checks, by its name in the specification.</summary>
     SpecificationRule = 2,
+
+    /// <summary>A validation that the caller supplied for the context (<see cref="IsoValidationContext.CustomValidations"/>); only <see cref="ValidatorDescriptionExtensions.DescribeRules(FluentValidation.IValidator, IsoValidationContext)"/> lists it.</summary>
+    CustomValidation = 3,
 }
 
 /// <summary>What a rule is about.</summary>
@@ -41,6 +44,9 @@ public enum EnforcedKind
 
     /// <summary>A rule of the specification, by its name.</summary>
     SpecificationRule = 7,
+
+    /// <summary>A validation supplied by the caller.</summary>
+    CustomValidation = 8,
 }
 
 /// <summary>Whether a rule is enforced.</summary>
@@ -54,10 +60,13 @@ public enum EnforcementStatus
 
     /// <summary>The rule is not decided by the message: it is given to a delegate of the validation context, and is enforced as far as the caller's delegate enforces it (by default, not at all).</summary>
     Delegated = 2,
+
+    /// <summary>The rule is turned off in the context that was described (<see cref="RuleSeverity.None"/>): it is not checked.</summary>
+    TurnedOff = 3,
 }
 
 /// <summary>
-/// One thing that a validator enforces on an instance of a message or of a component, as <see cref="ValidatorDescriptionExtensions.DescribeRules"/> finds it by walking the validator
+/// One thing that a validator enforces on an instance of a message or of a component, as <see cref="ValidatorDescriptionExtensions.DescribeRules(FluentValidation.IValidator)"/> finds it by walking the validator
 /// and the types of what it validates. It carries no data of any message.
 /// </summary>
 public sealed record EnforcedRule
@@ -97,4 +106,13 @@ public sealed record EnforcedRule
 
     /// <summary>Whether the rule applies only when something else is so (a condition of the validator).</summary>
     public bool Conditional { get; init; }
+
+    /// <summary>The rule is a guideline (advice), not a condition. Set for a rule that is <see cref="EnforcementStatus.Delegated"/>.</summary>
+    public bool Guideline { get; init; }
+
+    /// <summary>What a failure of the rule is in the context that was described: an error, a warning. <see langword="null"/> when no context was given.</summary>
+    public RuleSeverity? Severity { get; init; }
+
+    /// <summary>Whether the caller supplied the delegate that a rule with the status <see cref="EnforcementStatus.Delegated"/> calls, in the context that was described; <see langword="null"/> when no context was given or the rule is not delegated. Without one, the rule enforces nothing.</summary>
+    public bool? CallerSupplied { get; init; }
 }

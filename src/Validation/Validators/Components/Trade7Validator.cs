@@ -105,6 +105,8 @@ public partial class Trade7Validator : AbstractValidator<ITrade7>
         // (the rule is read from the prose (translations/OptionIndicatorRule.a05aac09.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OptionIndicatorRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OptionIndicatorRule", "Trade7: If ForeignExchangeTradeProduct is equal to 'SWAP' (Foreign Exchange Swap), then SwapLeg must be present. (OptionIndicatorRule).", property, expected);
             if (x?.ForeignExchangeTradeProduct == UnderlyingProductIdentifier1Code.ForeignExchangeSWAP)

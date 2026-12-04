@@ -73,6 +73,8 @@ public partial class ReceiveInformation12Validator : AbstractValidator<IReceiveI
         // (the rule is read from the prose (translations/ReceiversIntermediaryDetailsRule.9e75a384.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().ReceiversIntermediaryDetailsRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("ReceiversIntermediaryDetailsRule", "ReceiveInformation12: If PhysicalTransferDetails is present, then SettlementPartiesDetails/ReceiversIntermediaryDetails is not allowed. (ReceiversIntermediaryDetailsRule).", property, expected);
             if (x?.PhysicalTransferDetails is not null)

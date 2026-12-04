@@ -48,6 +48,8 @@ public partial class Security48Validator : AbstractValidator<ISecurity48>
         // (the rule is read from the prose (translations/OneElementPresentRule.5026569d.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "Security48: Following Must be True /Identification Must be present Or /ClassificationType Must be present Or /Quantity Must be present Or /NominalValue Must be present Or /Quality Must be present Or /Maturity Must be present Or /IssuerIdentification Must be present Or /IssuerCountry Must be present Or /Type Must be present Or /UnitPrice Must be present Or /ExclusiveArrangement Must be present Or /MarketValue Must be present Or /AvailableForCollateralReuse Must be present Or /HaircutOrMargin Must be present (OneElementPresentRule).", property, expected);
             if (!((x?.Identification is not null) || (x?.ClassificationType is not null) || (x?.Quantity is not null) || (x?.NominalValue is not null) || (x?.Quality is not null) || (x?.Maturity is not null) || (x?.IssuerIdentification is not null) || (x?.IssuerCountry is not null) || ((x?.Type?.Any() ?? false)) || (x?.UnitPrice is not null) || (x?.ExclusiveArrangement is not null) || (x?.MarketValue is not null) || (x?.AvailableForCollateralReuse is not null) || (x?.HaircutOrMargin is not null)))

@@ -52,6 +52,8 @@ public partial class TransferCancellationStatusReportV04Validator : AbstractVali
         // (the rule is read from the prose (translations/RelatedReferenceRule.6b94c1fc.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().RelatedReferenceRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("RelatedReferenceRule", "TransferCancellationStatusReportV04: If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014. (RelatedReferenceRule).", property, expected);
             if ((x?.Reference as BeneficialStrategies.Iso20022.Choices.References40Choice.IRelatedReference)?.MessageName is not null)

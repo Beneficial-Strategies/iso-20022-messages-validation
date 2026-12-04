@@ -96,6 +96,8 @@ public partial class AccountHoldingInformationV04Validator : AbstractValidator<I
         // (the rule is read from the prose (translations/NomineeAccountServicerRule.be277fa4.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().NomineeAccountServicerRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("NomineeAccountServicerRule", "AccountHoldingInformationV04: NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer. (NomineeAccountServicerRule).", property, expected);
             if (x?.NomineeAccount?.Servicer is not null)
@@ -110,6 +112,8 @@ public partial class AccountHoldingInformationV04Validator : AbstractValidator<I
         // (the rule is read from the prose (translations/DesignationRule.33491a40.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().DesignationRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("DesignationRule", "AccountHoldingInformationV04: If ProductTransfer/Portfolio/ISA is present, then TransferorAccount/Designation is not allowed. If ProductTransfer/Portfolio/Portfolio is present, then TransferorAccount/Designation is allowed. (DesignationRule).", property, expected);
             if ((x?.ProductTransfer ?? []).Any(i1 => (i1?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null))
@@ -124,6 +128,8 @@ public partial class AccountHoldingInformationV04Validator : AbstractValidator<I
         // (the rule is read from the prose (translations/ISARule.626593e4.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().ISARule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("ISARule", "AccountHoldingInformationV04: If ProductTransfer/Portfolio/ISA is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If ProductTransfer/Portfolio/ISA is present, then the message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed. (ISARule).", property, expected);
             if (((x?.ProductTransfer ?? []).All(i1 => (i1?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null)) && ((x?.ProductTransfer ?? []).Any(i2 => (i2?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null)))

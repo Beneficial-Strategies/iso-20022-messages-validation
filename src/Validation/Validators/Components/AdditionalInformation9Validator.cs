@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Additional specific modification criteria.
 /// </remarks>
-[DelegatedSpecificationRule("QuantityRule", "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised.", "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.")]
+[SpecificationRule("QuantityRule", "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised.")]
 [DelegatedSpecificationRule("PartyRule", "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified.", "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data")]
 [SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
 [SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
@@ -39,9 +39,16 @@ public partial class AdditionalInformation9Validator : AbstractValidator<IAdditi
         RuleFor(x => x.ReceivingParty1).SetValidator(partyIdentificationAndAccount43Validator!);
         RuleFor(x => x.ProcessingStatus).SetValidator(processingStatus39ChoiceValidator!);
 
-        // QuantityRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.
-        //   If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised.
-        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "QuantityRule", "AdditionalInformation9", "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised."));
+        // ── QuantityRule ── Quantity, when in use, is asked of the caller: was its use agreed (a failure for each error it returns)
+        // If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised.
+        // (the rule is read from the prose (translations/QuantityRule.8863eb69.json), and checked by AgreementChecks.UsedElementsAreAgreed, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            var rule = ctx.Iso().QuantityRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in AgreementChecks.UsedElementsAreAgreed(x, rule, "QuantityRule", "Quantity"))
+                ctx.Report("QuantityRule", "AdditionalInformation9: If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised. (QuantityRule).", finding.Property, finding.Detail);
+        });
 
         // PartyRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data
         //   Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified.

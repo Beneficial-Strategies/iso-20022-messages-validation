@@ -79,7 +79,7 @@ public class CustomizationExampleTests(Xunit.Abstractions.ITestOutputHelper outp
                     // the convention of this company: the identification of a message starts with the code of the sender
                     var sender = ((ICustomerCreditTransferInitiationV13)message).GroupHeader.MessageIdentification.ToString()![..4];
                     return partners.Find(sender) is { } partner
-                        ? state.SetCustomProperty("partner", partner).WithAgreement(use => partner.AgreedElements.Contains(use.Element))
+                        ? state.SetCustomProperty("partner", partner).WithAgreement(use => partner.AgreedElements.Contains(use.Element) ? [] : [$"{use.Element} is not agreed with {partner.Name}"])
                         : state;
                 });
         });

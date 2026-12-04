@@ -24,22 +24,22 @@ public class AgreementTests(Xunit.Abstractions.ITestOutputHelper output)
     [Fact]
     public void WhereTheCallerSaysThereIsNoAgreement_TheUseIsAFailure_NamingTheElement()
     {
-        var failure = Assert.Single(Failures(Used(), IsoValidationContext.Default.WithAgreement(_ => false)));
+        var failure = Assert.Single(Failures(Used(), IsoValidationContext.Default.WithAgreement(_ => ["not agreed"])));
         output.WriteLine(failure.PropertyName + " | " + failure.ErrorMessage);
 
         Assert.Equal("OtherProcessing", failure.PropertyName);
-        Assert.Contains("is used and no agreement for its use is known", failure.ErrorMessage);
+        Assert.Contains("not agreed", failure.ErrorMessage);
     }
 
     [Fact]
     public void AnElementThatIsNotInUse_NeedsNoAgreement() =>
-        Assert.Empty(Failures(IsoDataFactory.With(Used(), b => b.Set(x => x.OtherProcessing).To([])), IsoValidationContext.Default.WithAgreement(_ => false)));
+        Assert.Empty(Failures(IsoDataFactory.With(Used(), b => b.Set(x => x.OtherProcessing).To([])), IsoValidationContext.Default.WithAgreement(_ => ["not agreed"])));
 
     [Fact]
     public void TheCallerIsAskedWithTheRule_TheType_AndTheElement()
     {
         var asked = new List<AgreementCandidate>();
-        _ = Failures(Used(), IsoValidationContext.Default.WithAgreement(c => { asked.Add(c); return true; }));
+        _ = Failures(Used(), IsoValidationContext.Default.WithAgreement(c => { asked.Add(c); return []; }));
 
         var candidate = Assert.Single(asked);
         Assert.Equal("OtherProcessingRule", candidate.Rule);
@@ -50,7 +50,7 @@ public class AgreementTests(Xunit.Abstractions.ITestOutputHelper output)
     [Fact]
     public void ARuleCanBeChangedOnItsOwn_WithoutTheOthers()
     {
-        var state = IsoValidationContext.Default with { OtherProcessingRule = new AgreementRuleSettings { IsAgreed = _ => false, Severity = RuleSeverity.Warning } };
+        var state = IsoValidationContext.Default with { OtherProcessingRule = new AgreementRuleSettings { CheckAgreement = _ => ["not agreed"], Severity = RuleSeverity.Warning } };
         var failure = Assert.Single(Failures(Used(), state));
 
         Assert.Equal(FluentValidation.Severity.Warning, failure.Severity);
@@ -61,7 +61,7 @@ public class AgreementTests(Xunit.Abstractions.ITestOutputHelper output)
     public void WhereBilateralAgreementsAreNotEnabled_AnyUseIsAFailure_AndTheCallerIsNotAsked()
     {
         var asked = 0;
-        var state = IsoValidationContext.Default.WithAgreement(_ => { asked++; return true; }).WithBilateralAgreements(false);
+        var state = IsoValidationContext.Default.WithAgreement(_ => { asked++; return []; }).WithBilateralAgreements(false);
 
         var failure = Assert.Single(Failures(Used(), state));
 
@@ -74,7 +74,7 @@ public class AgreementTests(Xunit.Abstractions.ITestOutputHelper output)
     public void WhereBilateralAgreementsAreEnabled_TheCallerChecksWhatTheMessageProvides_AgainstTheAgreement()
     {
         var seen = new List<object?>();
-        _ = Failures(Used(), IsoValidationContext.Default.WithBilateralAgreements(true).WithAgreement(c => { seen.Add(c.Value); return false; }));
+        _ = Failures(Used(), IsoValidationContext.Default.WithBilateralAgreements(true).WithAgreement(c => { seen.Add(c.Value); return ["no"]; }));
 
         var provided = Assert.IsAssignableFrom<System.Collections.IEnumerable>(Assert.Single(seen));
         Assert.NotEmpty(provided.Cast<object>());
@@ -83,4 +83,19 @@ public class AgreementTests(Xunit.Abstractions.ITestOutputHelper output)
     [Fact]
     public void ByDefault_AgreementsAreEnabled_AndEveryUseIsAgreed() =>
         Assert.True(IsoValidationContext.Default.OtherProcessingRule.BilateralAgreementsEnabled);
+
+    [Fact]
+    public void TheComponentThatMustBeAgreed_IsAFailureWhereAgreementsAreNotEnabled_AndIsGivenToTheCallerWhereTheyAre()
+    {
+        var component = IsoSample.Minimal<ISubAccountIdentification10>();
+        var validator = new SubAccountIdentification10Validator();
+
+        var off = validator.ValidateWith(component, IsoValidationContext.Default.WithBilateralAgreements(false)).Errors.Where(e => e.ErrorCode == "SubSafekeepingReportingRule").ToList();
+        var given = new List<AgreementCandidate>();
+        var on = validator.ValidateWith(component, IsoValidationContext.Default.WithAgreement(c => { given.Add(c); return ["not in the agreement"]; })).Errors.Where(e => e.ErrorCode == "SubSafekeepingReportingRule").ToList();
+
+        Assert.Contains("Data not allowed when bilateral agreements not enabled", Assert.Single(off).ErrorMessage);
+        Assert.Contains("not in the agreement", Assert.Single(on).ErrorMessage);
+        Assert.Same(component, Assert.Single(given).Value);
+    }
 }

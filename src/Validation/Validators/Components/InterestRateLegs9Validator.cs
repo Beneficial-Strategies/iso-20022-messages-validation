@@ -24,6 +24,8 @@ public partial class InterestRateLegs9Validator : AbstractValidator<IInterestRat
         // At least one of the 2 elements must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "InterestRateLegs9: At least one of the 2 elements must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.FirstLeg is not null) || (x?.SecondLeg is not null)))

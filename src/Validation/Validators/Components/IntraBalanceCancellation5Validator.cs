@@ -36,6 +36,8 @@ public partial class IntraBalanceCancellation5Validator : AbstractValidator<IInt
         // (the rule is read from the prose (translations/CashAccountRule.9e7edaff.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().CashAccountRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("CashAccountRule", "IntraBalanceCancellation5: CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both. (CashAccountRule).", property, expected);
             if (!(x?.CashAccount is not null))
@@ -75,6 +77,8 @@ public partial class IntraBalanceCancellation5Validator : AbstractValidator<IInt
         // (the rule is read from the prose (translations/ProcessingStatusRule.452acd38.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().ProcessingStatusRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("ProcessingStatusRule", "IntraBalanceCancellation5: ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both. (ProcessingStatusRule).", property, expected);
             if (!(x?.ProcessingStatus is not null))

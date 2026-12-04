@@ -50,6 +50,8 @@ public partial class ISATransfer19Validator : AbstractValidator<IISATransfer19>
         // (the rule is read from the prose (translations/ISARule.6dd4736a.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().ISARule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("ISARule", "ISATransfer19: If any occurrence of ProductTransfer/Portfolio/ISA or ProductTransfer/Portfolio/Portfolio is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If any occurrence of ProductTransfer/Portfolio/ISA or ProductTransfer/Portfolio/Portfolio is present then the elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed. (ISARule).", property, expected);
             if (((x?.ProductTransferAndReference?.ProductTransfer ?? []).Any(i1 => (i1?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IISA) is not null)) || ((x?.ProductTransferAndReference?.ProductTransfer ?? []).Any(i2 => (i2?.Portfolio as BeneficialStrategies.Iso20022.Choices.ISAPortfolio1Choice.IPortfolio) is not null)))
@@ -112,6 +114,8 @@ public partial class ISATransfer19Validator : AbstractValidator<IISATransfer19>
         // (the rule is read from the prose (translations/NomineeAccountServicerRule.be277fa4.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().NomineeAccountServicerRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("NomineeAccountServicerRule", "ISATransfer19: NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer. (NomineeAccountServicerRule).", property, expected);
             if (x?.NomineeAccount?.Servicer is not null)

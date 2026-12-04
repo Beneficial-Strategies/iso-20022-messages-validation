@@ -23,6 +23,8 @@ public partial class ContractValuationData8Validator : AbstractValidator<IContra
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "ContractValuationData8: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.ContractValue is not null) || (x?.TimeStamp is not null) || (x?.Type is not null) || (x?.Delta is not null)))

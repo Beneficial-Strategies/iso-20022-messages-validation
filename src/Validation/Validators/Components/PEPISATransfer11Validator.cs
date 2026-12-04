@@ -94,6 +94,8 @@ public partial class PEPISATransfer11Validator : AbstractValidator<IPEPISATransf
         // (the rule is read from the prose (translations/NomineeAccountServicerRule.be277fa4.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().NomineeAccountServicerRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("NomineeAccountServicerRule", "PEPISATransfer11: NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer. (NomineeAccountServicerRule).", property, expected);
             if (x?.NomineeAccount?.Servicer is not null)

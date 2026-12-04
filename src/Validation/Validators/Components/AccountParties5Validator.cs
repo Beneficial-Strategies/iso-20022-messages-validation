@@ -55,6 +55,8 @@ public partial class AccountParties5Validator : AbstractValidator<IAccountPartie
         // (the rule is read from the prose (translations/BeneficiaryRule.ede1ff35.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().BeneficiaryRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("BeneficiaryRule", "AccountParties5: If CustodianForMinor is present, then at least one occurrence of Beneficiary must be present. (BeneficiaryRule).", property, expected);
             if (x?.CustodianForMinor is not null)

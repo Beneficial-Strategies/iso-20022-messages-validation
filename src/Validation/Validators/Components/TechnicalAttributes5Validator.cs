@@ -19,6 +19,8 @@ public partial class TechnicalAttributes5Validator : AbstractValidator<ITechnica
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "TechnicalAttributes5: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.TechnicalRecordIdentification is not null) || (x?.ReconciliationFlag is not null) || (x?.ReportReceiptTimeStamp is not null)))

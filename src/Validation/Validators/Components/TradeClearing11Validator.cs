@@ -23,6 +23,8 @@ public partial class TradeClearing11Validator : AbstractValidator<ITradeClearing
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "TradeClearing11: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.ClearingObligation is not null) || (x?.ClearingStatus is not null) || (x?.IntraGroup is not null)))

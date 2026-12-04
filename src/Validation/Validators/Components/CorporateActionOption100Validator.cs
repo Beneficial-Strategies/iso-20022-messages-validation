@@ -89,6 +89,8 @@ public partial class CorporateActionOption100Validator : AbstractValidator<ICorp
         // (the rule is read from the prose (translations/RevocabilityPeriodRule.2e4a4556.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().RevocabilityPeriodRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("RevocabilityPeriodRule", "CorporateActionOption100: If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed. (RevocabilityPeriodRule).", property, expected);
             if ((RuleOps.IsText(x?.WithdrawalAllowedIndicator, "true")) || (RuleOps.IsText(x?.ChangeAllowedIndicator, "true")))

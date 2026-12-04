@@ -20,6 +20,8 @@ public partial class TransferReference2Validator : AbstractValidator<ITransferRe
         // (the rule is read from the prose (translations/ReferenceRule.d73a64c4.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().ReferenceRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("ReferenceRule", "TransferReference2: At least TransferReference or TransferConfirmationReference must be present. (ReferenceRule).", property, expected);
             if (!((x?.TransferReference is not null) || (x?.TransferConfirmationReference is not null)))

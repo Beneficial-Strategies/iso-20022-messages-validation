@@ -25,6 +25,8 @@ public partial class DerivativeEvent6Validator : AbstractValidator<IDerivativeEv
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "DerivativeEvent6: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Type is not null) || (x?.Identification is not null) || (x?.TimeStamp is not null) || (x?.AmendmentIndicator is not null)))

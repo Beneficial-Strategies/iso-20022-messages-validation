@@ -24,6 +24,8 @@ public partial class FinancialInstrument53Validator : AbstractValidator<IFinanci
         // At least one of 5 elements must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "FinancialInstrument53: At least one of 5 elements must be present. (OneElementPresentRule).", property, expected);
             if (!((((x?.ISIN ?? []).All(i1 => RuleOps.Has(i1))) && ((x?.ISIN?.Any() ?? false))) || (((x?.LEI ?? []).All(i2 => RuleOps.Has(i2))) && ((x?.LEI?.Any() ?? false)))))

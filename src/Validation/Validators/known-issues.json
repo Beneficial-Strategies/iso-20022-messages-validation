@@ -523,89 +523,45 @@
   "why": "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data",
   "text": "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified."
  },
- "AdditionalInformation11.QuantityRule": {
-  "why": "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.",
-  "text": "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised."
- },
  "AdditionalInformation12.PartyRule": {
   "why": "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data",
   "text": "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified."
- },
- "AdditionalInformation12.QuantityRule": {
-  "why": "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.",
-  "text": "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised."
  },
  "AdditionalInformation13.PartyRule": {
   "why": "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data",
   "text": "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified."
  },
- "AdditionalInformation13.QuantityRule": {
-  "why": "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.",
-  "text": "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised."
- },
  "AdditionalInformation14.PartyRule": {
   "why": "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data",
   "text": "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified."
- },
- "AdditionalInformation14.QuantityRule": {
-  "why": "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.",
-  "text": "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised."
  },
  "AdditionalInformation16.PartyRule": {
   "why": "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data",
   "text": "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified."
  },
- "AdditionalInformation16.QuantityRule": {
-  "why": "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.",
-  "text": "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised."
- },
  "AdditionalInformation17.PartyRule": {
   "why": "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data",
   "text": "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified."
- },
- "AdditionalInformation17.QuantityRule": {
-  "why": "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.",
-  "text": "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised."
  },
  "AdditionalInformation26.PartyRule": {
   "why": "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data",
   "text": "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified."
  },
- "AdditionalInformation26.QuantityRule": {
-  "why": "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.",
-  "text": "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised."
- },
  "AdditionalInformation28.PartyRule": {
   "why": "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data",
   "text": "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified."
- },
- "AdditionalInformation28.QuantityRule": {
-  "why": "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.",
-  "text": "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised."
  },
  "AdditionalInformation3.PartyRule": {
   "why": "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data",
   "text": "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified."
  },
- "AdditionalInformation3.QuantityRule": {
-  "why": "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.",
-  "text": "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised."
- },
  "AdditionalInformation7.PartyRule": {
   "why": "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data",
   "text": "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified."
  },
- "AdditionalInformation7.QuantityRule": {
-  "why": "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.",
-  "text": "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised."
- },
  "AdditionalInformation9.PartyRule": {
   "why": "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data",
   "text": "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified."
- },
- "AdditionalInformation9.QuantityRule": {
-  "why": "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.",
-  "text": "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised."
  },
  "AgentCAElectionAdviceV01.ElectionType2Rule": {
   "why": "the text names ElectionAdviceTypeAndLinkages (the type has ElectionAdviceTypeAndLinkage) and CreditAccountDetails and DebitAccountDetails under ElectionDetails/SecuritiesMovementDetails (CorporateActionSecuritiesMovement2 has only SecurityIdentification, PostingDateTime, PostingIdentification, PostingQuantity and AccountDetails): a defect of the specification's text for this type, and which elements it means is not guessed (to be ruled on)",
@@ -10931,10 +10887,6 @@
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
  },
- "SettlementDetails113.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
- },
  "SettlementDetails115.CashClearingSystemRule": {
   "why": "Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data",
   "text": "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks."
@@ -10966,10 +10918,6 @@
  "SettlementDetails122.OpeningClosingUsageRule": {
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
- },
- "SettlementDetails122.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
  },
  "SettlementDetails125.CashClearingSystemRule": {
   "why": "usage guidance: who may use the codes (agents directly involved in the settlement process) is a role of the sender, not in the message data",
@@ -11019,10 +10967,6 @@
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
  },
- "SettlementDetails138.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
- },
  "SettlementDetails139.CashClearingSystemRule": {
   "why": "Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data",
   "text": "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks."
@@ -11054,10 +10998,6 @@
  "SettlementDetails146.OpeningClosingUsageRule": {
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
- },
- "SettlementDetails146.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
  },
  "SettlementDetails147.CashClearingSystemRule": {
   "why": "Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data",
@@ -11107,10 +11047,6 @@
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
  },
- "SettlementDetails158.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
- },
  "SettlementDetails160.CashClearingSystemRule": {
   "why": "Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data",
   "text": "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks."
@@ -11138,10 +11074,6 @@
  "SettlementDetails165.OpeningClosingUsageRule": {
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
- },
- "SettlementDetails165.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
  },
  "SettlementDetails166.CashClearingSystemRule": {
   "why": "Governance of who may use the codes (only agents directly involved in the settlement process): not checkable on the message.",
@@ -11195,10 +11127,6 @@
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
  },
- "SettlementDetails179.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
- },
  "SettlementDetails180.CashClearingSystemRule": {
   "why": "Governance of who may use the codes (only agents directly involved in the settlement process): not checkable on the message.",
   "text": "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSDs and central banks."
@@ -11235,10 +11163,6 @@
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
  },
- "SettlementDetails189.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
- },
  "SettlementDetails190.CashClearingSystemRule": {
   "why": "Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data",
   "text": "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks."
@@ -11262,10 +11186,6 @@
  "SettlementDetails195.OpeningClosingUsageRule": {
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
- },
- "SettlementDetails195.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
  },
  "SettlementDetails196.CashClearingSystemRule": {
   "why": "Governance of who may use the codes (only agents directly involved in the settlement process): not checkable on the message.",
@@ -11295,10 +11215,6 @@
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
  },
- "SettlementDetails200.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
- },
  "SettlementDetails201.CashClearingSystemRule": {
   "why": "Governance of who may use the codes (only agents directly involved in the settlement process): not checkable on the message.",
   "text": "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSDs and central banks."
@@ -11326,10 +11242,6 @@
  "SettlementDetails208.OpeningClosingUsageRule": {
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
- },
- "SettlementDetails208.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
  },
  "SettlementDetails209.CashClearingSystemRule": {
   "why": "Governance of who may use the codes (only agents directly involved in the settlement process): not checkable on the message.",
@@ -11374,10 +11286,6 @@
  "SettlementDetails218.OpeningClosingUsageRule": {
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
- },
- "SettlementDetails218.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
  },
  "SettlementDetails219.CashClearingSystemRule": {
   "why": "Governance of who may use the codes (only agents directly involved in the settlement process): not checkable on the message.",
@@ -11434,10 +11342,6 @@
  "SettlementDetails230.OpeningClosingUsageRule": {
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
- },
- "SettlementDetails230.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
  },
  "SettlementDetails231.CashClearingSystemRule": {
   "why": "Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data",
@@ -11531,10 +11435,6 @@
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
  },
- "SettlementDetails50.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
- },
  "SettlementDetails6.CashClearingSystemRule": {
   "why": "Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data",
   "text": "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks."
@@ -11562,10 +11462,6 @@
  "SettlementDetails68.OpeningClosingUsageRule": {
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
- },
- "SettlementDetails68.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
  },
  "SettlementDetails69.CashClearingSystemRule": {
   "why": "Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data",
@@ -11630,10 +11526,6 @@
  "SettlementDetails94.OpeningClosingUsageRule": {
   "why": "describes which combinations of the movement type and the transaction type codes identify the opening and the closing of a two-part transaction: a definition of meaning (what opening or closing is), not a constraint that a message breaks",
   "text": "For settlement of two parts transactions (Securities Financing, buy-sell back, sell buy-back), the opening/initiation and closing/return of the transaction will be confirmed by sending the below combination of ReceiveDelivery codes and SettlementTransactionType codes: Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: Repo (REPU) Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: Repo (REPU) Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: ReverseRepo (RVPO) Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: ReverseRepo (RVPO) TriParty Repo Opening ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Repo Closing ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyRepo (TRPO) TriParty Reverse Repo Opening ReceiveDelivery: Receive (RECE) SettlementTransactionType: TriPartyReverseRepo (TRVO) TriParty Reverse Repo Closing ReceiveDelivery: Delivery (DELI) SettlementTransactionType: TriPartyReverseRepo (TRVO) Securities Lending Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesLending (SECL) Securities Lending Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesLending (SECL) Securities Borrowing Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: SecuritiesBorrowing (SECB) Securities Borrowing Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SecuritiesBorrowing (SECB) Sell-Buy Back: Sell ReceiveDelivery: Delivery (DELI) SettlementTransactionType: SellBuyBack (SBBK) Sell-Buy Back: Buy Back ReceiveDelivery: Receive (RECE) SettlementTransactionType: SellBuyBack (SBBK) Buy-Sell Back: Buy ReceiveDelivery: Receive (RECE) SettlementTransactionType: BuySellBack (BSBK) Buy-Sell Back: Sell Back ReceiveDelivery: Delivery (DELI) SettlementTransactionType: BuySellBack (BSBK) Collateral (giver) Out Initiation ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralOut (COLO) Collateral (giver) Out Return ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralOut (COLO) Collateral (taker) In Initiation ReceiveDelivery: Receive (RECE) SettlementTransactionType: CollateralIn (COLI) Collateral (taker) In Return ReceiveDelivery: Delivery (DELI) SettlementTransactionType: CollateralIn (COLI)."
- },
- "SettlementDetails94.SettlementDetailsElementsUsageRule": {
-  "why": "the conditions of use of the codes must be pre-agreed between account owner and account servicer: an agreement is not in the message data",
-  "text": "Conditions of use of the codes for the SettlementDetails field must be pre-agreed between account owner and account servicer."
  },
  "SettlementDetails95.CashClearingSystemRule": {
   "why": "Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data",
@@ -11791,109 +11683,9 @@
   "why": "gives the meaning of a status used alone (the transaction is matched), and depends on whether a matching process exists in the market: not a constraint on the data",
   "text": "If SettlementStatus/Reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer)."
  },
- "SubAccountIdentification10.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification11.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification16.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification17.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification22.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification23.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification28.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification29.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification37.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification38.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
  "SubAccountIdentification4.TransactionOnSubAccountRule": {
   "why": "the text is that of another type: it names StatementGeneralDetails/ActivityIndicator, TransactionOnAccount and SubAccountDetails, which SubAccountIdentification4 does not have (it has Identification, ActivityIndicator and TransactionOnSubAccount): a defect of the specification, not guessed",
   "text": "If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either TransactionOnAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnAccount and SubAccountDetails are not allowed."
- },
- "SubAccountIdentification42.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification43.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification45.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification46.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping accounts must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification55.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification56.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification57.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification58.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification65.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification67.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification68.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification69.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification71.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification72.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver."
- },
- "SubAccountIdentification75.SubSafekeepingReportingRule": {
-  "why": "use of consolidated reports on a sub-safekeeping account is bilaterally agreed between sender and receiver: the agreement is not in the message data",
-  "text": "Use of consolidated reports on a sub-safekeeping account must be bilaterally agreed between sender and receiver."
  },
  "SubscriptionBulkExecution2.SettlementCurrency3Rule": {
   "why": "the text names IndividualExecutionOrderDetails, which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed",

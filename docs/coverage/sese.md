@@ -310,20 +310,20 @@ a message with a link has them written out.
 | ✅ | `sese.029.002.04` | Securities Settlement Allegement Removal Advice002 | 399 | 12 | 2 | 6 |
 | ✅ | `sese.029.002.05` | Securities Settlement Allegement Removal Advice002 | 399 | 12 | 2 | 6 |
 | ✅ | `sese.029.002.06` **latest** | Securities Settlement Allegement Removal Advice002 | 534 | 35 | 2 | 6 |
-| ✅ | `sese.030.001.01` | Securities Settlement Conditions Modification Request | 306 | 14 | 10 | 5 |
-| ✅ | `sese.030.001.02` | Securities Settlement Conditions Modification Request | 282 | 18 | 12 | 7 |
-| ✅ | `sese.030.001.03` | Securities Settlement Conditions Modification Request | 282 | 18 | 12 | 7 |
-| ✅ | `sese.030.001.04` | Securities Settlement Conditions Modification Request | 282 | 18 | 12 | 7 |
-| ✅ | `sese.030.001.05` | Securities Settlement Conditions Modification Request | 314 | 13 | 12 | 13 |
-| ✅ | `sese.030.001.06` | Securities Settlement Conditions Modification Request | 314 | 6 | 7 | 13 |
-| ✅ | `sese.030.001.07` | Securities Settlement Conditions Modification Request | 277 | 6 | 7 | 7 |
-| ✅ | `sese.030.001.08` | Securities Settlement Conditions Modification Request | 281 | 6 | 7 | 8 |
-| ✅ | `sese.030.001.09` | Securities Settlement Conditions Modification Request | 326 | 15 | 7 | 8 |
-| ✅ | `sese.030.001.10` **latest** | Securities Settlement Conditions Modification Request | 329 | 15 | 7 | 8 |
-| ✅ | `sese.030.002.06` | Securities Settlement Conditions Modification Request002 | 322 | 6 | 7 | 13 |
-| ✅ | `sese.030.002.07` | Securities Settlement Conditions Modification Request002 | 282 | 6 | 7 | 7 |
-| ✅ | `sese.030.002.08` | Securities Settlement Conditions Modification Request002 | 287 | 6 | 7 | 8 |
-| ✅ | `sese.030.002.09` **latest** | Securities Settlement Conditions Modification Request002 | 342 | 15 | 7 | 8 |
+| ✅ | `sese.030.001.01` | Securities Settlement Conditions Modification Request | 307 | 15 | 9 | 5 |
+| ✅ | `sese.030.001.02` | Securities Settlement Conditions Modification Request | 283 | 19 | 11 | 7 |
+| ✅ | `sese.030.001.03` | Securities Settlement Conditions Modification Request | 283 | 19 | 11 | 7 |
+| ✅ | `sese.030.001.04` | Securities Settlement Conditions Modification Request | 283 | 19 | 11 | 7 |
+| ✅ | `sese.030.001.05` | Securities Settlement Conditions Modification Request | 315 | 14 | 11 | 13 |
+| ✅ | `sese.030.001.06` | Securities Settlement Conditions Modification Request | 315 | 7 | 6 | 13 |
+| ✅ | `sese.030.001.07` | Securities Settlement Conditions Modification Request | 278 | 7 | 6 | 7 |
+| ✅ | `sese.030.001.08` | Securities Settlement Conditions Modification Request | 282 | 7 | 6 | 8 |
+| ✅ | `sese.030.001.09` | Securities Settlement Conditions Modification Request | 327 | 16 | 6 | 8 |
+| ✅ | `sese.030.001.10` **latest** | Securities Settlement Conditions Modification Request | 330 | 16 | 6 | 8 |
+| ✅ | `sese.030.002.06` | Securities Settlement Conditions Modification Request002 | 323 | 7 | 6 | 13 |
+| ✅ | `sese.030.002.07` | Securities Settlement Conditions Modification Request002 | 283 | 7 | 6 | 7 |
+| ✅ | `sese.030.002.08` | Securities Settlement Conditions Modification Request002 | 288 | 7 | 6 | 8 |
+| ✅ | `sese.030.002.09` **latest** | Securities Settlement Conditions Modification Request002 | 343 | 16 | 6 | 8 |
 | ✅ | `sese.031.001.01` | Securities Settlement Condition Modification Status Advice | 237 | 12 | 6 | 14 |
 | ✅ | `sese.031.001.02` | Securities Settlement Condition Modification Status Advice | 212 | 12 | 7 | 15 |
 | ✅ | `sese.031.001.03` | Securities Settlement Condition Modification Status Advice | 217 | 12 | 8 | 14 |
@@ -437,23 +437,23 @@ a message with a link has them written out.
 | ✅ | `sese.037.002.05` | Portfolio Transfer Notification002 | 1,293 | 21 | 26 | 42 |
 | ✅ | `sese.037.002.06` | Portfolio Transfer Notification002 | 1,336 | 22 | 26 | 47 |
 | ✅ | `sese.037.002.07` **latest** | Portfolio Transfer Notification002 | 1,476 | 45 | 26 | 47 |
-| ✅ | `sese.038.001.01` | Securities Settlement Transaction Modification Request | 8,665 | 479 | 273 | 230 |
-| ✅ | `sese.038.001.02` | Securities Settlement Transaction Modification Request | 8,836 | 485 | 273 | 233 |
-| ✅ | `sese.038.001.03` | Securities Settlement Transaction Modification Request | 8,842 | 488 | 271 | 233 |
-| ✅ | `sese.038.001.04` | Securities Settlement Transaction Modification Request | 8,608 | 114 | 168 | 233 |
-| ✅ | `sese.038.001.05` | Securities Settlement Transaction Modification Request | 8,608 | 114 | 168 | 233 |
-| ✅ | `sese.038.001.06` | Securities Settlement Transaction Modification Request | 8,653 | 114 | 168 | 233 |
-| ✅ | `sese.038.001.07` | Securities Settlement Transaction Modification Request | 8,656 | 114 | 168 | 233 |
-| ✅ | `sese.038.001.08` | Securities Settlement Transaction Modification Request | 8,656 | 114 | 168 | 233 |
-| ✅ | `sese.038.001.09` | Securities Settlement Transaction Modification Request | 9,450 | 275 | 168 | 233 |
-| ✅ | `sese.038.001.10` | Securities Settlement Transaction Modification Request | 9,666 | 275 | 168 | 233 |
-| ✅ | `sese.038.001.11` **latest** | Securities Settlement Transaction Modification Request | 9,783 | 291 | 172 | 237 |
-| ✅ | `sese.038.002.04` | Securities Settlement Transaction Modification Request002 | 8,379 | 114 | 168 | 233 |
-| ✅ | `sese.038.002.05` | Securities Settlement Transaction Modification Request002 | 8,379 | 114 | 168 | 233 |
-| ✅ | `sese.038.002.06` | Securities Settlement Transaction Modification Request002 | 8,424 | 114 | 168 | 233 |
-| ✅ | `sese.038.002.07` | Securities Settlement Transaction Modification Request002 | 8,427 | 114 | 168 | 233 |
-| ✅ | `sese.038.002.08` | Securities Settlement Transaction Modification Request002 | 8,427 | 114 | 168 | 233 |
-| ✅ | `sese.038.002.09` **latest** | Securities Settlement Transaction Modification Request002 | 9,381 | 275 | 168 | 233 |
+| ✅ | `sese.038.001.01` | Securities Settlement Transaction Modification Request | 8,668 | 482 | 270 | 230 |
+| ✅ | `sese.038.001.02` | Securities Settlement Transaction Modification Request | 8,839 | 488 | 270 | 233 |
+| ✅ | `sese.038.001.03` | Securities Settlement Transaction Modification Request | 8,845 | 491 | 268 | 233 |
+| ✅ | `sese.038.001.04` | Securities Settlement Transaction Modification Request | 8,611 | 117 | 165 | 233 |
+| ✅ | `sese.038.001.05` | Securities Settlement Transaction Modification Request | 8,611 | 117 | 165 | 233 |
+| ✅ | `sese.038.001.06` | Securities Settlement Transaction Modification Request | 8,656 | 117 | 165 | 233 |
+| ✅ | `sese.038.001.07` | Securities Settlement Transaction Modification Request | 8,659 | 117 | 165 | 233 |
+| ✅ | `sese.038.001.08` | Securities Settlement Transaction Modification Request | 8,659 | 117 | 165 | 233 |
+| ✅ | `sese.038.001.09` | Securities Settlement Transaction Modification Request | 9,453 | 278 | 165 | 233 |
+| ✅ | `sese.038.001.10` | Securities Settlement Transaction Modification Request | 9,669 | 278 | 165 | 233 |
+| ✅ | `sese.038.001.11` **latest** | Securities Settlement Transaction Modification Request | 9,786 | 294 | 169 | 237 |
+| ✅ | `sese.038.002.04` | Securities Settlement Transaction Modification Request002 | 8,382 | 117 | 165 | 233 |
+| ✅ | `sese.038.002.05` | Securities Settlement Transaction Modification Request002 | 8,382 | 117 | 165 | 233 |
+| ✅ | `sese.038.002.06` | Securities Settlement Transaction Modification Request002 | 8,427 | 117 | 165 | 233 |
+| ✅ | `sese.038.002.07` | Securities Settlement Transaction Modification Request002 | 8,430 | 117 | 165 | 233 |
+| ✅ | `sese.038.002.08` | Securities Settlement Transaction Modification Request002 | 8,430 | 117 | 165 | 233 |
+| ✅ | `sese.038.002.09` **latest** | Securities Settlement Transaction Modification Request002 | 9,384 | 278 | 165 | 233 |
 | ✅ | `sese.039.001.01` | Securities Settlement Transaction Modification Request Status Advice | 570 | 31 | 16 | 18 |
 | ✅ | `sese.039.001.02` | Securities Settlement Transaction Modification Request Status Advice | 570 | 31 | 16 | 18 |
 | ✅ | `sese.039.001.03` | Securities Settlement Transaction Modification Request Status Advice | 570 | 31 | 16 | 18 |

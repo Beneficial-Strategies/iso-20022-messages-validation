@@ -9,8 +9,14 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>AccountIdentificationGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings AccountIdentificationGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>AccountIdentificationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings AccountIdentificationRule { get; init; } = new();
+
     /// <summary>The settings of <c>AccountServicerDeadlineMissedGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings AccountServicerDeadlineMissedGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>ActivityindicatorUsageRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ActivityindicatorUsageRule { get; init; } = new();
 
     /// <summary>The settings of <c>AdditionaInformationRule</c>, the rule of that name of the specification (<see cref="MisplacedValueRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public MisplacedValueRuleSettings AdditionaInformationRule { get; init; } = new();
@@ -24,6 +30,9 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>AdditionalInforrmationRule</c>, the rule of that name of the specification (<see cref="MisplacedValueRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public MisplacedValueRuleSettings AdditionalInforrmationRule { get; init; } = new();
 
+    /// <summary>The settings of <c>AdditionalPhysicalOrRegistrationDetailsRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings AdditionalPhysicalOrRegistrationDetailsRule { get; init; } = new();
+
     /// <summary>The settings of <c>AdditionalReasonInformationRule</c>, the rule of that name of the specification (<see cref="MisplacedValueRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public MisplacedValueRuleSettings AdditionalReasonInformationRule { get; init; } = new();
 
@@ -33,6 +42,18 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>AdditonalDetailsGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings AdditonalDetailsGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>AddressRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings AddressRule { get; init; } = new();
+
+    /// <summary>The settings of <c>AdjustmentFreightChargesAndTaxRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings AdjustmentFreightChargesAndTaxRule { get; init; } = new();
+
+    /// <summary>The settings of <c>AffectedAndUnaffectedBalanceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings AffectedAndUnaffectedBalanceRule { get; init; } = new();
+
+    /// <summary>The settings of <c>AgentExtensionRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings AgentExtensionRule { get; init; } = new();
+
     /// <summary>The settings of <c>AgentRole1Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings AgentRole1Rule { get; init; } = new();
 
@@ -41,6 +62,18 @@ public partial record IsoValidationContext
 
     /// <summary>The settings of <c>AggregateQuantityGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings AggregateQuantityGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>AggregationFullRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings AggregationFullRule { get; init; } = new();
+
+    /// <summary>The settings of <c>AllegementStatusRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings AllegementStatusRule { get; init; } = new();
+
+    /// <summary>The settings of <c>Applicant5Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings Applicant5Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>Applicant6Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings Applicant6Rule { get; init; } = new();
 
     /// <summary>The settings of <c>AssetLiquidatedCurrencyGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings AssetLiquidatedCurrencyGuideline { get; init; } = new();
@@ -54,6 +87,30 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>AssetQuantity3Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings AssetQuantity3Guideline { get; init; } = new();
 
+    /// <summary>The settings of <c>AttendeeEmailRequiredIndicator1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings AttendeeEmailRequiredIndicator1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>AttendeeEmailRequiredIndicator2Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings AttendeeEmailRequiredIndicator2Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>BalanceQall1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings BalanceQall1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>BalanceTypeGuideline1</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings BalanceTypeGuideline1 { get; init; } = new();
+
+    /// <summary>The settings of <c>BalanceTypeGuideline2</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings BalanceTypeGuideline2 { get; init; } = new();
+
+    /// <summary>The settings of <c>BasketInstrumentUniquenessRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings BasketInstrumentUniquenessRule { get; init; } = new();
+
+    /// <summary>The settings of <c>BeneficialOwnerBreakdownRequestUGRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings BeneficialOwnerBreakdownRequestUGRule { get; init; } = new();
+
+    /// <summary>The settings of <c>BeneficiaryRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings BeneficiaryRule { get; init; } = new();
+
     /// <summary>The settings of <c>BlockTradeGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings BlockTradeGuideline { get; init; } = new();
 
@@ -63,8 +120,14 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>BuySellIndicatorGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings BuySellIndicatorGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>BuyToCoverRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings BuyToCoverRule { get; init; } = new();
+
     /// <summary>The settings of <c>Cancellation1Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings Cancellation1Guideline { get; init; } = new();
+
+    /// <summary>The settings of <c>Cancellation1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings Cancellation1Rule { get; init; } = new();
 
     /// <summary>The settings of <c>Cancellation2Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings Cancellation2Guideline { get; init; } = new();
@@ -72,8 +135,35 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>Cancellation3Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings Cancellation3Guideline { get; init; } = new();
 
+    /// <summary>The settings of <c>CarrierNameBPORule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CarrierNameBPORule { get; init; } = new();
+
     /// <summary>The settings of <c>CashAccountIdentificationGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings CashAccountIdentificationGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>CashAccountOwnerRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CashAccountOwnerRule { get; init; } = new();
+
+    /// <summary>The settings of <c>CashAccountRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CashAccountRule { get; init; } = new();
+
+    /// <summary>The settings of <c>CashAccountServicerRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CashAccountServicerRule { get; init; } = new();
+
+    /// <summary>The settings of <c>CashClearingSystemRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CashClearingSystemRule { get; init; } = new();
+
+    /// <summary>The settings of <c>CashFailAmountUsageRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CashFailAmountUsageRule { get; init; } = new();
+
+    /// <summary>The settings of <c>CashFailUsageRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CashFailUsageRule { get; init; } = new();
+
+    /// <summary>The settings of <c>CashSettlementSystemUsageRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CashSettlementSystemUsageRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ChangeAllowedRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ChangeAllowedRule { get; init; } = new();
 
     /// <summary>The settings of <c>ChangeInstructionIndicatorGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings ChangeInstructionIndicatorGuideline { get; init; } = new();
@@ -108,14 +198,41 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>CoexistenceCharacterSetXRule</c>, the rule of that name of the specification (<see cref="CoexistenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public CoexistenceRuleSettings CoexistenceCharacterSetXRule { get; init; } = new();
 
+    /// <summary>The settings of <c>CoexistenceCharacterSetZRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CoexistenceCharacterSetZRule { get; init; } = new();
+
     /// <summary>The settings of <c>CoexistenceIdentificationRule</c>, the rule of that name of the specification (<see cref="CoexistenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public CoexistenceRuleSettings CoexistenceIdentificationRule { get; init; } = new();
+
+    /// <summary>The settings of <c>CoexistenceIssuerSchemeNameRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CoexistenceIssuerSchemeNameRule { get; init; } = new();
+
+    /// <summary>The settings of <c>CoexistencePartyProprietaryIdentificationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CoexistencePartyProprietaryIdentificationRule { get; init; } = new();
 
     /// <summary>The settings of <c>CoexistenceQuantityRule</c>, the rule of that name of the specification (<see cref="CoexistenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public CoexistenceRuleSettings CoexistenceQuantityRule { get; init; } = new();
 
+    /// <summary>The settings of <c>CompressedFormatRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CompressedFormatRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ConcurrentCallRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ConcurrentCallRule { get; init; } = new();
+
     /// <summary>The settings of <c>ContactPersonGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings ContactPersonGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>ContractDates1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ContractDates1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>ContractDates2Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ContractDates2Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>CorporateActionEventIdentificationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CorporateActionEventIdentificationRule { get; init; } = new();
+
+    /// <summary>The settings of <c>CorporateActionIdentificationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CorporateActionIdentificationRule { get; init; } = new();
 
     /// <summary>The settings of <c>CostsAndCharges1Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings CostsAndCharges1Guideline { get; init; } = new();
@@ -126,17 +243,35 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>CounterpartyIdentificationRule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings CounterpartyIdentificationRule { get; init; } = new();
 
+    /// <summary>The settings of <c>CounterpartyReferenceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CounterpartyReferenceRule { get; init; } = new();
+
+    /// <summary>The settings of <c>CounterpartySettlementInstructionRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CounterpartySettlementInstructionRule { get; init; } = new();
+
     /// <summary>The settings of <c>CreditDebitIndicatorGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings CreditDebitIndicatorGuideline { get; init; } = new();
 
     /// <summary>The settings of <c>CurrencyGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings CurrencyGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>CurrencyToBuyOrSellRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CurrencyToBuyOrSellRule { get; init; } = new();
+
     /// <summary>The settings of <c>CurrencyUserDefinedPeriodsRule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings CurrencyUserDefinedPeriodsRule { get; init; } = new();
 
+    /// <summary>The settings of <c>CurrentInstructionNumberRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings CurrentInstructionNumberRule { get; init; } = new();
+
     /// <summary>The settings of <c>DebitCreditIndicatorGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings DebitCreditIndicatorGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>DeclarationDetailsRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings DeclarationDetailsRule { get; init; } = new();
+
+    /// <summary>The settings of <c>DeclaredRateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings DeclaredRateRule { get; init; } = new();
 
     /// <summary>The settings of <c>DeemedRate1Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings DeemedRate1Rule { get; init; } = new();
@@ -144,14 +279,32 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>DeemedRate2Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings DeemedRate2Rule { get; init; } = new();
 
+    /// <summary>The settings of <c>DeliverersIntermediaryDetailsRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings DeliverersIntermediaryDetailsRule { get; init; } = new();
+
+    /// <summary>The settings of <c>DeltaIndicatorRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings DeltaIndicatorRule { get; init; } = new();
+
     /// <summary>The settings of <c>DenominationRule</c>, the rule of that name of the specification (<see cref="MisplacedValueRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public MisplacedValueRuleSettings DenominationRule { get; init; } = new();
 
     /// <summary>The settings of <c>DepositoryGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings DepositoryGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>DesignationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings DesignationRule { get; init; } = new();
+
+    /// <summary>The settings of <c>DigestCalculationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings DigestCalculationRule { get; init; } = new();
+
+    /// <summary>The settings of <c>DigestPresenceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings DigestPresenceRule { get; init; } = new();
+
     /// <summary>The settings of <c>EDSMessagingCountryCodeGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings EDSMessagingCountryCodeGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>EDSMessagingEligibilityRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings EDSMessagingEligibilityRule { get; init; } = new();
 
     /// <summary>The settings of <c>EMTFundDetailsGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings EMTFundDetailsGuideline { get; init; } = new();
@@ -162,14 +315,35 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>EMTSecurityIdentificationGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings EMTSecurityIdentificationGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>EarliestExerciseDateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings EarliestExerciseDateRule { get; init; } = new();
+
+    /// <summary>The settings of <c>EffectiveDateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings EffectiveDateRule { get; init; } = new();
+
     /// <summary>The settings of <c>EffectiveDatesGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings EffectiveDatesGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>EffectiveTradeDateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings EffectiveTradeDateRule { get; init; } = new();
 
     /// <summary>The settings of <c>EffectiveTransferAndSettlementDateGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings EffectiveTransferAndSettlementDateGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>ElectionType2Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ElectionType2Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>EligibleCollateralValueRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings EligibleCollateralValueRule { get; init; } = new();
+
     /// <summary>The settings of <c>EntitlementDate1Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings EntitlementDate1Guideline { get; init; } = new();
+
+    /// <summary>The settings of <c>EntitlementFixingDate1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings EntitlementFixingDate1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>EventTypeRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings EventTypeRule { get; init; } = new();
 
     /// <summary>The settings of <c>ExAnteOrExPost1Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings ExAnteOrExPost1Guideline { get; init; } = new();
@@ -183,6 +357,18 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>ExchangeRateBaseGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings ExchangeRateBaseGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>ExemptionTypeUsageRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ExemptionTypeUsageRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ExtensionRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ExtensionRule { get; init; } = new();
+
+    /// <summary>The settings of <c>FamilyAndSubFamilyRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings FamilyAndSubFamilyRule { get; init; } = new();
+
+    /// <summary>The settings of <c>FeeTaxElementRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings FeeTaxElementRule { get; init; } = new();
+
     /// <summary>The settings of <c>FinancialInstrumentDetailsGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings FinancialInstrumentDetailsGuideline { get; init; } = new();
 
@@ -192,8 +378,17 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>FinancialInstrumentdentificationGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings FinancialInstrumentdentificationGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>FixingCurrencyAndFixingDateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings FixingCurrencyAndFixingDateRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ForwardPointsRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ForwardPointsRule { get; init; } = new();
+
     /// <summary>The settings of <c>FrequencyGranularityGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings FrequencyGranularityGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>FullSetRules</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings FullSetRules { get; init; } = new();
 
     /// <summary>The settings of <c>FundDetailsGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings FundDetailsGuideline { get; init; } = new();
@@ -237,8 +432,23 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>HoldingTransferCurrencyGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings HoldingTransferCurrencyGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>Homogeneity1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings Homogeneity1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>IDRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings IDRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ISARule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ISARule { get; init; } = new();
+
     /// <summary>The settings of <c>ISINGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings ISINGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>ISINIdentificationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ISINIdentificationRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ISO8532AndIssuerSchemeNameRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ISO8532AndIssuerSchemeNameRule { get; init; } = new();
 
     /// <summary>The settings of <c>IdentificationAndProxyGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings IdentificationAndProxyGuideline { get; init; } = new();
@@ -246,11 +456,20 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>IdentificationGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings IdentificationGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>IncomeTypeUsageRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings IncomeTypeUsageRule { get; init; } = new();
+
     /// <summary>The settings of <c>IndividualCostAndCharge1Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings IndividualCostAndCharge1Guideline { get; init; } = new();
 
     /// <summary>The settings of <c>IndividualCostAndCharge2Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings IndividualCostAndCharge2Guideline { get; init; } = new();
+
+    /// <summary>The settings of <c>InterestPaymentRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings InterestPaymentRule { get; init; } = new();
+
+    /// <summary>The settings of <c>InterestPeriodRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings InterestPeriodRule { get; init; } = new();
 
     /// <summary>The settings of <c>InvestigationDataGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings InvestigationDataGuideline { get; init; } = new();
@@ -258,8 +477,26 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>InvestorCapacityRule</c>, the rule of that name of the specification (<see cref="AgreementRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public AgreementRuleSettings InvestorCapacityRule { get; init; } = new();
 
+    /// <summary>The settings of <c>InvestorCountryCodeRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings InvestorCountryCodeRule { get; init; } = new();
+
+    /// <summary>The settings of <c>InvestorUsageRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings InvestorUsageRule { get; init; } = new();
+
+    /// <summary>The settings of <c>IssuanceType3Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings IssuanceType3Rule { get; init; } = new();
+
     /// <summary>The settings of <c>IssuerAgentGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings IssuerAgentGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>IssuerOfferorTaxabilityIndicatorUsageRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings IssuerOfferorTaxabilityIndicatorUsageRule { get; init; } = new();
+
+    /// <summary>The settings of <c>LateDeliveryDateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings LateDeliveryDateRule { get; init; } = new();
+
+    /// <summary>The settings of <c>LatestShipmentDateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings LatestShipmentDateRule { get; init; } = new();
 
     /// <summary>The settings of <c>LimitCriteriaGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings LimitCriteriaGuideline { get; init; } = new();
@@ -267,11 +504,38 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>LinkageGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings LinkageGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>LinkagesUsageRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings LinkagesUsageRule { get; init; } = new();
+
+    /// <summary>The settings of <c>LinkedMessageReferenceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings LinkedMessageReferenceRule { get; init; } = new();
+
     /// <summary>The settings of <c>LinkedQuantityRule</c>, the rule of that name of the specification (<see cref="AgreementRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public AgreementRuleSettings LinkedQuantityRule { get; init; } = new();
 
+    /// <summary>The settings of <c>LiquidityHorizonRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings LiquidityHorizonRule { get; init; } = new();
+
     /// <summary>The settings of <c>MainTradingAccountCollateralisationGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings MainTradingAccountCollateralisationGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>Mandatory1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings Mandatory1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>Mandatory2Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings Mandatory2Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>ManifestRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ManifestRule { get; init; } = new();
+
+    /// <summary>The settings of <c>MarketTypeAndIdentificationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings MarketTypeAndIdentificationRule { get; init; } = new();
+
+    /// <summary>The settings of <c>MasterAndTransferReferencesGuideline1</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings MasterAndTransferReferencesGuideline1 { get; init; } = new();
+
+    /// <summary>The settings of <c>MaturityDateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings MaturityDateRule { get; init; } = new();
 
     /// <summary>The settings of <c>MeetingIdentificationAndPreviousReference1Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings MeetingIdentificationAndPreviousReference1Guideline { get; init; } = new();
@@ -282,8 +546,38 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>MessageNameAndReferenceGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings MessageNameAndReferenceGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>MessagePaginationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings MessagePaginationRule { get; init; } = new();
+
     /// <summary>The settings of <c>MinimumExercisableQuantityGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings MinimumExercisableQuantityGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>MinimumExercisableQuantityRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings MinimumExercisableQuantityRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ModificationRequestPresenceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ModificationRequestPresenceRule { get; init; } = new();
+
+    /// <summary>The settings of <c>MultipleAccountAndStatementDetailsRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings MultipleAccountAndStatementDetailsRule { get; init; } = new();
+
+    /// <summary>The settings of <c>MultipleSwitchExecutionRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings MultipleSwitchExecutionRule { get; init; } = new();
+
+    /// <summary>The settings of <c>MultipleSwitchOrderRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings MultipleSwitchOrderRule { get; init; } = new();
+
+    /// <summary>The settings of <c>Multiplicity1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings Multiplicity1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>MultiplierRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings MultiplierRule { get; init; } = new();
+
+    /// <summary>The settings of <c>NameChangeRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings NameChangeRule { get; init; } = new();
+
+    /// <summary>The settings of <c>NameSpaceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings NameSpaceRule { get; init; } = new();
 
     /// <summary>The settings of <c>NetDistributionRate1Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings NetDistributionRate1Rule { get; init; } = new();
@@ -297,8 +591,32 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>NetDividendRate2Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings NetDividendRate2Rule { get; init; } = new();
 
+    /// <summary>The settings of <c>NetDividendRateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings NetDividendRateRule { get; init; } = new();
+
     /// <summary>The settings of <c>NettDividendRate1Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings NettDividendRate1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>NettDividendRate2Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings NettDividendRate2Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>NetworkFeeCashSettlementQuantityRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings NetworkFeeCashSettlementQuantityRule { get; init; } = new();
+
+    /// <summary>The settings of <c>NewSettlementDateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings NewSettlementDateRule { get; init; } = new();
+
+    /// <summary>The settings of <c>NoAccountOwnerTransactionIdentificationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings NoAccountOwnerTransactionIdentificationRule { get; init; } = new();
+
+    /// <summary>The settings of <c>NomineeAccountServicerRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings NomineeAccountServicerRule { get; init; } = new();
+
+    /// <summary>The settings of <c>NonStandardSLAReferenceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings NonStandardSLAReferenceRule { get; init; } = new();
+
+    /// <summary>The settings of <c>NonStandardsSLAReferenceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings NonStandardsSLAReferenceRule { get; init; } = new();
 
     /// <summary>The settings of <c>NotificationTypeGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings NotificationTypeGuideline { get; init; } = new();
@@ -309,11 +627,77 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>NumberOfTransactionsPerCancellationStatusGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings NumberOfTransactionsPerCancellationStatusGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>ObjectionActionRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ObjectionActionRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OfficialCorporateActionEventReference</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OfficialCorporateActionEventReference { get; init; } = new();
+
     /// <summary>The settings of <c>OfficialCorporateActionEventReferenceGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings OfficialCorporateActionEventReferenceGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>OneElementPresenceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OneElementPresenceRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OneElementPresentRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OneElementPresentRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OpeningClosingUsageRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OpeningClosingUsageRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OptionIndicatiorRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OptionIndicatiorRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OptionIndicatorRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OptionIndicatorRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OptionNumber1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OptionNumber1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>OptionNumber2Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OptionNumber2Rule { get; init; } = new();
+
     /// <summary>The settings of <c>OptionNumberGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings OptionNumberGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>OptionNumberRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OptionNumberRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OptionRule1</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OptionRule1 { get; init; } = new();
+
+    /// <summary>The settings of <c>OptionRule2</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OptionRule2 { get; init; } = new();
+
+    /// <summary>The settings of <c>OptionType1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OptionType1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>OptionTypeRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OptionTypeRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OptionTypeUnknownProceedsUsageRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OptionTypeUnknownProceedsUsageRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OrderOriginatorEligibility2Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OrderOriginatorEligibility2Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>OrderOriginatorEligibility3Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OrderOriginatorEligibility3Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>OrderOriginatorEligibilityRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OrderOriginatorEligibilityRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OrderReferenceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OrderReferenceRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OrganisationIdentificationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OrganisationIdentificationRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OtherAgentRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OtherAgentRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OtherDocumentIdentificationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OtherDocumentIdentificationRule { get; init; } = new();
 
     /// <summary>The settings of <c>OtherDocumentation1Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings OtherDocumentation1Guideline { get; init; } = new();
@@ -324,32 +708,122 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>OtherReferenceGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings OtherReferenceGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>OtherReferenceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OtherReferenceRule { get; init; } = new();
+
+    /// <summary>The settings of <c>OtherRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OtherRule { get; init; } = new();
+
     /// <summary>The settings of <c>OverAndAboveQuantityGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings OverAndAboveQuantityGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>OvernightFrequencyRateFixingForFloatingOnly</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings OvernightFrequencyRateFixingForFloatingOnly { get; init; } = new();
 
     /// <summary>The settings of <c>OvernightFrequencyRateFixingGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings OvernightFrequencyRateFixingGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>PartialFillsRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PartialFillsRule { get; init; } = new();
+
     /// <summary>The settings of <c>PartialSettlementGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings PartialSettlementGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>PartyPresenceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PartyPresenceRule { get; init; } = new();
+
+    /// <summary>The settings of <c>PartyRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PartyRule { get; init; } = new();
+
+    /// <summary>The settings of <c>PendingToFailingRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PendingToFailingRule { get; init; } = new();
 
     /// <summary>The settings of <c>PensionOrderTypeGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings PensionOrderTypeGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>PhysicalInstructionDetailsUsageRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PhysicalInstructionDetailsUsageRule { get; init; } = new();
+
+    /// <summary>The settings of <c>PlaceOfIssue1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PlaceOfIssue1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>PlaceOfListingRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PlaceOfListingRule { get; init; } = new();
+
+    /// <summary>The settings of <c>PlaceOfPresentation1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PlaceOfPresentation1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>PlaceOfTradeRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PlaceOfTradeRule { get; init; } = new();
+
+    /// <summary>The settings of <c>PorfolioRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PorfolioRule { get; init; } = new();
+
+    /// <summary>The settings of <c>PortfolioRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PortfolioRule { get; init; } = new();
+
+    /// <summary>The settings of <c>PostingAmountRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PostingAmountRule { get; init; } = new();
+
     /// <summary>The settings of <c>PreviousInstructingAgent1Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings PreviousInstructingAgent1Guideline { get; init; } = new();
+
+    /// <summary>The settings of <c>PreviousNextFactorRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PreviousNextFactorRule { get; init; } = new();
 
     /// <summary>The settings of <c>PreviousReferenceGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings PreviousReferenceGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>PreviousReferenceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PreviousReferenceRule { get; init; } = new();
+
+    /// <summary>The settings of <c>PriceCorrectionRepeatRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PriceCorrectionRepeatRule { get; init; } = new();
+
+    /// <summary>The settings of <c>PriceDetailsRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings PriceDetailsRule { get; init; } = new();
+
     /// <summary>The settings of <c>PriceGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings PriceGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>ProcessingStatusRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ProcessingStatusRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ProductOriginBPORule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ProductOriginBPORule { get; init; } = new();
+
+    /// <summary>The settings of <c>QualifiedForeignIntermediaryRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings QualifiedForeignIntermediaryRule { get; init; } = new();
 
     /// <summary>The settings of <c>QuantityGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings QuantityGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>QuantityRule</c>, the rule of that name of the specification (<see cref="AgreementRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public AgreementRuleSettings QuantityRule { get; init; } = new();
+
+    /// <summary>The settings of <c>QueryTypeAndStatusReasonRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings QueryTypeAndStatusReasonRule { get; init; } = new();
+
+    /// <summary>The settings of <c>RateAndCorporateActionEventRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings RateAndCorporateActionEventRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ReceiversIntermediaryDetailsRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ReceiversIntermediaryDetailsRule { get; init; } = new();
+
     /// <summary>The settings of <c>ReferenceGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings ReferenceGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>ReferenceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ReferenceRule { get; init; } = new();
+
+    /// <summary>The settings of <c>RegistrationAddressIndicator1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings RegistrationAddressIndicator1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>RegistrationAddressIndicator2Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings RegistrationAddressIndicator2Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>RegistrationDetailsRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings RegistrationDetailsRule { get; init; } = new();
 
     /// <summary>The settings of <c>RegulatoryDataTypeGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings RegulatoryDataTypeGuideline { get; init; } = new();
@@ -357,14 +831,29 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>RelatedReferenceGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings RelatedReferenceGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>RelatedReferenceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings RelatedReferenceRule { get; init; } = new();
+
     /// <summary>The settings of <c>RemittanceAmountAndTypeGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings RemittanceAmountAndTypeGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>ReportIdentificationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ReportIdentificationRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ReportNumberRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ReportNumberRule { get; init; } = new();
+
+    /// <summary>The settings of <c>Request1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings Request1Rule { get; init; } = new();
 
     /// <summary>The settings of <c>Resolution1Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings Resolution1Guideline { get; init; } = new();
 
     /// <summary>The settings of <c>ResponderInvestigationIdentificationGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings ResponderInvestigationIdentificationGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>RevocabilityPeriodRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings RevocabilityPeriodRule { get; init; } = new();
 
     /// <summary>The settings of <c>RightsHolderMultiplicity1Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings RightsHolderMultiplicity1Guideline { get; init; } = new();
@@ -375,17 +864,41 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>SafekeepingPlaceGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings SafekeepingPlaceGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>SafekeepingPlaceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SafekeepingPlaceRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ScripOrDividendReinvestment1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ScripOrDividendReinvestment1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>ScripOrDividendReinvestment2Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ScripOrDividendReinvestment2Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>ScripOrDividendReinvestment3Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ScripOrDividendReinvestment3Rule { get; init; } = new();
+
     /// <summary>The settings of <c>SecondLevelTax1Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings SecondLevelTax1Rule { get; init; } = new();
 
     /// <summary>The settings of <c>SecondLevelTax2Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings SecondLevelTax2Rule { get; init; } = new();
 
+    /// <summary>The settings of <c>SecuritiesFinancingSettlementRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SecuritiesFinancingSettlementRule { get; init; } = new();
+
+    /// <summary>The settings of <c>SecuritiesFinancingSettlementUsageRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SecuritiesFinancingSettlementUsageRule { get; init; } = new();
+
     /// <summary>The settings of <c>SecuritiesMarketPracticeGroupGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings SecuritiesMarketPracticeGroupGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>SelfDefiningRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SelfDefiningRule { get; init; } = new();
+
     /// <summary>The settings of <c>SettlementChainGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings SettlementChainGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>SettlementConditionModificationApplicabilityRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SettlementConditionModificationApplicabilityRule { get; init; } = new();
 
     /// <summary>The settings of <c>SettlementCurrency1Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings SettlementCurrency1Rule { get; init; } = new();
@@ -393,11 +906,20 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>SettlementCurrency2Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings SettlementCurrency2Rule { get; init; } = new();
 
+    /// <summary>The settings of <c>SettlementCurrency3Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SettlementCurrency3Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>SettlementCurrency4Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SettlementCurrency4Rule { get; init; } = new();
+
     /// <summary>The settings of <c>SettlementCurrency5Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings SettlementCurrency5Rule { get; init; } = new();
 
     /// <summary>The settings of <c>SettlementCurrencyRule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings SettlementCurrencyRule { get; init; } = new();
+
+    /// <summary>The settings of <c>SettlementDetailsElementsUsageRule</c>, the rule of that name of the specification (<see cref="AgreementRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public AgreementRuleSettings SettlementDetailsElementsUsageRule { get; init; } = new();
 
     /// <summary>The settings of <c>SettlementDetailsRule</c>, the rule of that name of the specification (<see cref="AgreementRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public AgreementRuleSettings SettlementDetailsRule { get; init; } = new();
@@ -405,11 +927,41 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>SettlementParametersGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings SettlementParametersGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>SettlementPlaceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SettlementPlaceRule { get; init; } = new();
+
+    /// <summary>The settings of <c>SettlementSessionIdentifierRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SettlementSessionIdentifierRule { get; init; } = new();
+
+    /// <summary>The settings of <c>SettlementStatusAndMatchedRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SettlementStatusAndMatchedRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ShortLongDefaultRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ShortLongDefaultRule { get; init; } = new();
+
+    /// <summary>The settings of <c>SingleAndMultipleTransferConfirmationReferencesGuideline1</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SingleAndMultipleTransferConfirmationReferencesGuideline1 { get; init; } = new();
+
+    /// <summary>The settings of <c>SmartContractAutomatedPricingRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SmartContractAutomatedPricingRule { get; init; } = new();
+
     /// <summary>The settings of <c>SocialSecurityNumberGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings SocialSecurityNumberGuideline { get; init; } = new();
 
     /// <summary>The settings of <c>SpecificPreviousYearsGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings SpecificPreviousYearsGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>StandardFeeAmountCalculation</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings StandardFeeAmountCalculation { get; init; } = new();
+
+    /// <summary>The settings of <c>StandardFeeRateCalculation</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings StandardFeeRateCalculation { get; init; } = new();
+
+    /// <summary>The settings of <c>StatementBasisRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings StatementBasisRule { get; init; } = new();
+
+    /// <summary>The settings of <c>StatementTypeRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings StatementTypeRule { get; init; } = new();
 
     /// <summary>The settings of <c>StatusCancelledGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings StatusCancelledGuideline { get; init; } = new();
@@ -417,8 +969,17 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>SubBalanceAdditionalDetailsRule</c>, the rule of that name of the specification (<see cref="MisplacedValueRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public MisplacedValueRuleSettings SubBalanceAdditionalDetailsRule { get; init; } = new();
 
+    /// <summary>The settings of <c>SubSafekeepingReportingRule</c>, the rule of that name of the specification (<see cref="AgreementRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public AgreementRuleSettings SubSafekeepingReportingRule { get; init; } = new();
+
+    /// <summary>The settings of <c>SupplementaryDataAndDocumentRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SupplementaryDataAndDocumentRule { get; init; } = new();
+
     /// <summary>The settings of <c>SupplementaryDataRule</c>, the rule of that name of the specification (<see cref="SupplementaryDataRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public SupplementaryDataRuleSettings SupplementaryDataRule { get; init; } = new();
+
+    /// <summary>The settings of <c>SwitchRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings SwitchRule { get; init; } = new();
 
     /// <summary>The settings of <c>TaxCreditRate1Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings TaxCreditRate1Rule { get; init; } = new();
@@ -426,14 +987,71 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>TaxCreditRate2Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings TaxCreditRate2Rule { get; init; } = new();
 
+    /// <summary>The settings of <c>TaxCreditRateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TaxCreditRateRule { get; init; } = new();
+
     /// <summary>The settings of <c>TaxRelatedRateRule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings TaxRelatedRateRule { get; init; } = new();
+
+    /// <summary>The settings of <c>TotalAmountAndAmount2Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TotalAmountAndAmount2Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>TotalAmountYearToDateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TotalAmountYearToDateRule { get; init; } = new();
+
+    /// <summary>The settings of <c>TotalEligibleBalanceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TotalEligibleBalanceRule { get; init; } = new();
+
+    /// <summary>The settings of <c>TotalEligibleCollateralValueRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TotalEligibleCollateralValueRule { get; init; } = new();
+
+    /// <summary>The settings of <c>TotalNumberTradesRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TotalNumberTradesRule { get; init; } = new();
 
     /// <summary>The settings of <c>TotalSettlementCurrencyRule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings TotalSettlementCurrencyRule { get; init; } = new();
 
+    /// <summary>The settings of <c>TotalUnitsNumberRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TotalUnitsNumberRule { get; init; } = new();
+
     /// <summary>The settings of <c>TradeDateGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings TradeDateGuideline { get; init; } = new();
+
+    /// <summary>The settings of <c>TradeDateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TradeDateRule { get; init; } = new();
+
+    /// <summary>The settings of <c>TradeDateTimeUTCRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TradeDateTimeUTCRule { get; init; } = new();
+
+    /// <summary>The settings of <c>TransactionAndPurchaseOrderRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TransactionAndPurchaseOrderRule { get; init; } = new();
+
+    /// <summary>The settings of <c>TransactionOnSubAccountRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TransactionOnSubAccountRule { get; init; } = new();
+
+    /// <summary>The settings of <c>TransferScopeTrancheIdentification1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TransferScopeTrancheIdentification1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>TransferStatusEventType1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TransferStatusEventType1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>TransferStatusEventType2Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TransferStatusEventType2Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>TripartyAgentIdentificationRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TripartyAgentIdentificationRule { get; init; } = new();
+
+    /// <summary>The settings of <c>TwoLegTransactionOpeningClosing1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TwoLegTransactionOpeningClosing1Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>TwoLegTransactionOpeningClosing2Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TwoLegTransactionOpeningClosing2Rule { get; init; } = new();
+
+    /// <summary>The settings of <c>TwoLegTransactionOpeningClosingRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings TwoLegTransactionOpeningClosingRule { get; init; } = new();
+
+    /// <summary>The settings of <c>URLRetrievalPolicyRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings URLRetrievalPolicyRule { get; init; } = new();
 
     /// <summary>The settings of <c>UltimateCreditorGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings UltimateCreditorGuideline { get; init; } = new();
@@ -447,11 +1065,50 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>UnderlyingAssetGuideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings UnderlyingAssetGuideline { get; init; } = new();
 
+    /// <summary>The settings of <c>UnderlyingCustomerCreditTransferRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings UnderlyingCustomerCreditTransferRule { get; init; } = new();
+
+    /// <summary>The settings of <c>UnderlyingFinancialInstitutionCreditTransferRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings UnderlyingFinancialInstitutionCreditTransferRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ValidCFIRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ValidCFIRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ValidDebtMaturityDateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ValidDebtMaturityDateRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ValidDerivativeExpiryDateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ValidDerivativeExpiryDateRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ValidISINRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ValidISINRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ValidMICRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ValidMICRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ValidShortNameRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ValidShortNameRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ValidTerminationDateRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ValidTerminationDateRule { get; init; } = new();
+
+    /// <summary>The settings of <c>ValueRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings ValueRule { get; init; } = new();
+
+    /// <summary>The settings of <c>VariationMarginTextualRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings VariationMarginTextualRule { get; init; } = new();
+
+    /// <summary>The settings of <c>VesselNameBPORule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings VesselNameBPORule { get; init; } = new();
+
     /// <summary>The settings of <c>VoteInstruction1Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings VoteInstruction1Guideline { get; init; } = new();
 
     /// <summary>The settings of <c>VoteInstructionType1Guideline</c>, the rule of that name of the specification (<see cref="GuidelineRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public GuidelineRuleSettings VoteInstructionType1Guideline { get; init; } = new();
+
+    /// <summary>The settings of <c>VotingRightsTresholdForApproval1Rule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings VotingRightsTresholdForApproval1Rule { get; init; } = new();
 
     /// <summary>The settings of <c>WithholdingTaxRate1Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings WithholdingTaxRate1Rule { get; init; } = new();
@@ -459,32 +1116,65 @@ public partial record IsoValidationContext
     /// <summary>The settings of <c>WithholdingTaxRate2Rule</c>, the rule of that name of the specification (<see cref="OccurrenceRuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
     public OccurrenceRuleSettings WithholdingTaxRate2Rule { get; init; } = new();
 
+    /// <summary>The settings of <c>XMLNamespaceRule</c>, the rule of that name of the specification (<see cref="RuleSettings"/>); the failures of the rule have it as their <c>ErrorCode</c>.</summary>
+    public RuleSettings XMLNamespaceRule { get; init; } = new();
+
     /// <summary>The settings of the rule named <paramref name="name"/>, or <see langword="null"/> when it has none.</summary>
     internal RuleSettings? SettingsOf(string name) => name switch
     {
         "AccountIdentificationGuideline" => AccountIdentificationGuideline,
+        "AccountIdentificationRule" => AccountIdentificationRule,
         "AccountServicerDeadlineMissedGuideline" => AccountServicerDeadlineMissedGuideline,
+        "ActivityindicatorUsageRule" => ActivityindicatorUsageRule,
         "AdditionaInformationRule" => AdditionaInformationRule,
         "AdditionalDetailsRule" => AdditionalDetailsRule,
         "AdditionalInformationRule" => AdditionalInformationRule,
         "AdditionalInforrmationRule" => AdditionalInforrmationRule,
+        "AdditionalPhysicalOrRegistrationDetailsRule" => AdditionalPhysicalOrRegistrationDetailsRule,
         "AdditionalReasonInformationRule" => AdditionalReasonInformationRule,
         "AdditionalReasonInforrmationRule" => AdditionalReasonInforrmationRule,
         "AdditonalDetailsGuideline" => AdditonalDetailsGuideline,
+        "AddressRule" => AddressRule,
+        "AdjustmentFreightChargesAndTaxRule" => AdjustmentFreightChargesAndTaxRule,
+        "AffectedAndUnaffectedBalanceRule" => AffectedAndUnaffectedBalanceRule,
+        "AgentExtensionRule" => AgentExtensionRule,
         "AgentRole1Rule" => AgentRole1Rule,
         "AggregateBalanceGuideline" => AggregateBalanceGuideline,
         "AggregateQuantityGuideline" => AggregateQuantityGuideline,
+        "AggregationFullRule" => AggregationFullRule,
+        "AllegementStatusRule" => AllegementStatusRule,
+        "Applicant5Rule" => Applicant5Rule,
+        "Applicant6Rule" => Applicant6Rule,
         "AssetLiquidatedCurrencyGuideline" => AssetLiquidatedCurrencyGuideline,
         "AssetQuantity1Guideline" => AssetQuantity1Guideline,
         "AssetQuantity2Guideline" => AssetQuantity2Guideline,
         "AssetQuantity3Guideline" => AssetQuantity3Guideline,
+        "AttendeeEmailRequiredIndicator1Rule" => AttendeeEmailRequiredIndicator1Rule,
+        "AttendeeEmailRequiredIndicator2Rule" => AttendeeEmailRequiredIndicator2Rule,
+        "BalanceQall1Rule" => BalanceQall1Rule,
+        "BalanceTypeGuideline1" => BalanceTypeGuideline1,
+        "BalanceTypeGuideline2" => BalanceTypeGuideline2,
+        "BasketInstrumentUniquenessRule" => BasketInstrumentUniquenessRule,
+        "BeneficialOwnerBreakdownRequestUGRule" => BeneficialOwnerBreakdownRequestUGRule,
+        "BeneficiaryRule" => BeneficiaryRule,
         "BlockTradeGuideline" => BlockTradeGuideline,
         "BookTransferGuideline" => BookTransferGuideline,
         "BuySellIndicatorGuideline" => BuySellIndicatorGuideline,
+        "BuyToCoverRule" => BuyToCoverRule,
         "Cancellation1Guideline" => Cancellation1Guideline,
+        "Cancellation1Rule" => Cancellation1Rule,
         "Cancellation2Guideline" => Cancellation2Guideline,
         "Cancellation3Guideline" => Cancellation3Guideline,
+        "CarrierNameBPORule" => CarrierNameBPORule,
         "CashAccountIdentificationGuideline" => CashAccountIdentificationGuideline,
+        "CashAccountOwnerRule" => CashAccountOwnerRule,
+        "CashAccountRule" => CashAccountRule,
+        "CashAccountServicerRule" => CashAccountServicerRule,
+        "CashClearingSystemRule" => CashClearingSystemRule,
+        "CashFailAmountUsageRule" => CashFailAmountUsageRule,
+        "CashFailUsageRule" => CashFailUsageRule,
+        "CashSettlementSystemUsageRule" => CashSettlementSystemUsageRule,
+        "ChangeAllowedRule" => ChangeAllowedRule,
         "ChangeInstructionIndicatorGuideline" => ChangeInstructionIndicatorGuideline,
         "ChargesAmountGuideline" => ChargesAmountGuideline,
         "ChargesAmountRule" => ChargesAmountRule,
@@ -496,35 +1186,70 @@ public partial record IsoValidationContext
         "Coexistence35to30TextFieldRule" => Coexistence35to30TextFieldRule,
         "CoexistenceAmountRule" => CoexistenceAmountRule,
         "CoexistenceCharacterSetXRule" => CoexistenceCharacterSetXRule,
+        "CoexistenceCharacterSetZRule" => CoexistenceCharacterSetZRule,
         "CoexistenceIdentificationRule" => CoexistenceIdentificationRule,
+        "CoexistenceIssuerSchemeNameRule" => CoexistenceIssuerSchemeNameRule,
+        "CoexistencePartyProprietaryIdentificationRule" => CoexistencePartyProprietaryIdentificationRule,
         "CoexistenceQuantityRule" => CoexistenceQuantityRule,
+        "CompressedFormatRule" => CompressedFormatRule,
+        "ConcurrentCallRule" => ConcurrentCallRule,
         "ContactPersonGuideline" => ContactPersonGuideline,
+        "ContractDates1Rule" => ContractDates1Rule,
+        "ContractDates2Rule" => ContractDates2Rule,
+        "CorporateActionEventIdentificationRule" => CorporateActionEventIdentificationRule,
+        "CorporateActionIdentificationRule" => CorporateActionIdentificationRule,
         "CostsAndCharges1Guideline" => CostsAndCharges1Guideline,
         "CostsAndCharges2Guideline" => CostsAndCharges2Guideline,
         "CounterpartyIdentificationRule" => CounterpartyIdentificationRule,
+        "CounterpartyReferenceRule" => CounterpartyReferenceRule,
+        "CounterpartySettlementInstructionRule" => CounterpartySettlementInstructionRule,
         "CreditDebitIndicatorGuideline" => CreditDebitIndicatorGuideline,
         "CurrencyGuideline" => CurrencyGuideline,
+        "CurrencyToBuyOrSellRule" => CurrencyToBuyOrSellRule,
         "CurrencyUserDefinedPeriodsRule" => CurrencyUserDefinedPeriodsRule,
+        "CurrentInstructionNumberRule" => CurrentInstructionNumberRule,
         "DebitCreditIndicatorGuideline" => DebitCreditIndicatorGuideline,
+        "DeclarationDetailsRule" => DeclarationDetailsRule,
+        "DeclaredRateRule" => DeclaredRateRule,
         "DeemedRate1Rule" => DeemedRate1Rule,
         "DeemedRate2Rule" => DeemedRate2Rule,
+        "DeliverersIntermediaryDetailsRule" => DeliverersIntermediaryDetailsRule,
+        "DeltaIndicatorRule" => DeltaIndicatorRule,
         "DenominationRule" => DenominationRule,
         "DepositoryGuideline" => DepositoryGuideline,
+        "DesignationRule" => DesignationRule,
+        "DigestCalculationRule" => DigestCalculationRule,
+        "DigestPresenceRule" => DigestPresenceRule,
         "EDSMessagingCountryCodeGuideline" => EDSMessagingCountryCodeGuideline,
+        "EDSMessagingEligibilityRule" => EDSMessagingEligibilityRule,
         "EMTFundDetailsGuideline" => EMTFundDetailsGuideline,
         "EMTGeneralGuideline" => EMTGeneralGuideline,
         "EMTSecurityIdentificationGuideline" => EMTSecurityIdentificationGuideline,
+        "EarliestExerciseDateRule" => EarliestExerciseDateRule,
+        "EffectiveDateRule" => EffectiveDateRule,
         "EffectiveDatesGuideline" => EffectiveDatesGuideline,
+        "EffectiveTradeDateRule" => EffectiveTradeDateRule,
         "EffectiveTransferAndSettlementDateGuideline" => EffectiveTransferAndSettlementDateGuideline,
+        "ElectionType2Rule" => ElectionType2Rule,
+        "EligibleCollateralValueRule" => EligibleCollateralValueRule,
         "EntitlementDate1Guideline" => EntitlementDate1Guideline,
+        "EntitlementFixingDate1Rule" => EntitlementFixingDate1Rule,
+        "EventTypeRule" => EventTypeRule,
         "ExAnteOrExPost1Guideline" => ExAnteOrExPost1Guideline,
         "ExAnteOrExPost2Guideline" => ExAnteOrExPost2Guideline,
         "ExAnteReferenceDateGuideline" => ExAnteReferenceDateGuideline,
         "ExchangeRateBaseGuideline" => ExchangeRateBaseGuideline,
+        "ExemptionTypeUsageRule" => ExemptionTypeUsageRule,
+        "ExtensionRule" => ExtensionRule,
+        "FamilyAndSubFamilyRule" => FamilyAndSubFamilyRule,
+        "FeeTaxElementRule" => FeeTaxElementRule,
         "FinancialInstrumentDetailsGuideline" => FinancialInstrumentDetailsGuideline,
         "FinancialInstrumentIdentificationGuideline" => FinancialInstrumentIdentificationGuideline,
         "FinancialInstrumentdentificationGuideline" => FinancialInstrumentdentificationGuideline,
+        "FixingCurrencyAndFixingDateRule" => FixingCurrencyAndFixingDateRule,
+        "ForwardPointsRule" => ForwardPointsRule,
         "FrequencyGranularityGuideline" => FrequencyGranularityGuideline,
+        "FullSetRules" => FullSetRules,
         "FundDetailsGuideline" => FundDetailsGuideline,
         "FundOrSubFundAndShareClassGuideline" => FundOrSubFundAndShareClassGuideline,
         "GenericCashPricePerProductGuideline" => GenericCashPricePerProductGuideline,
@@ -539,111 +1264,296 @@ public partial record IsoValidationContext
         "HoldingAdditionalDetailsRule" => HoldingAdditionalDetailsRule,
         "HoldingBalanceTypeRule" => HoldingBalanceTypeRule,
         "HoldingTransferCurrencyGuideline" => HoldingTransferCurrencyGuideline,
+        "Homogeneity1Rule" => Homogeneity1Rule,
+        "IDRule" => IDRule,
+        "ISARule" => ISARule,
         "ISINGuideline" => ISINGuideline,
+        "ISINIdentificationRule" => ISINIdentificationRule,
+        "ISO8532AndIssuerSchemeNameRule" => ISO8532AndIssuerSchemeNameRule,
         "IdentificationAndProxyGuideline" => IdentificationAndProxyGuideline,
         "IdentificationGuideline" => IdentificationGuideline,
+        "IncomeTypeUsageRule" => IncomeTypeUsageRule,
         "IndividualCostAndCharge1Guideline" => IndividualCostAndCharge1Guideline,
         "IndividualCostAndCharge2Guideline" => IndividualCostAndCharge2Guideline,
+        "InterestPaymentRule" => InterestPaymentRule,
+        "InterestPeriodRule" => InterestPeriodRule,
         "InvestigationDataGuideline" => InvestigationDataGuideline,
         "InvestorCapacityRule" => InvestorCapacityRule,
+        "InvestorCountryCodeRule" => InvestorCountryCodeRule,
+        "InvestorUsageRule" => InvestorUsageRule,
+        "IssuanceType3Rule" => IssuanceType3Rule,
         "IssuerAgentGuideline" => IssuerAgentGuideline,
+        "IssuerOfferorTaxabilityIndicatorUsageRule" => IssuerOfferorTaxabilityIndicatorUsageRule,
+        "LateDeliveryDateRule" => LateDeliveryDateRule,
+        "LatestShipmentDateRule" => LatestShipmentDateRule,
         "LimitCriteriaGuideline" => LimitCriteriaGuideline,
         "LinkageGuideline" => LinkageGuideline,
+        "LinkagesUsageRule" => LinkagesUsageRule,
+        "LinkedMessageReferenceRule" => LinkedMessageReferenceRule,
         "LinkedQuantityRule" => LinkedQuantityRule,
+        "LiquidityHorizonRule" => LiquidityHorizonRule,
         "MainTradingAccountCollateralisationGuideline" => MainTradingAccountCollateralisationGuideline,
+        "Mandatory1Rule" => Mandatory1Rule,
+        "Mandatory2Rule" => Mandatory2Rule,
+        "ManifestRule" => ManifestRule,
+        "MarketTypeAndIdentificationRule" => MarketTypeAndIdentificationRule,
+        "MasterAndTransferReferencesGuideline1" => MasterAndTransferReferencesGuideline1,
+        "MaturityDateRule" => MaturityDateRule,
         "MeetingIdentificationAndPreviousReference1Guideline" => MeetingIdentificationAndPreviousReference1Guideline,
         "MeetingIdentificationAndPreviousReference2Guideline" => MeetingIdentificationAndPreviousReference2Guideline,
         "MessageNameAndReferenceGuideline" => MessageNameAndReferenceGuideline,
+        "MessagePaginationRule" => MessagePaginationRule,
         "MinimumExercisableQuantityGuideline" => MinimumExercisableQuantityGuideline,
+        "MinimumExercisableQuantityRule" => MinimumExercisableQuantityRule,
+        "ModificationRequestPresenceRule" => ModificationRequestPresenceRule,
+        "MultipleAccountAndStatementDetailsRule" => MultipleAccountAndStatementDetailsRule,
+        "MultipleSwitchExecutionRule" => MultipleSwitchExecutionRule,
+        "MultipleSwitchOrderRule" => MultipleSwitchOrderRule,
+        "Multiplicity1Rule" => Multiplicity1Rule,
+        "MultiplierRule" => MultiplierRule,
+        "NameChangeRule" => NameChangeRule,
+        "NameSpaceRule" => NameSpaceRule,
         "NetDistributionRate1Rule" => NetDistributionRate1Rule,
         "NetDistributionRate2Rule" => NetDistributionRate2Rule,
         "NetDividendRate1Rule" => NetDividendRate1Rule,
         "NetDividendRate2Rule" => NetDividendRate2Rule,
+        "NetDividendRateRule" => NetDividendRateRule,
         "NettDividendRate1Rule" => NettDividendRate1Rule,
+        "NettDividendRate2Rule" => NettDividendRate2Rule,
+        "NetworkFeeCashSettlementQuantityRule" => NetworkFeeCashSettlementQuantityRule,
+        "NewSettlementDateRule" => NewSettlementDateRule,
+        "NoAccountOwnerTransactionIdentificationRule" => NoAccountOwnerTransactionIdentificationRule,
+        "NomineeAccountServicerRule" => NomineeAccountServicerRule,
+        "NonStandardSLAReferenceRule" => NonStandardSLAReferenceRule,
+        "NonStandardsSLAReferenceRule" => NonStandardsSLAReferenceRule,
         "NotificationTypeGuideline" => NotificationTypeGuideline,
         "NumberOfTransactionPerStatusGuideline" => NumberOfTransactionPerStatusGuideline,
         "NumberOfTransactionsPerCancellationStatusGuideline" => NumberOfTransactionsPerCancellationStatusGuideline,
+        "ObjectionActionRule" => ObjectionActionRule,
+        "OfficialCorporateActionEventReference" => OfficialCorporateActionEventReference,
         "OfficialCorporateActionEventReferenceGuideline" => OfficialCorporateActionEventReferenceGuideline,
+        "OneElementPresenceRule" => OneElementPresenceRule,
+        "OneElementPresentRule" => OneElementPresentRule,
+        "OpeningClosingUsageRule" => OpeningClosingUsageRule,
+        "OptionIndicatiorRule" => OptionIndicatiorRule,
+        "OptionIndicatorRule" => OptionIndicatorRule,
+        "OptionNumber1Rule" => OptionNumber1Rule,
+        "OptionNumber2Rule" => OptionNumber2Rule,
         "OptionNumberGuideline" => OptionNumberGuideline,
+        "OptionNumberRule" => OptionNumberRule,
+        "OptionRule1" => OptionRule1,
+        "OptionRule2" => OptionRule2,
+        "OptionType1Rule" => OptionType1Rule,
+        "OptionTypeRule" => OptionTypeRule,
+        "OptionTypeUnknownProceedsUsageRule" => OptionTypeUnknownProceedsUsageRule,
+        "OrderOriginatorEligibility2Rule" => OrderOriginatorEligibility2Rule,
+        "OrderOriginatorEligibility3Rule" => OrderOriginatorEligibility3Rule,
+        "OrderOriginatorEligibilityRule" => OrderOriginatorEligibilityRule,
+        "OrderReferenceRule" => OrderReferenceRule,
+        "OrganisationIdentificationRule" => OrganisationIdentificationRule,
+        "OtherAgentRule" => OtherAgentRule,
+        "OtherDocumentIdentificationRule" => OtherDocumentIdentificationRule,
         "OtherDocumentation1Guideline" => OtherDocumentation1Guideline,
         "OtherProcessingRule" => OtherProcessingRule,
         "OtherReferenceGuideline" => OtherReferenceGuideline,
+        "OtherReferenceRule" => OtherReferenceRule,
+        "OtherRule" => OtherRule,
         "OverAndAboveQuantityGuideline" => OverAndAboveQuantityGuideline,
+        "OvernightFrequencyRateFixingForFloatingOnly" => OvernightFrequencyRateFixingForFloatingOnly,
         "OvernightFrequencyRateFixingGuideline" => OvernightFrequencyRateFixingGuideline,
+        "PartialFillsRule" => PartialFillsRule,
         "PartialSettlementGuideline" => PartialSettlementGuideline,
+        "PartyPresenceRule" => PartyPresenceRule,
+        "PartyRule" => PartyRule,
+        "PendingToFailingRule" => PendingToFailingRule,
         "PensionOrderTypeGuideline" => PensionOrderTypeGuideline,
+        "PhysicalInstructionDetailsUsageRule" => PhysicalInstructionDetailsUsageRule,
+        "PlaceOfIssue1Rule" => PlaceOfIssue1Rule,
+        "PlaceOfListingRule" => PlaceOfListingRule,
+        "PlaceOfPresentation1Rule" => PlaceOfPresentation1Rule,
+        "PlaceOfTradeRule" => PlaceOfTradeRule,
+        "PorfolioRule" => PorfolioRule,
+        "PortfolioRule" => PortfolioRule,
+        "PostingAmountRule" => PostingAmountRule,
         "PreviousInstructingAgent1Guideline" => PreviousInstructingAgent1Guideline,
+        "PreviousNextFactorRule" => PreviousNextFactorRule,
         "PreviousReferenceGuideline" => PreviousReferenceGuideline,
+        "PreviousReferenceRule" => PreviousReferenceRule,
+        "PriceCorrectionRepeatRule" => PriceCorrectionRepeatRule,
+        "PriceDetailsRule" => PriceDetailsRule,
         "PriceGuideline" => PriceGuideline,
+        "ProcessingStatusRule" => ProcessingStatusRule,
+        "ProductOriginBPORule" => ProductOriginBPORule,
+        "QualifiedForeignIntermediaryRule" => QualifiedForeignIntermediaryRule,
         "QuantityGuideline" => QuantityGuideline,
+        "QuantityRule" => QuantityRule,
+        "QueryTypeAndStatusReasonRule" => QueryTypeAndStatusReasonRule,
+        "RateAndCorporateActionEventRule" => RateAndCorporateActionEventRule,
+        "ReceiversIntermediaryDetailsRule" => ReceiversIntermediaryDetailsRule,
         "ReferenceGuideline" => ReferenceGuideline,
+        "ReferenceRule" => ReferenceRule,
+        "RegistrationAddressIndicator1Rule" => RegistrationAddressIndicator1Rule,
+        "RegistrationAddressIndicator2Rule" => RegistrationAddressIndicator2Rule,
+        "RegistrationDetailsRule" => RegistrationDetailsRule,
         "RegulatoryDataTypeGuideline" => RegulatoryDataTypeGuideline,
         "RelatedReferenceGuideline" => RelatedReferenceGuideline,
+        "RelatedReferenceRule" => RelatedReferenceRule,
         "RemittanceAmountAndTypeGuideline" => RemittanceAmountAndTypeGuideline,
+        "ReportIdentificationRule" => ReportIdentificationRule,
+        "ReportNumberRule" => ReportNumberRule,
+        "Request1Rule" => Request1Rule,
         "Resolution1Guideline" => Resolution1Guideline,
         "ResponderInvestigationIdentificationGuideline" => ResponderInvestigationIdentificationGuideline,
+        "RevocabilityPeriodRule" => RevocabilityPeriodRule,
         "RightsHolderMultiplicity1Guideline" => RightsHolderMultiplicity1Guideline,
         "RightsHolderMultiplicty1Guideline" => RightsHolderMultiplicty1Guideline,
         "SafekeepingPlaceGuideline" => SafekeepingPlaceGuideline,
+        "SafekeepingPlaceRule" => SafekeepingPlaceRule,
+        "ScripOrDividendReinvestment1Rule" => ScripOrDividendReinvestment1Rule,
+        "ScripOrDividendReinvestment2Rule" => ScripOrDividendReinvestment2Rule,
+        "ScripOrDividendReinvestment3Rule" => ScripOrDividendReinvestment3Rule,
         "SecondLevelTax1Rule" => SecondLevelTax1Rule,
         "SecondLevelTax2Rule" => SecondLevelTax2Rule,
+        "SecuritiesFinancingSettlementRule" => SecuritiesFinancingSettlementRule,
+        "SecuritiesFinancingSettlementUsageRule" => SecuritiesFinancingSettlementUsageRule,
         "SecuritiesMarketPracticeGroupGuideline" => SecuritiesMarketPracticeGroupGuideline,
+        "SelfDefiningRule" => SelfDefiningRule,
         "SettlementChainGuideline" => SettlementChainGuideline,
+        "SettlementConditionModificationApplicabilityRule" => SettlementConditionModificationApplicabilityRule,
         "SettlementCurrency1Rule" => SettlementCurrency1Rule,
         "SettlementCurrency2Rule" => SettlementCurrency2Rule,
+        "SettlementCurrency3Rule" => SettlementCurrency3Rule,
+        "SettlementCurrency4Rule" => SettlementCurrency4Rule,
         "SettlementCurrency5Rule" => SettlementCurrency5Rule,
         "SettlementCurrencyRule" => SettlementCurrencyRule,
+        "SettlementDetailsElementsUsageRule" => SettlementDetailsElementsUsageRule,
         "SettlementDetailsRule" => SettlementDetailsRule,
         "SettlementParametersGuideline" => SettlementParametersGuideline,
+        "SettlementPlaceRule" => SettlementPlaceRule,
+        "SettlementSessionIdentifierRule" => SettlementSessionIdentifierRule,
+        "SettlementStatusAndMatchedRule" => SettlementStatusAndMatchedRule,
+        "ShortLongDefaultRule" => ShortLongDefaultRule,
+        "SingleAndMultipleTransferConfirmationReferencesGuideline1" => SingleAndMultipleTransferConfirmationReferencesGuideline1,
+        "SmartContractAutomatedPricingRule" => SmartContractAutomatedPricingRule,
         "SocialSecurityNumberGuideline" => SocialSecurityNumberGuideline,
         "SpecificPreviousYearsGuideline" => SpecificPreviousYearsGuideline,
+        "StandardFeeAmountCalculation" => StandardFeeAmountCalculation,
+        "StandardFeeRateCalculation" => StandardFeeRateCalculation,
+        "StatementBasisRule" => StatementBasisRule,
+        "StatementTypeRule" => StatementTypeRule,
         "StatusCancelledGuideline" => StatusCancelledGuideline,
         "SubBalanceAdditionalDetailsRule" => SubBalanceAdditionalDetailsRule,
+        "SubSafekeepingReportingRule" => SubSafekeepingReportingRule,
+        "SupplementaryDataAndDocumentRule" => SupplementaryDataAndDocumentRule,
         "SupplementaryDataRule" => SupplementaryDataRule,
+        "SwitchRule" => SwitchRule,
         "TaxCreditRate1Rule" => TaxCreditRate1Rule,
         "TaxCreditRate2Rule" => TaxCreditRate2Rule,
+        "TaxCreditRateRule" => TaxCreditRateRule,
         "TaxRelatedRateRule" => TaxRelatedRateRule,
+        "TotalAmountAndAmount2Rule" => TotalAmountAndAmount2Rule,
+        "TotalAmountYearToDateRule" => TotalAmountYearToDateRule,
+        "TotalEligibleBalanceRule" => TotalEligibleBalanceRule,
+        "TotalEligibleCollateralValueRule" => TotalEligibleCollateralValueRule,
+        "TotalNumberTradesRule" => TotalNumberTradesRule,
         "TotalSettlementCurrencyRule" => TotalSettlementCurrencyRule,
+        "TotalUnitsNumberRule" => TotalUnitsNumberRule,
         "TradeDateGuideline" => TradeDateGuideline,
+        "TradeDateRule" => TradeDateRule,
+        "TradeDateTimeUTCRule" => TradeDateTimeUTCRule,
+        "TransactionAndPurchaseOrderRule" => TransactionAndPurchaseOrderRule,
+        "TransactionOnSubAccountRule" => TransactionOnSubAccountRule,
+        "TransferScopeTrancheIdentification1Rule" => TransferScopeTrancheIdentification1Rule,
+        "TransferStatusEventType1Rule" => TransferStatusEventType1Rule,
+        "TransferStatusEventType2Rule" => TransferStatusEventType2Rule,
+        "TripartyAgentIdentificationRule" => TripartyAgentIdentificationRule,
+        "TwoLegTransactionOpeningClosing1Rule" => TwoLegTransactionOpeningClosing1Rule,
+        "TwoLegTransactionOpeningClosing2Rule" => TwoLegTransactionOpeningClosing2Rule,
+        "TwoLegTransactionOpeningClosingRule" => TwoLegTransactionOpeningClosingRule,
+        "URLRetrievalPolicyRule" => URLRetrievalPolicyRule,
         "UltimateCreditorGuideline" => UltimateCreditorGuideline,
         "UltimateDebtorGuideline" => UltimateDebtorGuideline,
         "UnderlyingAllocationGuideline" => UnderlyingAllocationGuideline,
         "UnderlyingAssetGuideline" => UnderlyingAssetGuideline,
+        "UnderlyingCustomerCreditTransferRule" => UnderlyingCustomerCreditTransferRule,
+        "UnderlyingFinancialInstitutionCreditTransferRule" => UnderlyingFinancialInstitutionCreditTransferRule,
+        "ValidCFIRule" => ValidCFIRule,
+        "ValidDebtMaturityDateRule" => ValidDebtMaturityDateRule,
+        "ValidDerivativeExpiryDateRule" => ValidDerivativeExpiryDateRule,
+        "ValidISINRule" => ValidISINRule,
+        "ValidMICRule" => ValidMICRule,
+        "ValidShortNameRule" => ValidShortNameRule,
+        "ValidTerminationDateRule" => ValidTerminationDateRule,
+        "ValueRule" => ValueRule,
+        "VariationMarginTextualRule" => VariationMarginTextualRule,
+        "VesselNameBPORule" => VesselNameBPORule,
         "VoteInstruction1Guideline" => VoteInstruction1Guideline,
         "VoteInstructionType1Guideline" => VoteInstructionType1Guideline,
+        "VotingRightsTresholdForApproval1Rule" => VotingRightsTresholdForApproval1Rule,
         "WithholdingTaxRate1Rule" => WithholdingTaxRate1Rule,
         "WithholdingTaxRate2Rule" => WithholdingTaxRate2Rule,
+        "XMLNamespaceRule" => XMLNamespaceRule,
         _ => null,
     };
 
-    /// <summary>A copy in which every rule that has settings has <paramref name="severity"/>: <see cref="RuleSeverity.None"/> turns them all off, <see cref="RuleSeverity.Warning"/> makes every failure a warning: 151 rules of the specification.</summary>
+    /// <summary>A copy in which every rule that has settings has <paramref name="severity"/>: <see cref="RuleSeverity.None"/> turns them all off, <see cref="RuleSeverity.Warning"/> makes every failure a warning: 371 rules of the specification.</summary>
     public IsoValidationContext SetAllSeverity(RuleSeverity severity)
     {
         return this with
         {
             AccountIdentificationGuideline = AccountIdentificationGuideline with { Severity = severity },
+            AccountIdentificationRule = AccountIdentificationRule with { Severity = severity },
             AccountServicerDeadlineMissedGuideline = AccountServicerDeadlineMissedGuideline with { Severity = severity },
+            ActivityindicatorUsageRule = ActivityindicatorUsageRule with { Severity = severity },
             AdditionaInformationRule = AdditionaInformationRule with { Severity = severity },
             AdditionalDetailsRule = AdditionalDetailsRule with { Severity = severity },
             AdditionalInformationRule = AdditionalInformationRule with { Severity = severity },
             AdditionalInforrmationRule = AdditionalInforrmationRule with { Severity = severity },
+            AdditionalPhysicalOrRegistrationDetailsRule = AdditionalPhysicalOrRegistrationDetailsRule with { Severity = severity },
             AdditionalReasonInformationRule = AdditionalReasonInformationRule with { Severity = severity },
             AdditionalReasonInforrmationRule = AdditionalReasonInforrmationRule with { Severity = severity },
             AdditonalDetailsGuideline = AdditonalDetailsGuideline with { Severity = severity },
+            AddressRule = AddressRule with { Severity = severity },
+            AdjustmentFreightChargesAndTaxRule = AdjustmentFreightChargesAndTaxRule with { Severity = severity },
+            AffectedAndUnaffectedBalanceRule = AffectedAndUnaffectedBalanceRule with { Severity = severity },
+            AgentExtensionRule = AgentExtensionRule with { Severity = severity },
             AgentRole1Rule = AgentRole1Rule with { Severity = severity },
             AggregateBalanceGuideline = AggregateBalanceGuideline with { Severity = severity },
             AggregateQuantityGuideline = AggregateQuantityGuideline with { Severity = severity },
+            AggregationFullRule = AggregationFullRule with { Severity = severity },
+            AllegementStatusRule = AllegementStatusRule with { Severity = severity },
+            Applicant5Rule = Applicant5Rule with { Severity = severity },
+            Applicant6Rule = Applicant6Rule with { Severity = severity },
             AssetLiquidatedCurrencyGuideline = AssetLiquidatedCurrencyGuideline with { Severity = severity },
             AssetQuantity1Guideline = AssetQuantity1Guideline with { Severity = severity },
             AssetQuantity2Guideline = AssetQuantity2Guideline with { Severity = severity },
             AssetQuantity3Guideline = AssetQuantity3Guideline with { Severity = severity },
+            AttendeeEmailRequiredIndicator1Rule = AttendeeEmailRequiredIndicator1Rule with { Severity = severity },
+            AttendeeEmailRequiredIndicator2Rule = AttendeeEmailRequiredIndicator2Rule with { Severity = severity },
+            BalanceQall1Rule = BalanceQall1Rule with { Severity = severity },
+            BalanceTypeGuideline1 = BalanceTypeGuideline1 with { Severity = severity },
+            BalanceTypeGuideline2 = BalanceTypeGuideline2 with { Severity = severity },
+            BasketInstrumentUniquenessRule = BasketInstrumentUniquenessRule with { Severity = severity },
+            BeneficialOwnerBreakdownRequestUGRule = BeneficialOwnerBreakdownRequestUGRule with { Severity = severity },
+            BeneficiaryRule = BeneficiaryRule with { Severity = severity },
             BlockTradeGuideline = BlockTradeGuideline with { Severity = severity },
             BookTransferGuideline = BookTransferGuideline with { Severity = severity },
             BuySellIndicatorGuideline = BuySellIndicatorGuideline with { Severity = severity },
+            BuyToCoverRule = BuyToCoverRule with { Severity = severity },
             Cancellation1Guideline = Cancellation1Guideline with { Severity = severity },
+            Cancellation1Rule = Cancellation1Rule with { Severity = severity },
             Cancellation2Guideline = Cancellation2Guideline with { Severity = severity },
             Cancellation3Guideline = Cancellation3Guideline with { Severity = severity },
+            CarrierNameBPORule = CarrierNameBPORule with { Severity = severity },
             CashAccountIdentificationGuideline = CashAccountIdentificationGuideline with { Severity = severity },
+            CashAccountOwnerRule = CashAccountOwnerRule with { Severity = severity },
+            CashAccountRule = CashAccountRule with { Severity = severity },
+            CashAccountServicerRule = CashAccountServicerRule with { Severity = severity },
+            CashClearingSystemRule = CashClearingSystemRule with { Severity = severity },
+            CashFailAmountUsageRule = CashFailAmountUsageRule with { Severity = severity },
+            CashFailUsageRule = CashFailUsageRule with { Severity = severity },
+            CashSettlementSystemUsageRule = CashSettlementSystemUsageRule with { Severity = severity },
+            ChangeAllowedRule = ChangeAllowedRule with { Severity = severity },
             ChangeInstructionIndicatorGuideline = ChangeInstructionIndicatorGuideline with { Severity = severity },
             ChargesAmountGuideline = ChargesAmountGuideline with { Severity = severity },
             ChargesAmountRule = ChargesAmountRule with { Severity = severity },
@@ -655,35 +1565,70 @@ public partial record IsoValidationContext
             Coexistence35to30TextFieldRule = Coexistence35to30TextFieldRule with { Severity = severity },
             CoexistenceAmountRule = CoexistenceAmountRule with { Severity = severity },
             CoexistenceCharacterSetXRule = CoexistenceCharacterSetXRule with { Severity = severity },
+            CoexistenceCharacterSetZRule = CoexistenceCharacterSetZRule with { Severity = severity },
             CoexistenceIdentificationRule = CoexistenceIdentificationRule with { Severity = severity },
+            CoexistenceIssuerSchemeNameRule = CoexistenceIssuerSchemeNameRule with { Severity = severity },
+            CoexistencePartyProprietaryIdentificationRule = CoexistencePartyProprietaryIdentificationRule with { Severity = severity },
             CoexistenceQuantityRule = CoexistenceQuantityRule with { Severity = severity },
+            CompressedFormatRule = CompressedFormatRule with { Severity = severity },
+            ConcurrentCallRule = ConcurrentCallRule with { Severity = severity },
             ContactPersonGuideline = ContactPersonGuideline with { Severity = severity },
+            ContractDates1Rule = ContractDates1Rule with { Severity = severity },
+            ContractDates2Rule = ContractDates2Rule with { Severity = severity },
+            CorporateActionEventIdentificationRule = CorporateActionEventIdentificationRule with { Severity = severity },
+            CorporateActionIdentificationRule = CorporateActionIdentificationRule with { Severity = severity },
             CostsAndCharges1Guideline = CostsAndCharges1Guideline with { Severity = severity },
             CostsAndCharges2Guideline = CostsAndCharges2Guideline with { Severity = severity },
             CounterpartyIdentificationRule = CounterpartyIdentificationRule with { Severity = severity },
+            CounterpartyReferenceRule = CounterpartyReferenceRule with { Severity = severity },
+            CounterpartySettlementInstructionRule = CounterpartySettlementInstructionRule with { Severity = severity },
             CreditDebitIndicatorGuideline = CreditDebitIndicatorGuideline with { Severity = severity },
             CurrencyGuideline = CurrencyGuideline with { Severity = severity },
+            CurrencyToBuyOrSellRule = CurrencyToBuyOrSellRule with { Severity = severity },
             CurrencyUserDefinedPeriodsRule = CurrencyUserDefinedPeriodsRule with { Severity = severity },
+            CurrentInstructionNumberRule = CurrentInstructionNumberRule with { Severity = severity },
             DebitCreditIndicatorGuideline = DebitCreditIndicatorGuideline with { Severity = severity },
+            DeclarationDetailsRule = DeclarationDetailsRule with { Severity = severity },
+            DeclaredRateRule = DeclaredRateRule with { Severity = severity },
             DeemedRate1Rule = DeemedRate1Rule with { Severity = severity },
             DeemedRate2Rule = DeemedRate2Rule with { Severity = severity },
+            DeliverersIntermediaryDetailsRule = DeliverersIntermediaryDetailsRule with { Severity = severity },
+            DeltaIndicatorRule = DeltaIndicatorRule with { Severity = severity },
             DenominationRule = DenominationRule with { Severity = severity },
             DepositoryGuideline = DepositoryGuideline with { Severity = severity },
+            DesignationRule = DesignationRule with { Severity = severity },
+            DigestCalculationRule = DigestCalculationRule with { Severity = severity },
+            DigestPresenceRule = DigestPresenceRule with { Severity = severity },
             EDSMessagingCountryCodeGuideline = EDSMessagingCountryCodeGuideline with { Severity = severity },
+            EDSMessagingEligibilityRule = EDSMessagingEligibilityRule with { Severity = severity },
             EMTFundDetailsGuideline = EMTFundDetailsGuideline with { Severity = severity },
             EMTGeneralGuideline = EMTGeneralGuideline with { Severity = severity },
             EMTSecurityIdentificationGuideline = EMTSecurityIdentificationGuideline with { Severity = severity },
+            EarliestExerciseDateRule = EarliestExerciseDateRule with { Severity = severity },
+            EffectiveDateRule = EffectiveDateRule with { Severity = severity },
             EffectiveDatesGuideline = EffectiveDatesGuideline with { Severity = severity },
+            EffectiveTradeDateRule = EffectiveTradeDateRule with { Severity = severity },
             EffectiveTransferAndSettlementDateGuideline = EffectiveTransferAndSettlementDateGuideline with { Severity = severity },
+            ElectionType2Rule = ElectionType2Rule with { Severity = severity },
+            EligibleCollateralValueRule = EligibleCollateralValueRule with { Severity = severity },
             EntitlementDate1Guideline = EntitlementDate1Guideline with { Severity = severity },
+            EntitlementFixingDate1Rule = EntitlementFixingDate1Rule with { Severity = severity },
+            EventTypeRule = EventTypeRule with { Severity = severity },
             ExAnteOrExPost1Guideline = ExAnteOrExPost1Guideline with { Severity = severity },
             ExAnteOrExPost2Guideline = ExAnteOrExPost2Guideline with { Severity = severity },
             ExAnteReferenceDateGuideline = ExAnteReferenceDateGuideline with { Severity = severity },
             ExchangeRateBaseGuideline = ExchangeRateBaseGuideline with { Severity = severity },
+            ExemptionTypeUsageRule = ExemptionTypeUsageRule with { Severity = severity },
+            ExtensionRule = ExtensionRule with { Severity = severity },
+            FamilyAndSubFamilyRule = FamilyAndSubFamilyRule with { Severity = severity },
+            FeeTaxElementRule = FeeTaxElementRule with { Severity = severity },
             FinancialInstrumentDetailsGuideline = FinancialInstrumentDetailsGuideline with { Severity = severity },
             FinancialInstrumentIdentificationGuideline = FinancialInstrumentIdentificationGuideline with { Severity = severity },
             FinancialInstrumentdentificationGuideline = FinancialInstrumentdentificationGuideline with { Severity = severity },
+            FixingCurrencyAndFixingDateRule = FixingCurrencyAndFixingDateRule with { Severity = severity },
+            ForwardPointsRule = ForwardPointsRule with { Severity = severity },
             FrequencyGranularityGuideline = FrequencyGranularityGuideline with { Severity = severity },
+            FullSetRules = FullSetRules with { Severity = severity },
             FundDetailsGuideline = FundDetailsGuideline with { Severity = severity },
             FundOrSubFundAndShareClassGuideline = FundOrSubFundAndShareClassGuideline with { Severity = severity },
             GenericCashPricePerProductGuideline = GenericCashPricePerProductGuideline with { Severity = severity },
@@ -698,80 +1643,235 @@ public partial record IsoValidationContext
             HoldingAdditionalDetailsRule = HoldingAdditionalDetailsRule with { Severity = severity },
             HoldingBalanceTypeRule = HoldingBalanceTypeRule with { Severity = severity },
             HoldingTransferCurrencyGuideline = HoldingTransferCurrencyGuideline with { Severity = severity },
+            Homogeneity1Rule = Homogeneity1Rule with { Severity = severity },
+            IDRule = IDRule with { Severity = severity },
+            ISARule = ISARule with { Severity = severity },
             ISINGuideline = ISINGuideline with { Severity = severity },
+            ISINIdentificationRule = ISINIdentificationRule with { Severity = severity },
+            ISO8532AndIssuerSchemeNameRule = ISO8532AndIssuerSchemeNameRule with { Severity = severity },
             IdentificationAndProxyGuideline = IdentificationAndProxyGuideline with { Severity = severity },
             IdentificationGuideline = IdentificationGuideline with { Severity = severity },
+            IncomeTypeUsageRule = IncomeTypeUsageRule with { Severity = severity },
             IndividualCostAndCharge1Guideline = IndividualCostAndCharge1Guideline with { Severity = severity },
             IndividualCostAndCharge2Guideline = IndividualCostAndCharge2Guideline with { Severity = severity },
+            InterestPaymentRule = InterestPaymentRule with { Severity = severity },
+            InterestPeriodRule = InterestPeriodRule with { Severity = severity },
             InvestigationDataGuideline = InvestigationDataGuideline with { Severity = severity },
             InvestorCapacityRule = InvestorCapacityRule with { Severity = severity },
+            InvestorCountryCodeRule = InvestorCountryCodeRule with { Severity = severity },
+            InvestorUsageRule = InvestorUsageRule with { Severity = severity },
+            IssuanceType3Rule = IssuanceType3Rule with { Severity = severity },
             IssuerAgentGuideline = IssuerAgentGuideline with { Severity = severity },
+            IssuerOfferorTaxabilityIndicatorUsageRule = IssuerOfferorTaxabilityIndicatorUsageRule with { Severity = severity },
+            LateDeliveryDateRule = LateDeliveryDateRule with { Severity = severity },
+            LatestShipmentDateRule = LatestShipmentDateRule with { Severity = severity },
             LimitCriteriaGuideline = LimitCriteriaGuideline with { Severity = severity },
             LinkageGuideline = LinkageGuideline with { Severity = severity },
+            LinkagesUsageRule = LinkagesUsageRule with { Severity = severity },
+            LinkedMessageReferenceRule = LinkedMessageReferenceRule with { Severity = severity },
             LinkedQuantityRule = LinkedQuantityRule with { Severity = severity },
+            LiquidityHorizonRule = LiquidityHorizonRule with { Severity = severity },
             MainTradingAccountCollateralisationGuideline = MainTradingAccountCollateralisationGuideline with { Severity = severity },
+            Mandatory1Rule = Mandatory1Rule with { Severity = severity },
+            Mandatory2Rule = Mandatory2Rule with { Severity = severity },
+            ManifestRule = ManifestRule with { Severity = severity },
+            MarketTypeAndIdentificationRule = MarketTypeAndIdentificationRule with { Severity = severity },
+            MasterAndTransferReferencesGuideline1 = MasterAndTransferReferencesGuideline1 with { Severity = severity },
+            MaturityDateRule = MaturityDateRule with { Severity = severity },
             MeetingIdentificationAndPreviousReference1Guideline = MeetingIdentificationAndPreviousReference1Guideline with { Severity = severity },
             MeetingIdentificationAndPreviousReference2Guideline = MeetingIdentificationAndPreviousReference2Guideline with { Severity = severity },
             MessageNameAndReferenceGuideline = MessageNameAndReferenceGuideline with { Severity = severity },
+            MessagePaginationRule = MessagePaginationRule with { Severity = severity },
             MinimumExercisableQuantityGuideline = MinimumExercisableQuantityGuideline with { Severity = severity },
+            MinimumExercisableQuantityRule = MinimumExercisableQuantityRule with { Severity = severity },
+            ModificationRequestPresenceRule = ModificationRequestPresenceRule with { Severity = severity },
+            MultipleAccountAndStatementDetailsRule = MultipleAccountAndStatementDetailsRule with { Severity = severity },
+            MultipleSwitchExecutionRule = MultipleSwitchExecutionRule with { Severity = severity },
+            MultipleSwitchOrderRule = MultipleSwitchOrderRule with { Severity = severity },
+            Multiplicity1Rule = Multiplicity1Rule with { Severity = severity },
+            MultiplierRule = MultiplierRule with { Severity = severity },
+            NameChangeRule = NameChangeRule with { Severity = severity },
+            NameSpaceRule = NameSpaceRule with { Severity = severity },
             NetDistributionRate1Rule = NetDistributionRate1Rule with { Severity = severity },
             NetDistributionRate2Rule = NetDistributionRate2Rule with { Severity = severity },
             NetDividendRate1Rule = NetDividendRate1Rule with { Severity = severity },
             NetDividendRate2Rule = NetDividendRate2Rule with { Severity = severity },
+            NetDividendRateRule = NetDividendRateRule with { Severity = severity },
             NettDividendRate1Rule = NettDividendRate1Rule with { Severity = severity },
+            NettDividendRate2Rule = NettDividendRate2Rule with { Severity = severity },
+            NetworkFeeCashSettlementQuantityRule = NetworkFeeCashSettlementQuantityRule with { Severity = severity },
+            NewSettlementDateRule = NewSettlementDateRule with { Severity = severity },
+            NoAccountOwnerTransactionIdentificationRule = NoAccountOwnerTransactionIdentificationRule with { Severity = severity },
+            NomineeAccountServicerRule = NomineeAccountServicerRule with { Severity = severity },
+            NonStandardSLAReferenceRule = NonStandardSLAReferenceRule with { Severity = severity },
+            NonStandardsSLAReferenceRule = NonStandardsSLAReferenceRule with { Severity = severity },
             NotificationTypeGuideline = NotificationTypeGuideline with { Severity = severity },
             NumberOfTransactionPerStatusGuideline = NumberOfTransactionPerStatusGuideline with { Severity = severity },
             NumberOfTransactionsPerCancellationStatusGuideline = NumberOfTransactionsPerCancellationStatusGuideline with { Severity = severity },
+            ObjectionActionRule = ObjectionActionRule with { Severity = severity },
+            OfficialCorporateActionEventReference = OfficialCorporateActionEventReference with { Severity = severity },
             OfficialCorporateActionEventReferenceGuideline = OfficialCorporateActionEventReferenceGuideline with { Severity = severity },
+            OneElementPresenceRule = OneElementPresenceRule with { Severity = severity },
+            OneElementPresentRule = OneElementPresentRule with { Severity = severity },
+            OpeningClosingUsageRule = OpeningClosingUsageRule with { Severity = severity },
+            OptionIndicatiorRule = OptionIndicatiorRule with { Severity = severity },
+            OptionIndicatorRule = OptionIndicatorRule with { Severity = severity },
+            OptionNumber1Rule = OptionNumber1Rule with { Severity = severity },
+            OptionNumber2Rule = OptionNumber2Rule with { Severity = severity },
             OptionNumberGuideline = OptionNumberGuideline with { Severity = severity },
+            OptionNumberRule = OptionNumberRule with { Severity = severity },
+            OptionRule1 = OptionRule1 with { Severity = severity },
+            OptionRule2 = OptionRule2 with { Severity = severity },
+            OptionType1Rule = OptionType1Rule with { Severity = severity },
+            OptionTypeRule = OptionTypeRule with { Severity = severity },
+            OptionTypeUnknownProceedsUsageRule = OptionTypeUnknownProceedsUsageRule with { Severity = severity },
+            OrderOriginatorEligibility2Rule = OrderOriginatorEligibility2Rule with { Severity = severity },
+            OrderOriginatorEligibility3Rule = OrderOriginatorEligibility3Rule with { Severity = severity },
+            OrderOriginatorEligibilityRule = OrderOriginatorEligibilityRule with { Severity = severity },
+            OrderReferenceRule = OrderReferenceRule with { Severity = severity },
+            OrganisationIdentificationRule = OrganisationIdentificationRule with { Severity = severity },
+            OtherAgentRule = OtherAgentRule with { Severity = severity },
+            OtherDocumentIdentificationRule = OtherDocumentIdentificationRule with { Severity = severity },
             OtherDocumentation1Guideline = OtherDocumentation1Guideline with { Severity = severity },
             OtherProcessingRule = OtherProcessingRule with { Severity = severity },
             OtherReferenceGuideline = OtherReferenceGuideline with { Severity = severity },
+            OtherReferenceRule = OtherReferenceRule with { Severity = severity },
+            OtherRule = OtherRule with { Severity = severity },
             OverAndAboveQuantityGuideline = OverAndAboveQuantityGuideline with { Severity = severity },
+            OvernightFrequencyRateFixingForFloatingOnly = OvernightFrequencyRateFixingForFloatingOnly with { Severity = severity },
             OvernightFrequencyRateFixingGuideline = OvernightFrequencyRateFixingGuideline with { Severity = severity },
+            PartialFillsRule = PartialFillsRule with { Severity = severity },
             PartialSettlementGuideline = PartialSettlementGuideline with { Severity = severity },
+            PartyPresenceRule = PartyPresenceRule with { Severity = severity },
+            PartyRule = PartyRule with { Severity = severity },
+            PendingToFailingRule = PendingToFailingRule with { Severity = severity },
             PensionOrderTypeGuideline = PensionOrderTypeGuideline with { Severity = severity },
+            PhysicalInstructionDetailsUsageRule = PhysicalInstructionDetailsUsageRule with { Severity = severity },
+            PlaceOfIssue1Rule = PlaceOfIssue1Rule with { Severity = severity },
+            PlaceOfListingRule = PlaceOfListingRule with { Severity = severity },
+            PlaceOfPresentation1Rule = PlaceOfPresentation1Rule with { Severity = severity },
+            PlaceOfTradeRule = PlaceOfTradeRule with { Severity = severity },
+            PorfolioRule = PorfolioRule with { Severity = severity },
+            PortfolioRule = PortfolioRule with { Severity = severity },
+            PostingAmountRule = PostingAmountRule with { Severity = severity },
             PreviousInstructingAgent1Guideline = PreviousInstructingAgent1Guideline with { Severity = severity },
+            PreviousNextFactorRule = PreviousNextFactorRule with { Severity = severity },
             PreviousReferenceGuideline = PreviousReferenceGuideline with { Severity = severity },
+            PreviousReferenceRule = PreviousReferenceRule with { Severity = severity },
+            PriceCorrectionRepeatRule = PriceCorrectionRepeatRule with { Severity = severity },
+            PriceDetailsRule = PriceDetailsRule with { Severity = severity },
             PriceGuideline = PriceGuideline with { Severity = severity },
+            ProcessingStatusRule = ProcessingStatusRule with { Severity = severity },
+            ProductOriginBPORule = ProductOriginBPORule with { Severity = severity },
+            QualifiedForeignIntermediaryRule = QualifiedForeignIntermediaryRule with { Severity = severity },
             QuantityGuideline = QuantityGuideline with { Severity = severity },
+            QuantityRule = QuantityRule with { Severity = severity },
+            QueryTypeAndStatusReasonRule = QueryTypeAndStatusReasonRule with { Severity = severity },
+            RateAndCorporateActionEventRule = RateAndCorporateActionEventRule with { Severity = severity },
+            ReceiversIntermediaryDetailsRule = ReceiversIntermediaryDetailsRule with { Severity = severity },
             ReferenceGuideline = ReferenceGuideline with { Severity = severity },
+            ReferenceRule = ReferenceRule with { Severity = severity },
+            RegistrationAddressIndicator1Rule = RegistrationAddressIndicator1Rule with { Severity = severity },
+            RegistrationAddressIndicator2Rule = RegistrationAddressIndicator2Rule with { Severity = severity },
+            RegistrationDetailsRule = RegistrationDetailsRule with { Severity = severity },
             RegulatoryDataTypeGuideline = RegulatoryDataTypeGuideline with { Severity = severity },
             RelatedReferenceGuideline = RelatedReferenceGuideline with { Severity = severity },
+            RelatedReferenceRule = RelatedReferenceRule with { Severity = severity },
             RemittanceAmountAndTypeGuideline = RemittanceAmountAndTypeGuideline with { Severity = severity },
+            ReportIdentificationRule = ReportIdentificationRule with { Severity = severity },
+            ReportNumberRule = ReportNumberRule with { Severity = severity },
+            Request1Rule = Request1Rule with { Severity = severity },
             Resolution1Guideline = Resolution1Guideline with { Severity = severity },
             ResponderInvestigationIdentificationGuideline = ResponderInvestigationIdentificationGuideline with { Severity = severity },
+            RevocabilityPeriodRule = RevocabilityPeriodRule with { Severity = severity },
             RightsHolderMultiplicity1Guideline = RightsHolderMultiplicity1Guideline with { Severity = severity },
             RightsHolderMultiplicty1Guideline = RightsHolderMultiplicty1Guideline with { Severity = severity },
             SafekeepingPlaceGuideline = SafekeepingPlaceGuideline with { Severity = severity },
+            SafekeepingPlaceRule = SafekeepingPlaceRule with { Severity = severity },
+            ScripOrDividendReinvestment1Rule = ScripOrDividendReinvestment1Rule with { Severity = severity },
+            ScripOrDividendReinvestment2Rule = ScripOrDividendReinvestment2Rule with { Severity = severity },
+            ScripOrDividendReinvestment3Rule = ScripOrDividendReinvestment3Rule with { Severity = severity },
             SecondLevelTax1Rule = SecondLevelTax1Rule with { Severity = severity },
             SecondLevelTax2Rule = SecondLevelTax2Rule with { Severity = severity },
+            SecuritiesFinancingSettlementRule = SecuritiesFinancingSettlementRule with { Severity = severity },
+            SecuritiesFinancingSettlementUsageRule = SecuritiesFinancingSettlementUsageRule with { Severity = severity },
             SecuritiesMarketPracticeGroupGuideline = SecuritiesMarketPracticeGroupGuideline with { Severity = severity },
+            SelfDefiningRule = SelfDefiningRule with { Severity = severity },
             SettlementChainGuideline = SettlementChainGuideline with { Severity = severity },
+            SettlementConditionModificationApplicabilityRule = SettlementConditionModificationApplicabilityRule with { Severity = severity },
             SettlementCurrency1Rule = SettlementCurrency1Rule with { Severity = severity },
             SettlementCurrency2Rule = SettlementCurrency2Rule with { Severity = severity },
+            SettlementCurrency3Rule = SettlementCurrency3Rule with { Severity = severity },
+            SettlementCurrency4Rule = SettlementCurrency4Rule with { Severity = severity },
             SettlementCurrency5Rule = SettlementCurrency5Rule with { Severity = severity },
             SettlementCurrencyRule = SettlementCurrencyRule with { Severity = severity },
+            SettlementDetailsElementsUsageRule = SettlementDetailsElementsUsageRule with { Severity = severity },
             SettlementDetailsRule = SettlementDetailsRule with { Severity = severity },
             SettlementParametersGuideline = SettlementParametersGuideline with { Severity = severity },
+            SettlementPlaceRule = SettlementPlaceRule with { Severity = severity },
+            SettlementSessionIdentifierRule = SettlementSessionIdentifierRule with { Severity = severity },
+            SettlementStatusAndMatchedRule = SettlementStatusAndMatchedRule with { Severity = severity },
+            ShortLongDefaultRule = ShortLongDefaultRule with { Severity = severity },
+            SingleAndMultipleTransferConfirmationReferencesGuideline1 = SingleAndMultipleTransferConfirmationReferencesGuideline1 with { Severity = severity },
+            SmartContractAutomatedPricingRule = SmartContractAutomatedPricingRule with { Severity = severity },
             SocialSecurityNumberGuideline = SocialSecurityNumberGuideline with { Severity = severity },
             SpecificPreviousYearsGuideline = SpecificPreviousYearsGuideline with { Severity = severity },
+            StandardFeeAmountCalculation = StandardFeeAmountCalculation with { Severity = severity },
+            StandardFeeRateCalculation = StandardFeeRateCalculation with { Severity = severity },
+            StatementBasisRule = StatementBasisRule with { Severity = severity },
+            StatementTypeRule = StatementTypeRule with { Severity = severity },
             StatusCancelledGuideline = StatusCancelledGuideline with { Severity = severity },
             SubBalanceAdditionalDetailsRule = SubBalanceAdditionalDetailsRule with { Severity = severity },
+            SubSafekeepingReportingRule = SubSafekeepingReportingRule with { Severity = severity },
+            SupplementaryDataAndDocumentRule = SupplementaryDataAndDocumentRule with { Severity = severity },
             SupplementaryDataRule = SupplementaryDataRule with { Severity = severity },
+            SwitchRule = SwitchRule with { Severity = severity },
             TaxCreditRate1Rule = TaxCreditRate1Rule with { Severity = severity },
             TaxCreditRate2Rule = TaxCreditRate2Rule with { Severity = severity },
+            TaxCreditRateRule = TaxCreditRateRule with { Severity = severity },
             TaxRelatedRateRule = TaxRelatedRateRule with { Severity = severity },
+            TotalAmountAndAmount2Rule = TotalAmountAndAmount2Rule with { Severity = severity },
+            TotalAmountYearToDateRule = TotalAmountYearToDateRule with { Severity = severity },
+            TotalEligibleBalanceRule = TotalEligibleBalanceRule with { Severity = severity },
+            TotalEligibleCollateralValueRule = TotalEligibleCollateralValueRule with { Severity = severity },
+            TotalNumberTradesRule = TotalNumberTradesRule with { Severity = severity },
             TotalSettlementCurrencyRule = TotalSettlementCurrencyRule with { Severity = severity },
+            TotalUnitsNumberRule = TotalUnitsNumberRule with { Severity = severity },
             TradeDateGuideline = TradeDateGuideline with { Severity = severity },
+            TradeDateRule = TradeDateRule with { Severity = severity },
+            TradeDateTimeUTCRule = TradeDateTimeUTCRule with { Severity = severity },
+            TransactionAndPurchaseOrderRule = TransactionAndPurchaseOrderRule with { Severity = severity },
+            TransactionOnSubAccountRule = TransactionOnSubAccountRule with { Severity = severity },
+            TransferScopeTrancheIdentification1Rule = TransferScopeTrancheIdentification1Rule with { Severity = severity },
+            TransferStatusEventType1Rule = TransferStatusEventType1Rule with { Severity = severity },
+            TransferStatusEventType2Rule = TransferStatusEventType2Rule with { Severity = severity },
+            TripartyAgentIdentificationRule = TripartyAgentIdentificationRule with { Severity = severity },
+            TwoLegTransactionOpeningClosing1Rule = TwoLegTransactionOpeningClosing1Rule with { Severity = severity },
+            TwoLegTransactionOpeningClosing2Rule = TwoLegTransactionOpeningClosing2Rule with { Severity = severity },
+            TwoLegTransactionOpeningClosingRule = TwoLegTransactionOpeningClosingRule with { Severity = severity },
+            URLRetrievalPolicyRule = URLRetrievalPolicyRule with { Severity = severity },
             UltimateCreditorGuideline = UltimateCreditorGuideline with { Severity = severity },
             UltimateDebtorGuideline = UltimateDebtorGuideline with { Severity = severity },
             UnderlyingAllocationGuideline = UnderlyingAllocationGuideline with { Severity = severity },
             UnderlyingAssetGuideline = UnderlyingAssetGuideline with { Severity = severity },
+            UnderlyingCustomerCreditTransferRule = UnderlyingCustomerCreditTransferRule with { Severity = severity },
+            UnderlyingFinancialInstitutionCreditTransferRule = UnderlyingFinancialInstitutionCreditTransferRule with { Severity = severity },
+            ValidCFIRule = ValidCFIRule with { Severity = severity },
+            ValidDebtMaturityDateRule = ValidDebtMaturityDateRule with { Severity = severity },
+            ValidDerivativeExpiryDateRule = ValidDerivativeExpiryDateRule with { Severity = severity },
+            ValidISINRule = ValidISINRule with { Severity = severity },
+            ValidMICRule = ValidMICRule with { Severity = severity },
+            ValidShortNameRule = ValidShortNameRule with { Severity = severity },
+            ValidTerminationDateRule = ValidTerminationDateRule with { Severity = severity },
+            ValueRule = ValueRule with { Severity = severity },
+            VariationMarginTextualRule = VariationMarginTextualRule with { Severity = severity },
+            VesselNameBPORule = VesselNameBPORule with { Severity = severity },
             VoteInstruction1Guideline = VoteInstruction1Guideline with { Severity = severity },
             VoteInstructionType1Guideline = VoteInstructionType1Guideline with { Severity = severity },
+            VotingRightsTresholdForApproval1Rule = VotingRightsTresholdForApproval1Rule with { Severity = severity },
             WithholdingTaxRate1Rule = WithholdingTaxRate1Rule with { Severity = severity },
             WithholdingTaxRate2Rule = WithholdingTaxRate2Rule with { Severity = severity },
+            XMLNamespaceRule = XMLNamespaceRule with { Severity = severity },
         };
     }
 
@@ -843,48 +1943,81 @@ public partial record IsoValidationContext
         };
     }
 
-    /// <summary>A copy in which <paramref name="isAgreed"/> says whether the use of an element was agreed, for every rule that implements <see cref="IAgreementChangesRuleBehavior"/>: 4 rules of the specification.</summary>
-    public IsoValidationContext WithAgreement(Func<AgreementCandidate, bool> isAgreed)
+    /// <summary>A copy in which <paramref name="check"/> returns what is wrong with the use of an element that must be agreed (nothing when it was), for every rule that implements <see cref="IAgreementChangesRuleBehavior"/>: 7 rules of the specification.</summary>
+    public IsoValidationContext WithAgreement(Func<AgreementCandidate, IEnumerable<string>> check)
     {
-        if (isAgreed is null) throw new ArgumentNullException(nameof(isAgreed));
+        if (check is null) throw new ArgumentNullException(nameof(check));
         return this with
         {
-            InvestorCapacityRule = InvestorCapacityRule with { IsAgreed = isAgreed },
-            LinkedQuantityRule = LinkedQuantityRule with { IsAgreed = isAgreed },
-            OtherProcessingRule = OtherProcessingRule with { IsAgreed = isAgreed },
-            SettlementDetailsRule = SettlementDetailsRule with { IsAgreed = isAgreed },
+            InvestorCapacityRule = InvestorCapacityRule with { CheckAgreement = check },
+            LinkedQuantityRule = LinkedQuantityRule with { CheckAgreement = check },
+            OtherProcessingRule = OtherProcessingRule with { CheckAgreement = check },
+            QuantityRule = QuantityRule with { CheckAgreement = check },
+            SettlementDetailsElementsUsageRule = SettlementDetailsElementsUsageRule with { CheckAgreement = check },
+            SettlementDetailsRule = SettlementDetailsRule with { CheckAgreement = check },
+            SubSafekeepingReportingRule = SubSafekeepingReportingRule with { CheckAgreement = check },
         };
     }
 
-    /// <summary>A copy in which <paramref name="judge"/> judges the object of every rule that the message cannot decide and returns what is wrong with it, for every rule that implements <see cref="IDelegatedRuleChangesRuleBehavior"/>: 151 rules of the specification.</summary>
+    /// <summary>A copy in which <paramref name="judge"/> judges the object of every rule that the message cannot decide and returns what is wrong with it, for every rule that implements <see cref="IDelegatedRuleChangesRuleBehavior"/>: 371 rules of the specification.</summary>
     public IsoValidationContext WithRuleJudgement(Func<DelegatedRuleCandidate, IEnumerable<string>> judge)
     {
         if (judge is null) throw new ArgumentNullException(nameof(judge));
         return this with
         {
             AccountIdentificationGuideline = AccountIdentificationGuideline with { JudgeRule = judge },
+            AccountIdentificationRule = AccountIdentificationRule with { JudgeRule = judge },
             AccountServicerDeadlineMissedGuideline = AccountServicerDeadlineMissedGuideline with { JudgeRule = judge },
+            ActivityindicatorUsageRule = ActivityindicatorUsageRule with { JudgeRule = judge },
             AdditionaInformationRule = AdditionaInformationRule with { JudgeRule = judge },
             AdditionalDetailsRule = AdditionalDetailsRule with { JudgeRule = judge },
             AdditionalInformationRule = AdditionalInformationRule with { JudgeRule = judge },
             AdditionalInforrmationRule = AdditionalInforrmationRule with { JudgeRule = judge },
+            AdditionalPhysicalOrRegistrationDetailsRule = AdditionalPhysicalOrRegistrationDetailsRule with { JudgeRule = judge },
             AdditionalReasonInformationRule = AdditionalReasonInformationRule with { JudgeRule = judge },
             AdditionalReasonInforrmationRule = AdditionalReasonInforrmationRule with { JudgeRule = judge },
             AdditonalDetailsGuideline = AdditonalDetailsGuideline with { JudgeRule = judge },
+            AddressRule = AddressRule with { JudgeRule = judge },
+            AdjustmentFreightChargesAndTaxRule = AdjustmentFreightChargesAndTaxRule with { JudgeRule = judge },
+            AffectedAndUnaffectedBalanceRule = AffectedAndUnaffectedBalanceRule with { JudgeRule = judge },
+            AgentExtensionRule = AgentExtensionRule with { JudgeRule = judge },
             AgentRole1Rule = AgentRole1Rule with { JudgeRule = judge },
             AggregateBalanceGuideline = AggregateBalanceGuideline with { JudgeRule = judge },
             AggregateQuantityGuideline = AggregateQuantityGuideline with { JudgeRule = judge },
+            AggregationFullRule = AggregationFullRule with { JudgeRule = judge },
+            AllegementStatusRule = AllegementStatusRule with { JudgeRule = judge },
+            Applicant5Rule = Applicant5Rule with { JudgeRule = judge },
+            Applicant6Rule = Applicant6Rule with { JudgeRule = judge },
             AssetLiquidatedCurrencyGuideline = AssetLiquidatedCurrencyGuideline with { JudgeRule = judge },
             AssetQuantity1Guideline = AssetQuantity1Guideline with { JudgeRule = judge },
             AssetQuantity2Guideline = AssetQuantity2Guideline with { JudgeRule = judge },
             AssetQuantity3Guideline = AssetQuantity3Guideline with { JudgeRule = judge },
+            AttendeeEmailRequiredIndicator1Rule = AttendeeEmailRequiredIndicator1Rule with { JudgeRule = judge },
+            AttendeeEmailRequiredIndicator2Rule = AttendeeEmailRequiredIndicator2Rule with { JudgeRule = judge },
+            BalanceQall1Rule = BalanceQall1Rule with { JudgeRule = judge },
+            BalanceTypeGuideline1 = BalanceTypeGuideline1 with { JudgeRule = judge },
+            BalanceTypeGuideline2 = BalanceTypeGuideline2 with { JudgeRule = judge },
+            BasketInstrumentUniquenessRule = BasketInstrumentUniquenessRule with { JudgeRule = judge },
+            BeneficialOwnerBreakdownRequestUGRule = BeneficialOwnerBreakdownRequestUGRule with { JudgeRule = judge },
+            BeneficiaryRule = BeneficiaryRule with { JudgeRule = judge },
             BlockTradeGuideline = BlockTradeGuideline with { JudgeRule = judge },
             BookTransferGuideline = BookTransferGuideline with { JudgeRule = judge },
             BuySellIndicatorGuideline = BuySellIndicatorGuideline with { JudgeRule = judge },
+            BuyToCoverRule = BuyToCoverRule with { JudgeRule = judge },
             Cancellation1Guideline = Cancellation1Guideline with { JudgeRule = judge },
+            Cancellation1Rule = Cancellation1Rule with { JudgeRule = judge },
             Cancellation2Guideline = Cancellation2Guideline with { JudgeRule = judge },
             Cancellation3Guideline = Cancellation3Guideline with { JudgeRule = judge },
+            CarrierNameBPORule = CarrierNameBPORule with { JudgeRule = judge },
             CashAccountIdentificationGuideline = CashAccountIdentificationGuideline with { JudgeRule = judge },
+            CashAccountOwnerRule = CashAccountOwnerRule with { JudgeRule = judge },
+            CashAccountRule = CashAccountRule with { JudgeRule = judge },
+            CashAccountServicerRule = CashAccountServicerRule with { JudgeRule = judge },
+            CashClearingSystemRule = CashClearingSystemRule with { JudgeRule = judge },
+            CashFailAmountUsageRule = CashFailAmountUsageRule with { JudgeRule = judge },
+            CashFailUsageRule = CashFailUsageRule with { JudgeRule = judge },
+            CashSettlementSystemUsageRule = CashSettlementSystemUsageRule with { JudgeRule = judge },
+            ChangeAllowedRule = ChangeAllowedRule with { JudgeRule = judge },
             ChangeInstructionIndicatorGuideline = ChangeInstructionIndicatorGuideline with { JudgeRule = judge },
             ChargesAmountGuideline = ChargesAmountGuideline with { JudgeRule = judge },
             ChargesAmountRule = ChargesAmountRule with { JudgeRule = judge },
@@ -896,35 +2029,70 @@ public partial record IsoValidationContext
             Coexistence35to30TextFieldRule = Coexistence35to30TextFieldRule with { JudgeRule = judge },
             CoexistenceAmountRule = CoexistenceAmountRule with { JudgeRule = judge },
             CoexistenceCharacterSetXRule = CoexistenceCharacterSetXRule with { JudgeRule = judge },
+            CoexistenceCharacterSetZRule = CoexistenceCharacterSetZRule with { JudgeRule = judge },
             CoexistenceIdentificationRule = CoexistenceIdentificationRule with { JudgeRule = judge },
+            CoexistenceIssuerSchemeNameRule = CoexistenceIssuerSchemeNameRule with { JudgeRule = judge },
+            CoexistencePartyProprietaryIdentificationRule = CoexistencePartyProprietaryIdentificationRule with { JudgeRule = judge },
             CoexistenceQuantityRule = CoexistenceQuantityRule with { JudgeRule = judge },
+            CompressedFormatRule = CompressedFormatRule with { JudgeRule = judge },
+            ConcurrentCallRule = ConcurrentCallRule with { JudgeRule = judge },
             ContactPersonGuideline = ContactPersonGuideline with { JudgeRule = judge },
+            ContractDates1Rule = ContractDates1Rule with { JudgeRule = judge },
+            ContractDates2Rule = ContractDates2Rule with { JudgeRule = judge },
+            CorporateActionEventIdentificationRule = CorporateActionEventIdentificationRule with { JudgeRule = judge },
+            CorporateActionIdentificationRule = CorporateActionIdentificationRule with { JudgeRule = judge },
             CostsAndCharges1Guideline = CostsAndCharges1Guideline with { JudgeRule = judge },
             CostsAndCharges2Guideline = CostsAndCharges2Guideline with { JudgeRule = judge },
             CounterpartyIdentificationRule = CounterpartyIdentificationRule with { JudgeRule = judge },
+            CounterpartyReferenceRule = CounterpartyReferenceRule with { JudgeRule = judge },
+            CounterpartySettlementInstructionRule = CounterpartySettlementInstructionRule with { JudgeRule = judge },
             CreditDebitIndicatorGuideline = CreditDebitIndicatorGuideline with { JudgeRule = judge },
             CurrencyGuideline = CurrencyGuideline with { JudgeRule = judge },
+            CurrencyToBuyOrSellRule = CurrencyToBuyOrSellRule with { JudgeRule = judge },
             CurrencyUserDefinedPeriodsRule = CurrencyUserDefinedPeriodsRule with { JudgeRule = judge },
+            CurrentInstructionNumberRule = CurrentInstructionNumberRule with { JudgeRule = judge },
             DebitCreditIndicatorGuideline = DebitCreditIndicatorGuideline with { JudgeRule = judge },
+            DeclarationDetailsRule = DeclarationDetailsRule with { JudgeRule = judge },
+            DeclaredRateRule = DeclaredRateRule with { JudgeRule = judge },
             DeemedRate1Rule = DeemedRate1Rule with { JudgeRule = judge },
             DeemedRate2Rule = DeemedRate2Rule with { JudgeRule = judge },
+            DeliverersIntermediaryDetailsRule = DeliverersIntermediaryDetailsRule with { JudgeRule = judge },
+            DeltaIndicatorRule = DeltaIndicatorRule with { JudgeRule = judge },
             DenominationRule = DenominationRule with { JudgeRule = judge },
             DepositoryGuideline = DepositoryGuideline with { JudgeRule = judge },
+            DesignationRule = DesignationRule with { JudgeRule = judge },
+            DigestCalculationRule = DigestCalculationRule with { JudgeRule = judge },
+            DigestPresenceRule = DigestPresenceRule with { JudgeRule = judge },
             EDSMessagingCountryCodeGuideline = EDSMessagingCountryCodeGuideline with { JudgeRule = judge },
+            EDSMessagingEligibilityRule = EDSMessagingEligibilityRule with { JudgeRule = judge },
             EMTFundDetailsGuideline = EMTFundDetailsGuideline with { JudgeRule = judge },
             EMTGeneralGuideline = EMTGeneralGuideline with { JudgeRule = judge },
             EMTSecurityIdentificationGuideline = EMTSecurityIdentificationGuideline with { JudgeRule = judge },
+            EarliestExerciseDateRule = EarliestExerciseDateRule with { JudgeRule = judge },
+            EffectiveDateRule = EffectiveDateRule with { JudgeRule = judge },
             EffectiveDatesGuideline = EffectiveDatesGuideline with { JudgeRule = judge },
+            EffectiveTradeDateRule = EffectiveTradeDateRule with { JudgeRule = judge },
             EffectiveTransferAndSettlementDateGuideline = EffectiveTransferAndSettlementDateGuideline with { JudgeRule = judge },
+            ElectionType2Rule = ElectionType2Rule with { JudgeRule = judge },
+            EligibleCollateralValueRule = EligibleCollateralValueRule with { JudgeRule = judge },
             EntitlementDate1Guideline = EntitlementDate1Guideline with { JudgeRule = judge },
+            EntitlementFixingDate1Rule = EntitlementFixingDate1Rule with { JudgeRule = judge },
+            EventTypeRule = EventTypeRule with { JudgeRule = judge },
             ExAnteOrExPost1Guideline = ExAnteOrExPost1Guideline with { JudgeRule = judge },
             ExAnteOrExPost2Guideline = ExAnteOrExPost2Guideline with { JudgeRule = judge },
             ExAnteReferenceDateGuideline = ExAnteReferenceDateGuideline with { JudgeRule = judge },
             ExchangeRateBaseGuideline = ExchangeRateBaseGuideline with { JudgeRule = judge },
+            ExemptionTypeUsageRule = ExemptionTypeUsageRule with { JudgeRule = judge },
+            ExtensionRule = ExtensionRule with { JudgeRule = judge },
+            FamilyAndSubFamilyRule = FamilyAndSubFamilyRule with { JudgeRule = judge },
+            FeeTaxElementRule = FeeTaxElementRule with { JudgeRule = judge },
             FinancialInstrumentDetailsGuideline = FinancialInstrumentDetailsGuideline with { JudgeRule = judge },
             FinancialInstrumentIdentificationGuideline = FinancialInstrumentIdentificationGuideline with { JudgeRule = judge },
             FinancialInstrumentdentificationGuideline = FinancialInstrumentdentificationGuideline with { JudgeRule = judge },
+            FixingCurrencyAndFixingDateRule = FixingCurrencyAndFixingDateRule with { JudgeRule = judge },
+            ForwardPointsRule = ForwardPointsRule with { JudgeRule = judge },
             FrequencyGranularityGuideline = FrequencyGranularityGuideline with { JudgeRule = judge },
+            FullSetRules = FullSetRules with { JudgeRule = judge },
             FundDetailsGuideline = FundDetailsGuideline with { JudgeRule = judge },
             FundOrSubFundAndShareClassGuideline = FundOrSubFundAndShareClassGuideline with { JudgeRule = judge },
             GenericCashPricePerProductGuideline = GenericCashPricePerProductGuideline with { JudgeRule = judge },
@@ -939,112 +2107,297 @@ public partial record IsoValidationContext
             HoldingAdditionalDetailsRule = HoldingAdditionalDetailsRule with { JudgeRule = judge },
             HoldingBalanceTypeRule = HoldingBalanceTypeRule with { JudgeRule = judge },
             HoldingTransferCurrencyGuideline = HoldingTransferCurrencyGuideline with { JudgeRule = judge },
+            Homogeneity1Rule = Homogeneity1Rule with { JudgeRule = judge },
+            IDRule = IDRule with { JudgeRule = judge },
+            ISARule = ISARule with { JudgeRule = judge },
             ISINGuideline = ISINGuideline with { JudgeRule = judge },
+            ISINIdentificationRule = ISINIdentificationRule with { JudgeRule = judge },
+            ISO8532AndIssuerSchemeNameRule = ISO8532AndIssuerSchemeNameRule with { JudgeRule = judge },
             IdentificationAndProxyGuideline = IdentificationAndProxyGuideline with { JudgeRule = judge },
             IdentificationGuideline = IdentificationGuideline with { JudgeRule = judge },
+            IncomeTypeUsageRule = IncomeTypeUsageRule with { JudgeRule = judge },
             IndividualCostAndCharge1Guideline = IndividualCostAndCharge1Guideline with { JudgeRule = judge },
             IndividualCostAndCharge2Guideline = IndividualCostAndCharge2Guideline with { JudgeRule = judge },
+            InterestPaymentRule = InterestPaymentRule with { JudgeRule = judge },
+            InterestPeriodRule = InterestPeriodRule with { JudgeRule = judge },
             InvestigationDataGuideline = InvestigationDataGuideline with { JudgeRule = judge },
             InvestorCapacityRule = InvestorCapacityRule with { JudgeRule = judge },
+            InvestorCountryCodeRule = InvestorCountryCodeRule with { JudgeRule = judge },
+            InvestorUsageRule = InvestorUsageRule with { JudgeRule = judge },
+            IssuanceType3Rule = IssuanceType3Rule with { JudgeRule = judge },
             IssuerAgentGuideline = IssuerAgentGuideline with { JudgeRule = judge },
+            IssuerOfferorTaxabilityIndicatorUsageRule = IssuerOfferorTaxabilityIndicatorUsageRule with { JudgeRule = judge },
+            LateDeliveryDateRule = LateDeliveryDateRule with { JudgeRule = judge },
+            LatestShipmentDateRule = LatestShipmentDateRule with { JudgeRule = judge },
             LimitCriteriaGuideline = LimitCriteriaGuideline with { JudgeRule = judge },
             LinkageGuideline = LinkageGuideline with { JudgeRule = judge },
+            LinkagesUsageRule = LinkagesUsageRule with { JudgeRule = judge },
+            LinkedMessageReferenceRule = LinkedMessageReferenceRule with { JudgeRule = judge },
             LinkedQuantityRule = LinkedQuantityRule with { JudgeRule = judge },
+            LiquidityHorizonRule = LiquidityHorizonRule with { JudgeRule = judge },
             MainTradingAccountCollateralisationGuideline = MainTradingAccountCollateralisationGuideline with { JudgeRule = judge },
+            Mandatory1Rule = Mandatory1Rule with { JudgeRule = judge },
+            Mandatory2Rule = Mandatory2Rule with { JudgeRule = judge },
+            ManifestRule = ManifestRule with { JudgeRule = judge },
+            MarketTypeAndIdentificationRule = MarketTypeAndIdentificationRule with { JudgeRule = judge },
+            MasterAndTransferReferencesGuideline1 = MasterAndTransferReferencesGuideline1 with { JudgeRule = judge },
+            MaturityDateRule = MaturityDateRule with { JudgeRule = judge },
             MeetingIdentificationAndPreviousReference1Guideline = MeetingIdentificationAndPreviousReference1Guideline with { JudgeRule = judge },
             MeetingIdentificationAndPreviousReference2Guideline = MeetingIdentificationAndPreviousReference2Guideline with { JudgeRule = judge },
             MessageNameAndReferenceGuideline = MessageNameAndReferenceGuideline with { JudgeRule = judge },
+            MessagePaginationRule = MessagePaginationRule with { JudgeRule = judge },
             MinimumExercisableQuantityGuideline = MinimumExercisableQuantityGuideline with { JudgeRule = judge },
+            MinimumExercisableQuantityRule = MinimumExercisableQuantityRule with { JudgeRule = judge },
+            ModificationRequestPresenceRule = ModificationRequestPresenceRule with { JudgeRule = judge },
+            MultipleAccountAndStatementDetailsRule = MultipleAccountAndStatementDetailsRule with { JudgeRule = judge },
+            MultipleSwitchExecutionRule = MultipleSwitchExecutionRule with { JudgeRule = judge },
+            MultipleSwitchOrderRule = MultipleSwitchOrderRule with { JudgeRule = judge },
+            Multiplicity1Rule = Multiplicity1Rule with { JudgeRule = judge },
+            MultiplierRule = MultiplierRule with { JudgeRule = judge },
+            NameChangeRule = NameChangeRule with { JudgeRule = judge },
+            NameSpaceRule = NameSpaceRule with { JudgeRule = judge },
             NetDistributionRate1Rule = NetDistributionRate1Rule with { JudgeRule = judge },
             NetDistributionRate2Rule = NetDistributionRate2Rule with { JudgeRule = judge },
             NetDividendRate1Rule = NetDividendRate1Rule with { JudgeRule = judge },
             NetDividendRate2Rule = NetDividendRate2Rule with { JudgeRule = judge },
+            NetDividendRateRule = NetDividendRateRule with { JudgeRule = judge },
             NettDividendRate1Rule = NettDividendRate1Rule with { JudgeRule = judge },
+            NettDividendRate2Rule = NettDividendRate2Rule with { JudgeRule = judge },
+            NetworkFeeCashSettlementQuantityRule = NetworkFeeCashSettlementQuantityRule with { JudgeRule = judge },
+            NewSettlementDateRule = NewSettlementDateRule with { JudgeRule = judge },
+            NoAccountOwnerTransactionIdentificationRule = NoAccountOwnerTransactionIdentificationRule with { JudgeRule = judge },
+            NomineeAccountServicerRule = NomineeAccountServicerRule with { JudgeRule = judge },
+            NonStandardSLAReferenceRule = NonStandardSLAReferenceRule with { JudgeRule = judge },
+            NonStandardsSLAReferenceRule = NonStandardsSLAReferenceRule with { JudgeRule = judge },
             NotificationTypeGuideline = NotificationTypeGuideline with { JudgeRule = judge },
             NumberOfTransactionPerStatusGuideline = NumberOfTransactionPerStatusGuideline with { JudgeRule = judge },
             NumberOfTransactionsPerCancellationStatusGuideline = NumberOfTransactionsPerCancellationStatusGuideline with { JudgeRule = judge },
+            ObjectionActionRule = ObjectionActionRule with { JudgeRule = judge },
+            OfficialCorporateActionEventReference = OfficialCorporateActionEventReference with { JudgeRule = judge },
             OfficialCorporateActionEventReferenceGuideline = OfficialCorporateActionEventReferenceGuideline with { JudgeRule = judge },
+            OneElementPresenceRule = OneElementPresenceRule with { JudgeRule = judge },
+            OneElementPresentRule = OneElementPresentRule with { JudgeRule = judge },
+            OpeningClosingUsageRule = OpeningClosingUsageRule with { JudgeRule = judge },
+            OptionIndicatiorRule = OptionIndicatiorRule with { JudgeRule = judge },
+            OptionIndicatorRule = OptionIndicatorRule with { JudgeRule = judge },
+            OptionNumber1Rule = OptionNumber1Rule with { JudgeRule = judge },
+            OptionNumber2Rule = OptionNumber2Rule with { JudgeRule = judge },
             OptionNumberGuideline = OptionNumberGuideline with { JudgeRule = judge },
+            OptionNumberRule = OptionNumberRule with { JudgeRule = judge },
+            OptionRule1 = OptionRule1 with { JudgeRule = judge },
+            OptionRule2 = OptionRule2 with { JudgeRule = judge },
+            OptionType1Rule = OptionType1Rule with { JudgeRule = judge },
+            OptionTypeRule = OptionTypeRule with { JudgeRule = judge },
+            OptionTypeUnknownProceedsUsageRule = OptionTypeUnknownProceedsUsageRule with { JudgeRule = judge },
+            OrderOriginatorEligibility2Rule = OrderOriginatorEligibility2Rule with { JudgeRule = judge },
+            OrderOriginatorEligibility3Rule = OrderOriginatorEligibility3Rule with { JudgeRule = judge },
+            OrderOriginatorEligibilityRule = OrderOriginatorEligibilityRule with { JudgeRule = judge },
+            OrderReferenceRule = OrderReferenceRule with { JudgeRule = judge },
+            OrganisationIdentificationRule = OrganisationIdentificationRule with { JudgeRule = judge },
+            OtherAgentRule = OtherAgentRule with { JudgeRule = judge },
+            OtherDocumentIdentificationRule = OtherDocumentIdentificationRule with { JudgeRule = judge },
             OtherDocumentation1Guideline = OtherDocumentation1Guideline with { JudgeRule = judge },
             OtherProcessingRule = OtherProcessingRule with { JudgeRule = judge },
             OtherReferenceGuideline = OtherReferenceGuideline with { JudgeRule = judge },
+            OtherReferenceRule = OtherReferenceRule with { JudgeRule = judge },
+            OtherRule = OtherRule with { JudgeRule = judge },
             OverAndAboveQuantityGuideline = OverAndAboveQuantityGuideline with { JudgeRule = judge },
+            OvernightFrequencyRateFixingForFloatingOnly = OvernightFrequencyRateFixingForFloatingOnly with { JudgeRule = judge },
             OvernightFrequencyRateFixingGuideline = OvernightFrequencyRateFixingGuideline with { JudgeRule = judge },
+            PartialFillsRule = PartialFillsRule with { JudgeRule = judge },
             PartialSettlementGuideline = PartialSettlementGuideline with { JudgeRule = judge },
+            PartyPresenceRule = PartyPresenceRule with { JudgeRule = judge },
+            PartyRule = PartyRule with { JudgeRule = judge },
+            PendingToFailingRule = PendingToFailingRule with { JudgeRule = judge },
             PensionOrderTypeGuideline = PensionOrderTypeGuideline with { JudgeRule = judge },
+            PhysicalInstructionDetailsUsageRule = PhysicalInstructionDetailsUsageRule with { JudgeRule = judge },
+            PlaceOfIssue1Rule = PlaceOfIssue1Rule with { JudgeRule = judge },
+            PlaceOfListingRule = PlaceOfListingRule with { JudgeRule = judge },
+            PlaceOfPresentation1Rule = PlaceOfPresentation1Rule with { JudgeRule = judge },
+            PlaceOfTradeRule = PlaceOfTradeRule with { JudgeRule = judge },
+            PorfolioRule = PorfolioRule with { JudgeRule = judge },
+            PortfolioRule = PortfolioRule with { JudgeRule = judge },
+            PostingAmountRule = PostingAmountRule with { JudgeRule = judge },
             PreviousInstructingAgent1Guideline = PreviousInstructingAgent1Guideline with { JudgeRule = judge },
+            PreviousNextFactorRule = PreviousNextFactorRule with { JudgeRule = judge },
             PreviousReferenceGuideline = PreviousReferenceGuideline with { JudgeRule = judge },
+            PreviousReferenceRule = PreviousReferenceRule with { JudgeRule = judge },
+            PriceCorrectionRepeatRule = PriceCorrectionRepeatRule with { JudgeRule = judge },
+            PriceDetailsRule = PriceDetailsRule with { JudgeRule = judge },
             PriceGuideline = PriceGuideline with { JudgeRule = judge },
+            ProcessingStatusRule = ProcessingStatusRule with { JudgeRule = judge },
+            ProductOriginBPORule = ProductOriginBPORule with { JudgeRule = judge },
+            QualifiedForeignIntermediaryRule = QualifiedForeignIntermediaryRule with { JudgeRule = judge },
             QuantityGuideline = QuantityGuideline with { JudgeRule = judge },
+            QuantityRule = QuantityRule with { JudgeRule = judge },
+            QueryTypeAndStatusReasonRule = QueryTypeAndStatusReasonRule with { JudgeRule = judge },
+            RateAndCorporateActionEventRule = RateAndCorporateActionEventRule with { JudgeRule = judge },
+            ReceiversIntermediaryDetailsRule = ReceiversIntermediaryDetailsRule with { JudgeRule = judge },
             ReferenceGuideline = ReferenceGuideline with { JudgeRule = judge },
+            ReferenceRule = ReferenceRule with { JudgeRule = judge },
+            RegistrationAddressIndicator1Rule = RegistrationAddressIndicator1Rule with { JudgeRule = judge },
+            RegistrationAddressIndicator2Rule = RegistrationAddressIndicator2Rule with { JudgeRule = judge },
+            RegistrationDetailsRule = RegistrationDetailsRule with { JudgeRule = judge },
             RegulatoryDataTypeGuideline = RegulatoryDataTypeGuideline with { JudgeRule = judge },
             RelatedReferenceGuideline = RelatedReferenceGuideline with { JudgeRule = judge },
+            RelatedReferenceRule = RelatedReferenceRule with { JudgeRule = judge },
             RemittanceAmountAndTypeGuideline = RemittanceAmountAndTypeGuideline with { JudgeRule = judge },
+            ReportIdentificationRule = ReportIdentificationRule with { JudgeRule = judge },
+            ReportNumberRule = ReportNumberRule with { JudgeRule = judge },
+            Request1Rule = Request1Rule with { JudgeRule = judge },
             Resolution1Guideline = Resolution1Guideline with { JudgeRule = judge },
             ResponderInvestigationIdentificationGuideline = ResponderInvestigationIdentificationGuideline with { JudgeRule = judge },
+            RevocabilityPeriodRule = RevocabilityPeriodRule with { JudgeRule = judge },
             RightsHolderMultiplicity1Guideline = RightsHolderMultiplicity1Guideline with { JudgeRule = judge },
             RightsHolderMultiplicty1Guideline = RightsHolderMultiplicty1Guideline with { JudgeRule = judge },
             SafekeepingPlaceGuideline = SafekeepingPlaceGuideline with { JudgeRule = judge },
+            SafekeepingPlaceRule = SafekeepingPlaceRule with { JudgeRule = judge },
+            ScripOrDividendReinvestment1Rule = ScripOrDividendReinvestment1Rule with { JudgeRule = judge },
+            ScripOrDividendReinvestment2Rule = ScripOrDividendReinvestment2Rule with { JudgeRule = judge },
+            ScripOrDividendReinvestment3Rule = ScripOrDividendReinvestment3Rule with { JudgeRule = judge },
             SecondLevelTax1Rule = SecondLevelTax1Rule with { JudgeRule = judge },
             SecondLevelTax2Rule = SecondLevelTax2Rule with { JudgeRule = judge },
+            SecuritiesFinancingSettlementRule = SecuritiesFinancingSettlementRule with { JudgeRule = judge },
+            SecuritiesFinancingSettlementUsageRule = SecuritiesFinancingSettlementUsageRule with { JudgeRule = judge },
             SecuritiesMarketPracticeGroupGuideline = SecuritiesMarketPracticeGroupGuideline with { JudgeRule = judge },
+            SelfDefiningRule = SelfDefiningRule with { JudgeRule = judge },
             SettlementChainGuideline = SettlementChainGuideline with { JudgeRule = judge },
+            SettlementConditionModificationApplicabilityRule = SettlementConditionModificationApplicabilityRule with { JudgeRule = judge },
             SettlementCurrency1Rule = SettlementCurrency1Rule with { JudgeRule = judge },
             SettlementCurrency2Rule = SettlementCurrency2Rule with { JudgeRule = judge },
+            SettlementCurrency3Rule = SettlementCurrency3Rule with { JudgeRule = judge },
+            SettlementCurrency4Rule = SettlementCurrency4Rule with { JudgeRule = judge },
             SettlementCurrency5Rule = SettlementCurrency5Rule with { JudgeRule = judge },
             SettlementCurrencyRule = SettlementCurrencyRule with { JudgeRule = judge },
+            SettlementDetailsElementsUsageRule = SettlementDetailsElementsUsageRule with { JudgeRule = judge },
             SettlementDetailsRule = SettlementDetailsRule with { JudgeRule = judge },
             SettlementParametersGuideline = SettlementParametersGuideline with { JudgeRule = judge },
+            SettlementPlaceRule = SettlementPlaceRule with { JudgeRule = judge },
+            SettlementSessionIdentifierRule = SettlementSessionIdentifierRule with { JudgeRule = judge },
+            SettlementStatusAndMatchedRule = SettlementStatusAndMatchedRule with { JudgeRule = judge },
+            ShortLongDefaultRule = ShortLongDefaultRule with { JudgeRule = judge },
+            SingleAndMultipleTransferConfirmationReferencesGuideline1 = SingleAndMultipleTransferConfirmationReferencesGuideline1 with { JudgeRule = judge },
+            SmartContractAutomatedPricingRule = SmartContractAutomatedPricingRule with { JudgeRule = judge },
             SocialSecurityNumberGuideline = SocialSecurityNumberGuideline with { JudgeRule = judge },
             SpecificPreviousYearsGuideline = SpecificPreviousYearsGuideline with { JudgeRule = judge },
+            StandardFeeAmountCalculation = StandardFeeAmountCalculation with { JudgeRule = judge },
+            StandardFeeRateCalculation = StandardFeeRateCalculation with { JudgeRule = judge },
+            StatementBasisRule = StatementBasisRule with { JudgeRule = judge },
+            StatementTypeRule = StatementTypeRule with { JudgeRule = judge },
             StatusCancelledGuideline = StatusCancelledGuideline with { JudgeRule = judge },
             SubBalanceAdditionalDetailsRule = SubBalanceAdditionalDetailsRule with { JudgeRule = judge },
+            SubSafekeepingReportingRule = SubSafekeepingReportingRule with { JudgeRule = judge },
+            SupplementaryDataAndDocumentRule = SupplementaryDataAndDocumentRule with { JudgeRule = judge },
             SupplementaryDataRule = SupplementaryDataRule with { JudgeRule = judge },
+            SwitchRule = SwitchRule with { JudgeRule = judge },
             TaxCreditRate1Rule = TaxCreditRate1Rule with { JudgeRule = judge },
             TaxCreditRate2Rule = TaxCreditRate2Rule with { JudgeRule = judge },
+            TaxCreditRateRule = TaxCreditRateRule with { JudgeRule = judge },
             TaxRelatedRateRule = TaxRelatedRateRule with { JudgeRule = judge },
+            TotalAmountAndAmount2Rule = TotalAmountAndAmount2Rule with { JudgeRule = judge },
+            TotalAmountYearToDateRule = TotalAmountYearToDateRule with { JudgeRule = judge },
+            TotalEligibleBalanceRule = TotalEligibleBalanceRule with { JudgeRule = judge },
+            TotalEligibleCollateralValueRule = TotalEligibleCollateralValueRule with { JudgeRule = judge },
+            TotalNumberTradesRule = TotalNumberTradesRule with { JudgeRule = judge },
             TotalSettlementCurrencyRule = TotalSettlementCurrencyRule with { JudgeRule = judge },
+            TotalUnitsNumberRule = TotalUnitsNumberRule with { JudgeRule = judge },
             TradeDateGuideline = TradeDateGuideline with { JudgeRule = judge },
+            TradeDateRule = TradeDateRule with { JudgeRule = judge },
+            TradeDateTimeUTCRule = TradeDateTimeUTCRule with { JudgeRule = judge },
+            TransactionAndPurchaseOrderRule = TransactionAndPurchaseOrderRule with { JudgeRule = judge },
+            TransactionOnSubAccountRule = TransactionOnSubAccountRule with { JudgeRule = judge },
+            TransferScopeTrancheIdentification1Rule = TransferScopeTrancheIdentification1Rule with { JudgeRule = judge },
+            TransferStatusEventType1Rule = TransferStatusEventType1Rule with { JudgeRule = judge },
+            TransferStatusEventType2Rule = TransferStatusEventType2Rule with { JudgeRule = judge },
+            TripartyAgentIdentificationRule = TripartyAgentIdentificationRule with { JudgeRule = judge },
+            TwoLegTransactionOpeningClosing1Rule = TwoLegTransactionOpeningClosing1Rule with { JudgeRule = judge },
+            TwoLegTransactionOpeningClosing2Rule = TwoLegTransactionOpeningClosing2Rule with { JudgeRule = judge },
+            TwoLegTransactionOpeningClosingRule = TwoLegTransactionOpeningClosingRule with { JudgeRule = judge },
+            URLRetrievalPolicyRule = URLRetrievalPolicyRule with { JudgeRule = judge },
             UltimateCreditorGuideline = UltimateCreditorGuideline with { JudgeRule = judge },
             UltimateDebtorGuideline = UltimateDebtorGuideline with { JudgeRule = judge },
             UnderlyingAllocationGuideline = UnderlyingAllocationGuideline with { JudgeRule = judge },
             UnderlyingAssetGuideline = UnderlyingAssetGuideline with { JudgeRule = judge },
+            UnderlyingCustomerCreditTransferRule = UnderlyingCustomerCreditTransferRule with { JudgeRule = judge },
+            UnderlyingFinancialInstitutionCreditTransferRule = UnderlyingFinancialInstitutionCreditTransferRule with { JudgeRule = judge },
+            ValidCFIRule = ValidCFIRule with { JudgeRule = judge },
+            ValidDebtMaturityDateRule = ValidDebtMaturityDateRule with { JudgeRule = judge },
+            ValidDerivativeExpiryDateRule = ValidDerivativeExpiryDateRule with { JudgeRule = judge },
+            ValidISINRule = ValidISINRule with { JudgeRule = judge },
+            ValidMICRule = ValidMICRule with { JudgeRule = judge },
+            ValidShortNameRule = ValidShortNameRule with { JudgeRule = judge },
+            ValidTerminationDateRule = ValidTerminationDateRule with { JudgeRule = judge },
+            ValueRule = ValueRule with { JudgeRule = judge },
+            VariationMarginTextualRule = VariationMarginTextualRule with { JudgeRule = judge },
+            VesselNameBPORule = VesselNameBPORule with { JudgeRule = judge },
             VoteInstruction1Guideline = VoteInstruction1Guideline with { JudgeRule = judge },
             VoteInstructionType1Guideline = VoteInstructionType1Guideline with { JudgeRule = judge },
+            VotingRightsTresholdForApproval1Rule = VotingRightsTresholdForApproval1Rule with { JudgeRule = judge },
             WithholdingTaxRate1Rule = WithholdingTaxRate1Rule with { JudgeRule = judge },
             WithholdingTaxRate2Rule = WithholdingTaxRate2Rule with { JudgeRule = judge },
+            XMLNamespaceRule = XMLNamespaceRule with { JudgeRule = judge },
         };
     }
 
-    /// <summary>A copy in which <paramref name="check"/> says where the data departs from a guideline, for every rule that implements <see cref="IGuidelineChangesRuleBehavior"/>: 151 rules of the specification.</summary>
+    /// <summary>A copy in which <paramref name="check"/> says where the data departs from a guideline, for every rule that implements <see cref="IGuidelineChangesRuleBehavior"/>: 371 rules of the specification.</summary>
     public IsoValidationContext WithGuidelineCheck(Func<GuidelineCandidate, IEnumerable<GuidelineViolation>> check)
     {
         if (check is null) throw new ArgumentNullException(nameof(check));
         return this with
         {
             AccountIdentificationGuideline = AccountIdentificationGuideline with { CheckGuideline = check },
+            AccountIdentificationRule = AccountIdentificationRule with { CheckGuideline = check },
             AccountServicerDeadlineMissedGuideline = AccountServicerDeadlineMissedGuideline with { CheckGuideline = check },
+            ActivityindicatorUsageRule = ActivityindicatorUsageRule with { CheckGuideline = check },
             AdditionaInformationRule = AdditionaInformationRule with { CheckGuideline = check },
             AdditionalDetailsRule = AdditionalDetailsRule with { CheckGuideline = check },
             AdditionalInformationRule = AdditionalInformationRule with { CheckGuideline = check },
             AdditionalInforrmationRule = AdditionalInforrmationRule with { CheckGuideline = check },
+            AdditionalPhysicalOrRegistrationDetailsRule = AdditionalPhysicalOrRegistrationDetailsRule with { CheckGuideline = check },
             AdditionalReasonInformationRule = AdditionalReasonInformationRule with { CheckGuideline = check },
             AdditionalReasonInforrmationRule = AdditionalReasonInforrmationRule with { CheckGuideline = check },
             AdditonalDetailsGuideline = AdditonalDetailsGuideline with { CheckGuideline = check },
+            AddressRule = AddressRule with { CheckGuideline = check },
+            AdjustmentFreightChargesAndTaxRule = AdjustmentFreightChargesAndTaxRule with { CheckGuideline = check },
+            AffectedAndUnaffectedBalanceRule = AffectedAndUnaffectedBalanceRule with { CheckGuideline = check },
+            AgentExtensionRule = AgentExtensionRule with { CheckGuideline = check },
             AgentRole1Rule = AgentRole1Rule with { CheckGuideline = check },
             AggregateBalanceGuideline = AggregateBalanceGuideline with { CheckGuideline = check },
             AggregateQuantityGuideline = AggregateQuantityGuideline with { CheckGuideline = check },
+            AggregationFullRule = AggregationFullRule with { CheckGuideline = check },
+            AllegementStatusRule = AllegementStatusRule with { CheckGuideline = check },
+            Applicant5Rule = Applicant5Rule with { CheckGuideline = check },
+            Applicant6Rule = Applicant6Rule with { CheckGuideline = check },
             AssetLiquidatedCurrencyGuideline = AssetLiquidatedCurrencyGuideline with { CheckGuideline = check },
             AssetQuantity1Guideline = AssetQuantity1Guideline with { CheckGuideline = check },
             AssetQuantity2Guideline = AssetQuantity2Guideline with { CheckGuideline = check },
             AssetQuantity3Guideline = AssetQuantity3Guideline with { CheckGuideline = check },
+            AttendeeEmailRequiredIndicator1Rule = AttendeeEmailRequiredIndicator1Rule with { CheckGuideline = check },
+            AttendeeEmailRequiredIndicator2Rule = AttendeeEmailRequiredIndicator2Rule with { CheckGuideline = check },
+            BalanceQall1Rule = BalanceQall1Rule with { CheckGuideline = check },
+            BalanceTypeGuideline1 = BalanceTypeGuideline1 with { CheckGuideline = check },
+            BalanceTypeGuideline2 = BalanceTypeGuideline2 with { CheckGuideline = check },
+            BasketInstrumentUniquenessRule = BasketInstrumentUniquenessRule with { CheckGuideline = check },
+            BeneficialOwnerBreakdownRequestUGRule = BeneficialOwnerBreakdownRequestUGRule with { CheckGuideline = check },
+            BeneficiaryRule = BeneficiaryRule with { CheckGuideline = check },
             BlockTradeGuideline = BlockTradeGuideline with { CheckGuideline = check },
             BookTransferGuideline = BookTransferGuideline with { CheckGuideline = check },
             BuySellIndicatorGuideline = BuySellIndicatorGuideline with { CheckGuideline = check },
+            BuyToCoverRule = BuyToCoverRule with { CheckGuideline = check },
             Cancellation1Guideline = Cancellation1Guideline with { CheckGuideline = check },
+            Cancellation1Rule = Cancellation1Rule with { CheckGuideline = check },
             Cancellation2Guideline = Cancellation2Guideline with { CheckGuideline = check },
             Cancellation3Guideline = Cancellation3Guideline with { CheckGuideline = check },
+            CarrierNameBPORule = CarrierNameBPORule with { CheckGuideline = check },
             CashAccountIdentificationGuideline = CashAccountIdentificationGuideline with { CheckGuideline = check },
+            CashAccountOwnerRule = CashAccountOwnerRule with { CheckGuideline = check },
+            CashAccountRule = CashAccountRule with { CheckGuideline = check },
+            CashAccountServicerRule = CashAccountServicerRule with { CheckGuideline = check },
+            CashClearingSystemRule = CashClearingSystemRule with { CheckGuideline = check },
+            CashFailAmountUsageRule = CashFailAmountUsageRule with { CheckGuideline = check },
+            CashFailUsageRule = CashFailUsageRule with { CheckGuideline = check },
+            CashSettlementSystemUsageRule = CashSettlementSystemUsageRule with { CheckGuideline = check },
+            ChangeAllowedRule = ChangeAllowedRule with { CheckGuideline = check },
             ChangeInstructionIndicatorGuideline = ChangeInstructionIndicatorGuideline with { CheckGuideline = check },
             ChargesAmountGuideline = ChargesAmountGuideline with { CheckGuideline = check },
             ChargesAmountRule = ChargesAmountRule with { CheckGuideline = check },
@@ -1056,35 +2409,70 @@ public partial record IsoValidationContext
             Coexistence35to30TextFieldRule = Coexistence35to30TextFieldRule with { CheckGuideline = check },
             CoexistenceAmountRule = CoexistenceAmountRule with { CheckGuideline = check },
             CoexistenceCharacterSetXRule = CoexistenceCharacterSetXRule with { CheckGuideline = check },
+            CoexistenceCharacterSetZRule = CoexistenceCharacterSetZRule with { CheckGuideline = check },
             CoexistenceIdentificationRule = CoexistenceIdentificationRule with { CheckGuideline = check },
+            CoexistenceIssuerSchemeNameRule = CoexistenceIssuerSchemeNameRule with { CheckGuideline = check },
+            CoexistencePartyProprietaryIdentificationRule = CoexistencePartyProprietaryIdentificationRule with { CheckGuideline = check },
             CoexistenceQuantityRule = CoexistenceQuantityRule with { CheckGuideline = check },
+            CompressedFormatRule = CompressedFormatRule with { CheckGuideline = check },
+            ConcurrentCallRule = ConcurrentCallRule with { CheckGuideline = check },
             ContactPersonGuideline = ContactPersonGuideline with { CheckGuideline = check },
+            ContractDates1Rule = ContractDates1Rule with { CheckGuideline = check },
+            ContractDates2Rule = ContractDates2Rule with { CheckGuideline = check },
+            CorporateActionEventIdentificationRule = CorporateActionEventIdentificationRule with { CheckGuideline = check },
+            CorporateActionIdentificationRule = CorporateActionIdentificationRule with { CheckGuideline = check },
             CostsAndCharges1Guideline = CostsAndCharges1Guideline with { CheckGuideline = check },
             CostsAndCharges2Guideline = CostsAndCharges2Guideline with { CheckGuideline = check },
             CounterpartyIdentificationRule = CounterpartyIdentificationRule with { CheckGuideline = check },
+            CounterpartyReferenceRule = CounterpartyReferenceRule with { CheckGuideline = check },
+            CounterpartySettlementInstructionRule = CounterpartySettlementInstructionRule with { CheckGuideline = check },
             CreditDebitIndicatorGuideline = CreditDebitIndicatorGuideline with { CheckGuideline = check },
             CurrencyGuideline = CurrencyGuideline with { CheckGuideline = check },
+            CurrencyToBuyOrSellRule = CurrencyToBuyOrSellRule with { CheckGuideline = check },
             CurrencyUserDefinedPeriodsRule = CurrencyUserDefinedPeriodsRule with { CheckGuideline = check },
+            CurrentInstructionNumberRule = CurrentInstructionNumberRule with { CheckGuideline = check },
             DebitCreditIndicatorGuideline = DebitCreditIndicatorGuideline with { CheckGuideline = check },
+            DeclarationDetailsRule = DeclarationDetailsRule with { CheckGuideline = check },
+            DeclaredRateRule = DeclaredRateRule with { CheckGuideline = check },
             DeemedRate1Rule = DeemedRate1Rule with { CheckGuideline = check },
             DeemedRate2Rule = DeemedRate2Rule with { CheckGuideline = check },
+            DeliverersIntermediaryDetailsRule = DeliverersIntermediaryDetailsRule with { CheckGuideline = check },
+            DeltaIndicatorRule = DeltaIndicatorRule with { CheckGuideline = check },
             DenominationRule = DenominationRule with { CheckGuideline = check },
             DepositoryGuideline = DepositoryGuideline with { CheckGuideline = check },
+            DesignationRule = DesignationRule with { CheckGuideline = check },
+            DigestCalculationRule = DigestCalculationRule with { CheckGuideline = check },
+            DigestPresenceRule = DigestPresenceRule with { CheckGuideline = check },
             EDSMessagingCountryCodeGuideline = EDSMessagingCountryCodeGuideline with { CheckGuideline = check },
+            EDSMessagingEligibilityRule = EDSMessagingEligibilityRule with { CheckGuideline = check },
             EMTFundDetailsGuideline = EMTFundDetailsGuideline with { CheckGuideline = check },
             EMTGeneralGuideline = EMTGeneralGuideline with { CheckGuideline = check },
             EMTSecurityIdentificationGuideline = EMTSecurityIdentificationGuideline with { CheckGuideline = check },
+            EarliestExerciseDateRule = EarliestExerciseDateRule with { CheckGuideline = check },
+            EffectiveDateRule = EffectiveDateRule with { CheckGuideline = check },
             EffectiveDatesGuideline = EffectiveDatesGuideline with { CheckGuideline = check },
+            EffectiveTradeDateRule = EffectiveTradeDateRule with { CheckGuideline = check },
             EffectiveTransferAndSettlementDateGuideline = EffectiveTransferAndSettlementDateGuideline with { CheckGuideline = check },
+            ElectionType2Rule = ElectionType2Rule with { CheckGuideline = check },
+            EligibleCollateralValueRule = EligibleCollateralValueRule with { CheckGuideline = check },
             EntitlementDate1Guideline = EntitlementDate1Guideline with { CheckGuideline = check },
+            EntitlementFixingDate1Rule = EntitlementFixingDate1Rule with { CheckGuideline = check },
+            EventTypeRule = EventTypeRule with { CheckGuideline = check },
             ExAnteOrExPost1Guideline = ExAnteOrExPost1Guideline with { CheckGuideline = check },
             ExAnteOrExPost2Guideline = ExAnteOrExPost2Guideline with { CheckGuideline = check },
             ExAnteReferenceDateGuideline = ExAnteReferenceDateGuideline with { CheckGuideline = check },
             ExchangeRateBaseGuideline = ExchangeRateBaseGuideline with { CheckGuideline = check },
+            ExemptionTypeUsageRule = ExemptionTypeUsageRule with { CheckGuideline = check },
+            ExtensionRule = ExtensionRule with { CheckGuideline = check },
+            FamilyAndSubFamilyRule = FamilyAndSubFamilyRule with { CheckGuideline = check },
+            FeeTaxElementRule = FeeTaxElementRule with { CheckGuideline = check },
             FinancialInstrumentDetailsGuideline = FinancialInstrumentDetailsGuideline with { CheckGuideline = check },
             FinancialInstrumentIdentificationGuideline = FinancialInstrumentIdentificationGuideline with { CheckGuideline = check },
             FinancialInstrumentdentificationGuideline = FinancialInstrumentdentificationGuideline with { CheckGuideline = check },
+            FixingCurrencyAndFixingDateRule = FixingCurrencyAndFixingDateRule with { CheckGuideline = check },
+            ForwardPointsRule = ForwardPointsRule with { CheckGuideline = check },
             FrequencyGranularityGuideline = FrequencyGranularityGuideline with { CheckGuideline = check },
+            FullSetRules = FullSetRules with { CheckGuideline = check },
             FundDetailsGuideline = FundDetailsGuideline with { CheckGuideline = check },
             FundOrSubFundAndShareClassGuideline = FundOrSubFundAndShareClassGuideline with { CheckGuideline = check },
             GenericCashPricePerProductGuideline = GenericCashPricePerProductGuideline with { CheckGuideline = check },
@@ -1099,84 +2487,239 @@ public partial record IsoValidationContext
             HoldingAdditionalDetailsRule = HoldingAdditionalDetailsRule with { CheckGuideline = check },
             HoldingBalanceTypeRule = HoldingBalanceTypeRule with { CheckGuideline = check },
             HoldingTransferCurrencyGuideline = HoldingTransferCurrencyGuideline with { CheckGuideline = check },
+            Homogeneity1Rule = Homogeneity1Rule with { CheckGuideline = check },
+            IDRule = IDRule with { CheckGuideline = check },
+            ISARule = ISARule with { CheckGuideline = check },
             ISINGuideline = ISINGuideline with { CheckGuideline = check },
+            ISINIdentificationRule = ISINIdentificationRule with { CheckGuideline = check },
+            ISO8532AndIssuerSchemeNameRule = ISO8532AndIssuerSchemeNameRule with { CheckGuideline = check },
             IdentificationAndProxyGuideline = IdentificationAndProxyGuideline with { CheckGuideline = check },
             IdentificationGuideline = IdentificationGuideline with { CheckGuideline = check },
+            IncomeTypeUsageRule = IncomeTypeUsageRule with { CheckGuideline = check },
             IndividualCostAndCharge1Guideline = IndividualCostAndCharge1Guideline with { CheckGuideline = check },
             IndividualCostAndCharge2Guideline = IndividualCostAndCharge2Guideline with { CheckGuideline = check },
+            InterestPaymentRule = InterestPaymentRule with { CheckGuideline = check },
+            InterestPeriodRule = InterestPeriodRule with { CheckGuideline = check },
             InvestigationDataGuideline = InvestigationDataGuideline with { CheckGuideline = check },
             InvestorCapacityRule = InvestorCapacityRule with { CheckGuideline = check },
+            InvestorCountryCodeRule = InvestorCountryCodeRule with { CheckGuideline = check },
+            InvestorUsageRule = InvestorUsageRule with { CheckGuideline = check },
+            IssuanceType3Rule = IssuanceType3Rule with { CheckGuideline = check },
             IssuerAgentGuideline = IssuerAgentGuideline with { CheckGuideline = check },
+            IssuerOfferorTaxabilityIndicatorUsageRule = IssuerOfferorTaxabilityIndicatorUsageRule with { CheckGuideline = check },
+            LateDeliveryDateRule = LateDeliveryDateRule with { CheckGuideline = check },
+            LatestShipmentDateRule = LatestShipmentDateRule with { CheckGuideline = check },
             LimitCriteriaGuideline = LimitCriteriaGuideline with { CheckGuideline = check },
             LinkageGuideline = LinkageGuideline with { CheckGuideline = check },
+            LinkagesUsageRule = LinkagesUsageRule with { CheckGuideline = check },
+            LinkedMessageReferenceRule = LinkedMessageReferenceRule with { CheckGuideline = check },
             LinkedQuantityRule = LinkedQuantityRule with { CheckGuideline = check },
+            LiquidityHorizonRule = LiquidityHorizonRule with { CheckGuideline = check },
             MainTradingAccountCollateralisationGuideline = MainTradingAccountCollateralisationGuideline with { CheckGuideline = check },
+            Mandatory1Rule = Mandatory1Rule with { CheckGuideline = check },
+            Mandatory2Rule = Mandatory2Rule with { CheckGuideline = check },
+            ManifestRule = ManifestRule with { CheckGuideline = check },
+            MarketTypeAndIdentificationRule = MarketTypeAndIdentificationRule with { CheckGuideline = check },
+            MasterAndTransferReferencesGuideline1 = MasterAndTransferReferencesGuideline1 with { CheckGuideline = check },
+            MaturityDateRule = MaturityDateRule with { CheckGuideline = check },
             MeetingIdentificationAndPreviousReference1Guideline = MeetingIdentificationAndPreviousReference1Guideline with { CheckGuideline = check },
             MeetingIdentificationAndPreviousReference2Guideline = MeetingIdentificationAndPreviousReference2Guideline with { CheckGuideline = check },
             MessageNameAndReferenceGuideline = MessageNameAndReferenceGuideline with { CheckGuideline = check },
+            MessagePaginationRule = MessagePaginationRule with { CheckGuideline = check },
             MinimumExercisableQuantityGuideline = MinimumExercisableQuantityGuideline with { CheckGuideline = check },
+            MinimumExercisableQuantityRule = MinimumExercisableQuantityRule with { CheckGuideline = check },
+            ModificationRequestPresenceRule = ModificationRequestPresenceRule with { CheckGuideline = check },
+            MultipleAccountAndStatementDetailsRule = MultipleAccountAndStatementDetailsRule with { CheckGuideline = check },
+            MultipleSwitchExecutionRule = MultipleSwitchExecutionRule with { CheckGuideline = check },
+            MultipleSwitchOrderRule = MultipleSwitchOrderRule with { CheckGuideline = check },
+            Multiplicity1Rule = Multiplicity1Rule with { CheckGuideline = check },
+            MultiplierRule = MultiplierRule with { CheckGuideline = check },
+            NameChangeRule = NameChangeRule with { CheckGuideline = check },
+            NameSpaceRule = NameSpaceRule with { CheckGuideline = check },
             NetDistributionRate1Rule = NetDistributionRate1Rule with { CheckGuideline = check },
             NetDistributionRate2Rule = NetDistributionRate2Rule with { CheckGuideline = check },
             NetDividendRate1Rule = NetDividendRate1Rule with { CheckGuideline = check },
             NetDividendRate2Rule = NetDividendRate2Rule with { CheckGuideline = check },
+            NetDividendRateRule = NetDividendRateRule with { CheckGuideline = check },
             NettDividendRate1Rule = NettDividendRate1Rule with { CheckGuideline = check },
+            NettDividendRate2Rule = NettDividendRate2Rule with { CheckGuideline = check },
+            NetworkFeeCashSettlementQuantityRule = NetworkFeeCashSettlementQuantityRule with { CheckGuideline = check },
+            NewSettlementDateRule = NewSettlementDateRule with { CheckGuideline = check },
+            NoAccountOwnerTransactionIdentificationRule = NoAccountOwnerTransactionIdentificationRule with { CheckGuideline = check },
+            NomineeAccountServicerRule = NomineeAccountServicerRule with { CheckGuideline = check },
+            NonStandardSLAReferenceRule = NonStandardSLAReferenceRule with { CheckGuideline = check },
+            NonStandardsSLAReferenceRule = NonStandardsSLAReferenceRule with { CheckGuideline = check },
             NotificationTypeGuideline = NotificationTypeGuideline with { CheckGuideline = check },
             NumberOfTransactionPerStatusGuideline = NumberOfTransactionPerStatusGuideline with { CheckGuideline = check },
             NumberOfTransactionsPerCancellationStatusGuideline = NumberOfTransactionsPerCancellationStatusGuideline with { CheckGuideline = check },
+            ObjectionActionRule = ObjectionActionRule with { CheckGuideline = check },
+            OfficialCorporateActionEventReference = OfficialCorporateActionEventReference with { CheckGuideline = check },
             OfficialCorporateActionEventReferenceGuideline = OfficialCorporateActionEventReferenceGuideline with { CheckGuideline = check },
+            OneElementPresenceRule = OneElementPresenceRule with { CheckGuideline = check },
+            OneElementPresentRule = OneElementPresentRule with { CheckGuideline = check },
+            OpeningClosingUsageRule = OpeningClosingUsageRule with { CheckGuideline = check },
+            OptionIndicatiorRule = OptionIndicatiorRule with { CheckGuideline = check },
+            OptionIndicatorRule = OptionIndicatorRule with { CheckGuideline = check },
+            OptionNumber1Rule = OptionNumber1Rule with { CheckGuideline = check },
+            OptionNumber2Rule = OptionNumber2Rule with { CheckGuideline = check },
             OptionNumberGuideline = OptionNumberGuideline with { CheckGuideline = check },
+            OptionNumberRule = OptionNumberRule with { CheckGuideline = check },
+            OptionRule1 = OptionRule1 with { CheckGuideline = check },
+            OptionRule2 = OptionRule2 with { CheckGuideline = check },
+            OptionType1Rule = OptionType1Rule with { CheckGuideline = check },
+            OptionTypeRule = OptionTypeRule with { CheckGuideline = check },
+            OptionTypeUnknownProceedsUsageRule = OptionTypeUnknownProceedsUsageRule with { CheckGuideline = check },
+            OrderOriginatorEligibility2Rule = OrderOriginatorEligibility2Rule with { CheckGuideline = check },
+            OrderOriginatorEligibility3Rule = OrderOriginatorEligibility3Rule with { CheckGuideline = check },
+            OrderOriginatorEligibilityRule = OrderOriginatorEligibilityRule with { CheckGuideline = check },
+            OrderReferenceRule = OrderReferenceRule with { CheckGuideline = check },
+            OrganisationIdentificationRule = OrganisationIdentificationRule with { CheckGuideline = check },
+            OtherAgentRule = OtherAgentRule with { CheckGuideline = check },
+            OtherDocumentIdentificationRule = OtherDocumentIdentificationRule with { CheckGuideline = check },
             OtherDocumentation1Guideline = OtherDocumentation1Guideline with { CheckGuideline = check },
             OtherProcessingRule = OtherProcessingRule with { CheckGuideline = check },
             OtherReferenceGuideline = OtherReferenceGuideline with { CheckGuideline = check },
+            OtherReferenceRule = OtherReferenceRule with { CheckGuideline = check },
+            OtherRule = OtherRule with { CheckGuideline = check },
             OverAndAboveQuantityGuideline = OverAndAboveQuantityGuideline with { CheckGuideline = check },
+            OvernightFrequencyRateFixingForFloatingOnly = OvernightFrequencyRateFixingForFloatingOnly with { CheckGuideline = check },
             OvernightFrequencyRateFixingGuideline = OvernightFrequencyRateFixingGuideline with { CheckGuideline = check },
+            PartialFillsRule = PartialFillsRule with { CheckGuideline = check },
             PartialSettlementGuideline = PartialSettlementGuideline with { CheckGuideline = check },
+            PartyPresenceRule = PartyPresenceRule with { CheckGuideline = check },
+            PartyRule = PartyRule with { CheckGuideline = check },
+            PendingToFailingRule = PendingToFailingRule with { CheckGuideline = check },
             PensionOrderTypeGuideline = PensionOrderTypeGuideline with { CheckGuideline = check },
+            PhysicalInstructionDetailsUsageRule = PhysicalInstructionDetailsUsageRule with { CheckGuideline = check },
+            PlaceOfIssue1Rule = PlaceOfIssue1Rule with { CheckGuideline = check },
+            PlaceOfListingRule = PlaceOfListingRule with { CheckGuideline = check },
+            PlaceOfPresentation1Rule = PlaceOfPresentation1Rule with { CheckGuideline = check },
+            PlaceOfTradeRule = PlaceOfTradeRule with { CheckGuideline = check },
+            PorfolioRule = PorfolioRule with { CheckGuideline = check },
+            PortfolioRule = PortfolioRule with { CheckGuideline = check },
+            PostingAmountRule = PostingAmountRule with { CheckGuideline = check },
             PreviousInstructingAgent1Guideline = PreviousInstructingAgent1Guideline with { CheckGuideline = check },
+            PreviousNextFactorRule = PreviousNextFactorRule with { CheckGuideline = check },
             PreviousReferenceGuideline = PreviousReferenceGuideline with { CheckGuideline = check },
+            PreviousReferenceRule = PreviousReferenceRule with { CheckGuideline = check },
+            PriceCorrectionRepeatRule = PriceCorrectionRepeatRule with { CheckGuideline = check },
+            PriceDetailsRule = PriceDetailsRule with { CheckGuideline = check },
             PriceGuideline = PriceGuideline with { CheckGuideline = check },
+            ProcessingStatusRule = ProcessingStatusRule with { CheckGuideline = check },
+            ProductOriginBPORule = ProductOriginBPORule with { CheckGuideline = check },
+            QualifiedForeignIntermediaryRule = QualifiedForeignIntermediaryRule with { CheckGuideline = check },
             QuantityGuideline = QuantityGuideline with { CheckGuideline = check },
+            QuantityRule = QuantityRule with { CheckGuideline = check },
+            QueryTypeAndStatusReasonRule = QueryTypeAndStatusReasonRule with { CheckGuideline = check },
+            RateAndCorporateActionEventRule = RateAndCorporateActionEventRule with { CheckGuideline = check },
+            ReceiversIntermediaryDetailsRule = ReceiversIntermediaryDetailsRule with { CheckGuideline = check },
             ReferenceGuideline = ReferenceGuideline with { CheckGuideline = check },
+            ReferenceRule = ReferenceRule with { CheckGuideline = check },
+            RegistrationAddressIndicator1Rule = RegistrationAddressIndicator1Rule with { CheckGuideline = check },
+            RegistrationAddressIndicator2Rule = RegistrationAddressIndicator2Rule with { CheckGuideline = check },
+            RegistrationDetailsRule = RegistrationDetailsRule with { CheckGuideline = check },
             RegulatoryDataTypeGuideline = RegulatoryDataTypeGuideline with { CheckGuideline = check },
             RelatedReferenceGuideline = RelatedReferenceGuideline with { CheckGuideline = check },
+            RelatedReferenceRule = RelatedReferenceRule with { CheckGuideline = check },
             RemittanceAmountAndTypeGuideline = RemittanceAmountAndTypeGuideline with { CheckGuideline = check },
+            ReportIdentificationRule = ReportIdentificationRule with { CheckGuideline = check },
+            ReportNumberRule = ReportNumberRule with { CheckGuideline = check },
+            Request1Rule = Request1Rule with { CheckGuideline = check },
             Resolution1Guideline = Resolution1Guideline with { CheckGuideline = check },
             ResponderInvestigationIdentificationGuideline = ResponderInvestigationIdentificationGuideline with { CheckGuideline = check },
+            RevocabilityPeriodRule = RevocabilityPeriodRule with { CheckGuideline = check },
             RightsHolderMultiplicity1Guideline = RightsHolderMultiplicity1Guideline with { CheckGuideline = check },
             RightsHolderMultiplicty1Guideline = RightsHolderMultiplicty1Guideline with { CheckGuideline = check },
             SafekeepingPlaceGuideline = SafekeepingPlaceGuideline with { CheckGuideline = check },
+            SafekeepingPlaceRule = SafekeepingPlaceRule with { CheckGuideline = check },
+            ScripOrDividendReinvestment1Rule = ScripOrDividendReinvestment1Rule with { CheckGuideline = check },
+            ScripOrDividendReinvestment2Rule = ScripOrDividendReinvestment2Rule with { CheckGuideline = check },
+            ScripOrDividendReinvestment3Rule = ScripOrDividendReinvestment3Rule with { CheckGuideline = check },
             SecondLevelTax1Rule = SecondLevelTax1Rule with { CheckGuideline = check },
             SecondLevelTax2Rule = SecondLevelTax2Rule with { CheckGuideline = check },
+            SecuritiesFinancingSettlementRule = SecuritiesFinancingSettlementRule with { CheckGuideline = check },
+            SecuritiesFinancingSettlementUsageRule = SecuritiesFinancingSettlementUsageRule with { CheckGuideline = check },
             SecuritiesMarketPracticeGroupGuideline = SecuritiesMarketPracticeGroupGuideline with { CheckGuideline = check },
+            SelfDefiningRule = SelfDefiningRule with { CheckGuideline = check },
             SettlementChainGuideline = SettlementChainGuideline with { CheckGuideline = check },
+            SettlementConditionModificationApplicabilityRule = SettlementConditionModificationApplicabilityRule with { CheckGuideline = check },
             SettlementCurrency1Rule = SettlementCurrency1Rule with { CheckGuideline = check },
             SettlementCurrency2Rule = SettlementCurrency2Rule with { CheckGuideline = check },
+            SettlementCurrency3Rule = SettlementCurrency3Rule with { CheckGuideline = check },
+            SettlementCurrency4Rule = SettlementCurrency4Rule with { CheckGuideline = check },
             SettlementCurrency5Rule = SettlementCurrency5Rule with { CheckGuideline = check },
             SettlementCurrencyRule = SettlementCurrencyRule with { CheckGuideline = check },
+            SettlementDetailsElementsUsageRule = SettlementDetailsElementsUsageRule with { CheckGuideline = check },
             SettlementDetailsRule = SettlementDetailsRule with { CheckGuideline = check },
             SettlementParametersGuideline = SettlementParametersGuideline with { CheckGuideline = check },
+            SettlementPlaceRule = SettlementPlaceRule with { CheckGuideline = check },
+            SettlementSessionIdentifierRule = SettlementSessionIdentifierRule with { CheckGuideline = check },
+            SettlementStatusAndMatchedRule = SettlementStatusAndMatchedRule with { CheckGuideline = check },
+            ShortLongDefaultRule = ShortLongDefaultRule with { CheckGuideline = check },
+            SingleAndMultipleTransferConfirmationReferencesGuideline1 = SingleAndMultipleTransferConfirmationReferencesGuideline1 with { CheckGuideline = check },
+            SmartContractAutomatedPricingRule = SmartContractAutomatedPricingRule with { CheckGuideline = check },
             SocialSecurityNumberGuideline = SocialSecurityNumberGuideline with { CheckGuideline = check },
             SpecificPreviousYearsGuideline = SpecificPreviousYearsGuideline with { CheckGuideline = check },
+            StandardFeeAmountCalculation = StandardFeeAmountCalculation with { CheckGuideline = check },
+            StandardFeeRateCalculation = StandardFeeRateCalculation with { CheckGuideline = check },
+            StatementBasisRule = StatementBasisRule with { CheckGuideline = check },
+            StatementTypeRule = StatementTypeRule with { CheckGuideline = check },
             StatusCancelledGuideline = StatusCancelledGuideline with { CheckGuideline = check },
             SubBalanceAdditionalDetailsRule = SubBalanceAdditionalDetailsRule with { CheckGuideline = check },
+            SubSafekeepingReportingRule = SubSafekeepingReportingRule with { CheckGuideline = check },
+            SupplementaryDataAndDocumentRule = SupplementaryDataAndDocumentRule with { CheckGuideline = check },
             SupplementaryDataRule = SupplementaryDataRule with { CheckGuideline = check },
+            SwitchRule = SwitchRule with { CheckGuideline = check },
             TaxCreditRate1Rule = TaxCreditRate1Rule with { CheckGuideline = check },
             TaxCreditRate2Rule = TaxCreditRate2Rule with { CheckGuideline = check },
+            TaxCreditRateRule = TaxCreditRateRule with { CheckGuideline = check },
             TaxRelatedRateRule = TaxRelatedRateRule with { CheckGuideline = check },
+            TotalAmountAndAmount2Rule = TotalAmountAndAmount2Rule with { CheckGuideline = check },
+            TotalAmountYearToDateRule = TotalAmountYearToDateRule with { CheckGuideline = check },
+            TotalEligibleBalanceRule = TotalEligibleBalanceRule with { CheckGuideline = check },
+            TotalEligibleCollateralValueRule = TotalEligibleCollateralValueRule with { CheckGuideline = check },
+            TotalNumberTradesRule = TotalNumberTradesRule with { CheckGuideline = check },
             TotalSettlementCurrencyRule = TotalSettlementCurrencyRule with { CheckGuideline = check },
+            TotalUnitsNumberRule = TotalUnitsNumberRule with { CheckGuideline = check },
             TradeDateGuideline = TradeDateGuideline with { CheckGuideline = check },
+            TradeDateRule = TradeDateRule with { CheckGuideline = check },
+            TradeDateTimeUTCRule = TradeDateTimeUTCRule with { CheckGuideline = check },
+            TransactionAndPurchaseOrderRule = TransactionAndPurchaseOrderRule with { CheckGuideline = check },
+            TransactionOnSubAccountRule = TransactionOnSubAccountRule with { CheckGuideline = check },
+            TransferScopeTrancheIdentification1Rule = TransferScopeTrancheIdentification1Rule with { CheckGuideline = check },
+            TransferStatusEventType1Rule = TransferStatusEventType1Rule with { CheckGuideline = check },
+            TransferStatusEventType2Rule = TransferStatusEventType2Rule with { CheckGuideline = check },
+            TripartyAgentIdentificationRule = TripartyAgentIdentificationRule with { CheckGuideline = check },
+            TwoLegTransactionOpeningClosing1Rule = TwoLegTransactionOpeningClosing1Rule with { CheckGuideline = check },
+            TwoLegTransactionOpeningClosing2Rule = TwoLegTransactionOpeningClosing2Rule with { CheckGuideline = check },
+            TwoLegTransactionOpeningClosingRule = TwoLegTransactionOpeningClosingRule with { CheckGuideline = check },
+            URLRetrievalPolicyRule = URLRetrievalPolicyRule with { CheckGuideline = check },
             UltimateCreditorGuideline = UltimateCreditorGuideline with { CheckGuideline = check },
             UltimateDebtorGuideline = UltimateDebtorGuideline with { CheckGuideline = check },
             UnderlyingAllocationGuideline = UnderlyingAllocationGuideline with { CheckGuideline = check },
             UnderlyingAssetGuideline = UnderlyingAssetGuideline with { CheckGuideline = check },
+            UnderlyingCustomerCreditTransferRule = UnderlyingCustomerCreditTransferRule with { CheckGuideline = check },
+            UnderlyingFinancialInstitutionCreditTransferRule = UnderlyingFinancialInstitutionCreditTransferRule with { CheckGuideline = check },
+            ValidCFIRule = ValidCFIRule with { CheckGuideline = check },
+            ValidDebtMaturityDateRule = ValidDebtMaturityDateRule with { CheckGuideline = check },
+            ValidDerivativeExpiryDateRule = ValidDerivativeExpiryDateRule with { CheckGuideline = check },
+            ValidISINRule = ValidISINRule with { CheckGuideline = check },
+            ValidMICRule = ValidMICRule with { CheckGuideline = check },
+            ValidShortNameRule = ValidShortNameRule with { CheckGuideline = check },
+            ValidTerminationDateRule = ValidTerminationDateRule with { CheckGuideline = check },
+            ValueRule = ValueRule with { CheckGuideline = check },
+            VariationMarginTextualRule = VariationMarginTextualRule with { CheckGuideline = check },
+            VesselNameBPORule = VesselNameBPORule with { CheckGuideline = check },
             VoteInstruction1Guideline = VoteInstruction1Guideline with { CheckGuideline = check },
             VoteInstructionType1Guideline = VoteInstructionType1Guideline with { CheckGuideline = check },
+            VotingRightsTresholdForApproval1Rule = VotingRightsTresholdForApproval1Rule with { CheckGuideline = check },
             WithholdingTaxRate1Rule = WithholdingTaxRate1Rule with { CheckGuideline = check },
             WithholdingTaxRate2Rule = WithholdingTaxRate2Rule with { CheckGuideline = check },
+            XMLNamespaceRule = XMLNamespaceRule with { CheckGuideline = check },
         };
     }
 
-    /// <summary>A copy in which bilateral agreements are (or are not) in force for every rule that implements <see cref="IAgreementChangesRuleBehavior"/>: where they are not, data that is allowed only by agreement is not allowed: 4 rules of the specification.</summary>
+    /// <summary>A copy in which bilateral agreements are (or are not) in force for every rule that implements <see cref="IAgreementChangesRuleBehavior"/>: where they are not, data that is allowed only by agreement is not allowed: 7 rules of the specification.</summary>
     public IsoValidationContext WithBilateralAgreements(bool enabled)
     {
         return this with
@@ -1184,7 +2727,10 @@ public partial record IsoValidationContext
             InvestorCapacityRule = InvestorCapacityRule with { BilateralAgreementsEnabled = enabled },
             LinkedQuantityRule = LinkedQuantityRule with { BilateralAgreementsEnabled = enabled },
             OtherProcessingRule = OtherProcessingRule with { BilateralAgreementsEnabled = enabled },
+            QuantityRule = QuantityRule with { BilateralAgreementsEnabled = enabled },
+            SettlementDetailsElementsUsageRule = SettlementDetailsElementsUsageRule with { BilateralAgreementsEnabled = enabled },
             SettlementDetailsRule = SettlementDetailsRule with { BilateralAgreementsEnabled = enabled },
+            SubSafekeepingReportingRule = SubSafekeepingReportingRule with { BilateralAgreementsEnabled = enabled },
         };
     }
 
@@ -1202,156 +2748,376 @@ public partial record IsoValidationContext
     public IsoValidationContext WithRules(Func<string, bool> include, Func<RuleSettings, RuleSettings> change)
     {
         var c0 = include("AccountIdentificationGuideline") ? (GuidelineRuleSettings)change(AccountIdentificationGuideline) : AccountIdentificationGuideline;
-        var c1 = include("AccountServicerDeadlineMissedGuideline") ? (GuidelineRuleSettings)change(AccountServicerDeadlineMissedGuideline) : AccountServicerDeadlineMissedGuideline;
-        var c2 = include("AdditionaInformationRule") ? (MisplacedValueRuleSettings)change(AdditionaInformationRule) : AdditionaInformationRule;
-        var c3 = include("AdditionalDetailsRule") ? (MisplacedValueRuleSettings)change(AdditionalDetailsRule) : AdditionalDetailsRule;
-        var c4 = include("AdditionalInformationRule") ? (MisplacedValueRuleSettings)change(AdditionalInformationRule) : AdditionalInformationRule;
-        var c5 = include("AdditionalInforrmationRule") ? (MisplacedValueRuleSettings)change(AdditionalInforrmationRule) : AdditionalInforrmationRule;
-        var c6 = include("AdditionalReasonInformationRule") ? (MisplacedValueRuleSettings)change(AdditionalReasonInformationRule) : AdditionalReasonInformationRule;
-        var c7 = include("AdditionalReasonInforrmationRule") ? (MisplacedValueRuleSettings)change(AdditionalReasonInforrmationRule) : AdditionalReasonInforrmationRule;
-        var c8 = include("AdditonalDetailsGuideline") ? (GuidelineRuleSettings)change(AdditonalDetailsGuideline) : AdditonalDetailsGuideline;
-        var c9 = include("AgentRole1Rule") ? (OccurrenceRuleSettings)change(AgentRole1Rule) : AgentRole1Rule;
-        var c10 = include("AggregateBalanceGuideline") ? (GuidelineRuleSettings)change(AggregateBalanceGuideline) : AggregateBalanceGuideline;
-        var c11 = include("AggregateQuantityGuideline") ? (GuidelineRuleSettings)change(AggregateQuantityGuideline) : AggregateQuantityGuideline;
-        var c12 = include("AssetLiquidatedCurrencyGuideline") ? (GuidelineRuleSettings)change(AssetLiquidatedCurrencyGuideline) : AssetLiquidatedCurrencyGuideline;
-        var c13 = include("AssetQuantity1Guideline") ? (GuidelineRuleSettings)change(AssetQuantity1Guideline) : AssetQuantity1Guideline;
-        var c14 = include("AssetQuantity2Guideline") ? (GuidelineRuleSettings)change(AssetQuantity2Guideline) : AssetQuantity2Guideline;
-        var c15 = include("AssetQuantity3Guideline") ? (GuidelineRuleSettings)change(AssetQuantity3Guideline) : AssetQuantity3Guideline;
-        var c16 = include("BlockTradeGuideline") ? (GuidelineRuleSettings)change(BlockTradeGuideline) : BlockTradeGuideline;
-        var c17 = include("BookTransferGuideline") ? (GuidelineRuleSettings)change(BookTransferGuideline) : BookTransferGuideline;
-        var c18 = include("BuySellIndicatorGuideline") ? (GuidelineRuleSettings)change(BuySellIndicatorGuideline) : BuySellIndicatorGuideline;
-        var c19 = include("Cancellation1Guideline") ? (GuidelineRuleSettings)change(Cancellation1Guideline) : Cancellation1Guideline;
-        var c20 = include("Cancellation2Guideline") ? (GuidelineRuleSettings)change(Cancellation2Guideline) : Cancellation2Guideline;
-        var c21 = include("Cancellation3Guideline") ? (GuidelineRuleSettings)change(Cancellation3Guideline) : Cancellation3Guideline;
-        var c22 = include("CashAccountIdentificationGuideline") ? (GuidelineRuleSettings)change(CashAccountIdentificationGuideline) : CashAccountIdentificationGuideline;
-        var c23 = include("ChangeInstructionIndicatorGuideline") ? (GuidelineRuleSettings)change(ChangeInstructionIndicatorGuideline) : ChangeInstructionIndicatorGuideline;
-        var c24 = include("ChargesAmountGuideline") ? (GuidelineRuleSettings)change(ChargesAmountGuideline) : ChargesAmountGuideline;
-        var c25 = include("ChargesAmountRule") ? (OccurrenceRuleSettings)change(ChargesAmountRule) : ChargesAmountRule;
-        var c26 = include("ChargesInformationGuideline") ? (GuidelineRuleSettings)change(ChargesInformationGuideline) : ChargesInformationGuideline;
-        var c27 = include("ChequeFromGuideline") ? (GuidelineRuleSettings)change(ChequeFromGuideline) : ChequeFromGuideline;
-        var c28 = include("ChequeInstructionDeliverToCreditorAgentGuideline") ? (GuidelineRuleSettings)change(ChequeInstructionDeliverToCreditorAgentGuideline) : ChequeInstructionDeliverToCreditorAgentGuideline;
-        var c29 = include("ChequeInstructionDeliverToCreditorGuideline") ? (GuidelineRuleSettings)change(ChequeInstructionDeliverToCreditorGuideline) : ChequeInstructionDeliverToCreditorGuideline;
-        var c30 = include("ChequeInstructionDeliverToDebtorGuideline") ? (GuidelineRuleSettings)change(ChequeInstructionDeliverToDebtorGuideline) : ChequeInstructionDeliverToDebtorGuideline;
-        var c31 = include("Coexistence35to30TextFieldRule") ? (CoexistenceRuleSettings)change(Coexistence35to30TextFieldRule) : Coexistence35to30TextFieldRule;
-        var c32 = include("CoexistenceAmountRule") ? (CoexistenceRuleSettings)change(CoexistenceAmountRule) : CoexistenceAmountRule;
-        var c33 = include("CoexistenceCharacterSetXRule") ? (CoexistenceRuleSettings)change(CoexistenceCharacterSetXRule) : CoexistenceCharacterSetXRule;
-        var c34 = include("CoexistenceIdentificationRule") ? (CoexistenceRuleSettings)change(CoexistenceIdentificationRule) : CoexistenceIdentificationRule;
-        var c35 = include("CoexistenceQuantityRule") ? (CoexistenceRuleSettings)change(CoexistenceQuantityRule) : CoexistenceQuantityRule;
-        var c36 = include("ContactPersonGuideline") ? (GuidelineRuleSettings)change(ContactPersonGuideline) : ContactPersonGuideline;
-        var c37 = include("CostsAndCharges1Guideline") ? (GuidelineRuleSettings)change(CostsAndCharges1Guideline) : CostsAndCharges1Guideline;
-        var c38 = include("CostsAndCharges2Guideline") ? (GuidelineRuleSettings)change(CostsAndCharges2Guideline) : CostsAndCharges2Guideline;
-        var c39 = include("CounterpartyIdentificationRule") ? (OccurrenceRuleSettings)change(CounterpartyIdentificationRule) : CounterpartyIdentificationRule;
-        var c40 = include("CreditDebitIndicatorGuideline") ? (GuidelineRuleSettings)change(CreditDebitIndicatorGuideline) : CreditDebitIndicatorGuideline;
-        var c41 = include("CurrencyGuideline") ? (GuidelineRuleSettings)change(CurrencyGuideline) : CurrencyGuideline;
-        var c42 = include("CurrencyUserDefinedPeriodsRule") ? (OccurrenceRuleSettings)change(CurrencyUserDefinedPeriodsRule) : CurrencyUserDefinedPeriodsRule;
-        var c43 = include("DebitCreditIndicatorGuideline") ? (GuidelineRuleSettings)change(DebitCreditIndicatorGuideline) : DebitCreditIndicatorGuideline;
-        var c44 = include("DeemedRate1Rule") ? (OccurrenceRuleSettings)change(DeemedRate1Rule) : DeemedRate1Rule;
-        var c45 = include("DeemedRate2Rule") ? (OccurrenceRuleSettings)change(DeemedRate2Rule) : DeemedRate2Rule;
-        var c46 = include("DenominationRule") ? (MisplacedValueRuleSettings)change(DenominationRule) : DenominationRule;
-        var c47 = include("DepositoryGuideline") ? (GuidelineRuleSettings)change(DepositoryGuideline) : DepositoryGuideline;
-        var c48 = include("EDSMessagingCountryCodeGuideline") ? (GuidelineRuleSettings)change(EDSMessagingCountryCodeGuideline) : EDSMessagingCountryCodeGuideline;
-        var c49 = include("EMTFundDetailsGuideline") ? (GuidelineRuleSettings)change(EMTFundDetailsGuideline) : EMTFundDetailsGuideline;
-        var c50 = include("EMTGeneralGuideline") ? (GuidelineRuleSettings)change(EMTGeneralGuideline) : EMTGeneralGuideline;
-        var c51 = include("EMTSecurityIdentificationGuideline") ? (GuidelineRuleSettings)change(EMTSecurityIdentificationGuideline) : EMTSecurityIdentificationGuideline;
-        var c52 = include("EffectiveDatesGuideline") ? (GuidelineRuleSettings)change(EffectiveDatesGuideline) : EffectiveDatesGuideline;
-        var c53 = include("EffectiveTransferAndSettlementDateGuideline") ? (GuidelineRuleSettings)change(EffectiveTransferAndSettlementDateGuideline) : EffectiveTransferAndSettlementDateGuideline;
-        var c54 = include("EntitlementDate1Guideline") ? (GuidelineRuleSettings)change(EntitlementDate1Guideline) : EntitlementDate1Guideline;
-        var c55 = include("ExAnteOrExPost1Guideline") ? (GuidelineRuleSettings)change(ExAnteOrExPost1Guideline) : ExAnteOrExPost1Guideline;
-        var c56 = include("ExAnteOrExPost2Guideline") ? (GuidelineRuleSettings)change(ExAnteOrExPost2Guideline) : ExAnteOrExPost2Guideline;
-        var c57 = include("ExAnteReferenceDateGuideline") ? (GuidelineRuleSettings)change(ExAnteReferenceDateGuideline) : ExAnteReferenceDateGuideline;
-        var c58 = include("ExchangeRateBaseGuideline") ? (GuidelineRuleSettings)change(ExchangeRateBaseGuideline) : ExchangeRateBaseGuideline;
-        var c59 = include("FinancialInstrumentDetailsGuideline") ? (GuidelineRuleSettings)change(FinancialInstrumentDetailsGuideline) : FinancialInstrumentDetailsGuideline;
-        var c60 = include("FinancialInstrumentIdentificationGuideline") ? (GuidelineRuleSettings)change(FinancialInstrumentIdentificationGuideline) : FinancialInstrumentIdentificationGuideline;
-        var c61 = include("FinancialInstrumentdentificationGuideline") ? (GuidelineRuleSettings)change(FinancialInstrumentdentificationGuideline) : FinancialInstrumentdentificationGuideline;
-        var c62 = include("FrequencyGranularityGuideline") ? (GuidelineRuleSettings)change(FrequencyGranularityGuideline) : FrequencyGranularityGuideline;
-        var c63 = include("FundDetailsGuideline") ? (GuidelineRuleSettings)change(FundDetailsGuideline) : FundDetailsGuideline;
-        var c64 = include("FundOrSubFundAndShareClassGuideline") ? (GuidelineRuleSettings)change(FundOrSubFundAndShareClassGuideline) : FundOrSubFundAndShareClassGuideline;
-        var c65 = include("GenericCashPricePerProductGuideline") ? (GuidelineRuleSettings)change(GenericCashPricePerProductGuideline) : GenericCashPricePerProductGuideline;
-        var c66 = include("GenericCashPriceReceivedPerProductGuideline") ? (GuidelineRuleSettings)change(GenericCashPriceReceivedPerProductGuideline) : GenericCashPriceReceivedPerProductGuideline;
-        var c67 = include("GrossDistributionRate2Rule") ? (OccurrenceRuleSettings)change(GrossDistributionRate2Rule) : GrossDistributionRate2Rule;
-        var c68 = include("GrossDistributionRate3Rule") ? (OccurrenceRuleSettings)change(GrossDistributionRate3Rule) : GrossDistributionRate3Rule;
-        var c69 = include("GrossDividendRate2Rule") ? (OccurrenceRuleSettings)change(GrossDividendRate2Rule) : GrossDividendRate2Rule;
-        var c70 = include("GrossDividendRate3Rule") ? (OccurrenceRuleSettings)change(GrossDividendRate3Rule) : GrossDividendRate3Rule;
-        var c71 = include("GroupCancellationAndNumberOfTransactionsGuideline") ? (GuidelineRuleSettings)change(GroupCancellationAndNumberOfTransactionsGuideline) : GroupCancellationAndNumberOfTransactionsGuideline;
-        var c72 = include("GroupReturnAndNumberOfTransactionsGuideline") ? (GuidelineRuleSettings)change(GroupReturnAndNumberOfTransactionsGuideline) : GroupReturnAndNumberOfTransactionsGuideline;
-        var c73 = include("GroupReversalAndNumberOfTransactionsGuideline") ? (GuidelineRuleSettings)change(GroupReversalAndNumberOfTransactionsGuideline) : GroupReversalAndNumberOfTransactionsGuideline;
-        var c74 = include("HoldingAdditionalDetailsRule") ? (MisplacedValueRuleSettings)change(HoldingAdditionalDetailsRule) : HoldingAdditionalDetailsRule;
-        var c75 = include("HoldingBalanceTypeRule") ? (OccurrenceRuleSettings)change(HoldingBalanceTypeRule) : HoldingBalanceTypeRule;
-        var c76 = include("HoldingTransferCurrencyGuideline") ? (GuidelineRuleSettings)change(HoldingTransferCurrencyGuideline) : HoldingTransferCurrencyGuideline;
-        var c77 = include("ISINGuideline") ? (GuidelineRuleSettings)change(ISINGuideline) : ISINGuideline;
-        var c78 = include("IdentificationAndProxyGuideline") ? (GuidelineRuleSettings)change(IdentificationAndProxyGuideline) : IdentificationAndProxyGuideline;
-        var c79 = include("IdentificationGuideline") ? (GuidelineRuleSettings)change(IdentificationGuideline) : IdentificationGuideline;
-        var c80 = include("IndividualCostAndCharge1Guideline") ? (GuidelineRuleSettings)change(IndividualCostAndCharge1Guideline) : IndividualCostAndCharge1Guideline;
-        var c81 = include("IndividualCostAndCharge2Guideline") ? (GuidelineRuleSettings)change(IndividualCostAndCharge2Guideline) : IndividualCostAndCharge2Guideline;
-        var c82 = include("InvestigationDataGuideline") ? (GuidelineRuleSettings)change(InvestigationDataGuideline) : InvestigationDataGuideline;
-        var c83 = include("InvestorCapacityRule") ? (AgreementRuleSettings)change(InvestorCapacityRule) : InvestorCapacityRule;
-        var c84 = include("IssuerAgentGuideline") ? (GuidelineRuleSettings)change(IssuerAgentGuideline) : IssuerAgentGuideline;
-        var c85 = include("LimitCriteriaGuideline") ? (GuidelineRuleSettings)change(LimitCriteriaGuideline) : LimitCriteriaGuideline;
-        var c86 = include("LinkageGuideline") ? (GuidelineRuleSettings)change(LinkageGuideline) : LinkageGuideline;
-        var c87 = include("LinkedQuantityRule") ? (AgreementRuleSettings)change(LinkedQuantityRule) : LinkedQuantityRule;
-        var c88 = include("MainTradingAccountCollateralisationGuideline") ? (GuidelineRuleSettings)change(MainTradingAccountCollateralisationGuideline) : MainTradingAccountCollateralisationGuideline;
-        var c89 = include("MeetingIdentificationAndPreviousReference1Guideline") ? (GuidelineRuleSettings)change(MeetingIdentificationAndPreviousReference1Guideline) : MeetingIdentificationAndPreviousReference1Guideline;
-        var c90 = include("MeetingIdentificationAndPreviousReference2Guideline") ? (GuidelineRuleSettings)change(MeetingIdentificationAndPreviousReference2Guideline) : MeetingIdentificationAndPreviousReference2Guideline;
-        var c91 = include("MessageNameAndReferenceGuideline") ? (GuidelineRuleSettings)change(MessageNameAndReferenceGuideline) : MessageNameAndReferenceGuideline;
-        var c92 = include("MinimumExercisableQuantityGuideline") ? (GuidelineRuleSettings)change(MinimumExercisableQuantityGuideline) : MinimumExercisableQuantityGuideline;
-        var c93 = include("NetDistributionRate1Rule") ? (OccurrenceRuleSettings)change(NetDistributionRate1Rule) : NetDistributionRate1Rule;
-        var c94 = include("NetDistributionRate2Rule") ? (OccurrenceRuleSettings)change(NetDistributionRate2Rule) : NetDistributionRate2Rule;
-        var c95 = include("NetDividendRate1Rule") ? (OccurrenceRuleSettings)change(NetDividendRate1Rule) : NetDividendRate1Rule;
-        var c96 = include("NetDividendRate2Rule") ? (OccurrenceRuleSettings)change(NetDividendRate2Rule) : NetDividendRate2Rule;
-        var c97 = include("NettDividendRate1Rule") ? (OccurrenceRuleSettings)change(NettDividendRate1Rule) : NettDividendRate1Rule;
-        var c98 = include("NotificationTypeGuideline") ? (GuidelineRuleSettings)change(NotificationTypeGuideline) : NotificationTypeGuideline;
-        var c99 = include("NumberOfTransactionPerStatusGuideline") ? (GuidelineRuleSettings)change(NumberOfTransactionPerStatusGuideline) : NumberOfTransactionPerStatusGuideline;
-        var c100 = include("NumberOfTransactionsPerCancellationStatusGuideline") ? (GuidelineRuleSettings)change(NumberOfTransactionsPerCancellationStatusGuideline) : NumberOfTransactionsPerCancellationStatusGuideline;
-        var c101 = include("OfficialCorporateActionEventReferenceGuideline") ? (GuidelineRuleSettings)change(OfficialCorporateActionEventReferenceGuideline) : OfficialCorporateActionEventReferenceGuideline;
-        var c102 = include("OptionNumberGuideline") ? (GuidelineRuleSettings)change(OptionNumberGuideline) : OptionNumberGuideline;
-        var c103 = include("OtherDocumentation1Guideline") ? (GuidelineRuleSettings)change(OtherDocumentation1Guideline) : OtherDocumentation1Guideline;
-        var c104 = include("OtherProcessingRule") ? (AgreementRuleSettings)change(OtherProcessingRule) : OtherProcessingRule;
-        var c105 = include("OtherReferenceGuideline") ? (GuidelineRuleSettings)change(OtherReferenceGuideline) : OtherReferenceGuideline;
-        var c106 = include("OverAndAboveQuantityGuideline") ? (GuidelineRuleSettings)change(OverAndAboveQuantityGuideline) : OverAndAboveQuantityGuideline;
-        var c107 = include("OvernightFrequencyRateFixingGuideline") ? (GuidelineRuleSettings)change(OvernightFrequencyRateFixingGuideline) : OvernightFrequencyRateFixingGuideline;
-        var c108 = include("PartialSettlementGuideline") ? (GuidelineRuleSettings)change(PartialSettlementGuideline) : PartialSettlementGuideline;
-        var c109 = include("PensionOrderTypeGuideline") ? (GuidelineRuleSettings)change(PensionOrderTypeGuideline) : PensionOrderTypeGuideline;
-        var c110 = include("PreviousInstructingAgent1Guideline") ? (GuidelineRuleSettings)change(PreviousInstructingAgent1Guideline) : PreviousInstructingAgent1Guideline;
-        var c111 = include("PreviousReferenceGuideline") ? (GuidelineRuleSettings)change(PreviousReferenceGuideline) : PreviousReferenceGuideline;
-        var c112 = include("PriceGuideline") ? (GuidelineRuleSettings)change(PriceGuideline) : PriceGuideline;
-        var c113 = include("QuantityGuideline") ? (GuidelineRuleSettings)change(QuantityGuideline) : QuantityGuideline;
-        var c114 = include("ReferenceGuideline") ? (GuidelineRuleSettings)change(ReferenceGuideline) : ReferenceGuideline;
-        var c115 = include("RegulatoryDataTypeGuideline") ? (GuidelineRuleSettings)change(RegulatoryDataTypeGuideline) : RegulatoryDataTypeGuideline;
-        var c116 = include("RelatedReferenceGuideline") ? (GuidelineRuleSettings)change(RelatedReferenceGuideline) : RelatedReferenceGuideline;
-        var c117 = include("RemittanceAmountAndTypeGuideline") ? (GuidelineRuleSettings)change(RemittanceAmountAndTypeGuideline) : RemittanceAmountAndTypeGuideline;
-        var c118 = include("Resolution1Guideline") ? (GuidelineRuleSettings)change(Resolution1Guideline) : Resolution1Guideline;
-        var c119 = include("ResponderInvestigationIdentificationGuideline") ? (GuidelineRuleSettings)change(ResponderInvestigationIdentificationGuideline) : ResponderInvestigationIdentificationGuideline;
-        var c120 = include("RightsHolderMultiplicity1Guideline") ? (GuidelineRuleSettings)change(RightsHolderMultiplicity1Guideline) : RightsHolderMultiplicity1Guideline;
-        var c121 = include("RightsHolderMultiplicty1Guideline") ? (GuidelineRuleSettings)change(RightsHolderMultiplicty1Guideline) : RightsHolderMultiplicty1Guideline;
-        var c122 = include("SafekeepingPlaceGuideline") ? (GuidelineRuleSettings)change(SafekeepingPlaceGuideline) : SafekeepingPlaceGuideline;
-        var c123 = include("SecondLevelTax1Rule") ? (OccurrenceRuleSettings)change(SecondLevelTax1Rule) : SecondLevelTax1Rule;
-        var c124 = include("SecondLevelTax2Rule") ? (OccurrenceRuleSettings)change(SecondLevelTax2Rule) : SecondLevelTax2Rule;
-        var c125 = include("SecuritiesMarketPracticeGroupGuideline") ? (GuidelineRuleSettings)change(SecuritiesMarketPracticeGroupGuideline) : SecuritiesMarketPracticeGroupGuideline;
-        var c126 = include("SettlementChainGuideline") ? (GuidelineRuleSettings)change(SettlementChainGuideline) : SettlementChainGuideline;
-        var c127 = include("SettlementCurrency1Rule") ? (OccurrenceRuleSettings)change(SettlementCurrency1Rule) : SettlementCurrency1Rule;
-        var c128 = include("SettlementCurrency2Rule") ? (OccurrenceRuleSettings)change(SettlementCurrency2Rule) : SettlementCurrency2Rule;
-        var c129 = include("SettlementCurrency5Rule") ? (OccurrenceRuleSettings)change(SettlementCurrency5Rule) : SettlementCurrency5Rule;
-        var c130 = include("SettlementCurrencyRule") ? (OccurrenceRuleSettings)change(SettlementCurrencyRule) : SettlementCurrencyRule;
-        var c131 = include("SettlementDetailsRule") ? (AgreementRuleSettings)change(SettlementDetailsRule) : SettlementDetailsRule;
-        var c132 = include("SettlementParametersGuideline") ? (GuidelineRuleSettings)change(SettlementParametersGuideline) : SettlementParametersGuideline;
-        var c133 = include("SocialSecurityNumberGuideline") ? (GuidelineRuleSettings)change(SocialSecurityNumberGuideline) : SocialSecurityNumberGuideline;
-        var c134 = include("SpecificPreviousYearsGuideline") ? (GuidelineRuleSettings)change(SpecificPreviousYearsGuideline) : SpecificPreviousYearsGuideline;
-        var c135 = include("StatusCancelledGuideline") ? (GuidelineRuleSettings)change(StatusCancelledGuideline) : StatusCancelledGuideline;
-        var c136 = include("SubBalanceAdditionalDetailsRule") ? (MisplacedValueRuleSettings)change(SubBalanceAdditionalDetailsRule) : SubBalanceAdditionalDetailsRule;
-        var c137 = include("SupplementaryDataRule") ? (SupplementaryDataRuleSettings)change(SupplementaryDataRule) : SupplementaryDataRule;
-        var c138 = include("TaxCreditRate1Rule") ? (OccurrenceRuleSettings)change(TaxCreditRate1Rule) : TaxCreditRate1Rule;
-        var c139 = include("TaxCreditRate2Rule") ? (OccurrenceRuleSettings)change(TaxCreditRate2Rule) : TaxCreditRate2Rule;
-        var c140 = include("TaxRelatedRateRule") ? (OccurrenceRuleSettings)change(TaxRelatedRateRule) : TaxRelatedRateRule;
-        var c141 = include("TotalSettlementCurrencyRule") ? (OccurrenceRuleSettings)change(TotalSettlementCurrencyRule) : TotalSettlementCurrencyRule;
-        var c142 = include("TradeDateGuideline") ? (GuidelineRuleSettings)change(TradeDateGuideline) : TradeDateGuideline;
-        var c143 = include("UltimateCreditorGuideline") ? (GuidelineRuleSettings)change(UltimateCreditorGuideline) : UltimateCreditorGuideline;
-        var c144 = include("UltimateDebtorGuideline") ? (GuidelineRuleSettings)change(UltimateDebtorGuideline) : UltimateDebtorGuideline;
-        var c145 = include("UnderlyingAllocationGuideline") ? (GuidelineRuleSettings)change(UnderlyingAllocationGuideline) : UnderlyingAllocationGuideline;
-        var c146 = include("UnderlyingAssetGuideline") ? (GuidelineRuleSettings)change(UnderlyingAssetGuideline) : UnderlyingAssetGuideline;
-        var c147 = include("VoteInstruction1Guideline") ? (GuidelineRuleSettings)change(VoteInstruction1Guideline) : VoteInstruction1Guideline;
-        var c148 = include("VoteInstructionType1Guideline") ? (GuidelineRuleSettings)change(VoteInstructionType1Guideline) : VoteInstructionType1Guideline;
-        var c149 = include("WithholdingTaxRate1Rule") ? (OccurrenceRuleSettings)change(WithholdingTaxRate1Rule) : WithholdingTaxRate1Rule;
-        var c150 = include("WithholdingTaxRate2Rule") ? (OccurrenceRuleSettings)change(WithholdingTaxRate2Rule) : WithholdingTaxRate2Rule;
-        return this with { AccountIdentificationGuideline = c0, AccountServicerDeadlineMissedGuideline = c1, AdditionaInformationRule = c2, AdditionalDetailsRule = c3, AdditionalInformationRule = c4, AdditionalInforrmationRule = c5, AdditionalReasonInformationRule = c6, AdditionalReasonInforrmationRule = c7, AdditonalDetailsGuideline = c8, AgentRole1Rule = c9, AggregateBalanceGuideline = c10, AggregateQuantityGuideline = c11, AssetLiquidatedCurrencyGuideline = c12, AssetQuantity1Guideline = c13, AssetQuantity2Guideline = c14, AssetQuantity3Guideline = c15, BlockTradeGuideline = c16, BookTransferGuideline = c17, BuySellIndicatorGuideline = c18, Cancellation1Guideline = c19, Cancellation2Guideline = c20, Cancellation3Guideline = c21, CashAccountIdentificationGuideline = c22, ChangeInstructionIndicatorGuideline = c23, ChargesAmountGuideline = c24, ChargesAmountRule = c25, ChargesInformationGuideline = c26, ChequeFromGuideline = c27, ChequeInstructionDeliverToCreditorAgentGuideline = c28, ChequeInstructionDeliverToCreditorGuideline = c29, ChequeInstructionDeliverToDebtorGuideline = c30, Coexistence35to30TextFieldRule = c31, CoexistenceAmountRule = c32, CoexistenceCharacterSetXRule = c33, CoexistenceIdentificationRule = c34, CoexistenceQuantityRule = c35, ContactPersonGuideline = c36, CostsAndCharges1Guideline = c37, CostsAndCharges2Guideline = c38, CounterpartyIdentificationRule = c39, CreditDebitIndicatorGuideline = c40, CurrencyGuideline = c41, CurrencyUserDefinedPeriodsRule = c42, DebitCreditIndicatorGuideline = c43, DeemedRate1Rule = c44, DeemedRate2Rule = c45, DenominationRule = c46, DepositoryGuideline = c47, EDSMessagingCountryCodeGuideline = c48, EMTFundDetailsGuideline = c49, EMTGeneralGuideline = c50, EMTSecurityIdentificationGuideline = c51, EffectiveDatesGuideline = c52, EffectiveTransferAndSettlementDateGuideline = c53, EntitlementDate1Guideline = c54, ExAnteOrExPost1Guideline = c55, ExAnteOrExPost2Guideline = c56, ExAnteReferenceDateGuideline = c57, ExchangeRateBaseGuideline = c58, FinancialInstrumentDetailsGuideline = c59, FinancialInstrumentIdentificationGuideline = c60, FinancialInstrumentdentificationGuideline = c61, FrequencyGranularityGuideline = c62, FundDetailsGuideline = c63, FundOrSubFundAndShareClassGuideline = c64, GenericCashPricePerProductGuideline = c65, GenericCashPriceReceivedPerProductGuideline = c66, GrossDistributionRate2Rule = c67, GrossDistributionRate3Rule = c68, GrossDividendRate2Rule = c69, GrossDividendRate3Rule = c70, GroupCancellationAndNumberOfTransactionsGuideline = c71, GroupReturnAndNumberOfTransactionsGuideline = c72, GroupReversalAndNumberOfTransactionsGuideline = c73, HoldingAdditionalDetailsRule = c74, HoldingBalanceTypeRule = c75, HoldingTransferCurrencyGuideline = c76, ISINGuideline = c77, IdentificationAndProxyGuideline = c78, IdentificationGuideline = c79, IndividualCostAndCharge1Guideline = c80, IndividualCostAndCharge2Guideline = c81, InvestigationDataGuideline = c82, InvestorCapacityRule = c83, IssuerAgentGuideline = c84, LimitCriteriaGuideline = c85, LinkageGuideline = c86, LinkedQuantityRule = c87, MainTradingAccountCollateralisationGuideline = c88, MeetingIdentificationAndPreviousReference1Guideline = c89, MeetingIdentificationAndPreviousReference2Guideline = c90, MessageNameAndReferenceGuideline = c91, MinimumExercisableQuantityGuideline = c92, NetDistributionRate1Rule = c93, NetDistributionRate2Rule = c94, NetDividendRate1Rule = c95, NetDividendRate2Rule = c96, NettDividendRate1Rule = c97, NotificationTypeGuideline = c98, NumberOfTransactionPerStatusGuideline = c99, NumberOfTransactionsPerCancellationStatusGuideline = c100, OfficialCorporateActionEventReferenceGuideline = c101, OptionNumberGuideline = c102, OtherDocumentation1Guideline = c103, OtherProcessingRule = c104, OtherReferenceGuideline = c105, OverAndAboveQuantityGuideline = c106, OvernightFrequencyRateFixingGuideline = c107, PartialSettlementGuideline = c108, PensionOrderTypeGuideline = c109, PreviousInstructingAgent1Guideline = c110, PreviousReferenceGuideline = c111, PriceGuideline = c112, QuantityGuideline = c113, ReferenceGuideline = c114, RegulatoryDataTypeGuideline = c115, RelatedReferenceGuideline = c116, RemittanceAmountAndTypeGuideline = c117, Resolution1Guideline = c118, ResponderInvestigationIdentificationGuideline = c119, RightsHolderMultiplicity1Guideline = c120, RightsHolderMultiplicty1Guideline = c121, SafekeepingPlaceGuideline = c122, SecondLevelTax1Rule = c123, SecondLevelTax2Rule = c124, SecuritiesMarketPracticeGroupGuideline = c125, SettlementChainGuideline = c126, SettlementCurrency1Rule = c127, SettlementCurrency2Rule = c128, SettlementCurrency5Rule = c129, SettlementCurrencyRule = c130, SettlementDetailsRule = c131, SettlementParametersGuideline = c132, SocialSecurityNumberGuideline = c133, SpecificPreviousYearsGuideline = c134, StatusCancelledGuideline = c135, SubBalanceAdditionalDetailsRule = c136, SupplementaryDataRule = c137, TaxCreditRate1Rule = c138, TaxCreditRate2Rule = c139, TaxRelatedRateRule = c140, TotalSettlementCurrencyRule = c141, TradeDateGuideline = c142, UltimateCreditorGuideline = c143, UltimateDebtorGuideline = c144, UnderlyingAllocationGuideline = c145, UnderlyingAssetGuideline = c146, VoteInstruction1Guideline = c147, VoteInstructionType1Guideline = c148, WithholdingTaxRate1Rule = c149, WithholdingTaxRate2Rule = c150 };
+        var c1 = include("AccountIdentificationRule") ? (RuleSettings)change(AccountIdentificationRule) : AccountIdentificationRule;
+        var c2 = include("AccountServicerDeadlineMissedGuideline") ? (GuidelineRuleSettings)change(AccountServicerDeadlineMissedGuideline) : AccountServicerDeadlineMissedGuideline;
+        var c3 = include("ActivityindicatorUsageRule") ? (RuleSettings)change(ActivityindicatorUsageRule) : ActivityindicatorUsageRule;
+        var c4 = include("AdditionaInformationRule") ? (MisplacedValueRuleSettings)change(AdditionaInformationRule) : AdditionaInformationRule;
+        var c5 = include("AdditionalDetailsRule") ? (MisplacedValueRuleSettings)change(AdditionalDetailsRule) : AdditionalDetailsRule;
+        var c6 = include("AdditionalInformationRule") ? (MisplacedValueRuleSettings)change(AdditionalInformationRule) : AdditionalInformationRule;
+        var c7 = include("AdditionalInforrmationRule") ? (MisplacedValueRuleSettings)change(AdditionalInforrmationRule) : AdditionalInforrmationRule;
+        var c8 = include("AdditionalPhysicalOrRegistrationDetailsRule") ? (RuleSettings)change(AdditionalPhysicalOrRegistrationDetailsRule) : AdditionalPhysicalOrRegistrationDetailsRule;
+        var c9 = include("AdditionalReasonInformationRule") ? (MisplacedValueRuleSettings)change(AdditionalReasonInformationRule) : AdditionalReasonInformationRule;
+        var c10 = include("AdditionalReasonInforrmationRule") ? (MisplacedValueRuleSettings)change(AdditionalReasonInforrmationRule) : AdditionalReasonInforrmationRule;
+        var c11 = include("AdditonalDetailsGuideline") ? (GuidelineRuleSettings)change(AdditonalDetailsGuideline) : AdditonalDetailsGuideline;
+        var c12 = include("AddressRule") ? (RuleSettings)change(AddressRule) : AddressRule;
+        var c13 = include("AdjustmentFreightChargesAndTaxRule") ? (RuleSettings)change(AdjustmentFreightChargesAndTaxRule) : AdjustmentFreightChargesAndTaxRule;
+        var c14 = include("AffectedAndUnaffectedBalanceRule") ? (RuleSettings)change(AffectedAndUnaffectedBalanceRule) : AffectedAndUnaffectedBalanceRule;
+        var c15 = include("AgentExtensionRule") ? (RuleSettings)change(AgentExtensionRule) : AgentExtensionRule;
+        var c16 = include("AgentRole1Rule") ? (OccurrenceRuleSettings)change(AgentRole1Rule) : AgentRole1Rule;
+        var c17 = include("AggregateBalanceGuideline") ? (GuidelineRuleSettings)change(AggregateBalanceGuideline) : AggregateBalanceGuideline;
+        var c18 = include("AggregateQuantityGuideline") ? (GuidelineRuleSettings)change(AggregateQuantityGuideline) : AggregateQuantityGuideline;
+        var c19 = include("AggregationFullRule") ? (RuleSettings)change(AggregationFullRule) : AggregationFullRule;
+        var c20 = include("AllegementStatusRule") ? (RuleSettings)change(AllegementStatusRule) : AllegementStatusRule;
+        var c21 = include("Applicant5Rule") ? (RuleSettings)change(Applicant5Rule) : Applicant5Rule;
+        var c22 = include("Applicant6Rule") ? (RuleSettings)change(Applicant6Rule) : Applicant6Rule;
+        var c23 = include("AssetLiquidatedCurrencyGuideline") ? (GuidelineRuleSettings)change(AssetLiquidatedCurrencyGuideline) : AssetLiquidatedCurrencyGuideline;
+        var c24 = include("AssetQuantity1Guideline") ? (GuidelineRuleSettings)change(AssetQuantity1Guideline) : AssetQuantity1Guideline;
+        var c25 = include("AssetQuantity2Guideline") ? (GuidelineRuleSettings)change(AssetQuantity2Guideline) : AssetQuantity2Guideline;
+        var c26 = include("AssetQuantity3Guideline") ? (GuidelineRuleSettings)change(AssetQuantity3Guideline) : AssetQuantity3Guideline;
+        var c27 = include("AttendeeEmailRequiredIndicator1Rule") ? (RuleSettings)change(AttendeeEmailRequiredIndicator1Rule) : AttendeeEmailRequiredIndicator1Rule;
+        var c28 = include("AttendeeEmailRequiredIndicator2Rule") ? (RuleSettings)change(AttendeeEmailRequiredIndicator2Rule) : AttendeeEmailRequiredIndicator2Rule;
+        var c29 = include("BalanceQall1Rule") ? (RuleSettings)change(BalanceQall1Rule) : BalanceQall1Rule;
+        var c30 = include("BalanceTypeGuideline1") ? (RuleSettings)change(BalanceTypeGuideline1) : BalanceTypeGuideline1;
+        var c31 = include("BalanceTypeGuideline2") ? (RuleSettings)change(BalanceTypeGuideline2) : BalanceTypeGuideline2;
+        var c32 = include("BasketInstrumentUniquenessRule") ? (RuleSettings)change(BasketInstrumentUniquenessRule) : BasketInstrumentUniquenessRule;
+        var c33 = include("BeneficialOwnerBreakdownRequestUGRule") ? (RuleSettings)change(BeneficialOwnerBreakdownRequestUGRule) : BeneficialOwnerBreakdownRequestUGRule;
+        var c34 = include("BeneficiaryRule") ? (RuleSettings)change(BeneficiaryRule) : BeneficiaryRule;
+        var c35 = include("BlockTradeGuideline") ? (GuidelineRuleSettings)change(BlockTradeGuideline) : BlockTradeGuideline;
+        var c36 = include("BookTransferGuideline") ? (GuidelineRuleSettings)change(BookTransferGuideline) : BookTransferGuideline;
+        var c37 = include("BuySellIndicatorGuideline") ? (GuidelineRuleSettings)change(BuySellIndicatorGuideline) : BuySellIndicatorGuideline;
+        var c38 = include("BuyToCoverRule") ? (RuleSettings)change(BuyToCoverRule) : BuyToCoverRule;
+        var c39 = include("Cancellation1Guideline") ? (GuidelineRuleSettings)change(Cancellation1Guideline) : Cancellation1Guideline;
+        var c40 = include("Cancellation1Rule") ? (RuleSettings)change(Cancellation1Rule) : Cancellation1Rule;
+        var c41 = include("Cancellation2Guideline") ? (GuidelineRuleSettings)change(Cancellation2Guideline) : Cancellation2Guideline;
+        var c42 = include("Cancellation3Guideline") ? (GuidelineRuleSettings)change(Cancellation3Guideline) : Cancellation3Guideline;
+        var c43 = include("CarrierNameBPORule") ? (RuleSettings)change(CarrierNameBPORule) : CarrierNameBPORule;
+        var c44 = include("CashAccountIdentificationGuideline") ? (GuidelineRuleSettings)change(CashAccountIdentificationGuideline) : CashAccountIdentificationGuideline;
+        var c45 = include("CashAccountOwnerRule") ? (RuleSettings)change(CashAccountOwnerRule) : CashAccountOwnerRule;
+        var c46 = include("CashAccountRule") ? (RuleSettings)change(CashAccountRule) : CashAccountRule;
+        var c47 = include("CashAccountServicerRule") ? (RuleSettings)change(CashAccountServicerRule) : CashAccountServicerRule;
+        var c48 = include("CashClearingSystemRule") ? (RuleSettings)change(CashClearingSystemRule) : CashClearingSystemRule;
+        var c49 = include("CashFailAmountUsageRule") ? (RuleSettings)change(CashFailAmountUsageRule) : CashFailAmountUsageRule;
+        var c50 = include("CashFailUsageRule") ? (RuleSettings)change(CashFailUsageRule) : CashFailUsageRule;
+        var c51 = include("CashSettlementSystemUsageRule") ? (RuleSettings)change(CashSettlementSystemUsageRule) : CashSettlementSystemUsageRule;
+        var c52 = include("ChangeAllowedRule") ? (RuleSettings)change(ChangeAllowedRule) : ChangeAllowedRule;
+        var c53 = include("ChangeInstructionIndicatorGuideline") ? (GuidelineRuleSettings)change(ChangeInstructionIndicatorGuideline) : ChangeInstructionIndicatorGuideline;
+        var c54 = include("ChargesAmountGuideline") ? (GuidelineRuleSettings)change(ChargesAmountGuideline) : ChargesAmountGuideline;
+        var c55 = include("ChargesAmountRule") ? (OccurrenceRuleSettings)change(ChargesAmountRule) : ChargesAmountRule;
+        var c56 = include("ChargesInformationGuideline") ? (GuidelineRuleSettings)change(ChargesInformationGuideline) : ChargesInformationGuideline;
+        var c57 = include("ChequeFromGuideline") ? (GuidelineRuleSettings)change(ChequeFromGuideline) : ChequeFromGuideline;
+        var c58 = include("ChequeInstructionDeliverToCreditorAgentGuideline") ? (GuidelineRuleSettings)change(ChequeInstructionDeliverToCreditorAgentGuideline) : ChequeInstructionDeliverToCreditorAgentGuideline;
+        var c59 = include("ChequeInstructionDeliverToCreditorGuideline") ? (GuidelineRuleSettings)change(ChequeInstructionDeliverToCreditorGuideline) : ChequeInstructionDeliverToCreditorGuideline;
+        var c60 = include("ChequeInstructionDeliverToDebtorGuideline") ? (GuidelineRuleSettings)change(ChequeInstructionDeliverToDebtorGuideline) : ChequeInstructionDeliverToDebtorGuideline;
+        var c61 = include("Coexistence35to30TextFieldRule") ? (CoexistenceRuleSettings)change(Coexistence35to30TextFieldRule) : Coexistence35to30TextFieldRule;
+        var c62 = include("CoexistenceAmountRule") ? (CoexistenceRuleSettings)change(CoexistenceAmountRule) : CoexistenceAmountRule;
+        var c63 = include("CoexistenceCharacterSetXRule") ? (CoexistenceRuleSettings)change(CoexistenceCharacterSetXRule) : CoexistenceCharacterSetXRule;
+        var c64 = include("CoexistenceCharacterSetZRule") ? (RuleSettings)change(CoexistenceCharacterSetZRule) : CoexistenceCharacterSetZRule;
+        var c65 = include("CoexistenceIdentificationRule") ? (CoexistenceRuleSettings)change(CoexistenceIdentificationRule) : CoexistenceIdentificationRule;
+        var c66 = include("CoexistenceIssuerSchemeNameRule") ? (RuleSettings)change(CoexistenceIssuerSchemeNameRule) : CoexistenceIssuerSchemeNameRule;
+        var c67 = include("CoexistencePartyProprietaryIdentificationRule") ? (RuleSettings)change(CoexistencePartyProprietaryIdentificationRule) : CoexistencePartyProprietaryIdentificationRule;
+        var c68 = include("CoexistenceQuantityRule") ? (CoexistenceRuleSettings)change(CoexistenceQuantityRule) : CoexistenceQuantityRule;
+        var c69 = include("CompressedFormatRule") ? (RuleSettings)change(CompressedFormatRule) : CompressedFormatRule;
+        var c70 = include("ConcurrentCallRule") ? (RuleSettings)change(ConcurrentCallRule) : ConcurrentCallRule;
+        var c71 = include("ContactPersonGuideline") ? (GuidelineRuleSettings)change(ContactPersonGuideline) : ContactPersonGuideline;
+        var c72 = include("ContractDates1Rule") ? (RuleSettings)change(ContractDates1Rule) : ContractDates1Rule;
+        var c73 = include("ContractDates2Rule") ? (RuleSettings)change(ContractDates2Rule) : ContractDates2Rule;
+        var c74 = include("CorporateActionEventIdentificationRule") ? (RuleSettings)change(CorporateActionEventIdentificationRule) : CorporateActionEventIdentificationRule;
+        var c75 = include("CorporateActionIdentificationRule") ? (RuleSettings)change(CorporateActionIdentificationRule) : CorporateActionIdentificationRule;
+        var c76 = include("CostsAndCharges1Guideline") ? (GuidelineRuleSettings)change(CostsAndCharges1Guideline) : CostsAndCharges1Guideline;
+        var c77 = include("CostsAndCharges2Guideline") ? (GuidelineRuleSettings)change(CostsAndCharges2Guideline) : CostsAndCharges2Guideline;
+        var c78 = include("CounterpartyIdentificationRule") ? (OccurrenceRuleSettings)change(CounterpartyIdentificationRule) : CounterpartyIdentificationRule;
+        var c79 = include("CounterpartyReferenceRule") ? (RuleSettings)change(CounterpartyReferenceRule) : CounterpartyReferenceRule;
+        var c80 = include("CounterpartySettlementInstructionRule") ? (RuleSettings)change(CounterpartySettlementInstructionRule) : CounterpartySettlementInstructionRule;
+        var c81 = include("CreditDebitIndicatorGuideline") ? (GuidelineRuleSettings)change(CreditDebitIndicatorGuideline) : CreditDebitIndicatorGuideline;
+        var c82 = include("CurrencyGuideline") ? (GuidelineRuleSettings)change(CurrencyGuideline) : CurrencyGuideline;
+        var c83 = include("CurrencyToBuyOrSellRule") ? (RuleSettings)change(CurrencyToBuyOrSellRule) : CurrencyToBuyOrSellRule;
+        var c84 = include("CurrencyUserDefinedPeriodsRule") ? (OccurrenceRuleSettings)change(CurrencyUserDefinedPeriodsRule) : CurrencyUserDefinedPeriodsRule;
+        var c85 = include("CurrentInstructionNumberRule") ? (RuleSettings)change(CurrentInstructionNumberRule) : CurrentInstructionNumberRule;
+        var c86 = include("DebitCreditIndicatorGuideline") ? (GuidelineRuleSettings)change(DebitCreditIndicatorGuideline) : DebitCreditIndicatorGuideline;
+        var c87 = include("DeclarationDetailsRule") ? (RuleSettings)change(DeclarationDetailsRule) : DeclarationDetailsRule;
+        var c88 = include("DeclaredRateRule") ? (RuleSettings)change(DeclaredRateRule) : DeclaredRateRule;
+        var c89 = include("DeemedRate1Rule") ? (OccurrenceRuleSettings)change(DeemedRate1Rule) : DeemedRate1Rule;
+        var c90 = include("DeemedRate2Rule") ? (OccurrenceRuleSettings)change(DeemedRate2Rule) : DeemedRate2Rule;
+        var c91 = include("DeliverersIntermediaryDetailsRule") ? (RuleSettings)change(DeliverersIntermediaryDetailsRule) : DeliverersIntermediaryDetailsRule;
+        var c92 = include("DeltaIndicatorRule") ? (RuleSettings)change(DeltaIndicatorRule) : DeltaIndicatorRule;
+        var c93 = include("DenominationRule") ? (MisplacedValueRuleSettings)change(DenominationRule) : DenominationRule;
+        var c94 = include("DepositoryGuideline") ? (GuidelineRuleSettings)change(DepositoryGuideline) : DepositoryGuideline;
+        var c95 = include("DesignationRule") ? (RuleSettings)change(DesignationRule) : DesignationRule;
+        var c96 = include("DigestCalculationRule") ? (RuleSettings)change(DigestCalculationRule) : DigestCalculationRule;
+        var c97 = include("DigestPresenceRule") ? (RuleSettings)change(DigestPresenceRule) : DigestPresenceRule;
+        var c98 = include("EDSMessagingCountryCodeGuideline") ? (GuidelineRuleSettings)change(EDSMessagingCountryCodeGuideline) : EDSMessagingCountryCodeGuideline;
+        var c99 = include("EDSMessagingEligibilityRule") ? (RuleSettings)change(EDSMessagingEligibilityRule) : EDSMessagingEligibilityRule;
+        var c100 = include("EMTFundDetailsGuideline") ? (GuidelineRuleSettings)change(EMTFundDetailsGuideline) : EMTFundDetailsGuideline;
+        var c101 = include("EMTGeneralGuideline") ? (GuidelineRuleSettings)change(EMTGeneralGuideline) : EMTGeneralGuideline;
+        var c102 = include("EMTSecurityIdentificationGuideline") ? (GuidelineRuleSettings)change(EMTSecurityIdentificationGuideline) : EMTSecurityIdentificationGuideline;
+        var c103 = include("EarliestExerciseDateRule") ? (RuleSettings)change(EarliestExerciseDateRule) : EarliestExerciseDateRule;
+        var c104 = include("EffectiveDateRule") ? (RuleSettings)change(EffectiveDateRule) : EffectiveDateRule;
+        var c105 = include("EffectiveDatesGuideline") ? (GuidelineRuleSettings)change(EffectiveDatesGuideline) : EffectiveDatesGuideline;
+        var c106 = include("EffectiveTradeDateRule") ? (RuleSettings)change(EffectiveTradeDateRule) : EffectiveTradeDateRule;
+        var c107 = include("EffectiveTransferAndSettlementDateGuideline") ? (GuidelineRuleSettings)change(EffectiveTransferAndSettlementDateGuideline) : EffectiveTransferAndSettlementDateGuideline;
+        var c108 = include("ElectionType2Rule") ? (RuleSettings)change(ElectionType2Rule) : ElectionType2Rule;
+        var c109 = include("EligibleCollateralValueRule") ? (RuleSettings)change(EligibleCollateralValueRule) : EligibleCollateralValueRule;
+        var c110 = include("EntitlementDate1Guideline") ? (GuidelineRuleSettings)change(EntitlementDate1Guideline) : EntitlementDate1Guideline;
+        var c111 = include("EntitlementFixingDate1Rule") ? (RuleSettings)change(EntitlementFixingDate1Rule) : EntitlementFixingDate1Rule;
+        var c112 = include("EventTypeRule") ? (RuleSettings)change(EventTypeRule) : EventTypeRule;
+        var c113 = include("ExAnteOrExPost1Guideline") ? (GuidelineRuleSettings)change(ExAnteOrExPost1Guideline) : ExAnteOrExPost1Guideline;
+        var c114 = include("ExAnteOrExPost2Guideline") ? (GuidelineRuleSettings)change(ExAnteOrExPost2Guideline) : ExAnteOrExPost2Guideline;
+        var c115 = include("ExAnteReferenceDateGuideline") ? (GuidelineRuleSettings)change(ExAnteReferenceDateGuideline) : ExAnteReferenceDateGuideline;
+        var c116 = include("ExchangeRateBaseGuideline") ? (GuidelineRuleSettings)change(ExchangeRateBaseGuideline) : ExchangeRateBaseGuideline;
+        var c117 = include("ExemptionTypeUsageRule") ? (RuleSettings)change(ExemptionTypeUsageRule) : ExemptionTypeUsageRule;
+        var c118 = include("ExtensionRule") ? (RuleSettings)change(ExtensionRule) : ExtensionRule;
+        var c119 = include("FamilyAndSubFamilyRule") ? (RuleSettings)change(FamilyAndSubFamilyRule) : FamilyAndSubFamilyRule;
+        var c120 = include("FeeTaxElementRule") ? (RuleSettings)change(FeeTaxElementRule) : FeeTaxElementRule;
+        var c121 = include("FinancialInstrumentDetailsGuideline") ? (GuidelineRuleSettings)change(FinancialInstrumentDetailsGuideline) : FinancialInstrumentDetailsGuideline;
+        var c122 = include("FinancialInstrumentIdentificationGuideline") ? (GuidelineRuleSettings)change(FinancialInstrumentIdentificationGuideline) : FinancialInstrumentIdentificationGuideline;
+        var c123 = include("FinancialInstrumentdentificationGuideline") ? (GuidelineRuleSettings)change(FinancialInstrumentdentificationGuideline) : FinancialInstrumentdentificationGuideline;
+        var c124 = include("FixingCurrencyAndFixingDateRule") ? (RuleSettings)change(FixingCurrencyAndFixingDateRule) : FixingCurrencyAndFixingDateRule;
+        var c125 = include("ForwardPointsRule") ? (RuleSettings)change(ForwardPointsRule) : ForwardPointsRule;
+        var c126 = include("FrequencyGranularityGuideline") ? (GuidelineRuleSettings)change(FrequencyGranularityGuideline) : FrequencyGranularityGuideline;
+        var c127 = include("FullSetRules") ? (RuleSettings)change(FullSetRules) : FullSetRules;
+        var c128 = include("FundDetailsGuideline") ? (GuidelineRuleSettings)change(FundDetailsGuideline) : FundDetailsGuideline;
+        var c129 = include("FundOrSubFundAndShareClassGuideline") ? (GuidelineRuleSettings)change(FundOrSubFundAndShareClassGuideline) : FundOrSubFundAndShareClassGuideline;
+        var c130 = include("GenericCashPricePerProductGuideline") ? (GuidelineRuleSettings)change(GenericCashPricePerProductGuideline) : GenericCashPricePerProductGuideline;
+        var c131 = include("GenericCashPriceReceivedPerProductGuideline") ? (GuidelineRuleSettings)change(GenericCashPriceReceivedPerProductGuideline) : GenericCashPriceReceivedPerProductGuideline;
+        var c132 = include("GrossDistributionRate2Rule") ? (OccurrenceRuleSettings)change(GrossDistributionRate2Rule) : GrossDistributionRate2Rule;
+        var c133 = include("GrossDistributionRate3Rule") ? (OccurrenceRuleSettings)change(GrossDistributionRate3Rule) : GrossDistributionRate3Rule;
+        var c134 = include("GrossDividendRate2Rule") ? (OccurrenceRuleSettings)change(GrossDividendRate2Rule) : GrossDividendRate2Rule;
+        var c135 = include("GrossDividendRate3Rule") ? (OccurrenceRuleSettings)change(GrossDividendRate3Rule) : GrossDividendRate3Rule;
+        var c136 = include("GroupCancellationAndNumberOfTransactionsGuideline") ? (GuidelineRuleSettings)change(GroupCancellationAndNumberOfTransactionsGuideline) : GroupCancellationAndNumberOfTransactionsGuideline;
+        var c137 = include("GroupReturnAndNumberOfTransactionsGuideline") ? (GuidelineRuleSettings)change(GroupReturnAndNumberOfTransactionsGuideline) : GroupReturnAndNumberOfTransactionsGuideline;
+        var c138 = include("GroupReversalAndNumberOfTransactionsGuideline") ? (GuidelineRuleSettings)change(GroupReversalAndNumberOfTransactionsGuideline) : GroupReversalAndNumberOfTransactionsGuideline;
+        var c139 = include("HoldingAdditionalDetailsRule") ? (MisplacedValueRuleSettings)change(HoldingAdditionalDetailsRule) : HoldingAdditionalDetailsRule;
+        var c140 = include("HoldingBalanceTypeRule") ? (OccurrenceRuleSettings)change(HoldingBalanceTypeRule) : HoldingBalanceTypeRule;
+        var c141 = include("HoldingTransferCurrencyGuideline") ? (GuidelineRuleSettings)change(HoldingTransferCurrencyGuideline) : HoldingTransferCurrencyGuideline;
+        var c142 = include("Homogeneity1Rule") ? (RuleSettings)change(Homogeneity1Rule) : Homogeneity1Rule;
+        var c143 = include("IDRule") ? (RuleSettings)change(IDRule) : IDRule;
+        var c144 = include("ISARule") ? (RuleSettings)change(ISARule) : ISARule;
+        var c145 = include("ISINGuideline") ? (GuidelineRuleSettings)change(ISINGuideline) : ISINGuideline;
+        var c146 = include("ISINIdentificationRule") ? (RuleSettings)change(ISINIdentificationRule) : ISINIdentificationRule;
+        var c147 = include("ISO8532AndIssuerSchemeNameRule") ? (RuleSettings)change(ISO8532AndIssuerSchemeNameRule) : ISO8532AndIssuerSchemeNameRule;
+        var c148 = include("IdentificationAndProxyGuideline") ? (GuidelineRuleSettings)change(IdentificationAndProxyGuideline) : IdentificationAndProxyGuideline;
+        var c149 = include("IdentificationGuideline") ? (GuidelineRuleSettings)change(IdentificationGuideline) : IdentificationGuideline;
+        var c150 = include("IncomeTypeUsageRule") ? (RuleSettings)change(IncomeTypeUsageRule) : IncomeTypeUsageRule;
+        var c151 = include("IndividualCostAndCharge1Guideline") ? (GuidelineRuleSettings)change(IndividualCostAndCharge1Guideline) : IndividualCostAndCharge1Guideline;
+        var c152 = include("IndividualCostAndCharge2Guideline") ? (GuidelineRuleSettings)change(IndividualCostAndCharge2Guideline) : IndividualCostAndCharge2Guideline;
+        var c153 = include("InterestPaymentRule") ? (RuleSettings)change(InterestPaymentRule) : InterestPaymentRule;
+        var c154 = include("InterestPeriodRule") ? (RuleSettings)change(InterestPeriodRule) : InterestPeriodRule;
+        var c155 = include("InvestigationDataGuideline") ? (GuidelineRuleSettings)change(InvestigationDataGuideline) : InvestigationDataGuideline;
+        var c156 = include("InvestorCapacityRule") ? (AgreementRuleSettings)change(InvestorCapacityRule) : InvestorCapacityRule;
+        var c157 = include("InvestorCountryCodeRule") ? (RuleSettings)change(InvestorCountryCodeRule) : InvestorCountryCodeRule;
+        var c158 = include("InvestorUsageRule") ? (RuleSettings)change(InvestorUsageRule) : InvestorUsageRule;
+        var c159 = include("IssuanceType3Rule") ? (RuleSettings)change(IssuanceType3Rule) : IssuanceType3Rule;
+        var c160 = include("IssuerAgentGuideline") ? (GuidelineRuleSettings)change(IssuerAgentGuideline) : IssuerAgentGuideline;
+        var c161 = include("IssuerOfferorTaxabilityIndicatorUsageRule") ? (RuleSettings)change(IssuerOfferorTaxabilityIndicatorUsageRule) : IssuerOfferorTaxabilityIndicatorUsageRule;
+        var c162 = include("LateDeliveryDateRule") ? (RuleSettings)change(LateDeliveryDateRule) : LateDeliveryDateRule;
+        var c163 = include("LatestShipmentDateRule") ? (RuleSettings)change(LatestShipmentDateRule) : LatestShipmentDateRule;
+        var c164 = include("LimitCriteriaGuideline") ? (GuidelineRuleSettings)change(LimitCriteriaGuideline) : LimitCriteriaGuideline;
+        var c165 = include("LinkageGuideline") ? (GuidelineRuleSettings)change(LinkageGuideline) : LinkageGuideline;
+        var c166 = include("LinkagesUsageRule") ? (RuleSettings)change(LinkagesUsageRule) : LinkagesUsageRule;
+        var c167 = include("LinkedMessageReferenceRule") ? (RuleSettings)change(LinkedMessageReferenceRule) : LinkedMessageReferenceRule;
+        var c168 = include("LinkedQuantityRule") ? (AgreementRuleSettings)change(LinkedQuantityRule) : LinkedQuantityRule;
+        var c169 = include("LiquidityHorizonRule") ? (RuleSettings)change(LiquidityHorizonRule) : LiquidityHorizonRule;
+        var c170 = include("MainTradingAccountCollateralisationGuideline") ? (GuidelineRuleSettings)change(MainTradingAccountCollateralisationGuideline) : MainTradingAccountCollateralisationGuideline;
+        var c171 = include("Mandatory1Rule") ? (RuleSettings)change(Mandatory1Rule) : Mandatory1Rule;
+        var c172 = include("Mandatory2Rule") ? (RuleSettings)change(Mandatory2Rule) : Mandatory2Rule;
+        var c173 = include("ManifestRule") ? (RuleSettings)change(ManifestRule) : ManifestRule;
+        var c174 = include("MarketTypeAndIdentificationRule") ? (RuleSettings)change(MarketTypeAndIdentificationRule) : MarketTypeAndIdentificationRule;
+        var c175 = include("MasterAndTransferReferencesGuideline1") ? (RuleSettings)change(MasterAndTransferReferencesGuideline1) : MasterAndTransferReferencesGuideline1;
+        var c176 = include("MaturityDateRule") ? (RuleSettings)change(MaturityDateRule) : MaturityDateRule;
+        var c177 = include("MeetingIdentificationAndPreviousReference1Guideline") ? (GuidelineRuleSettings)change(MeetingIdentificationAndPreviousReference1Guideline) : MeetingIdentificationAndPreviousReference1Guideline;
+        var c178 = include("MeetingIdentificationAndPreviousReference2Guideline") ? (GuidelineRuleSettings)change(MeetingIdentificationAndPreviousReference2Guideline) : MeetingIdentificationAndPreviousReference2Guideline;
+        var c179 = include("MessageNameAndReferenceGuideline") ? (GuidelineRuleSettings)change(MessageNameAndReferenceGuideline) : MessageNameAndReferenceGuideline;
+        var c180 = include("MessagePaginationRule") ? (RuleSettings)change(MessagePaginationRule) : MessagePaginationRule;
+        var c181 = include("MinimumExercisableQuantityGuideline") ? (GuidelineRuleSettings)change(MinimumExercisableQuantityGuideline) : MinimumExercisableQuantityGuideline;
+        var c182 = include("MinimumExercisableQuantityRule") ? (RuleSettings)change(MinimumExercisableQuantityRule) : MinimumExercisableQuantityRule;
+        var c183 = include("ModificationRequestPresenceRule") ? (RuleSettings)change(ModificationRequestPresenceRule) : ModificationRequestPresenceRule;
+        var c184 = include("MultipleAccountAndStatementDetailsRule") ? (RuleSettings)change(MultipleAccountAndStatementDetailsRule) : MultipleAccountAndStatementDetailsRule;
+        var c185 = include("MultipleSwitchExecutionRule") ? (RuleSettings)change(MultipleSwitchExecutionRule) : MultipleSwitchExecutionRule;
+        var c186 = include("MultipleSwitchOrderRule") ? (RuleSettings)change(MultipleSwitchOrderRule) : MultipleSwitchOrderRule;
+        var c187 = include("Multiplicity1Rule") ? (RuleSettings)change(Multiplicity1Rule) : Multiplicity1Rule;
+        var c188 = include("MultiplierRule") ? (RuleSettings)change(MultiplierRule) : MultiplierRule;
+        var c189 = include("NameChangeRule") ? (RuleSettings)change(NameChangeRule) : NameChangeRule;
+        var c190 = include("NameSpaceRule") ? (RuleSettings)change(NameSpaceRule) : NameSpaceRule;
+        var c191 = include("NetDistributionRate1Rule") ? (OccurrenceRuleSettings)change(NetDistributionRate1Rule) : NetDistributionRate1Rule;
+        var c192 = include("NetDistributionRate2Rule") ? (OccurrenceRuleSettings)change(NetDistributionRate2Rule) : NetDistributionRate2Rule;
+        var c193 = include("NetDividendRate1Rule") ? (OccurrenceRuleSettings)change(NetDividendRate1Rule) : NetDividendRate1Rule;
+        var c194 = include("NetDividendRate2Rule") ? (OccurrenceRuleSettings)change(NetDividendRate2Rule) : NetDividendRate2Rule;
+        var c195 = include("NetDividendRateRule") ? (RuleSettings)change(NetDividendRateRule) : NetDividendRateRule;
+        var c196 = include("NettDividendRate1Rule") ? (OccurrenceRuleSettings)change(NettDividendRate1Rule) : NettDividendRate1Rule;
+        var c197 = include("NettDividendRate2Rule") ? (RuleSettings)change(NettDividendRate2Rule) : NettDividendRate2Rule;
+        var c198 = include("NetworkFeeCashSettlementQuantityRule") ? (RuleSettings)change(NetworkFeeCashSettlementQuantityRule) : NetworkFeeCashSettlementQuantityRule;
+        var c199 = include("NewSettlementDateRule") ? (RuleSettings)change(NewSettlementDateRule) : NewSettlementDateRule;
+        var c200 = include("NoAccountOwnerTransactionIdentificationRule") ? (RuleSettings)change(NoAccountOwnerTransactionIdentificationRule) : NoAccountOwnerTransactionIdentificationRule;
+        var c201 = include("NomineeAccountServicerRule") ? (RuleSettings)change(NomineeAccountServicerRule) : NomineeAccountServicerRule;
+        var c202 = include("NonStandardSLAReferenceRule") ? (RuleSettings)change(NonStandardSLAReferenceRule) : NonStandardSLAReferenceRule;
+        var c203 = include("NonStandardsSLAReferenceRule") ? (RuleSettings)change(NonStandardsSLAReferenceRule) : NonStandardsSLAReferenceRule;
+        var c204 = include("NotificationTypeGuideline") ? (GuidelineRuleSettings)change(NotificationTypeGuideline) : NotificationTypeGuideline;
+        var c205 = include("NumberOfTransactionPerStatusGuideline") ? (GuidelineRuleSettings)change(NumberOfTransactionPerStatusGuideline) : NumberOfTransactionPerStatusGuideline;
+        var c206 = include("NumberOfTransactionsPerCancellationStatusGuideline") ? (GuidelineRuleSettings)change(NumberOfTransactionsPerCancellationStatusGuideline) : NumberOfTransactionsPerCancellationStatusGuideline;
+        var c207 = include("ObjectionActionRule") ? (RuleSettings)change(ObjectionActionRule) : ObjectionActionRule;
+        var c208 = include("OfficialCorporateActionEventReference") ? (RuleSettings)change(OfficialCorporateActionEventReference) : OfficialCorporateActionEventReference;
+        var c209 = include("OfficialCorporateActionEventReferenceGuideline") ? (GuidelineRuleSettings)change(OfficialCorporateActionEventReferenceGuideline) : OfficialCorporateActionEventReferenceGuideline;
+        var c210 = include("OneElementPresenceRule") ? (RuleSettings)change(OneElementPresenceRule) : OneElementPresenceRule;
+        var c211 = include("OneElementPresentRule") ? (RuleSettings)change(OneElementPresentRule) : OneElementPresentRule;
+        var c212 = include("OpeningClosingUsageRule") ? (RuleSettings)change(OpeningClosingUsageRule) : OpeningClosingUsageRule;
+        var c213 = include("OptionIndicatiorRule") ? (RuleSettings)change(OptionIndicatiorRule) : OptionIndicatiorRule;
+        var c214 = include("OptionIndicatorRule") ? (RuleSettings)change(OptionIndicatorRule) : OptionIndicatorRule;
+        var c215 = include("OptionNumber1Rule") ? (RuleSettings)change(OptionNumber1Rule) : OptionNumber1Rule;
+        var c216 = include("OptionNumber2Rule") ? (RuleSettings)change(OptionNumber2Rule) : OptionNumber2Rule;
+        var c217 = include("OptionNumberGuideline") ? (GuidelineRuleSettings)change(OptionNumberGuideline) : OptionNumberGuideline;
+        var c218 = include("OptionNumberRule") ? (RuleSettings)change(OptionNumberRule) : OptionNumberRule;
+        var c219 = include("OptionRule1") ? (RuleSettings)change(OptionRule1) : OptionRule1;
+        var c220 = include("OptionRule2") ? (RuleSettings)change(OptionRule2) : OptionRule2;
+        var c221 = include("OptionType1Rule") ? (RuleSettings)change(OptionType1Rule) : OptionType1Rule;
+        var c222 = include("OptionTypeRule") ? (RuleSettings)change(OptionTypeRule) : OptionTypeRule;
+        var c223 = include("OptionTypeUnknownProceedsUsageRule") ? (RuleSettings)change(OptionTypeUnknownProceedsUsageRule) : OptionTypeUnknownProceedsUsageRule;
+        var c224 = include("OrderOriginatorEligibility2Rule") ? (RuleSettings)change(OrderOriginatorEligibility2Rule) : OrderOriginatorEligibility2Rule;
+        var c225 = include("OrderOriginatorEligibility3Rule") ? (RuleSettings)change(OrderOriginatorEligibility3Rule) : OrderOriginatorEligibility3Rule;
+        var c226 = include("OrderOriginatorEligibilityRule") ? (RuleSettings)change(OrderOriginatorEligibilityRule) : OrderOriginatorEligibilityRule;
+        var c227 = include("OrderReferenceRule") ? (RuleSettings)change(OrderReferenceRule) : OrderReferenceRule;
+        var c228 = include("OrganisationIdentificationRule") ? (RuleSettings)change(OrganisationIdentificationRule) : OrganisationIdentificationRule;
+        var c229 = include("OtherAgentRule") ? (RuleSettings)change(OtherAgentRule) : OtherAgentRule;
+        var c230 = include("OtherDocumentIdentificationRule") ? (RuleSettings)change(OtherDocumentIdentificationRule) : OtherDocumentIdentificationRule;
+        var c231 = include("OtherDocumentation1Guideline") ? (GuidelineRuleSettings)change(OtherDocumentation1Guideline) : OtherDocumentation1Guideline;
+        var c232 = include("OtherProcessingRule") ? (AgreementRuleSettings)change(OtherProcessingRule) : OtherProcessingRule;
+        var c233 = include("OtherReferenceGuideline") ? (GuidelineRuleSettings)change(OtherReferenceGuideline) : OtherReferenceGuideline;
+        var c234 = include("OtherReferenceRule") ? (RuleSettings)change(OtherReferenceRule) : OtherReferenceRule;
+        var c235 = include("OtherRule") ? (RuleSettings)change(OtherRule) : OtherRule;
+        var c236 = include("OverAndAboveQuantityGuideline") ? (GuidelineRuleSettings)change(OverAndAboveQuantityGuideline) : OverAndAboveQuantityGuideline;
+        var c237 = include("OvernightFrequencyRateFixingForFloatingOnly") ? (RuleSettings)change(OvernightFrequencyRateFixingForFloatingOnly) : OvernightFrequencyRateFixingForFloatingOnly;
+        var c238 = include("OvernightFrequencyRateFixingGuideline") ? (GuidelineRuleSettings)change(OvernightFrequencyRateFixingGuideline) : OvernightFrequencyRateFixingGuideline;
+        var c239 = include("PartialFillsRule") ? (RuleSettings)change(PartialFillsRule) : PartialFillsRule;
+        var c240 = include("PartialSettlementGuideline") ? (GuidelineRuleSettings)change(PartialSettlementGuideline) : PartialSettlementGuideline;
+        var c241 = include("PartyPresenceRule") ? (RuleSettings)change(PartyPresenceRule) : PartyPresenceRule;
+        var c242 = include("PartyRule") ? (RuleSettings)change(PartyRule) : PartyRule;
+        var c243 = include("PendingToFailingRule") ? (RuleSettings)change(PendingToFailingRule) : PendingToFailingRule;
+        var c244 = include("PensionOrderTypeGuideline") ? (GuidelineRuleSettings)change(PensionOrderTypeGuideline) : PensionOrderTypeGuideline;
+        var c245 = include("PhysicalInstructionDetailsUsageRule") ? (RuleSettings)change(PhysicalInstructionDetailsUsageRule) : PhysicalInstructionDetailsUsageRule;
+        var c246 = include("PlaceOfIssue1Rule") ? (RuleSettings)change(PlaceOfIssue1Rule) : PlaceOfIssue1Rule;
+        var c247 = include("PlaceOfListingRule") ? (RuleSettings)change(PlaceOfListingRule) : PlaceOfListingRule;
+        var c248 = include("PlaceOfPresentation1Rule") ? (RuleSettings)change(PlaceOfPresentation1Rule) : PlaceOfPresentation1Rule;
+        var c249 = include("PlaceOfTradeRule") ? (RuleSettings)change(PlaceOfTradeRule) : PlaceOfTradeRule;
+        var c250 = include("PorfolioRule") ? (RuleSettings)change(PorfolioRule) : PorfolioRule;
+        var c251 = include("PortfolioRule") ? (RuleSettings)change(PortfolioRule) : PortfolioRule;
+        var c252 = include("PostingAmountRule") ? (RuleSettings)change(PostingAmountRule) : PostingAmountRule;
+        var c253 = include("PreviousInstructingAgent1Guideline") ? (GuidelineRuleSettings)change(PreviousInstructingAgent1Guideline) : PreviousInstructingAgent1Guideline;
+        var c254 = include("PreviousNextFactorRule") ? (RuleSettings)change(PreviousNextFactorRule) : PreviousNextFactorRule;
+        var c255 = include("PreviousReferenceGuideline") ? (GuidelineRuleSettings)change(PreviousReferenceGuideline) : PreviousReferenceGuideline;
+        var c256 = include("PreviousReferenceRule") ? (RuleSettings)change(PreviousReferenceRule) : PreviousReferenceRule;
+        var c257 = include("PriceCorrectionRepeatRule") ? (RuleSettings)change(PriceCorrectionRepeatRule) : PriceCorrectionRepeatRule;
+        var c258 = include("PriceDetailsRule") ? (RuleSettings)change(PriceDetailsRule) : PriceDetailsRule;
+        var c259 = include("PriceGuideline") ? (GuidelineRuleSettings)change(PriceGuideline) : PriceGuideline;
+        var c260 = include("ProcessingStatusRule") ? (RuleSettings)change(ProcessingStatusRule) : ProcessingStatusRule;
+        var c261 = include("ProductOriginBPORule") ? (RuleSettings)change(ProductOriginBPORule) : ProductOriginBPORule;
+        var c262 = include("QualifiedForeignIntermediaryRule") ? (RuleSettings)change(QualifiedForeignIntermediaryRule) : QualifiedForeignIntermediaryRule;
+        var c263 = include("QuantityGuideline") ? (GuidelineRuleSettings)change(QuantityGuideline) : QuantityGuideline;
+        var c264 = include("QuantityRule") ? (AgreementRuleSettings)change(QuantityRule) : QuantityRule;
+        var c265 = include("QueryTypeAndStatusReasonRule") ? (RuleSettings)change(QueryTypeAndStatusReasonRule) : QueryTypeAndStatusReasonRule;
+        var c266 = include("RateAndCorporateActionEventRule") ? (RuleSettings)change(RateAndCorporateActionEventRule) : RateAndCorporateActionEventRule;
+        var c267 = include("ReceiversIntermediaryDetailsRule") ? (RuleSettings)change(ReceiversIntermediaryDetailsRule) : ReceiversIntermediaryDetailsRule;
+        var c268 = include("ReferenceGuideline") ? (GuidelineRuleSettings)change(ReferenceGuideline) : ReferenceGuideline;
+        var c269 = include("ReferenceRule") ? (RuleSettings)change(ReferenceRule) : ReferenceRule;
+        var c270 = include("RegistrationAddressIndicator1Rule") ? (RuleSettings)change(RegistrationAddressIndicator1Rule) : RegistrationAddressIndicator1Rule;
+        var c271 = include("RegistrationAddressIndicator2Rule") ? (RuleSettings)change(RegistrationAddressIndicator2Rule) : RegistrationAddressIndicator2Rule;
+        var c272 = include("RegistrationDetailsRule") ? (RuleSettings)change(RegistrationDetailsRule) : RegistrationDetailsRule;
+        var c273 = include("RegulatoryDataTypeGuideline") ? (GuidelineRuleSettings)change(RegulatoryDataTypeGuideline) : RegulatoryDataTypeGuideline;
+        var c274 = include("RelatedReferenceGuideline") ? (GuidelineRuleSettings)change(RelatedReferenceGuideline) : RelatedReferenceGuideline;
+        var c275 = include("RelatedReferenceRule") ? (RuleSettings)change(RelatedReferenceRule) : RelatedReferenceRule;
+        var c276 = include("RemittanceAmountAndTypeGuideline") ? (GuidelineRuleSettings)change(RemittanceAmountAndTypeGuideline) : RemittanceAmountAndTypeGuideline;
+        var c277 = include("ReportIdentificationRule") ? (RuleSettings)change(ReportIdentificationRule) : ReportIdentificationRule;
+        var c278 = include("ReportNumberRule") ? (RuleSettings)change(ReportNumberRule) : ReportNumberRule;
+        var c279 = include("Request1Rule") ? (RuleSettings)change(Request1Rule) : Request1Rule;
+        var c280 = include("Resolution1Guideline") ? (GuidelineRuleSettings)change(Resolution1Guideline) : Resolution1Guideline;
+        var c281 = include("ResponderInvestigationIdentificationGuideline") ? (GuidelineRuleSettings)change(ResponderInvestigationIdentificationGuideline) : ResponderInvestigationIdentificationGuideline;
+        var c282 = include("RevocabilityPeriodRule") ? (RuleSettings)change(RevocabilityPeriodRule) : RevocabilityPeriodRule;
+        var c283 = include("RightsHolderMultiplicity1Guideline") ? (GuidelineRuleSettings)change(RightsHolderMultiplicity1Guideline) : RightsHolderMultiplicity1Guideline;
+        var c284 = include("RightsHolderMultiplicty1Guideline") ? (GuidelineRuleSettings)change(RightsHolderMultiplicty1Guideline) : RightsHolderMultiplicty1Guideline;
+        var c285 = include("SafekeepingPlaceGuideline") ? (GuidelineRuleSettings)change(SafekeepingPlaceGuideline) : SafekeepingPlaceGuideline;
+        var c286 = include("SafekeepingPlaceRule") ? (RuleSettings)change(SafekeepingPlaceRule) : SafekeepingPlaceRule;
+        var c287 = include("ScripOrDividendReinvestment1Rule") ? (RuleSettings)change(ScripOrDividendReinvestment1Rule) : ScripOrDividendReinvestment1Rule;
+        var c288 = include("ScripOrDividendReinvestment2Rule") ? (RuleSettings)change(ScripOrDividendReinvestment2Rule) : ScripOrDividendReinvestment2Rule;
+        var c289 = include("ScripOrDividendReinvestment3Rule") ? (RuleSettings)change(ScripOrDividendReinvestment3Rule) : ScripOrDividendReinvestment3Rule;
+        var c290 = include("SecondLevelTax1Rule") ? (OccurrenceRuleSettings)change(SecondLevelTax1Rule) : SecondLevelTax1Rule;
+        var c291 = include("SecondLevelTax2Rule") ? (OccurrenceRuleSettings)change(SecondLevelTax2Rule) : SecondLevelTax2Rule;
+        var c292 = include("SecuritiesFinancingSettlementRule") ? (RuleSettings)change(SecuritiesFinancingSettlementRule) : SecuritiesFinancingSettlementRule;
+        var c293 = include("SecuritiesFinancingSettlementUsageRule") ? (RuleSettings)change(SecuritiesFinancingSettlementUsageRule) : SecuritiesFinancingSettlementUsageRule;
+        var c294 = include("SecuritiesMarketPracticeGroupGuideline") ? (GuidelineRuleSettings)change(SecuritiesMarketPracticeGroupGuideline) : SecuritiesMarketPracticeGroupGuideline;
+        var c295 = include("SelfDefiningRule") ? (RuleSettings)change(SelfDefiningRule) : SelfDefiningRule;
+        var c296 = include("SettlementChainGuideline") ? (GuidelineRuleSettings)change(SettlementChainGuideline) : SettlementChainGuideline;
+        var c297 = include("SettlementConditionModificationApplicabilityRule") ? (RuleSettings)change(SettlementConditionModificationApplicabilityRule) : SettlementConditionModificationApplicabilityRule;
+        var c298 = include("SettlementCurrency1Rule") ? (OccurrenceRuleSettings)change(SettlementCurrency1Rule) : SettlementCurrency1Rule;
+        var c299 = include("SettlementCurrency2Rule") ? (OccurrenceRuleSettings)change(SettlementCurrency2Rule) : SettlementCurrency2Rule;
+        var c300 = include("SettlementCurrency3Rule") ? (RuleSettings)change(SettlementCurrency3Rule) : SettlementCurrency3Rule;
+        var c301 = include("SettlementCurrency4Rule") ? (RuleSettings)change(SettlementCurrency4Rule) : SettlementCurrency4Rule;
+        var c302 = include("SettlementCurrency5Rule") ? (OccurrenceRuleSettings)change(SettlementCurrency5Rule) : SettlementCurrency5Rule;
+        var c303 = include("SettlementCurrencyRule") ? (OccurrenceRuleSettings)change(SettlementCurrencyRule) : SettlementCurrencyRule;
+        var c304 = include("SettlementDetailsElementsUsageRule") ? (AgreementRuleSettings)change(SettlementDetailsElementsUsageRule) : SettlementDetailsElementsUsageRule;
+        var c305 = include("SettlementDetailsRule") ? (AgreementRuleSettings)change(SettlementDetailsRule) : SettlementDetailsRule;
+        var c306 = include("SettlementParametersGuideline") ? (GuidelineRuleSettings)change(SettlementParametersGuideline) : SettlementParametersGuideline;
+        var c307 = include("SettlementPlaceRule") ? (RuleSettings)change(SettlementPlaceRule) : SettlementPlaceRule;
+        var c308 = include("SettlementSessionIdentifierRule") ? (RuleSettings)change(SettlementSessionIdentifierRule) : SettlementSessionIdentifierRule;
+        var c309 = include("SettlementStatusAndMatchedRule") ? (RuleSettings)change(SettlementStatusAndMatchedRule) : SettlementStatusAndMatchedRule;
+        var c310 = include("ShortLongDefaultRule") ? (RuleSettings)change(ShortLongDefaultRule) : ShortLongDefaultRule;
+        var c311 = include("SingleAndMultipleTransferConfirmationReferencesGuideline1") ? (RuleSettings)change(SingleAndMultipleTransferConfirmationReferencesGuideline1) : SingleAndMultipleTransferConfirmationReferencesGuideline1;
+        var c312 = include("SmartContractAutomatedPricingRule") ? (RuleSettings)change(SmartContractAutomatedPricingRule) : SmartContractAutomatedPricingRule;
+        var c313 = include("SocialSecurityNumberGuideline") ? (GuidelineRuleSettings)change(SocialSecurityNumberGuideline) : SocialSecurityNumberGuideline;
+        var c314 = include("SpecificPreviousYearsGuideline") ? (GuidelineRuleSettings)change(SpecificPreviousYearsGuideline) : SpecificPreviousYearsGuideline;
+        var c315 = include("StandardFeeAmountCalculation") ? (RuleSettings)change(StandardFeeAmountCalculation) : StandardFeeAmountCalculation;
+        var c316 = include("StandardFeeRateCalculation") ? (RuleSettings)change(StandardFeeRateCalculation) : StandardFeeRateCalculation;
+        var c317 = include("StatementBasisRule") ? (RuleSettings)change(StatementBasisRule) : StatementBasisRule;
+        var c318 = include("StatementTypeRule") ? (RuleSettings)change(StatementTypeRule) : StatementTypeRule;
+        var c319 = include("StatusCancelledGuideline") ? (GuidelineRuleSettings)change(StatusCancelledGuideline) : StatusCancelledGuideline;
+        var c320 = include("SubBalanceAdditionalDetailsRule") ? (MisplacedValueRuleSettings)change(SubBalanceAdditionalDetailsRule) : SubBalanceAdditionalDetailsRule;
+        var c321 = include("SubSafekeepingReportingRule") ? (AgreementRuleSettings)change(SubSafekeepingReportingRule) : SubSafekeepingReportingRule;
+        var c322 = include("SupplementaryDataAndDocumentRule") ? (RuleSettings)change(SupplementaryDataAndDocumentRule) : SupplementaryDataAndDocumentRule;
+        var c323 = include("SupplementaryDataRule") ? (SupplementaryDataRuleSettings)change(SupplementaryDataRule) : SupplementaryDataRule;
+        var c324 = include("SwitchRule") ? (RuleSettings)change(SwitchRule) : SwitchRule;
+        var c325 = include("TaxCreditRate1Rule") ? (OccurrenceRuleSettings)change(TaxCreditRate1Rule) : TaxCreditRate1Rule;
+        var c326 = include("TaxCreditRate2Rule") ? (OccurrenceRuleSettings)change(TaxCreditRate2Rule) : TaxCreditRate2Rule;
+        var c327 = include("TaxCreditRateRule") ? (RuleSettings)change(TaxCreditRateRule) : TaxCreditRateRule;
+        var c328 = include("TaxRelatedRateRule") ? (OccurrenceRuleSettings)change(TaxRelatedRateRule) : TaxRelatedRateRule;
+        var c329 = include("TotalAmountAndAmount2Rule") ? (RuleSettings)change(TotalAmountAndAmount2Rule) : TotalAmountAndAmount2Rule;
+        var c330 = include("TotalAmountYearToDateRule") ? (RuleSettings)change(TotalAmountYearToDateRule) : TotalAmountYearToDateRule;
+        var c331 = include("TotalEligibleBalanceRule") ? (RuleSettings)change(TotalEligibleBalanceRule) : TotalEligibleBalanceRule;
+        var c332 = include("TotalEligibleCollateralValueRule") ? (RuleSettings)change(TotalEligibleCollateralValueRule) : TotalEligibleCollateralValueRule;
+        var c333 = include("TotalNumberTradesRule") ? (RuleSettings)change(TotalNumberTradesRule) : TotalNumberTradesRule;
+        var c334 = include("TotalSettlementCurrencyRule") ? (OccurrenceRuleSettings)change(TotalSettlementCurrencyRule) : TotalSettlementCurrencyRule;
+        var c335 = include("TotalUnitsNumberRule") ? (RuleSettings)change(TotalUnitsNumberRule) : TotalUnitsNumberRule;
+        var c336 = include("TradeDateGuideline") ? (GuidelineRuleSettings)change(TradeDateGuideline) : TradeDateGuideline;
+        var c337 = include("TradeDateRule") ? (RuleSettings)change(TradeDateRule) : TradeDateRule;
+        var c338 = include("TradeDateTimeUTCRule") ? (RuleSettings)change(TradeDateTimeUTCRule) : TradeDateTimeUTCRule;
+        var c339 = include("TransactionAndPurchaseOrderRule") ? (RuleSettings)change(TransactionAndPurchaseOrderRule) : TransactionAndPurchaseOrderRule;
+        var c340 = include("TransactionOnSubAccountRule") ? (RuleSettings)change(TransactionOnSubAccountRule) : TransactionOnSubAccountRule;
+        var c341 = include("TransferScopeTrancheIdentification1Rule") ? (RuleSettings)change(TransferScopeTrancheIdentification1Rule) : TransferScopeTrancheIdentification1Rule;
+        var c342 = include("TransferStatusEventType1Rule") ? (RuleSettings)change(TransferStatusEventType1Rule) : TransferStatusEventType1Rule;
+        var c343 = include("TransferStatusEventType2Rule") ? (RuleSettings)change(TransferStatusEventType2Rule) : TransferStatusEventType2Rule;
+        var c344 = include("TripartyAgentIdentificationRule") ? (RuleSettings)change(TripartyAgentIdentificationRule) : TripartyAgentIdentificationRule;
+        var c345 = include("TwoLegTransactionOpeningClosing1Rule") ? (RuleSettings)change(TwoLegTransactionOpeningClosing1Rule) : TwoLegTransactionOpeningClosing1Rule;
+        var c346 = include("TwoLegTransactionOpeningClosing2Rule") ? (RuleSettings)change(TwoLegTransactionOpeningClosing2Rule) : TwoLegTransactionOpeningClosing2Rule;
+        var c347 = include("TwoLegTransactionOpeningClosingRule") ? (RuleSettings)change(TwoLegTransactionOpeningClosingRule) : TwoLegTransactionOpeningClosingRule;
+        var c348 = include("URLRetrievalPolicyRule") ? (RuleSettings)change(URLRetrievalPolicyRule) : URLRetrievalPolicyRule;
+        var c349 = include("UltimateCreditorGuideline") ? (GuidelineRuleSettings)change(UltimateCreditorGuideline) : UltimateCreditorGuideline;
+        var c350 = include("UltimateDebtorGuideline") ? (GuidelineRuleSettings)change(UltimateDebtorGuideline) : UltimateDebtorGuideline;
+        var c351 = include("UnderlyingAllocationGuideline") ? (GuidelineRuleSettings)change(UnderlyingAllocationGuideline) : UnderlyingAllocationGuideline;
+        var c352 = include("UnderlyingAssetGuideline") ? (GuidelineRuleSettings)change(UnderlyingAssetGuideline) : UnderlyingAssetGuideline;
+        var c353 = include("UnderlyingCustomerCreditTransferRule") ? (RuleSettings)change(UnderlyingCustomerCreditTransferRule) : UnderlyingCustomerCreditTransferRule;
+        var c354 = include("UnderlyingFinancialInstitutionCreditTransferRule") ? (RuleSettings)change(UnderlyingFinancialInstitutionCreditTransferRule) : UnderlyingFinancialInstitutionCreditTransferRule;
+        var c355 = include("ValidCFIRule") ? (RuleSettings)change(ValidCFIRule) : ValidCFIRule;
+        var c356 = include("ValidDebtMaturityDateRule") ? (RuleSettings)change(ValidDebtMaturityDateRule) : ValidDebtMaturityDateRule;
+        var c357 = include("ValidDerivativeExpiryDateRule") ? (RuleSettings)change(ValidDerivativeExpiryDateRule) : ValidDerivativeExpiryDateRule;
+        var c358 = include("ValidISINRule") ? (RuleSettings)change(ValidISINRule) : ValidISINRule;
+        var c359 = include("ValidMICRule") ? (RuleSettings)change(ValidMICRule) : ValidMICRule;
+        var c360 = include("ValidShortNameRule") ? (RuleSettings)change(ValidShortNameRule) : ValidShortNameRule;
+        var c361 = include("ValidTerminationDateRule") ? (RuleSettings)change(ValidTerminationDateRule) : ValidTerminationDateRule;
+        var c362 = include("ValueRule") ? (RuleSettings)change(ValueRule) : ValueRule;
+        var c363 = include("VariationMarginTextualRule") ? (RuleSettings)change(VariationMarginTextualRule) : VariationMarginTextualRule;
+        var c364 = include("VesselNameBPORule") ? (RuleSettings)change(VesselNameBPORule) : VesselNameBPORule;
+        var c365 = include("VoteInstruction1Guideline") ? (GuidelineRuleSettings)change(VoteInstruction1Guideline) : VoteInstruction1Guideline;
+        var c366 = include("VoteInstructionType1Guideline") ? (GuidelineRuleSettings)change(VoteInstructionType1Guideline) : VoteInstructionType1Guideline;
+        var c367 = include("VotingRightsTresholdForApproval1Rule") ? (RuleSettings)change(VotingRightsTresholdForApproval1Rule) : VotingRightsTresholdForApproval1Rule;
+        var c368 = include("WithholdingTaxRate1Rule") ? (OccurrenceRuleSettings)change(WithholdingTaxRate1Rule) : WithholdingTaxRate1Rule;
+        var c369 = include("WithholdingTaxRate2Rule") ? (OccurrenceRuleSettings)change(WithholdingTaxRate2Rule) : WithholdingTaxRate2Rule;
+        var c370 = include("XMLNamespaceRule") ? (RuleSettings)change(XMLNamespaceRule) : XMLNamespaceRule;
+        return this with { AccountIdentificationGuideline = c0, AccountIdentificationRule = c1, AccountServicerDeadlineMissedGuideline = c2, ActivityindicatorUsageRule = c3, AdditionaInformationRule = c4, AdditionalDetailsRule = c5, AdditionalInformationRule = c6, AdditionalInforrmationRule = c7, AdditionalPhysicalOrRegistrationDetailsRule = c8, AdditionalReasonInformationRule = c9, AdditionalReasonInforrmationRule = c10, AdditonalDetailsGuideline = c11, AddressRule = c12, AdjustmentFreightChargesAndTaxRule = c13, AffectedAndUnaffectedBalanceRule = c14, AgentExtensionRule = c15, AgentRole1Rule = c16, AggregateBalanceGuideline = c17, AggregateQuantityGuideline = c18, AggregationFullRule = c19, AllegementStatusRule = c20, Applicant5Rule = c21, Applicant6Rule = c22, AssetLiquidatedCurrencyGuideline = c23, AssetQuantity1Guideline = c24, AssetQuantity2Guideline = c25, AssetQuantity3Guideline = c26, AttendeeEmailRequiredIndicator1Rule = c27, AttendeeEmailRequiredIndicator2Rule = c28, BalanceQall1Rule = c29, BalanceTypeGuideline1 = c30, BalanceTypeGuideline2 = c31, BasketInstrumentUniquenessRule = c32, BeneficialOwnerBreakdownRequestUGRule = c33, BeneficiaryRule = c34, BlockTradeGuideline = c35, BookTransferGuideline = c36, BuySellIndicatorGuideline = c37, BuyToCoverRule = c38, Cancellation1Guideline = c39, Cancellation1Rule = c40, Cancellation2Guideline = c41, Cancellation3Guideline = c42, CarrierNameBPORule = c43, CashAccountIdentificationGuideline = c44, CashAccountOwnerRule = c45, CashAccountRule = c46, CashAccountServicerRule = c47, CashClearingSystemRule = c48, CashFailAmountUsageRule = c49, CashFailUsageRule = c50, CashSettlementSystemUsageRule = c51, ChangeAllowedRule = c52, ChangeInstructionIndicatorGuideline = c53, ChargesAmountGuideline = c54, ChargesAmountRule = c55, ChargesInformationGuideline = c56, ChequeFromGuideline = c57, ChequeInstructionDeliverToCreditorAgentGuideline = c58, ChequeInstructionDeliverToCreditorGuideline = c59, ChequeInstructionDeliverToDebtorGuideline = c60, Coexistence35to30TextFieldRule = c61, CoexistenceAmountRule = c62, CoexistenceCharacterSetXRule = c63, CoexistenceCharacterSetZRule = c64, CoexistenceIdentificationRule = c65, CoexistenceIssuerSchemeNameRule = c66, CoexistencePartyProprietaryIdentificationRule = c67, CoexistenceQuantityRule = c68, CompressedFormatRule = c69, ConcurrentCallRule = c70, ContactPersonGuideline = c71, ContractDates1Rule = c72, ContractDates2Rule = c73, CorporateActionEventIdentificationRule = c74, CorporateActionIdentificationRule = c75, CostsAndCharges1Guideline = c76, CostsAndCharges2Guideline = c77, CounterpartyIdentificationRule = c78, CounterpartyReferenceRule = c79, CounterpartySettlementInstructionRule = c80, CreditDebitIndicatorGuideline = c81, CurrencyGuideline = c82, CurrencyToBuyOrSellRule = c83, CurrencyUserDefinedPeriodsRule = c84, CurrentInstructionNumberRule = c85, DebitCreditIndicatorGuideline = c86, DeclarationDetailsRule = c87, DeclaredRateRule = c88, DeemedRate1Rule = c89, DeemedRate2Rule = c90, DeliverersIntermediaryDetailsRule = c91, DeltaIndicatorRule = c92, DenominationRule = c93, DepositoryGuideline = c94, DesignationRule = c95, DigestCalculationRule = c96, DigestPresenceRule = c97, EDSMessagingCountryCodeGuideline = c98, EDSMessagingEligibilityRule = c99, EMTFundDetailsGuideline = c100, EMTGeneralGuideline = c101, EMTSecurityIdentificationGuideline = c102, EarliestExerciseDateRule = c103, EffectiveDateRule = c104, EffectiveDatesGuideline = c105, EffectiveTradeDateRule = c106, EffectiveTransferAndSettlementDateGuideline = c107, ElectionType2Rule = c108, EligibleCollateralValueRule = c109, EntitlementDate1Guideline = c110, EntitlementFixingDate1Rule = c111, EventTypeRule = c112, ExAnteOrExPost1Guideline = c113, ExAnteOrExPost2Guideline = c114, ExAnteReferenceDateGuideline = c115, ExchangeRateBaseGuideline = c116, ExemptionTypeUsageRule = c117, ExtensionRule = c118, FamilyAndSubFamilyRule = c119, FeeTaxElementRule = c120, FinancialInstrumentDetailsGuideline = c121, FinancialInstrumentIdentificationGuideline = c122, FinancialInstrumentdentificationGuideline = c123, FixingCurrencyAndFixingDateRule = c124, ForwardPointsRule = c125, FrequencyGranularityGuideline = c126, FullSetRules = c127, FundDetailsGuideline = c128, FundOrSubFundAndShareClassGuideline = c129, GenericCashPricePerProductGuideline = c130, GenericCashPriceReceivedPerProductGuideline = c131, GrossDistributionRate2Rule = c132, GrossDistributionRate3Rule = c133, GrossDividendRate2Rule = c134, GrossDividendRate3Rule = c135, GroupCancellationAndNumberOfTransactionsGuideline = c136, GroupReturnAndNumberOfTransactionsGuideline = c137, GroupReversalAndNumberOfTransactionsGuideline = c138, HoldingAdditionalDetailsRule = c139, HoldingBalanceTypeRule = c140, HoldingTransferCurrencyGuideline = c141, Homogeneity1Rule = c142, IDRule = c143, ISARule = c144, ISINGuideline = c145, ISINIdentificationRule = c146, ISO8532AndIssuerSchemeNameRule = c147, IdentificationAndProxyGuideline = c148, IdentificationGuideline = c149, IncomeTypeUsageRule = c150, IndividualCostAndCharge1Guideline = c151, IndividualCostAndCharge2Guideline = c152, InterestPaymentRule = c153, InterestPeriodRule = c154, InvestigationDataGuideline = c155, InvestorCapacityRule = c156, InvestorCountryCodeRule = c157, InvestorUsageRule = c158, IssuanceType3Rule = c159, IssuerAgentGuideline = c160, IssuerOfferorTaxabilityIndicatorUsageRule = c161, LateDeliveryDateRule = c162, LatestShipmentDateRule = c163, LimitCriteriaGuideline = c164, LinkageGuideline = c165, LinkagesUsageRule = c166, LinkedMessageReferenceRule = c167, LinkedQuantityRule = c168, LiquidityHorizonRule = c169, MainTradingAccountCollateralisationGuideline = c170, Mandatory1Rule = c171, Mandatory2Rule = c172, ManifestRule = c173, MarketTypeAndIdentificationRule = c174, MasterAndTransferReferencesGuideline1 = c175, MaturityDateRule = c176, MeetingIdentificationAndPreviousReference1Guideline = c177, MeetingIdentificationAndPreviousReference2Guideline = c178, MessageNameAndReferenceGuideline = c179, MessagePaginationRule = c180, MinimumExercisableQuantityGuideline = c181, MinimumExercisableQuantityRule = c182, ModificationRequestPresenceRule = c183, MultipleAccountAndStatementDetailsRule = c184, MultipleSwitchExecutionRule = c185, MultipleSwitchOrderRule = c186, Multiplicity1Rule = c187, MultiplierRule = c188, NameChangeRule = c189, NameSpaceRule = c190, NetDistributionRate1Rule = c191, NetDistributionRate2Rule = c192, NetDividendRate1Rule = c193, NetDividendRate2Rule = c194, NetDividendRateRule = c195, NettDividendRate1Rule = c196, NettDividendRate2Rule = c197, NetworkFeeCashSettlementQuantityRule = c198, NewSettlementDateRule = c199, NoAccountOwnerTransactionIdentificationRule = c200, NomineeAccountServicerRule = c201, NonStandardSLAReferenceRule = c202, NonStandardsSLAReferenceRule = c203, NotificationTypeGuideline = c204, NumberOfTransactionPerStatusGuideline = c205, NumberOfTransactionsPerCancellationStatusGuideline = c206, ObjectionActionRule = c207, OfficialCorporateActionEventReference = c208, OfficialCorporateActionEventReferenceGuideline = c209, OneElementPresenceRule = c210, OneElementPresentRule = c211, OpeningClosingUsageRule = c212, OptionIndicatiorRule = c213, OptionIndicatorRule = c214, OptionNumber1Rule = c215, OptionNumber2Rule = c216, OptionNumberGuideline = c217, OptionNumberRule = c218, OptionRule1 = c219, OptionRule2 = c220, OptionType1Rule = c221, OptionTypeRule = c222, OptionTypeUnknownProceedsUsageRule = c223, OrderOriginatorEligibility2Rule = c224, OrderOriginatorEligibility3Rule = c225, OrderOriginatorEligibilityRule = c226, OrderReferenceRule = c227, OrganisationIdentificationRule = c228, OtherAgentRule = c229, OtherDocumentIdentificationRule = c230, OtherDocumentation1Guideline = c231, OtherProcessingRule = c232, OtherReferenceGuideline = c233, OtherReferenceRule = c234, OtherRule = c235, OverAndAboveQuantityGuideline = c236, OvernightFrequencyRateFixingForFloatingOnly = c237, OvernightFrequencyRateFixingGuideline = c238, PartialFillsRule = c239, PartialSettlementGuideline = c240, PartyPresenceRule = c241, PartyRule = c242, PendingToFailingRule = c243, PensionOrderTypeGuideline = c244, PhysicalInstructionDetailsUsageRule = c245, PlaceOfIssue1Rule = c246, PlaceOfListingRule = c247, PlaceOfPresentation1Rule = c248, PlaceOfTradeRule = c249, PorfolioRule = c250, PortfolioRule = c251, PostingAmountRule = c252, PreviousInstructingAgent1Guideline = c253, PreviousNextFactorRule = c254, PreviousReferenceGuideline = c255, PreviousReferenceRule = c256, PriceCorrectionRepeatRule = c257, PriceDetailsRule = c258, PriceGuideline = c259, ProcessingStatusRule = c260, ProductOriginBPORule = c261, QualifiedForeignIntermediaryRule = c262, QuantityGuideline = c263, QuantityRule = c264, QueryTypeAndStatusReasonRule = c265, RateAndCorporateActionEventRule = c266, ReceiversIntermediaryDetailsRule = c267, ReferenceGuideline = c268, ReferenceRule = c269, RegistrationAddressIndicator1Rule = c270, RegistrationAddressIndicator2Rule = c271, RegistrationDetailsRule = c272, RegulatoryDataTypeGuideline = c273, RelatedReferenceGuideline = c274, RelatedReferenceRule = c275, RemittanceAmountAndTypeGuideline = c276, ReportIdentificationRule = c277, ReportNumberRule = c278, Request1Rule = c279, Resolution1Guideline = c280, ResponderInvestigationIdentificationGuideline = c281, RevocabilityPeriodRule = c282, RightsHolderMultiplicity1Guideline = c283, RightsHolderMultiplicty1Guideline = c284, SafekeepingPlaceGuideline = c285, SafekeepingPlaceRule = c286, ScripOrDividendReinvestment1Rule = c287, ScripOrDividendReinvestment2Rule = c288, ScripOrDividendReinvestment3Rule = c289, SecondLevelTax1Rule = c290, SecondLevelTax2Rule = c291, SecuritiesFinancingSettlementRule = c292, SecuritiesFinancingSettlementUsageRule = c293, SecuritiesMarketPracticeGroupGuideline = c294, SelfDefiningRule = c295, SettlementChainGuideline = c296, SettlementConditionModificationApplicabilityRule = c297, SettlementCurrency1Rule = c298, SettlementCurrency2Rule = c299, SettlementCurrency3Rule = c300, SettlementCurrency4Rule = c301, SettlementCurrency5Rule = c302, SettlementCurrencyRule = c303, SettlementDetailsElementsUsageRule = c304, SettlementDetailsRule = c305, SettlementParametersGuideline = c306, SettlementPlaceRule = c307, SettlementSessionIdentifierRule = c308, SettlementStatusAndMatchedRule = c309, ShortLongDefaultRule = c310, SingleAndMultipleTransferConfirmationReferencesGuideline1 = c311, SmartContractAutomatedPricingRule = c312, SocialSecurityNumberGuideline = c313, SpecificPreviousYearsGuideline = c314, StandardFeeAmountCalculation = c315, StandardFeeRateCalculation = c316, StatementBasisRule = c317, StatementTypeRule = c318, StatusCancelledGuideline = c319, SubBalanceAdditionalDetailsRule = c320, SubSafekeepingReportingRule = c321, SupplementaryDataAndDocumentRule = c322, SupplementaryDataRule = c323, SwitchRule = c324, TaxCreditRate1Rule = c325, TaxCreditRate2Rule = c326, TaxCreditRateRule = c327, TaxRelatedRateRule = c328, TotalAmountAndAmount2Rule = c329, TotalAmountYearToDateRule = c330, TotalEligibleBalanceRule = c331, TotalEligibleCollateralValueRule = c332, TotalNumberTradesRule = c333, TotalSettlementCurrencyRule = c334, TotalUnitsNumberRule = c335, TradeDateGuideline = c336, TradeDateRule = c337, TradeDateTimeUTCRule = c338, TransactionAndPurchaseOrderRule = c339, TransactionOnSubAccountRule = c340, TransferScopeTrancheIdentification1Rule = c341, TransferStatusEventType1Rule = c342, TransferStatusEventType2Rule = c343, TripartyAgentIdentificationRule = c344, TwoLegTransactionOpeningClosing1Rule = c345, TwoLegTransactionOpeningClosing2Rule = c346, TwoLegTransactionOpeningClosingRule = c347, URLRetrievalPolicyRule = c348, UltimateCreditorGuideline = c349, UltimateDebtorGuideline = c350, UnderlyingAllocationGuideline = c351, UnderlyingAssetGuideline = c352, UnderlyingCustomerCreditTransferRule = c353, UnderlyingFinancialInstitutionCreditTransferRule = c354, ValidCFIRule = c355, ValidDebtMaturityDateRule = c356, ValidDerivativeExpiryDateRule = c357, ValidISINRule = c358, ValidMICRule = c359, ValidShortNameRule = c360, ValidTerminationDateRule = c361, ValueRule = c362, VariationMarginTextualRule = c363, VesselNameBPORule = c364, VoteInstruction1Guideline = c365, VoteInstructionType1Guideline = c366, VotingRightsTresholdForApproval1Rule = c367, WithholdingTaxRate1Rule = c368, WithholdingTaxRate2Rule = c369, XMLNamespaceRule = c370 };
     }
 }

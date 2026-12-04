@@ -41,6 +41,8 @@ public partial class CorporateActionInstructionStatementReport002V06Validator : 
         // (the rule is read from the prose (translations/MultipleAccountAndStatementDetailsRule.16870bed.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().MultipleAccountAndStatementDetailsRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("MultipleAccountAndStatementDetailsRule", "CorporateActionInstructionStatementReport002V06: If StatementGeneralDetails/ReportingType is MASE (Multiple Accounts) then AccountAndStatementDetails may be repeated and AccountAndStatementDetails/CorporateActionEventAndBalance must not be repeated in any occurrences of AccountAndStatementDetails. If StatementGeneralDetails/ReportingType is SAME (Multiple Events) then AccountAndStatementDetails must not be repeated, and AccountAndStatementDetails/CorporateActionEventAndBalance may be repeated. (MultipleAccountAndStatementDetailsRule).", property, expected);
             if (x?.StatementGeneralDetails?.ReportingType == CorporateActionStatementReportingType1Code.MultipleAccounts)

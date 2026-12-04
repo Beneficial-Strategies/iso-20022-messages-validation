@@ -14,34 +14,34 @@ a message with a link has them written out.
 | ✅ | `semt.001.001.04` **latest** | Securities Message Rejection | 141 | 0 | 0 | 1 |
 | ✅ | `semt.002.001.01` | Custody Statement Of Holdings | 1,175 | 8 | 7 | 29 |
 | ✅ | `semt.002.001.02` | Custody Statement Of Holdings | 1,183 | 11 | 7 | 29 |
-| ✅ | `semt.002.001.03` | Securities Balance Custody Report | 2,683 | 78 | 39 | 106 |
-| ✅ | `semt.002.001.04` | Securities Balance Custody Report | 2,636 | 94 | 45 | 110 |
-| ✅ | `semt.002.001.05` | Securities Balance Custody Report | 2,504 | 94 | 37 | 104 |
-| ✅ | `semt.002.001.06` | Securities Balance Custody Report | 2,792 | 110 | 37 | 104 |
-| ✅ | `semt.002.001.07` | Securities Balance Custody Report | 2,792 | 110 | 37 | 104 |
-| ✅ | `semt.002.001.08` | Securities Balance Custody Report | 2,832 | 110 | 37 | 110 |
-| ✅ | `semt.002.001.09` | Securities Balance Custody Report | 2,828 | 60 | 29 | 110 |
-| ✅ | `semt.002.001.10` | Securities Balance Custody Report | 2,829 | 60 | 29 | 110 |
-| ✅ | `semt.002.001.11` | Securities Balance Custody Report | 2,966 | 66 | 29 | 112 |
-| ✅ | `semt.002.001.12` **latest** | Securities Balance Custody Report | 2,992 | 66 | 33 | 112 |
-| ✅ | `semt.002.002.09` | Securities Balance Custody Report002 | 2,830 | 60 | 29 | 110 |
-| ✅ | `semt.002.002.10` | Securities Balance Custody Report002 | 2,831 | 60 | 29 | 110 |
-| ✅ | `semt.002.002.11` **latest** | Securities Balance Custody Report002 | 2,974 | 66 | 29 | 112 |
+| ✅ | `semt.002.001.03` | Securities Balance Custody Report | 2,684 | 79 | 38 | 106 |
+| ✅ | `semt.002.001.04` | Securities Balance Custody Report | 2,637 | 95 | 44 | 110 |
+| ✅ | `semt.002.001.05` | Securities Balance Custody Report | 2,505 | 95 | 36 | 104 |
+| ✅ | `semt.002.001.06` | Securities Balance Custody Report | 2,793 | 111 | 36 | 104 |
+| ✅ | `semt.002.001.07` | Securities Balance Custody Report | 2,793 | 111 | 36 | 104 |
+| ✅ | `semt.002.001.08` | Securities Balance Custody Report | 2,833 | 111 | 36 | 110 |
+| ✅ | `semt.002.001.09` | Securities Balance Custody Report | 2,829 | 61 | 28 | 110 |
+| ✅ | `semt.002.001.10` | Securities Balance Custody Report | 2,830 | 61 | 28 | 110 |
+| ✅ | `semt.002.001.11` | Securities Balance Custody Report | 2,967 | 67 | 28 | 112 |
+| ✅ | `semt.002.001.12` **latest** | Securities Balance Custody Report | 2,993 | 67 | 32 | 112 |
+| ✅ | `semt.002.002.09` | Securities Balance Custody Report002 | 2,831 | 61 | 28 | 110 |
+| ✅ | `semt.002.002.10` | Securities Balance Custody Report002 | 2,832 | 61 | 28 | 110 |
+| ✅ | `semt.002.002.11` **latest** | Securities Balance Custody Report002 | 2,975 | 67 | 28 | 112 |
 | ✅ | `semt.003.001.01` | Accounting Statement Of Holdings | 1,065 | 8 | 3 | 29 |
 | ✅ | `semt.003.001.02` | Accounting Statement Of Holdings | 1,073 | 11 | 3 | 29 |
-| ✅ | `semt.003.001.03` | Securities Balance Accounting Report | 2,401 | 68 | 30 | 82 |
-| ✅ | `semt.003.001.04` | Securities Balance Accounting Report | 2,354 | 84 | 36 | 86 |
-| ✅ | `semt.003.001.05` | Securities Balance Accounting Report | 2,270 | 84 | 28 | 80 |
-| ✅ | `semt.003.001.06` | Securities Balance Accounting Report | 2,342 | 88 | 28 | 80 |
-| ✅ | `semt.003.001.07` | Securities Balance Accounting Report | 2,342 | 88 | 28 | 80 |
-| ✅ | `semt.003.001.08` | Securities Balance Accounting Report | 2,382 | 88 | 28 | 86 |
-| ✅ | `semt.003.001.09` | Securities Balance Accounting Report | 2,366 | 58 | 20 | 86 |
-| ✅ | `semt.003.001.10` | Securities Balance Accounting Report | 2,367 | 58 | 20 | 86 |
-| ✅ | `semt.003.001.11` | Securities Balance Accounting Report | 2,464 | 64 | 20 | 88 |
-| ✅ | `semt.003.001.12` **latest** | Securities Balance Accounting Report | 2,490 | 64 | 24 | 88 |
-| ✅ | `semt.003.002.09` | Securities Balance Accounting Report002 | 2,368 | 58 | 20 | 86 |
-| ✅ | `semt.003.002.10` | Securities Balance Accounting Report002 | 2,369 | 58 | 20 | 86 |
-| ✅ | `semt.003.002.11` **latest** | Securities Balance Accounting Report002 | 2,472 | 64 | 20 | 88 |
+| ✅ | `semt.003.001.03` | Securities Balance Accounting Report | 2,402 | 69 | 29 | 82 |
+| ✅ | `semt.003.001.04` | Securities Balance Accounting Report | 2,355 | 85 | 35 | 86 |
+| ✅ | `semt.003.001.05` | Securities Balance Accounting Report | 2,271 | 85 | 27 | 80 |
+| ✅ | `semt.003.001.06` | Securities Balance Accounting Report | 2,343 | 89 | 27 | 80 |
+| ✅ | `semt.003.001.07` | Securities Balance Accounting Report | 2,343 | 89 | 27 | 80 |
+| ✅ | `semt.003.001.08` | Securities Balance Accounting Report | 2,383 | 89 | 27 | 86 |
+| ✅ | `semt.003.001.09` | Securities Balance Accounting Report | 2,367 | 59 | 19 | 86 |
+| ✅ | `semt.003.001.10` | Securities Balance Accounting Report | 2,368 | 59 | 19 | 86 |
+| ✅ | `semt.003.001.11` | Securities Balance Accounting Report | 2,465 | 65 | 19 | 88 |
+| ✅ | `semt.003.001.12` **latest** | Securities Balance Accounting Report | 2,491 | 65 | 23 | 88 |
+| ✅ | `semt.003.002.09` | Securities Balance Accounting Report002 | 2,369 | 59 | 19 | 86 |
+| ✅ | `semt.003.002.10` | Securities Balance Accounting Report002 | 2,370 | 59 | 19 | 86 |
+| ✅ | `semt.003.002.11` **latest** | Securities Balance Accounting Report002 | 2,473 | 65 | 19 | 88 |
 | ✅ | `semt.004.001.01` | Custody Statement Of Holdings Cancellation | 1,179 | 8 | 7 | 29 |
 | ✅ | `semt.004.001.02` **latest** | Custody Statement Of Holdings Cancellation | 1,181 | 11 | 7 | 29 |
 | ✅ | `semt.005.001.01` | Accounting Statement Of Holdings Cancellation | 1,069 | 8 | 3 | 29 |
@@ -209,7 +209,7 @@ a message with a link has them written out.
 | ✅ | `semt.032.001.01` **latest** | Securities Transaction Cancellation Request Query | 142 | 0 | 1 | 3 |
 | ✅ | `semt.033.001.01` **latest** | Securities Transaction Cancellation Request Report | 855 | 24 | 3 | 33 |
 | ✅ | `semt.034.001.01` **latest** | Intra Position Movement Pending Report | 701 | 17 | 5 | 41 |
-| ✅ | `semt.040.001.01` **latest** | Securities Account Position Response | 2,828 | 63 | 29 | 105 |
+| ✅ | `semt.040.001.01` **latest** | Securities Account Position Response | 2,829 | 64 | 28 | 105 |
 | ✅ | `semt.041.001.01` | Securities Balance Transparency Report | 2,949 | 85 | 58 | 108 |
 | ✅ | `semt.041.001.02` **latest** | Securities Balance Transparency Report | 2,964 | 86 | 59 | 109 |
 | ✅ | `semt.042.001.01` **latest** | Securities Balance Transparency Report Status Advice | 141 | 8 | 3 | 8 |

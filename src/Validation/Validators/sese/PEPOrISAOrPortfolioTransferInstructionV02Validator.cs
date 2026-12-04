@@ -124,6 +124,8 @@ public partial class PEPOrISAOrPortfolioTransferInstructionV02Validator : Abstra
         // (the rule is read from the prose (translations/DesignationRule.d8e36979.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().DesignationRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("DesignationRule", "PEPOrISAOrPortfolioTransferInstructionV02: If ProductTransfer\\ISA or ProductTransfer\\PEP is present, then ClientAccount\\Designation is not allowed. If ProductTransfer\\Portfolio is present, then ClientAccount\\Designation is allowed. (DesignationRule).", property, expected);
             if (((x?.ProductTransfer ?? []).Any(i1 => i1?.ISA is not null)) || ((x?.ProductTransfer ?? []).Any(i2 => i2?.PEP is not null)))

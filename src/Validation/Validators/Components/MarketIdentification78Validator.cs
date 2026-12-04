@@ -32,6 +32,8 @@ public partial class MarketIdentification78Validator : AbstractValidator<IMarket
         // (the rule is read from the prose (translations/MarketTypeAndIdentificationRule.f3ad9d06.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().MarketTypeAndIdentificationRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("MarketTypeAndIdentificationRule", "MarketIdentification78: If Type/Code is OverTheCounter (OTCO) and if Identification is present, then Identification/Description must specify a system. If Type/Code is Exchange (EXCH) and if Identification is present, then Identification/MarketIdentifierCode must be present. (MarketTypeAndIdentificationRule).", property, expected);
             if (((x?.Type as BeneficialStrategies.Iso20022.Choices.MarketType3Choice.ICode)?.Value == MarketType2Code.OverTheCounter) && (x?.Identification is not null))

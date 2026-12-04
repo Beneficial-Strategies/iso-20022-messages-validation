@@ -87,6 +87,8 @@ public partial class PortfolioTransferConfirmationV10Validator : AbstractValidat
         // (the rule is read from the prose (translations/NomineeAccountServicerRule.be277fa4.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().NomineeAccountServicerRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("NomineeAccountServicerRule", "PortfolioTransferConfirmationV10: NomineeAccount/Servicer must be present when and only when different from TransferorAccount/Servicer. (NomineeAccountServicerRule).", property, expected);
             if (x?.NomineeAccount?.Servicer is not null)

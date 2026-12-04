@@ -25,6 +25,8 @@ public partial class CounterpartyData86Validator : AbstractValidator<ICounterpar
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "CounterpartyData86: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.ReportingCounterparty is not null) || (x?.OtherCounterparty is not null) || (x?.TripartyAgent is not null) || (x?.AgentLender is not null)))

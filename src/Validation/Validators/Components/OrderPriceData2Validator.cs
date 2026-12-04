@@ -28,6 +28,8 @@ public partial class OrderPriceData2Validator : AbstractValidator<IOrderPriceDat
         // LimitPrice must be present or StopPrice must be present or AdditionalLimitPrice must be present or PeggedPrice must be present or CurrencySecondLeg must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresenceRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresenceRule", "OrderPriceData2: LimitPrice must be present or StopPrice must be present or AdditionalLimitPrice must be present or PeggedPrice must be present or CurrencySecondLeg must be present. (OneElementPresenceRule).", property, expected);
             if (!((x?.LimitPrice is not null) || (x?.StopPrice is not null) || (x?.AdditionalLimitPrice is not null) || (x?.PeggedPrice is not null) || (x?.CurrencySecondLeg is not null)))

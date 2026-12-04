@@ -39,6 +39,8 @@ public partial class PriceValuation2Validator : AbstractValidator<IPriceValuatio
         // (the rule is read from the prose (translations/PriceDetailsRule.8cbb73c3.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().PriceDetailsRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("PriceDetailsRule", "PriceValuation2: If SuspendedIndicator is \"false\" or \"0\" (No), then PriceDetails must be present. If SuspendedIndicator is \"true\" or \"1\" (Yes), then PriceDetails is optional. (PriceDetailsRule).", property, expected);
             if (RuleOps.IsText(x?.SuspendedIndicator, "false"))

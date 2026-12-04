@@ -24,6 +24,8 @@ public partial class CompareCommodityAssetClass3Validator : AbstractValidator<IC
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "CompareCommodityAssetClass3: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Value1 is not null) || (x?.Value2 is not null)))

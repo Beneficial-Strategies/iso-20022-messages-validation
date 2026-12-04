@@ -25,6 +25,8 @@ public partial class TradeSecurityIdentificationQueryCriteria2Validator : Abstra
         // At least one of Identification or UnderlyingInstrumentIdentification must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "TradeSecurityIdentificationQueryCriteria2: At least one of Identification or UnderlyingInstrumentIdentification must be present. (OneElementPresentRule).", property, expected);
             if (!((((x?.Identification ?? []).All(i1 => i1 is not null)) && ((x?.Identification?.Any() ?? false))) || (((x?.UnderlyingInstrumentIdentification ?? []).All(i2 => i2 is not null)) && ((x?.UnderlyingInstrumentIdentification?.Any() ?? false)))))

@@ -27,6 +27,8 @@ public partial class ClearingPartyAndTime22Validator : AbstractValidator<ICleari
         // At least one of the 7 elements must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "ClearingPartyAndTime22: At least one of the 7 elements must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.CCP is not null) || (x?.ClearingReceiptDateTime is not null) || (x?.ClearingDateTime is not null) || (x?.ClearingIdentifier is not null) || (x?.OriginalIdentifier is not null) || (x?.OriginalTradeRepositoryIdentifier is not null) || (x?.ClearingAccountOrigin is not null)))

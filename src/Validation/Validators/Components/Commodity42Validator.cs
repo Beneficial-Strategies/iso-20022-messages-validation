@@ -31,6 +31,8 @@ public partial class Commodity42Validator : AbstractValidator<ICommodity42>
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "Commodity42: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Classification is not null) || (x?.Quantity is not null) || (x?.UnitPrice is not null) || (x?.MarketValue is not null) || (x?.UnitOfMeasure is not null)))

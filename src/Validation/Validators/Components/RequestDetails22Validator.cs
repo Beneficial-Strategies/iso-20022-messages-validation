@@ -34,6 +34,8 @@ public partial class RequestDetails22Validator : AbstractValidator<IRequestDetai
         // (the rule is read from the prose (translations/ModificationRequestPresenceRule.7a399b68.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().ModificationRequestPresenceRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("ModificationRequestPresenceRule", "RequestDetails22: At least one modification request type element must be present. (ModificationRequestPresenceRule).", property, expected);
             if (!((x?.Linkage is not null) || (x?.Priority is not null) || ((x?.OtherProcessing?.Any() ?? false)) || (x?.PartialSettlementIndicator is not null) || (x?.ClearingChannel is not null)))

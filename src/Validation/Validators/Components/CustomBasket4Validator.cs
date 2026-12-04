@@ -23,6 +23,8 @@ public partial class CustomBasket4Validator : AbstractValidator<ICustomBasket4>
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "CustomBasket4: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Structurer is not null) || (x?.Identification is not null) || (((x?.Constituents ?? []).All(i1 => i1 is not null)) && ((x?.Constituents?.Any() ?? false)))))

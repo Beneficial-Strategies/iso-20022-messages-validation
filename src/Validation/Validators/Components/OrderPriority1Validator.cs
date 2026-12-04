@@ -19,6 +19,8 @@ public partial class OrderPriority1Validator : AbstractValidator<IOrderPriority1
         // TimeStamp must be present or Size must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresenceRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresenceRule", "OrderPriority1: TimeStamp must be present or Size must be present. (OneElementPresenceRule).", property, expected);
             if (!((x?.TimeStamp is not null) || (x?.Size is not null)))

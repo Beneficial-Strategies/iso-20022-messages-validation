@@ -272,6 +272,8 @@ public partial class CorporateActionNotificationV03Validator : AbstractValidator
         // (the rule is read from the prose (translations/NameChangeRule.b719c213.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().NameChangeRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("NameChangeRule", "CorporateActionNotificationV03: If CorporateActionDetails/AdditionalInformation/NewCompanyName/AdditionalInformation is present, then CorporateActionGeneralInformation/EventType/Code value CHAN must be present and CorporateActionDetails/ChangeType/Code value NAME must be present in at least one occurrence of CorporateActionDetails/ChangeType. (MT 564 NVR C11). (NameChangeRule).", property, expected);
             if (x?.CorporateActionDetails?.AdditionalInformation?.NewCompanyName?.AdditionalInformation is not null)
@@ -307,6 +309,8 @@ public partial class CorporateActionNotificationV03Validator : AbstractValidator
         // (the rule is read from the prose (translations/TotalEligibleBalanceRule.231cdc76.json))
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().TotalEligibleBalanceRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("TotalEligibleBalanceRule", "CorporateActionNotificationV03: If NotificationGeneralInformation/EligibleBalanceIndicator is 'Yes' ('true' or '1'), then at least one occurrence of AccountDetails/AccountsListAndBalanceDetails must be present and TotalEligibleBalance must be present in all occurrences of AccountDetails/AccountsListAndBalanceDetails/Balance. If NotificationGeneralInformation/EligibleBalanceIndicator is 'No' ('false' or '0') or is not present, then TotalEligibleBalance may or may not be present in all occurrences of AccountDetails/AccountsListAndBalanceDetails/Balance but it will not necessarily be the final eligible balance quantity. (TotalEligibleBalanceRule).", property, expected);
             if (RuleOps.IsText(x?.NotificationGeneralInformation?.EligibleBalanceIndicator, "true"))

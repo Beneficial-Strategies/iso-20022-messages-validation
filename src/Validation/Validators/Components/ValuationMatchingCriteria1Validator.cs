@@ -25,6 +25,8 @@ public partial class ValuationMatchingCriteria1Validator : AbstractValidator<IVa
         // At least one element must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "ValuationMatchingCriteria1: At least one element must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.ContractValue is not null) || (x?.Type is not null)))

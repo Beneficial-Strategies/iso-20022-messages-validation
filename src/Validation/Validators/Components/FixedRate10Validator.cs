@@ -27,6 +27,8 @@ public partial class FixedRate10Validator : AbstractValidator<IFixedRate10>
         // At least one of the 3 elements must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "FixedRate10: At least one of the 3 elements must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Rate is not null) || (x?.DayCount is not null) || (x?.PaymentFrequency is not null)))

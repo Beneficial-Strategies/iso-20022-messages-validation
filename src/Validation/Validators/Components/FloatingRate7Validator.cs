@@ -32,6 +32,8 @@ public partial class FloatingRate7Validator : AbstractValidator<IFloatingRate7>
         // At least one of the 5 elements must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "FloatingRate7: At least one of the 5 elements must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.Rate is not null) || (x?.ReferencePeriod is not null)))

@@ -23,6 +23,8 @@ public partial class ClearingPartyAndTime8Validator : AbstractValidator<IClearin
         // At least one of the 2 elements must be present.
         RuleFor(x => x).Custom((x, ctx) =>
         {
+            var rule = ctx.Iso().OneElementPresentRule;
+            if (rule.Severity == RuleSeverity.None) return;
             void Fail(string property, string expected) =>
                 ctx.Report("OneElementPresentRule", "ClearingPartyAndTime8: At least one of the 2 elements must be present. (OneElementPresentRule).", property, expected);
             if (!((x?.CCP is not null) || (x?.ClearingDateTime is not null)))
