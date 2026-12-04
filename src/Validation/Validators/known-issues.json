@@ -5007,22 +5007,6 @@
   "why": "a matter of governance (approval of the Registration Authority), not of the message's data",
   "text": "This component may not be used without the explicit approval of the Registration Authority and without strict usage rules published by the Registration Authority."
  },
- "Fee1.StandardFeeAmountCalculation": {
-  "why": "Checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.",
-  "text": "If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount."
- },
- "Fee1.StandardFeeRateCalculation": {
-  "why": "Checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work.",
-  "text": "If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate."
- },
- "Fee9.StandardFeeAmountCalculation": {
-  "why": "Checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.",
-  "text": "If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount."
- },
- "Fee9.StandardFeeRateCalculation": {
-  "why": "Checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work.",
-  "text": "If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate."
- },
  "Fees1.FeeTaxElementRule": {
   "why": "on Fees1, Fees2 the text names an element or path that the type does not have (IFees1 has no member IndividualTax; IFees2 has no member IndividualTax): a defect of the specification for these types, whose meaning is not guessed",
   "text": "One of the elements (CommercialAgreementReference, IndividualFee, IndividualTax) must be present."
@@ -10815,10 +10799,6 @@
   "why": "conformance of the short name to ISO 18774 needs that standard's rules, which are not in the specification data or in the message",
   "text": "ShortName must conform with ISO 18774."
  },
- "SecurityInstrumentDescription2.MultiplierRule": {
-  "why": "Checkable (the number is not zero), but the vocabulary compares a non-code value as text, so 0, 0.0 and 0.00 would not be told apart: a numeric comparison is a follow-up of the area work.",
-  "text": "Multiplier cannot be equal to zero."
- },
  "SecurityInstrumentDescription9.ValidCFIRule": {
   "why": "validity of the CFI code against ISO 10962 needs the standard's attribute tables, which are not in the specification data or in the message",
   "text": "The CFI code must be a valid CFI code as defined by 10962."
@@ -11762,14 +11742,6 @@
  "SubscriptionBulkOrderV05.AccountIdentificationRule": {
   "why": "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data",
   "text": "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."
- },
- "SubscriptionInformation1.TotalAmountYearToDateRule": {
-  "why": "Checkable (the total equals the sum of EquityComponent and CashComponent, when present), but the reading vocabulary has no sum of two different elements, only of the occurrences of one: a follow-up of the area work.",
-  "text": "TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present."
- },
- "SubscriptionInformation2.TotalAmountYearToDateRule": {
-  "why": "Checkable (the total equals the sum of EquityComponent and CashComponent, when present), but the reading vocabulary has no sum of two different elements, only of the occurrences of one: a follow-up of the area work.",
-  "text": "TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present."
  },
  "SubscriptionMultipleExecution2.SettlementCurrency4Rule": {
   "why": "the text names IndividualExecutionDetails/RequestedSettlementCurrency, which the type does not have (RequestedSettlementCurrency is not in the items of SubscriptionMultipleExecution2): a defect of the specification's text, no meaning is guessed",

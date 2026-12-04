@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Execution of a subscription order.
 /// </remarks>
-[DelegatedSpecificationRule("TotalAmountYearToDateRule", "TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present.", "Checkable (the total equals the sum of EquityComponent and CashComponent, when present), but the reading vocabulary has no sum of two different elements, only of the occurrences of one: a follow-up of the area work.")]
+[SpecificationRule("TotalAmountYearToDateRule", "TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present.")]
 public partial class SubscriptionInformation1Validator : AbstractValidator<ISubscriptionInformation1>
 {
     /// <summary>Validates the type.</summary>
@@ -21,9 +21,16 @@ public partial class SubscriptionInformation1Validator : AbstractValidator<ISubs
         RuleFor(x => x.TotalAmountYearToDate).NotNull().WithMessage("SubscriptionInformation1.TotalAmountYearToDate is required (1..1)."); 
         When(x => x.TotalAmountYearToDate is not null, () => RuleFor(x => (string)x.TotalAmountYearToDate!.Currency).NotEmpty().WithMessage("SubscriptionInformation1.TotalAmountYearToDate.Currency is required.")); 
 
-        // TotalAmountYearToDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (the total equals the sum of EquityComponent and CashComponent, when present), but the reading vocabulary has no sum of two different elements, only of the occurrences of one: a follow-up of the area work.
-        //   TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present.
-        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TotalAmountYearToDateRule", "SubscriptionInformation1", "TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present."));
+        // ── TotalAmountYearToDateRule ── TotalAmountYearToDate equals the sum of +/EquityComponent,+/CashComponent
+        // TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present.
+        // (the rule is read from the prose (translations/TotalAmountYearToDateRule.962077c6.json))
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("TotalAmountYearToDateRule", "SubscriptionInformation1: TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present. (TotalAmountYearToDateRule).", property, expected);
+            if (!(RuleOps.IsSum(x?.TotalAmountYearToDate, (1, (object?)x?.EquityComponent), (1, (object?)x?.CashComponent))))
+                Fail("TotalAmountYearToDate", "TotalAmountYearToDate equals the sum of +/EquityComponent,+/CashComponent");
+        });
 
         AddHandWrittenRules();
     }

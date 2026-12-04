@@ -1,5 +1,39 @@
 {
  "rule": "StandardFeeAmountCalculation",
  "text": "If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount.",
- "known_issue": "Checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work."
+ "reading": "when all three are present, RequestedAmount is StandardAmount minus the discount",
+ "rules": [
+  {
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/StandardAmount",
+      null
+     ],
+     [
+      "Presence",
+      "/RequestedAmount",
+      null
+     ],
+     [
+      "Presence",
+      "/DiscountDetails/Amount",
+      null
+     ]
+    ]
+   },
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualsSum",
+      "/RequestedAmount",
+      "+/StandardAmount,-/DiscountDetails/Amount"
+     ]
+    ]
+   }
+  }
+ ]
 }

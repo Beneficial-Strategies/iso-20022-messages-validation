@@ -544,7 +544,7 @@ class TranslationFilesTests(unittest.TestCase):
 
     def test_each_reading_uses_only_the_rule_types_the_generator_knows(self):
         known = {"Presence", "Absence", "EqualToValue", "DifferentFromValue", "EqualToNode", "DifferentFromNode", "WithInList",
-                 "NotWithInList", "SameInAll", "AllDifferent", "AtMostOne", "StartsWithOne", "SumAtMost", "CountEquals", "IsBranchOf"}
+                 "NotWithInList", "SameInAll", "AllDifferent", "AtMostOne", "StartsWithOne", "SumAtMost", "NotZero", "EqualsSum", "CountEquals", "IsBranchOf"}
         for f in self.files():
             with open(os.path.join(ri.TRANSLATIONS_DIR, f), encoding="utf-8") as fh:
                 raw = json.load(fh)

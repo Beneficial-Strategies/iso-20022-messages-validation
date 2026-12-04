@@ -1,5 +1,39 @@
 {
  "rule": "StandardFeeRateCalculation",
  "text": "If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate.",
- "known_issue": "Checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work."
+ "reading": "when all three are present, RequestedRate is StandardRate minus the discount",
+ "rules": [
+  {
+   "when": {
+    "connector": "AND",
+    "rules": [
+     [
+      "Presence",
+      "/StandardRate",
+      null
+     ],
+     [
+      "Presence",
+      "/RequestedRate",
+      null
+     ],
+     [
+      "Presence",
+      "/DiscountDetails/Rate",
+      null
+     ]
+    ]
+   },
+   "must": {
+    "connector": "AND",
+    "rules": [
+     [
+      "EqualsSum",
+      "/RequestedRate",
+      "+/StandardRate,-/DiscountDetails/Rate"
+     ]
+    ]
+   }
+  }
+ ]
 }

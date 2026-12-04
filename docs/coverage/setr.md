@@ -10,8 +10,8 @@ a message with a link has them written out.
 |:-:|---|---|--:|--:|--:|--:|
 | ✅ | `setr.001.001.02` | Redemption Bulk Order | 1,139 | 18 | 3 | 14 |
 | ✅ | `setr.001.001.03` | Redemption Bulk Order | 1,719 | 11 | 4 | 7 |
-| ✅ | `setr.001.001.04` | Redemption Bulk Order | 1,891 | 17 | 6 | 34 |
-| ✅ | `setr.001.001.05` **latest** | Redemption Bulk Order | 2,296 | 27 | 8 | 36 |
+| ✅ | `setr.001.001.04` | Redemption Bulk Order | 1,893 | 19 | 4 | 34 |
+| ✅ | `setr.001.001.05` **latest** | Redemption Bulk Order | 2,298 | 29 | 6 | 36 |
 | ✅ | `setr.002.001.02` | Redemption Bulk Order Cancellation Instruction | 1,140 | 18 | 3 | 14 |
 | ✅ | `setr.002.001.03` | Redemption Bulk Order Cancellation Request | 1,726 | 11 | 4 | 7 |
 | ✅ | `setr.002.001.04` | Redemption Bulk Order Cancellation Request | 70 | 0 | 0 | 0 |
@@ -22,8 +22,8 @@ a message with a link has them written out.
 | ✅ | `setr.003.001.05` **latest** | Redemption Bulk Order Confirmation | 2,514 | 29 | 8 | 45 |
 | ✅ | `setr.004.001.02` | Redemption Multiple Order | 1,137 | 18 | 4 | 14 |
 | ✅ | `setr.004.001.03` | Redemption Order | 1,725 | 11 | 4 | 7 |
-| ✅ | `setr.004.001.04` | Redemption Order | 1,897 | 18 | 6 | 34 |
-| ✅ | `setr.004.001.05` **latest** | Redemption Order | 2,302 | 28 | 8 | 36 |
+| ✅ | `setr.004.001.04` | Redemption Order | 1,899 | 20 | 4 | 34 |
+| ✅ | `setr.004.001.05` **latest** | Redemption Order | 2,304 | 30 | 6 | 36 |
 | ✅ | `setr.005.001.02` | Redemption Multiple Order Cancellation Instruction | 1,138 | 18 | 4 | 14 |
 | ✅ | `setr.005.001.03` | Redemption Order Cancellation Request | 1,732 | 11 | 4 | 7 |
 | ✅ | `setr.005.001.04` | Redemption Order Cancellation Request | 70 | 0 | 0 | 0 |
@@ -35,8 +35,8 @@ a message with a link has them written out.
 | ✅ | `setr.006.001.06` **latest** | Redemption Order Confirmation | 2,562 | 32 | 8 | 46 |
 | ✅ | `setr.007.001.02` | Subscription Bulk Order | 1,524 | 18 | 3 | 16 |
 | ✅ | `setr.007.001.03` | Subscription Bulk Order | 2,163 | 11 | 4 | 9 |
-| ✅ | `setr.007.001.04` | Subscription Bulk Order | 2,364 | 17 | 6 | 39 |
-| ✅ | `setr.007.001.05` **latest** | Subscription Bulk Order | 2,825 | 27 | 8 | 41 |
+| ✅ | `setr.007.001.04` | Subscription Bulk Order | 2,366 | 19 | 4 | 39 |
+| ✅ | `setr.007.001.05` **latest** | Subscription Bulk Order | 2,827 | 29 | 6 | 41 |
 | ✅ | `setr.008.001.02` | Subscription Bulk Order Cancellation Instruction | 1,525 | 18 | 3 | 16 |
 | ✅ | `setr.008.001.03` | Subscription Bulk Order Cancellation Request | 2,170 | 11 | 4 | 9 |
 | ✅ | `setr.008.001.04` | Subscription Bulk Order Cancellation Request | 70 | 0 | 0 | 0 |
@@ -47,8 +47,8 @@ a message with a link has them written out.
 | ✅ | `setr.009.001.05` **latest** | Subscription Bulk Order Confirmation | 3,001 | 29 | 8 | 49 |
 | ✅ | `setr.010.001.02` | Subscription Multiple Order | 1,524 | 18 | 4 | 16 |
 | ✅ | `setr.010.001.03` | Subscription Order | 2,168 | 11 | 4 | 9 |
-| ✅ | `setr.010.001.04` | Subscription Order | 2,370 | 18 | 6 | 39 |
-| ✅ | `setr.010.001.05` **latest** | Subscription Order | 2,830 | 28 | 8 | 41 |
+| ✅ | `setr.010.001.04` | Subscription Order | 2,372 | 20 | 4 | 39 |
+| ✅ | `setr.010.001.05` **latest** | Subscription Order | 2,832 | 30 | 6 | 41 |
 | ✅ | `setr.011.001.02` | Subscription Multiple Order Cancellation Instruction | 1,525 | 18 | 4 | 16 |
 | ✅ | `setr.011.001.03` | Subscription Order Cancellation Request | 2,175 | 11 | 4 | 9 |
 | ✅ | `setr.011.001.04` | Subscription Order Cancellation Request | 70 | 0 | 0 | 0 |
@@ -60,8 +60,8 @@ a message with a link has them written out.
 | ✅ | `setr.012.001.06` **latest** | Subscription Order Confirmation | 3,019 | 32 | 9 | 49 |
 | ✅ | `setr.013.001.02` | Switch Order | 1,677 | 28 | 4 | 20 |
 | ✅ | `setr.013.001.03` | Switch Order | 2,336 | 12 | 9 | 7 |
-| ✅ | `setr.013.001.04` | Switch Order | 2,649 | 24 | 12 | 42 |
-| ✅ | `setr.013.001.05` **latest** | Switch Order | 3,244 | 42 | 16 | 46 |
+| ✅ | `setr.013.001.04` | Switch Order | 2,653 | 28 | 8 | 42 |
+| ✅ | `setr.013.001.05` **latest** | Switch Order | 3,248 | 46 | 12 | 46 |
 | ✅ | `setr.014.001.02` | Switch Order Cancellation Instruction | 1,678 | 28 | 5 | 20 |
 | ✅ | `setr.014.001.03` | Switch Order Cancellation Request | 2,339 | 12 | 10 | 7 |
 | ✅ | `setr.014.001.04` | Switch Order Cancellation Request | 70 | 0 | 1 | 0 |

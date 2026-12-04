@@ -13,8 +13,8 @@ a message with a link has them written out.
 | ✅ | `auth.002.001.01` | Information Request Response | 206 | 0 | 1 | 12 |
 | ✅ | `auth.002.001.02` **latest** | Information Request Response | 300 | 1 | 2 | 17 |
 | ✅ | `auth.003.001.01` **latest** | Information Request Status Change Notification | 7 | 0 | 1 | 0 |
-| ✅ | `auth.008.001.02` **latest** | Regulatory Transaction Report | 192 | 3 | 3 | 3 |
-| ✅ | `auth.009.001.02` **latest** | Regulatory Transaction Report Cancellation Request | 194 | 3 | 2 | 3 |
+| ✅ | `auth.008.001.02` **latest** | Regulatory Transaction Report | 193 | 4 | 2 | 3 |
+| ✅ | `auth.009.001.02` **latest** | Regulatory Transaction Report Cancellation Request | 195 | 4 | 1 | 3 |
 | ✅ | `auth.010.001.01` **latest** | Regulatory Transaction Report Status | 42 | 0 | 0 | 4 |
 | ✅ | `auth.011.001.01` **latest** | Regulatory Transaction Report Cancellation Status | 42 | 0 | 0 | 4 |
 | ✅ | `auth.012.001.01` | Money Market Secured Market Statistical Report | 79 | 1 | 2 | 5 |

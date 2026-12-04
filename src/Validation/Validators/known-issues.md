@@ -2,7 +2,7 @@
 
 # Rules of the specification that the message cannot decide
 
-3,443 rules of the types that have a generated validator cannot be decided on the message. By default they raise no error and no warning: a message the standard
+3,436 rules of the types that have a generated validator cannot be decided on the message. By default they raise no error and no warning: a message the standard
 would accept is not refused for a rule we do not understand. Each is **delegated to the caller**: the object it is about is given to `JudgeRule` of the rule in the validation context
 (`iso.WithRuleJudgement(...)`, or the member of the rule), which returns what is wrong with it, and each text is a failure. Each is listed once for each rule and reason, with the
 types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in
@@ -2256,22 +2256,6 @@ Not checked because the text names IndividualOrderDetails/RequestedSettlementCur
 
 Types: `RedemptionMultipleOrder2`, `SubscriptionMultipleOrder2`
 
-## StandardFeeAmountCalculation (2)
-
-> If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount.
-
-Not checked because checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.
-
-Types: `Fee1`, `Fee9`
-
-## StandardFeeRateCalculation (2)
-
-> If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate.
-
-Not checked because checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work.
-
-Types: `Fee1`, `Fee9`
-
 ## SwitchRule (2)
 
 > The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed e.g. cancellation of a given leg.
@@ -2287,14 +2271,6 @@ Types: `SwitchOrderCancellationInstructionV02`, `SwitchOrderCancellationRequestV
 Not checked because a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message
 
 Types: `SwitchOrderCancellationRequestV04`, `SwitchOrderCancellationRequestV05`
-
-## TotalAmountYearToDateRule (2)
-
-> TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present.
-
-Not checked because checkable (the total equals the sum of EquityComponent and CashComponent, when present), but the reading vocabulary has no sum of two different elements, only of the occurrences of one: a follow-up of the area work.
-
-Types: `SubscriptionInformation1`, `SubscriptionInformation2`
 
 ## TotalEligibleCollateralValueRule (2)
 
@@ -2839,14 +2815,6 @@ Types: `CorporateActionQuantity5`
 Not checked because a rule about another message: it counts the invoice requests of the original bulk request, which is not in the status message.
 
 Types: `InvoiceFinancingRequestStatusV01`
-
-## MultiplierRule (1)
-
-> Multiplier cannot be equal to zero.
-
-Not checked because checkable (the number is not zero), but the vocabulary compares a non-code value as text, so 0, 0.0 and 0.00 would not be told apart: a numeric comparison is a follow-up of the area work.
-
-Types: `SecurityInstrumentDescription2`
 
 ## NameSpaceRule (1)
 

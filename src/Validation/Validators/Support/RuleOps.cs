@@ -81,6 +81,19 @@ internal static class RuleOps
         v is not null && prefixes.Any(p => v.ToString()!.StartsWith(p, StringComparison.Ordinal));
 
     /// <summary>The sum of the values of the rows, with how many rows had a value, when it is greater than the limit (nothing when it is not).</summary>
+    /// <summary>
+    /// Whether the total is the sum of the terms, each added (1) or subtracted (-1). An absent term counts as nothing. There is nothing to compare, so it holds, when the total or every term
+    /// is absent, and when the amounts are not all in one currency (amounts of different currencies cannot be added).
+    /// </summary>
+    internal static bool IsSum(object? total, params (int Sign, object? Value)[] terms)
+    {
+        var present = terms.Where(t => t.Value is not null).ToList();
+        if (Number(total) is not { } expected || present.Count == 0) return true;
+        var currencies = present.Select(t => t.Value).Append(total).Select(v => v!.GetType().GetProperty("Currency")?.GetValue(v)?.ToString()).Where(c => c is not null).Distinct();
+        return currencies.Count() > 1 || present.Sum(t => t.Sign * (Number(t.Value) ?? 0m)) == expected;
+    }
+
+    /// <summary>The sum of the values of the rows, with how many rows had a value, when it is greater than the limit (nothing when it is not).</summary>
     internal static IEnumerable<(decimal Total, int Rows)> SumOver(IEnumerable<(string Property, object? Value, int Row)> rows, decimal limit)
     {
         var numbers = rows.Select(r => Number(r.Value)).Where(n => n is not null).Select(n => n!.Value).ToList();

@@ -30,27 +30,26 @@ and every component and choice they reach: **21,850 types**. The rest of the sta
 |---|---:|
 | **Rules of the specification** (guidelines excluded) | **15,369** |
 | Implemented, from the specification's expression | 7,408 |
-| Implemented, read from the specification's prose (`translations/`) | 4,228 |
+| Implemented, read from the specification's prose (`translations/`) | 4,523 |
 | Implemented, written by hand (`<Type>Validator.Rules.cs`) | 2 |
-| **Implemented** | **11,638 (75.7%)** |
-| Not checkable on the message: the known issues of this file | 3,731 (24.3%) |
+| **Implemented** | **11,933 (77.6%)** |
+| Not checkable on the message: the known issues of this file | 3,436 (22.4%) |
 | Still to do | 0 |
 | | |
 | Guidelines, credited to the UI layer | 1,771 |
 | Members checked by the type system (facets, codes, currencies), over 1835 simple types | 48,705 |
 | Members checked by the validators (required, multiplicity, validator of their own) | 82,205 |
 
-Run `rule_coverage.py --areas acmt,admi,auth,caaa,caad,caam,cafc,cafm,cafr,cain,camt,canm,casp,casr,catm,catp,colr,fxtr,head,nvlp,pacs,pain,reda,remt,secl,seev,semt,sese,setr,supl,trck,trea,tsin,tsmt,tsrv` for the figures; do not edit them by hand. For the whole standard (15,747 rules) the same
-script says 50.6% are implemented so far.
+Run `rule_coverage.py --areas acmt,admi,auth,caaa,caad,caam,cafc,cafm,cafr,cain,camt,canm,casp,casr,catm,catp,colr,fxtr,head,nvlp,pacs,pain,reda,remt,secl,seev,semt,sese,setr,supl,trck,trea,tsin,tsmt,tsrv` for the figures; do not edit them by hand.
 
 ## The sentence for the release
 
-> Of the **15,369** rules specified in the standard for payments, cash management, ATM, card, collateral, trade services, securities clearing, reference data, foreign exchange, account management, authorities and administration (acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv), **5,870** cannot easily be implemented because of
-> interpretive or derivative challenges. This represents **26.0%** of the rules. The type system enforces a further 48,705 members
+> Of the **15,369** rules specified in the standard for payments, cash management, ATM, card, collateral, trade services, securities clearing, reference data, foreign exchange, account management, authorities and administration (acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv), **3,436** cannot easily be implemented because of
+> interpretive or derivative challenges. This represents **22.4%** of the rules. The type system enforces a further 48,705 members
 > (the formats, lengths and code sets of the standard), and 1,771 guidelines are left to the user interface. The rules for these will
 > be tightened over time, with 100% the eventual goal.
 
-The 3,731 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
+The 3,436 are the known issues, below; nothing is left to do. The numbers are the script's, at the snapshot date.
 
 ## The rule for a known issue
 
@@ -62,7 +61,7 @@ this file, and as a comment in the validator.
 A reading that we have written ourselves (`translations/`) is held to the same standard: reviewed against the text, tested (`reading_cases.py`: 118 of the 120 distinct readings, 3,139 cases, run against the generated validators, none differs), and
 when it is doubtful moved here and relaxed, not kept as an error.
 
-## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (3,731)
+## The known issues of acmt, admi, auth, caaa, caad, caam, cafc, cafm, cafr, cain, camt, canm, casp, casr, catm, catp, colr, fxtr, head, nvlp, pacs, pain, reda, remt, secl, seev, semt, sese, setr, supl, trck, trea, tsin, tsmt and tsrv (3,436)
 
 | Rule | Where | Why it cannot be checked |
 |---|---:|---|
