@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines an encapsulated form of an ISO 20022 message and, if present, its associated Business Application Header. The encapsulation guarantees uniqueness of ID/IDREFs though the use of the Prefix element. This element can be added during message preparation to ID/IDREFs. In order to verify the signature in the Hdr element or inside the encapsulated message, for each occurrence of an ID orIDREF that possesses the same value as a prefix, the prefix part is removed before signature verification. This is not done for surrounding signatures.
 /// </remarks>
-[UncheckedSpecificationRule("NameSpaceRule", "The name space of the Msg MUST be one of the registered ISO 20022 messages.", "The element Msg holds a document of another message; whether its namespace is one of the registered ISO 20022 messages needs the register of messages, which is not in the data of this message.")]
+[DelegatedSpecificationRule("NameSpaceRule", "The name space of the Msg MUST be one of the registered ISO 20022 messages.", "The element Msg holds a document of another message; whether its namespace is one of the registered ISO 20022 messages needs the register of messages, which is not in the data of this message.")]
 public partial class EncapsulatedBusinessMessage1Validator : AbstractValidator<IEncapsulatedBusinessMessage1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,8 +21,9 @@ public partial class EncapsulatedBusinessMessage1Validator : AbstractValidator<I
         RuleFor(x => x.Partial).NotDefaultValue().WithMessage("EncapsulatedBusinessMessage1.Partial is required (1..1)."); 
         RuleFor(x => x.Message).NotNull().WithMessage("EncapsulatedBusinessMessage1.Message is required (1..1)."); 
 
-        // NameSpaceRule: a known issue (docs/KnownRuleChallenges.md), not checked: The element Msg holds a document of another message; whether its namespace is one of the registered ISO 20022 messages needs the register of messages, which is not in the data of this message.
+        // NameSpaceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: The element Msg holds a document of another message; whether its namespace is one of the registered ISO 20022 messages needs the register of messages, which is not in the data of this message.
         //   The name space of the Msg MUST be one of the registered ISO 20022 messages.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "NameSpaceRule", "EncapsulatedBusinessMessage1", "The name space of the Msg MUST be one of the registered ISO 20022 messages."));
 
         AddHandWrittenRules();
     }

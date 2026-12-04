@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// A safekeeping account is an account on which a securities entry is made.
 /// </remarks>
+[DelegatedSpecificationRule("RightsHolderMultiplicty1Guideline", "It is recommended that RightsHolder can only be repetitive in case of joint ownership.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("BalanceQall1Rule", "If SubAccountDetails/Identification is present, then InstructedBalance/Balance/Code \"QALL\" is not allowed in any occurrence of InstructedBalance.")]
 public partial class SafekeepingAccount4Validator : AbstractValidator<ISafekeepingAccount4>
 {
@@ -28,8 +29,9 @@ public partial class SafekeepingAccount4Validator : AbstractValidator<ISafekeepi
         RuleFor(x => x.RightsHolder).MaximumItems(10).WithMessage("SafekeepingAccount4.RightsHolder may have at most 10 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification9ChoiceValidator!);
 
-        // RightsHolderMultiplicty1Guideline: a guideline of the specification, not a rule to check:
+        // RightsHolderMultiplicty1Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that RightsHolder can only be repetitive in case of joint ownership.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "RightsHolderMultiplicty1Guideline", "SafekeepingAccount4", "It is recommended that RightsHolder can only be repetitive in case of joint ownership."));
 
         // ── BalanceQall1Rule ── if SubAccountDetails.Identification is present: InstructedBalance[*].Balance.Code is absent
         // If SubAccountDetails/Identification is present, then InstructedBalance/Balance/Code "QALL" is not allowed in any occurrence of InstructedBalance.

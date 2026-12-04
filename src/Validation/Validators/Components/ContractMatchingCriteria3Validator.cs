@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Compares information related to both sides of a contract.
 /// </remarks>
-[UncheckedSpecificationRule("OneElementPresentRule", "At least one element must be present.", "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed")]
+[DelegatedSpecificationRule("OneElementPresentRule", "At least one element must be present.", "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed")]
 public partial class ContractMatchingCriteria3Validator : AbstractValidator<IContractMatchingCriteria3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -36,8 +36,9 @@ public partial class ContractMatchingCriteria3Validator : AbstractValidator<ICon
         RuleFor(x => x.SettlementCurrency).SetValidator(compareActiveOrHistoricCurrencyCode1Validator!);
         RuleFor(x => x.SettlementCurrencySecondLeg).SetValidator(compareActiveOrHistoricCurrencyCode1Validator!);
 
-        // OneElementPresentRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed
+        // OneElementPresentRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed
         //   At least one element must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OneElementPresentRule", "ContractMatchingCriteria3", "At least one element must be present."));
 
         AddHandWrittenRules();
     }

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Additional information that can not be captured in the structured fields and/or any other specific block.
 /// </remarks>
-[UncheckedSpecificationRule("SupplementaryDataRule", "This component may not be used without the explicit approval of a SEG and submission to the RA of ISO 20022 compliant structure(s) to be used in the Envelope element.", "a matter of governance (approval of a standards evaluation group), not of the message's data")]
+[DelegatedSpecificationRule("SupplementaryDataRule", "This component may not be used without the explicit approval of a SEG and submission to the RA of ISO 20022 compliant structure(s) to be used in the Envelope element.", "a matter of governance (approval of a standards evaluation group), not of the message's data")]
 public partial class SupplementaryData1Validator : AbstractValidator<ISupplementaryData1>
 {
     /// <summary>Validates the type.</summary>
@@ -17,8 +17,9 @@ public partial class SupplementaryData1Validator : AbstractValidator<ISupplement
     {
         RuleFor(x => x.Envelope).NotNull().WithMessage("SupplementaryData1.Envelope is required (1..1)."); 
 
-        // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: a matter of governance (approval of a standards evaluation group), not of the message's data
+        // SupplementaryDataRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: a matter of governance (approval of a standards evaluation group), not of the message's data
         //   This component may not be used without the explicit approval of a SEG and submission to the RA of ISO 20022 compliant structure(s) to be used in the Envelope element.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SupplementaryDataRule", "SupplementaryData1", "This component may not be used without the explicit approval of a SEG and submission to the RA of ISO 20022 compliant structure(s) to be used in the Envelope element."));
 
         AddHandWrittenRules();
     }

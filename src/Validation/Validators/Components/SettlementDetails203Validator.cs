@@ -10,7 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Details of settlement of a transaction.
 /// </remarks>
 [SpecificationRule("SettlementDetailsRule", "If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer.")]
-[UncheckedSpecificationRule("CashClearingSystemRule", "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSDs and central banks.", "Governance of who may use the codes (only agents directly involved in the settlement process): not checkable on the message.")]
+[DelegatedSpecificationRule("CashClearingSystemRule", "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSDs and central banks.", "Governance of who may use the codes (only agents directly involved in the settlement process): not checkable on the message.")]
 public partial class SettlementDetails203Validator : AbstractValidator<ISettlementDetails203>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -72,8 +72,9 @@ public partial class SettlementDetails203Validator : AbstractValidator<ISettleme
                 ctx.Report("SettlementDetailsRule", "SettlementDetails203: If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer. (SettlementDetailsRule).", finding.Property, finding.Detail);
         });
 
-        // CashClearingSystemRule: a known issue (docs/KnownRuleChallenges.md), not checked: Governance of who may use the codes (only agents directly involved in the settlement process): not checkable on the message.
+        // CashClearingSystemRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Governance of who may use the codes (only agents directly involved in the settlement process): not checkable on the message.
         //   The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSDs and central banks.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CashClearingSystemRule", "SettlementDetails203", "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSDs and central banks."));
 
         AddHandWrittenRules();
     }

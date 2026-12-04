@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Context, or geographic environment, in which trading parties may meet in order to negotiate and execute trades among themselves.
 /// </remarks>
-[UncheckedSpecificationRule("Coexistence35to30TextFieldRule", "During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.", "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)")]
+[DelegatedSpecificationRule("Coexistence35to30TextFieldRule", "During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.", "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)")]
 public partial class MarketIdentification6Validator : AbstractValidator<IMarketIdentification6>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -22,8 +22,9 @@ public partial class MarketIdentification6Validator : AbstractValidator<IMarketI
         RuleFor(x => x.Type).NotNull().WithMessage("MarketIdentification6.Type is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(marketType4ChoiceValidator!);
 
-        // Coexistence35to30TextFieldRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+        // Coexistence35to30TextFieldRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "Coexistence35to30TextFieldRule", "MarketIdentification6", "During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’."));
 
         AddHandWrittenRules();
     }

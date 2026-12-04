@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information which describes the organisation.
 /// </remarks>
-[UncheckedSpecificationRule("OrganisationIdentificationRule", "In case of conflict between the Organisation Identification and the Full Legal Name, it is recommended that the account servicer ask for clarification by means of an AdditionalInformationRequest message.", "a recommendation ('it is recommended') about what the account servicer does on a conflict, with another message; not a condition on the elements")]
+[DelegatedSpecificationRule("OrganisationIdentificationRule", "In case of conflict between the Organisation Identification and the Full Legal Name, it is recommended that the account servicer ask for clarification by means of an AdditionalInformationRequest message.", "a recommendation ('it is recommended') about what the account servicer does on a conflict, with another message; not a condition on the elements")]
 public partial class Organisation44Validator : AbstractValidator<IOrganisation44>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,8 +20,9 @@ public partial class Organisation44Validator : AbstractValidator<IOrganisation44
         RuleFor(x => x.OrganisationIdentification).NotNull().WithMessage("Organisation44.OrganisationIdentification is required (1..1)."); 
         RuleFor(x => x.OrganisationIdentification).SetValidator(organisationIdentification39Validator!);
 
-        // OrganisationIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: a recommendation ('it is recommended') about what the account servicer does on a conflict, with another message; not a condition on the elements
+        // OrganisationIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: a recommendation ('it is recommended') about what the account servicer does on a conflict, with another message; not a condition on the elements
         //   In case of conflict between the Organisation Identification and the Full Legal Name, it is recommended that the account servicer ask for clarification by means of an AdditionalInformationRequest message.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OrganisationIdentificationRule", "Organisation44", "In case of conflict between the Organisation Identification and the Full Legal Name, it is recommended that the account servicer ask for clarification by means of an AdditionalInformationRequest message."));
 
         AddHandWrittenRules();
     }

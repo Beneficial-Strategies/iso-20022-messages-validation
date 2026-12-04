@@ -30,7 +30,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 [SpecificationRule("InferredMatchingStatusStatusPresenceRule", "If ProcessingStatus, MatchingStatus and SettlementStatus are absent, the InferredMatchingStatus must be present.")]
 [SpecificationRule("CoexistenceCharacterSetXRule", "During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.")]
 [SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
-[UncheckedSpecificationRule("SettlementStatusAndMatchedRule", "If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data")]
+[DelegatedSpecificationRule("SettlementStatusAndMatchedRule", "If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data")]
+[DelegatedSpecificationRule("SecuritiesMarketPracticeGroupGuideline", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.", "a guideline of the specification: advice, not a condition", true)]
 public partial class SecuritiesSettlementTransactionStatusAdviceV02Validator : AbstractValidator<ISecuritiesSettlementTransactionStatusAdviceV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -128,11 +129,13 @@ public partial class SecuritiesSettlementTransactionStatusAdviceV02Validator : A
                 ctx.Report("CoexistenceIdentificationRule", "SecuritiesSettlementTransactionStatusAdviceV02: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
-        // SettlementStatusAndMatchedRule: a known issue (docs/KnownRuleChallenges.md), not checked: describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data
+        // SettlementStatusAndMatchedRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data
         //   If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SettlementStatusAndMatchedRule", "SecuritiesSettlementTransactionStatusAdviceV02", "If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer)."));
 
-        // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, not a rule to check:
+        // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, delegated to the caller:
         //   The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "SecuritiesMarketPracticeGroupGuideline", "SecuritiesSettlementTransactionStatusAdviceV02", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info."));
 
         AddHandWrittenRules();
     }

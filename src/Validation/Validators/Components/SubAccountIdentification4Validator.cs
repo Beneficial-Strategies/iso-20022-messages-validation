@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Business relationship between two entities; one entity is the account owner, the other entity is the account servicer.
 /// </remarks>
-[UncheckedSpecificationRule("TransactionOnSubAccountRule", "If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either TransactionOnAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnAccount and SubAccountDetails are not allowed.", "the text is that of another type: it names StatementGeneralDetails/ActivityIndicator, TransactionOnAccount and SubAccountDetails, which SubAccountIdentification4 does not have (it has Identification, ActivityIndicator and TransactionOnSubAccount): a defect of the specification, not guessed")]
+[DelegatedSpecificationRule("TransactionOnSubAccountRule", "If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either TransactionOnAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnAccount and SubAccountDetails are not allowed.", "the text is that of another type: it names StatementGeneralDetails/ActivityIndicator, TransactionOnAccount and SubAccountDetails, which SubAccountIdentification4 does not have (it has Identification, ActivityIndicator and TransactionOnSubAccount): a defect of the specification, not guessed")]
 public partial class SubAccountIdentification4Validator : AbstractValidator<ISubAccountIdentification4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,8 +23,9 @@ public partial class SubAccountIdentification4Validator : AbstractValidator<ISub
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("SubAccountIdentification4.ActivityIndicator is required (1..1)."); 
         RuleForEach(x => x.TransactionOnSubAccount).SetValidator(investmentFundTransactionsByFund1Validator!);
 
-        // TransactionOnSubAccountRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text is that of another type: it names StatementGeneralDetails/ActivityIndicator, TransactionOnAccount and SubAccountDetails, which SubAccountIdentification4 does not have (it has Identification, ActivityIndicator and TransactionOnSubAccount): a defect of the specification, not guessed
+        // TransactionOnSubAccountRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text is that of another type: it names StatementGeneralDetails/ActivityIndicator, TransactionOnAccount and SubAccountDetails, which SubAccountIdentification4 does not have (it has Identification, ActivityIndicator and TransactionOnSubAccount): a defect of the specification, not guessed
         //   If StatementGeneralDetails/ActivityIndicator is "true" or "1" (Yes), then either TransactionOnAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is "false" or "0" (No), then TransactionOnAccount and SubAccountDetails are not allowed.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TransactionOnSubAccountRule", "SubAccountIdentification4", "If StatementGeneralDetails/ActivityIndicator is \"true\" or \"1\" (Yes), then either TransactionOnAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is \"false\" or \"0\" (No), then TransactionOnAccount and SubAccountDetails are not allowed."));
 
         AddHandWrittenRules();
     }

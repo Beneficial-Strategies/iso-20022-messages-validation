@@ -13,6 +13,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 [SpecificationRule("Party3PresenceRule", "If Party3 is present, then Party2 must be present.")]
 [SpecificationRule("Party4PresenceRule", "If Party4 is present, then Party3 must be present.")]
 [SpecificationRule("Party5PresenceRule", "If Party5 is present, then Party4 must be present.")]
+[DelegatedSpecificationRule("DepositoryGuideline", "In a delivery, the receiving depository is to be understood as the requested depository of the receiving counterparty. In a receive, the delivering depository is to be understood as the requested depository of the delivering counterparty. The field must be populated with the BIC of a national or international CSD. When no CSD exists in a particular market, the stock exchange BIC will be used. Country code should be used for settlement taking place outside of an institution published in the PSET's BIC list. This includes physical deliveries and investment funds not settling at a CSD. The format and content of the settlement party sequences will comply with the market practices published for the counterparty depository included in the message. For more details, see the relevant market practice document on www.smpg.info.", "a guideline of the specification: advice, not a condition", true)]
 public partial class SettlementParties23Validator : AbstractValidator<ISettlementParties23>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -80,8 +81,9 @@ public partial class SettlementParties23Validator : AbstractValidator<ISettlemen
             }
         });
 
-        // DepositoryGuideline: a guideline of the specification, not a rule to check:
+        // DepositoryGuideline: a guideline of the specification, delegated to the caller:
         //   In a delivery, the receiving depository is to be understood as the requested depository of the receiving counterparty. In a receive, the delivering depository is to be understood as the requested depository of the delivering counterparty. The field must be populated with the BIC of a national or international CSD. When no CSD exists in a particular market, the stock exchange BIC will be used. Country code should be used for settlement taking place outside of an institution published in the PSET's BIC list. This includes physical deliveries and investment funds not settling at a CSD. The format and content of the settlement party sequences will comply with the market practices published for the counterparty depository included in the message. For more details, see the relevant market practice document on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "DepositoryGuideline", "SettlementParties23", "In a delivery, the receiving depository is to be understood as the requested depository of the receiving counterparty. In a receive, the delivering depository is to be understood as the requested depository of the delivering counterparty. The field must be populated with the BIC of a national or international CSD. When no CSD exists in a particular market, the stock exchange BIC will be used. Country code should be used for settlement taking place outside of an institution published in the PSET's BIC list. This includes physical deliveries and investment funds not settling at a CSD. The format and content of the settlement party sequences will comply with the market practices published for the counterparty depository included in the message. For more details, see the relevant market practice document on www.smpg.info."));
 
         AddHandWrittenRules();
     }

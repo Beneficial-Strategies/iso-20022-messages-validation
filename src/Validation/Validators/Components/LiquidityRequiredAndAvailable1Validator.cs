@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Obligations of a legal entity or other financial construct that must be met in cash and the resources such legal entity of financial construct has available to meet those obligations.
 /// </remarks>
-[UncheckedSpecificationRule("LiquidityHorizonRule", "In each iteration, the value of LiquidityHorizon must be different.", "Checkable only across the repetitions of the type, which the parent holds (not the type itself): the rule is the parent's.")]
+[DelegatedSpecificationRule("LiquidityHorizonRule", "In each iteration, the value of LiquidityHorizon must be different.", "Checkable only across the repetitions of the type, which the parent holds (not the type itself): the rule is the parent's.")]
 public partial class LiquidityRequiredAndAvailable1Validator : AbstractValidator<ILiquidityRequiredAndAvailable1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,8 +23,9 @@ public partial class LiquidityRequiredAndAvailable1Validator : AbstractValidator
         RuleFor(x => x.StressLiquidResourceRequirement).NotNull().WithMessage("LiquidityRequiredAndAvailable1.StressLiquidResourceRequirement is required (1..1)."); 
         RuleFor(x => x.StressLiquidResourceRequirement).SetValidator(stressLiquidResourceRequirement1Validator!);
 
-        // LiquidityHorizonRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable only across the repetitions of the type, which the parent holds (not the type itself): the rule is the parent's.
+        // LiquidityHorizonRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable only across the repetitions of the type, which the parent holds (not the type itself): the rule is the parent's.
         //   In each iteration, the value of LiquidityHorizon must be different.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "LiquidityHorizonRule", "LiquidityRequiredAndAvailable1", "In each iteration, the value of LiquidityHorizon must be different."));
 
         AddHandWrittenRules();
     }

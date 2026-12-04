@@ -28,6 +28,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// If the status being reported is either confirmation rejected or amendment rejected, then a reason for the rejection must be given.
 /// The individual order confirmation or confirmation amendment for which the status is given is identified with its order reference. The message identification of the message in which the individual order confirmation or confirmation amendment was conveyed may also be quoted in RelatedReference, but this is not recommended.
 /// </remarks>
+[DelegatedSpecificationRule("RelatedReferenceGuideline", "If RelatedReference/MessageName is present, it must contain 515 or must start with setr.003, setr.006, setr.009, setr.012, setr.015, setr.047, setr.048, setr.049, setr.050, setr.051, setr.052, setr.053, setr.054, setr.055,setr.056 or setr.058 and RelatedReference/Reference must contain the reference of a message in this list.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("OtherReferenceGuideline", "OtherReference should be used to reference an order confirmation, order confirmation cancellation or order confirmation amendment 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "a guideline of the specification: advice, not a condition", true)]
 public partial class OrderConfirmationStatusReportV01Validator : AbstractValidator<IOrderConfirmationStatusReportV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -48,11 +50,13 @@ public partial class OrderConfirmationStatusReportV01Validator : AbstractValidat
         RuleForEach(x => x.IndividualOrderConfirmationDetailsReport).SetValidator(individualOrderConfirmationStatusAndReason1Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 
-        // RelatedReferenceGuideline: a guideline of the specification, not a rule to check:
+        // RelatedReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   If RelatedReference/MessageName is present, it must contain 515 or must start with setr.003, setr.006, setr.009, setr.012, setr.015, setr.047, setr.048, setr.049, setr.050, setr.051, setr.052, setr.053, setr.054, setr.055,setr.056 or setr.058 and RelatedReference/Reference must contain the reference of a message in this list.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "RelatedReferenceGuideline", "OrderConfirmationStatusReportV01", "If RelatedReference/MessageName is present, it must contain 515 or must start with setr.003, setr.006, setr.009, setr.012, setr.015, setr.047, setr.048, setr.049, setr.050, setr.051, setr.052, setr.053, setr.054, setr.055,setr.056 or setr.058 and RelatedReference/Reference must contain the reference of a message in this list."));
 
-        // OtherReferenceGuideline: a guideline of the specification, not a rule to check:
+        // OtherReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   OtherReference should be used to reference an order confirmation, order confirmation cancellation or order confirmation amendment 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OtherReferenceGuideline", "OrderConfirmationStatusReportV01", "OtherReference should be used to reference an order confirmation, order confirmation cancellation or order confirmation amendment 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."));
 
         AddHandWrittenRules();
     }

@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Set of characteristics shared by all individual transactions included in the message.
 /// </remarks>
 [SpecificationRule("ControlSumAndGroupReversalRule", "If GroupReversal is true, then ControlSum is not allowed.")]
+[DelegatedSpecificationRule("GroupReversalAndNumberOfTransactionsGuideline", "If GroupReversal is true, then NumberOfTransactions equals the number of transactions in the original message.", "a guideline of the specification: advice, not a condition", true)]
 public partial class GroupHeader8Validator : AbstractValidator<IGroupHeader8>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -41,8 +42,9 @@ public partial class GroupHeader8Validator : AbstractValidator<IGroupHeader8>
             }
         });
 
-        // GroupReversalAndNumberOfTransactionsGuideline: a guideline of the specification, not a rule to check:
+        // GroupReversalAndNumberOfTransactionsGuideline: a guideline of the specification, delegated to the caller:
         //   If GroupReversal is true, then NumberOfTransactions equals the number of transactions in the original message.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "GroupReversalAndNumberOfTransactionsGuideline", "GroupHeader8", "If GroupReversal is true, then NumberOfTransactions equals the number of transactions in the original message."));
 
         AddHandWrittenRules();
     }

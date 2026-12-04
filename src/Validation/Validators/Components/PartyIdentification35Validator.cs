@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about identification of the party.
 /// </remarks>
-[UncheckedSpecificationRule("AdditionalInforrmationRule", "The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.", "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)")]
+[DelegatedSpecificationRule("AdditionalInforrmationRule", "The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.", "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)")]
 [SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
 public partial class PartyIdentification35Validator : AbstractValidator<IPartyIdentification35>
 {
@@ -23,8 +23,9 @@ public partial class PartyIdentification35Validator : AbstractValidator<IPartyId
         RuleFor(x => x.Identification).SetValidator(partyIdentification12ChoiceValidator!);
         RuleForEach(x => x.AlternateIdentification).SetValidator(alternatePartyIdentification2Validator!);
 
-        // AdditionalInforrmationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+        // AdditionalInforrmationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
         //   The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AdditionalInforrmationRule", "PartyIdentification35", "The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion."));
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
         // During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.

@@ -14,6 +14,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 [SpecificationRule("BlockTransferTaxFreeCashProtectionRule", "If BlockTransfer is \"false\" or \"0\" (No), then TaxFreeCashProtection is not allowed. If BlockTransfer is \"true\" or \"1\" (Yes), then TaxFreeCashProtection may be present.")]
 [SpecificationRule("TaxFreeCashAmountRule", "If TaxFreeCashProtection is \"false\" or \"0\" (No), then TaxFreeCashAmount is not allowed. If TaxFreeCashProtection is \"true\" or \"1\" (Yes), then TaxFreeCashAmount may be present.")]
 [SpecificationRule("RingFencedDrawdownAssets1Rule", "If DrawdownStatus/Code/NONE (None) is present, then RingFencedDrawdownAssets is not allowed.")]
+[DelegatedSpecificationRule("PensionOrderTypeGuideline", "A pension policy, plan or scheme cannot have both an earmark and a sharing order. If PensionOrder/Type/Code/SHAR is present, then PensionOrder/Type/Code/EARM is not allowed. If PensionOrder/Type/Code/EARM is present, then PensionOrder/Type/Code/SHAR is not allowed.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("TaxFreeCashAndValueRule", "If TaxFreeCashProtection is \"true\" or \"1\" (Yes), then TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme must be present. If TaxFreeCashProtection is \"false\" or \"0\" (Yes), then TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme may be present.")]
 [SpecificationRule("TransferScopeTrancheIdentification1Rule", "If TransferScope/Code/SDDT (DrawdownTranche) is not present, then DrawdownTrancheIdentification is not allowed. If TransferScope/Code/SDDT (DrawdownTranche) is present, then DrawdownTrancheIdentification may be present.")]
 [SpecificationRule("RingFencedDrawdownAssets2Rule", "If DrawdownStatus/Code/PART (Partial) or FULL (Full) is present, then RingFencedDrawdownAssets must be present.")]
@@ -114,8 +115,9 @@ public partial class Pension5Validator : AbstractValidator<IPension5>
             }
         });
 
-        // PensionOrderTypeGuideline: a guideline of the specification, not a rule to check:
+        // PensionOrderTypeGuideline: a guideline of the specification, delegated to the caller:
         //   A pension policy, plan or scheme cannot have both an earmark and a sharing order. If PensionOrder/Type/Code/SHAR is present, then PensionOrder/Type/Code/EARM is not allowed. If PensionOrder/Type/Code/EARM is present, then PensionOrder/Type/Code/SHAR is not allowed.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "PensionOrderTypeGuideline", "Pension5", "A pension policy, plan or scheme cannot have both an earmark and a sharing order. If PensionOrder/Type/Code/SHAR is present, then PensionOrder/Type/Code/EARM is not allowed. If PensionOrder/Type/Code/EARM is present, then PensionOrder/Type/Code/SHAR is not allowed."));
 
         // ── TaxFreeCashAndValueRule ── if TaxFreeCashProtection equals true or TaxFreeCashProtection equals 1: TaxFreeCashAmount is present and ValueOfPensionPolicyOrPlanOrScheme is present
         // If TaxFreeCashProtection is "true" or "1" (Yes), then TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme must be present. If TaxFreeCashProtection is "false" or "0" (Yes), then TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme may be present.

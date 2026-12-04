@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Additional specific modification criteria.
 /// </remarks>
-[UncheckedSpecificationRule("QuantityRule", "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised.", "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.")]
-[UncheckedSpecificationRule("PartyRule", "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified.", "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data")]
+[DelegatedSpecificationRule("QuantityRule", "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised.", "Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.")]
+[DelegatedSpecificationRule("PartyRule", "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified.", "describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data")]
 public partial class AdditionalInformation12Validator : AbstractValidator<IAdditionalInformation12>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -37,11 +37,13 @@ public partial class AdditionalInformation12Validator : AbstractValidator<IAddit
         RuleFor(x => x.ReceivingParty1).SetValidator(partyIdentificationAndAccount146Validator!);
         RuleFor(x => x.ProcessingStatus).SetValidator(processingStatus59ChoiceValidator!);
 
-        // QuantityRule: a known issue (docs/KnownRuleChallenges.md), not checked: Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.
+        // QuantityRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Depends on a pre-agreement between account servicer and account owner and on the intended use of the element: not checkable on the message.
         //   If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "QuantityRule", "AdditionalInformation12", "If pre-agreed between account servicer and account owner, then Quantity will be used to instruct the quantity of securities that should be partially processed, for example, partially authorised."));
 
-        // PartyRule: a known issue (docs/KnownRuleChallenges.md), not checked: describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data
+        // PartyRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: describes that some fields are in the message only to identify the transaction and cannot be modified by the request: guidance on the use of the message, no condition on the data
         //   Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PartyRule", "AdditionalInformation12", "Investor, DeliveringParty1 and ReceivingParty1 cannot be requested to be modified using the SecuritiesSettlementConditionModificationRequest. These fields are made available in the SecuritiesSettlementConditionModificationRequest to enable the processing of the request vis-a-vis the transaction requested to be modified."));
 
         AddHandWrittenRules();
     }

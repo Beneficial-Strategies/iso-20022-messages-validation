@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the details of the transaction.
 /// </remarks>
-[UncheckedSpecificationRule("NoAccountOwnerTransactionIdentificationRule", "If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF.", "whether a reference is available to the sender is not in the message data")]
+[DelegatedSpecificationRule("NoAccountOwnerTransactionIdentificationRule", "If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF.", "whether a reference is available to the sender is not in the message data")]
 [SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
 public partial class Transaction12Validator : AbstractValidator<ITransaction12>
 {
@@ -23,8 +23,9 @@ public partial class Transaction12Validator : AbstractValidator<ITransaction12>
         RuleFor(x => x.TransactionDetails).SetValidator(transactionDetails25Validator!);
         RuleForEach(x => x.StatusAndReason).SetValidator(statusAndReason2Validator!);
 
-        // NoAccountOwnerTransactionIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether a reference is available to the sender is not in the message data
+        // NoAccountOwnerTransactionIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether a reference is available to the sender is not in the message data
         //   If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "NoAccountOwnerTransactionIdentificationRule", "Transaction12", "If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF."));
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
         // During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.

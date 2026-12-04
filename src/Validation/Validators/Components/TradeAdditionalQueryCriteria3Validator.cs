@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Query criteria regarding action type, product classification, venue of execution, asset class, corporate sector nature of counterparty.
 /// </remarks>
-[UncheckedSpecificationRule("OneElementPresentRule", "At least one of the 6 elements must be present.", "the text does not name the six elements it means ('the 6 elements'): no reading is guessed")]
+[DelegatedSpecificationRule("OneElementPresentRule", "At least one of the 6 elements must be present.", "the text does not name the six elements it means ('the 6 elements'): no reading is guessed")]
 public partial class TradeAdditionalQueryCriteria3Validator : AbstractValidator<ITradeAdditionalQueryCriteria3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,8 +23,9 @@ public partial class TradeAdditionalQueryCriteria3Validator : AbstractValidator<
         RuleFor(x => x.CorporateSector).SetValidator(corporateSectorCriteria3Validator!);
         RuleFor(x => x.ProductClassification).SetValidator(productClassificationCriteria1Validator!);
 
-        // OneElementPresentRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text does not name the six elements it means ('the 6 elements'): no reading is guessed
+        // OneElementPresentRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text does not name the six elements it means ('the 6 elements'): no reading is guessed
         //   At least one of the 6 elements must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OneElementPresentRule", "TradeAdditionalQueryCriteria3", "At least one of the 6 elements must be present."));
 
         AddHandWrittenRules();
     }

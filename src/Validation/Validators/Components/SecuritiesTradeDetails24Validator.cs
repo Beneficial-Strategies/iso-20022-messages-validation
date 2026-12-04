@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the securities trade.
 /// </remarks>
-[UncheckedSpecificationRule("TradeDateRule", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.", "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it")]
+[DelegatedSpecificationRule("TradeDateRule", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.", "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it")]
 [SpecificationRule("SettlementAmountRule", "If the instruction is against payment, then SettlementAmount must be present.")]
 [SpecificationRule("ReceivingParty1Rule", "If the instruction is a delivery, then ReceivingParty 1 must be present.")]
 [SpecificationRule("DeliveringParty1Rule", "If the instruction is a receive, then DeliveringParty1 must be present.")]
@@ -50,8 +50,9 @@ public partial class SecuritiesTradeDetails24Validator : AbstractValidator<ISecu
         RuleFor(x => x.OtherBusinessParties).SetValidator(otherParties10Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // TradeDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
+        // TradeDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
         //   If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TradeDateRule", "SecuritiesTradeDetails24", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC."));
 
         // ── SettlementAmountRule ── if Payment equals AgainstPaymentSettlement: SettlementAmount is present
         // If the instruction is against payment, then SettlementAmount must be present.

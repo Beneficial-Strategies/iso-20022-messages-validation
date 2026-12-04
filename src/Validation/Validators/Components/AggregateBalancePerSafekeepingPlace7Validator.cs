@@ -9,7 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Net position of a segregated holding, in a single security, within the overall position held in a securities account at a specified place of safekeeping.
 /// </remarks>
-[UncheckedSpecificationRule("HoldingAdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.", "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text")]
+[DelegatedSpecificationRule("AggregateBalanceGuideline", "If AvailableQuantity and NotAvailableQuantity are both present, then the AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("HoldingAdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.", "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text")]
 [SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class AggregateBalancePerSafekeepingPlace7Validator : AbstractValidator<IAggregateBalancePerSafekeepingPlace7>
 {
@@ -42,11 +43,13 @@ public partial class AggregateBalancePerSafekeepingPlace7Validator : AbstractVal
         RuleForEach(x => x.BalanceBreakdown).SetValidator(subBalanceInformation6Validator!);
         RuleForEach(x => x.AdditionalBalanceBreakdown).SetValidator(additionalBalanceInformation6Validator!);
 
-        // AggregateBalanceGuideline: a guideline of the specification, not a rule to check:
+        // AggregateBalanceGuideline: a guideline of the specification, delegated to the caller:
         //   If AvailableQuantity and NotAvailableQuantity are both present, then the AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AggregateBalanceGuideline", "AggregateBalancePerSafekeepingPlace7", "If AvailableQuantity and NotAvailableQuantity are both present, then the AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity."));
 
-        // HoldingAdditionalDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text
+        // HoldingAdditionalDetailsRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text
         //   Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "HoldingAdditionalDetailsRule", "AggregateBalancePerSafekeepingPlace7", "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."));
 
         // ── CoexistenceAmountRule ── every amount of the message is at most 15 characters, the decimal point included (while the coexistence is on)
         // During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.

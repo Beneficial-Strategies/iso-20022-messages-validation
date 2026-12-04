@@ -9,9 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the settlement condition modification request.
 /// </remarks>
-[UncheckedSpecificationRule("ModificationRequestPresenceRule", "At least one securities settlement conditions modification request type must be present.", "The text does not say which members are the 'modification request types' (the type mixes request types with references and settings): a specification defect, no reading is guessed")]
+[DelegatedSpecificationRule("ModificationRequestPresenceRule", "At least one securities settlement conditions modification request type must be present.", "The text does not say which members are the 'modification request types' (the type mixes request types with references and settings): a specification defect, no reading is guessed")]
 [SpecificationRule("OtherProcessingRule", "If OtherProcessing is used, then its usage must be pre-agreed between the sender and receiver.")]
-[UncheckedSpecificationRule("SettlementConditionModificationApplicabilityRule", "All settlement condition modification request types do not apply to all account servicers.", "states that not every request type applies to every account servicer: a matter between the parties and not in the message data (and it names no element)")]
+[DelegatedSpecificationRule("SettlementConditionModificationApplicabilityRule", "All settlement condition modification request types do not apply to all account servicers.", "states that not every request type applies to every account servicer: a matter between the parties and not in the message data (and it names no element)")]
 public partial class RequestDetails27Validator : AbstractValidator<IRequestDetails27>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -42,8 +42,9 @@ public partial class RequestDetails27Validator : AbstractValidator<IRequestDetai
         RuleFor(x => x.UnilateralSplit).SetValidator(unilateralSplit3ChoiceValidator!);
         RuleForEach(x => x.Linkages).SetValidator(linkages62Validator!);
 
-        // ModificationRequestPresenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: The text does not say which members are the 'modification request types' (the type mixes request types with references and settings): a specification defect, no reading is guessed
+        // ModificationRequestPresenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: The text does not say which members are the 'modification request types' (the type mixes request types with references and settings): a specification defect, no reading is guessed
         //   At least one securities settlement conditions modification request type must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ModificationRequestPresenceRule", "RequestDetails27", "At least one securities settlement conditions modification request type must be present."));
 
         // ── OtherProcessingRule ── when OtherProcessing is in use, the caller says whether its use was agreed (a failure when it says not)
         // If OtherProcessing is used, then its usage must be pre-agreed between the sender and receiver.
@@ -56,8 +57,9 @@ public partial class RequestDetails27Validator : AbstractValidator<IRequestDetai
                 ctx.Report("OtherProcessingRule", "RequestDetails27: If OtherProcessing is used, then its usage must be pre-agreed between the sender and receiver. (OtherProcessingRule).", finding.Property, finding.Detail);
         });
 
-        // SettlementConditionModificationApplicabilityRule: a known issue (docs/KnownRuleChallenges.md), not checked: states that not every request type applies to every account servicer: a matter between the parties and not in the message data (and it names no element)
+        // SettlementConditionModificationApplicabilityRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: states that not every request type applies to every account servicer: a matter between the parties and not in the message data (and it names no element)
         //   All settlement condition modification request types do not apply to all account servicers.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SettlementConditionModificationApplicabilityRule", "RequestDetails27", "All settlement condition modification request types do not apply to all account servicers."));
 
         AddHandWrittenRules();
     }

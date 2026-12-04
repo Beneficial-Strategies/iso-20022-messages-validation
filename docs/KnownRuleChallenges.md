@@ -4,6 +4,8 @@ What we know about the rules of ISO 20022 that this package cannot yet check com
 "known issues": when every validator has been generated, each entry below that is still open becomes an issue, one per rule or one
 per group of rules with the same profile.
 
+**Every rule below is delegated to the caller.** A rule that the message cannot decide, and every guideline, is given to a delegate of the validation context: `JudgeRule` (`iso.WithRuleJudgement(...)`) for a rule, `CheckGuideline` (`iso.WithGuidelineCheck(...)`) for a guideline, each with the object being examined and the object that holds it; each text returned is a failure (a guideline's, a warning by default), and an empty result is a pass, which is the default. The tables below say why the message cannot decide them.
+
 The numbers are produced by `src/Validation/tools/generator/rule_coverage.py` from the specification as the ISO 20022 MCP server
 serves it (snapshot of 2026-09-04). Run it again before a release; do not edit the numbers by hand.
 

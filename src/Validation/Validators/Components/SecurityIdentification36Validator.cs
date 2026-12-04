@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Security that is a sub-set of an investment fund, and is governed by the same investment fund policy, for example, dividend option or valuation currency.
 /// </remarks>
+[DelegatedSpecificationRule("EMTSecurityIdentificationGuideline", "In the European MiFID Template (EMT v1), the elements Issuer/EmailAddress, Issuer/LEI and IssuerProductGovernanceProcess are not supported.", "a guideline of the specification: advice, not a condition", true)]
 public partial class SecurityIdentification36Validator : AbstractValidator<ISecurityIdentification36>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -37,8 +38,9 @@ public partial class SecurityIdentification36Validator : AbstractValidator<ISecu
         RuleFor(x => x.QuotationType).SetValidator(quotationType1ChoiceValidator!);
         RuleForEach(x => x.AdditionalInformation).SetValidator(additionalInformation15Validator!);
 
-        // EMTSecurityIdentificationGuideline: a guideline of the specification, not a rule to check:
+        // EMTSecurityIdentificationGuideline: a guideline of the specification, delegated to the caller:
         //   In the European MiFID Template (EMT v1), the elements Issuer/EmailAddress, Issuer/LEI and IssuerProductGovernanceProcess are not supported.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "EMTSecurityIdentificationGuideline", "SecurityIdentification36", "In the European MiFID Template (EMT v1), the elements Issuer/EmailAddress, Issuer/LEI and IssuerProductGovernanceProcess are not supported."));
 
         AddHandWrittenRules();
     }

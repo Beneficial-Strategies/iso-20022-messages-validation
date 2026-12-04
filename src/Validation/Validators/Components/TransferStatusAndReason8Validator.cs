@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about the status of a transfer instruction and its reason.
 /// </remarks>
-[UncheckedSpecificationRule("TransferStatusEventType1Rule", "If at least one occurence of TransferEventType is Information (INFO) then TransferStatus/Status/Status must be equal to Received (RECE).", "the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.")]
-[UncheckedSpecificationRule("TransferStatusEventType2Rule", "If at least one occurence of TransferEventType is ConversionStatus (CONV) then TransferStatus/Status/Status must be equal to Received (RECE).", "the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.")]
+[DelegatedSpecificationRule("TransferStatusEventType1Rule", "If at least one occurence of TransferEventType is Information (INFO) then TransferStatus/Status/Status must be equal to Received (RECE).", "the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.")]
+[DelegatedSpecificationRule("TransferStatusEventType2Rule", "If at least one occurence of TransferEventType is ConversionStatus (CONV) then TransferStatus/Status/Status must be equal to Received (RECE).", "the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.")]
 [SpecificationRule("ConversionRule", "If at least one occurence of TransferEventType is ConversionStatus (CONV) then Conversion must be present.")]
 public partial class TransferStatusAndReason8Validator : AbstractValidator<ITransferStatusAndReason8>
 {
@@ -53,11 +53,13 @@ public partial class TransferStatusAndReason8Validator : AbstractValidator<ITran
         RuleFor(x => x.StatusRecipient).SetValidator(partyIdentification139Validator!);
         RuleForEach(x => x.AdditionalInformation).SetValidator(additionalInformation15Validator!);
 
-        // TransferStatusEventType1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.
+        // TransferStatusEventType1Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.
         //   If at least one occurence of TransferEventType is Information (INFO) then TransferStatus/Status/Status must be equal to Received (RECE).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TransferStatusEventType1Rule", "TransferStatusAndReason8", "If at least one occurence of TransferEventType is Information (INFO) then TransferStatus/Status/Status must be equal to Received (RECE)."));
 
-        // TransferStatusEventType2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.
+        // TransferStatusEventType2Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the expression's path TransferStatus/Status/Status goes through a code: TransferStatus is a code (TransferStatus6Code) on this type and has no member Status. A defect of the specification for this type, whose meaning is not guessed.
         //   If at least one occurence of TransferEventType is ConversionStatus (CONV) then TransferStatus/Status/Status must be equal to Received (RECE).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TransferStatusEventType2Rule", "TransferStatusAndReason8", "If at least one occurence of TransferEventType is ConversionStatus (CONV) then TransferStatus/Status/Status must be equal to Received (RECE)."));
 
         // ── ConversionRule ── if TransferEventType[*].Code equals ConversionStatus: Conversion is present
         // If at least one occurence of TransferEventType is ConversionStatus (CONV) then Conversion must be present.

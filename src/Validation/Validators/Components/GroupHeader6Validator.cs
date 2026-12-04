@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of characteristics shared by all individual transactions included in the message.
 /// </remarks>
+[DelegatedSpecificationRule("GroupReturnAndNumberOfTransactionsGuideline", "If GroupReturn is true, then NumberOfTransactions equals the number of transactions in the original message.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("TotalReturnedInterbankSettlementAmountRule", "If TotalReturnedInterbankSettlementAmount is present, then InterbankSettlementDate must be present.")]
 [SpecificationRule("ControlSumAndGroupReturnRule", "If GroupReturn is true, then ControlSum is not allowed.")]
 public partial class GroupHeader6Validator : AbstractValidator<IGroupHeader6>
@@ -29,8 +30,9 @@ public partial class GroupHeader6Validator : AbstractValidator<IGroupHeader6>
         RuleFor(x => x.InstructingAgent).SetValidator(branchAndFinancialInstitutionIdentification3Validator!);
         RuleFor(x => x.InstructedAgent).SetValidator(branchAndFinancialInstitutionIdentification3Validator!);
 
-        // GroupReturnAndNumberOfTransactionsGuideline: a guideline of the specification, not a rule to check:
+        // GroupReturnAndNumberOfTransactionsGuideline: a guideline of the specification, delegated to the caller:
         //   If GroupReturn is true, then NumberOfTransactions equals the number of transactions in the original message.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "GroupReturnAndNumberOfTransactionsGuideline", "GroupHeader6", "If GroupReturn is true, then NumberOfTransactions equals the number of transactions in the original message."));
 
         // ── TotalReturnedInterbankSettlementAmountRule ── if TotalReturnedInterbankSettlementAmount is present: InterbankSettlementDate is present
         // If TotalReturnedInterbankSettlementAmount is present, then InterbankSettlementDate must be present.

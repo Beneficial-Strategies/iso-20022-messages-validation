@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters related to the net position.
 /// </remarks>
-[UncheckedSpecificationRule("ReportNumberRule", "If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc.", "its sentences compare separate messages (the pages of a report, and reports sent one after the other): not checkable on one message")]
+[DelegatedSpecificationRule("ReportNumberRule", "If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc.", "its sentences compare separate messages (the pages of a report, and reports sent one after the other): not checkable on one message")]
 public partial class ReportParameters7Validator : AbstractValidator<IReportParameters7>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -22,8 +22,9 @@ public partial class ReportParameters7Validator : AbstractValidator<IReportParam
         RuleFor(x => x.ReportDateAndTime).SetValidator(dateAndDateTime2ChoiceValidator!);
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("ReportParameters7.ActivityIndicator is required (1..1)."); 
 
-        // ReportNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: its sentences compare separate messages (the pages of a report, and reports sent one after the other): not checkable on one message
+        // ReportNumberRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: its sentences compare separate messages (the pages of a report, and reports sent one after the other): not checkable on one message
         //   If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ReportNumberRule", "ReportParameters7", "If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc."));
 
         AddHandWrittenRules();
     }

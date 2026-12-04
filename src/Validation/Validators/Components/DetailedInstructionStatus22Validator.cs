@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a meeting instruction vote.
 /// </remarks>
+[DelegatedSpecificationRule("RightsHolderMultiplicity1Guideline", "It is recommended that RightsHolder is only present more than once if there is joint ownership.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("SubAccount1Rule", "If SubAccountIdentification is present, then AccountIdentification must be present.")]
 public partial class DetailedInstructionStatus22Validator : AbstractValidator<IDetailedInstructionStatus22>
 {
@@ -33,8 +34,9 @@ public partial class DetailedInstructionStatus22Validator : AbstractValidator<ID
         RuleFor(x => x.VotePerResolution).MaximumItems(1000).WithMessage("DetailedInstructionStatus22.VotePerResolution may have at most 1000 items."); 
         RuleForEach(x => x.VotePerResolution).SetValidator(vote22Validator!);
 
-        // RightsHolderMultiplicity1Guideline: a guideline of the specification, not a rule to check:
+        // RightsHolderMultiplicity1Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that RightsHolder is only present more than once if there is joint ownership.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "RightsHolderMultiplicity1Guideline", "DetailedInstructionStatus22", "It is recommended that RightsHolder is only present more than once if there is joint ownership."));
 
         // ── SubAccount1Rule ── if SubAccountIdentification is present: AccountIdentification is present
         // If SubAccountIdentification is present, then AccountIdentification must be present.

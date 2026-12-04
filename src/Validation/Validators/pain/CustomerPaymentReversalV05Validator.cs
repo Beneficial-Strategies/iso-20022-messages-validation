@@ -16,6 +16,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// </remarks>
 [SpecificationRule("GroupReversalAndPaymentInformationNotPresentRule", "If GroupHeader/GroupReversal is true, then OriginalPaymentInformationAndReversal is not allowed.")]
 [SpecificationRule("GroupReversalAndReasonRule", "If GroupHeader/GroupReversal is true, then OriginalGroupInformation/ReversalReasonInformation/ReversalReason must present.")]
+[DelegatedSpecificationRule("GroupReversalAndNumberOfTransactionsGuideline", "If GroupHeader/GroupReversal is false and OriginalPaymentInformationAndReversal[*]/PaymentInformationReversal is false, then NumberOfTransactions must equal the number of occurrences of OriginalPaymentInformationAndReversal[*]/TransactionInformation.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("GroupReversalAndPaymentInformationPresentRule", "If GroupHeader/GroupReversal is false, then at least one occurrence of OriginalPaymentInformationAndReversal must be present.")]
 [SpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.")]
 public partial class CustomerPaymentReversalV05Validator : AbstractValidator<ICustomerPaymentReversalV05>
@@ -70,8 +71,9 @@ public partial class CustomerPaymentReversalV05Validator : AbstractValidator<ICu
             }
         });
 
-        // GroupReversalAndNumberOfTransactionsGuideline: a guideline of the specification, not a rule to check:
+        // GroupReversalAndNumberOfTransactionsGuideline: a guideline of the specification, delegated to the caller:
         //   If GroupHeader/GroupReversal is false and OriginalPaymentInformationAndReversal[*]/PaymentInformationReversal is false, then NumberOfTransactions must equal the number of occurrences of OriginalPaymentInformationAndReversal[*]/TransactionInformation.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "GroupReversalAndNumberOfTransactionsGuideline", "CustomerPaymentReversalV05", "If GroupHeader/GroupReversal is false and OriginalPaymentInformationAndReversal[*]/PaymentInformationReversal is false, then NumberOfTransactions must equal the number of occurrences of OriginalPaymentInformationAndReversal[*]/TransactionInformation."));
 
         // ── GroupReversalAndPaymentInformationPresentRule ── if GroupHeader.GroupReversal is present and GroupHeader.GroupReversal equals false: OriginalPaymentInformationAndReversal[1] is present
         // If GroupHeader/GroupReversal is false, then at least one occurrence of OriginalPaymentInformationAndReversal must be present.

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies corporate action dates.
 /// </remarks>
-[UncheckedSpecificationRule("EffectiveDateRule", "Effective date is to be used in events where there is no concept of entitlement, for example Name Change (CHAN) or Place of Incorporation (PLAC), and in events where there is a sense of eligibility but with a legal obligation, for example Merger (MRGR).", "usage guidance: says in which events the effective date is to be used; it names no condition on the message data and forbids nothing that can be checked")]
+[DelegatedSpecificationRule("EffectiveDateRule", "Effective date is to be used in events where there is no concept of entitlement, for example Name Change (CHAN) or Place of Incorporation (PLAC), and in events where there is a sense of eligibility but with a legal obligation, for example Merger (MRGR).", "usage guidance: says in which events the effective date is to be used; it names no condition on the message data and forbids nothing that can be checked")]
 public partial class CorporateActionDate61Validator : AbstractValidator<ICorporateActionDate61>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -54,8 +54,9 @@ public partial class CorporateActionDate61Validator : AbstractValidator<ICorpora
         RuleFor(x => x.FilingDate).SetValidator(dateFormat30ChoiceValidator!);
         RuleFor(x => x.HearingDate).SetValidator(dateFormat30ChoiceValidator!);
 
-        // EffectiveDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: says in which events the effective date is to be used; it names no condition on the message data and forbids nothing that can be checked
+        // EffectiveDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance: says in which events the effective date is to be used; it names no condition on the message data and forbids nothing that can be checked
         //   Effective date is to be used in events where there is no concept of entitlement, for example Name Change (CHAN) or Place of Incorporation (PLAC), and in events where there is a sense of eligibility but with a legal obligation, for example Merger (MRGR).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "EffectiveDateRule", "CorporateActionDate61", "Effective date is to be used in events where there is no concept of entitlement, for example Name Change (CHAN) or Place of Incorporation (PLAC), and in events where there is a sense of eligibility but with a legal obligation, for example Merger (MRGR)."));
 
         AddHandWrittenRules();
     }

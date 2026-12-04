@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about cumulative subscriptions.
 /// </remarks>
-[UncheckedSpecificationRule("TotalAmountYearToDateRule", "TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present.", "Checkable (the total equals the sum of EquityComponent and CashComponent, when present), but the reading vocabulary has no sum of two different elements, only of the occurrences of one: a follow-up of the area work.")]
+[DelegatedSpecificationRule("TotalAmountYearToDateRule", "TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present.", "Checkable (the total equals the sum of EquityComponent and CashComponent, when present), but the reading vocabulary has no sum of two different elements, only of the occurrences of one: a follow-up of the area work.")]
 public partial class SubscriptionInformation2Validator : AbstractValidator<ISubscriptionInformation2>
 {
     /// <summary>Validates the type.</summary>
@@ -21,8 +21,9 @@ public partial class SubscriptionInformation2Validator : AbstractValidator<ISubs
         RuleFor(x => x.TotalAmountYearToDate).NotNull().WithMessage("SubscriptionInformation2.TotalAmountYearToDate is required (1..1)."); 
         When(x => x.TotalAmountYearToDate is not null, () => RuleFor(x => (string)x.TotalAmountYearToDate!.Currency).NotEmpty().WithMessage("SubscriptionInformation2.TotalAmountYearToDate.Currency is required.")); 
 
-        // TotalAmountYearToDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the total equals the sum of EquityComponent and CashComponent, when present), but the reading vocabulary has no sum of two different elements, only of the occurrences of one: a follow-up of the area work.
+        // TotalAmountYearToDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (the total equals the sum of EquityComponent and CashComponent, when present), but the reading vocabulary has no sum of two different elements, only of the occurrences of one: a follow-up of the area work.
         //   TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TotalAmountYearToDateRule", "SubscriptionInformation2", "TotalAmountYearToDate must be equal to the sum of EquityComponent and CashComponent if present."));
 
         AddHandWrittenRules();
     }

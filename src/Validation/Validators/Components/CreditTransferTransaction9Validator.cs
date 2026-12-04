@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details specific to the individual transaction(s) included in the message.
 /// </remarks>
+[DelegatedSpecificationRule("UltimateCreditorGuideline", "UltimateCreditor may only be present if different from Creditor.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("IntermediaryAgent2Rule", "If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.")]
 [SpecificationRule("IntermediaryAgent3Rule", "If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present.")]
 [SpecificationRule("IntermediaryAgent1Rule", "If IntermediaryAgent1 is present, then CreditorAgent must be present.")]
@@ -54,8 +55,9 @@ public partial class CreditTransferTransaction9Validator : AbstractValidator<ICr
         RuleForEach(x => x.DirectDebitTransactionInformation).SetValidator(directDebitTransactionInformation15Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // UltimateCreditorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateCreditorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateCreditor may only be present if different from Creditor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateCreditorGuideline", "CreditTransferTransaction9", "UltimateCreditor may only be present if different from Creditor."));
 
         // ── IntermediaryAgent2Rule ── if IntermediaryAgent2 is present: IntermediaryAgent1 is present
         // If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.

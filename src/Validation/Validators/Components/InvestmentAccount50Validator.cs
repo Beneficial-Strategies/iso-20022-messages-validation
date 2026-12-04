@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a securities account and its characteristics.
 /// </remarks>
+[DelegatedSpecificationRule("FundDetailsGuideline", "FundDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("IncomePreferenceReinvestment1Rule", "If IncomePreference is CASH (Cash), then ReinvestmentDetails is not allowed.")]
 [SpecificationRule("ReinvestmentPercentage1Rule", "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100.")]
 public partial class InvestmentAccount50Validator : AbstractValidator<IInvestmentAccount50>
@@ -73,8 +74,9 @@ public partial class InvestmentAccount50Validator : AbstractValidator<IInvestmen
         RuleForEach(x => x.InvestorProfile).SetValidator(investorProfile1Validator!);
         RuleFor(x => x.FiscalYear).SetValidator(fiscalYear1ChoiceValidator!);
 
-        // FundDetailsGuideline: a guideline of the specification, not a rule to check:
+        // FundDetailsGuideline: a guideline of the specification, delegated to the caller:
         //   FundDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "FundDetailsGuideline", "InvestmentAccount50", "FundDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified."));
 
         // ── IncomePreferenceReinvestment1Rule ── if IncomePreference equals Cash: ReinvestmentDetails[*] is absent
         // If IncomePreference is CASH (Cash), then ReinvestmentDetails is not allowed.

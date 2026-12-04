@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Closing balance for the statement period (final closing balance) or of this page (intermediary closing balance).
 /// </remarks>
-[UncheckedSpecificationRule("ShortLongDefaultRule", "If Shortlong is absent, then the default is long, that is, balance is positive.", "gives the meaning of an absent 'Shortlong' (a default of long, balance positive), but the element of the type is ShortLongIndicator and it is mandatory (1..1), so the case cannot occur: a defect of the specification, not guessed")]
+[DelegatedSpecificationRule("ShortLongDefaultRule", "If Shortlong is absent, then the default is long, that is, balance is positive.", "gives the meaning of an absent 'Shortlong' (a default of long, balance positive), but the element of the type is ShortLongIndicator and it is mandatory (1..1), so the case cannot occur: a defect of the specification, not guessed")]
 public partial class ClosingBalance3Validator : AbstractValidator<IClosingBalance3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,8 +20,9 @@ public partial class ClosingBalance3Validator : AbstractValidator<IClosingBalanc
         RuleFor(x => x.ClosingBalance).NotNull().WithMessage("ClosingBalance3.ClosingBalance is required (1..1)."); 
         RuleFor(x => x.ClosingBalance).SetValidator(closingBalance4ChoiceValidator!);
 
-        // ShortLongDefaultRule: a known issue (docs/KnownRuleChallenges.md), not checked: gives the meaning of an absent 'Shortlong' (a default of long, balance positive), but the element of the type is ShortLongIndicator and it is mandatory (1..1), so the case cannot occur: a defect of the specification, not guessed
+        // ShortLongDefaultRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: gives the meaning of an absent 'Shortlong' (a default of long, balance positive), but the element of the type is ShortLongIndicator and it is mandatory (1..1), so the case cannot occur: a defect of the specification, not guessed
         //   If Shortlong is absent, then the default is long, that is, balance is positive.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ShortLongDefaultRule", "ClosingBalance3", "If Shortlong is absent, then the default is long, that is, balance is positive."));
 
         AddHandWrittenRules();
     }

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to an identification, for example, party identification or account identification.
 /// </remarks>
-[UncheckedSpecificationRule("CoexistenceIssuerSchemeNameRule", "During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName. In this message subset, a restricted data type was implemented to comply with this coexistence rule.", "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message); the restricted data type is what implements it")]
+[DelegatedSpecificationRule("CoexistenceIssuerSchemeNameRule", "During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName. In this message subset, a restricted data type was implemented to comply with this coexistence rule.", "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message); the restricted data type is what implements it")]
 public partial class GenericIdentification25Validator : AbstractValidator<IGenericIdentification25>
 {
     /// <summary>Validates the type.</summary>
@@ -18,8 +18,9 @@ public partial class GenericIdentification25Validator : AbstractValidator<IGener
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("GenericIdentification25.Identification is required (1..1)."); 
         RuleFor(x => x.Issuer).NotDefaultValue().WithMessage("GenericIdentification25.Issuer is required (1..1)."); 
 
-        // CoexistenceIssuerSchemeNameRule: a known issue (docs/KnownRuleChallenges.md), not checked: applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message); the restricted data type is what implements it
+        // CoexistenceIssuerSchemeNameRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message); the restricted data type is what implements it
         //   During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName. In this message subset, a restricted data type was implemented to comply with this coexistence rule.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CoexistenceIssuerSchemeNameRule", "GenericIdentification25", "During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName. In this message subset, a restricted data type was implemented to comply with this coexistence rule."));
 
         AddHandWrittenRules();
     }

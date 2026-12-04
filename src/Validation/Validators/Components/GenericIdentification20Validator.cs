@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to an identification, for example, party identification or account identification.
 /// </remarks>
-[UncheckedSpecificationRule("CoexistenceIssuerSchemeNameRule", "During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName.", "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names")]
+[DelegatedSpecificationRule("CoexistenceIssuerSchemeNameRule", "During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName.", "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names")]
 public partial class GenericIdentification20Validator : AbstractValidator<IGenericIdentification20>
 {
     /// <summary>Validates the type.</summary>
@@ -18,8 +18,9 @@ public partial class GenericIdentification20Validator : AbstractValidator<IGener
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("GenericIdentification20.Identification is required (1..1)."); 
         RuleFor(x => x.Issuer).NotDefaultValue().WithMessage("GenericIdentification20.Issuer is required (1..1)."); 
 
-        // CoexistenceIssuerSchemeNameRule: a known issue (docs/KnownRuleChallenges.md), not checked: applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names
+        // CoexistenceIssuerSchemeNameRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message) and needs the register of issuers and scheme names
         //   During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CoexistenceIssuerSchemeNameRule", "GenericIdentification20", "During ISO 15022-20022 coexistence, Issuer length must be 4 characters and SchemeName length must be 4 characters or less. Issuer and Scheme Name must be an ISO registered Issuer and SchemeName."));
 
         AddHandWrittenRules();
     }

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters applied to the settlement of a security transfer.
 /// </remarks>
-[UncheckedSpecificationRule("TotalUnitsNumberRule", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber else PortfolioTransferOutRate must be present.", "names TotalUnitsNumber and PortfolioTransferOutRate, neither of which is a member of this type (it has Quantity and UnitsDetails), and UnitsDetails/UnitsNumber is not an element of it either: no reading is guessed, a mistake in the specification's text for this type")]
+[DelegatedSpecificationRule("TotalUnitsNumberRule", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber else PortfolioTransferOutRate must be present.", "names TotalUnitsNumber and PortfolioTransferOutRate, neither of which is a member of this type (it has Quantity and UnitsDetails), and UnitsDetails/UnitsNumber is not an element of it either: no reading is guessed, a mistake in the specification's text for this type")]
 public partial class Transfer12Validator : AbstractValidator<ITransfer12>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -27,8 +27,9 @@ public partial class Transfer12Validator : AbstractValidator<ITransfer12>
         RuleForEach(x => x.UnitsDetails).SetValidator(unit3Validator!);
         When(x => x.AveragePrice is not null, () => RuleFor(x => (string)x.AveragePrice!.Currency).NotEmpty().WithMessage("Transfer12.AveragePrice.Currency is required.")); 
 
-        // TotalUnitsNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: names TotalUnitsNumber and PortfolioTransferOutRate, neither of which is a member of this type (it has Quantity and UnitsDetails), and UnitsDetails/UnitsNumber is not an element of it either: no reading is guessed, a mistake in the specification's text for this type
+        // TotalUnitsNumberRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: names TotalUnitsNumber and PortfolioTransferOutRate, neither of which is a member of this type (it has Quantity and UnitsDetails), and UnitsDetails/UnitsNumber is not an element of it either: no reading is guessed, a mistake in the specification's text for this type
         //   TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber else PortfolioTransferOutRate must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TotalUnitsNumberRule", "Transfer12", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber else PortfolioTransferOutRate must be present."));
 
         AddHandWrittenRules();
     }

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information on the status of a trade.
 /// </remarks>
-[UncheckedSpecificationRule("NewSettlementDateRule", "The New Settlement Date element is only to be used when there has been an amendment to the Settlement Date. For example, when there has been a currency calendar amendment or a settlement deferral event.", "usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data")]
+[DelegatedSpecificationRule("NewSettlementDateRule", "The New Settlement Date element is only to be used when there has been an amendment to the Settlement Date. For example, when there has been a currency calendar amendment or a settlement deferral event.", "usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data")]
 public partial class TradeData8Validator : AbstractValidator<ITradeData8>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,8 +20,9 @@ public partial class TradeData8Validator : AbstractValidator<ITradeData8>
         RuleFor(x => x.MatchingSystemUniqueReference).NotDefaultValue().WithMessage("TradeData8.MatchingSystemUniqueReference is required (1..1)."); 
         RuleFor(x => x.RegulatoryReporting).SetValidator(regulatoryReporting1Validator!);
 
-        // NewSettlementDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data
+        // NewSettlementDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance: the element is to be used only when the settlement date has been amended (a calendar amendment, a deferral); whether an amendment happened is not in the message data
         //   The New Settlement Date element is only to be used when there has been an amendment to the Settlement Date. For example, when there has been a currency calendar amendment or a settlement deferral event.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "NewSettlementDateRule", "TradeData8", "The New Settlement Date element is only to be used when there has been an amendment to the Settlement Date. For example, when there has been a currency calendar amendment or a settlement deferral event."));
 
         AddHandWrittenRules();
     }

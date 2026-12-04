@@ -40,6 +40,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// - repaired conditions (for a switch, this is at the level of a leg),
 /// - information related to the order, for example, settlement amount, number of units, expected trade date.
 /// </remarks>
+[DelegatedSpecificationRule("MessageNameAndReferenceGuideline", "If Reference/RelatedReference/MessageName or Reference/OtherReference/MessageName is present, it must contain 502 or must start with setr.001, setr.004, setr.007, setr.010, setr.013, setr.019 or setr.018 and Reference/RelatedReference/Reference must contain the message reference of a message in this list.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("OtherReferenceGuideline", "Reference/OtherReference should be used to reference an order instruction sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "a guideline of the specification: advice, not a condition", true)]
 public partial class OrderInstructionStatusReportV04Validator : AbstractValidator<IOrderInstructionStatusReportV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -57,11 +59,13 @@ public partial class OrderInstructionStatusReportV04Validator : AbstractValidato
         RuleFor(x => x.StatusReport).SetValidator(status24ChoiceValidator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 
-        // MessageNameAndReferenceGuideline: a guideline of the specification, not a rule to check:
+        // MessageNameAndReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   If Reference/RelatedReference/MessageName or Reference/OtherReference/MessageName is present, it must contain 502 or must start with setr.001, setr.004, setr.007, setr.010, setr.013, setr.019 or setr.018 and Reference/RelatedReference/Reference must contain the message reference of a message in this list.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "MessageNameAndReferenceGuideline", "OrderInstructionStatusReportV04", "If Reference/RelatedReference/MessageName or Reference/OtherReference/MessageName is present, it must contain 502 or must start with setr.001, setr.004, setr.007, setr.010, setr.013, setr.019 or setr.018 and Reference/RelatedReference/Reference must contain the message reference of a message in this list."));
 
-        // OtherReferenceGuideline: a guideline of the specification, not a rule to check:
+        // OtherReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   Reference/OtherReference should be used to reference an order instruction sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OtherReferenceGuideline", "OrderInstructionStatusReportV04", "Reference/OtherReference should be used to reference an order instruction sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."));
 
         AddHandWrittenRules();
     }

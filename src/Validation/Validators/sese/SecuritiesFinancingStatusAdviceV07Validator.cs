@@ -21,7 +21,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - re-send to a third party a copy of a message for information
 /// using the relevant elements in the Business Application Header.
 /// </remarks>
-[UncheckedSpecificationRule("SettlementStatusAndMatchedRule", "If SettlementStatus is present alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "gives the meaning of a status used alone (the transaction is matched), and depends on whether a matching process exists in the market: not a constraint on the data")]
+[DelegatedSpecificationRule("SettlementStatusAndMatchedRule", "If SettlementStatus is present alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "gives the meaning of a status used alone (the transaction is matched), and depends on whether a matching process exists in the market: not a constraint on the data")]
 public partial class SecuritiesFinancingStatusAdviceV07Validator : AbstractValidator<ISecuritiesFinancingStatusAdviceV07>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -45,8 +45,9 @@ public partial class SecuritiesFinancingStatusAdviceV07Validator : AbstractValid
         RuleFor(x => x.TransactionDetails).SetValidator(securitiesFinancingTransactionDetails35Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // SettlementStatusAndMatchedRule: a known issue (docs/KnownRuleChallenges.md), not checked: gives the meaning of a status used alone (the transaction is matched), and depends on whether a matching process exists in the market: not a constraint on the data
+        // SettlementStatusAndMatchedRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: gives the meaning of a status used alone (the transaction is matched), and depends on whether a matching process exists in the market: not a constraint on the data
         //   If SettlementStatus is present alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SettlementStatusAndMatchedRule", "SecuritiesFinancingStatusAdviceV07", "If SettlementStatus is present alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer)."));
 
         AddHandWrittenRules();
     }

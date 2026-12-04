@@ -9,10 +9,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the modification requests data in the report.
 /// </remarks>
-[UncheckedSpecificationRule("CashAccountRule", "CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both.", "the text names Cancellation(*)/CashAccount in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
-[UncheckedSpecificationRule("CashAccountOwnerRule", "CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both.", "the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
-[UncheckedSpecificationRule("ProcessingStatusRule", "ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both.", "the text names Cancellation(*)/ProcessingStatus in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
-[UncheckedSpecificationRule("CashAccountServicerRule", "CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both.", "the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[DelegatedSpecificationRule("CashAccountRule", "CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both.", "the text names Cancellation(*)/CashAccount in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[DelegatedSpecificationRule("CashAccountOwnerRule", "CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both.", "the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[DelegatedSpecificationRule("ProcessingStatusRule", "ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both.", "the text names Cancellation(*)/ProcessingStatus in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[DelegatedSpecificationRule("CashAccountServicerRule", "CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both.", "the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
 public partial class IntraBalanceModification5Validator : AbstractValidator<IIntraBalanceModification5>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -31,17 +31,21 @@ public partial class IntraBalanceModification5Validator : AbstractValidator<IInt
         RuleFor(x => x.Modification).NotEmpty().WithMessage("IntraBalanceModification5.Modification must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.Modification).SetValidator(intraBalanceModification6Validator!);
 
-        // CashAccountRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names Cancellation(*)/CashAccount in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+        // CashAccountRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names Cancellation(*)/CashAccount in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CashAccountRule", "IntraBalanceModification5", "CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both."));
 
-        // CashAccountOwnerRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+        // CashAccountOwnerRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CashAccountOwnerRule", "IntraBalanceModification5", "CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both."));
 
-        // ProcessingStatusRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names Cancellation(*)/ProcessingStatus in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+        // ProcessingStatusRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names Cancellation(*)/ProcessingStatus in a type that has no Cancellation (it has Modification): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ProcessingStatusRule", "IntraBalanceModification5", "ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both."));
 
-        // CashAccountServicerRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+        // CashAccountServicerRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CashAccountServicerRule", "IntraBalanceModification5", "CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both."));
 
         AddHandWrittenRules();
     }

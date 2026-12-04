@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements providing the total sum of entries per bank transaction code.
 /// </remarks>
+[DelegatedSpecificationRule("DebitCreditIndicatorGuideline", "DebitCreditIndicator should be present when TotalNetEntryAmount is present.", "a guideline of the specification: advice, not a condition", true)]
 public partial class NumberAndSumOfTransactionsPerBankTransactionCode1Validator : AbstractValidator<INumberAndSumOfTransactionsPerBankTransactionCode1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,8 +22,9 @@ public partial class NumberAndSumOfTransactionsPerBankTransactionCode1Validator 
         RuleFor(x => x.BankTransactionCode).SetValidator(bankTransactionCodeStructure1Validator!);
         RuleForEach(x => x.Availability).SetValidator(cashBalanceAvailability1Validator!);
 
-        // DebitCreditIndicatorGuideline: a guideline of the specification, not a rule to check:
+        // DebitCreditIndicatorGuideline: a guideline of the specification, delegated to the caller:
         //   DebitCreditIndicator should be present when TotalNetEntryAmount is present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "DebitCreditIndicatorGuideline", "NumberAndSumOfTransactionsPerBankTransactionCode1", "DebitCreditIndicator should be present when TotalNetEntryAmount is present."));
 
         AddHandWrittenRules();
     }

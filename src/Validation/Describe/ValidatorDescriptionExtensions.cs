@@ -65,6 +65,13 @@ internal sealed class RuleDescriber(List<EnforcedRule> rows)
                 RuleName = rule.Name, Description = rule.Text, Status = EnforcementStatus.NotEnforced, Reason = rule.Reason,
             });
 
+        foreach (var rule in validator.GetType().GetCustomAttributes<DelegatedSpecificationRuleAttribute>(false))
+            rows.Add(new EnforcedRule
+            {
+                Path = path, ReadablePath = readable, DeclaringType = ownerName, EnforcedBy = EnforcedBy.SpecificationRule, Kind = EnforcedKind.SpecificationRule,
+                RuleName = rule.Name, Description = rule.Text, Status = EnforcementStatus.Delegated, Reason = rule.Reason,
+            });
+
         if (typeof(IIsoChoice).IsAssignableFrom(validated) && !typeof(IIsoChoiceVariant).IsAssignableFrom(validated))
         {
             WalkChoice(descriptor, validated, path, readable, stack);

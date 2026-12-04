@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Account between an investor(s) and a fund manager or a fund. The account can contain holdings in any investment fund or investment fund class managed (or distributed) by the fund manager, within the same fund family.
 /// </remarks>
+[DelegatedSpecificationRule("FundDetailsGuideline", "FundDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("IncomePreferenceReinvestment1Rule", "If IncomePreference is CASH, then ReinvestmentDetails is not allowed.")]
 [SpecificationRule("ReinvestmentPercentage1Rule", "Sum of all occurrences of Reinvestment Details/Reinvestment Percentage must not be greater than 100.")]
 public partial class InvestmentAccount46Validator : AbstractValidator<IInvestmentAccount46>
@@ -60,8 +61,9 @@ public partial class InvestmentAccount46Validator : AbstractValidator<IInvestmen
         RuleFor(x => x.TransactionChannelType).SetValidator(transactionChannelType1ChoiceValidator!);
         RuleFor(x => x.InvestmentAccountCategory).SetValidator(investmentAccountCategory1ChoiceValidator!);
 
-        // FundDetailsGuideline: a guideline of the specification, not a rule to check:
+        // FundDetailsGuideline: a guideline of the specification, delegated to the caller:
         //   FundDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "FundDetailsGuideline", "InvestmentAccount46", "FundDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified."));
 
         // ── IncomePreferenceReinvestment1Rule ── if IncomePreference equals Cash: ReinvestmentDetails[*] is absent
         // If IncomePreference is CASH, then ReinvestmentDetails is not allowed.

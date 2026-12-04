@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Double volume cap report.
 /// </remarks>
-[UncheckedSpecificationRule("ValidISINRule", "ISIN code must pass checksum validation.", "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here")]
+[DelegatedSpecificationRule("ValidISINRule", "ISIN code must pass checksum validation.", "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here")]
 public partial class VolumeCapReport2Validator : AbstractValidator<IVolumeCapReport2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -24,8 +24,9 @@ public partial class VolumeCapReport2Validator : AbstractValidator<IVolumeCapRep
         RuleFor(x => x.TotalReferencePriceTradingVolume).NotDefaultValue().WithMessage("VolumeCapReport2.TotalReferencePriceTradingVolume is required (1..1)."); 
         RuleFor(x => x.TotalNegotiatedTransactionsTradingVolume).NotDefaultValue().WithMessage("VolumeCapReport2.TotalNegotiatedTransactionsTradingVolume is required (1..1)."); 
 
-        // ValidISINRule: a known issue (docs/KnownRuleChallenges.md), not checked: the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here
+        // ValidISINRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here
         //   ISIN code must pass checksum validation.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValidISINRule", "VolumeCapReport2", "ISIN code must pass checksum validation."));
 
         AddHandWrittenRules();
     }

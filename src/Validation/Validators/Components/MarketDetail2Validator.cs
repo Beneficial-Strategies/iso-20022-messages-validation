@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details specific to a market including which market identification and average number of transactions on the venue.
 /// </remarks>
-[UncheckedSpecificationRule("ValidMICRule", "Market Identification code must be an active market at the time of reporting.", "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data")]
+[DelegatedSpecificationRule("ValidMICRule", "Market Identification code must be an active market at the time of reporting.", "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data")]
 public partial class MarketDetail2Validator : AbstractValidator<IMarketDetail2>
 {
     /// <summary>Validates the type.</summary>
@@ -17,8 +17,9 @@ public partial class MarketDetail2Validator : AbstractValidator<IMarketDetail2>
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("MarketDetail2.Identification is required (1..1)."); 
 
-        // ValidMICRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
+        // ValidMICRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
         //   Market Identification code must be an active market at the time of reporting.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValidMICRule", "MarketDetail2", "Market Identification code must be an active market at the time of reporting."));
 
         AddHandWrittenRules();
     }

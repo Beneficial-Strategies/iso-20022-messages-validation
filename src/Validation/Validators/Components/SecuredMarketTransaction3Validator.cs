@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the details of each individual secured market transaction.
 /// </remarks>
-[UncheckedSpecificationRule("TripartyAgentIdentificationRule", "TripartyAgentIdentification must be present, when the transaction is performed via tri-party agent.", "whether the transaction is performed via a tri-party agent is not an element of the type, so the condition cannot be checked on the message")]
+[DelegatedSpecificationRule("TripartyAgentIdentificationRule", "TripartyAgentIdentification must be present, when the transaction is performed via tri-party agent.", "whether the transaction is performed via a tri-party agent is not an element of the type, so the condition cannot be checked on the message")]
 [SpecificationRule("DealRatePresenceRule", "When RateType is equal to Fixed (FIXE), then DealRate must be present.")]
 public partial class SecuredMarketTransaction3Validator : AbstractValidator<ISecuredMarketTransaction3>
 {
@@ -38,8 +38,9 @@ public partial class SecuredMarketTransaction3Validator : AbstractValidator<ISec
         RuleFor(x => x.Collateral).SetValidator(collateral14Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // TripartyAgentIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the transaction is performed via a tri-party agent is not an element of the type, so the condition cannot be checked on the message
+        // TripartyAgentIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether the transaction is performed via a tri-party agent is not an element of the type, so the condition cannot be checked on the message
         //   TripartyAgentIdentification must be present, when the transaction is performed via tri-party agent.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TripartyAgentIdentificationRule", "SecuredMarketTransaction3", "TripartyAgentIdentification must be present, when the transaction is performed via tri-party agent."));
 
         // ── DealRatePresenceRule ── if RateType equals Fixed: DealRate is present
         // When RateType is equal to Fixed (FIXE), then DealRate must be present.

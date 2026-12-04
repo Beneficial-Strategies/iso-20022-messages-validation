@@ -54,6 +54,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 /// - supplementary details
 /// Additional information on the generic design of the Get/Return messages can be found in the section How to Use the Cash Management Messages.
 /// </remarks>
+[DelegatedSpecificationRule("CurrencyGuideline", "The currency may be omitted in the amounts present in the message. However, this should only be done in cases of one single currency systems (for example, the euro).", "a guideline of the specification: advice, not a condition", true)]
 public partial class ReturnTransactionV09Validator : AbstractValidator<IReturnTransactionV09>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -69,8 +70,9 @@ public partial class ReturnTransactionV09Validator : AbstractValidator<IReturnTr
         RuleFor(x => x.ReportOrError).SetValidator(transactionReportOrError5ChoiceValidator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // CurrencyGuideline: a guideline of the specification, not a rule to check:
+        // CurrencyGuideline: a guideline of the specification, delegated to the caller:
         //   The currency may be omitted in the amounts present in the message. However, this should only be done in cases of one single currency systems (for example, the euro).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "CurrencyGuideline", "ReturnTransactionV09", "The currency may be omitted in the amounts present in the message. However, this should only be done in cases of one single currency systems (for example, the euro)."));
 
         AddHandWrittenRules();
     }

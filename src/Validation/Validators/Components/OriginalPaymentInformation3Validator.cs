@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Set of elements used to provide reference and status information on the original transactions, included in the original instruction, to which the cancellation request message applies.
 /// </remarks>
 [SpecificationRule("CancellationStatusReasonInformationRule", "If PaymentInformationCancellationStatus is present and is different from RJCR or PNCR, then CancellationStatusReasonInformation/AdditionalInformation is not allowed.")]
+[DelegatedSpecificationRule("NumberOfTransactionsPerCancellationStatusGuideline", "OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupCancellationStatus equals PACR.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("PaymentInformationOrTransactionResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
 public partial class OriginalPaymentInformation3Validator : AbstractValidator<IOriginalPaymentInformation3>
 {
@@ -42,8 +43,9 @@ public partial class OriginalPaymentInformation3Validator : AbstractValidator<IO
             }
         });
 
-        // NumberOfTransactionsPerCancellationStatusGuideline: a guideline of the specification, not a rule to check:
+        // NumberOfTransactionsPerCancellationStatusGuideline: a guideline of the specification, delegated to the caller:
         //   OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupCancellationStatus equals PACR.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "NumberOfTransactionsPerCancellationStatusGuideline", "OriginalPaymentInformation3", "OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupCancellationStatus equals PACR."));
 
         // ── PaymentInformationOrTransactionResolvedCaseRule ── if ResolvedCase is present and TransactionInformationAndStatus[1] is present: TransactionInformationAndStatus[*].ResolvedCase is absent
         // ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.

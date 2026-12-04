@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Intention to transfer an ownership of a financial instrument.
 /// </remarks>
-[UncheckedSpecificationRule("PartialFillsRule", "A SecuritiesTradeConfirmation should not be used as a TradeExecution report. PartialFills aims at providing a for information summary of the different executions that the confirmation consisted of.", "usage guidance (a confirmation should not be used as a TradeExecution report), not a condition on elements")]
+[DelegatedSpecificationRule("PartialFillsRule", "A SecuritiesTradeConfirmation should not be used as a TradeExecution report. PartialFills aims at providing a for information summary of the different executions that the confirmation consisted of.", "usage guidance (a confirmation should not be used as a TradeExecution report), not a condition on elements")]
 public partial class PartialFill2Validator : AbstractValidator<IPartialFill2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -35,8 +35,9 @@ public partial class PartialFill2Validator : AbstractValidator<IPartialFill2>
         RuleFor(x => x.RemainingQuantity).SetValidator(quantityOrAmount1ChoiceValidator!);
         RuleFor(x => x.MatchIncrementQuantity).SetValidator(quantityOrAmount1ChoiceValidator!);
 
-        // PartialFillsRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance (a confirmation should not be used as a TradeExecution report), not a condition on elements
+        // PartialFillsRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance (a confirmation should not be used as a TradeExecution report), not a condition on elements
         //   A SecuritiesTradeConfirmation should not be used as a TradeExecution report. PartialFills aims at providing a for information summary of the different executions that the confirmation consisted of.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PartialFillsRule", "PartialFill2", "A SecuritiesTradeConfirmation should not be used as a TradeExecution report. PartialFills aims at providing a for information summary of the different executions that the confirmation consisted of."));
 
         AddHandWrittenRules();
     }

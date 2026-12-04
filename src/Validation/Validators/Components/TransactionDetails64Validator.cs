@@ -10,7 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Identifies the details of the transaction.
 /// </remarks>
 [SpecificationRule("TransactionIdentificationPresenceRule", "If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present.")]
-[UncheckedSpecificationRule("NoAccountOwnerTransactionIdentificationRule", "If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.", "whether a reference is available to the sender is not in the message data")]
+[DelegatedSpecificationRule("NoAccountOwnerTransactionIdentificationRule", "If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.", "whether a reference is available to the sender is not in the message data")]
 public partial class TransactionDetails64Validator : AbstractValidator<ITransactionDetails64>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -41,8 +41,9 @@ public partial class TransactionDetails64Validator : AbstractValidator<ITransact
             }
         });
 
-        // NoAccountOwnerTransactionIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether a reference is available to the sender is not in the message data
+        // NoAccountOwnerTransactionIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether a reference is available to the sender is not in the message data
         //   If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "NoAccountOwnerTransactionIdentificationRule", "TransactionDetails64", "If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF."));
 
         AddHandWrittenRules();
     }

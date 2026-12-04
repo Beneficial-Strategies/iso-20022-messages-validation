@@ -9,9 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Party related to an investment account.
 /// </remarks>
-[UncheckedSpecificationRule("BeneficiaryRule", "If CustodianForMinor is present, then at least one occurrence of Beneficiary must be present.", "on AccountParties6 the text names CustodianForMinor, an element that the type does not have: a defect of the specification for this type")]
-[UncheckedSpecificationRule("RegistrationAddressIndicator1Rule", "If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Organisation/Address/RegistrationAddressIndicator or of PrimaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be \"true\" or \"1\" (Yes).", "the text names PrimaryOwner, which AccountParties6 and AccountParties5 do not have (they have PrincipalAccountParty), and paths (Organisation/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed")]
-[UncheckedSpecificationRule("RegistrationAddressIndicator2Rule", "If SecondaryOwner is present, then all occurrences of SecondaryOwner/Organisation/Address/RegistrationAddressIndicator or of SecondaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be \"false\" or \"0\" (No).", "the text names paths SecondaryOwner/Organisation/Address/..., but under SecondaryOwner the type has Party first: the paths do not exist; a defect of the specification's text, no meaning is guessed")]
+[DelegatedSpecificationRule("BeneficiaryRule", "If CustodianForMinor is present, then at least one occurrence of Beneficiary must be present.", "on AccountParties6 the text names CustodianForMinor, an element that the type does not have: a defect of the specification for this type")]
+[DelegatedSpecificationRule("RegistrationAddressIndicator1Rule", "If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Organisation/Address/RegistrationAddressIndicator or of PrimaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be \"true\" or \"1\" (Yes).", "the text names PrimaryOwner, which AccountParties6 and AccountParties5 do not have (they have PrincipalAccountParty), and paths (Organisation/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed")]
+[DelegatedSpecificationRule("RegistrationAddressIndicator2Rule", "If SecondaryOwner is present, then all occurrences of SecondaryOwner/Organisation/Address/RegistrationAddressIndicator or of SecondaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be \"false\" or \"0\" (No).", "the text names paths SecondaryOwner/Organisation/Address/..., but under SecondaryOwner the type has Party first: the paths do not exist; a defect of the specification's text, no meaning is guessed")]
 public partial class AccountParties6Validator : AbstractValidator<IAccountParties6>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -41,14 +41,17 @@ public partial class AccountParties6Validator : AbstractValidator<IAccountPartie
         RuleFor(x => x.Settler).MaximumItems(5).WithMessage("AccountParties6.Settler may have at most 5 items."); 
         RuleForEach(x => x.Settler).SetValidator(investmentAccountOwnershipInformation6Validator!);
 
-        // BeneficiaryRule: a known issue (docs/KnownRuleChallenges.md), not checked: on AccountParties6 the text names CustodianForMinor, an element that the type does not have: a defect of the specification for this type
+        // BeneficiaryRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: on AccountParties6 the text names CustodianForMinor, an element that the type does not have: a defect of the specification for this type
         //   If CustodianForMinor is present, then at least one occurrence of Beneficiary must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "BeneficiaryRule", "AccountParties6", "If CustodianForMinor is present, then at least one occurrence of Beneficiary must be present."));
 
-        // RegistrationAddressIndicator1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names PrimaryOwner, which AccountParties6 and AccountParties5 do not have (they have PrincipalAccountParty), and paths (Organisation/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed
+        // RegistrationAddressIndicator1Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names PrimaryOwner, which AccountParties6 and AccountParties5 do not have (they have PrincipalAccountParty), and paths (Organisation/Address) that do not exist under it: a defect of the specification's text, no meaning is guessed
         //   If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Organisation/Address/RegistrationAddressIndicator or of PrimaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be "true" or "1" (Yes).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "RegistrationAddressIndicator1Rule", "AccountParties6", "If PrimaryOwner is present, then at least one occurrence of PrimaryOwner/Organisation/Address/RegistrationAddressIndicator or of PrimaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be \"true\" or \"1\" (Yes)."));
 
-        // RegistrationAddressIndicator2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names paths SecondaryOwner/Organisation/Address/..., but under SecondaryOwner the type has Party first: the paths do not exist; a defect of the specification's text, no meaning is guessed
+        // RegistrationAddressIndicator2Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names paths SecondaryOwner/Organisation/Address/..., but under SecondaryOwner the type has Party first: the paths do not exist; a defect of the specification's text, no meaning is guessed
         //   If SecondaryOwner is present, then all occurrences of SecondaryOwner/Organisation/Address/RegistrationAddressIndicator or of SecondaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be "false" or "0" (No).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "RegistrationAddressIndicator2Rule", "AccountParties6", "If SecondaryOwner is present, then all occurrences of SecondaryOwner/Organisation/Address/RegistrationAddressIndicator or of SecondaryOwner/IndividualPerson/Address/RegistrationAddressIndicator must be \"false\" or \"0\" (No)."));
 
         AddHandWrittenRules();
     }

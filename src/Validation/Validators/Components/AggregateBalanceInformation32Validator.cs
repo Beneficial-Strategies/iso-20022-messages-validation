@@ -10,7 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Overall position, in a single security, held in a securities account at a specified place of safekeeping.
 /// </remarks>
 [SpecificationRule("BalanceAtSafekeepingPlaceRule", "If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed.")]
-[UncheckedSpecificationRule("HoldingAdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.", "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text")]
+[DelegatedSpecificationRule("HoldingAdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.", "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text")]
 [SpecificationRule("FinancialInstrumentAttributesRule", "If InvestmentFundsFinancialInstrumentAttributes is present, then FinancialInstrumentAttributes is not allowed.")]
 public partial class AggregateBalanceInformation32Validator : AbstractValidator<IAggregateBalanceInformation32>
 {
@@ -67,8 +67,9 @@ public partial class AggregateBalanceInformation32Validator : AbstractValidator<
             }
         });
 
-        // HoldingAdditionalDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text
+        // HoldingAdditionalDetailsRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text
         //   Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "HoldingAdditionalDetailsRule", "AggregateBalanceInformation32", "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."));
 
         // ── FinancialInstrumentAttributesRule ── if InvestmentFundsFinancialInstrumentAttributes is present: FinancialInstrumentAttributes is absent
         // If InvestmentFundsFinancialInstrumentAttributes is present, then FinancialInstrumentAttributes is not allowed.

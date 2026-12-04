@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money for which goods or services are offered, sold, or bought.
 /// </remarks>
-[UncheckedSpecificationRule("ValueRule", "If TypeOfPriceCode is not MRKT, then Value may not be expressed with UnknownIndicator.", "the text names the element 'TypeOfPriceCode', which the type (PriceInformation30) does not have (it has Type, a choice): a defect of the specification, not guessed")]
+[DelegatedSpecificationRule("ValueRule", "If TypeOfPriceCode is not MRKT, then Value may not be expressed with UnknownIndicator.", "the text names the element 'TypeOfPriceCode', which the type (PriceInformation30) does not have (it has Type, a choice): a defect of the specification, not guessed")]
 public partial class PriceInformation22Validator : AbstractValidator<IPriceInformation22>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -30,8 +30,9 @@ public partial class PriceInformation22Validator : AbstractValidator<IPriceInfor
         RuleFor(x => x.SourceOfPrice).SetValidator(marketIdentification91Validator!);
         RuleFor(x => x.QuotationDate).SetValidator(dateAndDateTime2ChoiceValidator!);
 
-        // ValueRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names the element 'TypeOfPriceCode', which the type (PriceInformation30) does not have (it has Type, a choice): a defect of the specification, not guessed
+        // ValueRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names the element 'TypeOfPriceCode', which the type (PriceInformation30) does not have (it has Type, a choice): a defect of the specification, not guessed
         //   If TypeOfPriceCode is not MRKT, then Value may not be expressed with UnknownIndicator.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValueRule", "PriceInformation22", "If TypeOfPriceCode is not MRKT, then Value may not be expressed with UnknownIndicator."));
 
         AddHandWrittenRules();
     }

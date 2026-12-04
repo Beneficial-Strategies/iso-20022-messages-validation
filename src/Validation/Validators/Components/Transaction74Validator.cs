@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to the payment transaction.
 /// </remarks>
+[DelegatedSpecificationRule("CreditDebitIndicatorGuideline", "The CreditDebitIndicator may be omitted for optimisation reason if the CreditDebitIndicator is used in the search criteria of the related query.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("TransactionCreditDebitIndicatorRule", "If CreditDebitIndicator is present, then AccountEntry/Entry/Amount or Payment/InstructedAmount or Payment/InterbankSettlementAmount must be present. If CreditDebitIndicator is not present, then any Message Elements in the list (AccountEntry/Entry/Amount, Payment/InstructedAmount, Payment/InterbankSettlementAmount) is optional.")]
 public partial class Transaction74Validator : AbstractValidator<ITransaction74>
 {
@@ -26,8 +27,9 @@ public partial class Transaction74Validator : AbstractValidator<ITransaction74>
         RuleFor(x => x.AccountEntry).SetValidator(cashAccountAndEntry4Validator!);
         RuleFor(x => x.SecuritiesTransactionReferences).SetValidator(securitiesTransactionReferences1Validator!);
 
-        // CreditDebitIndicatorGuideline: a guideline of the specification, not a rule to check:
+        // CreditDebitIndicatorGuideline: a guideline of the specification, delegated to the caller:
         //   The CreditDebitIndicator may be omitted for optimisation reason if the CreditDebitIndicator is used in the search criteria of the related query.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "CreditDebitIndicatorGuideline", "Transaction74", "The CreditDebitIndicator may be omitted for optimisation reason if the CreditDebitIndicator is used in the search criteria of the related query."));
 
         // ── TransactionCreditDebitIndicatorRule ── if CreditDebitIndicator is present: AccountEntry.Entry.Amount is present or Payment.InstructedAmount is present or Payment.InterbankSettlementAmount is present
         // If CreditDebitIndicator is present, then AccountEntry/Entry/Amount or Payment/InstructedAmount or Payment/InterbankSettlementAmount must be present. If CreditDebitIndicator is not present, then any Message Elements in the list (AccountEntry/Entry/Amount, Payment/InstructedAmount, Payment/InterbankSettlementAmount) is optional.

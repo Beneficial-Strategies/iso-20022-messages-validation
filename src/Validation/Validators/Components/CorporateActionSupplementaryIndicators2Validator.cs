@@ -9,14 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a supplementary data element.
 /// </remarks>
-[UncheckedSpecificationRule("ConcurrentCallRule", "If ConcurrentCallIndicator is Yes, then Lottery FeatureType must be present.", "the text names 'Lottery FeatureType', an element that the type does not have (it holds only indicators): a defect of the specification's text, no meaning is guessed")]
+[DelegatedSpecificationRule("ConcurrentCallRule", "If ConcurrentCallIndicator is Yes, then Lottery FeatureType must be present.", "the text names 'Lottery FeatureType', an element that the type does not have (it holds only indicators): a defect of the specification's text, no meaning is guessed")]
 public partial class CorporateActionSupplementaryIndicators2Validator : AbstractValidator<ICorporateActionSupplementaryIndicators2>
 {
     /// <summary>Validates the type.</summary>
     public CorporateActionSupplementaryIndicators2Validator()
     {
-        // ConcurrentCallRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names 'Lottery FeatureType', an element that the type does not have (it holds only indicators): a defect of the specification's text, no meaning is guessed
+        // ConcurrentCallRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names 'Lottery FeatureType', an element that the type does not have (it holds only indicators): a defect of the specification's text, no meaning is guessed
         //   If ConcurrentCallIndicator is Yes, then Lottery FeatureType must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ConcurrentCallRule", "CorporateActionSupplementaryIndicators2", "If ConcurrentCallIndicator is Yes, then Lottery FeatureType must be present."));
 
         AddHandWrittenRules();
     }

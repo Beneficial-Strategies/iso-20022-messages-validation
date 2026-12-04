@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Specifies additional parameters to the message or transaction.
 /// </remarks>
 [SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
+[DelegatedSpecificationRule("PartialSettlementGuideline", "Partial settlement information only applies to markets where partial settlement is allowed. The PartialSettlement field should be used as follows: - with code PAIN in the first message(s) (there may be more than one) confirming the partial settlement of an instruction. - with code PARC in the very last message sent to confirm the settlement of the remaining part. For more details, see the relevant market practice document on www.smpg.info.", "a guideline of the specification: advice, not a condition", true)]
 public partial class AdditionalParameters18Validator : AbstractValidator<IAdditionalParameters18>
 {
     /// <summary>Validates the type.</summary>
@@ -27,8 +28,9 @@ public partial class AdditionalParameters18Validator : AbstractValidator<IAdditi
                 ctx.Report("CoexistenceIdentificationRule", "AdditionalParameters18: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
-        // PartialSettlementGuideline: a guideline of the specification, not a rule to check:
+        // PartialSettlementGuideline: a guideline of the specification, delegated to the caller:
         //   Partial settlement information only applies to markets where partial settlement is allowed. The PartialSettlement field should be used as follows: - with code PAIN in the first message(s) (there may be more than one) confirming the partial settlement of an instruction. - with code PARC in the very last message sent to confirm the settlement of the remaining part. For more details, see the relevant market practice document on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "PartialSettlementGuideline", "AdditionalParameters18", "Partial settlement information only applies to markets where partial settlement is allowed. The PartialSettlement field should be used as follows: - with code PAIN in the first message(s) (there may be more than one) confirming the partial settlement of an instruction. - with code PARC in the very last message sent to confirm the settlement of the remaining part. For more details, see the relevant market practice document on www.smpg.info."));
 
         AddHandWrittenRules();
     }

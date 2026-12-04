@@ -20,7 +20,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - the transfer cancellation pending and the reason for the status,
 /// - the transfer cancellation is rejected and the reason for the status.
 /// </remarks>
-[UncheckedSpecificationRule("OtherReferenceRule", "Reference/OtherReference should be used to reference a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, References/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "'etc.' leaves the list of the words open ('fax', 'phone', 'email', ...), and MessageName is a free text: the rule is a usage guidance, and a check that the text contains one of some words is not in the reading vocabulary")]
+[DelegatedSpecificationRule("OtherReferenceRule", "Reference/OtherReference should be used to reference a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, References/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "'etc.' leaves the list of the words open ('fax', 'phone', 'email', ...), and MessageName is a free text: the rule is a usage guidance, and a check that the text contains one of some words is not in the reading vocabulary")]
 [SpecificationRule("RelatedReferenceRule", "If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014.")]
 public partial class TransferCancellationStatusReportV04Validator : AbstractValidator<ITransferCancellationStatusReportV04>
 {
@@ -43,8 +43,9 @@ public partial class TransferCancellationStatusReportV04Validator : AbstractVali
         RuleFor(x => x.MarketPracticeVersion).SetValidator(marketPracticeVersion1Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 
-        // OtherReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: 'etc.' leaves the list of the words open ('fax', 'phone', 'email', ...), and MessageName is a free text: the rule is a usage guidance, and a check that the text contains one of some words is not in the reading vocabulary
+        // OtherReferenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: 'etc.' leaves the list of the words open ('fax', 'phone', 'email', ...), and MessageName is a free text: the rule is a usage guidance, and a check that the text contains one of some words is not in the reading vocabulary
         //   Reference/OtherReference should be used to reference a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, References/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OtherReferenceRule", "TransferCancellationStatusReportV04", "Reference/OtherReference should be used to reference a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, References/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."));
 
         // ── RelatedReferenceRule ── if Reference.RelatedReference.MessageName is present: Reference.RelatedReference.MessageName starts with one of sese.002,sese.006,sese.009,sese.014
         // If Reference/RelatedReference/MessageName is present, it must start with sese.002, sese.006, sese.009 or sese.014.

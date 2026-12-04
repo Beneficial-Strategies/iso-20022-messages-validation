@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a security.
 /// </remarks>
+[DelegatedSpecificationRule("IdentificationGuideline", "When an ISIN code exists, it is strongly recommended that the ISIN be used.", "a guideline of the specification: advice, not a condition", true)]
 public partial class FinancialInstrumentIdentification9Validator : AbstractValidator<IFinancialInstrumentIdentification9>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,8 +24,9 @@ public partial class FinancialInstrumentIdentification9Validator : AbstractValid
         RuleFor(x => x.ClassificationType).SetValidator(classificationType32ChoiceValidator!);
         RuleFor(x => x.AlternateSecurityType).SetValidator(genericIdentification1Validator!);
 
-        // IdentificationGuideline: a guideline of the specification, not a rule to check:
+        // IdentificationGuideline: a guideline of the specification, delegated to the caller:
         //   When an ISIN code exists, it is strongly recommended that the ISIN be used.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "IdentificationGuideline", "FinancialInstrumentIdentification9", "When an ISIN code exists, it is strongly recommended that the ISIN be used."));
 
         AddHandWrittenRules();
     }

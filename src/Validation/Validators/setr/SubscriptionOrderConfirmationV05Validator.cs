@@ -17,8 +17,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// If the executing party needs to confirm one or more subscription orders for the same financial instrument, then a SubscriptionBulkOrderConfirmation message must be used.
 /// When the message is used to convey a confirmation amendment/s, the AmendmentIndicator must be present with the value ‘true’ or ‘1’. When this is the case, the message must only contain a confirmation amendment/s and not contain both a confirmation amendment/s and a ‘new’ confirmation/s.
 /// </remarks>
-[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
-[UncheckedSpecificationRule("OrderReferenceRule", "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.", "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated")]
+[DelegatedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
+[DelegatedSpecificationRule("OrderReferenceRule", "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.", "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated")]
 public partial class SubscriptionOrderConfirmationV05Validator : AbstractValidator<ISubscriptionOrderConfirmationV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -41,11 +41,13 @@ public partial class SubscriptionOrderConfirmationV05Validator : AbstractValidat
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation5Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 
-        // AccountIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+        // AccountIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
         //   If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AccountIdentificationRule", "SubscriptionOrderConfirmationV05", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in MultipleExecutionDetails/InvestmentAccountDetails must be UNKNOWN."));
 
-        // OrderReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated
+        // OrderReferenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated
         //   If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OrderReferenceRule", "SubscriptionOrderConfirmationV05", "If this message is not solicited by the receiver, then the value of the OrderReference element in every occurrence of MultipleExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."));
 
         AddHandWrittenRules();
     }

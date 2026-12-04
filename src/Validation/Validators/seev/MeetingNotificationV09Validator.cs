@@ -13,6 +13,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// The MeetingNotification message is used to announce a meeting, for example, it provides information on the participation details and requirements for the meeting, the vote parameters and the resolutions. The MeetingNotification message may also be used to announce an update.
 /// This message definition is intended for use with the Business Application Header (BAH).
 /// </remarks>
+[DelegatedSpecificationRule("Resolution1Guideline", "When an agenda item needs to be linked to a resolution, it is recommended that the resolution information directly follows the agenda item information to which the resolution is linked, as illustrated in the following example: Resolution/IssuerLabel = Agenda item 1 Description = <Item description.> ForInformationOnly = True Type =. Directly followed by Resolution/IssuerLabel = Resolution 1 Description = <Resolution description.> ForInformationOnly = False Type =. .", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("VoteInstructionType1Guideline", "If all of the vote instructions types are to be the same for all resolutions, it is recommended that only the element Vote/VoteInstructionType is used. If the vote instruction types are not going to be the same for each resolution, then it is recommended that only the element Resolution/VoteInstructionType in each occurrence of Resolution is used.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("EntitlementDate1Guideline", "If both Meeting/EntitlementFixingDate and Security/Position/HoldingBalance/Date are present, it is recommended that both date values be identical.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("PreviousNotificationIdentificationRule", "If NotificationGeneralInformation/NotificationType is REPL (Replacement), then NotificationUpdate/PreviousNotificationIdentification must be present.")]
 [SpecificationRule("AgentRole1Rule", "IssuerAgent/Role PRIN (PrincipalAgent) can only be present in a single occurrence of IssuerAgent.")]
 public partial class MeetingNotificationV09Validator : AbstractValidator<IMeetingNotificationV09>
@@ -59,14 +62,17 @@ public partial class MeetingNotificationV09Validator : AbstractValidator<IMeetin
         RuleFor(x => x.AdditionalInformation).SetValidator(corporateEventNarrative4Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // Resolution1Guideline: a guideline of the specification, not a rule to check:
+        // Resolution1Guideline: a guideline of the specification, delegated to the caller:
         //   When an agenda item needs to be linked to a resolution, it is recommended that the resolution information directly follows the agenda item information to which the resolution is linked, as illustrated in the following example: Resolution/IssuerLabel = Agenda item 1 Description = <Item description.> ForInformationOnly = True Type =. Directly followed by Resolution/IssuerLabel = Resolution 1 Description = <Resolution description.> ForInformationOnly = False Type =. .
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "Resolution1Guideline", "MeetingNotificationV09", "When an agenda item needs to be linked to a resolution, it is recommended that the resolution information directly follows the agenda item information to which the resolution is linked, as illustrated in the following example: Resolution/IssuerLabel = Agenda item 1 Description = <Item description.> ForInformationOnly = True Type =. Directly followed by Resolution/IssuerLabel = Resolution 1 Description = <Resolution description.> ForInformationOnly = False Type =. ."));
 
-        // VoteInstructionType1Guideline: a guideline of the specification, not a rule to check:
+        // VoteInstructionType1Guideline: a guideline of the specification, delegated to the caller:
         //   If all of the vote instructions types are to be the same for all resolutions, it is recommended that only the element Vote/VoteInstructionType is used. If the vote instruction types are not going to be the same for each resolution, then it is recommended that only the element Resolution/VoteInstructionType in each occurrence of Resolution is used.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "VoteInstructionType1Guideline", "MeetingNotificationV09", "If all of the vote instructions types are to be the same for all resolutions, it is recommended that only the element Vote/VoteInstructionType is used. If the vote instruction types are not going to be the same for each resolution, then it is recommended that only the element Resolution/VoteInstructionType in each occurrence of Resolution is used."));
 
-        // EntitlementDate1Guideline: a guideline of the specification, not a rule to check:
+        // EntitlementDate1Guideline: a guideline of the specification, delegated to the caller:
         //   If both Meeting/EntitlementFixingDate and Security/Position/HoldingBalance/Date are present, it is recommended that both date values be identical.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "EntitlementDate1Guideline", "MeetingNotificationV09", "If both Meeting/EntitlementFixingDate and Security/Position/HoldingBalance/Date are present, it is recommended that both date values be identical."));
 
         // ── PreviousNotificationIdentificationRule ── if NotificationGeneralInformation.NotificationType equals Replacement: NotificationUpdate.PreviousNotificationIdentification is present
         // If NotificationGeneralInformation/NotificationType is REPL (Replacement), then NotificationUpdate/PreviousNotificationIdentification must be present.

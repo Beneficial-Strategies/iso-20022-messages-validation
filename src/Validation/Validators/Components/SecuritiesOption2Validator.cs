@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the security option of a corporate event.
 /// </remarks>
+[DelegatedSpecificationRule("OverAndAboveQuantityGuideline", "OverAndAboveNormalEnsuredEntitlementQuantity defines the quantity to receive on top of the normal entitlement, not the combined quantity.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
 public partial class SecuritiesOption2Validator : AbstractValidator<ISecuritiesOption2>
 {
@@ -23,8 +24,9 @@ public partial class SecuritiesOption2Validator : AbstractValidator<ISecuritiesO
         RuleFor(x => x.InstructedOrQuantityToReceive).NotNull().WithMessage("SecuritiesOption2.InstructedOrQuantityToReceive is required (1..1)."); 
         RuleFor(x => x.InstructedOrQuantityToReceive).SetValidator(instructedOrQuantityToReceive1ChoiceValidator!);
 
-        // OverAndAboveQuantityGuideline: a guideline of the specification, not a rule to check:
+        // OverAndAboveQuantityGuideline: a guideline of the specification, delegated to the caller:
         //   OverAndAboveNormalEnsuredEntitlementQuantity defines the quantity to receive on top of the normal entitlement, not the combined quantity.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OverAndAboveQuantityGuideline", "SecuritiesOption2", "OverAndAboveNormalEnsuredEntitlementQuantity defines the quantity to receive on top of the normal entitlement, not the combined quantity."));
 
         // ── CoexistenceQuantityRule ── every quantity of the message is at most 15 characters, the decimal point included (while the coexistence is on)
         // During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.

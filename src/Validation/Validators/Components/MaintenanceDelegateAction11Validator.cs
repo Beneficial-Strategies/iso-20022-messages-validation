@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information for the MTM to build or include delegated actions in the management plan of the POI.
 /// </remarks>
-[UncheckedSpecificationRule("OneElementPresenceRule", "At least one of these subelements mut be present.", "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.")]
+[DelegatedSpecificationRule("OneElementPresenceRule", "At least one of these subelements mut be present.", "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.")]
 public partial class MaintenanceDelegateAction11Validator : AbstractValidator<IMaintenanceDelegateAction11>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -25,8 +25,9 @@ public partial class MaintenanceDelegateAction11Validator : AbstractValidator<IM
         RuleFor(x => x.ReTry).SetValidator(processRetry3Validator!);
         RuleForEach(x => x.Action).SetValidator(tMSAction14Validator!);
 
-        // OneElementPresenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.
+        // OneElementPresenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.
         //   At least one of these subelements mut be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OneElementPresenceRule", "MaintenanceDelegateAction11", "At least one of these subelements mut be present."));
 
         AddHandWrittenRules();
     }

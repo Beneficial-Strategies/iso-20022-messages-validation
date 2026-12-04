@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Corporate action event notification status and contents.
 /// </remarks>
+[DelegatedSpecificationRule("NotificationTypeGuideline", "NotificationType REPL is used to replace a previously sent CorporateActionNotification message that was reported with EventCompletenessStatus being incomplete or complete.", "a guideline of the specification: advice, not a condition", true)]
 public partial class CorporateActionNotification8Validator : AbstractValidator<ICorporateActionNotification8>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -19,8 +20,9 @@ public partial class CorporateActionNotification8Validator : AbstractValidator<I
         RuleFor(x => x.ProcessingStatus).NotNull().WithMessage("CorporateActionNotification8.ProcessingStatus is required (1..1)."); 
         RuleFor(x => x.ProcessingStatus).SetValidator(corporateActionProcessingStatus6ChoiceValidator!);
 
-        // NotificationTypeGuideline: a guideline of the specification, not a rule to check:
+        // NotificationTypeGuideline: a guideline of the specification, delegated to the caller:
         //   NotificationType REPL is used to replace a previously sent CorporateActionNotification message that was reported with EventCompletenessStatus being incomplete or complete.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "NotificationTypeGuideline", "CorporateActionNotification8", "NotificationType REPL is used to replace a previously sent CorporateActionNotification message that was reported with EventCompletenessStatus being incomplete or complete."));
 
         AddHandWrittenRules();
     }

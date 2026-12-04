@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money associated with a service.
 /// </remarks>
-[UncheckedSpecificationRule("FeeTaxElementRule", "One of the elements (CommercialAgreementReference, IndividualFee, IndividualTax) must be present.", "on Fees1, Fees2 the text names an element or path that the type does not have (IFees1 has no member IndividualTax; IFees2 has no member IndividualTax): a defect of the specification for these types, whose meaning is not guessed")]
+[DelegatedSpecificationRule("FeeTaxElementRule", "One of the elements (CommercialAgreementReference, IndividualFee, IndividualTax) must be present.", "on Fees1, Fees2 the text names an element or path that the type does not have (IFees1 has no member IndividualTax; IFees2 has no member IndividualTax): a defect of the specification for these types, whose meaning is not guessed")]
 public partial class Fees1Validator : AbstractValidator<IFees1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -19,8 +19,9 @@ public partial class Fees1Validator : AbstractValidator<IFees1>
     {
         RuleForEach(x => x.IndividualFee).SetValidator(fee4Validator!);
 
-        // FeeTaxElementRule: a known issue (docs/KnownRuleChallenges.md), not checked: on Fees1, Fees2 the text names an element or path that the type does not have (IFees1 has no member IndividualTax; IFees2 has no member IndividualTax): a defect of the specification for these types, whose meaning is not guessed
+        // FeeTaxElementRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: on Fees1, Fees2 the text names an element or path that the type does not have (IFees1 has no member IndividualTax; IFees2 has no member IndividualTax): a defect of the specification for these types, whose meaning is not guessed
         //   One of the elements (CommercialAgreementReference, IndividualFee, IndividualTax) must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "FeeTaxElementRule", "Fees1", "One of the elements (CommercialAgreementReference, IndividualFee, IndividualTax) must be present."));
 
         AddHandWrittenRules();
     }

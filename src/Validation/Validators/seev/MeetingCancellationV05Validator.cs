@@ -15,6 +15,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// Second, it is used to advise that the meeting is cancelled. In this case, only the MeetingReference and Reason building blocks need to be present.
 /// This message definition is intended for use with the Business Application Header.
 /// </remarks>
+[DelegatedSpecificationRule("Cancellation1Guideline", "It is recommended to cancel a meeting by using MeetingReference/MeetingIdentification and Reason only. It is recommended to avoid the repetition of optional building blocks or components.", "a guideline of the specification: advice, not a condition", true)]
 public partial class MeetingCancellationV05Validator : AbstractValidator<IMeetingCancellationV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -33,8 +34,9 @@ public partial class MeetingCancellationV05Validator : AbstractValidator<IMeetin
         RuleFor(x => x.Reason).SetValidator(meetingCancellationReason2Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // Cancellation1Guideline: a guideline of the specification, not a rule to check:
+        // Cancellation1Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended to cancel a meeting by using MeetingReference/MeetingIdentification and Reason only. It is recommended to avoid the repetition of optional building blocks or components.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "Cancellation1Guideline", "MeetingCancellationV05", "It is recommended to cancel a meeting by using MeetingReference/MeetingIdentification and Reason only. It is recommended to avoid the repetition of optional building blocks or components."));
 
         AddHandWrittenRules();
     }

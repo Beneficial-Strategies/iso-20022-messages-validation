@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the financial instrument.
 /// </remarks>
+[DelegatedSpecificationRule("FinancialInstrumentIdentificationGuideline", "It is recommended that ISIN be used in Identification or in UnderlyingInstrumentIdentification. If Identification/ISIN is not present, then Identification/InstrumentDescription/ClassificationType or InstrumentDescription/ClassificationType should be present. If UnderlyingInstrumentIdentification is present but UnderlyingInstrumentIdentification/ISIN is not present, then UnderlyingInstrumentIdentification/InstrumentDescription/ClassificationType or InstrumentDescription/ClassificationType should be present.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("InstrumentDescription1Rule", "InstrumentDescription may be present if either Identification/ISIN or Identification/OtherIdentification or UnderlyingInstrumentIdentification/ISIN or UnderlyingInstrumentIdentification/OtherIdentification is present. InstrumentDescription may not be present if Identification/InstrumentDescription or UnderlyingInstrumentIdentification/InstrumentDescription is present.")]
 [SpecificationRule("InstrumentDescription2Rule", "If InstrumentDescription is present, then InstrumentDescription/Description must be present.")]
 public partial class FinancialInstrument15Validator : AbstractValidator<IFinancialInstrument15>
@@ -24,8 +25,9 @@ public partial class FinancialInstrument15Validator : AbstractValidator<IFinanci
         RuleFor(x => x.InstrumentDescription).SetValidator(securityInstrumentDescription2Validator!);
         RuleFor(x => x.UnderlyingInstrumentIdentification).SetValidator(securityIdentification6ChoiceValidator!);
 
-        // FinancialInstrumentIdentificationGuideline: a guideline of the specification, not a rule to check:
+        // FinancialInstrumentIdentificationGuideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that ISIN be used in Identification or in UnderlyingInstrumentIdentification. If Identification/ISIN is not present, then Identification/InstrumentDescription/ClassificationType or InstrumentDescription/ClassificationType should be present. If UnderlyingInstrumentIdentification is present but UnderlyingInstrumentIdentification/ISIN is not present, then UnderlyingInstrumentIdentification/InstrumentDescription/ClassificationType or InstrumentDescription/ClassificationType should be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "FinancialInstrumentIdentificationGuideline", "FinancialInstrument15", "It is recommended that ISIN be used in Identification or in UnderlyingInstrumentIdentification. If Identification/ISIN is not present, then Identification/InstrumentDescription/ClassificationType or InstrumentDescription/ClassificationType should be present. If UnderlyingInstrumentIdentification is present but UnderlyingInstrumentIdentification/ISIN is not present, then UnderlyingInstrumentIdentification/InstrumentDescription/ClassificationType or InstrumentDescription/ClassificationType should be present."));
 
         // ── InstrumentDescription1Rule ── if Identification.InstrumentDescription is present or UnderlyingInstrumentIdentification.InstrumentDescription is present: InstrumentDescription is absent
         // InstrumentDescription may be present if either Identification/ISIN or Identification/OtherIdentification or UnderlyingInstrumentIdentification/ISIN or UnderlyingInstrumentIdentification/OtherIdentification is present. InstrumentDescription may not be present if Identification/InstrumentDescription or UnderlyingInstrumentIdentification/InstrumentDescription is present.

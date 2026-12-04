@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information that serves as a basis to debit an account.
 /// </remarks>
+[DelegatedSpecificationRule("UltimateDebtorGuideline", "UltimateDebtor may only be present if different from Debtor.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("UltimateCreditorGuideline", "UltimateCreditor may only be present if different from Creditor.", "a guideline of the specification: advice, not a condition", true)]
 public partial class Mandate9Validator : AbstractValidator<IMandate9>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -48,11 +50,13 @@ public partial class Mandate9Validator : AbstractValidator<IMandate9>
         RuleFor(x => x.UltimateDebtor).SetValidator(partyIdentification43Validator!);
         RuleForEach(x => x.ReferredDocument).SetValidator(referredMandateDocument1Validator!);
 
-        // UltimateDebtorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateDebtorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateDebtor may only be present if different from Debtor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateDebtorGuideline", "Mandate9", "UltimateDebtor may only be present if different from Debtor."));
 
-        // UltimateCreditorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateCreditorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateCreditor may only be present if different from Creditor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateCreditorGuideline", "Mandate9", "UltimateCreditor may only be present if different from Creditor."));
 
         AddHandWrittenRules();
     }

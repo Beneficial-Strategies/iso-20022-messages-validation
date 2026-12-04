@@ -13,12 +13,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// The MeetingNotification message is used to announce a meeting, for example, it provides information on the participation details and requirements for the meeting, the vote parameters and the resolutions. The MeetingNotification message may also be used to announce an update.
 /// This message definition is intended for use with the Business Application Header (BAH).
 /// </remarks>
+[DelegatedSpecificationRule("Resolution1Guideline", "When an agenda item needs to be linked to a resolution, it is recommended that the resolution information directly follows the agenda item information to which the resolution is linked, as illustrated in the following example: Resolution/IssuerLabel = Agenda item 1 Description = <Item description.> ForInformationOnly = True Type =. Directly followed by Resolution/IssuerLabel = Resolution 1 Description = <Resolution description.> ForInformationOnly = False Type =. .", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("VoteInstructionType1Guideline", "If all of the vote instructions types are to be the same for all resolutions, it is recommended that only the element Vote/VoteInstructionType is used. If the vote instruction types are not going to be the same for each resolution, then it is recommended that only the element Resolution/VoteInstructionType in each occurrence of Resolution is used.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("EntitlementDate1Guideline", "If both Meeting/EntitlementFixingDate and Security/Position/HoldingBalance/Date are present, it is recommended that both date values be identical.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("PreviousNotificationIdentificationRule", "If NotificationGeneralInformation/NotificationType is REPL (Replacement) and Pagination/PageNumber is equal to value 1, then NotificationUpdate/PreviousNotificationIdentification must be present.")]
 [SpecificationRule("AgentRole1Rule", "IssuerAgent/Role PRIN (PrincipalAgent) can only be present in a single occurrence of IssuerAgent.")]
 [SpecificationRule("VoteAsPerIntermediary1Rule", "If Vote/VoteMethod/VoteThroughNetwork/VoteChannel code value is VOPI (VoteAsPerIntermediaryInformation), then at least one occurrence of AdditionalInformation/ProcessingTextForNextIntermediary must be present.")]
 [SpecificationRule("PaginationRule", "If pagination is present, then NotificationGeneralInformation/NotificationIdentification must be present.")]
-[UncheckedSpecificationRule("AttendeeEmailRequiredIndicator1Rule", "If participation method is VIRT, then AttendeeEmailRequiredIndicator must be set to Y.", "Checkable (in each item of Meeting/Participation, which holds both ParticipationMethod and AttendeeEmailRequiredIndicator: if the method code is VIRT, the indicator is true), but the reading vocabulary has no each over a path through a component (Meeting/Participation): a follow-up of the area work. The text names no path, and the type has neither element at its top level.")]
-[UncheckedSpecificationRule("AttendeeEmailRequiredIndicator2Rule", "If participation method is VIRT, then the email address of the party who will attend the virtual meeting must be provided in the Meeting Instruction.", "the text names no element of the notification: the participation method and the email address of the attendee are in the Meeting Instruction, another message, so the rule cannot be checked on this one")]
+[DelegatedSpecificationRule("AttendeeEmailRequiredIndicator1Rule", "If participation method is VIRT, then AttendeeEmailRequiredIndicator must be set to Y.", "Checkable (in each item of Meeting/Participation, which holds both ParticipationMethod and AttendeeEmailRequiredIndicator: if the method code is VIRT, the indicator is true), but the reading vocabulary has no each over a path through a component (Meeting/Participation): a follow-up of the area work. The text names no path, and the type has neither element at its top level.")]
+[DelegatedSpecificationRule("AttendeeEmailRequiredIndicator2Rule", "If participation method is VIRT, then the email address of the party who will attend the virtual meeting must be provided in the Meeting Instruction.", "the text names no element of the notification: the participation method and the email address of the attendee are in the Meeting Instruction, another message, so the rule cannot be checked on this one")]
 public partial class MeetingNotificationV13Validator : AbstractValidator<IMeetingNotificationV13>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -63,14 +66,17 @@ public partial class MeetingNotificationV13Validator : AbstractValidator<IMeetin
         RuleFor(x => x.AdditionalInformation).SetValidator(corporateEventNarrative4Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // Resolution1Guideline: a guideline of the specification, not a rule to check:
+        // Resolution1Guideline: a guideline of the specification, delegated to the caller:
         //   When an agenda item needs to be linked to a resolution, it is recommended that the resolution information directly follows the agenda item information to which the resolution is linked, as illustrated in the following example: Resolution/IssuerLabel = Agenda item 1 Description = <Item description.> ForInformationOnly = True Type =. Directly followed by Resolution/IssuerLabel = Resolution 1 Description = <Resolution description.> ForInformationOnly = False Type =. .
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "Resolution1Guideline", "MeetingNotificationV13", "When an agenda item needs to be linked to a resolution, it is recommended that the resolution information directly follows the agenda item information to which the resolution is linked, as illustrated in the following example: Resolution/IssuerLabel = Agenda item 1 Description = <Item description.> ForInformationOnly = True Type =. Directly followed by Resolution/IssuerLabel = Resolution 1 Description = <Resolution description.> ForInformationOnly = False Type =. ."));
 
-        // VoteInstructionType1Guideline: a guideline of the specification, not a rule to check:
+        // VoteInstructionType1Guideline: a guideline of the specification, delegated to the caller:
         //   If all of the vote instructions types are to be the same for all resolutions, it is recommended that only the element Vote/VoteInstructionType is used. If the vote instruction types are not going to be the same for each resolution, then it is recommended that only the element Resolution/VoteInstructionType in each occurrence of Resolution is used.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "VoteInstructionType1Guideline", "MeetingNotificationV13", "If all of the vote instructions types are to be the same for all resolutions, it is recommended that only the element Vote/VoteInstructionType is used. If the vote instruction types are not going to be the same for each resolution, then it is recommended that only the element Resolution/VoteInstructionType in each occurrence of Resolution is used."));
 
-        // EntitlementDate1Guideline: a guideline of the specification, not a rule to check:
+        // EntitlementDate1Guideline: a guideline of the specification, delegated to the caller:
         //   If both Meeting/EntitlementFixingDate and Security/Position/HoldingBalance/Date are present, it is recommended that both date values be identical.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "EntitlementDate1Guideline", "MeetingNotificationV13", "If both Meeting/EntitlementFixingDate and Security/Position/HoldingBalance/Date are present, it is recommended that both date values be identical."));
 
         // ── PreviousNotificationIdentificationRule ── if NotificationGeneralInformation.NotificationType equals Replacement and Pagination.PageNumber equals 1: NotificationUpdate.PreviousNotificationIdentification is present
         // If NotificationGeneralInformation/NotificationType is REPL (Replacement) and Pagination/PageNumber is equal to value 1, then NotificationUpdate/PreviousNotificationIdentification must be present.
@@ -122,11 +128,13 @@ public partial class MeetingNotificationV13Validator : AbstractValidator<IMeetin
             }
         });
 
-        // AttendeeEmailRequiredIndicator1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (in each item of Meeting/Participation, which holds both ParticipationMethod and AttendeeEmailRequiredIndicator: if the method code is VIRT, the indicator is true), but the reading vocabulary has no each over a path through a component (Meeting/Participation): a follow-up of the area work. The text names no path, and the type has neither element at its top level.
+        // AttendeeEmailRequiredIndicator1Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (in each item of Meeting/Participation, which holds both ParticipationMethod and AttendeeEmailRequiredIndicator: if the method code is VIRT, the indicator is true), but the reading vocabulary has no each over a path through a component (Meeting/Participation): a follow-up of the area work. The text names no path, and the type has neither element at its top level.
         //   If participation method is VIRT, then AttendeeEmailRequiredIndicator must be set to Y.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AttendeeEmailRequiredIndicator1Rule", "MeetingNotificationV13", "If participation method is VIRT, then AttendeeEmailRequiredIndicator must be set to Y."));
 
-        // AttendeeEmailRequiredIndicator2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names no element of the notification: the participation method and the email address of the attendee are in the Meeting Instruction, another message, so the rule cannot be checked on this one
+        // AttendeeEmailRequiredIndicator2Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names no element of the notification: the participation method and the email address of the attendee are in the Meeting Instruction, another message, so the rule cannot be checked on this one
         //   If participation method is VIRT, then the email address of the party who will attend the virtual meeting must be provided in the Meeting Instruction.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AttendeeEmailRequiredIndicator2Rule", "MeetingNotificationV13", "If participation method is VIRT, then the email address of the party who will attend the virtual meeting must be provided in the Meeting Instruction."));
 
         AddHandWrittenRules();
     }

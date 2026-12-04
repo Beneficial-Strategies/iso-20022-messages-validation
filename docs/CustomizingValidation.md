@@ -10,6 +10,7 @@ injection. Every example of the worked part is compiled and run by `tests/Valida
 |---|---|---|
 | Know whether a rule that depends on an agreement applies ("the use must be pre-agreed") | `iso.WithAgreement(use => ...)`, or the member of one rule | `docs/Validators.md`, issue #110 |
 | Judge what the supplementary data of a message holds ("must not be used for information about a transaction") | `iso.WithSupplementaryDataCheck(block => errors)`, or the member of one rule | `docs/Validators.md` |
+| Judge any rule the message cannot decide (a meaning, another message, a role), or a guideline | `iso.WithRuleJudgement(candidate => errors)` and `iso.WithGuidelineCheck(candidate => violations)`, or the members `JudgeRule` and `CheckGuideline` of one rule: they are given the object being examined, the object that holds it, the rule and its text | `docs/Validators.md` |
 | Turn a rule off, or make its failures warnings | `iso.SetAllSeverity(...)`, or `iso with { SomeRule = new RuleSettings { Severity = RuleSeverity.Warning } }` | `docs/Validators.md` |
 | Say whether the coexistence with ISO 15022 is in force | `iso.WithCoexistence(true)` | `docs/Validators.md` |
 | Say what counts as "the same occurrence" or "the same value" | `iso.WithOccurrenceKey(item => ...)` | `docs/Validators.md` |

@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Set of characteristics shared by all individual transactions included in the message.
 /// </remarks>
 [SpecificationRule("ControlSumAndGroupReversalRule", "If GroupReversal is true, then ControlSum is not allowed.")]
+[DelegatedSpecificationRule("GroupReversalAndNumberOfTransactionsGuideline", "If GroupReversal is true, then NumberOfTransactions equals the number of transactions in the original message.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("TotalInterbankSettlementAmountAndDateRule", "If TotalReversedInterbankSettlementAmount is present, then InterbankSettlementDate must be present.")]
 public partial class GroupHeader89Validator : AbstractValidator<IGroupHeader89>
 {
@@ -44,8 +45,9 @@ public partial class GroupHeader89Validator : AbstractValidator<IGroupHeader89>
             }
         });
 
-        // GroupReversalAndNumberOfTransactionsGuideline: a guideline of the specification, not a rule to check:
+        // GroupReversalAndNumberOfTransactionsGuideline: a guideline of the specification, delegated to the caller:
         //   If GroupReversal is true, then NumberOfTransactions equals the number of transactions in the original message.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "GroupReversalAndNumberOfTransactionsGuideline", "GroupHeader89", "If GroupReversal is true, then NumberOfTransactions equals the number of transactions in the original message."));
 
         // ── TotalInterbankSettlementAmountAndDateRule ── if TotalReversedInterbankSettlementAmount is present: InterbankSettlementDate is present
         // If TotalReversedInterbankSettlementAmount is present, then InterbankSettlementDate must be present.

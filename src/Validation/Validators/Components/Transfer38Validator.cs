@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters applied to the settlement of a security transfer.
 /// </remarks>
-[UncheckedSpecificationRule("TotalUnitsNumberRule", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber when UnitsDetails is present.", "Checkable (TotalUnitsNumber equals the sum of the UnitsNumber of the UnitsDetails items, when there are any), but the reading vocabulary has no sum over the value of a variant of a choice (Units of each UnitsDetails and TotalUnitsNumber are choices of Unit1Choice): a follow-up of the area work.")]
+[DelegatedSpecificationRule("TotalUnitsNumberRule", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber when UnitsDetails is present.", "Checkable (TotalUnitsNumber equals the sum of the UnitsNumber of the UnitsDetails items, when there are any), but the reading vocabulary has no sum over the value of a variant of a choice (Units of each UnitsDetails and TotalUnitsNumber are choices of Unit1Choice): a follow-up of the area work.")]
 public partial class Transfer38Validator : AbstractValidator<ITransfer38>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -45,8 +45,9 @@ public partial class Transfer38Validator : AbstractValidator<ITransfer38>
         When(x => x.TransferCurrency is not null, () => RuleFor(x => x.TransferCurrency!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
         RuleFor(x => x.TransferExpensesPaymentType).SetValidator(chargePaymentMethod1ChoiceValidator!);
 
-        // TotalUnitsNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (TotalUnitsNumber equals the sum of the UnitsNumber of the UnitsDetails items, when there are any), but the reading vocabulary has no sum over the value of a variant of a choice (Units of each UnitsDetails and TotalUnitsNumber are choices of Unit1Choice): a follow-up of the area work.
+        // TotalUnitsNumberRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (TotalUnitsNumber equals the sum of the UnitsNumber of the UnitsDetails items, when there are any), but the reading vocabulary has no sum over the value of a variant of a choice (Units of each UnitsDetails and TotalUnitsNumber are choices of Unit1Choice): a follow-up of the area work.
         //   TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber when UnitsDetails is present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TotalUnitsNumberRule", "Transfer38", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber when UnitsDetails is present."));
 
         AddHandWrittenRules();
     }

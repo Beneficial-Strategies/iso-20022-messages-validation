@@ -9,8 +9,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a security or other asset.
 /// </remarks>
+[DelegatedSpecificationRule("AssetQuantity1Guideline", "If Instrument/Security is present, then Quantity/Unit or Quantity/Percentage must be present.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("AssetQuantity2Guideline", "If Instrument/CashAsset is present, then Quantity/CashAmount must be present.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("AssetQuantity3Guideline", "If Instrument/OtherAsset is present, then Quantity/OtherAsset must be present.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("Conversion1Rule", "If TransferType/Code/CONV is present, then Conversion must be present.")]
 [SpecificationRule("Conversion2Rule", "If TransferType/Code/CONV is not present, then Conversion is not allowed.")]
+[DelegatedSpecificationRule("EffectiveDatesGuideline", "When the portfolio transfer confirmation is used to confirm the intent to transfer, effective transfer date and effective settlement date are not applicable.", "a guideline of the specification: advice, not a condition", true)]
 public partial class FinancialInstrument70Validator : AbstractValidator<IFinancialInstrument70>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -57,14 +61,17 @@ public partial class FinancialInstrument70Validator : AbstractValidator<IFinanci
         RuleFor(x => x.SettlementPartiesDetails).SetValidator(fundSettlementParameters14Validator!);
         RuleForEach(x => x.AdditionalInformation).SetValidator(additionalInformation15Validator!);
 
-        // AssetQuantity1Guideline: a guideline of the specification, not a rule to check:
+        // AssetQuantity1Guideline: a guideline of the specification, delegated to the caller:
         //   If Instrument/Security is present, then Quantity/Unit or Quantity/Percentage must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AssetQuantity1Guideline", "FinancialInstrument70", "If Instrument/Security is present, then Quantity/Unit or Quantity/Percentage must be present."));
 
-        // AssetQuantity2Guideline: a guideline of the specification, not a rule to check:
+        // AssetQuantity2Guideline: a guideline of the specification, delegated to the caller:
         //   If Instrument/CashAsset is present, then Quantity/CashAmount must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AssetQuantity2Guideline", "FinancialInstrument70", "If Instrument/CashAsset is present, then Quantity/CashAmount must be present."));
 
-        // AssetQuantity3Guideline: a guideline of the specification, not a rule to check:
+        // AssetQuantity3Guideline: a guideline of the specification, delegated to the caller:
         //   If Instrument/OtherAsset is present, then Quantity/OtherAsset must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AssetQuantity3Guideline", "FinancialInstrument70", "If Instrument/OtherAsset is present, then Quantity/OtherAsset must be present."));
 
         // ── Conversion1Rule ── if TransferType.Code equals CONV: Conversion is present
         // If TransferType/Code/CONV is present, then Conversion must be present.
@@ -94,8 +101,9 @@ public partial class FinancialInstrument70Validator : AbstractValidator<IFinanci
             }
         });
 
-        // EffectiveDatesGuideline: a guideline of the specification, not a rule to check:
+        // EffectiveDatesGuideline: a guideline of the specification, delegated to the caller:
         //   When the portfolio transfer confirmation is used to confirm the intent to transfer, effective transfer date and effective settlement date are not applicable.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "EffectiveDatesGuideline", "FinancialInstrument70", "When the portfolio transfer confirmation is used to confirm the intent to transfer, effective transfer date and effective settlement date are not applicable."));
 
         AddHandWrittenRules();
     }

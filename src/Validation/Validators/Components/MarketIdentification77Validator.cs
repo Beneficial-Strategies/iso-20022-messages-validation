@@ -9,9 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Context, or geographic environment, in which trading parties may meet in order to negotiate and execute trades among themselves.
 /// </remarks>
-[UncheckedSpecificationRule("PlaceOfTradeRule", "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used.", "whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated")]
+[DelegatedSpecificationRule("PlaceOfTradeRule", "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used.", "whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated")]
 [SpecificationRule("IdentificationPresenceRule", "If Type is not VARIOUS then Identification must be present.")]
-[UncheckedSpecificationRule("MarketTypeAndIdentificationRule", "If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.", "names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence")]
+[DelegatedSpecificationRule("MarketTypeAndIdentificationRule", "If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.", "names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence")]
 public partial class MarketIdentification77Validator : AbstractValidator<IMarketIdentification77>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,8 +23,9 @@ public partial class MarketIdentification77Validator : AbstractValidator<IMarket
         RuleFor(x => x.Identification).SetValidator(marketIdentification3ChoiceValidator!);
         RuleFor(x => x.Type).SetValidator(marketType11ChoiceValidator!);
 
-        // PlaceOfTradeRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated
+        // PlaceOfTradeRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated
         //   If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PlaceOfTradeRule", "MarketIdentification77", "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used."));
 
         // ── IdentificationPresenceRule ── if Type.Code differs from VARI: Identification is present
         // If Type is not VARIOUS then Identification must be present.
@@ -40,8 +41,9 @@ public partial class MarketIdentification77Validator : AbstractValidator<IMarket
             }
         });
 
-        // MarketTypeAndIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence
+        // MarketTypeAndIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence
         //   If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "MarketTypeAndIdentificationRule", "MarketIdentification77", "If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present."));
 
         AddHandWrittenRules();
     }

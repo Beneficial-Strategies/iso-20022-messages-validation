@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters applied to the settlement of a security transfer.
 /// </remarks>
-[UncheckedSpecificationRule("MasterAndTransferReferencesGuideline1", "TransferReference, ClientReference and CounterpartyReference may each be repeated across multiple instances of the TransferDetails component where the respective party has allocated only a single reference to all transfers within the instruction. Where the instructing party allocates a master reference to link several transfers together, but does not allocate individual references at transfer level, it should repeat that reference in the MasterReference and each instance of TransferReference.", "a guideline: says when a reference may be repeated across transfers and what the instructing party should do with a master reference; advice, not a constraint on the data")]
+[DelegatedSpecificationRule("MasterAndTransferReferencesGuideline1", "TransferReference, ClientReference and CounterpartyReference may each be repeated across multiple instances of the TransferDetails component where the respective party has allocated only a single reference to all transfers within the instruction. Where the instructing party allocates a master reference to link several transfers together, but does not allocate individual references at transfer level, it should repeat that reference in the MasterReference and each instance of TransferReference.", "a guideline: says when a reference may be repeated across transfers and what the instructing party should do with a master reference; advice, not a constraint on the data")]
 public partial class Transfer32Validator : AbstractValidator<ITransfer32>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -35,8 +35,9 @@ public partial class Transfer32Validator : AbstractValidator<ITransfer32>
         RuleFor(x => x.ReceivingAgentDetails).SetValidator(partyIdentificationAndAccount125Validator!);
         RuleFor(x => x.DeliveringAgentDetails).SetValidator(partyIdentificationAndAccount125Validator!);
 
-        // MasterAndTransferReferencesGuideline1: a known issue (docs/KnownRuleChallenges.md), not checked: a guideline: says when a reference may be repeated across transfers and what the instructing party should do with a master reference; advice, not a constraint on the data
+        // MasterAndTransferReferencesGuideline1: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: a guideline: says when a reference may be repeated across transfers and what the instructing party should do with a master reference; advice, not a constraint on the data
         //   TransferReference, ClientReference and CounterpartyReference may each be repeated across multiple instances of the TransferDetails component where the respective party has allocated only a single reference to all transfers within the instruction. Where the instructing party allocates a master reference to link several transfers together, but does not allocate individual references at transfer level, it should repeat that reference in the MasterReference and each instance of TransferReference.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "MasterAndTransferReferencesGuideline1", "Transfer32", "TransferReference, ClientReference and CounterpartyReference may each be repeated across multiple instances of the TransferDetails component where the respective party has allocated only a single reference to all transfers within the instruction. Where the instructing party allocates a master reference to link several transfers together, but does not allocate individual references at transfer level, it should repeat that reference in the MasterReference and each instance of TransferReference."));
 
         AddHandWrittenRules();
     }

@@ -25,7 +25,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// </remarks>
 [SpecificationRule("CoexistenceCharacterSetXRule", "During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.")]
 [SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
-[UncheckedSpecificationRule("SettlementStatusAndMatchedRule", "If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data")]
+[DelegatedSpecificationRule("SettlementStatusAndMatchedRule", "If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data")]
 public partial class SecuritiesFinancingStatusAdviceV05Validator : AbstractValidator<ISecuritiesFinancingStatusAdviceV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -73,8 +73,9 @@ public partial class SecuritiesFinancingStatusAdviceV05Validator : AbstractValid
                 ctx.Report("CoexistenceIdentificationRule", "SecuritiesFinancingStatusAdviceV05: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
-        // SettlementStatusAndMatchedRule: a known issue (docs/KnownRuleChallenges.md), not checked: describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data
+        // SettlementStatusAndMatchedRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data
         //   If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SettlementStatusAndMatchedRule", "SecuritiesFinancingStatusAdviceV05", "If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer)."));
 
         AddHandWrittenRules();
     }

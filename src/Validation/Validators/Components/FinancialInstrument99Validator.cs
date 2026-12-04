@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a security or other asset.
 /// </remarks>
+[DelegatedSpecificationRule("AssetQuantity1Guideline", "If Instrument/Security is present, then Quantity/Unit or Quantity/FaceAmount or Quantity/AmortisedValue must be present.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("AssetQuantity2Guideline", "If Instrument/CashAsset is present, then Quantity/CashAmount must be present.", "a guideline of the specification: advice, not a condition", true)]
 public partial class FinancialInstrument99Validator : AbstractValidator<IFinancialInstrument99>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -46,11 +48,13 @@ public partial class FinancialInstrument99Validator : AbstractValidator<IFinanci
         RuleForEach(x => x.SettlementPartiesDetails).SetValidator(fundSettlementParameters17Validator!);
         RuleForEach(x => x.AdditionalInformation).SetValidator(additionalInformation15Validator!);
 
-        // AssetQuantity1Guideline: a guideline of the specification, not a rule to check:
+        // AssetQuantity1Guideline: a guideline of the specification, delegated to the caller:
         //   If Instrument/Security is present, then Quantity/Unit or Quantity/FaceAmount or Quantity/AmortisedValue must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AssetQuantity1Guideline", "FinancialInstrument99", "If Instrument/Security is present, then Quantity/Unit or Quantity/FaceAmount or Quantity/AmortisedValue must be present."));
 
-        // AssetQuantity2Guideline: a guideline of the specification, not a rule to check:
+        // AssetQuantity2Guideline: a guideline of the specification, delegated to the caller:
         //   If Instrument/CashAsset is present, then Quantity/CashAmount must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AssetQuantity2Guideline", "FinancialInstrument99", "If Instrument/CashAsset is present, then Quantity/CashAmount must be present."));
 
         AddHandWrittenRules();
     }

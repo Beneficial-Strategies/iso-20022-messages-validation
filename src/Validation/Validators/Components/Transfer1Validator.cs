@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters applied to the settlement of a security transfer.
 /// </remarks>
-[UncheckedSpecificationRule("TotalUnitsNumberRule", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber.", "Checkable (the sum of UnitsDetails/UnitsNumber equals TotalUnitsNumber), but the reading vocabulary has no sum over members that are choices (TotalUnitsNumber and UnitsNumber are choices of quantity kinds on this type): a follow-up of the area work.")]
+[DelegatedSpecificationRule("TotalUnitsNumberRule", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber.", "Checkable (the sum of UnitsDetails/UnitsNumber equals TotalUnitsNumber), but the reading vocabulary has no sum over members that are choices (TotalUnitsNumber and UnitsNumber are choices of quantity kinds on this type): a follow-up of the area work.")]
 public partial class Transfer1Validator : AbstractValidator<ITransfer1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -29,8 +29,9 @@ public partial class Transfer1Validator : AbstractValidator<ITransfer1>
         RuleFor(x => x.OwnAccountTransferIndicator).NotDefaultValue().WithMessage("Transfer1.OwnAccountTransferIndicator is required (1..1)."); 
         When(x => x.AveragePrice is not null, () => RuleFor(x => (string)x.AveragePrice!.Currency).NotEmpty().WithMessage("Transfer1.AveragePrice.Currency is required.")); 
 
-        // TotalUnitsNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the sum of UnitsDetails/UnitsNumber equals TotalUnitsNumber), but the reading vocabulary has no sum over members that are choices (TotalUnitsNumber and UnitsNumber are choices of quantity kinds on this type): a follow-up of the area work.
+        // TotalUnitsNumberRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (the sum of UnitsDetails/UnitsNumber equals TotalUnitsNumber), but the reading vocabulary has no sum over members that are choices (TotalUnitsNumber and UnitsNumber are choices of quantity kinds on this type): a follow-up of the area work.
         //   TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TotalUnitsNumberRule", "Transfer1", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber."));
 
         AddHandWrittenRules();
     }

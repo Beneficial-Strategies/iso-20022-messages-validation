@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Provides information about the corporate action option.
 /// </remarks>
 [SpecificationRule("AdditionalTextRule", "If OptionType/Code is OTHR (Other), then AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5).")]
+[DelegatedSpecificationRule("OptionNumberGuideline", "It is recommended to use the OptionNumber rather than the OptionType for differentiation between options, for example, in the case where two or more offers can be described by the same corporate action option code.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("RevocabilityPeriodRule", "If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.")]
 [SpecificationRule("AppliedOptionRule", "If DefaultProcessingOrStandingInstruction/DefaultOptionIndicator is present and its value is '1' or 'true' (Yes), then AppliedOptionIndicator value must not be '1' or 'true' (Yes).")]
 public partial class CorporateActionOption115Validator : AbstractValidator<ICorporateActionOption115>
@@ -78,8 +79,9 @@ public partial class CorporateActionOption115Validator : AbstractValidator<ICorp
             }
         });
 
-        // OptionNumberGuideline: a guideline of the specification, not a rule to check:
+        // OptionNumberGuideline: a guideline of the specification, delegated to the caller:
         //   It is recommended to use the OptionNumber rather than the OptionType for differentiation between options, for example, in the case where two or more offers can be described by the same corporate action option code.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OptionNumberGuideline", "CorporateActionOption115", "It is recommended to use the OptionNumber rather than the OptionType for differentiation between options, for example, in the case where two or more offers can be described by the same corporate action option code."));
 
         // ── RevocabilityPeriodRule ── if WithdrawalAllowedIndicator equals true or ChangeAllowedIndicator equals true: PeriodDetails.RevocabilityPeriod is present
         // If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a cash asset.
 /// </remarks>
+[DelegatedSpecificationRule("HoldingTransferCurrencyGuideline", "When cash is transferred in a currency other than that of the cash, the currency should be specified in TransferCurrency.", "a guideline of the specification: advice, not a condition", true)]
 public partial class CashAsset3Validator : AbstractValidator<ICashAsset3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -25,8 +26,9 @@ public partial class CashAsset3Validator : AbstractValidator<ICashAsset3>
         When(x => x.TransferCurrency is not null, () => RuleFor(x => x.TransferCurrency!.Value).SetValidator(activeCurrencyCodeValidator!));
         RuleFor(x => x.AdditionalInformation).SetValidator(additionalInformation15Validator!);
 
-        // HoldingTransferCurrencyGuideline: a guideline of the specification, not a rule to check:
+        // HoldingTransferCurrencyGuideline: a guideline of the specification, delegated to the caller:
         //   When cash is transferred in a currency other than that of the cash, the currency should be specified in TransferCurrency.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "HoldingTransferCurrencyGuideline", "CashAsset3", "When cash is transferred in a currency other than that of the cash, the currency should be specified in TransferCurrency."));
 
         AddHandWrittenRules();
     }

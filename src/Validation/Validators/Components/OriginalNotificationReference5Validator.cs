@@ -16,7 +16,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 [SpecificationRule("IntermediaryAgentAndDebtorAgentRule", "If IntermediaryAgent is present then DebtorAgent must be present.")]
 [SpecificationRule("TotalAmountAndAmount1Rule", "If TotalAmount is present, then all occurrences of OriginalItem/Amount must have the same currency as the currency of TotalAmount.")]
 [SpecificationRule("AccountAndCurrencyRule", "If Account is present, then all occurrences of OriginalItem/Amount must have the same currency.")]
-[UncheckedSpecificationRule("TotalAmountAndAmount2Rule", "If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount.", "the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[DelegatedSpecificationRule("TotalAmountAndAmount2Rule", "If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount.", "the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
 [SpecificationRule("AccountRule", "Either Account or OriginalItem/Account may be present but not both.")]
 [SpecificationRule("AccountOwnerRule", "Either AccountOwner or OriginalItem/AccountOwner may be present but not both.")]
 [SpecificationRule("AccountServicerRule", "Either AccountServicer or OriginalItem/AccountServicer may be present but not both.")]
@@ -156,8 +156,9 @@ public partial class OriginalNotificationReference5Validator : AbstractValidator
             }
         });
 
-        // TotalAmountAndAmount2Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+        // TotalAmountAndAmount2Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names OriginalItem/Amount, but this type has OriginalItemAndStatus and no OriginalItem: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TotalAmountAndAmount2Rule", "OriginalNotificationReference5", "If TotalAmount is present, then it must equal the sum of all occurrences of OriginalItem/Amount."));
 
         // ── AccountRule ── if Account is present: OriginalItemAndStatus[*].OriginalItemReference.Account is absent
         // Either Account or OriginalItem/Account may be present but not both.

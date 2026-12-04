@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Description of the financial instrument.
 /// </remarks>
-[UncheckedSpecificationRule("PreviousNextFactorRule", "In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption.", "a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks")]
+[DelegatedSpecificationRule("PreviousNextFactorRule", "In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption.", "a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks")]
 [SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
 public partial class FinancialInstrumentAttributes6Validator : AbstractValidator<IFinancialInstrumentAttributes6>
 {
@@ -33,8 +33,9 @@ public partial class FinancialInstrumentAttributes6Validator : AbstractValidator
         RuleFor(x => x.MinimumExercisableMultipleQuantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
         RuleFor(x => x.ContractSize).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
 
-        // PreviousNextFactorRule: a known issue (docs/KnownRuleChallenges.md), not checked: a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks
+        // PreviousNextFactorRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks
         //   In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PreviousNextFactorRule", "FinancialInstrumentAttributes6", "In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption."));
 
         // ── CoexistenceQuantityRule ── every quantity of the message is at most 15 characters, the decimal point included (while the coexistence is on)
         // During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.

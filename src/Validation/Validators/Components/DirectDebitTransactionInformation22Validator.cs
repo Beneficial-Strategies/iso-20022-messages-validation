@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details specific to the individual direct debit transaction(s) included in the message.
 /// </remarks>
+[DelegatedSpecificationRule("UltimateCreditorGuideline", "UltimateCreditor may only be present if different from Creditor.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("UltimateDebtorGuideline", "UltimateDebtor may only be present if different from Debtor.", "a guideline of the specification: advice, not a condition", true)]
 public partial class DirectDebitTransactionInformation22Validator : AbstractValidator<IDirectDebitTransactionInformation22>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -51,11 +53,13 @@ public partial class DirectDebitTransactionInformation22Validator : AbstractVali
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation11Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // UltimateCreditorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateCreditorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateCreditor may only be present if different from Creditor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateCreditorGuideline", "DirectDebitTransactionInformation22", "UltimateCreditor may only be present if different from Creditor."));
 
-        // UltimateDebtorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateDebtorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateDebtor may only be present if different from Debtor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateDebtorGuideline", "DirectDebitTransactionInformation22", "UltimateDebtor may only be present if different from Debtor."));
 
         AddHandWrittenRules();
     }

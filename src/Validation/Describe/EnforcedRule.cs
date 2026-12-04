@@ -51,6 +51,9 @@ public enum EnforcementStatus
 
     /// <summary>The rule is known and is not enforced: it cannot be checked on the message (a rule of the specification that depends on an agreement, on another message, on a meaning), or the member has no way to tell that it is unset.</summary>
     NotEnforced = 1,
+
+    /// <summary>The rule is not decided by the message: it is given to a delegate of the validation context, and is enforced as far as the caller's delegate enforces it (by default, not at all).</summary>
+    Delegated = 2,
 }
 
 /// <summary>

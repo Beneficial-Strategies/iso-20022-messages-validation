@@ -14,6 +14,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// This message must be answered by a MeetingInstructionStatus message.
 /// This message definition is intended for use with the Business Application Header (BAH).
 /// </remarks>
+[DelegatedSpecificationRule("Cancellation3Guideline", "It is recommended that the request to cancel a meeting instruction with the use of MeetingInstructionIdentification only and that the optional elements are avoided, unless otherwise specified by market practice rules and or legislation. If any optional elements are included, they must be identical to the information in the meeting instruction message being cancelled.", "a guideline of the specification: advice, not a condition", true)]
 public partial class MeetingInstructionCancellationRequestV08Validator : AbstractValidator<IMeetingInstructionCancellationRequestV08>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -32,8 +33,9 @@ public partial class MeetingInstructionCancellationRequestV08Validator : Abstrac
         RuleForEach(x => x.ToBeCancelledInstruction).SetValidator(cancelInstruction3Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // Cancellation3Guideline: a guideline of the specification, not a rule to check:
+        // Cancellation3Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that the request to cancel a meeting instruction with the use of MeetingInstructionIdentification only and that the optional elements are avoided, unless otherwise specified by market practice rules and or legislation. If any optional elements are included, they must be identical to the information in the meeting instruction message being cancelled.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "Cancellation3Guideline", "MeetingInstructionCancellationRequestV08", "It is recommended that the request to cancel a meeting instruction with the use of MeetingInstructionIdentification only and that the optional elements are avoided, unless otherwise specified by market practice rules and or legislation. If any optional elements are included, they must be identical to the information in the meeting instruction message being cancelled."));
 
         AddHandWrittenRules();
     }

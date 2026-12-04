@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to provide information specific to the individual transaction(s) included in the message.
 /// </remarks>
+[DelegatedSpecificationRule("UltimateCreditorGuideline", "UltimateCreditor may only be present if different from Creditor.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("UltimateDebtorGuideline", "UltimateDebtor may only be present if different from Debtor.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("IntermediaryAgent2Rule", "If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.")]
 [SpecificationRule("IntermediaryAgent3Rule", "If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present.")]
 [SpecificationRule("InstructionForCreditorAgentRule", "If InstructionForCreditorAgent/Code contains CHQB, then CreditorAccount is not allowed.")]
@@ -56,11 +58,13 @@ public partial class CreditTransferTransactionInformation14Validator : AbstractV
         RuleForEach(x => x.RelatedRemittanceInformation).SetValidator(remittanceLocation2Validator!);
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation6Validator!);
 
-        // UltimateCreditorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateCreditorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateCreditor may only be present if different from Creditor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateCreditorGuideline", "CreditTransferTransactionInformation14", "UltimateCreditor may only be present if different from Creditor."));
 
-        // UltimateDebtorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateDebtorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateDebtor may only be present if different from Debtor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateDebtorGuideline", "CreditTransferTransactionInformation14", "UltimateDebtor may only be present if different from Debtor."));
 
         // ── IntermediaryAgent2Rule ── if IntermediaryAgent2 is present: IntermediaryAgent1 is present
         // If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.

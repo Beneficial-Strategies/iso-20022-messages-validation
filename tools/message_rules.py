@@ -20,6 +20,7 @@ ATTR_MAXLEN = re.compile(r"\[MaxLength\((\d+)\)\]")
 RULE = re.compile(r"^\s*// ── (\w+) ──", re.M)
 HAND = re.compile(r"^\s*// (\w+): implemented by hand", re.M)
 GAP = re.compile(r"^\s*// (\w+): (?:a known issue|never applies)", re.M)
+DELEGATED = re.compile(r"^\s*// (\w+): (delegated to the caller|a guideline of the specification, delegated to the caller)", re.M)
 
 
 def stacked(path):
@@ -66,6 +67,7 @@ class Model:
         self.required = collections.defaultdict(set)     # interface -> members the validator requires (NotNull, NotDefaultValue): a requirement with evidence
         self.currency = collections.defaultdict(set)     # interface -> members whose amount must have a currency
         self.gaps = collections.defaultdict(list)        # interface -> [rule names that cannot be checked on the message]
+        self.delegated = collections.defaultdict(list)   # interface -> [(rule name, is a guideline)] given to the caller to judge
         self._load_interfaces()
         self._load_primitives()
         self._load_rules()
@@ -77,7 +79,7 @@ class Model:
             if "." in key and not self.types[key][0] == "variant":
                 plain = key.split(".", 1)[1]
                 if plain in self.types and self.types[plain] is self.types[key]:
-                    for table in (self.rules, self.gaps, self.multiplicity, self.required, self.currency):
+                    for table in (self.rules, self.gaps, self.delegated, self.multiplicity, self.required, self.currency):
                         if plain in table and key not in table:
                             table[key] = table[plain]
 
@@ -167,6 +169,7 @@ class Model:
                             self.required[k] |= required
                             self.rules[k].extend(RULE.findall(text) + HAND.findall(text))
                             self.gaps[k].extend(GAP.findall(text))
+                            self.delegated[k].extend((n, w.startswith("a guideline")) for n, w in DELEGATED.findall(text))
 
 
 def facet_rows(model, typ, member):
@@ -208,6 +211,8 @@ def walk(model, interface, path, stack, out):
         out.append((path, "rule", f"specification rule {rule}"))
     for rule in model.gaps.get(interface, []) if kind != "variant" else []:
         out.append((path, "gap", f"specification rule {rule}: cannot be checked on the message"))
+    for rule, guideline in model.delegated.get(interface, []) if kind != "variant" else []:
+        out.append((path, "delegated", f"{'guideline' if guideline else 'specification rule'} {rule}: given to the caller to judge"))
     if kind == "choice":
         variants = model.variants.get(interface, [])
         out.append((path, "choice", "exactly one of: " + ", ".join(v.split(".")[0] if False else v.split(".")[-1][1:] for v in variants)))

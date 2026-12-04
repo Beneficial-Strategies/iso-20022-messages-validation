@@ -9,7 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information related to contract attributes.
 /// </remarks>
-[UncheckedSpecificationRule("OneElementPresentRule", "At least one element must be present.", "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed")]
+[DelegatedSpecificationRule("OneElementPresentRule", "At least one element must be present.", "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed")]
+[DelegatedSpecificationRule("UnderlyingAssetGuideline", "The values specified for the elements UnderlyingAssetTradingPlatformIdentifier and UnderlyingAssetPriceSource shall be understood to be related to the underlying asset (or benchmark) identified in UnderlyingInstrument element.", "a guideline of the specification: advice, not a condition", true)]
 public partial class ContractType15Validator : AbstractValidator<IContractType15>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -26,11 +27,13 @@ public partial class ContractType15Validator : AbstractValidator<IContractType15
         RuleFor(x => x.SettlementCurrencySecondLeg).SetValidator(currencyExchange23Validator!);
         When(x => x.PlaceOfSettlement is not null, () => RuleFor(x => x.PlaceOfSettlement!.Value).SetValidator(countryCodeValidator!));
 
-        // OneElementPresentRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed
+        // OneElementPresentRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed
         //   At least one element must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OneElementPresentRule", "ContractType15", "At least one element must be present."));
 
-        // UnderlyingAssetGuideline: a guideline of the specification, not a rule to check:
+        // UnderlyingAssetGuideline: a guideline of the specification, delegated to the caller:
         //   The values specified for the elements UnderlyingAssetTradingPlatformIdentifier and UnderlyingAssetPriceSource shall be understood to be related to the underlying asset (or benchmark) identified in UnderlyingInstrument element.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UnderlyingAssetGuideline", "ContractType15", "The values specified for the elements UnderlyingAssetTradingPlatformIdentifier and UnderlyingAssetPriceSource shall be understood to be related to the underlying asset (or benchmark) identified in UnderlyingInstrument element."));
 
         AddHandWrittenRules();
     }

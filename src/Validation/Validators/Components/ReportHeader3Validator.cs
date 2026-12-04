@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides header details on the report.
 /// </remarks>
-[UncheckedSpecificationRule("MessagePaginationRule", "If MessagePagination is present, then ReportIdentification must be identical for all pages.", "compares the ReportIdentification of the pages, which are separate messages")]
+[DelegatedSpecificationRule("MessagePaginationRule", "If MessagePagination is present, then ReportIdentification must be identical for all pages.", "compares the ReportIdentification of the pages, which are separate messages")]
 public partial class ReportHeader3Validator : AbstractValidator<IReportHeader3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,8 +20,9 @@ public partial class ReportHeader3Validator : AbstractValidator<IReportHeader3>
         RuleFor(x => x.ReportIdentification).NotDefaultValue().WithMessage("ReportHeader3.ReportIdentification is required (1..1)."); 
         RuleFor(x => x.MessagePagination).SetValidator(paginationValidator!);
 
-        // MessagePaginationRule: a known issue (docs/KnownRuleChallenges.md), not checked: compares the ReportIdentification of the pages, which are separate messages
+        // MessagePaginationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: compares the ReportIdentification of the pages, which are separate messages
         //   If MessagePagination is present, then ReportIdentification must be identical for all pages.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "MessagePaginationRule", "ReportHeader3", "If MessagePagination is present, then ReportIdentification must be identical for all pages."));
 
         AddHandWrittenRules();
     }

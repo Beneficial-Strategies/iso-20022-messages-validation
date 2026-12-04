@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Overall position, in a single security, held in a securities account at a specified place of safekeeping.
 /// </remarks>
 [SpecificationRule("BalanceAtSafekeepingPlaceRule", "If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed.")]
+[DelegatedSpecificationRule("AggregateBalanceGuideline", "If AvailableBalance and NotAvailableBalance are both present, then the AggregateBalance should be the sum of AvailableBalance and NotAvailableBalance.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("FinancialInstrumentAttributesRule", "If InvestmentFundsFinancialInstrumentAttributes is present, then FinancialInstrumentAttributes is not allowed.")]
 public partial class AggregateBalanceInformation47Validator : AbstractValidator<IAggregateBalanceInformation47>
 {
@@ -69,8 +70,9 @@ public partial class AggregateBalanceInformation47Validator : AbstractValidator<
             }
         });
 
-        // AggregateBalanceGuideline: a guideline of the specification, not a rule to check:
+        // AggregateBalanceGuideline: a guideline of the specification, delegated to the caller:
         //   If AvailableBalance and NotAvailableBalance are both present, then the AggregateBalance should be the sum of AvailableBalance and NotAvailableBalance.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AggregateBalanceGuideline", "AggregateBalanceInformation47", "If AvailableBalance and NotAvailableBalance are both present, then the AggregateBalance should be the sum of AvailableBalance and NotAvailableBalance."));
 
         // ── FinancialInstrumentAttributesRule ── if InvestmentFundsFinancialInstrumentAttributes is present: FinancialInstrumentAttributes is absent
         // If InvestmentFundsFinancialInstrumentAttributes is present, then FinancialInstrumentAttributes is not allowed.

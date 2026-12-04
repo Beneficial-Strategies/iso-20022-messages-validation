@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about investment plans issued during previous years.
 /// </remarks>
+[DelegatedSpecificationRule("SpecificPreviousYearsGuideline", "SpecificPreviousYears must not contain the current year.", "a guideline of the specification: advice, not a condition", true)]
 public partial class PreviousYear4Validator : AbstractValidator<IPreviousYear4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -19,8 +20,9 @@ public partial class PreviousYear4Validator : AbstractValidator<IPreviousYear4>
         RuleFor(x => x.PreviousYears).NotNull().WithMessage("PreviousYear4.PreviousYears is required (1..1)."); 
         RuleFor(x => x.PreviousYears).SetValidator(previousYear1ChoiceValidator!);
 
-        // SpecificPreviousYearsGuideline: a guideline of the specification, not a rule to check:
+        // SpecificPreviousYearsGuideline: a guideline of the specification, delegated to the caller:
         //   SpecificPreviousYears must not contain the current year.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "SpecificPreviousYearsGuideline", "PreviousYear4", "SpecificPreviousYears must not contain the current year."));
 
         AddHandWrittenRules();
     }

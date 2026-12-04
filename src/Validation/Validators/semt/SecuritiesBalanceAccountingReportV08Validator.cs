@@ -33,6 +33,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 [SpecificationRule("BalanceForAccountReportingRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is FALSE (NO), then BalanceForAccount must be present and Sub Account Details must be absent.")]
 [SpecificationRule("CoexistenceCharacterSetXRule", "During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.")]
 [SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
+[DelegatedSpecificationRule("SecuritiesMarketPracticeGroupGuideline", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("SubAccountDetailsBalanceForAccountPresenceRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present and BalanceForAccount must be absent.")]
 public partial class SecuritiesBalanceAccountingReportV08Validator : AbstractValidator<ISecuritiesBalanceAccountingReportV08>
 {
@@ -118,8 +119,9 @@ public partial class SecuritiesBalanceAccountingReportV08Validator : AbstractVal
                 ctx.Report("CoexistenceIdentificationRule", "SecuritiesBalanceAccountingReportV08: During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’. (CoexistenceIdentificationRule).", finding.Property, finding.Detail);
         });
 
-        // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, not a rule to check:
+        // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, delegated to the caller:
         //   The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "SecuritiesMarketPracticeGroupGuideline", "SecuritiesBalanceAccountingReportV08", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info."));
 
         // ── SubAccountDetailsBalanceForAccountPresenceRule ── if StatementGeneralDetails.ActivityIndicator equals true and StatementGeneralDetails.SubAccountIndicator equals true: SubAccountDetails[*] is present and BalanceForAccount[*] is absent
         // If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present and BalanceForAccount must be absent.

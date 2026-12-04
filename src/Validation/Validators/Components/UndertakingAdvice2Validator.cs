@@ -13,11 +13,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 [SpecificationRule("Applicant2Rule", "If IssuanceType is \"ISAD\" then Applicant must be present.")]
 [SpecificationRule("Applicant3Rule", "If IssuanceType is \"ISCO\" then Applicant must be present.")]
 [SpecificationRule("Applicant4Rule", "If IssuanceType is \"CRQL\" then Applicant must not be present.")]
-[UncheckedSpecificationRule("Applicant5Rule", "If IssuanceType is \"QRQC\" then Applicant must not be present.", "the text names the code QRQC, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
-[UncheckedSpecificationRule("Applicant6Rule", "If IssuanceType is \"CRQB\" then Applicant must not be present.", "the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
+[DelegatedSpecificationRule("Applicant5Rule", "If IssuanceType is \"QRQC\" then Applicant must not be present.", "the text names the code QRQC, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
+[DelegatedSpecificationRule("Applicant6Rule", "If IssuanceType is \"CRQB\" then Applicant must not be present.", "the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
 [SpecificationRule("IssuanceType1Rule", "If IssuanceType is \"CRQL\" then LocalUndertakingDetails must be present.")]
 [SpecificationRule("IssuanceType2Rule", "If IssuanceType is \"QRQC\" then LocalUndertakingDetails must be present.")]
-[UncheckedSpecificationRule("IssuanceType3Rule", "If IssuanceType is \"CRQB\" then LocalUndertakingDetails must be present.", "the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
+[DelegatedSpecificationRule("IssuanceType3Rule", "If IssuanceType is \"CRQB\" then LocalUndertakingDetails must be present.", "the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
 [SpecificationRule("IssuanceType4Rule", "If IssuanceType is \"ISSU\" then LocalUndertakingDetails must not be present.")]
 [SpecificationRule("IssuanceType5Rule", "If IssuanceType is \"ISAD\" then LocalUndertakingDetails must not be present.")]
 [SpecificationRule("IssuanceType6Rule", "If IssuanceType is \"ISCO\" then LocalUndertakingDetails must not be present.")]
@@ -89,11 +89,13 @@ public partial class UndertakingAdvice2Validator : AbstractValidator<IUndertakin
             }
         });
 
-        // Applicant5Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names the code QRQC, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on
+        // Applicant5Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names the code QRQC, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on
         //   If IssuanceType is "QRQC" then Applicant must not be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "Applicant5Rule", "UndertakingAdvice2", "If IssuanceType is \"QRQC\" then Applicant must not be present."));
 
-        // Applicant6Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on
+        // Applicant6Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on
         //   If IssuanceType is "CRQB" then Applicant must not be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "Applicant6Rule", "UndertakingAdvice2", "If IssuanceType is \"CRQB\" then Applicant must not be present."));
 
         // ── IssuanceType1Rule ── if UndertakingIssuanceMessage.UndertakingDetails.IssuanceType equals CRQL: UndertakingIssuanceMessage.UndertakingDetails.RequestedLocalUndertaking is present
         // If IssuanceType is "CRQL" then LocalUndertakingDetails must be present.
@@ -121,8 +123,9 @@ public partial class UndertakingAdvice2Validator : AbstractValidator<IUndertakin
             }
         });
 
-        // IssuanceType3Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on
+        // IssuanceType3Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names the code CRQB, which is not a value of IssuanceType1Code: a mistake in the specification's text, and which value is meant has to be ruled on
         //   If IssuanceType is "CRQB" then LocalUndertakingDetails must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "IssuanceType3Rule", "UndertakingAdvice2", "If IssuanceType is \"CRQB\" then LocalUndertakingDetails must be present."));
 
         // ── IssuanceType4Rule ── if UndertakingIssuanceMessage.UndertakingDetails.IssuanceType equals ISSU: UndertakingIssuanceMessage.UndertakingDetails.RequestedLocalUndertaking is absent
         // If IssuanceType is "ISSU" then LocalUndertakingDetails must not be present.

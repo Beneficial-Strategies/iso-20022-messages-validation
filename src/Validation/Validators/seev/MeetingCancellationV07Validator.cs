@@ -13,6 +13,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// The MeetingCancellation message is used to advise that the meeting has been cancelled by the account servicer or withdrawn by the issuer.
 /// This message definition is intended for use with the Business Application Header (BAH).
 /// </remarks>
+[DelegatedSpecificationRule("Cancellation1Guideline", "It is recommended that a meeting is cancelled with the use of MeetingReference/MeetingIdentification, MeetingReference/Type and Security and Reason only. It is recommended that optional elements are not used.", "a guideline of the specification: advice, not a condition", true)]
 public partial class MeetingCancellationV07Validator : AbstractValidator<IMeetingCancellationV07>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -32,8 +33,9 @@ public partial class MeetingCancellationV07Validator : AbstractValidator<IMeetin
         RuleFor(x => x.Reason).SetValidator(meetingCancellationReason2Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // Cancellation1Guideline: a guideline of the specification, not a rule to check:
+        // Cancellation1Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that a meeting is cancelled with the use of MeetingReference/MeetingIdentification, MeetingReference/Type and Security and Reason only. It is recommended that optional elements are not used.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "Cancellation1Guideline", "MeetingCancellationV07", "It is recommended that a meeting is cancelled with the use of MeetingReference/MeetingIdentification, MeetingReference/Type and Security and Reason only. It is recommended that optional elements are not used."));
 
         AddHandWrittenRules();
     }

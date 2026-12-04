@@ -25,6 +25,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// </remarks>
 [SpecificationRule("BalanceForAccountOrSubAccountDetailsRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes), then either BalanceForAccount or SubAccountDetails must be present. If StatementGeneralDetails/ActivityIndicator is FALSE (No), then BalanceForAccount and SubAccountDetails must be absent.")]
 [SpecificationRule("BalanceForAccountReportingRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is FALSE (NO), then BalanceForAccount must be present and Sub Account Details must be absent.")]
+[DelegatedSpecificationRule("SecuritiesMarketPracticeGroupGuideline", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("SubAccountDetailsBalanceForAccountPresenceRule", "If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present and BalanceForAccount must be absent.")]
 public partial class SecuritiesBalanceCustodyReportV10Validator : AbstractValidator<ISecuritiesBalanceCustodyReportV10>
 {
@@ -85,8 +86,9 @@ public partial class SecuritiesBalanceCustodyReportV10Validator : AbstractValida
             }
         });
 
-        // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, not a rule to check:
+        // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, delegated to the caller:
         //   The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "SecuritiesMarketPracticeGroupGuideline", "SecuritiesBalanceCustodyReportV10", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info."));
 
         // ── SubAccountDetailsBalanceForAccountPresenceRule ── if StatementGeneralDetails.ActivityIndicator equals true and StatementGeneralDetails.SubAccountIndicator equals true: SubAccountDetails[*] is present and BalanceForAccount[*] is absent
         // If StatementGeneralDetails/ActivityIndicator is TRUE (Yes) and SubAccountIndicator is TRUE (YES), then SubAccountDetails must be present and BalanceForAccount must be absent.

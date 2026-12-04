@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Specifies the elements of an entry in the report.
 /// </remarks>
 [SpecificationRule("StatusAndBookingDateRule", "If Status is pending, BookingDate is not allowed.")]
+[DelegatedSpecificationRule("ReferenceGuideline", "At least one reference should present to identify the underlying transaction(s).", "a guideline of the specification: advice, not a condition", true)]
 public partial class ReportEntry1Validator : AbstractValidator<IReportEntry1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -53,8 +54,9 @@ public partial class ReportEntry1Validator : AbstractValidator<IReportEntry1>
             }
         });
 
-        // ReferenceGuideline: a guideline of the specification, not a rule to check:
+        // ReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   At least one reference should present to identify the underlying transaction(s).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ReferenceGuideline", "ReportEntry1", "At least one reference should present to identify the underlying transaction(s)."));
 
         AddHandWrittenRules();
     }

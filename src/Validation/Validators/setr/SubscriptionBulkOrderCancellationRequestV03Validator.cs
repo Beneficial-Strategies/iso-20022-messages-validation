@@ -27,7 +27,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// The deadline and acceptance of a cancellation request is subject to a service level agreement (SLA). This cancellation message is a cancellation request. There is no automatic acceptance of the cancellation.
 /// The rejection or acceptance of an SubscriptionBulkOrderCancellationRequest is made using an OrderCancellationStatusReport message.
 /// </remarks>
-[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
+[DelegatedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
 public partial class SubscriptionBulkOrderCancellationRequestV03Validator : AbstractValidator<ISubscriptionBulkOrderCancellationRequestV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -47,8 +47,9 @@ public partial class SubscriptionBulkOrderCancellationRequestV03Validator : Abst
         RuleFor(x => x.CancellationByOrderDetails).SetValidator(subscriptionBulkOrderInstruction2Validator!);
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation2Validator!);
 
-        // AccountIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+        // AccountIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
         //   If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AccountIdentificationRule", "SubscriptionBulkOrderCancellationRequestV03", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."));
 
         AddHandWrittenRules();
     }

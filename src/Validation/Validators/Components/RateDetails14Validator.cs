@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the rates related to securities movement.
 /// </remarks>
-[UncheckedSpecificationRule("NetDividendRate1Rule", "If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C9).", "Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.")]
+[DelegatedSpecificationRule("NetDividendRate1Rule", "If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C9).", "Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.")]
 [SpecificationRule("TaxCreditRate1Rule", "If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C9).")]
 [SpecificationRule("GrossDividendRate2Rule", "If GrossDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of GrossDividendRate. (MT 564 NVR C9).")]
 [SpecificationRule("TaxRelatedRateRule", "If TaxRelatedRate is repeated, then RateType/Code values must all be different in each occurrence of TaxRelatedRate. (MT 564 NVR C9).")]
@@ -58,8 +58,9 @@ public partial class RateDetails14Validator : AbstractValidator<IRateDetails14>
         RuleForEach(x => x.WithholdingOfLocalTax).SetValidator(rateAndAmountFormat20ChoiceValidator!);
         RuleFor(x => x.EqualisationRate).SetValidator(rateAndAmountFormat15ChoiceValidator!);
 
-        // NetDividendRate1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+        // NetDividendRate1Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (the RateType/Code values of the occurrences of NetDividendRate are all different; the text writes NettDividendRate, which is not an element of the type), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
         //   If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C9).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "NetDividendRate1Rule", "RateDetails14", "If NettDividendRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code values must all be different in each occurrence of NettDividendRate. (MT 564 NVR C9)."));
 
         // ── TaxCreditRate1Rule ── TaxCreditRate[*].RateTypeAndAmountAndRateStatus.RateType.Code are all different
         // If TaxCreditRate is repeated, then: - RateTypeAndAmountAndRateStatus/RateType/Code value must all be different in each occurrence of TaxCreditRate. (MT 564 NVR C9).

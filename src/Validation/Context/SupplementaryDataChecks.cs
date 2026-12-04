@@ -20,7 +20,7 @@ internal static class SupplementaryDataChecks
         {
             var property = $"SupplementaryData[{index++}]";
             if (block is null) continue;
-            foreach (var error in settings.CheckSupplementaryData(new SupplementaryDataCandidate(rule, type, block)) ?? Enumerable.Empty<string>())
+            foreach (var error in settings.CheckSupplementaryData(new SupplementaryDataCandidate(rule, type, block)) ?? Array.Empty<string>())
                 yield return new CoexistenceChecks.TextFieldFinding(property, error);
         }
     }

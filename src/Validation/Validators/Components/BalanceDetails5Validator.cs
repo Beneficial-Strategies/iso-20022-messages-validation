@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Balance related details for a portfolio.
 /// </remarks>
-[UncheckedSpecificationRule("BalanceTypeGuideline1", "Balance Type codes used are subject to market practice and/or bilateral service level agreements.", "Guideline: the use of the Balance Type codes is subject to market practice and bilateral service level agreements, which are not in the message data")]
+[DelegatedSpecificationRule("BalanceTypeGuideline1", "Balance Type codes used are subject to market practice and/or bilateral service level agreements.", "Guideline: the use of the Balance Type codes is subject to market practice and bilateral service level agreements, which are not in the message data")]
 public partial class BalanceDetails5Validator : AbstractValidator<IBalanceDetails5>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -25,8 +25,9 @@ public partial class BalanceDetails5Validator : AbstractValidator<IBalanceDetail
         RuleFor(x => x.Amount).SetValidator(amountAndDirection31Validator!);
         RuleForEach(x => x.DetailedBalance).SetValidator(balanceDetails6Validator!);
 
-        // BalanceTypeGuideline1: a known issue (docs/KnownRuleChallenges.md), not checked: Guideline: the use of the Balance Type codes is subject to market practice and bilateral service level agreements, which are not in the message data
+        // BalanceTypeGuideline1: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Guideline: the use of the Balance Type codes is subject to market practice and bilateral service level agreements, which are not in the message data
         //   Balance Type codes used are subject to market practice and/or bilateral service level agreements.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "BalanceTypeGuideline1", "BalanceDetails5", "Balance Type codes used are subject to market practice and/or bilateral service level agreements."));
 
         AddHandWrittenRules();
     }

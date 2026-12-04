@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.auth;
 ///
 /// The RegulatoryMetadataReport message is exchanged between parties to support the exchange of metadata that may accompany the submission of other documents in relation to regulatory requirements.
 /// </remarks>
+[DelegatedSpecificationRule("RegulatoryDataTypeGuideline", "RegulatoryDataType at MetadataReport level may be used when the same RegulatoryDataType applies to all Regulatory Data records. RegulatoryDataType at Regulatory Data record level may be used when Regulatory Data records have different RegulatoryDataType.", "a guideline of the specification: advice, not a condition", true)]
 public partial class RegulatoryMetadataReportV01Validator : AbstractValidator<IRegulatoryMetadataReportV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,8 +22,9 @@ public partial class RegulatoryMetadataReportV01Validator : AbstractValidator<IR
         RuleForEach(x => x.MetadataReport).SetValidator(metadataReport5Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // RegulatoryDataTypeGuideline: a guideline of the specification, not a rule to check:
+        // RegulatoryDataTypeGuideline: a guideline of the specification, delegated to the caller:
         //   RegulatoryDataType at MetadataReport level may be used when the same RegulatoryDataType applies to all Regulatory Data records. RegulatoryDataType at Regulatory Data record level may be used when Regulatory Data records have different RegulatoryDataType.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "RegulatoryDataTypeGuideline", "RegulatoryMetadataReportV01", "RegulatoryDataType at MetadataReport level may be used when the same RegulatoryDataType applies to all Regulatory Data records. RegulatoryDataType at Regulatory Data record level may be used when Regulatory Data records have different RegulatoryDataType."));
 
         AddHandWrittenRules();
     }

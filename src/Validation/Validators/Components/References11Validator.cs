@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reference to the transaction identifier issued by the counterparty. Building block may also be used to reference a previous transaction, or tie a set of messages together.
 /// </remarks>
-[UncheckedSpecificationRule("CounterpartyReferenceRule", "Only one instance of References/CounterpartyReference is allowed.", "the rule holds by the structure: CounterpartyReference is an element of 0..1 occurrences in the type, so a second instance cannot be built; nothing to check")]
+[DelegatedSpecificationRule("CounterpartyReferenceRule", "Only one instance of References/CounterpartyReference is allowed.", "the rule holds by the structure: CounterpartyReference is an element of 0..1 occurrences in the type, so a second instance cannot be built; nothing to check")]
 public partial class References11Validator : AbstractValidator<IReferences11>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -22,8 +22,9 @@ public partial class References11Validator : AbstractValidator<IReferences11>
         RuleFor(x => x.RelatedReference).SetValidator(additionalReference2Validator!);
         RuleFor(x => x.CounterpartyReference).SetValidator(additionalReference2Validator!);
 
-        // CounterpartyReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: the rule holds by the structure: CounterpartyReference is an element of 0..1 occurrences in the type, so a second instance cannot be built; nothing to check
+        // CounterpartyReferenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the rule holds by the structure: CounterpartyReference is an element of 0..1 occurrences in the type, so a second instance cannot be built; nothing to check
         //   Only one instance of References/CounterpartyReference is allowed.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CounterpartyReferenceRule", "References11", "Only one instance of References/CounterpartyReference is allowed."));
 
         AddHandWrittenRules();
     }

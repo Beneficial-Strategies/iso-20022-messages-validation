@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies rates of a corporate action.
 /// </remarks>
-[UncheckedSpecificationRule("DeclaredRateRule", "DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one or if the dividend or the interest event makes it possible to elect amongst multiple currency options.", "usage guidance ('may only be used if the dividend or interest is actually paid in a different currency, or the event allows several currency options'): what is actually paid, and whether the event offers currency options, are not in this type's data")]
+[DelegatedSpecificationRule("DeclaredRateRule", "DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one or if the dividend or the interest event makes it possible to elect amongst multiple currency options.", "usage guidance ('may only be used if the dividend or interest is actually paid in a different currency, or the event allows several currency options'): what is actually paid, and whether the event offers currency options, are not in this type's data")]
 public partial class CorporateActionRate110Validator : AbstractValidator<ICorporateActionRate110>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -36,8 +36,9 @@ public partial class CorporateActionRate110Validator : AbstractValidator<ICorpor
         RuleFor(x => x.DeclaredRate).SetValidator(rateAndAmountFormat43ChoiceValidator!);
         RuleFor(x => x.IndexFactor).SetValidator(rateAndAmountFormat37ChoiceValidator!);
 
-        // DeclaredRateRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance ('may only be used if the dividend or interest is actually paid in a different currency, or the event allows several currency options'): what is actually paid, and whether the event offers currency options, are not in this type's data
+        // DeclaredRateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance ('may only be used if the dividend or interest is actually paid in a different currency, or the event allows several currency options'): what is actually paid, and whether the event offers currency options, are not in this type's data
         //   DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one or if the dividend or the interest event makes it possible to elect amongst multiple currency options.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "DeclaredRateRule", "CorporateActionRate110", "DeclaredRate may only be used if the dividend or interest declared by the issuer is actually paid in a different currency than the declared one or if the dividend or the interest event makes it possible to elect amongst multiple currency options."));
 
         AddHandWrittenRules();
     }

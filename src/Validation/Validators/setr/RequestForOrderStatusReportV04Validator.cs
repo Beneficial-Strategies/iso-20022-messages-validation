@@ -22,6 +22,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// When the RequestForOrderStatusReport is used to request the status of an order message or an order cancellations request message, then the message identification of the order or cancellation message is identified in PreviousReference.
 /// The RequestForOrderStatusReport message may not be used to request the status of an investment account, a transfer or the status of a financial instrument.
 /// </remarks>
+[DelegatedSpecificationRule("OtherReferenceGuideline", "RequestDetails/Reference/OtherReference should be used to reference an order instruction or cancellation 'message' sent in a proprietary way or used for a system reference. If RequestDetails/Reference/OtherReference is present, RequestDetails/Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("PreviousReferenceGuideline", "If RequestDetails/Reference/PreviousReference/MessageName is present, it must contain 502 or must start with setr.001, setr.002, setr.004, setr.005, setr.007, setr.008, setr.010, setr.011, setr.013 or setr.014 and RequestDetails/Reference/PreviousReference/Reference must contain the reference of a message in this list.", "a guideline of the specification: advice, not a condition", true)]
 public partial class RequestForOrderStatusReportV04Validator : AbstractValidator<IRequestForOrderStatusReportV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -37,11 +39,13 @@ public partial class RequestForOrderStatusReportV04Validator : AbstractValidator
         RuleForEach(x => x.RequestDetails).SetValidator(messageAndBusinessReference10Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 
-        // OtherReferenceGuideline: a guideline of the specification, not a rule to check:
+        // OtherReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   RequestDetails/Reference/OtherReference should be used to reference an order instruction or cancellation 'message' sent in a proprietary way or used for a system reference. If RequestDetails/Reference/OtherReference is present, RequestDetails/Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OtherReferenceGuideline", "RequestForOrderStatusReportV04", "RequestDetails/Reference/OtherReference should be used to reference an order instruction or cancellation 'message' sent in a proprietary way or used for a system reference. If RequestDetails/Reference/OtherReference is present, RequestDetails/Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."));
 
-        // PreviousReferenceGuideline: a guideline of the specification, not a rule to check:
+        // PreviousReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   If RequestDetails/Reference/PreviousReference/MessageName is present, it must contain 502 or must start with setr.001, setr.002, setr.004, setr.005, setr.007, setr.008, setr.010, setr.011, setr.013 or setr.014 and RequestDetails/Reference/PreviousReference/Reference must contain the reference of a message in this list.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "PreviousReferenceGuideline", "RequestForOrderStatusReportV04", "If RequestDetails/Reference/PreviousReference/MessageName is present, it must contain 502 or must start with setr.001, setr.002, setr.004, setr.005, setr.007, setr.008, setr.010, setr.011, setr.013 or setr.014 and RequestDetails/Reference/PreviousReference/Reference must contain the reference of a message in this list."));
 
         AddHandWrittenRules();
     }

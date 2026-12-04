@@ -14,7 +14,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 [SpecificationRule("BlockTransferTaxFreeCashProtectionRule", "If BlockTransfer is \"false\" or \"0\" (No), then TaxFreeCashProtection is not allowed.")]
 [SpecificationRule("TaxFreeCashAmountRule", "If TaxFreeCashProtection is \"false\" or \"0\" (No), then TaxFreeCashAmount is not allowed.")]
 [SpecificationRule("RingFencedDrawdownAssetsRule", "If DrawdownStatus/Code/NONE is present, then RingFencedDrawdownAssets is not allowed. If DrawdownStatus/Code/PART or FULL is present, then RingFencedDrawdownAssets must be present.")]
-[UncheckedSpecificationRule("TransferScopeTrancheIdentification1Rule", "If TransferScope/Code/SDDT is present, then DrawdownTrancheIdentification may be present.", "Only says that DrawdownTrancheIdentification 'may be present' if TransferScope is SDDT: it forbids nothing, so there is nothing to check.")]
+[DelegatedSpecificationRule("TransferScopeTrancheIdentification1Rule", "If TransferScope/Code/SDDT is present, then DrawdownTrancheIdentification may be present.", "Only says that DrawdownTrancheIdentification 'may be present' if TransferScope is SDDT: it forbids nothing, so there is nothing to check.")]
+[DelegatedSpecificationRule("PensionOrderTypeGuideline", "A pension policy, plan or scheme cannot have both an earmark and a sharing order. If PensionOrder/Type/Code/SHAR is present, then PensionOrder/Type/Code/EARM is not allowed. If PensionOrder/Type/Code/EARM is present, then PensionOrder/Type/Code/SHAR is not allowed.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("TaxFreeCashAndValueRule", "If TaxFreeCashProtection is \"true\" or \"1\" (Yes), then TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme must be present.")]
 [SpecificationRule("TransferScopeTrancheIdentification2Rule", "If TransferScope/Code/SDDT is not present, then DrawdownTrancheIdentification is not allowed.")]
 public partial class Pension2Validator : AbstractValidator<IPension2>
@@ -122,11 +123,13 @@ public partial class Pension2Validator : AbstractValidator<IPension2>
             }
         });
 
-        // TransferScopeTrancheIdentification1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Only says that DrawdownTrancheIdentification 'may be present' if TransferScope is SDDT: it forbids nothing, so there is nothing to check.
+        // TransferScopeTrancheIdentification1Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Only says that DrawdownTrancheIdentification 'may be present' if TransferScope is SDDT: it forbids nothing, so there is nothing to check.
         //   If TransferScope/Code/SDDT is present, then DrawdownTrancheIdentification may be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TransferScopeTrancheIdentification1Rule", "Pension2", "If TransferScope/Code/SDDT is present, then DrawdownTrancheIdentification may be present."));
 
-        // PensionOrderTypeGuideline: a guideline of the specification, not a rule to check:
+        // PensionOrderTypeGuideline: a guideline of the specification, delegated to the caller:
         //   A pension policy, plan or scheme cannot have both an earmark and a sharing order. If PensionOrder/Type/Code/SHAR is present, then PensionOrder/Type/Code/EARM is not allowed. If PensionOrder/Type/Code/EARM is present, then PensionOrder/Type/Code/SHAR is not allowed.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "PensionOrderTypeGuideline", "Pension2", "A pension policy, plan or scheme cannot have both an earmark and a sharing order. If PensionOrder/Type/Code/SHAR is present, then PensionOrder/Type/Code/EARM is not allowed. If PensionOrder/Type/Code/EARM is present, then PensionOrder/Type/Code/SHAR is not allowed."));
 
         // ── TaxFreeCashAndValueRule ── if TaxFreeCashProtection equals true: TaxFreeCashAmount is present and ValueOfPensionPolicyOrPlanOrScheme is present
         // If TaxFreeCashProtection is "true" or "1" (Yes), then TaxFreeCashAmount and ValueOfPensionPolicyOrPlanOrScheme must be present.

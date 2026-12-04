@@ -17,12 +17,12 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// The two latter identifiers are independent permitting to identify the same item in several lists.
 /// The element identification is of schema type ID, it can be referenced by IDREF typed elements (composite=false).
 /// </remarks>
-[UncheckedSpecificationRule("CompressedFormatRule", "An attached document MAY be compressed in a self-describing format.", "grants a permission ('MAY') and forbids nothing; whether a document is compressed is not in the message data")]
-[UncheckedSpecificationRule("DigestCalculationRule", "A digest is calculated over the uncompressed version of a document.", "about how the digest is computed (over the uncompressed document): not checkable on the message")]
-[UncheckedSpecificationRule("DigestPresenceRule", "When a referenced document is part of the element signed by a digital signature and the document is not directly present in the message, the digest of the document SHOULD be used to provide integrity protection.", "usage guidance ('SHOULD'), conditional on the document being part of a signed element and not present in the message")]
-[UncheckedSpecificationRule("SelfDefiningRule", "Documents MUST be in a self-defining format; their interpretation MUST NOT depend on external information. Examples are PDF/A or jpeg.", "the format of an attached document (self-defining, e.g. PDF/A or jpeg) is not checkable on the message data: a usage rule (MUST) about the content of an attachment")]
-[UncheckedSpecificationRule("URLRetrievalPolicyRule", "URL retrieval SHOULD NOT be totally automatic.", "usage guidance (SHOULD NOT) about how a receiver retrieves a URL, not a condition on elements")]
-[UncheckedSpecificationRule("XMLNamespaceRule", "Documents in XML format MUST contain a known name space.", "a rule about the content of the attached document (a known name space in an XML document), which is not in the message data")]
+[DelegatedSpecificationRule("CompressedFormatRule", "An attached document MAY be compressed in a self-describing format.", "grants a permission ('MAY') and forbids nothing; whether a document is compressed is not in the message data")]
+[DelegatedSpecificationRule("DigestCalculationRule", "A digest is calculated over the uncompressed version of a document.", "about how the digest is computed (over the uncompressed document): not checkable on the message")]
+[DelegatedSpecificationRule("DigestPresenceRule", "When a referenced document is part of the element signed by a digital signature and the document is not directly present in the message, the digest of the document SHOULD be used to provide integrity protection.", "usage guidance ('SHOULD'), conditional on the document being part of a signed element and not present in the message")]
+[DelegatedSpecificationRule("SelfDefiningRule", "Documents MUST be in a self-defining format; their interpretation MUST NOT depend on external information. Examples are PDF/A or jpeg.", "the format of an attached document (self-defining, e.g. PDF/A or jpeg) is not checkable on the message data: a usage rule (MUST) about the content of an attachment")]
+[DelegatedSpecificationRule("URLRetrievalPolicyRule", "URL retrieval SHOULD NOT be totally automatic.", "usage guidance (SHOULD NOT) about how a receiver retrieves a URL, not a condition on elements")]
+[DelegatedSpecificationRule("XMLNamespaceRule", "Documents in XML format MUST contain a known name space.", "a rule about the content of the attached document (a known name space in an XML document), which is not in the message data")]
 public partial class QualifiedDocumentInformation1Validator : AbstractValidator<IQualifiedDocumentInformation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -39,23 +39,29 @@ public partial class QualifiedDocumentInformation1Validator : AbstractValidator<
         RuleForEach(x => x.Digest).SetValidator(algorithmAndDigest1Validator!);
         RuleForEach(x => x.AttachedFile).SetValidator(binaryFile1Validator!);
 
-        // CompressedFormatRule: a known issue (docs/KnownRuleChallenges.md), not checked: grants a permission ('MAY') and forbids nothing; whether a document is compressed is not in the message data
+        // CompressedFormatRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: grants a permission ('MAY') and forbids nothing; whether a document is compressed is not in the message data
         //   An attached document MAY be compressed in a self-describing format.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CompressedFormatRule", "QualifiedDocumentInformation1", "An attached document MAY be compressed in a self-describing format."));
 
-        // DigestCalculationRule: a known issue (docs/KnownRuleChallenges.md), not checked: about how the digest is computed (over the uncompressed document): not checkable on the message
+        // DigestCalculationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: about how the digest is computed (over the uncompressed document): not checkable on the message
         //   A digest is calculated over the uncompressed version of a document.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "DigestCalculationRule", "QualifiedDocumentInformation1", "A digest is calculated over the uncompressed version of a document."));
 
-        // DigestPresenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance ('SHOULD'), conditional on the document being part of a signed element and not present in the message
+        // DigestPresenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance ('SHOULD'), conditional on the document being part of a signed element and not present in the message
         //   When a referenced document is part of the element signed by a digital signature and the document is not directly present in the message, the digest of the document SHOULD be used to provide integrity protection.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "DigestPresenceRule", "QualifiedDocumentInformation1", "When a referenced document is part of the element signed by a digital signature and the document is not directly present in the message, the digest of the document SHOULD be used to provide integrity protection."));
 
-        // SelfDefiningRule: a known issue (docs/KnownRuleChallenges.md), not checked: the format of an attached document (self-defining, e.g. PDF/A or jpeg) is not checkable on the message data: a usage rule (MUST) about the content of an attachment
+        // SelfDefiningRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the format of an attached document (self-defining, e.g. PDF/A or jpeg) is not checkable on the message data: a usage rule (MUST) about the content of an attachment
         //   Documents MUST be in a self-defining format; their interpretation MUST NOT depend on external information. Examples are PDF/A or jpeg.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SelfDefiningRule", "QualifiedDocumentInformation1", "Documents MUST be in a self-defining format; their interpretation MUST NOT depend on external information. Examples are PDF/A or jpeg."));
 
-        // URLRetrievalPolicyRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance (SHOULD NOT) about how a receiver retrieves a URL, not a condition on elements
+        // URLRetrievalPolicyRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance (SHOULD NOT) about how a receiver retrieves a URL, not a condition on elements
         //   URL retrieval SHOULD NOT be totally automatic.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "URLRetrievalPolicyRule", "QualifiedDocumentInformation1", "URL retrieval SHOULD NOT be totally automatic."));
 
-        // XMLNamespaceRule: a known issue (docs/KnownRuleChallenges.md), not checked: a rule about the content of the attached document (a known name space in an XML document), which is not in the message data
+        // XMLNamespaceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: a rule about the content of the attached document (a known name space in an XML document), which is not in the message data
         //   Documents in XML format MUST contain a known name space.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "XMLNamespaceRule", "QualifiedDocumentInformation1", "Documents in XML format MUST contain a known name space."));
 
         AddHandWrittenRules();
     }

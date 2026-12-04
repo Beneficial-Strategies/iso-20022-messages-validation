@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Elements characterising a financial instrument.
 /// </remarks>
-[UncheckedSpecificationRule("PlaceOfListingRule", "If PlaceOfListing is used and an ISO 10383 MIC exists for the market to be identified, the ISO 10383 Market Identifier Code (MIC) must be used.", "whether an ISO 10383 MIC exists for the market is a register (ISO 10383) that is not in the message data: not checkable")]
+[DelegatedSpecificationRule("PlaceOfListingRule", "If PlaceOfListing is used and an ISO 10383 MIC exists for the market to be identified, the ISO 10383 Market Identifier Code (MIC) must be used.", "whether an ISO 10383 MIC exists for the market is a register (ISO 10383) that is not in the message data: not checkable")]
 [SpecificationRule("AdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if FinancialInstrumentAttributeAdditionalDetails is present, then it must not contain information that can be provided in a structured field.")]
 public partial class FinancialInstrumentAttributes122Validator : AbstractValidator<IFinancialInstrumentAttributes122>
 {
@@ -53,8 +53,9 @@ public partial class FinancialInstrumentAttributes122Validator : AbstractValidat
         RuleFor(x => x.ContractSize).SetValidator(financialInstrumentQuantity36ChoiceValidator!);
         RuleForEach(x => x.UnderlyingFinancialInstrumentIdentification).SetValidator(securityIdentification20Validator!);
 
-        // PlaceOfListingRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether an ISO 10383 MIC exists for the market is a register (ISO 10383) that is not in the message data: not checkable
+        // PlaceOfListingRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether an ISO 10383 MIC exists for the market is a register (ISO 10383) that is not in the message data: not checkable
         //   If PlaceOfListing is used and an ISO 10383 MIC exists for the market to be identified, the ISO 10383 Market Identifier Code (MIC) must be used.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PlaceOfListingRule", "FinancialInstrumentAttributes122", "If PlaceOfListing is used and an ISO 10383 MIC exists for the market to be identified, the ISO 10383 Market Identifier Code (MIC) must be used."));
 
         // ── AdditionalDetailsRule ── a value in FinancialInstrumentAttributeAdditionalDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
         // Unless bilaterally agreed between the Sender and Receiver, if FinancialInstrumentAttributeAdditionalDetails is present, then it must not contain information that can be provided in a structured field.

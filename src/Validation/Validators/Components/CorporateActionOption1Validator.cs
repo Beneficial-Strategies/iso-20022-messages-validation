@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the CA option.
 /// </remarks>
-[UncheckedSpecificationRule("ChangeAllowedRule", "If the value of ChangeAllowedIndicator is true, then PerdioDetails/RevocabilityPeriod is Mandatory.", "the text names 'PerdioDetails/RevocabilityPeriod', a misspelling of PeriodDetails that the type does not have: a defect of the specification's text, no meaning is guessed")]
+[DelegatedSpecificationRule("ChangeAllowedRule", "If the value of ChangeAllowedIndicator is true, then PerdioDetails/RevocabilityPeriod is Mandatory.", "the text names 'PerdioDetails/RevocabilityPeriod', a misspelling of PeriodDetails that the type does not have: a defect of the specification's text, no meaning is guessed")]
 [SpecificationRule("WithdrawalAllowedRule", "If the value of WithdrawalAllowedIndicator is true, then PeriodDetails/RevocabilityPeriod is Mandatory.")]
 public partial class CorporateActionOption1Validator : AbstractValidator<ICorporateActionOption1>
 {
@@ -57,8 +57,9 @@ public partial class CorporateActionOption1Validator : AbstractValidator<ICorpor
         RuleForEach(x => x.OptionFeatures).SetValidator(optionFeatures1FormatChoiceValidator!);
         RuleFor(x => x.CorporateActionAdditionalInformation).SetValidator(corporateActionNarrative1Validator!);
 
-        // ChangeAllowedRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names 'PerdioDetails/RevocabilityPeriod', a misspelling of PeriodDetails that the type does not have: a defect of the specification's text, no meaning is guessed
+        // ChangeAllowedRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names 'PerdioDetails/RevocabilityPeriod', a misspelling of PeriodDetails that the type does not have: a defect of the specification's text, no meaning is guessed
         //   If the value of ChangeAllowedIndicator is true, then PerdioDetails/RevocabilityPeriod is Mandatory.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ChangeAllowedRule", "CorporateActionOption1", "If the value of ChangeAllowedIndicator is true, then PerdioDetails/RevocabilityPeriod is Mandatory."));
 
         // ── WithdrawalAllowedRule ── if WithdrawalAllowedIndicator equals true: PeriodDetails.RevocabilityPeriod is present
         // If the value of WithdrawalAllowedIndicator is true, then PeriodDetails/RevocabilityPeriod is Mandatory.

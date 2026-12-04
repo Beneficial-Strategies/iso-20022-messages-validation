@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Physical representation of a security.
 /// </remarks>
-[UncheckedSpecificationRule("ISO8532AndIssuerSchemeNameRule", "If Number is ISO 8532 (Format for transmission of certificate numbers), then Issuer and SchemeName must not be used.", "whether Number is in the format of ISO 8532 (Format for transmission of certificate numbers) cannot be told from the data: the standard is not in the data")]
+[DelegatedSpecificationRule("ISO8532AndIssuerSchemeNameRule", "If Number is ISO 8532 (Format for transmission of certificate numbers), then Issuer and SchemeName must not be used.", "whether Number is in the format of ISO 8532 (Format for transmission of certificate numbers) cannot be told from the data: the standard is not in the data")]
 public partial class SecuritiesCertificate3Validator : AbstractValidator<ISecuritiesCertificate3>
 {
     /// <summary>Validates the type.</summary>
@@ -17,8 +17,9 @@ public partial class SecuritiesCertificate3Validator : AbstractValidator<ISecuri
     {
         RuleFor(x => x.Number).NotDefaultValue().WithMessage("SecuritiesCertificate3.Number is required (1..1)."); 
 
-        // ISO8532AndIssuerSchemeNameRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether Number is in the format of ISO 8532 (Format for transmission of certificate numbers) cannot be told from the data: the standard is not in the data
+        // ISO8532AndIssuerSchemeNameRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether Number is in the format of ISO 8532 (Format for transmission of certificate numbers) cannot be told from the data: the standard is not in the data
         //   If Number is ISO 8532 (Format for transmission of certificate numbers), then Issuer and SchemeName must not be used.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ISO8532AndIssuerSchemeNameRule", "SecuritiesCertificate3", "If Number is ISO 8532 (Format for transmission of certificate numbers), then Issuer and SchemeName must not be used."));
 
         AddHandWrittenRules();
     }

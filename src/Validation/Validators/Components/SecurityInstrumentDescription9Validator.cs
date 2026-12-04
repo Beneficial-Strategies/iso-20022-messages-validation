@@ -9,9 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the security instrument by its name and typical characteristics.
 /// </remarks>
-[UncheckedSpecificationRule("ValidCFIRule", "The CFI code must be a valid CFI code as defined by 10962.", "validity of the CFI code against ISO 10962 needs the standard's attribute tables, which are not in the specification data or in the message")]
-[UncheckedSpecificationRule("ValidISINRule", "ISIN code must pass checksum validation.", "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here")]
-[UncheckedSpecificationRule("ValidShortNameRule", "ShortName must conform with ISO 18774.", "conformance of the short name to ISO 18774 needs that standard's rules, which are not in the specification data or in the message")]
+[DelegatedSpecificationRule("ValidCFIRule", "The CFI code must be a valid CFI code as defined by 10962.", "validity of the CFI code against ISO 10962 needs the standard's attribute tables, which are not in the specification data or in the message")]
+[DelegatedSpecificationRule("ValidISINRule", "ISIN code must pass checksum validation.", "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here")]
+[DelegatedSpecificationRule("ValidShortNameRule", "ShortName must conform with ISO 18774.", "conformance of the short name to ISO 18774 needs that standard's rules, which are not in the specification data or in the message")]
 public partial class SecurityInstrumentDescription9Validator : AbstractValidator<ISecurityInstrumentDescription9>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -26,14 +26,17 @@ public partial class SecurityInstrumentDescription9Validator : AbstractValidator
         RuleFor(x => x.NotionalCurrency).SetValidator(activeOrHistoricCurrencyCodeValidator!);
         RuleFor(x => x.CommodityDerivativeIndicator).NotDefaultValue().WithMessage("SecurityInstrumentDescription9.CommodityDerivativeIndicator is required (1..1)."); 
 
-        // ValidCFIRule: a known issue (docs/KnownRuleChallenges.md), not checked: validity of the CFI code against ISO 10962 needs the standard's attribute tables, which are not in the specification data or in the message
+        // ValidCFIRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: validity of the CFI code against ISO 10962 needs the standard's attribute tables, which are not in the specification data or in the message
         //   The CFI code must be a valid CFI code as defined by 10962.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValidCFIRule", "SecurityInstrumentDescription9", "The CFI code must be a valid CFI code as defined by 10962."));
 
-        // ValidISINRule: a known issue (docs/KnownRuleChallenges.md), not checked: the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here
+        // ValidISINRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here
         //   ISIN code must pass checksum validation.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValidISINRule", "SecurityInstrumentDescription9", "ISIN code must pass checksum validation."));
 
-        // ValidShortNameRule: a known issue (docs/KnownRuleChallenges.md), not checked: conformance of the short name to ISO 18774 needs that standard's rules, which are not in the specification data or in the message
+        // ValidShortNameRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: conformance of the short name to ISO 18774 needs that standard's rules, which are not in the specification data or in the message
         //   ShortName must conform with ISO 18774.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValidShortNameRule", "SecurityInstrumentDescription9", "ShortName must conform with ISO 18774."));
 
         AddHandWrittenRules();
     }

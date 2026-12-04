@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the voting entitlement.
 /// </remarks>
+[DelegatedSpecificationRule("RightsHolderMultiplicty1Guideline", "It is recommended that RightsHolder can only be repetitive in the case of joint ownership.", "a guideline of the specification: advice, not a condition", true)]
 public partial class EligiblePosition6Validator : AbstractValidator<IEligiblePosition6>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,8 +24,9 @@ public partial class EligiblePosition6Validator : AbstractValidator<IEligiblePos
         RuleFor(x => x.RightsHolder).MaximumItems(10).WithMessage("EligiblePosition6.RightsHolder may have at most 10 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification71Validator!);
 
-        // RightsHolderMultiplicty1Guideline: a guideline of the specification, not a rule to check:
+        // RightsHolderMultiplicty1Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that RightsHolder can only be repetitive in the case of joint ownership.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "RightsHolderMultiplicty1Guideline", "EligiblePosition6", "It is recommended that RightsHolder can only be repetitive in the case of joint ownership."));
 
         AddHandWrittenRules();
     }

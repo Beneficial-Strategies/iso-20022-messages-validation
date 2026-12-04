@@ -9,14 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides additional information regarding corporate action general information details.
 /// </remarks>
-[UncheckedSpecificationRule("EDSMessagingEligibilityRule", "Applies only to distribution events that may be eligible for EDS ISO 20022 messaging services. It will not be present for Redemption or Reorganisation events.", "the text does not say which elements show that the event is a distribution (or a redemption or reorganisation), so the condition is not in the message data; no meaning is guessed")]
+[DelegatedSpecificationRule("EDSMessagingEligibilityRule", "Applies only to distribution events that may be eligible for EDS ISO 20022 messaging services. It will not be present for Redemption or Reorganisation events.", "the text does not say which elements show that the event is a distribution (or a redemption or reorganisation), so the condition is not in the message data; no meaning is guessed")]
 public partial class CorporateActionGeneralInformationSD47Validator : AbstractValidator<ICorporateActionGeneralInformationSD47>
 {
     /// <summary>Validates the type.</summary>
     public CorporateActionGeneralInformationSD47Validator()
     {
-        // EDSMessagingEligibilityRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text does not say which elements show that the event is a distribution (or a redemption or reorganisation), so the condition is not in the message data; no meaning is guessed
+        // EDSMessagingEligibilityRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text does not say which elements show that the event is a distribution (or a redemption or reorganisation), so the condition is not in the message data; no meaning is guessed
         //   Applies only to distribution events that may be eligible for EDS ISO 20022 messaging services. It will not be present for Redemption or Reorganisation events.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "EDSMessagingEligibilityRule", "CorporateActionGeneralInformationSD47", "Applies only to distribution events that may be eligible for EDS ISO 20022 messaging services. It will not be present for Redemption or Reorganisation events."));
 
         AddHandWrittenRules();
     }

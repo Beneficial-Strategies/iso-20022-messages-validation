@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the role of the issuer agent.
 /// </remarks>
-[UncheckedSpecificationRule("AgentRole1Rule", "PRIN can only be present in a single occurrence of Role.", "Role has at most one occurrence in the types that carry the rule (IssuerAgent1 and IssuerAgent2: Role is 0..1 and a single code), so 'PRIN in a single occurrence of Role' cannot be broken: nothing to check")]
+[DelegatedSpecificationRule("AgentRole1Rule", "PRIN can only be present in a single occurrence of Role.", "Role has at most one occurrence in the types that carry the rule (IssuerAgent1 and IssuerAgent2: Role is 0..1 and a single code), so 'PRIN in a single occurrence of Role' cannot be broken: nothing to check")]
 public partial class IssuerAgent2Validator : AbstractValidator<IIssuerAgent2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,8 +20,9 @@ public partial class IssuerAgent2Validator : AbstractValidator<IIssuerAgent2>
         RuleFor(x => x.Identification).NotNull().WithMessage("IssuerAgent2.Identification is required (1..1)."); 
         RuleFor(x => x.Identification).SetValidator(partyIdentification40ChoiceValidator!);
 
-        // AgentRole1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Role has at most one occurrence in the types that carry the rule (IssuerAgent1 and IssuerAgent2: Role is 0..1 and a single code), so 'PRIN in a single occurrence of Role' cannot be broken: nothing to check
+        // AgentRole1Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Role has at most one occurrence in the types that carry the rule (IssuerAgent1 and IssuerAgent2: Role is 0..1 and a single code), so 'PRIN in a single occurrence of Role' cannot be broken: nothing to check
         //   PRIN can only be present in a single occurrence of Role.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AgentRole1Rule", "IssuerAgent2", "PRIN can only be present in a single occurrence of Role."));
 
         AddHandWrittenRules();
     }

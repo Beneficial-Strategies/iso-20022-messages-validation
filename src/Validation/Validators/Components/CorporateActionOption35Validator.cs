@@ -10,7 +10,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Provides information about the corporate action option.
 /// </remarks>
 [SpecificationRule("AdditionalTextRule", "If OptionType/Code is OTHR, then AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5).")]
-[UncheckedSpecificationRule("RevocabilityPeriodRule", "If WithdrawalIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.", "the text names WithdrawalIndicator, which is not an element of the type (it has WithdrawalAllowedIndicator): a defect of the specification's text; which element is meant is not said, so no meaning is guessed")]
+[DelegatedSpecificationRule("OptionNumberGuideline", "It is recommended to use the OptionNumber rather than the OptionType for differentiation between options, eg, in the case where two or more offers can be described by the same corporate action option code.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("RevocabilityPeriodRule", "If WithdrawalIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.", "the text names WithdrawalIndicator, which is not an element of the type (it has WithdrawalAllowedIndicator): a defect of the specification's text; which element is meant is not said, so no meaning is guessed")]
 [SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
 [SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class CorporateActionOption35Validator : AbstractValidator<ICorporateActionOption35>
@@ -79,11 +80,13 @@ public partial class CorporateActionOption35Validator : AbstractValidator<ICorpo
             }
         });
 
-        // OptionNumberGuideline: a guideline of the specification, not a rule to check:
+        // OptionNumberGuideline: a guideline of the specification, delegated to the caller:
         //   It is recommended to use the OptionNumber rather than the OptionType for differentiation between options, eg, in the case where two or more offers can be described by the same corporate action option code.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OptionNumberGuideline", "CorporateActionOption35", "It is recommended to use the OptionNumber rather than the OptionType for differentiation between options, eg, in the case where two or more offers can be described by the same corporate action option code."));
 
-        // RevocabilityPeriodRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names WithdrawalIndicator, which is not an element of the type (it has WithdrawalAllowedIndicator): a defect of the specification's text; which element is meant is not said, so no meaning is guessed
+        // RevocabilityPeriodRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names WithdrawalIndicator, which is not an element of the type (it has WithdrawalAllowedIndicator): a defect of the specification's text; which element is meant is not said, so no meaning is guessed
         //   If WithdrawalIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "RevocabilityPeriodRule", "CorporateActionOption35", "If WithdrawalIndicator or ChangeAllowedIndicator is present and is true (Yes or 1), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed."));
 
         // ── CoexistenceQuantityRule ── every quantity of the message is at most 15 characters, the decimal point included (while the coexistence is on)
         // During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.

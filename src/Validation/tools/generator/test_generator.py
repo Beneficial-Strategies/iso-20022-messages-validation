@@ -582,17 +582,18 @@ class ChoiceTests(unittest.TestCase):
 class PathTests(unittest.TestCase):
     def test_the_rules_of_the_specification_are_attributes_of_the_validator_so_that_reflection_can_read_them(self):
         lines = ["// \u2500\u2500 InstructedAgentRule \u2500\u2500 if x", "// If GroupHeader is present, then y.", "// (the rule is read from the prose)",
-                 "// SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: because z", "//   The text here.",
+                 "// SupplementaryDataRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: because z", "//   The text here.",
                  "// FooRule: never applies to this type: its condition is about an element the type does not have (docs/KnownRuleChallenges.md).", "//   Foo text.",
                  "// BarRule: implemented by hand in XValidator.Rules.cs (why).", "//   Bar text.",
-                 "// BazRule: a guideline of the specification, not a rule to check:", "//   Baz text."]
+                 "// BazRule: a guideline of the specification, delegated to the caller:", "//   Baz text."]
         attributes = gv.spec_rule_attributes(lines)
 
         self.assertEqual(attributes, [
             '[SpecificationRule("InstructedAgentRule", "If GroupHeader is present, then y.")]',
-            '[UncheckedSpecificationRule("SupplementaryDataRule", "The text here.", "because z")]',
+            '[DelegatedSpecificationRule("SupplementaryDataRule", "The text here.", "because z")]',
             '[UncheckedSpecificationRule("FooRule", "Foo text.", "it never applies to this type: its condition is about an element the type does not have")]',
-            '[SpecificationRule("BarRule", "Bar text.")]',   # a guideline is not a rule: it has none
+            '[SpecificationRule("BarRule", "Bar text.")]',
+            '[DelegatedSpecificationRule("BazRule", "Baz text.", "a guideline of the specification: advice, not a condition", true)]',   # a guideline is delegated, not a rule
         ])
 
     def test_segments(self):

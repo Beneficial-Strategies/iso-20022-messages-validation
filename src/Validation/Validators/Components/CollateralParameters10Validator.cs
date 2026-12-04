@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters which explicitly state the conditions that must be fulfilled before a particular triparty collateral instruction/transaction  can be confirmed. These parameters are defined by the instructing party in compliance with triparty collateral rules in the market the instruction/transaction will take place.
 /// </remarks>
+[DelegatedSpecificationRule("MainTradingAccountCollateralisationGuideline", "If the indicator is not present then the default interpretation is that the main trading account is included in the pool of securities positions available for collateralisation (re-use)", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("MainTradingAccountCollateralisationProviderRule", "The Main Trading Account Collateralisation indicator can be present only if the collateral side is the provider of collateral.")]
 [SpecificationRule("MainTradingAccountCollateralisationTransactionTypeRule", "The Main Trading Account Collateralisation Indicator can be present only if the Collateral Transaction Type is an initiation, a collateral adjustment, a principal adjustment or a margin adjustment.")]
 public partial class CollateralParameters10Validator : AbstractValidator<ICollateralParameters10>
@@ -35,8 +36,9 @@ public partial class CollateralParameters10Validator : AbstractValidator<ICollat
         RuleFor(x => x.ResponseStatus).SetValidator(responseStatus9ChoiceValidator!);
         RuleFor(x => x.AdditionalInformation).SetValidator(additionalInformation24Validator!);
 
-        // MainTradingAccountCollateralisationGuideline: a guideline of the specification, not a rule to check:
+        // MainTradingAccountCollateralisationGuideline: a guideline of the specification, delegated to the caller:
         //   If the indicator is not present then the default interpretation is that the main trading account is included in the pool of securities positions available for collateralisation (re-use)
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "MainTradingAccountCollateralisationGuideline", "CollateralParameters10", "If the indicator is not present then the default interpretation is that the main trading account is included in the pool of securities positions available for collateralisation (re-use)"));
 
         // ── MainTradingAccountCollateralisationProviderRule ── if MainTradingAccountCollateralisation is present: CollateralSide equals CollateralGiver
         // The Main Trading Account Collateralisation indicator can be present only if the collateral side is the provider of collateral.

@@ -11,7 +11,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// </remarks>
 [SpecificationRule("DomainAndProprietary1Rule", "If Domain is absent, then Proprietary must be present.")]
 [SpecificationRule("DomainAndProprietary2Rule", "If Proprietary is absent, then Domain must be present.")]
-[UncheckedSpecificationRule("FamilyAndSubFamilyRule", "A specific (non-generic) SubFamily code may only be provided if a specific (non-generic) Family code is present.", "checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry")]
+[DelegatedSpecificationRule("FamilyAndSubFamilyRule", "A specific (non-generic) SubFamily code may only be provided if a specific (non-generic) Family code is present.", "checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry")]
 public partial class BankTransactionCodeStructure1Validator : AbstractValidator<IBankTransactionCodeStructure1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -51,8 +51,9 @@ public partial class BankTransactionCodeStructure1Validator : AbstractValidator<
             }
         });
 
-        // FamilyAndSubFamilyRule: a known issue (docs/KnownRuleChallenges.md), not checked: checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry
+        // FamilyAndSubFamilyRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: checkable, but it needs to know which Family and SubFamily codes are generic, a property of the external code list that the vocabulary and the data of the message do not carry
         //   A specific (non-generic) SubFamily code may only be provided if a specific (non-generic) Family code is present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "FamilyAndSubFamilyRule", "BankTransactionCodeStructure1", "A specific (non-generic) SubFamily code may only be provided if a specific (non-generic) Family code is present."));
 
         AddHandWrittenRules();
     }

@@ -27,6 +27,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// For a switch order, this message provides the status of the whole order, ie, it is not possible to accept one leg and to reject the other leg, the entire switch order has to be rejected. In order to identify which leg within the switch is causing a problem, the redemption or subscription leg identification is used.
 /// </remarks>
 [SpecificationRule("MessageNameRule", "If MasterReference is present, then MasterReference/MessageName is not allowed.")]
+[DelegatedSpecificationRule("RelatedReferenceGuideline", "If RelatedReference/MessageName is present, it must contain 502 or must start with setr.001 or setr.004 or setr.007 or setr.010 or setr.013 or setr.025 and Reference must contain the business reference of a message in this list.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("OtherReferenceGuideline", "OtherReference should be used for orders sent by proprietary way or for system references. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email'.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("StatusCancelledGuideline", "Status 'cancelled' must be used to report a cancellation that is not originated by the instructing party. If a cancellation has been originated by the instructing party then the message OrderCancellationStatusReport must be used to report the status of this cancellation request.", "a guideline of the specification: advice, not a condition", true)]
 public partial class OrderInstructionStatusReportV02Validator : AbstractValidator<IOrderInstructionStatusReportV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -62,14 +65,17 @@ public partial class OrderInstructionStatusReportV02Validator : AbstractValidato
             }
         });
 
-        // RelatedReferenceGuideline: a guideline of the specification, not a rule to check:
+        // RelatedReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   If RelatedReference/MessageName is present, it must contain 502 or must start with setr.001 or setr.004 or setr.007 or setr.010 or setr.013 or setr.025 and Reference must contain the business reference of a message in this list.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "RelatedReferenceGuideline", "OrderInstructionStatusReportV02", "If RelatedReference/MessageName is present, it must contain 502 or must start with setr.001 or setr.004 or setr.007 or setr.010 or setr.013 or setr.025 and Reference must contain the business reference of a message in this list."));
 
-        // OtherReferenceGuideline: a guideline of the specification, not a rule to check:
+        // OtherReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   OtherReference should be used for orders sent by proprietary way or for system references. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email'.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OtherReferenceGuideline", "OrderInstructionStatusReportV02", "OtherReference should be used for orders sent by proprietary way or for system references. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email'."));
 
-        // StatusCancelledGuideline: a guideline of the specification, not a rule to check:
+        // StatusCancelledGuideline: a guideline of the specification, delegated to the caller:
         //   Status 'cancelled' must be used to report a cancellation that is not originated by the instructing party. If a cancellation has been originated by the instructing party then the message OrderCancellationStatusReport must be used to report the status of this cancellation request.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "StatusCancelledGuideline", "OrderInstructionStatusReportV02", "Status 'cancelled' must be used to report a cancellation that is not originated by the instructing party. If a cancellation has been originated by the instructing party then the message OrderCancellationStatusReport must be used to report the status of this cancellation request."));
 
         AddHandWrittenRules();
     }

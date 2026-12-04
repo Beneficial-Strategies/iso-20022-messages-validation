@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Status applying to individual instructions of a MeetingInstruction.
 /// </remarks>
 [SpecificationRule("SubAccount1Rule", "If SubAccountIdentification is present, then AccountIdentification is mandatory.")]
+[DelegatedSpecificationRule("RightsHolderMultiplicty1Guideline", "It is recommended that RightsHolder can only be repetitive in case of joint ownership.", "a guideline of the specification: advice, not a condition", true)]
 public partial class DetailedInstructionStatus2Validator : AbstractValidator<IDetailedInstructionStatus2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -41,8 +42,9 @@ public partial class DetailedInstructionStatus2Validator : AbstractValidator<IDe
             }
         });
 
-        // RightsHolderMultiplicty1Guideline: a guideline of the specification, not a rule to check:
+        // RightsHolderMultiplicty1Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that RightsHolder can only be repetitive in case of joint ownership.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "RightsHolderMultiplicty1Guideline", "DetailedInstructionStatus2", "It is recommended that RightsHolder can only be repetitive in case of joint ownership."));
 
         AddHandWrittenRules();
     }

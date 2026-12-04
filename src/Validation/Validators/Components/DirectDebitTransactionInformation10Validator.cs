@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to provide information specific to the individual direct debit transaction(s) included in the message.
 /// </remarks>
+[DelegatedSpecificationRule("UltimateDebtorGuideline", "UltimateDebtor may only be present if different from Debtor.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("UltimateCreditorGuideline", "UltimateCreditor may only be present if different from Creditor.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("ChargesInformationAndInstructedAmountRule", "If ChargesInformation is present, then InstructedAmount must be present.")]
 [SpecificationRule("ChargesAmountRule", "If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount must be the same as the currency of InterbankSettlementAmount.")]
 [SpecificationRule("InstructedAmountAndExchangeRate1Rule", "If InstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present.")]
@@ -75,11 +77,13 @@ public partial class DirectDebitTransactionInformation10Validator : AbstractVali
         RuleForEach(x => x.RelatedRemittanceInformation).SetValidator(remittanceLocation2Validator!);
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation5Validator!);
 
-        // UltimateDebtorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateDebtorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateDebtor may only be present if different from Debtor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateDebtorGuideline", "DirectDebitTransactionInformation10", "UltimateDebtor may only be present if different from Debtor."));
 
-        // UltimateCreditorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateCreditorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateCreditor may only be present if different from Creditor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateCreditorGuideline", "DirectDebitTransactionInformation10", "UltimateCreditor may only be present if different from Creditor."));
 
         // ── ChargesInformationAndInstructedAmountRule ── if ChargesInformation[*].Amount is present: InstructedAmount is present
         // If ChargesInformation is present, then InstructedAmount must be present.

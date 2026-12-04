@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of the status being requested.
 /// </remarks>
-[UncheckedSpecificationRule("ReferenceRule", "The reference used to identify the transaction must be in line with the identification available for the status advice requested by the SecuritiesTransactionStatusQuery. For example, a SecuritiesTransactionStatusQuery must not request a SecuritiesSettlementTransactionStatusAdvice using a CorporateActionEventIdentification.", "Compares the identification of the transaction with that of the status advice requested by another message (the SecuritiesTransactionStatusQuery): a rule about other messages, not checkable.")]
+[DelegatedSpecificationRule("ReferenceRule", "The reference used to identify the transaction must be in line with the identification available for the status advice requested by the SecuritiesTransactionStatusQuery. For example, a SecuritiesTransactionStatusQuery must not request a SecuritiesSettlementTransactionStatusAdvice using a CorporateActionEventIdentification.", "Compares the identification of the transaction with that of the status advice requested by another message (the SecuritiesTransactionStatusQuery): a rule about other messages, not checkable.")]
 public partial class DocumentNumber16Validator : AbstractValidator<IDocumentNumber16>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,8 +23,9 @@ public partial class DocumentNumber16Validator : AbstractValidator<IDocumentNumb
         RuleFor(x => x.References).NotEmpty().WithMessage("DocumentNumber16.References must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.References).SetValidator(identification26Validator!);
 
-        // ReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: Compares the identification of the transaction with that of the status advice requested by another message (the SecuritiesTransactionStatusQuery): a rule about other messages, not checkable.
+        // ReferenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Compares the identification of the transaction with that of the status advice requested by another message (the SecuritiesTransactionStatusQuery): a rule about other messages, not checkable.
         //   The reference used to identify the transaction must be in line with the identification available for the status advice requested by the SecuritiesTransactionStatusQuery. For example, a SecuritiesTransactionStatusQuery must not request a SecuritiesSettlementTransactionStatusAdvice using a CorporateActionEventIdentification.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ReferenceRule", "DocumentNumber16", "The reference used to identify the transaction must be in line with the identification available for the status advice requested by the SecuritiesTransactionStatusQuery. For example, a SecuritiesTransactionStatusQuery must not request a SecuritiesSettlementTransactionStatusAdvice using a CorporateActionEventIdentification."));
 
         AddHandWrittenRules();
     }

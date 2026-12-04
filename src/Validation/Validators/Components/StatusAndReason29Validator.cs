@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Status and reason of a transaction.
 /// </remarks>
-[UncheckedSpecificationRule("SettlementStatusAndMatchedRule", "If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data")]
+[DelegatedSpecificationRule("SettlementStatusAndMatchedRule", "If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data")]
 public partial class StatusAndReason29Validator : AbstractValidator<IStatusAndReason29>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -24,8 +24,9 @@ public partial class StatusAndReason29Validator : AbstractValidator<IStatusAndRe
         RuleFor(x => x.MatchingStatus).SetValidator(matchingStatus32ChoiceValidator!);
         RuleFor(x => x.SettlementStatus).SetValidator(settlementStatus22ChoiceValidator!);
 
-        // SettlementStatusAndMatchedRule: a known issue (docs/KnownRuleChallenges.md), not checked: describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data
+        // SettlementStatusAndMatchedRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: describes what the status means (that the transaction is matched when the settlement status or reason is used alone): a meaning, not a constraint on the data
         //   If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SettlementStatusAndMatchedRule", "StatusAndReason29", "If settlement status/reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer)."));
 
         AddHandWrittenRules();
     }

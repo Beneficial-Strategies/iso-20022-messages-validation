@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a securities account and its characteristics.
 /// </remarks>
+[DelegatedSpecificationRule("FinancialInstrumentDetailsGuideline", "ModifiedFinancialInstrumentDetails/FinancialInstrumentDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("ReinvestmentPercentageRule", "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100.")]
 [SpecificationRule("IncomePreferenceReinvestmentRule", "If IncomePreference is CASH (Cash), then ReinvestmentDetails is not allowed.")]
 [SpecificationRule("AccountElementRule", "One of the elements (AccountStatusUpdateInstruction, Name, Designation, Type, OwnershipType, TaxExemption, StatementFrequency, ReferenceCurrency, Language, IncomePreference, ReinvestmentDetails, TaxWithholdingMethod, TaxReporting, LetterIntentDetails, AccumulationRightReference, RequiredSignatoriesNumber, FundFamilyName, ModifiedFinancialInstrumentDetails, RoundingDetails, Account Servicer, BlockedStatus, AccountUsageType, ForeignStatusCertification, AccountSignatureDateTime, TransactionChannelType, InvestmentAccountCategory, Pledging, Collateral, ThirdPartyRights, PowerOfAttorneyLevelOfControl, AccountingStatus, OpeningDate, ClosingDate, NegativeIndicator, ProcessingOrder, Liability, ModifiedInvestorProfile, FiscalYear) must be present.")]
@@ -69,8 +70,9 @@ public partial class InvestmentAccount75Validator : AbstractValidator<IInvestmen
         RuleForEach(x => x.ModifiedInvestorProfile).SetValidator(modificationScope46Validator!);
         RuleFor(x => x.FiscalYear).SetValidator(fiscalYear1ChoiceValidator!);
 
-        // FinancialInstrumentDetailsGuideline: a guideline of the specification, not a rule to check:
+        // FinancialInstrumentDetailsGuideline: a guideline of the specification, delegated to the caller:
         //   ModifiedFinancialInstrumentDetails/FinancialInstrumentDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "FinancialInstrumentDetailsGuideline", "InvestmentAccount75", "ModifiedFinancialInstrumentDetails/FinancialInstrumentDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified."));
 
         // ── ReinvestmentPercentageRule ── the sum of ReinvestmentDetails[*].ReinvestmentPercentage is at most 100
         // Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100.

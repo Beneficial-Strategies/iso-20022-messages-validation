@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements providing information specific to the individual transaction(s) included in the message.
 /// </remarks>
+[DelegatedSpecificationRule("ChargesInformationGuideline", "The repetitive ChargesInformation should contain all separate information on charges amount and which party has taken the charges for all agents along the payment chain.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("UltimateDebtorGuideline", "UltimateDebtor may only be present if different from Debtor.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("UltimateCreditorGuideline", "UltimateCreditor may only be present if different from Creditor.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("IntermediaryAgent2Rule", "If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.")]
 [SpecificationRule("IntermediaryAgent3Rule", "If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present.")]
 [SpecificationRule("InstructedAmountAndExchangeRate1Rule", "If InstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present.")]
@@ -84,14 +87,17 @@ public partial class CreditTransferTransactionInformation2Validator : AbstractVa
         RuleForEach(x => x.RelatedRemittanceInformation).SetValidator(remittanceLocation1Validator!);
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation1Validator!);
 
-        // ChargesInformationGuideline: a guideline of the specification, not a rule to check:
+        // ChargesInformationGuideline: a guideline of the specification, delegated to the caller:
         //   The repetitive ChargesInformation should contain all separate information on charges amount and which party has taken the charges for all agents along the payment chain.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ChargesInformationGuideline", "CreditTransferTransactionInformation2", "The repetitive ChargesInformation should contain all separate information on charges amount and which party has taken the charges for all agents along the payment chain."));
 
-        // UltimateDebtorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateDebtorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateDebtor may only be present if different from Debtor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateDebtorGuideline", "CreditTransferTransactionInformation2", "UltimateDebtor may only be present if different from Debtor."));
 
-        // UltimateCreditorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateCreditorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateCreditor may only be present if different from Creditor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateCreditorGuideline", "CreditTransferTransactionInformation2", "UltimateCreditor may only be present if different from Creditor."));
 
         // ── IntermediaryAgent2Rule ── if IntermediaryAgent2 is present: IntermediaryAgent1 is present
         // If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.

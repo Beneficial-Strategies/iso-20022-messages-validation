@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details specific to the individual direct debit transaction(s) included in the message.
 /// </remarks>
+[DelegatedSpecificationRule("UltimateDebtorGuideline", "UltimateDebtor may only be present if different from Debtor.", "a guideline of the specification: advice, not a condition", true)]
 public partial class DirectDebitTransactionInformation27Validator : AbstractValidator<IDirectDebitTransactionInformation27>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -39,8 +40,9 @@ public partial class DirectDebitTransactionInformation27Validator : AbstractVali
         RuleFor(x => x.Purpose).SetValidator(purpose2ChoiceValidator!);
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation2Validator!);
 
-        // UltimateDebtorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateDebtorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateDebtor may only be present if different from Debtor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateDebtorGuideline", "DirectDebitTransactionInformation27", "UltimateDebtor may only be present if different from Debtor."));
 
         AddHandWrittenRules();
     }

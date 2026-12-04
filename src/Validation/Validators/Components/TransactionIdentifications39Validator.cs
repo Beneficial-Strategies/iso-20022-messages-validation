@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Unique identifier of a document, message or transaction.
 /// </remarks>
-[UncheckedSpecificationRule("NoAccountOwnerTransactionIdentificationRule", "If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF.", "whether a reference is available to the sender is not in the message data")]
+[DelegatedSpecificationRule("NoAccountOwnerTransactionIdentificationRule", "If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF.", "whether a reference is available to the sender is not in the message data")]
 public partial class TransactionIdentifications39Validator : AbstractValidator<ITransactionIdentifications39>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,8 +20,9 @@ public partial class TransactionIdentifications39Validator : AbstractValidator<I
         RuleFor(x => x.AccountOwnerTransactionIdentification).NotNull().WithMessage("TransactionIdentifications39.AccountOwnerTransactionIdentification is required (1..1)."); 
         RuleFor(x => x.AccountOwnerTransactionIdentification).SetValidator(references59ChoiceValidator!);
 
-        // NoAccountOwnerTransactionIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether a reference is available to the sender is not in the message data
+        // NoAccountOwnerTransactionIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether a reference is available to the sender is not in the message data
         //   If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "NoAccountOwnerTransactionIdentificationRule", "TransactionIdentifications39", "If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF."));
 
         AddHandWrittenRules();
     }

@@ -34,6 +34,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 [SpecificationRule("ReceivingDepositoryAndParty1Part1Rule", "If the transaction is a repo and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present.")]
 [SpecificationRule("DeliveringDepositoryAndParty1Part2Rule", "If the transaction is a securities borrowing and no standing settlement instruction applies, then DeliveringDepository and Party1 must be present.")]
 [SpecificationRule("ReceivingDepositoryAndParty1Part2Rule", "If the transaction is a securities lending and no standing settlement instruction applies, then ReceivingDepository and Party1 must be present.")]
+[DelegatedSpecificationRule("SecuritiesMarketPracticeGroupGuideline", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("SellerSSI1Rule", "If standing settlement instruction applies and the transaction is a reverse repo, then Seller must be present.")]
 [SpecificationRule("BuyerSSI1Rule", "If standing settlement instruction applies and the transaction is a repo, then Buyer must be present.")]
 public partial class SecuritiesFinancingInstructionV01Validator : AbstractValidator<ISecuritiesFinancingInstructionV01>
@@ -222,8 +223,9 @@ public partial class SecuritiesFinancingInstructionV01Validator : AbstractValida
             }
         });
 
-        // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, not a rule to check:
+        // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, delegated to the caller:
         //   The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "SecuritiesMarketPracticeGroupGuideline", "SecuritiesFinancingInstructionV01", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info."));
 
         // ── SellerSSI1Rule ── if TransactionTypeAndAdditionalParameters.SecuritiesFinancingTransactionType equals ReverseRepo and StandingSettlementInstructionDetails is present: StandingSettlementInstructionDetails.Counterparty.Seller is present
         // If standing settlement instruction applies and the transaction is a reverse repo, then Seller must be present.

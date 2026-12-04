@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Context, or geographic environment, in which trading parties may meet in order to negotiate and execute trades among themselves.
 /// </remarks>
-[UncheckedSpecificationRule("Coexistence35to30TextFieldRule", "During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.", "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)")]
+[DelegatedSpecificationRule("Coexistence35to30TextFieldRule", "During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.", "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)")]
 [SpecificationRule("MarketTypeAndIdentificationRule", "If Type/Code is OverTheCounter (OTCO) and if Identification is present, then Identification/Description must specify a system. If Type/Code is Exchange (EXCH) and if Identification is present, then Identification/MarketIdentifierCode must be present.")]
 public partial class MarketIdentification78Validator : AbstractValidator<IMarketIdentification78>
 {
@@ -23,8 +23,9 @@ public partial class MarketIdentification78Validator : AbstractValidator<IMarket
         RuleFor(x => x.Type).NotNull().WithMessage("MarketIdentification78.Type is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(marketType3ChoiceValidator!);
 
-        // Coexistence35to30TextFieldRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+        // Coexistence35to30TextFieldRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "Coexistence35to30TextFieldRule", "MarketIdentification78", "During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’."));
 
         // ── MarketTypeAndIdentificationRule ── if Type.Code equals OTCO and Identification is present: Identification.Description is present; and if Type.Code equals EXCH and Identification is present: Identification.MarketIdentifierCode is present
         // If Type/Code is OverTheCounter (OTCO) and if Identification is present, then Identification/Description must specify a system. If Type/Code is Exchange (EXCH) and if Identification is present, then Identification/MarketIdentifierCode must be present.

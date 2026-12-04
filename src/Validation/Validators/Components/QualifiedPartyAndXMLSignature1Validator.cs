@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines a signing party and a digital signature made by this party.
 /// </remarks>
-[UncheckedSpecificationRule("IDRule", "When a signature is created for a message component that contains IDREFs or IDs, these elements MUST not be excluded from the signature.", "about how a signature is created (IDREFs and IDs not excluded from the signature): not checkable on the message data")]
-[UncheckedSpecificationRule("ManifestRule", "When a signature is created for a message component that contains IDREFs or IDs, a manifest must be used to include the referenced data.", "about how a signature is created (a manifest includes the referenced data): not checkable on the message data")]
+[DelegatedSpecificationRule("IDRule", "When a signature is created for a message component that contains IDREFs or IDs, these elements MUST not be excluded from the signature.", "about how a signature is created (IDREFs and IDs not excluded from the signature): not checkable on the message data")]
+[DelegatedSpecificationRule("ManifestRule", "When a signature is created for a message component that contains IDREFs or IDs, a manifest must be used to include the referenced data.", "about how a signature is created (a manifest includes the referenced data): not checkable on the message data")]
 public partial class QualifiedPartyAndXMLSignature1Validator : AbstractValidator<IQualifiedPartyAndXMLSignature1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,11 +21,13 @@ public partial class QualifiedPartyAndXMLSignature1Validator : AbstractValidator
         RuleFor(x => x.Party).SetValidator(qualifiedPartyIdentification1Validator!);
         RuleFor(x => x.Signature).NotNull().WithMessage("QualifiedPartyAndXMLSignature1.Signature is required (1..1)."); 
 
-        // IDRule: a known issue (docs/KnownRuleChallenges.md), not checked: about how a signature is created (IDREFs and IDs not excluded from the signature): not checkable on the message data
+        // IDRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: about how a signature is created (IDREFs and IDs not excluded from the signature): not checkable on the message data
         //   When a signature is created for a message component that contains IDREFs or IDs, these elements MUST not be excluded from the signature.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "IDRule", "QualifiedPartyAndXMLSignature1", "When a signature is created for a message component that contains IDREFs or IDs, these elements MUST not be excluded from the signature."));
 
-        // ManifestRule: a known issue (docs/KnownRuleChallenges.md), not checked: about how a signature is created (a manifest includes the referenced data): not checkable on the message data
+        // ManifestRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: about how a signature is created (a manifest includes the referenced data): not checkable on the message data
         //   When a signature is created for a message component that contains IDREFs or IDs, a manifest must be used to include the referenced data.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ManifestRule", "QualifiedPartyAndXMLSignature1", "When a signature is created for a message component that contains IDREFs or IDs, a manifest must be used to include the referenced data."));
 
         AddHandWrittenRules();
     }

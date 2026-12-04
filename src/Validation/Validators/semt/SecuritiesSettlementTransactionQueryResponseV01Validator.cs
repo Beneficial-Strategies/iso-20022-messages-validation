@@ -11,7 +11,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// </remarks>
 [SpecificationRule("ActivityIndicatorYesRule", "If ActivityIndicator is equal to Yes (true or 1) then Transactions must be present.")]
 [SpecificationRule("ActivityIndicatorNoRule", "If ActivityIndicator is equal to No (false or 0) then Transactions must be absent.")]
-[UncheckedSpecificationRule("QueryTypeAndStatusReasonRule", "If QueryType is equal to Status (STTS) or StatusPeriod (STPD) then Transactions(*)/StatusReaon must be present.", "the text names the element 'StatusReaon' (a misspelling), which the message does not have: a defect of the specification, not guessed")]
+[DelegatedSpecificationRule("QueryTypeAndStatusReasonRule", "If QueryType is equal to Status (STTS) or StatusPeriod (STPD) then Transactions(*)/StatusReaon must be present.", "the text names the element 'StatusReaon' (a misspelling), which the message does not have: a defect of the specification, not guessed")]
 public partial class SecuritiesSettlementTransactionQueryResponseV01Validator : AbstractValidator<ISecuritiesSettlementTransactionQueryResponseV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -55,8 +55,9 @@ public partial class SecuritiesSettlementTransactionQueryResponseV01Validator : 
             }
         });
 
-        // QueryTypeAndStatusReasonRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names the element 'StatusReaon' (a misspelling), which the message does not have: a defect of the specification, not guessed
+        // QueryTypeAndStatusReasonRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names the element 'StatusReaon' (a misspelling), which the message does not have: a defect of the specification, not guessed
         //   If QueryType is equal to Status (STTS) or StatusPeriod (STPD) then Transactions(*)/StatusReaon must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "QueryTypeAndStatusReasonRule", "SecuritiesSettlementTransactionQueryResponseV01", "If QueryType is equal to Status (STTS) or StatusPeriod (STPD) then Transactions(*)/StatusReaon must be present."));
 
         AddHandWrittenRules();
     }

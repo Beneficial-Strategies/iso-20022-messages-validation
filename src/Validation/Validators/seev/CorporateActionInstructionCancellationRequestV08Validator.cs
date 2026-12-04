@@ -15,7 +15,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// - provide a third party with a copy of a message for information (the sub-function of the message is Copy),
 /// - re-send to a third party a copy of a message for information (the sub-function of the message is Copy Duplicate), using the relevant elements in the business application header (BAH).
 /// </remarks>
-[UncheckedSpecificationRule("CorporateActionEventIdentificationRule", "If the CorporateActionInstruction message was unsolicited (that is, this instruction has not been preceded by a CorporateActionNotification), then, CorporateActionGeneralInformation/CorporateActionEventIdentification must be NONREF.", "whether the instruction was unsolicited (not preceded by a CorporateActionNotification) is a relation to another message and is not in the message data, so the condition cannot be evaluated")]
+[DelegatedSpecificationRule("ChangeInstructionIndicatorGuideline", "ChangeInstructionIndicator may only be used if CorporateActionOptionDetails/WithdrawalAllowedIndicator was set to 'false' or '0' (No) in the CorporateActionNotification message previously received and if CorporateActionOptionDetails/ChangeAllowedIndicator was set to 'true' or '1' (Yes) in the CorporateActionNotification message previously received.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("CorporateActionEventIdentificationRule", "If the CorporateActionInstruction message was unsolicited (that is, this instruction has not been preceded by a CorporateActionNotification), then, CorporateActionGeneralInformation/CorporateActionEventIdentification must be NONREF.", "whether the instruction was unsolicited (not preceded by a CorporateActionNotification) is a relation to another message and is not in the message data, so the condition cannot be evaluated")]
 public partial class CorporateActionInstructionCancellationRequestV08Validator : AbstractValidator<ICorporateActionInstructionCancellationRequestV08>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -39,11 +40,13 @@ public partial class CorporateActionInstructionCancellationRequestV08Validator :
         RuleFor(x => x.ProtectInstruction).SetValidator(protectInstruction3Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // ChangeInstructionIndicatorGuideline: a guideline of the specification, not a rule to check:
+        // ChangeInstructionIndicatorGuideline: a guideline of the specification, delegated to the caller:
         //   ChangeInstructionIndicator may only be used if CorporateActionOptionDetails/WithdrawalAllowedIndicator was set to 'false' or '0' (No) in the CorporateActionNotification message previously received and if CorporateActionOptionDetails/ChangeAllowedIndicator was set to 'true' or '1' (Yes) in the CorporateActionNotification message previously received.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ChangeInstructionIndicatorGuideline", "CorporateActionInstructionCancellationRequestV08", "ChangeInstructionIndicator may only be used if CorporateActionOptionDetails/WithdrawalAllowedIndicator was set to 'false' or '0' (No) in the CorporateActionNotification message previously received and if CorporateActionOptionDetails/ChangeAllowedIndicator was set to 'true' or '1' (Yes) in the CorporateActionNotification message previously received."));
 
-        // CorporateActionEventIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the instruction was unsolicited (not preceded by a CorporateActionNotification) is a relation to another message and is not in the message data, so the condition cannot be evaluated
+        // CorporateActionEventIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether the instruction was unsolicited (not preceded by a CorporateActionNotification) is a relation to another message and is not in the message data, so the condition cannot be evaluated
         //   If the CorporateActionInstruction message was unsolicited (that is, this instruction has not been preceded by a CorporateActionNotification), then, CorporateActionGeneralInformation/CorporateActionEventIdentification must be NONREF.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CorporateActionEventIdentificationRule", "CorporateActionInstructionCancellationRequestV08", "If the CorporateActionInstruction message was unsolicited (that is, this instruction has not been preceded by a CorporateActionNotification), then, CorporateActionGeneralInformation/CorporateActionEventIdentification must be NONREF."));
 
         AddHandWrittenRules();
     }

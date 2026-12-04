@@ -9,7 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// A safekeeping account is an account on which a securities entry is made.
 /// </remarks>
-[UncheckedSpecificationRule("BalanceQall1Rule", "If SubAccountDetails/SubAccountIdentification is present, then InstructedBalance/Balance/Code \"QALL\" is not allowed in any occurrence of InstructedBalance.", "the text names SubAccountDetails/SubAccountIdentification, but SubAccountDetails (SubAccount2) has no SubAccountIdentification (its member is Identification): a defect of the specification's text for this type, and the element it means is not guessed (to be ruled on)")]
+[DelegatedSpecificationRule("RightsHolderMultiplicty1Guideline", "It is recommended that RightsHolder can only be repetitive in case of joint ownership.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("BalanceQall1Rule", "If SubAccountDetails/SubAccountIdentification is present, then InstructedBalance/Balance/Code \"QALL\" is not allowed in any occurrence of InstructedBalance.", "the text names SubAccountDetails/SubAccountIdentification, but SubAccountDetails (SubAccount2) has no SubAccountIdentification (its member is Identification): a defect of the specification's text for this type, and the element it means is not guessed (to be ruled on)")]
 public partial class SafekeepingAccount3Validator : AbstractValidator<ISafekeepingAccount3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -28,11 +29,13 @@ public partial class SafekeepingAccount3Validator : AbstractValidator<ISafekeepi
         RuleFor(x => x.RightsHolder).MaximumItems(10).WithMessage("SafekeepingAccount3.RightsHolder may have at most 10 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification9ChoiceValidator!);
 
-        // RightsHolderMultiplicty1Guideline: a guideline of the specification, not a rule to check:
+        // RightsHolderMultiplicty1Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that RightsHolder can only be repetitive in case of joint ownership.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "RightsHolderMultiplicty1Guideline", "SafekeepingAccount3", "It is recommended that RightsHolder can only be repetitive in case of joint ownership."));
 
-        // BalanceQall1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names SubAccountDetails/SubAccountIdentification, but SubAccountDetails (SubAccount2) has no SubAccountIdentification (its member is Identification): a defect of the specification's text for this type, and the element it means is not guessed (to be ruled on)
+        // BalanceQall1Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names SubAccountDetails/SubAccountIdentification, but SubAccountDetails (SubAccount2) has no SubAccountIdentification (its member is Identification): a defect of the specification's text for this type, and the element it means is not guessed (to be ruled on)
         //   If SubAccountDetails/SubAccountIdentification is present, then InstructedBalance/Balance/Code "QALL" is not allowed in any occurrence of InstructedBalance.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "BalanceQall1Rule", "SafekeepingAccount3", "If SubAccountDetails/SubAccountIdentification is present, then InstructedBalance/Balance/Code \"QALL\" is not allowed in any occurrence of InstructedBalance."));
 
         AddHandWrittenRules();
     }

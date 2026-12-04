@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Context, or geographic environment, in which trading parties may meet in order to negotiate and execute trades among themselves.
 /// </remarks>
-[UncheckedSpecificationRule("SmartContractAutomatedPricingRule", "When Type/Code does not equal SmartContractAutomatedPricingSystem (SCAS) then Identification/Description length must be maximum 35 characters.", "Checkable (Identification/Description is at most 35 characters when Type/Code is not SCAS), but the reading vocabulary has no length operator: a follow-up of the area work.")]
+[DelegatedSpecificationRule("SmartContractAutomatedPricingRule", "When Type/Code does not equal SmartContractAutomatedPricingSystem (SCAS) then Identification/Description length must be maximum 35 characters.", "Checkable (Identification/Description is at most 35 characters when Type/Code is not SCAS), but the reading vocabulary has no length operator: a follow-up of the area work.")]
 public partial class MarketIdentification98Validator : AbstractValidator<IMarketIdentification98>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -22,8 +22,9 @@ public partial class MarketIdentification98Validator : AbstractValidator<IMarket
         RuleFor(x => x.Type).NotNull().WithMessage("MarketIdentification98.Type is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(marketType19ChoiceValidator!);
 
-        // SmartContractAutomatedPricingRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (Identification/Description is at most 35 characters when Type/Code is not SCAS), but the reading vocabulary has no length operator: a follow-up of the area work.
+        // SmartContractAutomatedPricingRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (Identification/Description is at most 35 characters when Type/Code is not SCAS), but the reading vocabulary has no length operator: a follow-up of the area work.
         //   When Type/Code does not equal SmartContractAutomatedPricingSystem (SCAS) then Identification/Description length must be maximum 35 characters.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SmartContractAutomatedPricingRule", "MarketIdentification98", "When Type/Code does not equal SmartContractAutomatedPricingSystem (SCAS) then Identification/Description length must be maximum 35 characters."));
 
         AddHandWrittenRules();
     }

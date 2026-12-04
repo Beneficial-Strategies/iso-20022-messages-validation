@@ -10,7 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Additional information with update description and date.
 /// </remarks>
 [SpecificationRule("AdditionalInforrmationRule", "The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed.")]
-[UncheckedSpecificationRule("CoexistenceCharacterSetZRule", "During ISO 15022 – 20022 coexistence, characters used in AdditionalInformation must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF.", "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message): not checked (a coexistence rule)")]
+[DelegatedSpecificationRule("CoexistenceCharacterSetZRule", "During ISO 15022 – 20022 coexistence, characters used in AdditionalInformation must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF.", "applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message): not checked (a coexistence rule)")]
 public partial class UpdatedAdditionalInformation2Validator : AbstractValidator<IUpdatedAdditionalInformation2>
 {
     /// <summary>Validates the type.</summary>
@@ -29,8 +29,9 @@ public partial class UpdatedAdditionalInformation2Validator : AbstractValidator<
                 ctx.Report("AdditionalInforrmationRule", "UpdatedAdditionalInformation2: The Additionalnformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalInforrmationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
-        // CoexistenceCharacterSetZRule: a known issue (docs/KnownRuleChallenges.md), not checked: applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message): not checked (a coexistence rule)
+        // CoexistenceCharacterSetZRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: applies only during the ISO 15022-20022 coexistence (a state of the business, not of the message): not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, characters used in AdditionalInformation must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CoexistenceCharacterSetZRule", "UpdatedAdditionalInformation2", "During ISO 15022 – 20022 coexistence, characters used in AdditionalInformation must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF."));
 
         AddHandWrittenRules();
     }

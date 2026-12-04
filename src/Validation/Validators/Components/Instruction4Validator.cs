@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a meeting vote instruction.
 /// </remarks>
+[DelegatedSpecificationRule("VoteInstruction1Guideline", "If instructions are provided via a proxy, then it is recommended that vote instructions are provided via the element Proxy/VoteInstructionForAgendaResolution/VoteInstruction or Proxy/VoteInstructionForAgendaResolution/GlobalVoteInstruction. If instructions are not provided via a proxy, then it is recommended that one of the following elements is used: VoteDetails/VoteInstructionForAgendaResolution/VoteInstruction or VoteDetails/VoteInstructionForAgendaResolution/GlobalVoteInstruction.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("ProxyRule", "If Proxy is present, then SpecificInstructionRequest/ParticipationMethod/Code must be PRXY (Proxy).")]
 [SpecificationRule("MeetingAttendeeRule", "If at least one occurrence of MeetingAttendee is present, then SpecificInstructionRequest/ParticipationMethod/Code must be PHYS (InPerson).")]
 public partial class Instruction4Validator : AbstractValidator<IInstruction4>
@@ -31,8 +32,9 @@ public partial class Instruction4Validator : AbstractValidator<IInstruction4>
         RuleForEach(x => x.MeetingAttendee).SetValidator(individualPerson39Validator!);
         RuleFor(x => x.SpecificInstructionRequest).SetValidator(specificInstructionRequest2Validator!);
 
-        // VoteInstruction1Guideline: a guideline of the specification, not a rule to check:
+        // VoteInstruction1Guideline: a guideline of the specification, delegated to the caller:
         //   If instructions are provided via a proxy, then it is recommended that vote instructions are provided via the element Proxy/VoteInstructionForAgendaResolution/VoteInstruction or Proxy/VoteInstructionForAgendaResolution/GlobalVoteInstruction. If instructions are not provided via a proxy, then it is recommended that one of the following elements is used: VoteDetails/VoteInstructionForAgendaResolution/VoteInstruction or VoteDetails/VoteInstructionForAgendaResolution/GlobalVoteInstruction.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "VoteInstruction1Guideline", "Instruction4", "If instructions are provided via a proxy, then it is recommended that vote instructions are provided via the element Proxy/VoteInstructionForAgendaResolution/VoteInstruction or Proxy/VoteInstructionForAgendaResolution/GlobalVoteInstruction. If instructions are not provided via a proxy, then it is recommended that one of the following elements is used: VoteDetails/VoteInstructionForAgendaResolution/VoteInstruction or VoteDetails/VoteInstructionForAgendaResolution/GlobalVoteInstruction."));
 
         // ── ProxyRule ── if Proxy is present: SpecificInstructionRequest.ParticipationMethod.Code equals Proxy
         // If Proxy is present, then SpecificInstructionRequest/ParticipationMethod/Code must be PRXY (Proxy).

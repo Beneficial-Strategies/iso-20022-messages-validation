@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies corporate action dates.
 /// </remarks>
-[UncheckedSpecificationRule("EffectiveDateRule", "Effective date is to be used in events where there is no concept of entitlement, for instance Name Change (CHAN) or Place of Incorporation (PLAC), and in events where there is a sense of eligibility but with a legal obligation, for instance Merger (MRGR).", "usage guidance on which events the element is for (events with no concept of entitlement, or with a legal obligation): the event is not in this type's data, and the text states no condition on elements")]
+[DelegatedSpecificationRule("EffectiveDateRule", "Effective date is to be used in events where there is no concept of entitlement, for instance Name Change (CHAN) or Place of Incorporation (PLAC), and in events where there is a sense of eligibility but with a legal obligation, for instance Merger (MRGR).", "usage guidance on which events the element is for (events with no concept of entitlement, or with a legal obligation): the event is not in this type's data, and the text states no condition on elements")]
 public partial class CorporateActionDate1Validator : AbstractValidator<ICorporateActionDate1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -49,8 +49,9 @@ public partial class CorporateActionDate1Validator : AbstractValidator<ICorporat
         RuleFor(x => x.EarlyThirdPartyDeadline).SetValidator(dateFormat6ChoiceValidator!);
         RuleFor(x => x.MarketClaimTrackingEndDate).SetValidator(dateFormat6ChoiceValidator!);
 
-        // EffectiveDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance on which events the element is for (events with no concept of entitlement, or with a legal obligation): the event is not in this type's data, and the text states no condition on elements
+        // EffectiveDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance on which events the element is for (events with no concept of entitlement, or with a legal obligation): the event is not in this type's data, and the text states no condition on elements
         //   Effective date is to be used in events where there is no concept of entitlement, for instance Name Change (CHAN) or Place of Incorporation (PLAC), and in events where there is a sense of eligibility but with a legal obligation, for instance Merger (MRGR).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "EffectiveDateRule", "CorporateActionDate1", "Effective date is to be used in events where there is no concept of entitlement, for instance Name Change (CHAN) or Place of Incorporation (PLAC), and in events where there is a sense of eligibility but with a legal obligation, for instance Merger (MRGR)."));
 
         AddHandWrittenRules();
     }

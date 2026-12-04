@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amount of money associated with a service.
 /// </remarks>
-[UncheckedSpecificationRule("NonStandardSLAReferenceRule", "For each value of IndividualFee/Type, NonStandardSLAReference may only be present once.", "Checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.")]
+[DelegatedSpecificationRule("NonStandardSLAReferenceRule", "For each value of IndividualFee/Type, NonStandardSLAReference may only be present once.", "Checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.")]
 [SpecificationRule("TransactionOverheadElementRule", "One of the elements (TotalOverheadApplied, TotalFees, TotalTaxes, CommercialAgreementReference, IndividualFee, IndividualTax) must be present.")]
 public partial class TotalFeesAndTaxes44Validator : AbstractValidator<ITotalFeesAndTaxes44>
 {
@@ -28,8 +28,9 @@ public partial class TotalFeesAndTaxes44Validator : AbstractValidator<ITotalFees
         RuleFor(x => x.DigitalNetworkFee).MaximumItems(2).WithMessage("TotalFeesAndTaxes44.DigitalNetworkFee may have at most 2 items."); 
         RuleForEach(x => x.DigitalNetworkFee).SetValidator(digitalPaymentSettlement3Validator!);
 
-        // NonStandardSLAReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+        // NonStandardSLAReferenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (for each value of IndividualFee/Type, NonStandardSLAReference is unique), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
         //   For each value of IndividualFee/Type, NonStandardSLAReference may only be present once.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "NonStandardSLAReferenceRule", "TotalFeesAndTaxes44", "For each value of IndividualFee/Type, NonStandardSLAReference may only be present once."));
 
         // ── TransactionOverheadElementRule ── TotalOverheadApplied is present or TotalFees is present or TotalTaxes is present or CommercialAgreementReference is present or IndividualFee is present or IndividualTax is present
         // One of the elements (TotalOverheadApplied, TotalFees, TotalTaxes, CommercialAgreementReference, IndividualFee, IndividualTax) must be present.

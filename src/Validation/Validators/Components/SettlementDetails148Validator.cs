@@ -10,7 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Details of settlement of a transaction.
 /// </remarks>
 [SpecificationRule("SettlementDetailsRule", "If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer.")]
-[UncheckedSpecificationRule("CashClearingSystemRule", "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks.", "Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data")]
+[DelegatedSpecificationRule("CashClearingSystemRule", "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks.", "Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data")]
 [SpecificationRule("FXStandingInstructionPresenceRule", "If HoldIndicator is present and is value TRUE (Yes), then FXStandingInstruction must be absent.")]
 public partial class SettlementDetails148Validator : AbstractValidator<ISettlementDetails148>
 {
@@ -64,8 +64,9 @@ public partial class SettlementDetails148Validator : AbstractValidator<ISettleme
                 ctx.Report("SettlementDetailsRule", "SettlementDetails148: If SettlementDetails elements are used, then their conditions of use must be pre-agreed between account owner and account servicer. (SettlementDetailsRule).", finding.Property, finding.Detail);
         });
 
-        // CashClearingSystemRule: a known issue (docs/KnownRuleChallenges.md), not checked: Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data
+        // CashClearingSystemRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Guideline on who may use the codes (agents directly involved in the settlement process): the role of the sender is not in the message data
         //   The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CashClearingSystemRule", "SettlementDetails148", "The CashSettlementSystem codes are to be used only by agents directly involved in the settlement process, such as local settlement agents, CSD's and central banks."));
 
         // ── FXStandingInstructionPresenceRule ── if HoldIndicator is present and HoldIndicator equals true: FXStandingInstruction is absent
         // If HoldIndicator is present and is value TRUE (Yes), then FXStandingInstruction must be absent.

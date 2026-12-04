@@ -16,7 +16,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// This message definition is intended for use with the Business Application Header (BAH).
 /// </remarks>
 [SpecificationRule("PaginationRule", "If pagination is present, then MeetingInstructionIdentification must be present.")]
-[UncheckedSpecificationRule("EntitlementFixingDate1Rule", "If Confirmation of Holding Required in MeetingNotification is set to Y, then Entitlement Fixing Date must be provided.", "the condition (Confirmation of Holding Required) is an element of the MeetingNotification, another message, and the text names no element of this type for it or for the Entitlement Fixing Date: not checkable on this message")]
+[DelegatedSpecificationRule("EntitlementFixingDate1Rule", "If Confirmation of Holding Required in MeetingNotification is set to Y, then Entitlement Fixing Date must be provided.", "the condition (Confirmation of Holding Required) is an element of the MeetingNotification, another message, and the text names no element of this type for it or for the Entitlement Fixing Date: not checkable on this message")]
 public partial class MeetingInstructionV11Validator : AbstractValidator<IMeetingInstructionV11>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -56,8 +56,9 @@ public partial class MeetingInstructionV11Validator : AbstractValidator<IMeeting
             }
         });
 
-        // EntitlementFixingDate1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the condition (Confirmation of Holding Required) is an element of the MeetingNotification, another message, and the text names no element of this type for it or for the Entitlement Fixing Date: not checkable on this message
+        // EntitlementFixingDate1Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the condition (Confirmation of Holding Required) is an element of the MeetingNotification, another message, and the text names no element of this type for it or for the Entitlement Fixing Date: not checkable on this message
         //   If Confirmation of Holding Required in MeetingNotification is set to Y, then Entitlement Fixing Date must be provided.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "EntitlementFixingDate1Rule", "MeetingInstructionV11", "If Confirmation of Holding Required in MeetingNotification is set to Y, then Entitlement Fixing Date must be provided."));
 
         AddHandWrittenRules();
     }

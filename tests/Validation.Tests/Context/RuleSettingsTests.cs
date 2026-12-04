@@ -33,6 +33,7 @@ public class RuleSettingsTests
         ["occurrence"] = typeof(OccurrenceRuleSettings),
         ["misplaced"] = typeof(MisplacedValueRuleSettings),
         ["supplementary"] = typeof(SupplementaryDataRuleSettings),
+        ["guideline"] = typeof(GuidelineRuleSettings),
         ["agreement"] = typeof(AgreementRuleSettings),
     };
 
@@ -40,7 +41,7 @@ public class RuleSettingsTests
     public void EveryRuleThatHasSomethingToControl_HasAMemberNamedAsTheRule_OfTheTypeThatRuleReads()
     {
         var catalog = Catalog();
-        Assert.InRange(catalog.Count, 30, 80);   // the rules with a setting, not all the rules of the specification
+        Assert.InRange(catalog.Count, 100, 400);   // the rules with a setting (those with something to control, and those given to the caller), not all the rules of the specification
         foreach (var (name, kind) in catalog)
         {
             var member = typeof(IsoValidationContext).GetProperty(name);
@@ -53,7 +54,7 @@ public class RuleSettingsTests
     public void EveryMember_IsARuleThatAValidatorChecks_UnderThatName()
     {
         var codes = ValidatorFiles()
-            .SelectMany(f => Regex.Matches(File.ReadAllText(f), "ctx\\.Report\\(\"(\\w+)\"|WithErrorCode\\(\"(\\w+)\"\\)").Select(m => m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value))
+            .SelectMany(f => Regex.Matches(File.ReadAllText(f), "ctx\\.(?:Report|Judge|Guide)\\((?:x, )?\"(\\w+)\"|WithErrorCode\\(\"(\\w+)\"\\)").Select(m => m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value))
             .ToHashSet();
 
         Assert.Empty(Catalog().Keys.Where(name => !codes.Contains(name)));

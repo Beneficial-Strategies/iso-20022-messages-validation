@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of characteristics shared by all individual transactions included in the message.
 /// </remarks>
+[DelegatedSpecificationRule("GroupCancellationAndNumberOfTransactionsGuideline", "If GroupCancellation is true, then NumberOfTransactions equals the number of transactions in the original message.", "a guideline of the specification: advice, not a condition", true)]
 public partial class GroupHeader7Validator : AbstractValidator<IGroupHeader7>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -27,8 +28,9 @@ public partial class GroupHeader7Validator : AbstractValidator<IGroupHeader7>
         RuleFor(x => x.InstructingAgent).SetValidator(branchAndFinancialInstitutionIdentification3Validator!);
         RuleFor(x => x.InstructedAgent).SetValidator(branchAndFinancialInstitutionIdentification3Validator!);
 
-        // GroupCancellationAndNumberOfTransactionsGuideline: a guideline of the specification, not a rule to check:
+        // GroupCancellationAndNumberOfTransactionsGuideline: a guideline of the specification, delegated to the caller:
         //   If GroupCancellation is true, then NumberOfTransactions equals the number of transactions in the original message.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "GroupCancellationAndNumberOfTransactionsGuideline", "GroupHeader7", "If GroupCancellation is true, then NumberOfTransactions equals the number of transactions in the original message."));
 
         AddHandWrittenRules();
     }

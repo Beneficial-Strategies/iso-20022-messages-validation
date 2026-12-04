@@ -31,10 +31,16 @@ public interface ISeverityChangesRuleBehavior
 /// a rule reads is told by the interfaces its settings implement (<see cref="ISeverityChangesRuleBehavior"/> and the others below), not by the class: rules may share a record today and have
 /// records of their own tomorrow. A rule with nothing to control has no member.
 /// </summary>
-public record RuleSettings : ISeverityChangesRuleBehavior
+public record RuleSettings : ISeverityChangesRuleBehavior, IDelegatedRuleChangesRuleBehavior, IGuidelineChangesRuleBehavior
 {
     /// <inheritdoc/>
     public RuleSeverity Severity { get; init; } = RuleSeverity.Error;
+
+    /// <inheritdoc/>
+    public Func<DelegatedRuleCandidate, IEnumerable<string>> JudgeRule { get; init; } = static _ => Array.Empty<string>();
+
+    /// <inheritdoc/>
+    public Func<GuidelineCandidate, IEnumerable<GuidelineViolation>> CheckGuideline { get; init; } = static _ => Array.Empty<GuidelineViolation>();
 }
 
 /// <summary>
@@ -141,10 +147,36 @@ public interface ISupplementaryDataChangesRuleBehavior
 public record SupplementaryDataRuleSettings : RuleSettings, ISupplementaryDataChangesRuleBehavior
 {
     /// <inheritdoc/>
-    public Func<SupplementaryDataCandidate, IEnumerable<string>> CheckSupplementaryData { get; init; } = static _ => NoErrors();
+    public Func<SupplementaryDataCandidate, IEnumerable<string>> CheckSupplementaryData { get; init; } = static _ => Array.Empty<string>();
+}
 
-    private static IEnumerable<string> NoErrors()
-    {
-        yield break;
-    }
+/// <summary>
+/// Implemented by the settings of every rule (the base <see cref="RuleSettings"/>) so that any rule that the message cannot decide: it is vague, or subjective, or depends on what only the caller knows (a meaning, another message, an agreement, a role).
+/// The fallback for every such rule is the caller: it is given the object being examined and says what is wrong with it.
+/// </summary>
+public interface IDelegatedRuleChangesRuleBehavior
+{
+    /// <summary>
+    /// Judges the object a rule is about (<see cref="DelegatedRuleCandidate"/>: the rule and its text, the object being examined and the object that holds it) and returns the violations it finds, as the text of
+    /// each. Each text is a failure of the rule; an empty result is a pass. The default is an empty array, so that a rule of this kind fails only where the caller has a judgement to make (set it in the
+    /// updater of the message, <see cref="IsoValidationContext.UpdateContextForMessage"/>, or for every such rule with <see cref="IsoValidationContext.WithRuleJudgement"/>).
+    /// </summary>
+    Func<DelegatedRuleCandidate, IEnumerable<string>> JudgeRule { get; init; }
+}
+
+/// <summary>Implemented by the settings of a guideline of the specification (advice, not a condition): the caller says where the data departs from it.</summary>
+public interface IGuidelineChangesRuleBehavior
+{
+    /// <summary>
+    /// Examines the object a guideline is about (<see cref="GuidelineCandidate"/>) and returns the ways it departs from the guideline. Each is a failure of the rule, whose severity is the
+    /// setting of the rule (a warning by default: a message that departs from a guideline is not invalid). The default is an empty array.
+    /// </summary>
+    Func<GuidelineCandidate, IEnumerable<GuidelineViolation>> CheckGuideline { get; init; }
+}
+
+/// <summary>The settings of a guideline: a warning by default.</summary>
+public record GuidelineRuleSettings : RuleSettings, IGuidelineChangesRuleBehavior
+{
+    /// <summary>The default severity of a departure from a guideline is <see cref="RuleSeverity.Warning"/>.</summary>
+    public GuidelineRuleSettings() => Severity = RuleSeverity.Warning;
 }

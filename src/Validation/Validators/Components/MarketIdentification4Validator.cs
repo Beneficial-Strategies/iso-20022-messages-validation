@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Context, or geographic environment, in which trading parties may meet in order to negotiate and execute trades among themselves.
 /// </remarks>
-[UncheckedSpecificationRule("Coexistence35to30TextFieldRule", "During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.", "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)")]
-[UncheckedSpecificationRule("MarketTypeAndIdentificationRule", "If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.", "names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence")]
+[DelegatedSpecificationRule("Coexistence35to30TextFieldRule", "During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.", "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)")]
+[DelegatedSpecificationRule("MarketTypeAndIdentificationRule", "If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.", "names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence")]
 public partial class MarketIdentification4Validator : AbstractValidator<IMarketIdentification4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,11 +23,13 @@ public partial class MarketIdentification4Validator : AbstractValidator<IMarketI
         RuleFor(x => x.Type).NotNull().WithMessage("MarketIdentification4.Type is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(marketType3ChoiceValidator!);
 
-        // Coexistence35to30TextFieldRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+        // Coexistence35to30TextFieldRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "Coexistence35to30TextFieldRule", "MarketIdentification4", "During ISO 15022 – 20022 coexistence, MarketIdentification/Description must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’."));
 
-        // MarketTypeAndIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence
+        // MarketTypeAndIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: names Identification/MarketIdentificationCode, which is not an element of the type (the choice Identification has Description and MarketIdentifierCode), and asks that Identification/Description 'specify a system', which is meaning, not presence
         //   If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "MarketTypeAndIdentificationRule", "MarketIdentification4", "If Market Type is OverTheCounter (OTCO), then Identification/Description must specify a system. If Market Type is Exchange (EXCH), then Identification/MarketIdentificationCode must be present."));
 
         AddHandWrittenRules();
     }

@@ -14,6 +14,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// To notify an update, the Amendment building block must be filled in. Any building block that is modified must be included in the amendment message. The information previously notified and not repeated in the amendment message remains valid.
 /// To update the resolutions of the agenda, the complete list of resolutions must be repeated in the amendment message. The resolutions that are deleted should be assigned the status Withdrawn.
 /// </remarks>
+[DelegatedSpecificationRule("Resolution1Guideline", "When an agenda item needs to be linked to a resolution, it is recommended to have the resolution information following directly the agenda item information to which the resolution is linked as illustrated in the following example: Resolution/IssuerLabel = Agenda item 1 Description = <Item description.> ForInformationOnly = True Type =. Directly followed by Resolution/IssuerLabel = Resolution 1 Description = <Resolution description.> ForInformationOnly = False Type =. .", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("VoteInstructionType1Guideline", "If all of the vote instructions types are to be the same for all resolutions, it is recommended to use only the element Vote/Vote InstructionType. If the vote instruction types are not going to be the same for each resolution, then, it is recommended to use only the element Resolution/VoteInstructionType in each occurrence of Resolution.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("EntitlementDate1Guideline", "If both EntitlementSpecification/EntitlementFixingDate and Security/Position/HoldingBalance/Date are present, it is recommended that both date values be identical.", "a guideline of the specification: advice, not a condition", true)]
 public partial class MeetingNotificationV03Validator : AbstractValidator<IMeetingNotificationV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -59,14 +62,17 @@ public partial class MeetingNotificationV03Validator : AbstractValidator<IMeetin
         RuleFor(x => x.EntitlementSpecification).SetValidator(entitlementAssessment2Validator!);
         RuleFor(x => x.PowerOfAttorneyRequirements).SetValidator(powerOfAttorneyRequirements2Validator!);
 
-        // Resolution1Guideline: a guideline of the specification, not a rule to check:
+        // Resolution1Guideline: a guideline of the specification, delegated to the caller:
         //   When an agenda item needs to be linked to a resolution, it is recommended to have the resolution information following directly the agenda item information to which the resolution is linked as illustrated in the following example: Resolution/IssuerLabel = Agenda item 1 Description = <Item description.> ForInformationOnly = True Type =. Directly followed by Resolution/IssuerLabel = Resolution 1 Description = <Resolution description.> ForInformationOnly = False Type =. .
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "Resolution1Guideline", "MeetingNotificationV03", "When an agenda item needs to be linked to a resolution, it is recommended to have the resolution information following directly the agenda item information to which the resolution is linked as illustrated in the following example: Resolution/IssuerLabel = Agenda item 1 Description = <Item description.> ForInformationOnly = True Type =. Directly followed by Resolution/IssuerLabel = Resolution 1 Description = <Resolution description.> ForInformationOnly = False Type =. ."));
 
-        // VoteInstructionType1Guideline: a guideline of the specification, not a rule to check:
+        // VoteInstructionType1Guideline: a guideline of the specification, delegated to the caller:
         //   If all of the vote instructions types are to be the same for all resolutions, it is recommended to use only the element Vote/Vote InstructionType. If the vote instruction types are not going to be the same for each resolution, then, it is recommended to use only the element Resolution/VoteInstructionType in each occurrence of Resolution.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "VoteInstructionType1Guideline", "MeetingNotificationV03", "If all of the vote instructions types are to be the same for all resolutions, it is recommended to use only the element Vote/Vote InstructionType. If the vote instruction types are not going to be the same for each resolution, then, it is recommended to use only the element Resolution/VoteInstructionType in each occurrence of Resolution."));
 
-        // EntitlementDate1Guideline: a guideline of the specification, not a rule to check:
+        // EntitlementDate1Guideline: a guideline of the specification, delegated to the caller:
         //   If both EntitlementSpecification/EntitlementFixingDate and Security/Position/HoldingBalance/Date are present, it is recommended that both date values be identical.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "EntitlementDate1Guideline", "MeetingNotificationV03", "If both EntitlementSpecification/EntitlementFixingDate and Security/Position/HoldingBalance/Date are present, it is recommended that both date values be identical."));
 
         AddHandWrittenRules();
     }

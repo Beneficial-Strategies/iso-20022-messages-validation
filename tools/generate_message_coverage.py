@@ -113,7 +113,8 @@ EXAMPLES = ["caam.001.001.05"]   # messages whose every check is written out (do
 
 
 def rules_page(identifier, name, rows):
-    enforced = [r for r in rows if r[1] != "gap"]
+    enforced = [r for r in rows if r[1] not in ("gap", "delegated")]
+    delegated = [r for r in rows if r[1] == "delegated"]
     gaps = [r for r in rows if r[1] == "gap"]
     lines = [f"# {identifier}: {name}", "",
              f"Everything enforced on an instance of this message, by its validator or by the types of what it holds: **{len(enforced):,} checks**, one row for each, with the path from the message.",
@@ -123,6 +124,9 @@ def rules_page(identifier, name, rows):
     if gaps:
         lines += ["", f"## Not enforced: {len(gaps):,}", "", "Rules of the specification that cannot be checked on the message, each with its reason in [KnownRuleChallenges](../../KnownRuleChallenges.md).", "", "| Path | Rule |", "|---|---|"]
         lines += [f"| {message_rules.stacked(path)} | {message_rules.prose(text)} |" for path, _, text in gaps]
+    if delegated:
+        lines += ["", f"## Delegated to the caller: {len(delegated):,}", "", "Rules and guidelines of the specification that the message cannot decide. Each is given to a delegate of the validation context, which returns what is wrong with the data; with none supplied, nothing is reported. See [KnownRuleChallenges](../../KnownRuleChallenges.md).", "", "| Path | Rule |", "|---|---|"]
+        lines += [f"| {message_rules.stacked(path)} | {message_rules.prose(text)} |" for path, _, text in delegated]
     lines += ["", "[Coverage of the area](../" + identifier.split(".")[0] + ".md)", ""]
     return "\n".join(lines)
 
@@ -143,7 +147,7 @@ def main():
         if interface not in model.types:
             continue
         found = message_rules.message_rows(model, interface)
-        rows[area].append(dict(id=identifier, name=display, checks=sum(1 for r in found if r[1] != "gap"), rules=sum(1 for r in found if r[1] == "rule"), gaps=sum(1 for r in found if r[1] == "gap")))
+        rows[area].append(dict(id=identifier, name=display, checks=sum(1 for r in found if r[1] not in ("gap", "delegated")), rules=sum(1 for r in found if r[1] == "rule"), gaps=sum(1 for r in found if r[1] == "gap"), delegated=sum(1 for r in found if r[1] == "delegated")))
         if identifier in EXAMPLES:
             files[os.path.join(ROOT, "docs", "coverage", "rules", identifier + ".md")] = rules_page(identifier, display, found)
     if not rows:
@@ -159,14 +163,14 @@ def main():
         lines = [f"# {area}" + (f": {title}" if title else ""), "",
                  f"{len(r):,} messages, every one with a validator. *Checks* are everything enforced on an instance of the message, by its validator or by the types of what it holds, down through every component",
                  "and choice beneath it (a choice counts every variant, a collection one item): mandatory members, multiplicities, lengths, formats, code sets, the choice of a variant, and the rules of the specification.",
-                 "*Of them rules* are the rules of the specification among the checks. *Not enforced* are the rules of the specification that cannot be checked on the message, each with its reason in",
+                 "*Of them rules* are the rules of the specification among the checks. *Delegated to the caller* are the rules and guidelines that the message cannot decide: each is given to a delegate of the validation context, and nothing is reported until the caller supplies one. *Not enforced* are what is left that no check can express, each with its reason in",
                  "[KnownRuleChallenges](../KnownRuleChallenges.md). The newest version of each message is marked **latest**. `tools/message_rules.py <interface>` lists the checks of any message one by one;",
                  "a message with a link has them written out.", "",
-                 "| | Message | Name | Checks | Of them rules | Not enforced |", "|:-:|---|---|--:|--:|--:|"]
+                 "| | Message | Name | Checks | Of them rules | Delegated to the caller | Not enforced |", "|:-:|---|---|--:|--:|--:|--:|"]
         for x in r:
             tag = " **latest**" if latest[x["id"].rsplit(".", 1)[0]] == x["id"] else ""
             ident = f"[`{x['id']}`](rules/{x['id']}.md)" if x["id"] in EXAMPLES else f"`{x['id']}`"
-            lines.append(f"| {CHECK} | {ident}{tag} | {x['name']} | {x['checks']:,} | {x['rules']:,} | {x['gaps']:,} |")
+            lines.append(f"| {CHECK} | {ident}{tag} | {x['name']} | {x['checks']:,} | {x['rules']:,} | {x['delegated']:,} | {x['gaps']:,} |")
         lines += ["", "[All areas](../MessageCoverage.md)", ""]
         files[os.path.join(ROOT, "docs", "coverage", area + ".md")] = "\n".join(lines)
         m = len(r)

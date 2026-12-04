@@ -13,10 +13,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 [SpecificationRule("ConfirmationPartyType1Rule", "If ConfirmationIndicator is \"true', then ConfirmationPartyType must be \"CONF\".")]
 [SpecificationRule("ConfirmationPartyType2Rule", "If ConfirmationPartyType is \"CONF\", then one occurrence of AdditionalParty/Type/Code must be \"CONF\".")]
 [SpecificationRule("AdvisingPartyRule", "If IssuanceType is UndertakingViaAdvisingParty(ISAD) then AdvisingParty must be present.")]
-[UncheckedSpecificationRule("PlaceOfPresentation1Rule", "If PlaceOfPresentation is \"PRES\", then one occurrence of AdditionalParty/TypeCode must be \"PRES\".", "the text names PlaceOfPresentation and AdditionalParty/TypeCode, but this type has no PlaceOfPresentation (it has ConfirmationPartyType and PresentationDetails) and AdditionalParty has Type/Code: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[DelegatedSpecificationRule("PlaceOfPresentation1Rule", "If PlaceOfPresentation is \"PRES\", then one occurrence of AdditionalParty/TypeCode must be \"PRES\".", "the text names PlaceOfPresentation and AdditionalParty/TypeCode, but this type has no PlaceOfPresentation (it has ConfirmationPartyType and PresentationDetails) and AdditionalParty has Type/Code: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
 [SpecificationRule("Type1Rule", "Type must present if IssuanceType is ISSU, ISAD, ISCO.")]
 [SpecificationRule("MultipleDemandIndicatorRule", "If MultipleDemandIndicator is \"true\" or \"1\" (Yes), then PartialDemandIndicator cannot be \"false\" or \"0\" (No).")]
-[UncheckedSpecificationRule("PlaceOfIssue1Rule", "Place of Issue must be specified when the address is different from the address specified for the issuer.", "whether the place of issue differs from the address of the issuer needs a comparison of addresses, and the text does not say which issuer address or what makes two addresses different: no meaning is guessed")]
+[DelegatedSpecificationRule("PlaceOfIssue1Rule", "Place of Issue must be specified when the address is different from the address specified for the issuer.", "whether the place of issue differs from the address of the issuer needs a comparison of addresses, and the text does not say which issuer address or what makes two addresses different: no meaning is guessed")]
 public partial class Undertaking3Validator : AbstractValidator<IUndertaking3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -118,8 +118,9 @@ public partial class Undertaking3Validator : AbstractValidator<IUndertaking3>
             }
         });
 
-        // PlaceOfPresentation1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names PlaceOfPresentation and AdditionalParty/TypeCode, but this type has no PlaceOfPresentation (it has ConfirmationPartyType and PresentationDetails) and AdditionalParty has Type/Code: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+        // PlaceOfPresentation1Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names PlaceOfPresentation and AdditionalParty/TypeCode, but this type has no PlaceOfPresentation (it has ConfirmationPartyType and PresentationDetails) and AdditionalParty has Type/Code: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   If PlaceOfPresentation is "PRES", then one occurrence of AdditionalParty/TypeCode must be "PRES".
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PlaceOfPresentation1Rule", "Undertaking3", "If PlaceOfPresentation is \"PRES\", then one occurrence of AdditionalParty/TypeCode must be \"PRES\"."));
 
         // ── Type1Rule ── if IssuanceType is in ValidationRuleIssuanceType1Code: Type is present
         // Type must present if IssuanceType is ISSU, ISAD, ISCO.
@@ -147,8 +148,9 @@ public partial class Undertaking3Validator : AbstractValidator<IUndertaking3>
             }
         });
 
-        // PlaceOfIssue1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the place of issue differs from the address of the issuer needs a comparison of addresses, and the text does not say which issuer address or what makes two addresses different: no meaning is guessed
+        // PlaceOfIssue1Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether the place of issue differs from the address of the issuer needs a comparison of addresses, and the text does not say which issuer address or what makes two addresses different: no meaning is guessed
         //   Place of Issue must be specified when the address is different from the address specified for the issuer.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PlaceOfIssue1Rule", "Undertaking3", "Place of Issue must be specified when the address is different from the address specified for the issuer."));
 
         AddHandWrittenRules();
     }

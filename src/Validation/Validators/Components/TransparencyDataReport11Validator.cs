@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides for reporting qualitative details of equity instruments as part of Transparency calculations.
 /// </remarks>
-[UncheckedSpecificationRule("ValidISINRule", "ISIN code must pass checksum validation.", "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here")]
-[UncheckedSpecificationRule("ValidMICRule", "Where reported, Market Identification code must be an active market for that reporting period.", "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data")]
+[DelegatedSpecificationRule("ValidISINRule", "ISIN code must pass checksum validation.", "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here")]
+[DelegatedSpecificationRule("ValidMICRule", "Where reported, Market Identification code must be an active market for that reporting period.", "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data")]
 public partial class TransparencyDataReport11Validator : AbstractValidator<ITransparencyDataReport11>
 {
     /// <summary>Validates the type.</summary>
@@ -20,11 +20,13 @@ public partial class TransparencyDataReport11Validator : AbstractValidator<ITran
         When(x => x.IssuanceSize is not null, () => RuleFor(x => (string)x.IssuanceSize!.Currency).NotEmpty().WithMessage("TransparencyDataReport11.IssuanceSize.Currency is required.")); 
         When(x => x.InstrumentPrice is not null, () => RuleFor(x => (string)x.InstrumentPrice!.Currency).NotEmpty().WithMessage("TransparencyDataReport11.InstrumentPrice.Currency is required.")); 
 
-        // ValidISINRule: a known issue (docs/KnownRuleChallenges.md), not checked: the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here
+        // ValidISINRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here
         //   ISIN code must pass checksum validation.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValidISINRule", "TransparencyDataReport11", "ISIN code must pass checksum validation."));
 
-        // ValidMICRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
+        // ValidMICRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
         //   Where reported, Market Identification code must be an active market for that reporting period.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValidMICRule", "TransparencyDataReport11", "Where reported, Market Identification code must be an active market for that reporting period."));
 
         AddHandWrittenRules();
     }

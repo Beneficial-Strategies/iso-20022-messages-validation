@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Describes the amount, direction and parties involved in a payment obligation between two participants (and their netting group or trading party) of a netting service.
 /// </remarks>
-[UncheckedSpecificationRule("CounterpartySettlementInstructionRule", "The CounterpartySettlementInstructions must not be present when the obligation direction value is DBIT.", "the text names DBIT, which is not a value of ObligationDirection (PAYM, RECE, NONE): a mistake in the specification's text, and which value is meant (PAYM is the likely one) has to be ruled on")]
-[UncheckedSpecificationRule("CounterpartyIdentificationRule", "NetServiceCounterpartyIdentification must be present at this level in all obligations if one or more counterparties are involved in the calculation of the net report, i.e.NetServiceCounterpartyIdentification is not used in NetReport level.", "checkable, but the condition is on NetServiceCounterpartyIdentification of the NetReport, the parent of NetObligation4, which this type cannot see: the rule is of the message that contains it")]
+[DelegatedSpecificationRule("CounterpartySettlementInstructionRule", "The CounterpartySettlementInstructions must not be present when the obligation direction value is DBIT.", "the text names DBIT, which is not a value of ObligationDirection (PAYM, RECE, NONE): a mistake in the specification's text, and which value is meant (PAYM is the likely one) has to be ruled on")]
+[DelegatedSpecificationRule("CounterpartyIdentificationRule", "NetServiceCounterpartyIdentification must be present at this level in all obligations if one or more counterparties are involved in the calculation of the net report, i.e.NetServiceCounterpartyIdentification is not used in NetReport level.", "checkable, but the condition is on NetServiceCounterpartyIdentification of the NetReport, the parent of NetObligation4, which this type cannot see: the rule is of the message that contains it")]
 public partial class NetObligation2Validator : AbstractValidator<INetObligation2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -30,11 +30,13 @@ public partial class NetObligation2Validator : AbstractValidator<INetObligation2
         RuleFor(x => x.NetServiceCounterpartyIdentification).SetValidator(partyIdentification242ChoiceValidator!);
         RuleFor(x => x.CounterpartySettlementInstructions).SetValidator(settlementParties120Validator!);
 
-        // CounterpartySettlementInstructionRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names DBIT, which is not a value of ObligationDirection (PAYM, RECE, NONE): a mistake in the specification's text, and which value is meant (PAYM is the likely one) has to be ruled on
+        // CounterpartySettlementInstructionRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names DBIT, which is not a value of ObligationDirection (PAYM, RECE, NONE): a mistake in the specification's text, and which value is meant (PAYM is the likely one) has to be ruled on
         //   The CounterpartySettlementInstructions must not be present when the obligation direction value is DBIT.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CounterpartySettlementInstructionRule", "NetObligation2", "The CounterpartySettlementInstructions must not be present when the obligation direction value is DBIT."));
 
-        // CounterpartyIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: checkable, but the condition is on NetServiceCounterpartyIdentification of the NetReport, the parent of NetObligation4, which this type cannot see: the rule is of the message that contains it
+        // CounterpartyIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: checkable, but the condition is on NetServiceCounterpartyIdentification of the NetReport, the parent of NetObligation4, which this type cannot see: the rule is of the message that contains it
         //   NetServiceCounterpartyIdentification must be present at this level in all obligations if one or more counterparties are involved in the calculation of the net report, i.e.NetServiceCounterpartyIdentification is not used in NetReport level.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CounterpartyIdentificationRule", "NetObligation2", "NetServiceCounterpartyIdentification must be present at this level in all obligations if one or more counterparties are involved in the calculation of the net report, i.e.NetServiceCounterpartyIdentification is not used in NetReport level."));
 
         AddHandWrittenRules();
     }

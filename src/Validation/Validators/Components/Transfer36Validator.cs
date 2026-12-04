@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Parameters applied to the settlement of a security transfer.
 /// </remarks>
-[UncheckedSpecificationRule("TotalUnitsNumberRule", "Quantity/TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber when UnitsDetails is present.", "Checkable (Quantity/TotalUnitsNumber equals the sum of UnitsDetails/Units/UnitsNumber), but the reading vocabulary has a sum only over the occurrences of one collection and one element, not through the choice Units: a follow-up of the area work.")]
+[DelegatedSpecificationRule("TotalUnitsNumberRule", "Quantity/TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber when UnitsDetails is present.", "Checkable (Quantity/TotalUnitsNumber equals the sum of UnitsDetails/Units/UnitsNumber), but the reading vocabulary has a sum only over the occurrences of one collection and one element, not through the choice Units: a follow-up of the area work.")]
 public partial class Transfer36Validator : AbstractValidator<ITransfer36>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -40,8 +40,9 @@ public partial class Transfer36Validator : AbstractValidator<ITransfer36>
         When(x => x.TransferCurrency is not null, () => RuleFor(x => x.TransferCurrency!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
         RuleFor(x => x.TransferExpensesPaymentType).SetValidator(chargePaymentMethod1ChoiceValidator!);
 
-        // TotalUnitsNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (Quantity/TotalUnitsNumber equals the sum of UnitsDetails/Units/UnitsNumber), but the reading vocabulary has a sum only over the occurrences of one collection and one element, not through the choice Units: a follow-up of the area work.
+        // TotalUnitsNumberRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (Quantity/TotalUnitsNumber equals the sum of UnitsDetails/Units/UnitsNumber), but the reading vocabulary has a sum only over the occurrences of one collection and one element, not through the choice Units: a follow-up of the area work.
         //   Quantity/TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber when UnitsDetails is present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TotalUnitsNumberRule", "Transfer36", "Quantity/TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber when UnitsDetails is present."));
 
         AddHandWrittenRules();
     }

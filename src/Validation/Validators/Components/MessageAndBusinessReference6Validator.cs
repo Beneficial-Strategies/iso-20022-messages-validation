@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about the message reference of the message for which the status is requested and the business reference of the transfer instruction.
 /// </remarks>
-[UncheckedSpecificationRule("OtherReferenceRule", "OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "Usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', etc.) of the contents of MessageName: not checkable.")]
-[UncheckedSpecificationRule("PreviousReferenceRule", "If PreviousReference/MessageName is present, it must contain 540 or 542 or must start with sese.001, sese.002, sese.005 or sese.006 and and PreviousReference/Reference must contain the reference of a message in this list.", "Says that Reference must contain the reference of a message of a list of other messages (540, 542, sese.001...): a rule about other messages, not checkable on one message.")]
+[DelegatedSpecificationRule("OtherReferenceRule", "OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "Usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', etc.) of the contents of MessageName: not checkable.")]
+[DelegatedSpecificationRule("PreviousReferenceRule", "If PreviousReference/MessageName is present, it must contain 540 or 542 or must start with sese.001, sese.002, sese.005 or sese.006 and and PreviousReference/Reference must contain the reference of a message in this list.", "Says that Reference must contain the reference of a message of a list of other messages (540, 542, sese.001...): a rule about other messages, not checkable on one message.")]
 public partial class MessageAndBusinessReference6Validator : AbstractValidator<IMessageAndBusinessReference6>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -24,11 +24,13 @@ public partial class MessageAndBusinessReference6Validator : AbstractValidator<I
         RuleFor(x => x.TransferReference).NotDefaultValue().WithMessage("MessageAndBusinessReference6.TransferReference is required (1..1)."); 
         RuleFor(x => x.InvestmentAccountDetails).SetValidator(investmentAccount22Validator!);
 
-        // OtherReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: Usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', etc.) of the contents of MessageName: not checkable.
+        // OtherReferenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Usage guidance (what OtherReference should reference) and an open list ('fax' or 'phone' or 'email', etc.) of the contents of MessageName: not checkable.
         //   OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OtherReferenceRule", "MessageAndBusinessReference6", "OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."));
 
-        // PreviousReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: Says that Reference must contain the reference of a message of a list of other messages (540, 542, sese.001...): a rule about other messages, not checkable on one message.
+        // PreviousReferenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Says that Reference must contain the reference of a message of a list of other messages (540, 542, sese.001...): a rule about other messages, not checkable on one message.
         //   If PreviousReference/MessageName is present, it must contain 540 or 542 or must start with sese.001, sese.002, sese.005 or sese.006 and and PreviousReference/Reference must contain the reference of a message in this list.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PreviousReferenceRule", "MessageAndBusinessReference6", "If PreviousReference/MessageName is present, it must contain 540 or 542 or must start with sese.001, sese.002, sese.005 or sese.006 and and PreviousReference/Reference must contain the reference of a message in this list."));
 
         AddHandWrittenRules();
     }
