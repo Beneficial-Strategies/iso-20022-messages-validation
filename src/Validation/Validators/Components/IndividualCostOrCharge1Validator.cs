@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Individual cost or charge associated with the distribution or selling of a financial instrument. It may be one-off or recurring charge. It may be intended (ex ante) or actual (ex post).
 /// </remarks>
+[DelegatedSpecificationRule("ExAnteOrExPost2Guideline", "If ExAnteOrExPost contains POST then CostType must be an ex post cost or charge.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("ExAnteOrExPost1Guideline", "If ExAnteOrExPost contains ANTE then CostType must be an ex ante cost or charge.", "a guideline of the specification: advice, not a condition", true)]
 public partial class IndividualCostOrCharge1Validator : AbstractValidator<IIndividualCostOrCharge1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -24,11 +26,13 @@ public partial class IndividualCostOrCharge1Validator : AbstractValidator<IIndiv
         RuleFor(x => x.CalculationPeriod).SetValidator(period15Validator!);
         RuleFor(x => x.AdditionalInformation).SetValidator(additionalInformation15Validator!);
 
-        // ExAnteOrExPost2Guideline: a guideline of the specification, not a rule to check:
+        // ExAnteOrExPost2Guideline: a guideline of the specification, delegated to the caller:
         //   If ExAnteOrExPost contains POST then CostType must be an ex post cost or charge.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ExAnteOrExPost2Guideline", "IndividualCostOrCharge1", "If ExAnteOrExPost contains POST then CostType must be an ex post cost or charge."));
 
-        // ExAnteOrExPost1Guideline: a guideline of the specification, not a rule to check:
+        // ExAnteOrExPost1Guideline: a guideline of the specification, delegated to the caller:
         //   If ExAnteOrExPost contains ANTE then CostType must be an ex ante cost or charge.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ExAnteOrExPost1Guideline", "IndividualCostOrCharge1", "If ExAnteOrExPost contains ANTE then CostType must be an ex ante cost or charge."));
 
         AddHandWrittenRules();
     }

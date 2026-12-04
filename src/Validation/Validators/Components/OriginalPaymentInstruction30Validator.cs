@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Provides the details on the reference and status of the original transactions, included in the original instruction, to which the cancellation request message applies.
 /// </remarks>
 [SpecificationRule("CancellationStatusReasonInformationRule", "If PaymentInformationCancellationStatus is present and is different from RJCR (RejectedCancellationRequest) or PNCR (PendingCancellationRequest), then CancellationStatusReasonInformation/AdditionalInformation is not allowed.")]
+[DelegatedSpecificationRule("NumberOfTransactionsPerCancellationStatusGuideline", "OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupCancellationStatus equals PACR (PartialCancellationRequest).", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("PaymentInformationOrTransactionResolvedCaseRule", "ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.")]
 public partial class OriginalPaymentInstruction30Validator : AbstractValidator<IOriginalPaymentInstruction30>
 {
@@ -42,8 +43,9 @@ public partial class OriginalPaymentInstruction30Validator : AbstractValidator<I
             }
         });
 
-        // NumberOfTransactionsPerCancellationStatusGuideline: a guideline of the specification, not a rule to check:
+        // NumberOfTransactionsPerCancellationStatusGuideline: a guideline of the specification, delegated to the caller:
         //   OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupCancellationStatus equals PACR (PartialCancellationRequest).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "NumberOfTransactionsPerCancellationStatusGuideline", "OriginalPaymentInstruction30", "OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupCancellationStatus equals PACR (PartialCancellationRequest)."));
 
         // ── PaymentInformationOrTransactionResolvedCaseRule ── if ResolvedCase is present and TransactionInformationAndStatus[1] is present: TransactionInformationAndStatus[*].ResolvedCase is absent
         // ResolvedCase may be present at either ResolvedCase, OriginalGroupInformationAndStatus level, OriginalPaymentInformationAndStatus or TransactionInformationAndStatus level.

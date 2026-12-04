@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details of the trade transaction.
 /// </remarks>
-[UncheckedSpecificationRule("OneElementPresentRule", "At least one element must be present.", "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed")]
+[DelegatedSpecificationRule("OneElementPresentRule", "At least one element must be present.", "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed")]
 public partial class TradeTransaction50Validator : AbstractValidator<ITradeTransaction50>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -58,8 +58,9 @@ public partial class TradeTransaction50Validator : AbstractValidator<ITradeTrans
         RuleForEach(x => x.OtherPayment).SetValidator(otherPayment5Validator!);
         RuleFor(x => x.Package).SetValidator(package4Validator!);
 
-        // OneElementPresentRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed
+        // OneElementPresentRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed
         //   At least one element must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OneElementPresentRule", "TradeTransaction50", "At least one element must be present."));
 
         AddHandWrittenRules();
     }

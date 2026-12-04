@@ -31,7 +31,7 @@ foreach (var rule in rules)
 | `Kind` | `Required`, `ItemCount`, `Length`, `Format`, `CodeSet`, `Range`, `Choice` or `SpecificationRule` |
 | `RuleName`, `Description` | for a rule of the specification, its name and its text in the specification; for the others, the rule in words |
 | `AllowedValues` | the codes of a code set, as they are written in a message |
-| `Status`, `Reason` | `Enforced`, or `NotEnforced` with why: a rule of the specification that cannot be checked on the message (it depends on an agreement, on another message, on a meaning), or a required code that cannot tell *unset* from its first value |
+| `Status`, `Reason` | `Enforced`; `Delegated` (the rule is given to the caller: `JudgeRule` or `CheckGuideline`; it enforces nothing until the caller supplies one; the reason says why the message cannot decide it); or `NotEnforced` with why: a rule of the specification that never applies to the type, or a required code that cannot tell *unset* from its first value |
 | `Conditional` | the rule applies only when a condition of the validator is so |
 
 ## How it is found

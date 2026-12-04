@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Completion of a securities settlement instruction, wherein securities are delivered/debited from a securities account and received/credited to the designated securities account.
 /// </remarks>
-[UncheckedSpecificationRule("TotalUnitsNumberRule", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber.", "Checkable (the sum of UnitsDetails/UnitsNumber equals TotalUnitsNumber), but the reading vocabulary has no sum over members that are choices (TotalUnitsNumber and UnitsNumber are choices of quantity kinds on this type): a follow-up of the area work.")]
-[UncheckedSpecificationRule("SingleAndMultipleTransferConfirmationReferencesGuideline1", "TransferConfirmationReference may each be repeated across multiple instances of the TransferDetails component where the executing party allocates a common reference to several transfers that are being confirmed in the same message.", "a guideline that gives permission (a reference may be repeated across TransferDetails): it forbids nothing, so there is nothing to check")]
+[DelegatedSpecificationRule("TotalUnitsNumberRule", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber.", "Checkable (the sum of UnitsDetails/UnitsNumber equals TotalUnitsNumber), but the reading vocabulary has no sum over members that are choices (TotalUnitsNumber and UnitsNumber are choices of quantity kinds on this type): a follow-up of the area work.")]
+[DelegatedSpecificationRule("SingleAndMultipleTransferConfirmationReferencesGuideline1", "TransferConfirmationReference may each be repeated across multiple instances of the TransferDetails component where the executing party allocates a common reference to several transfers that are being confirmed in the same message.", "a guideline that gives permission (a reference may be repeated across TransferDetails): it forbids nothing, so there is nothing to check")]
 public partial class Transfer18Validator : AbstractValidator<ITransfer18>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -40,11 +40,13 @@ public partial class Transfer18Validator : AbstractValidator<ITransfer18>
         When(x => x.AveragePrice is not null, () => RuleFor(x => (string)x.AveragePrice!.Currency).NotEmpty().WithMessage("Transfer18.AveragePrice.Currency is required.")); 
         When(x => x.TransferCurrency is not null, () => RuleFor(x => x.TransferCurrency!.Value).SetValidator(currencyCodeValidator!));
 
-        // TotalUnitsNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the sum of UnitsDetails/UnitsNumber equals TotalUnitsNumber), but the reading vocabulary has no sum over members that are choices (TotalUnitsNumber and UnitsNumber are choices of quantity kinds on this type): a follow-up of the area work.
+        // TotalUnitsNumberRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (the sum of UnitsDetails/UnitsNumber equals TotalUnitsNumber), but the reading vocabulary has no sum over members that are choices (TotalUnitsNumber and UnitsNumber are choices of quantity kinds on this type): a follow-up of the area work.
         //   TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TotalUnitsNumberRule", "Transfer18", "TotalUnitsNumber must be the sum of all occurrences of UnitsDetails/UnitsNumber."));
 
-        // SingleAndMultipleTransferConfirmationReferencesGuideline1: a known issue (docs/KnownRuleChallenges.md), not checked: a guideline that gives permission (a reference may be repeated across TransferDetails): it forbids nothing, so there is nothing to check
+        // SingleAndMultipleTransferConfirmationReferencesGuideline1: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: a guideline that gives permission (a reference may be repeated across TransferDetails): it forbids nothing, so there is nothing to check
         //   TransferConfirmationReference may each be repeated across multiple instances of the TransferDetails component where the executing party allocates a common reference to several transfers that are being confirmed in the same message.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SingleAndMultipleTransferConfirmationReferencesGuideline1", "Transfer18", "TransferConfirmationReference may each be repeated across multiple instances of the TransferDetails component where the executing party allocates a common reference to several transfers that are being confirmed in the same message."));
 
         AddHandWrittenRules();
     }

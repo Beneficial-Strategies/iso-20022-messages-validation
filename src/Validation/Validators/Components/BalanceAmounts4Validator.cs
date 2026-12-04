@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Amounts linked to a securities balance, for example, holding value.
 /// </remarks>
-[UncheckedSpecificationRule("EligibleCollateralValueRule", "EligibleCollateralValue is only to be used in (I)CSD-participant communication or if bilaterally agreed between the sender and receiver.", "Guideline on who may use the element ((I)CSD-participant communication or bilaterally agreed): the kind of communication is not in the message data")]
+[DelegatedSpecificationRule("EligibleCollateralValueRule", "EligibleCollateralValue is only to be used in (I)CSD-participant communication or if bilaterally agreed between the sender and receiver.", "Guideline on who may use the element ((I)CSD-participant communication or bilaterally agreed): the kind of communication is not in the message data")]
 public partial class BalanceAmounts4Validator : AbstractValidator<IBalanceAmounts4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,8 +23,9 @@ public partial class BalanceAmounts4Validator : AbstractValidator<IBalanceAmount
         RuleFor(x => x.EligibleCollateralValue).SetValidator(amountAndDirection14Validator!);
         RuleFor(x => x.AccruedInterestAmount).SetValidator(amountAndDirection14Validator!);
 
-        // EligibleCollateralValueRule: a known issue (docs/KnownRuleChallenges.md), not checked: Guideline on who may use the element ((I)CSD-participant communication or bilaterally agreed): the kind of communication is not in the message data
+        // EligibleCollateralValueRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Guideline on who may use the element ((I)CSD-participant communication or bilaterally agreed): the kind of communication is not in the message data
         //   EligibleCollateralValue is only to be used in (I)CSD-participant communication or if bilaterally agreed between the sender and receiver.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "EligibleCollateralValueRule", "BalanceAmounts4", "EligibleCollateralValue is only to be used in (I)CSD-participant communication or if bilaterally agreed between the sender and receiver."));
 
         AddHandWrittenRules();
     }

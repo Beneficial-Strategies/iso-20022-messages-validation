@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines the criteria used to search for an account.
 /// </remarks>
+[DelegatedSpecificationRule("CashAccountIdentificationGuideline", "If the account identification identifies a group of accounts with different types or in different currencies, the currency and/or the account type can be used as additional search criteria.", "a guideline of the specification: advice, not a condition", true)]
 public partial class CashAccountSearchCriteria8Validator : AbstractValidator<ICashAccountSearchCriteria8>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -28,8 +29,9 @@ public partial class CashAccountSearchCriteria8Validator : AbstractValidator<ICa
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification272Validator!);
         RuleFor(x => x.AccountServicer).SetValidator(branchAndFinancialInstitutionIdentification8Validator!);
 
-        // CashAccountIdentificationGuideline: a guideline of the specification, not a rule to check:
+        // CashAccountIdentificationGuideline: a guideline of the specification, delegated to the caller:
         //   If the account identification identifies a group of accounts with different types or in different currencies, the currency and/or the account type can be used as additional search criteria.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "CashAccountIdentificationGuideline", "CashAccountSearchCriteria8", "If the account identification identifies a group of accounts with different types or in different currencies, the currency and/or the account type can be used as additional search criteria."));
 
         AddHandWrittenRules();
     }

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the voting entitlement for rights holders.
 /// </remarks>
+[DelegatedSpecificationRule("RightsHolderMultiplicity1Guideline", "It is recommended that RightsHolder is only present more than once if there is joint ownership.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("HoldingBalanceTypeRule", "In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible).")]
 public partial class EligiblePosition8Validator : AbstractValidator<IEligiblePosition8>
 {
@@ -26,8 +27,9 @@ public partial class EligiblePosition8Validator : AbstractValidator<IEligiblePos
         RuleFor(x => x.RightsHolder).MaximumItems(10).WithMessage("EligiblePosition8.RightsHolder may have at most 10 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification231Validator!);
 
-        // RightsHolderMultiplicity1Guideline: a guideline of the specification, not a rule to check:
+        // RightsHolderMultiplicity1Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that RightsHolder is only present more than once if there is joint ownership.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "RightsHolderMultiplicity1Guideline", "EligiblePosition8", "It is recommended that RightsHolder is only present more than once if there is joint ownership."));
 
         // ── HoldingBalanceTypeRule ── at most one of HoldingBalance[*].BalanceType=ELIG  is there
         // In all occurrences of HoldingBalance, one and only one BalanceType may be ELIG (Eligible).

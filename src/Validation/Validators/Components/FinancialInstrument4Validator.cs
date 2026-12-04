@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Security that is a securitised right for entitlement, eg, equity or bond or a sub-set of an investment fund.
 /// </remarks>
+[DelegatedSpecificationRule("FinancialInstrumentdentificationGuideline", "It is recommended that ISIN be used in Identification\\SecurityIdentification1Choice.", "a guideline of the specification: advice, not a condition", true)]
 public partial class FinancialInstrument4Validator : AbstractValidator<IFinancialInstrument4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -19,8 +20,9 @@ public partial class FinancialInstrument4Validator : AbstractValidator<IFinancia
         RuleFor(x => x.Identification).NotNull().WithMessage("FinancialInstrument4.Identification is required (1..1)."); 
         RuleFor(x => x.Identification).SetValidator(securityIdentification1ChoiceValidator!);
 
-        // FinancialInstrumentdentificationGuideline: a guideline of the specification, not a rule to check:
+        // FinancialInstrumentdentificationGuideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that ISIN be used in Identification\SecurityIdentification1Choice.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "FinancialInstrumentdentificationGuideline", "FinancialInstrument4", "It is recommended that ISIN be used in Identification\\SecurityIdentification1Choice."));
 
         AddHandWrittenRules();
     }

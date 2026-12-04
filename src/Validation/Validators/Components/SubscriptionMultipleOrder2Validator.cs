@@ -10,7 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Order to invest the investor's principal in an investment fund.
 /// </remarks>
 [SpecificationRule("BulkCashSettlementDetails1Rule", "Either IndividualOrderDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.")]
-[UncheckedSpecificationRule("SettlementCurrency5Rule", "If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same as IndividualOrderDetails/RequestedSettlementCurrency in all occurrences of IndividualOrderDetails.", "the text names IndividualOrderDetails/RequestedSettlementCurrency, which the items of SubscriptionMultipleOrder2 do not have: a defect of the specification's text, no meaning is guessed")]
+[DelegatedSpecificationRule("SettlementCurrency5Rule", "If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same as IndividualOrderDetails/RequestedSettlementCurrency in all occurrences of IndividualOrderDetails.", "the text names IndividualOrderDetails/RequestedSettlementCurrency, which the items of SubscriptionMultipleOrder2 do not have: a defect of the specification's text, no meaning is guessed")]
 public partial class SubscriptionMultipleOrder2Validator : AbstractValidator<ISubscriptionMultipleOrder2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -46,8 +46,9 @@ public partial class SubscriptionMultipleOrder2Validator : AbstractValidator<ISu
             }
         });
 
-        // SettlementCurrency5Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names IndividualOrderDetails/RequestedSettlementCurrency, which the items of SubscriptionMultipleOrder2 do not have: a defect of the specification's text, no meaning is guessed
+        // SettlementCurrency5Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names IndividualOrderDetails/RequestedSettlementCurrency, which the items of SubscriptionMultipleOrder2 do not have: a defect of the specification's text, no meaning is guessed
         //   If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same as IndividualOrderDetails/RequestedSettlementCurrency in all occurrences of IndividualOrderDetails.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SettlementCurrency5Rule", "SubscriptionMultipleOrder2", "If BulkCashSettlementDetails is present, then Currency in IndividualOrderDetails/NetAmount and GrossAmount must be the same as IndividualOrderDetails/RequestedSettlementCurrency in all occurrences of IndividualOrderDetails."));
 
         AddHandWrittenRules();
     }

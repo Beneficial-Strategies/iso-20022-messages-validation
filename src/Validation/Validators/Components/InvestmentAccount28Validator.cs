@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Account between an investor(s) and a fund manager or a fund. The account can contain holdings in any investment fund or investment fund class managed (or distributed) by the fund manager, within the same fund family.
 /// </remarks>
+[DelegatedSpecificationRule("FundDetailsGuideline", "FundDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified.", "a guideline of the specification: advice, not a condition", true)]
 public partial class InvestmentAccount28Validator : AbstractValidator<IInvestmentAccount28>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -26,8 +27,9 @@ public partial class InvestmentAccount28Validator : AbstractValidator<IInvestmen
         RuleFor(x => x.RoundingDetails).SetValidator(roundingParameters1Validator!);
         RuleFor(x => x.AccountServicer).SetValidator(partyIdentification2ChoiceValidator!);
 
-        // FundDetailsGuideline: a guideline of the specification, not a rule to check:
+        // FundDetailsGuideline: a guideline of the specification, delegated to the caller:
         //   FundDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "FundDetailsGuideline", "InvestmentAccount28", "FundDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified."));
 
         AddHandWrittenRules();
     }

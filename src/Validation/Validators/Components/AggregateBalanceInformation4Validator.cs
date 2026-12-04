@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Net position of a segregated holding, in a single security, within the overall position held in a securities account. A securities balance is calculated from the sum of securities' receipts minus the sum of securities' deliveries.
 /// </remarks>
 [SpecificationRule("BalanceAtSafekeepingPlaceRule", "If SafekeepingPlace is present, then BalanceAtSafekeepingPlace is not allowed.")]
+[DelegatedSpecificationRule("AggregateQuantityGuideline", "The AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity if AvailableQuantity and NotAvailableQuantity are both present.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("AccruedInterestAmountSignRule", "if AccruedInterestAmount is present, then AccruedInterestAmountSign must be present. If AccruedInterestAmount is not present, then AccruedInterestAmountSign may not be present.")]
 public partial class AggregateBalanceInformation4Validator : AbstractValidator<IAggregateBalanceInformation4>
 {
@@ -55,8 +56,9 @@ public partial class AggregateBalanceInformation4Validator : AbstractValidator<I
             }
         });
 
-        // AggregateQuantityGuideline: a guideline of the specification, not a rule to check:
+        // AggregateQuantityGuideline: a guideline of the specification, delegated to the caller:
         //   The AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity if AvailableQuantity and NotAvailableQuantity are both present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AggregateQuantityGuideline", "AggregateBalanceInformation4", "The AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity if AvailableQuantity and NotAvailableQuantity are both present."));
 
         // ── AccruedInterestAmountSignRule ── if AccruedInterestAmount is present: AccruedInterestAmountSign is present; and if AccruedInterestAmount is absent: AccruedInterestAmountSign is absent
         // if AccruedInterestAmount is present, then AccruedInterestAmountSign must be present. If AccruedInterestAmount is not present, then AccruedInterestAmountSign may not be present.

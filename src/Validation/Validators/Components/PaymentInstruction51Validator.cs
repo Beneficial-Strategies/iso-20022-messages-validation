@@ -13,6 +13,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 [SpecificationRule("ChequeInstructionRule", "If PaymentMethod is different from CHK (Cheque), then CreditTransferTransactionInformation/ChequeInstruction is not allowed.")]
 [SpecificationRule("ChargesAccountRule", "If ChargesAccountAgent is present, then ChargesAccount must be present.")]
 [SpecificationRule("ChargesAccountAgentRule", "If ChargesAccountAgent is present, then it must contain a branch of the DebtorAgent. It must not contain a completely different agent.")]
+[DelegatedSpecificationRule("UltimateDebtorGuideline", "UltimateDebtor may only be present if different from Debtor.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("ChequeInstructionDeliverToDebtorGuideline", "If CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod is present and if CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod/Code is CRDB (CourierToDebtor), MLDB (MailToDebtor), PUDB (PickUpByDebtor) or RGDB (RegisteredMailToDebtor), then CreditTransferTransactionInformation/ChequeInstruction/DeliverTo may only be present if different from Debtor.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("ChequeInstructionDeliverToCreditorGuideline", "If PaymentInformation/CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod is present and is CRCD (CourierToCreditor), MLCD (MailToCreditor), PUCD (PickUpByCreditor) or RGCD (RegisteredMailToCreditor), then CreditTransferTransactionInformation/ChequeInstruction/DeliverTo may only be present if different from CreditTransferTransactionInformation/Creditor.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("ChequeInstructionDeliverToCreditorAgentGuideline", "If CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod is present and is CRFA (CourierToFinalAgent), MLFA (MailToFinalAgent), PUFA (PickUpByFinalAgent) or RGFA (RegisteredMailToFinalAgent), then CreditTransferTransactionInformation/ChequeInstruction/DeliverTo may only be present if different from CreditTransferTransactionInformation/Creditor.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("ChequeFromGuideline", "CreditTransferTransactionInformation/ChequeInstruction/ChequeFrom may only be present if different from CreditTransferTransactionInformation/UltimateDebtor or Debtor.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("ChargeBearerRule", "If ChargeBearer is present, then CreditTransferTransactionInformation/ChargeBearer is not allowed. If CreditTransferTransactionInformation/ChargeBearer is present, then ChargeBearer is not allowed. CreditTransferTransactionInformation/ChargeBearer and ChargeBearer may both be absent.")]
 [SpecificationRule("UltimateDebtorRule", "If UltimateDebtor is present, then CreditTransferTransactionInformation/UltimateDebtor is not allowed. If CreditTransferTransactionInformation/UltimateDebtor is present, then UltimateDebtor is not allowed. CreditTransferTransactionInformation/UltimateDebtor and UltimateDebtor may both be absent.")]
 [SpecificationRule("ChequeAndCreditorAccountRule", "If PaymentMethod is CHK (Cheque), then CreditTransferTransactionInformation/CreditorAccount is not allowed.")]
@@ -115,20 +120,25 @@ public partial class PaymentInstruction51Validator : AbstractValidator<IPaymentI
             }
         });
 
-        // UltimateDebtorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateDebtorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateDebtor may only be present if different from Debtor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateDebtorGuideline", "PaymentInstruction51", "UltimateDebtor may only be present if different from Debtor."));
 
-        // ChequeInstructionDeliverToDebtorGuideline: a guideline of the specification, not a rule to check:
+        // ChequeInstructionDeliverToDebtorGuideline: a guideline of the specification, delegated to the caller:
         //   If CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod is present and if CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod/Code is CRDB (CourierToDebtor), MLDB (MailToDebtor), PUDB (PickUpByDebtor) or RGDB (RegisteredMailToDebtor), then CreditTransferTransactionInformation/ChequeInstruction/DeliverTo may only be present if different from Debtor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ChequeInstructionDeliverToDebtorGuideline", "PaymentInstruction51", "If CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod is present and if CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod/Code is CRDB (CourierToDebtor), MLDB (MailToDebtor), PUDB (PickUpByDebtor) or RGDB (RegisteredMailToDebtor), then CreditTransferTransactionInformation/ChequeInstruction/DeliverTo may only be present if different from Debtor."));
 
-        // ChequeInstructionDeliverToCreditorGuideline: a guideline of the specification, not a rule to check:
+        // ChequeInstructionDeliverToCreditorGuideline: a guideline of the specification, delegated to the caller:
         //   If PaymentInformation/CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod is present and is CRCD (CourierToCreditor), MLCD (MailToCreditor), PUCD (PickUpByCreditor) or RGCD (RegisteredMailToCreditor), then CreditTransferTransactionInformation/ChequeInstruction/DeliverTo may only be present if different from CreditTransferTransactionInformation/Creditor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ChequeInstructionDeliverToCreditorGuideline", "PaymentInstruction51", "If PaymentInformation/CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod is present and is CRCD (CourierToCreditor), MLCD (MailToCreditor), PUCD (PickUpByCreditor) or RGCD (RegisteredMailToCreditor), then CreditTransferTransactionInformation/ChequeInstruction/DeliverTo may only be present if different from CreditTransferTransactionInformation/Creditor."));
 
-        // ChequeInstructionDeliverToCreditorAgentGuideline: a guideline of the specification, not a rule to check:
+        // ChequeInstructionDeliverToCreditorAgentGuideline: a guideline of the specification, delegated to the caller:
         //   If CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod is present and is CRFA (CourierToFinalAgent), MLFA (MailToFinalAgent), PUFA (PickUpByFinalAgent) or RGFA (RegisteredMailToFinalAgent), then CreditTransferTransactionInformation/ChequeInstruction/DeliverTo may only be present if different from CreditTransferTransactionInformation/Creditor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ChequeInstructionDeliverToCreditorAgentGuideline", "PaymentInstruction51", "If CreditTransferTransactionInformation/ChequeInstruction/DeliveryMethod is present and is CRFA (CourierToFinalAgent), MLFA (MailToFinalAgent), PUFA (PickUpByFinalAgent) or RGFA (RegisteredMailToFinalAgent), then CreditTransferTransactionInformation/ChequeInstruction/DeliverTo may only be present if different from CreditTransferTransactionInformation/Creditor."));
 
-        // ChequeFromGuideline: a guideline of the specification, not a rule to check:
+        // ChequeFromGuideline: a guideline of the specification, delegated to the caller:
         //   CreditTransferTransactionInformation/ChequeInstruction/ChequeFrom may only be present if different from CreditTransferTransactionInformation/UltimateDebtor or Debtor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ChequeFromGuideline", "PaymentInstruction51", "CreditTransferTransactionInformation/ChequeInstruction/ChequeFrom may only be present if different from CreditTransferTransactionInformation/UltimateDebtor or Debtor."));
 
         // ── ChargeBearerRule ── ChargeBearer is absent or CreditTransferTransactionInformation[*].ChargeBearer is absent
         // If ChargeBearer is present, then CreditTransferTransactionInformation/ChargeBearer is not allowed. If CreditTransferTransactionInformation/ChargeBearer is present, then ChargeBearer is not allowed. CreditTransferTransactionInformation/ChargeBearer and ChargeBearer may both be absent.

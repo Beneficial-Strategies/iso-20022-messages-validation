@@ -13,7 +13,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// The SubscriptionBulkOrder message is used to bulk several individual orders into one bulk order. The individual orders come from different instructing parties, that is, account owners, but are for the same financial instrument. This message will typically be used by a party collecting orders and bulking these individual orders into one bulk order before sending it to another party.
 /// For a single subscription order, the SubscriptionOrder message, not the SubscriptionBulkOrder message, must be used.
 /// </remarks>
-[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
+[DelegatedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
 public partial class SubscriptionBulkOrderV04Validator : AbstractValidator<ISubscriptionBulkOrderV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -35,8 +35,9 @@ public partial class SubscriptionBulkOrderV04Validator : AbstractValidator<ISubs
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation4Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 
-        // AccountIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+        // AccountIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
         //   If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AccountIdentificationRule", "SubscriptionBulkOrderV04", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."));
 
         AddHandWrittenRules();
     }

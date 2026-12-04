@@ -9,7 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Settlement transaction numbering information.
 /// </remarks>
-[UncheckedSpecificationRule("CurrentInstructionNumberRule", "If the Sender wants to indicate that this instruction is linked to one or more settlement instruction, then the CurrentInstructionNumber must be specified.", "whether the sender wants to indicate a link is not in the message data (and on the choice NumberCount1Choice the chosen variant is that indication)")]
+[DelegatedSpecificationRule("CurrentInstructionNumberRule", "If the Sender wants to indicate that this instruction is linked to one or more settlement instruction, then the CurrentInstructionNumber must be specified.", "whether the sender wants to indicate a link is not in the message data (and on the choice NumberCount1Choice the chosen variant is that indication)")]
+[DelegatedSpecificationRule("BlockTradeGuideline", "In a block trade instruction, the total number of children must be provided using TotalOfLinkedInstructions. The CurrentInstructionNumber of the parent must be 000. The children must have an incremental CurrentInstructionNumber from 001 to 999. For more details, see the relevant market practice document on www.smpg.info.", "a guideline of the specification: advice, not a condition", true)]
 public partial class TotalNumber1Validator : AbstractValidator<ITotalNumber1>
 {
     /// <summary>Validates the type.</summary>
@@ -18,11 +19,13 @@ public partial class TotalNumber1Validator : AbstractValidator<ITotalNumber1>
         RuleFor(x => x.CurrentInstructionNumber).NotDefaultValue().WithMessage("TotalNumber1.CurrentInstructionNumber is required (1..1)."); 
         RuleFor(x => x.TotalOfLinkedInstructions).NotDefaultValue().WithMessage("TotalNumber1.TotalOfLinkedInstructions is required (1..1)."); 
 
-        // CurrentInstructionNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the sender wants to indicate a link is not in the message data (and on the choice NumberCount1Choice the chosen variant is that indication)
+        // CurrentInstructionNumberRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether the sender wants to indicate a link is not in the message data (and on the choice NumberCount1Choice the chosen variant is that indication)
         //   If the Sender wants to indicate that this instruction is linked to one or more settlement instruction, then the CurrentInstructionNumber must be specified.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CurrentInstructionNumberRule", "TotalNumber1", "If the Sender wants to indicate that this instruction is linked to one or more settlement instruction, then the CurrentInstructionNumber must be specified."));
 
-        // BlockTradeGuideline: a guideline of the specification, not a rule to check:
+        // BlockTradeGuideline: a guideline of the specification, delegated to the caller:
         //   In a block trade instruction, the total number of children must be provided using TotalOfLinkedInstructions. The CurrentInstructionNumber of the parent must be 000. The children must have an incremental CurrentInstructionNumber from 001 to 999. For more details, see the relevant market practice document on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "BlockTradeGuideline", "TotalNumber1", "In a block trade instruction, the total number of children must be provided using TotalOfLinkedInstructions. The CurrentInstructionNumber of the parent must be 000. The children must have an incremental CurrentInstructionNumber from 001 to 999. For more details, see the relevant market practice document on www.smpg.info."));
 
         AddHandWrittenRules();
     }

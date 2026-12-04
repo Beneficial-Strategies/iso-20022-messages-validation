@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies prices related to a corporate action option.
 /// </remarks>
+[DelegatedSpecificationRule("GenericCashPricePerProductGuideline", "Generic Cash Price Received per Product (OFFR) and Generic Cash Price Paid per Product (PRPP) are prices received or paid in the course of an event. The specific meaning (redemption price, subscription price, reinvestment price, etc.) is derived from the event type.", "a guideline of the specification: advice, not a condition", true)]
 public partial class CorporateActionPrice77Validator : AbstractValidator<ICorporateActionPrice77>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,8 +24,9 @@ public partial class CorporateActionPrice77Validator : AbstractValidator<ICorpor
         RuleFor(x => x.GenericCashPriceReceivedPerProduct).SetValidator(priceFormat67ChoiceValidator!);
         RuleFor(x => x.GenericCashPricePaidPerProduct).SetValidator(priceFormat52ChoiceValidator!);
 
-        // GenericCashPricePerProductGuideline: a guideline of the specification, not a rule to check:
+        // GenericCashPricePerProductGuideline: a guideline of the specification, delegated to the caller:
         //   Generic Cash Price Received per Product (OFFR) and Generic Cash Price Paid per Product (PRPP) are prices received or paid in the course of an event. The specific meaning (redemption price, subscription price, reinvestment price, etc.) is derived from the event type.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "GenericCashPricePerProductGuideline", "CorporateActionPrice77", "Generic Cash Price Received per Product (OFFR) and Generic Cash Price Paid per Product (PRPP) are prices received or paid in the course of an event. The specific meaning (redemption price, subscription price, reinvestment price, etc.) is derived from the event type."));
 
         AddHandWrittenRules();
     }

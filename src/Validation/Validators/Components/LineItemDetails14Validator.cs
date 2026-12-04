@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Goods or services that are part of a commercial trade agreement.
 /// </remarks>
-[UncheckedSpecificationRule("ProductOriginBPORule", "ProductOrigin is mandatory if PaymentObligation (BPO) is used in this transaction.", "the text names PaymentObligation (BPO), which LineItemDetails does not have (it is of the message, 'in this transaction'): a defect of the specification's text for this type, no meaning is guessed")]
+[DelegatedSpecificationRule("ProductOriginBPORule", "ProductOrigin is mandatory if PaymentObligation (BPO) is used in this transaction.", "the text names PaymentObligation (BPO), which LineItemDetails does not have (it is of the message, 'in this transaction'): a defect of the specification's text for this type, no meaning is guessed")]
 public partial class LineItemDetails14Validator : AbstractValidator<ILineItemDetails14>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -39,8 +39,9 @@ public partial class LineItemDetails14Validator : AbstractValidator<ILineItemDet
         RuleFor(x => x.TotalAmount).NotNull().WithMessage("LineItemDetails14.TotalAmount is required (1..1)."); 
         When(x => x.TotalAmount is not null, () => RuleFor(x => (string)x.TotalAmount!.Currency).NotEmpty().WithMessage("LineItemDetails14.TotalAmount.Currency is required.")); 
 
-        // ProductOriginBPORule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names PaymentObligation (BPO), which LineItemDetails does not have (it is of the message, 'in this transaction'): a defect of the specification's text for this type, no meaning is guessed
+        // ProductOriginBPORule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names PaymentObligation (BPO), which LineItemDetails does not have (it is of the message, 'in this transaction'): a defect of the specification's text for this type, no meaning is guessed
         //   ProductOrigin is mandatory if PaymentObligation (BPO) is used in this transaction.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ProductOriginBPORule", "LineItemDetails14", "ProductOrigin is mandatory if PaymentObligation (BPO) is used in this transaction."));
 
         AddHandWrittenRules();
     }

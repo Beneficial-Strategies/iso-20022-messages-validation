@@ -9,8 +9,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification of a security or other asset.
 /// </remarks>
+[DelegatedSpecificationRule("AssetQuantity1Guideline", "If Instrument/Security is present and Quantity is present, then Quantity/Unit or Quantity/PercentageRate or Quantity/FaceAmount or Quantity/AmortisedValue must be present.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("AssetQuantity2Guideline", "If Instrument/CashAsset is present and Quantity is present, then Quantity/CashAmount or Quantity/Percentage must be present.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("Conversion1Rule", "If TransferType/Code/CONV (Conversion) is present, then Conversion must be present.")]
 [SpecificationRule("Conversion2Rule", "If TransferType/Code/CONV (Conversion) is not present, then Conversion is not allowed.")]
+[DelegatedSpecificationRule("AssetLiquidatedCurrencyGuideline", "When a security is to be liquidated and transferred as cash (TransferType is CASH), then the currency of the resulting cash is specified in TransferCurrency.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("PartialInstructedQuantityRule", "If the value of PartialInstructedQuantity is 'true' or '1' (Yes), then Quantity must be present. If the value of PartialInstructedQuantity is 'false' or '0'(No), then Quantity maybe present.")]
 public partial class FinancialInstrument86Validator : AbstractValidator<IFinancialInstrument86>
 {
@@ -54,11 +57,13 @@ public partial class FinancialInstrument86Validator : AbstractValidator<IFinanci
         RuleFor(x => x.SettlementPartiesDetails).SetValidator(fundSettlementParameters17Validator!);
         RuleForEach(x => x.AdditionalInformation).SetValidator(additionalInformation15Validator!);
 
-        // AssetQuantity1Guideline: a guideline of the specification, not a rule to check:
+        // AssetQuantity1Guideline: a guideline of the specification, delegated to the caller:
         //   If Instrument/Security is present and Quantity is present, then Quantity/Unit or Quantity/PercentageRate or Quantity/FaceAmount or Quantity/AmortisedValue must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AssetQuantity1Guideline", "FinancialInstrument86", "If Instrument/Security is present and Quantity is present, then Quantity/Unit or Quantity/PercentageRate or Quantity/FaceAmount or Quantity/AmortisedValue must be present."));
 
-        // AssetQuantity2Guideline: a guideline of the specification, not a rule to check:
+        // AssetQuantity2Guideline: a guideline of the specification, delegated to the caller:
         //   If Instrument/CashAsset is present and Quantity is present, then Quantity/CashAmount or Quantity/Percentage must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AssetQuantity2Guideline", "FinancialInstrument86", "If Instrument/CashAsset is present and Quantity is present, then Quantity/CashAmount or Quantity/Percentage must be present."));
 
         // ── Conversion1Rule ── if TransferType.Code equals Conversion: Conversion is present
         // If TransferType/Code/CONV (Conversion) is present, then Conversion must be present.
@@ -86,8 +91,9 @@ public partial class FinancialInstrument86Validator : AbstractValidator<IFinanci
             }
         });
 
-        // AssetLiquidatedCurrencyGuideline: a guideline of the specification, not a rule to check:
+        // AssetLiquidatedCurrencyGuideline: a guideline of the specification, delegated to the caller:
         //   When a security is to be liquidated and transferred as cash (TransferType is CASH), then the currency of the resulting cash is specified in TransferCurrency.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AssetLiquidatedCurrencyGuideline", "FinancialInstrument86", "When a security is to be liquidated and transferred as cash (TransferType is CASH), then the currency of the resulting cash is specified in TransferCurrency."));
 
         // ── PartialInstructedQuantityRule ── if PartialInstructedQuantity equals true or PartialInstructedQuantity equals 1: Quantity is present
         // If the value of PartialInstructedQuantity is 'true' or '1' (Yes), then Quantity must be present. If the value of PartialInstructedQuantity is 'false' or '0'(No), then Quantity maybe present.

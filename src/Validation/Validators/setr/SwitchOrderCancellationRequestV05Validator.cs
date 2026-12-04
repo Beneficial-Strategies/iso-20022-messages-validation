@@ -15,7 +15,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// The deadline and acceptance of a cancellation request is subject to a service level agreement (SLA). This cancellation message is a cancellation request. There is no automatic acceptance of the cancellation request.
 /// The rejection or acceptance of a SwitchOrderCancellationRequest is made using an OrderCancellationStatusReport message.
 /// </remarks>
-[UncheckedSpecificationRule("SwitchRule", "The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed, for example, the cancellation of a given leg.", "a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message")]
+[DelegatedSpecificationRule("SwitchRule", "The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed, for example, the cancellation of a given leg.", "a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message")]
 public partial class SwitchOrderCancellationRequestV05Validator : AbstractValidator<ISwitchOrderCancellationRequestV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -35,8 +35,9 @@ public partial class SwitchOrderCancellationRequestV05Validator : AbstractValida
         RuleForEach(x => x.OrderReferences).SetValidator(investmentFundOrder13Validator!);
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation5Validator!);
 
-        // SwitchRule: a known issue (docs/KnownRuleChallenges.md), not checked: a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message
+        // SwitchRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message
         //   The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed, for example, the cancellation of a given leg.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SwitchRule", "SwitchOrderCancellationRequestV05", "The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed, for example, the cancellation of a given leg."));
 
         AddHandWrittenRules();
     }

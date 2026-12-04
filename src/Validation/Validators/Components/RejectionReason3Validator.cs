@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Reason to reject the message.
 /// </remarks>
-[UncheckedSpecificationRule("LinkedMessageReferenceRule", "If Reason is InvalidOrUnrecognisedReference, then LinkedMessageReference is mandatory. If Reason is not InvalidOrUnrecognisedReference, then LinkedMessageReference is optional.", "The text names LinkedMessageReference, which the type does not have (it has LinkedMessagePreviousReference, LinkedMessageOtherReference and LinkedMessageRelatedReference): a specification defect, no reading is guessed")]
+[DelegatedSpecificationRule("LinkedMessageReferenceRule", "If Reason is InvalidOrUnrecognisedReference, then LinkedMessageReference is mandatory. If Reason is not InvalidOrUnrecognisedReference, then LinkedMessageReference is optional.", "The text names LinkedMessageReference, which the type does not have (it has LinkedMessagePreviousReference, LinkedMessageOtherReference and LinkedMessageRelatedReference): a specification defect, no reading is guessed")]
 public partial class RejectionReason3Validator : AbstractValidator<IRejectionReason3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,8 +21,9 @@ public partial class RejectionReason3Validator : AbstractValidator<IRejectionRea
         RuleFor(x => x.LinkedMessageOtherReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.LinkedMessageRelatedReference).SetValidator(additionalReference3Validator!);
 
-        // LinkedMessageReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: The text names LinkedMessageReference, which the type does not have (it has LinkedMessagePreviousReference, LinkedMessageOtherReference and LinkedMessageRelatedReference): a specification defect, no reading is guessed
+        // LinkedMessageReferenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: The text names LinkedMessageReference, which the type does not have (it has LinkedMessagePreviousReference, LinkedMessageOtherReference and LinkedMessageRelatedReference): a specification defect, no reading is guessed
         //   If Reason is InvalidOrUnrecognisedReference, then LinkedMessageReference is mandatory. If Reason is not InvalidOrUnrecognisedReference, then LinkedMessageReference is optional.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "LinkedMessageReferenceRule", "RejectionReason3", "If Reason is InvalidOrUnrecognisedReference, then LinkedMessageReference is mandatory. If Reason is not InvalidOrUnrecognisedReference, then LinkedMessageReference is optional."));
 
         AddHandWrittenRules();
     }

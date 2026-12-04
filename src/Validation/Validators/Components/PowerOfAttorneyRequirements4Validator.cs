@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Conditions to get power of attorney.
 /// </remarks>
+[DelegatedSpecificationRule("OtherDocumentation1Guideline", "If power of attorney specific deadlines are announced, it is recommended that OtherDocumentation is used.", "a guideline of the specification: advice, not a condition", true)]
 public partial class PowerOfAttorneyRequirements4Validator : AbstractValidator<IPowerOfAttorneyRequirements4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -19,8 +20,9 @@ public partial class PowerOfAttorneyRequirements4Validator : AbstractValidator<I
         RuleFor(x => x.LegalRequirement).MaximumItems(4).WithMessage("PowerOfAttorneyRequirements4.LegalRequirement may have at most 4 items."); 
         RuleFor(x => x.DocumentSubmissionDeadline).SetValidator(dateFormat58ChoiceValidator!);
 
-        // OtherDocumentation1Guideline: a guideline of the specification, not a rule to check:
+        // OtherDocumentation1Guideline: a guideline of the specification, delegated to the caller:
         //   If power of attorney specific deadlines are announced, it is recommended that OtherDocumentation is used.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OtherDocumentation1Guideline", "PowerOfAttorneyRequirements4", "If power of attorney specific deadlines are announced, it is recommended that OtherDocumentation is used."));
 
         AddHandWrittenRules();
     }

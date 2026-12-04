@@ -13,7 +13,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.reda;
 /// The PriceReportCorrection message is used to correct information reported in a previously sent PriceReport.
 /// If an entire PriceReport message must be corrected, eg, due to an incorrect trade date, it is recommended that a PriceReportCancellation message is used to cancel the entire PriceReport message and a new PriceReport sent.
 /// </remarks>
-[UncheckedSpecificationRule("PriceCorrectionRepeatRule", "All information that was sent in a Price Report message should be repeated in the Price Report Correction message. Only price information that has been corrected should be quoted in CorrectedPriceDetails.", "'should' about what the correction repeats from the earlier Price Report message, which is another message and not in this one")]
+[DelegatedSpecificationRule("PriceCorrectionRepeatRule", "All information that was sent in a Price Report message should be repeated in the Price Report Correction message. Only price information that has been corrected should be quoted in CorrectedPriceDetails.", "'should' about what the correction repeats from the earlier Price Report message, which is another message and not in this one")]
 public partial class PriceReportCorrectionV03Validator : AbstractValidator<IPriceReportCorrectionV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -33,8 +33,9 @@ public partial class PriceReportCorrectionV03Validator : AbstractValidator<IPric
         RuleFor(x => x.PriceCorrectionDetails).NotEmpty().WithMessage("PriceReportCorrectionV03.PriceCorrectionDetails must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.PriceCorrectionDetails).SetValidator(priceCorrection3Validator!);
 
-        // PriceCorrectionRepeatRule: a known issue (docs/KnownRuleChallenges.md), not checked: 'should' about what the correction repeats from the earlier Price Report message, which is another message and not in this one
+        // PriceCorrectionRepeatRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: 'should' about what the correction repeats from the earlier Price Report message, which is another message and not in this one
         //   All information that was sent in a Price Report message should be repeated in the Price Report Correction message. Only price information that has been corrected should be quoted in CorrectedPriceDetails.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PriceCorrectionRepeatRule", "PriceReportCorrectionV03", "All information that was sent in a Price Report message should be repeated in the Price Report Correction message. Only price information that has been corrected should be quoted in CorrectedPriceDetails."));
 
         AddHandWrittenRules();
     }

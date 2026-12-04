@@ -9,6 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Pre-trade input related data.
 /// </remarks>
+[DelegatedSpecificationRule("BuySellIndicatorGuideline", "When EmptyBookIndicator is true, then BuySellIndicator is optional.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("PriceGuideline", "When EmptyBookIndicator is true, then Price is optional.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("QuantityGuideline", "When EmptyBookIndicator is true, then Quantity is optional.", "a guideline of the specification: advice, not a condition", true)]
 public partial class PreTradeInputData1Validator : AbstractValidator<IPreTradeInputData1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -27,14 +30,17 @@ public partial class PreTradeInputData1Validator : AbstractValidator<IPreTradeIn
         RuleFor(x => x.TradingSystem).NotNull().WithMessage("PreTradeInputData1.TradingSystem is required (1..1)."); 
         RuleFor(x => x.TradingSystem).SetValidator(tradingSystemData2Validator!);
 
-        // BuySellIndicatorGuideline: a guideline of the specification, not a rule to check:
+        // BuySellIndicatorGuideline: a guideline of the specification, delegated to the caller:
         //   When EmptyBookIndicator is true, then BuySellIndicator is optional.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "BuySellIndicatorGuideline", "PreTradeInputData1", "When EmptyBookIndicator is true, then BuySellIndicator is optional."));
 
-        // PriceGuideline: a guideline of the specification, not a rule to check:
+        // PriceGuideline: a guideline of the specification, delegated to the caller:
         //   When EmptyBookIndicator is true, then Price is optional.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "PriceGuideline", "PreTradeInputData1", "When EmptyBookIndicator is true, then Price is optional."));
 
-        // QuantityGuideline: a guideline of the specification, not a rule to check:
+        // QuantityGuideline: a guideline of the specification, delegated to the caller:
         //   When EmptyBookIndicator is true, then Quantity is optional.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "QuantityGuideline", "PreTradeInputData1", "When EmptyBookIndicator is true, then Quantity is optional."));
 
         AddHandWrittenRules();
     }

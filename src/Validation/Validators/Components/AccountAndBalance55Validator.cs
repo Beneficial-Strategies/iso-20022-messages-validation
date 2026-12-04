@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides account and balance information.
 /// </remarks>
-[UncheckedSpecificationRule("SafekeepingPlaceRule", "The SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD.", "usage guidance: who may use the element (global custodians that let clients choose where securities are held); the role of the sender is not in the message data")]
+[DelegatedSpecificationRule("SafekeepingPlaceRule", "The SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD.", "usage guidance: who may use the element (global custodians that let clients choose where securities are held); the role of the sender is not in the message data")]
 [SpecificationRule("SafekeepingAccountOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present then SafekeepingAccount must be absent.")]
 [SpecificationRule("SafekeepingAccountOrBlockChainAddress3Rule", "If SafekeepingAccount is present, then BlockChainAddressOrWallet must be absent.")]
 [SpecificationRule("SafekeepingAccountOrBlockChainAddress1Rule", "Either SafekeepingAccount or BlockChainAddressOrWallet must be present but not both.")]
@@ -26,8 +26,9 @@ public partial class AccountAndBalance55Validator : AbstractValidator<IAccountAn
         RuleFor(x => x.SafekeepingPlace).SetValidator(safekeepingPlaceFormat28ChoiceValidator!);
         RuleFor(x => x.Balance).SetValidator(corporateActionBalanceDetails43Validator!);
 
-        // SafekeepingPlaceRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: who may use the element (global custodians that let clients choose where securities are held); the role of the sender is not in the message data
+        // SafekeepingPlaceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance: who may use the element (global custodians that let clients choose where securities are held); the role of the sender is not in the message data
         //   The SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SafekeepingPlaceRule", "AccountAndBalance55", "The SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, for example, in an ICSD account versus an account at the local CSD."));
 
         // ── SafekeepingAccountOrBlockChainAddress2Rule ── if BlockChainAddressOrWallet is present: SafekeepingAccount is absent
         // If BlockChainAddressOrWallet is present then SafekeepingAccount must be absent.

@@ -32,6 +32,26 @@ public sealed class UncheckedSpecificationRuleAttribute(string name, string text
     public string Reason { get; } = reason;
 }
 
+/// <summary>
+/// A rule of the specification, or a guideline, that the message cannot decide and this validator leaves to the caller: the object is given to a delegate of the validation context
+/// (<see cref="IDelegatedRuleChangesRuleBehavior"/>, <see cref="IGuidelineChangesRuleBehavior"/>), which returns what is wrong with it. It enforces nothing until the caller supplies one.
+/// </summary>
+[AttributeUsage(AttributeTargets.Class, AllowMultiple = true, Inherited = false)]
+public sealed class DelegatedSpecificationRuleAttribute(string name, string text, string reason, bool guideline = false) : Attribute
+{
+    /// <summary>The name of the rule in the specification.</summary>
+    public string Name { get; } = name;
+
+    /// <summary>The text of the rule in the specification.</summary>
+    public string Text { get; } = text;
+
+    /// <summary>Why the message cannot decide it (<c>docs/KnownRuleChallenges.md</c>).</summary>
+    public string Reason { get; } = reason;
+
+    /// <summary>It is a guideline (advice), not a rule.</summary>
+    public bool Guideline { get; } = guideline;
+}
+
 /// <summary>The member of a value type is not its default value (an unset value of a primitive or an external code). A component of a rule of its own, so that the rule can be described.</summary>
 public sealed class NotDefaultValuePropertyValidator<T, TProperty> : PropertyValidator<T, TProperty>
     where TProperty : struct

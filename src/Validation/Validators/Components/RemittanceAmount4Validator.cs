@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the amounts of the referred document.
 /// </remarks>
+[DelegatedSpecificationRule("RemittanceAmountAndTypeGuideline", "If Type/Code is equal to CREN, DUPA or REMI for RemittanceAmountAndType, RemittanceAmountAndType must not be repeated.", "a guideline of the specification: advice, not a condition", true)]
 public partial class RemittanceAmount4Validator : AbstractValidator<IRemittanceAmount4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,8 +21,9 @@ public partial class RemittanceAmount4Validator : AbstractValidator<IRemittanceA
         RuleForEach(x => x.RemittanceAmountAndType).SetValidator(documentAmount1Validator!);
         RuleForEach(x => x.AdjustmentAmountAndReason).SetValidator(documentAdjustment1Validator!);
 
-        // RemittanceAmountAndTypeGuideline: a guideline of the specification, not a rule to check:
+        // RemittanceAmountAndTypeGuideline: a guideline of the specification, delegated to the caller:
         //   If Type/Code is equal to CREN, DUPA or REMI for RemittanceAmountAndType, RemittanceAmountAndType must not be repeated.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "RemittanceAmountAndTypeGuideline", "RemittanceAmount4", "If Type/Code is equal to CREN, DUPA or REMI for RemittanceAmountAndType, RemittanceAmountAndType must not be repeated."));
 
         AddHandWrittenRules();
     }

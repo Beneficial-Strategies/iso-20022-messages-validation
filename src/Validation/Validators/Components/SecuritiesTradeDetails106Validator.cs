@@ -10,9 +10,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Details of the securities trade.
 /// </remarks>
 [SpecificationRule("InvestorCapacityRule", "If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed.")]
-[UncheckedSpecificationRule("PlaceOfTradeRule", "If PlaceOfTrade is used and an ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used.", "Depends on the register of ISO 10383 market identifier codes (whether a MIC exists for the market), which is not in the data: not checkable.")]
-[UncheckedSpecificationRule("TradeDateTimeUTCRule", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, for example, of the stock exchange, or of the selling broker for OTC.", "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it")]
+[DelegatedSpecificationRule("PlaceOfTradeRule", "If PlaceOfTrade is used and an ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used.", "Depends on the register of ISO 10383 market identifier codes (whether a MIC exists for the market), which is not in the data: not checkable.")]
+[DelegatedSpecificationRule("TradeDateTimeUTCRule", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, for example, of the stock exchange, or of the selling broker for OTC.", "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it")]
 [SpecificationRule("AdditionalDetailsRule", "Unless bilaterally agreed between the sender and receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.")]
+[DelegatedSpecificationRule("TradeDateGuideline", "In addition to the settlement date (ISO 20022 mandatory), trade date is one of the 10 common elements recommended by SMPG for equities and fixed income settlement instructions. For more details, see the relevant market practice document on www.smpg.info.", "a guideline of the specification: advice, not a condition", true)]
 public partial class SecuritiesTradeDetails106Validator : AbstractValidator<ISecuritiesTradeDetails106>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -56,11 +57,13 @@ public partial class SecuritiesTradeDetails106Validator : AbstractValidator<ISec
                 ctx.Report("InvestorCapacityRule", "SecuritiesTradeDetails106: If InvestorCapacity is used, then the use of the codes needs to be bi-laterally agreed. (InvestorCapacityRule).", finding.Property, finding.Detail);
         });
 
-        // PlaceOfTradeRule: a known issue (docs/KnownRuleChallenges.md), not checked: Depends on the register of ISO 10383 market identifier codes (whether a MIC exists for the market), which is not in the data: not checkable.
+        // PlaceOfTradeRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Depends on the register of ISO 10383 market identifier codes (whether a MIC exists for the market), which is not in the data: not checkable.
         //   If PlaceOfTrade is used and an ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PlaceOfTradeRule", "SecuritiesTradeDetails106", "If PlaceOfTrade is used and an ISO 10383 MIC exists for the market to be identified, then the ISO 10383 Market Identifier Code (MIC) must be used."));
 
-        // TradeDateTimeUTCRule: a known issue (docs/KnownRuleChallenges.md), not checked: that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
+        // TradeDateTimeUTCRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
         //   If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, for example, of the stock exchange, or of the selling broker for OTC.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TradeDateTimeUTCRule", "SecuritiesTradeDetails106", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, for example, of the stock exchange, or of the selling broker for OTC."));
 
         // ── AdditionalDetailsRule ── a value in FXAdditionalDetails or SettlementInstructionProcessingAdditionalDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
         // Unless bilaterally agreed between the sender and receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field.
@@ -73,8 +76,9 @@ public partial class SecuritiesTradeDetails106Validator : AbstractValidator<ISec
                 ctx.Report("AdditionalDetailsRule", "SecuritiesTradeDetails106: Unless bilaterally agreed between the sender and receiver, if FXAdditionalDetails and/or SettlementInstructionProcessingAdditionalDetails are present, then they must not contain information that can be provided in a structured field. (AdditionalDetailsRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
-        // TradeDateGuideline: a guideline of the specification, not a rule to check:
+        // TradeDateGuideline: a guideline of the specification, delegated to the caller:
         //   In addition to the settlement date (ISO 20022 mandatory), trade date is one of the 10 common elements recommended by SMPG for equities and fixed income settlement instructions. For more details, see the relevant market practice document on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "TradeDateGuideline", "SecuritiesTradeDetails106", "In addition to the settlement date (ISO 20022 mandatory), trade date is one of the 10 common elements recommended by SMPG for equities and fixed income settlement instructions. For more details, see the relevant market practice document on www.smpg.info."));
 
         AddHandWrittenRules();
     }

@@ -21,7 +21,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.semt;
 /// </remarks>
 [SpecificationRule("AllegementDetailsActivityRule1", "If StatementGeneralDetails/ActivityIndicator is FALSE (NO), then AllegementDetails is not allowed.")]
 [SpecificationRule("AllegementDetailsActivityRule2", "If StatementGeneralDetails/ActivityIndicator is TRUE (YES), then at least one occurrence of AllegementDetails must be present.")]
-[UncheckedSpecificationRule("AllegementStatusRule", "Unless bilaterally agreed between the Sender and Receiver, if AllegementDetails/Status is present, then the statement must be a delta statement (StatementGeneralDetails/UpdateType: Delta). In a complete statement (StatementGeneralDetails/UpdateType: Complete), a removed or cancelled Status (AllegementDetails/Status) must not be reported.", "The rule is conditional on a bilateral agreement, and what makes a status a removed or cancelled one (a meaning of the Status value) is not stated as a value: no reading is guessed, so the rule is not checked")]
+[DelegatedSpecificationRule("AllegementStatusRule", "Unless bilaterally agreed between the Sender and Receiver, if AllegementDetails/Status is present, then the statement must be a delta statement (StatementGeneralDetails/UpdateType: Delta). In a complete statement (StatementGeneralDetails/UpdateType: Complete), a removed or cancelled Status (AllegementDetails/Status) must not be reported.", "The rule is conditional on a bilateral agreement, and what makes a status a removed or cancelled one (a meaning of the Status value) is not stated as a value: no reading is guessed, so the rule is not checked")]
 public partial class SecuritiesSettlementTransactionAllegementReportV09Validator : AbstractValidator<ISecuritiesSettlementTransactionAllegementReportV09>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -68,8 +68,9 @@ public partial class SecuritiesSettlementTransactionAllegementReportV09Validator
             }
         });
 
-        // AllegementStatusRule: a known issue (docs/KnownRuleChallenges.md), not checked: The rule is conditional on a bilateral agreement, and what makes a status a removed or cancelled one (a meaning of the Status value) is not stated as a value: no reading is guessed, so the rule is not checked
+        // AllegementStatusRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: The rule is conditional on a bilateral agreement, and what makes a status a removed or cancelled one (a meaning of the Status value) is not stated as a value: no reading is guessed, so the rule is not checked
         //   Unless bilaterally agreed between the Sender and Receiver, if AllegementDetails/Status is present, then the statement must be a delta statement (StatementGeneralDetails/UpdateType: Delta). In a complete statement (StatementGeneralDetails/UpdateType: Complete), a removed or cancelled Status (AllegementDetails/Status) must not be reported.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AllegementStatusRule", "SecuritiesSettlementTransactionAllegementReportV09", "Unless bilaterally agreed between the Sender and Receiver, if AllegementDetails/Status is present, then the statement must be a delta statement (StatementGeneralDetails/UpdateType: Delta). In a complete statement (StatementGeneralDetails/UpdateType: Complete), a removed or cancelled Status (AllegementDetails/Status) must not be reported."));
 
         AddHandWrittenRules();
     }

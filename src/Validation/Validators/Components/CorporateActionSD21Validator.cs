@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides additional information regarding corporate action details.
 /// </remarks>
+[DelegatedSpecificationRule("EDSMessagingCountryCodeGuideline", "The value of the field \"EDSMessagingCountryCode\" conditions the presence of certain details that clients will need to submit as part of their CAIN Instruction when combined with the following rules: a. If the value equals “CA” (Canada), and the option types = FCPX (Foreign Currency Payment Exempt), FORX (Foreign Tax Relief Exempt), or DRPX (DRIP Exempt)) the Tax Exempt component must be populated in the CAIN extension; b. All Foreign Currency Payments (FCP) require wire information when submitting elections via ISO 20022 messaging, with 1 exception: If \"EDSMessagingCountryCode\" value is “CA” (Canada) and the extensions option action type is FCPU, FCPF, FCPX, then no wire instructions are required.", "a guideline of the specification: advice, not a condition", true)]
 public partial class CorporateActionSD21Validator : AbstractValidator<ICorporateActionSD21>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,8 +22,9 @@ public partial class CorporateActionSD21Validator : AbstractValidator<ICorporate
         RuleForEach(x => x.CertificateDetails).SetValidator(corporateActionSD15Validator!);
         When(x => x.EDSMessagingCountryCode is not null, () => RuleFor(x => x.EDSMessagingCountryCode!.Value).SetValidator(countryCodeValidator!));
 
-        // EDSMessagingCountryCodeGuideline: a guideline of the specification, not a rule to check:
+        // EDSMessagingCountryCodeGuideline: a guideline of the specification, delegated to the caller:
         //   The value of the field "EDSMessagingCountryCode" conditions the presence of certain details that clients will need to submit as part of their CAIN Instruction when combined with the following rules: a. If the value equals “CA” (Canada), and the option types = FCPX (Foreign Currency Payment Exempt), FORX (Foreign Tax Relief Exempt), or DRPX (DRIP Exempt)) the Tax Exempt component must be populated in the CAIN extension; b. All Foreign Currency Payments (FCP) require wire information when submitting elections via ISO 20022 messaging, with 1 exception: If "EDSMessagingCountryCode" value is “CA” (Canada) and the extensions option action type is FCPU, FCPF, FCPX, then no wire instructions are required.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "EDSMessagingCountryCodeGuideline", "CorporateActionSD21", "The value of the field \"EDSMessagingCountryCode\" conditions the presence of certain details that clients will need to submit as part of their CAIN Instruction when combined with the following rules: a. If the value equals “CA” (Canada), and the option types = FCPX (Foreign Currency Payment Exempt), FORX (Foreign Tax Relief Exempt), or DRPX (DRIP Exempt)) the Tax Exempt component must be populated in the CAIN extension; b. All Foreign Currency Payments (FCP) require wire information when submitting elections via ISO 20022 messaging, with 1 exception: If \"EDSMessagingCountryCode\" value is “CA” (Canada) and the extensions option action type is FCPU, FCPF, FCPX, then no wire instructions are required."));
 
         AddHandWrittenRules();
     }

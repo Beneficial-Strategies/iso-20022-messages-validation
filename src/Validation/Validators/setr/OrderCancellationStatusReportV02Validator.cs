@@ -17,6 +17,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// - the order has been cancelled.
 /// When the cancellation is rejected, the reason for the rejection must be specified.
 /// </remarks>
+[DelegatedSpecificationRule("MessageNameAndReferenceGuideline", "If MessageName is present, it must contain 502 or must start with setr.002 or setr.005 or setr.008 or setr.011 or setr.014 or setr.025 and Reference must contain the business reference of a message in this list.", "a guideline of the specification: advice, not a condition", true)]
 public partial class OrderCancellationStatusReportV02Validator : AbstractValidator<IOrderCancellationStatusReportV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -34,8 +35,9 @@ public partial class OrderCancellationStatusReportV02Validator : AbstractValidat
         RuleFor(x => x.CancellationStatusReport).NotNull().WithMessage("OrderCancellationStatusReportV02.CancellationStatusReport is required (1..1)."); 
         RuleFor(x => x.CancellationStatusReport).SetValidator(orderStatusAndReason4Validator!);
 
-        // MessageNameAndReferenceGuideline: a guideline of the specification, not a rule to check:
+        // MessageNameAndReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   If MessageName is present, it must contain 502 or must start with setr.002 or setr.005 or setr.008 or setr.011 or setr.014 or setr.025 and Reference must contain the business reference of a message in this list.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "MessageNameAndReferenceGuideline", "OrderCancellationStatusReportV02", "If MessageName is present, it must contain 502 or must start with setr.002 or setr.005 or setr.008 or setr.011 or setr.014 or setr.025 and Reference must contain the business reference of a message in this list."));
 
         AddHandWrittenRules();
     }

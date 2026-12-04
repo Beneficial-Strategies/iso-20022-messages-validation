@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Additional information that can not be captured in the structured fields and/or any other specific block.
 /// </remarks>
-[UncheckedSpecificationRule("ExtensionRule", "This component may not be used without the explicit approval of the Registration Authority and without strict usage rules published by the Registration Authority.", "a matter of governance (approval of the Registration Authority), not of the message's data")]
+[DelegatedSpecificationRule("ExtensionRule", "This component may not be used without the explicit approval of the Registration Authority and without strict usage rules published by the Registration Authority.", "a matter of governance (approval of the Registration Authority), not of the message's data")]
 public partial class Extension1Validator : AbstractValidator<IExtension1>
 {
     /// <summary>Validates the type.</summary>
@@ -18,8 +18,9 @@ public partial class Extension1Validator : AbstractValidator<IExtension1>
         RuleFor(x => x.PlaceAndName).NotDefaultValue().WithMessage("Extension1.PlaceAndName is required (1..1)."); 
         RuleFor(x => x.Text).NotDefaultValue().WithMessage("Extension1.Text is required (1..1)."); 
 
-        // ExtensionRule: a known issue (docs/KnownRuleChallenges.md), not checked: a matter of governance (approval of the Registration Authority), not of the message's data
+        // ExtensionRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: a matter of governance (approval of the Registration Authority), not of the message's data
         //   This component may not be used without the explicit approval of the Registration Authority and without strict usage rules published by the Registration Authority.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ExtensionRule", "Extension1", "This component may not be used without the explicit approval of the Registration Authority and without strict usage rules published by the Registration Authority."));
 
         AddHandWrittenRules();
     }

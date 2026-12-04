@@ -83,7 +83,7 @@ public class DescribeRulesTests(Xunit.Abstractions.ITestOutputHelper output)
         Assert.False(string.IsNullOrEmpty(checkedRule.RuleName));
         Assert.EndsWith("Rule", checkedRule.RuleName);
         Assert.False(string.IsNullOrEmpty(checkedRule.Description));
-        var unchecked_ = rows.First(r => r.Kind == EnforcedKind.SpecificationRule && r.Status == EnforcementStatus.NotEnforced);
+        var unchecked_ = rows.First(r => r.Kind == EnforcedKind.SpecificationRule && r.Status != EnforcementStatus.Enforced);
         Assert.False(string.IsNullOrEmpty(unchecked_.Reason));
     }
 
@@ -104,7 +104,7 @@ public class DescribeRulesTests(Xunit.Abstractions.ITestOutputHelper output)
         return dir is null ? throw new InvalidOperationException("docs/coverage was not found") : Path.Combine(dir.FullName, "docs", "coverage");
     }
 
-    private static readonly Regex Line = new(@"^\| ✅ \| (?:\[)?`(?<id>[a-z]{4}\.\d{3}\.\d{3}\.\d{2})`.*? \| (?<checks>[\d,]+) \| (?<rules>[\d,]+) \| (?<gaps>[\d,]+) \|$", RegexOptions.Compiled);
+    private static readonly Regex Line = new(@"^\| ✅ \| (?:\[)?`(?<id>[a-z]{4}\.\d{3}\.\d{3}\.\d{2})`.*? \| (?<checks>[\d,]+) \| (?<rules>[\d,]+) \| (?<delegated>[\d,]+) \| (?<gaps>[\d,]+) \|$", RegexOptions.Compiled);
 
     [Fact]
     public void TheCountsOfTheCoveragePages_AreWhatTheCompiledValidatorsEnforce()
@@ -116,11 +116,11 @@ public class DescribeRulesTests(Xunit.Abstractions.ITestOutputHelper output)
             .GroupBy(x => x.Message!.IsoIdentifier)
             .ToDictionary(g => g.Key, g => g.First().ValidatorType);
 
-        var messages = new List<(string Id, (int Checks, int Rules, int Gaps) Published)>();
+        var messages = new List<(string Id, (int Checks, int Rules, int Delegated, int Gaps) Published)>();
         foreach (var file in Directory.EnumerateFiles(DocsFolder(), "*.md").Where(f => Path.GetFileName(f).Length == 7))
             foreach (var line in File.ReadLines(file))
                 if (Line.Match(line) is { Success: true } m)
-                    messages.Add((m.Groups["id"].Value, (Number(m, "checks"), Number(m, "rules"), Number(m, "gaps"))));
+                    messages.Add((m.Groups["id"].Value, (Number(m, "checks"), Number(m, "rules"), Number(m, "delegated"), Number(m, "gaps"))));
 
         var disagreements = new System.Collections.Concurrent.ConcurrentBag<string>();
         Parallel.ForEach(messages, new ParallelOptions { MaxDegreeOfParallelism = 4 }, message =>
@@ -129,6 +129,7 @@ public class DescribeRulesTests(Xunit.Abstractions.ITestOutputHelper output)
             var found = (
                 Checks: rows.Count(r => r.Status == EnforcementStatus.Enforced),
                 Rules: rows.Count(r => r.Status == EnforcementStatus.Enforced && r.Kind == EnforcedKind.SpecificationRule),
+                Delegated: rows.Count(r => r.Status == EnforcementStatus.Delegated),
                 Gaps: rows.Count(r => r.Status == EnforcementStatus.NotEnforced));
             if (found != message.Published) disagreements.Add($"{message.Id}: published {message.Published}, enforced {found}");
         });

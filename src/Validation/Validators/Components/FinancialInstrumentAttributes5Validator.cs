@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Description of the financial instrument.
 /// </remarks>
-[UncheckedSpecificationRule("PreviousNextFactorRule", "In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption.", "a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks")]
-[UncheckedSpecificationRule("MaturityDateRule", "Maturity date may only provide generic information about the final maturity of the underlying instrument.", "usage guidance on what the date may contain ('generic information about the final maturity'): a meaning, not in the message data")]
+[DelegatedSpecificationRule("PreviousNextFactorRule", "In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption.", "a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks")]
+[DelegatedSpecificationRule("MaturityDateRule", "Maturity date may only provide generic information about the final maturity of the underlying instrument.", "usage guidance on what the date may contain ('generic information about the final maturity'): a meaning, not in the message data")]
 [SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
 public partial class FinancialInstrumentAttributes5Validator : AbstractValidator<IFinancialInstrumentAttributes5>
 {
@@ -44,11 +44,13 @@ public partial class FinancialInstrumentAttributes5Validator : AbstractValidator
         RuleFor(x => x.ContractSize).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
         RuleFor(x => x.IssuePrice).SetValidator(priceFormat11ChoiceValidator!);
 
-        // PreviousNextFactorRule: a known issue (docs/KnownRuleChallenges.md), not checked: a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks
+        // PreviousNextFactorRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks
         //   In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PreviousNextFactorRule", "FinancialInstrumentAttributes5", "In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption."));
 
-        // MaturityDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance on what the date may contain ('generic information about the final maturity'): a meaning, not in the message data
+        // MaturityDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance on what the date may contain ('generic information about the final maturity'): a meaning, not in the message data
         //   Maturity date may only provide generic information about the final maturity of the underlying instrument.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "MaturityDateRule", "FinancialInstrumentAttributes5", "Maturity date may only provide generic information about the final maturity of the underlying instrument."));
 
         // ── CoexistenceQuantityRule ── every quantity of the message is at most 15 characters, the decimal point included (while the coexistence is on)
         // During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.

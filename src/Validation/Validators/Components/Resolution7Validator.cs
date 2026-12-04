@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Resolutions at the agenda of a meeting and type of resolution.
 /// </remarks>
-[UncheckedSpecificationRule("VotingRightsTresholdForApproval1Rule", "If VotingRightThresholdForApproval is present more than once, then ThresholdBasis is mandatory in each occurrence of VotingRightThresholdForApproval and the value of the ThresholdBasis/Code element must be different in each occurrence.", "Checkable (when VotingRightsThresholdForApproval is repeated, each has ThresholdBasis and the ThresholdBasis/Code values are all different; the text writes VotingRightThresholdForApproval, the element is VotingRightsThresholdForApproval), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.")]
+[DelegatedSpecificationRule("VotingRightsTresholdForApproval1Rule", "If VotingRightThresholdForApproval is present more than once, then ThresholdBasis is mandatory in each occurrence of VotingRightThresholdForApproval and the value of the ThresholdBasis/Code element must be different in each occurrence.", "Checkable (when VotingRightsThresholdForApproval is repeated, each has ThresholdBasis and the ThresholdBasis/Code values are all different; the text writes VotingRightThresholdForApproval, the element is VotingRightsThresholdForApproval), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.")]
 public partial class Resolution7Validator : AbstractValidator<IResolution7>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -27,8 +27,9 @@ public partial class Resolution7Validator : AbstractValidator<IResolution7>
         RuleFor(x => x.Entitlement).SetValidator(entitlement1ChoiceValidator!);
         RuleForEach(x => x.VotingRightsThresholdForApproval).SetValidator(votingRightsThreshold1Validator!);
 
-        // VotingRightsTresholdForApproval1Rule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (when VotingRightsThresholdForApproval is repeated, each has ThresholdBasis and the ThresholdBasis/Code values are all different; the text writes VotingRightThresholdForApproval, the element is VotingRightsThresholdForApproval), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
+        // VotingRightsTresholdForApproval1Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (when VotingRightsThresholdForApproval is repeated, each has ThresholdBasis and the ThresholdBasis/Code values are all different; the text writes VotingRightThresholdForApproval, the element is VotingRightsThresholdForApproval), but the reading vocabulary has no uniqueness operator: a follow-up of the area work.
         //   If VotingRightThresholdForApproval is present more than once, then ThresholdBasis is mandatory in each occurrence of VotingRightThresholdForApproval and the value of the ThresholdBasis/Code element must be different in each occurrence.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "VotingRightsTresholdForApproval1Rule", "Resolution7", "If VotingRightThresholdForApproval is present more than once, then ThresholdBasis is mandatory in each occurrence of VotingRightThresholdForApproval and the value of the ThresholdBasis/Code element must be different in each occurrence."));
 
         AddHandWrittenRules();
     }

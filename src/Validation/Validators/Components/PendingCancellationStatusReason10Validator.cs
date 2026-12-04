@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Reason for a pending cancellation status.
 /// </remarks>
 [SpecificationRule("AdditionalReasonInforrmationRule", "AdditionalReasonInformation must not contain information that can be provided in a structured field unless bilaterally agreed.")]
+[DelegatedSpecificationRule("AccountServicerDeadlineMissedGuideline", "When ReasonCode/Code is ADEA (Account Servicer Deadline Missed), the instruction is assumed to be processed “on a best effort basis” by the account servicer.", "a guideline of the specification: advice, not a condition", true)]
 public partial class PendingCancellationStatusReason10Validator : AbstractValidator<IPendingCancellationStatusReason10>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -31,8 +32,9 @@ public partial class PendingCancellationStatusReason10Validator : AbstractValida
                 ctx.Report("AdditionalReasonInforrmationRule", "PendingCancellationStatusReason10: AdditionalReasonInformation must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalReasonInforrmationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
-        // AccountServicerDeadlineMissedGuideline: a guideline of the specification, not a rule to check:
+        // AccountServicerDeadlineMissedGuideline: a guideline of the specification, delegated to the caller:
         //   When ReasonCode/Code is ADEA (Account Servicer Deadline Missed), the instruction is assumed to be processed “on a best effort basis” by the account servicer.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AccountServicerDeadlineMissedGuideline", "PendingCancellationStatusReason10", "When ReasonCode/Code is ADEA (Account Servicer Deadline Missed), the instruction is assumed to be processed “on a best effort basis” by the account servicer."));
 
         AddHandWrittenRules();
     }

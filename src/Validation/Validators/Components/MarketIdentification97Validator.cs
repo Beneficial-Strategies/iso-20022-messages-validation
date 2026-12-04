@@ -11,7 +11,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// </remarks>
 [SpecificationRule("MarketTypeAndIdentificationRule", "If Type/Code is OverTheCounter (OTCO) and if Identification is present, then Identification/Description must specify a system. If Type/Code is Exchange (EXCH) and if Identification is present, then Identification/MarketIdentifierCode must be present.")]
 [SpecificationRule("IdentificationPresenceRule", "If Type/Code is not Various (VARI) OR Over The Counter (OTCO) then Identification must be present.")]
-[UncheckedSpecificationRule("PlaceOfTradeRule", "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used.", "whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated")]
+[DelegatedSpecificationRule("PlaceOfTradeRule", "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used.", "whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated")]
 public partial class MarketIdentification97Validator : AbstractValidator<IMarketIdentification97>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -56,8 +56,9 @@ public partial class MarketIdentification97Validator : AbstractValidator<IMarket
             }
         });
 
-        // PlaceOfTradeRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated
+        // PlaceOfTradeRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether the trade was executed on multiple places of trade is not in the message data, so the condition for the code VARI cannot be evaluated
         //   If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PlaceOfTradeRule", "MarketIdentification97", "If the trade was executed on multiple places of trade and the place of trade field is used, code VARI must be used."));
 
         AddHandWrittenRules();
     }

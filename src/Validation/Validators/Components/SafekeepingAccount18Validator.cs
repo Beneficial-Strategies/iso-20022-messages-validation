@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identification and information about a securities account and balance.
 /// </remarks>
+[DelegatedSpecificationRule("RightsHolderMultiplicity1Guideline", "It is recommended that RightsHolder is only present more than once if there is joint ownership.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("BalanceQall1Rule", "If SubAccountIdentification is present, then InstructedBalance/Balance/Quantity/Code \"QALL\" (AllSecurities) is not allowed in any occurrence of InstructedBalance.")]
 [SpecificationRule("AccountIdentificationOrBlockChainAddress1Rule", "Either AccountIdentification or BlockChainAddressOrWallet must be present but not both.")]
 [SpecificationRule("AccountIdentificationOrBlockChainAddress2Rule", "If BlockChainAddressOrWallet is present then AccountIdentification must be absent.")]
@@ -29,8 +30,9 @@ public partial class SafekeepingAccount18Validator : AbstractValidator<ISafekeep
         RuleFor(x => x.RightsHolder).MaximumItems(250).WithMessage("SafekeepingAccount18.RightsHolder may have at most 250 items."); 
         RuleForEach(x => x.RightsHolder).SetValidator(partyIdentification246ChoiceValidator!);
 
-        // RightsHolderMultiplicity1Guideline: a guideline of the specification, not a rule to check:
+        // RightsHolderMultiplicity1Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that RightsHolder is only present more than once if there is joint ownership.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "RightsHolderMultiplicity1Guideline", "SafekeepingAccount18", "It is recommended that RightsHolder is only present more than once if there is joint ownership."));
 
         // ── BalanceQall1Rule ── if SubAccountIdentification is present: InstructedBalance[*].Balance.Quantity.Code is absent
         // If SubAccountIdentification is present, then InstructedBalance/Balance/Quantity/Code "QALL" (AllSecurities) is not allowed in any occurrence of InstructedBalance.

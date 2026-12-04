@@ -34,7 +34,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 [SpecificationRule("CoexistenceCharacterSetXRule", "During ISO 15022 – 20022 coexistence, characters used in all text fields must correspond to character set X, that is, a-z A-Z / - ? : ( ) . , ‘ + { } CR LF.")]
 [SpecificationRule("CoexistenceIdentificationRule", "During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.")]
 [SpecificationRule("TransactionIdentificationPresence2Rule", "If AccountOwnerTransactionIdentification is NONREF then at least one of the other references must be present.")]
-[UncheckedSpecificationRule("NoAccountOwnerTransactionIdentificationRule", "If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.", "whether a reference is available to the sender is not in the message data")]
+[DelegatedSpecificationRule("NoAccountOwnerTransactionIdentificationRule", "If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.", "whether a reference is available to the sender is not in the message data")]
 public partial class SecuritiesTransactionCancellationRequestV04Validator : AbstractValidator<ISecuritiesTransactionCancellationRequestV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -93,8 +93,9 @@ public partial class SecuritiesTransactionCancellationRequestV04Validator : Abst
             }
         });
 
-        // NoAccountOwnerTransactionIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether a reference is available to the sender is not in the message data
+        // NoAccountOwnerTransactionIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether a reference is available to the sender is not in the message data
         //   If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "NoAccountOwnerTransactionIdentificationRule", "SecuritiesTransactionCancellationRequestV04", "If no reference is available for the AccountOwnerTransactionIdentification, then the AccountOwnerTransactionIdentification must be NONREF."));
 
         AddHandWrittenRules();
     }

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Account between an investor(s) and a fund manager or a fund. The account can contain holdings in any investment fund or investment fund class managed (or distributed) by the fund manager, within the same fund family.
 /// </remarks>
+[DelegatedSpecificationRule("FundDetailsGuideline", "FundDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("ReinvestmentPercentage1Rule", "Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100.")]
 [SpecificationRule("IncomePreferenceReinvestment1Rule", "If IncomePreference is CASH, then ReinvestmentDetails is not allowed.")]
 public partial class InvestmentAccount39Validator : AbstractValidator<IInvestmentAccount39>
@@ -51,8 +52,9 @@ public partial class InvestmentAccount39Validator : AbstractValidator<IInvestmen
         RuleFor(x => x.TransactionChannelType).SetValidator(transactionChannelType1ChoiceValidator!);
         RuleFor(x => x.InvestmentAccountCategory).SetValidator(investmentAccountCategory1ChoiceValidator!);
 
-        // FundDetailsGuideline: a guideline of the specification, not a rule to check:
+        // FundDetailsGuideline: a guideline of the specification, delegated to the caller:
         //   FundDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "FundDetailsGuideline", "InvestmentAccount39", "FundDetails may be present if a single investment fund is associated to the investment account. If several investment funds are associated to the investment account, the FundFamilyName only should be specified."));
 
         // ── ReinvestmentPercentage1Rule ── the sum of ReinvestmentDetails[*].ReinvestmentPercentage is at most 100
         // Sum of all occurrences of ReinvestmentDetails/ReinvestmentPercentage must not be greater than 100.

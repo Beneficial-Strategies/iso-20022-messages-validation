@@ -13,6 +13,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 [SpecificationRule("OtherIdentificationPresenceRule", "If OtherIdentification is not present then either ISIN or Description must be present.")]
 [SpecificationRule("ISINPresenceRule", "If ISIN is not present then either Description or at least one occurrence of OtherIdentification must be present.")]
 [SpecificationRule("DescriptionUsageRule", "Description must be used alone as the last resort.")]
+[DelegatedSpecificationRule("ISINGuideline", "When an ISIN code exists, it is strongly recommended that the ISIN be used.", "a guideline of the specification: advice, not a condition", true)]
 public partial class SecurityIdentification19Validator : AbstractValidator<ISecurityIdentification19>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -77,8 +78,9 @@ public partial class SecurityIdentification19Validator : AbstractValidator<ISecu
             }
         });
 
-        // ISINGuideline: a guideline of the specification, not a rule to check:
+        // ISINGuideline: a guideline of the specification, delegated to the caller:
         //   When an ISIN code exists, it is strongly recommended that the ISIN be used.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ISINGuideline", "SecurityIdentification19", "When an ISIN code exists, it is strongly recommended that the ISIN be used."));
 
         AddHandWrittenRules();
     }

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about the message reference of the message for which the status is requested and the business reference of the transfer instruction.
 /// </remarks>
-[UncheckedSpecificationRule("OtherReferenceRule", "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked")]
+[DelegatedSpecificationRule("OtherReferenceRule", "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked")]
 [SpecificationRule("PreviousReferenceRule", "If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014.")]
 public partial class MessageAndBusinessReference14Validator : AbstractValidator<IMessageAndBusinessReference14>
 {
@@ -37,8 +37,9 @@ public partial class MessageAndBusinessReference14Validator : AbstractValidator<
         RuleFor(x => x.RequestIssuer).SetValidator(partyIdentification139Validator!);
         RuleFor(x => x.RequestRecipient).SetValidator(partyIdentification139Validator!);
 
-        // OtherReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked
+        // OtherReferenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance: says what OtherReference is for, and gives 'fax', 'phone', 'email' as examples ('for example', 'etc.') of what MessageName must contain, so the allowed values are not a closed list and nothing can be checked
         //   Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OtherReferenceRule", "MessageAndBusinessReference14", "Reference/OtherReference should be used to reference a transfer instruction or a transfer cancellation request 'message' sent in a proprietary way or used for a system reference. If Reference/OtherReference is present, Reference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."));
 
         // ── PreviousReferenceRule ── if Reference.PreviousReference.MessageName is present: Reference.PreviousReference.MessageName starts with one of sese.001,sese.002,sese.005,sese.006,sese.012,sese.014
         // If Reference/PreviousReference/MessageName is present, it must start with sese.001, sese.002, sese.005, sese.006, sese.012 or sese.014.

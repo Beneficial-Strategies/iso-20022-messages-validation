@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Context, or geographic environment, in which trading parties may meet in order to negotiate and execute trades among themselves.
 /// </remarks>
-[UncheckedSpecificationRule("MarketTypeAndIdentificationRule", "If MarketType is OverTheCounter (OTCO), then Identification/Description must specify a system. If MarketType is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.", "the text names MarketType and Identification/MarketIdentificationCode, but this type has Type and a MarketIdentifierCode alternative (and does not say Identification is present first): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[DelegatedSpecificationRule("MarketTypeAndIdentificationRule", "If MarketType is OverTheCounter (OTCO), then Identification/Description must specify a system. If MarketType is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.", "the text names MarketType and Identification/MarketIdentificationCode, but this type has Type and a MarketIdentifierCode alternative (and does not say Identification is present first): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
 public partial class MarketIdentification20Validator : AbstractValidator<IMarketIdentification20>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -22,8 +22,9 @@ public partial class MarketIdentification20Validator : AbstractValidator<IMarket
         RuleFor(x => x.Type).NotNull().WithMessage("MarketIdentification20.Type is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(marketType8ChoiceValidator!);
 
-        // MarketTypeAndIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names MarketType and Identification/MarketIdentificationCode, but this type has Type and a MarketIdentifierCode alternative (and does not say Identification is present first): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+        // MarketTypeAndIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names MarketType and Identification/MarketIdentificationCode, but this type has Type and a MarketIdentifierCode alternative (and does not say Identification is present first): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   If MarketType is OverTheCounter (OTCO), then Identification/Description must specify a system. If MarketType is Exchange (EXCH), then Identification/MarketIdentificationCode must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "MarketTypeAndIdentificationRule", "MarketIdentification20", "If MarketType is OverTheCounter (OTCO), then Identification/Description must specify a system. If MarketType is Exchange (EXCH), then Identification/MarketIdentificationCode must be present."));
 
         AddHandWrittenRules();
     }

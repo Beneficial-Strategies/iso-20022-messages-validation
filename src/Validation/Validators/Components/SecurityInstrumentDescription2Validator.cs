@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Identifies the security instrument by its name and typical characteristics.
 /// </remarks>
-[UncheckedSpecificationRule("MultiplierRule", "Multiplier cannot be equal to zero.", "Checkable (the number is not zero), but the vocabulary compares a non-code value as text, so 0, 0.0 and 0.00 would not be told apart: a numeric comparison is a follow-up of the area work.")]
+[DelegatedSpecificationRule("MultiplierRule", "Multiplier cannot be equal to zero.", "Checkable (the number is not zero), but the vocabulary compares a non-code value as text, so 0, 0.0 and 0.00 would not be told apart: a numeric comparison is a follow-up of the area work.")]
 public partial class SecurityInstrumentDescription2Validator : AbstractValidator<ISecurityInstrumentDescription2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,8 +21,9 @@ public partial class SecurityInstrumentDescription2Validator : AbstractValidator
         RuleFor(x => x.ClassificationType).SetValidator(securityClassificationType1ChoiceValidator!);
         RuleFor(x => x.StrikePrice).SetValidator(priceRateOrAmountChoiceValidator!);
 
-        // MultiplierRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (the number is not zero), but the vocabulary compares a non-code value as text, so 0, 0.0 and 0.00 would not be told apart: a numeric comparison is a follow-up of the area work.
+        // MultiplierRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (the number is not zero), but the vocabulary compares a non-code value as text, so 0, 0.0 and 0.00 would not be told apart: a numeric comparison is a follow-up of the area work.
         //   Multiplier cannot be equal to zero.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "MultiplierRule", "SecurityInstrumentDescription2", "Multiplier cannot be equal to zero."));
 
         AddHandWrittenRules();
     }

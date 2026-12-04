@@ -15,8 +15,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// - provide a third party with a copy of a message for information (the sub-function of the message is Copy),
 /// - re-send to a third party a copy of a message for information (the sub-function of the message is Copy Duplicate), using the relevant elements in the business application header (BAH).
 /// </remarks>
-[UncheckedSpecificationRule("OptionNumberRule", "The CorporateActionConfirmationDetails/OptionNumber value provided must be the same as the one provided in the related CorporateActionOptionDetails/OptionNumber element of the CorporateActionNotification or CorporateActionMovementPreliminaryAdvice messages previously sent.", "compares the OptionNumber with the one in a CorporateActionNotification or CorporateActionMovementPreliminaryAdvice sent earlier: a rule about other messages, which are not in this one")]
-[UncheckedSpecificationRule("AdditionalInformationRule", "All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in AdditionalInformation/NarrativeVersion.", "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)")]
+[DelegatedSpecificationRule("OptionNumberRule", "The CorporateActionConfirmationDetails/OptionNumber value provided must be the same as the one provided in the related CorporateActionOptionDetails/OptionNumber element of the CorporateActionNotification or CorporateActionMovementPreliminaryAdvice messages previously sent.", "compares the OptionNumber with the one in a CorporateActionNotification or CorporateActionMovementPreliminaryAdvice sent earlier: a rule about other messages, which are not in this one")]
+[DelegatedSpecificationRule("AdditionalInformationRule", "All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in AdditionalInformation/NarrativeVersion.", "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)")]
+[DelegatedSpecificationRule("IssuerAgentGuideline", "IssuerAgent must be used only in the communication between a CSD and local custodians.", "a guideline of the specification: advice, not a condition", true)]
 public partial class CorporateActionMovementReversalAdviceV12Validator : AbstractValidator<ICorporateActionMovementReversalAdviceV12>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -54,14 +55,17 @@ public partial class CorporateActionMovementReversalAdviceV12Validator : Abstrac
         RuleForEach(x => x.SubPayingAgent).SetValidator(partyIdentification120ChoiceValidator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // OptionNumberRule: a known issue (docs/KnownRuleChallenges.md), not checked: compares the OptionNumber with the one in a CorporateActionNotification or CorporateActionMovementPreliminaryAdvice sent earlier: a rule about other messages, which are not in this one
+        // OptionNumberRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: compares the OptionNumber with the one in a CorporateActionNotification or CorporateActionMovementPreliminaryAdvice sent earlier: a rule about other messages, which are not in this one
         //   The CorporateActionConfirmationDetails/OptionNumber value provided must be the same as the one provided in the related CorporateActionOptionDetails/OptionNumber element of the CorporateActionNotification or CorporateActionMovementPreliminaryAdvice messages previously sent.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OptionNumberRule", "CorporateActionMovementReversalAdviceV12", "The CorporateActionConfirmationDetails/OptionNumber value provided must be the same as the one provided in the related CorporateActionOptionDetails/OptionNumber element of the CorporateActionNotification or CorporateActionMovementPreliminaryAdvice messages previously sent."));
 
-        // AdditionalInformationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+        // AdditionalInformationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
         //   All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in AdditionalInformation/NarrativeVersion.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AdditionalInformationRule", "CorporateActionMovementReversalAdviceV12", "All elements in the AdditionalInformation sequence must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in AdditionalInformation/NarrativeVersion."));
 
-        // IssuerAgentGuideline: a guideline of the specification, not a rule to check:
+        // IssuerAgentGuideline: a guideline of the specification, delegated to the caller:
         //   IssuerAgent must be used only in the communication between a CSD and local custodians.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "IssuerAgentGuideline", "CorporateActionMovementReversalAdviceV12", "IssuerAgent must be used only in the communication between a CSD and local custodians."));
 
         AddHandWrittenRules();
     }

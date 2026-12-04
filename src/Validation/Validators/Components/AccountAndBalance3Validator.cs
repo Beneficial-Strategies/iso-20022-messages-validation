@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides account and balance information.
 /// </remarks>
-[UncheckedSpecificationRule("SafekeepingPlaceRule", "The SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, eg, in an ICSD account versus an account at the local CSD.", "usage guidance: who may use the element (global custodians that let their clients specify where securities are held) is not in the message data")]
+[DelegatedSpecificationRule("SafekeepingPlaceRule", "The SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, eg, in an ICSD account versus an account at the local CSD.", "usage guidance: who may use the element (global custodians that let their clients specify where securities are held) is not in the message data")]
 public partial class AccountAndBalance3Validator : AbstractValidator<IAccountAndBalance3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -25,8 +25,9 @@ public partial class AccountAndBalance3Validator : AbstractValidator<IAccountAnd
         RuleFor(x => x.Balance).NotNull().WithMessage("AccountAndBalance3.Balance is required (1..1)."); 
         RuleFor(x => x.Balance).SetValidator(corporateActionBalanceDetails2Validator!);
 
-        // SafekeepingPlaceRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: who may use the element (global custodians that let their clients specify where securities are held) is not in the message data
+        // SafekeepingPlaceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance: who may use the element (global custodians that let their clients specify where securities are held) is not in the message data
         //   The SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, eg, in an ICSD account versus an account at the local CSD.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SafekeepingPlaceRule", "AccountAndBalance3", "The SafekeepingPlace is only to be used by global custodians that allow their clients to specify where the securities are to be held, eg, in an ICSD account versus an account at the local CSD."));
 
         AddHandWrittenRules();
     }

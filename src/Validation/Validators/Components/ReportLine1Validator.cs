@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a payment against a purchase order.
 /// </remarks>
-[UncheckedSpecificationRule("TransactionAndPurchaseOrderRule", "The transaction identification and purchase order must match, that is, the purchase order must be the one contained in the baseline/transaction, identified by the transaction identification.", "the purchase order must be the one contained in the baseline/transaction identified by the transaction identification: that is a rule about another message (the baseline), not in this one")]
+[DelegatedSpecificationRule("TransactionAndPurchaseOrderRule", "The transaction identification and purchase order must match, that is, the purchase order must be the one contained in the baseline/transaction, identified by the transaction identification.", "the purchase order must be the one contained in the baseline/transaction identified by the transaction identification: that is a rule about another message (the baseline), not in this one")]
 public partial class ReportLine1Validator : AbstractValidator<IReportLine1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -28,8 +28,9 @@ public partial class ReportLine1Validator : AbstractValidator<IReportLine1>
         RuleFor(x => x.AccumulatedNetAmount).NotNull().WithMessage("ReportLine1.AccumulatedNetAmount is required (1..1)."); 
         When(x => x.AccumulatedNetAmount is not null, () => RuleFor(x => (string)x.AccumulatedNetAmount!.Currency).NotEmpty().WithMessage("ReportLine1.AccumulatedNetAmount.Currency is required.")); 
 
-        // TransactionAndPurchaseOrderRule: a known issue (docs/KnownRuleChallenges.md), not checked: the purchase order must be the one contained in the baseline/transaction identified by the transaction identification: that is a rule about another message (the baseline), not in this one
+        // TransactionAndPurchaseOrderRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the purchase order must be the one contained in the baseline/transaction identified by the transaction identification: that is a rule about another message (the baseline), not in this one
         //   The transaction identification and purchase order must match, that is, the purchase order must be the one contained in the baseline/transaction, identified by the transaction identification.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TransactionAndPurchaseOrderRule", "ReportLine1", "The transaction identification and purchase order must match, that is, the purchase order must be the one contained in the baseline/transaction, identified by the transaction identification."));
 
         AddHandWrittenRules();
     }

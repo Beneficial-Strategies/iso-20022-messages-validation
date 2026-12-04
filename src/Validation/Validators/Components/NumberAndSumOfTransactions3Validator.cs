@@ -9,13 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements providing the total sum of entries.
 /// </remarks>
+[DelegatedSpecificationRule("CreditDebitIndicatorGuideline", "CreditDebitIndicator should be present when TotalNetEntryAmount is present.", "a guideline of the specification: advice, not a condition", true)]
 public partial class NumberAndSumOfTransactions3Validator : AbstractValidator<INumberAndSumOfTransactions3>
 {
     /// <summary>Validates the type.</summary>
     public NumberAndSumOfTransactions3Validator()
     {
-        // CreditDebitIndicatorGuideline: a guideline of the specification, not a rule to check:
+        // CreditDebitIndicatorGuideline: a guideline of the specification, delegated to the caller:
         //   CreditDebitIndicator should be present when TotalNetEntryAmount is present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "CreditDebitIndicatorGuideline", "NumberAndSumOfTransactions3", "CreditDebitIndicator should be present when TotalNetEntryAmount is present."));
 
         AddHandWrittenRules();
     }

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about a rejected status.
 /// </remarks>
-[UncheckedSpecificationRule("OtherRule", "If Reason/Code/OTHE (Other) is present, then AdditionReasonInformation must be present and the reason for the rejection status must be provided.", "the text names the code OTHE, which is not a value of RejectedStatusReason12Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
+[DelegatedSpecificationRule("OtherRule", "If Reason/Code/OTHE (Other) is present, then AdditionReasonInformation must be present and the reason for the rejection status must be provided.", "the text names the code OTHE, which is not a value of RejectedStatusReason12Code: a mistake in the specification's text, and which value is meant has to be ruled on")]
 public partial class RejectionReason50Validator : AbstractValidator<IRejectionReason50>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -20,8 +20,9 @@ public partial class RejectionReason50Validator : AbstractValidator<IRejectionRe
         RuleFor(x => x.Reason).NotNull().WithMessage("RejectionReason50.Reason is required (1..1)."); 
         RuleFor(x => x.Reason).SetValidator(rejectedReason33ChoiceValidator!);
 
-        // OtherRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names the code OTHE, which is not a value of RejectedStatusReason12Code: a mistake in the specification's text, and which value is meant has to be ruled on
+        // OtherRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names the code OTHE, which is not a value of RejectedStatusReason12Code: a mistake in the specification's text, and which value is meant has to be ruled on
         //   If Reason/Code/OTHE (Other) is present, then AdditionReasonInformation must be present and the reason for the rejection status must be provided.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OtherRule", "RejectionReason50", "If Reason/Code/OTHE (Other) is present, then AdditionReasonInformation must be present and the reason for the rejection status must be provided."));
 
         AddHandWrittenRules();
     }

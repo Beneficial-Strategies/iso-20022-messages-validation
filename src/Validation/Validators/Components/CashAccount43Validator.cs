@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Provides the details to identify an account.
 /// </remarks>
 [SpecificationRule("IdentificationOrProxyPresenceRule", "Identification must be present or proxy must be present.")]
+[DelegatedSpecificationRule("IdentificationAndProxyGuideline", "If the account identification is not defined through a conventional identification such as an email address or a mobile number, then the proxy element should be used for the identification of the account.", "a guideline of the specification: advice, not a condition", true)]
 public partial class CashAccount43Validator : AbstractValidator<ICashAccount43>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -39,8 +40,9 @@ public partial class CashAccount43Validator : AbstractValidator<ICashAccount43>
                 Fail("Identification", "one of these must hold: Identification is present or Proxy is present");
         });
 
-        // IdentificationAndProxyGuideline: a guideline of the specification, not a rule to check:
+        // IdentificationAndProxyGuideline: a guideline of the specification, delegated to the caller:
         //   If the account identification is not defined through a conventional identification such as an email address or a mobile number, then the proxy element should be used for the identification of the account.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "IdentificationAndProxyGuideline", "CashAccount43", "If the account identification is not defined through a conventional identification such as an email address or a mobile number, then the proxy element should be used for the identification of the account."));
 
         AddHandWrittenRules();
     }

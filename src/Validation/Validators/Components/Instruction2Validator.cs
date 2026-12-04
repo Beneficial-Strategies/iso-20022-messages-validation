@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information on the instruction.
 /// </remarks>
+[DelegatedSpecificationRule("VoteInstruction1Guideline", "If instructions are provided via a proxy, then it is recommended that vote instructions are provided via the element Proxy/VoteInstructionForAgendaResolution/VoteInstruction or Proxy/VoteInstructionForAgendaResolution/GlobalVoteInstruction. If instructions are not provided via a proxy, then it is recommended to use the element VoteDetails/VoteInstructionForAgendaResolution/VoteInstruction or VoteDetails/VoteInstructionForAgendaResolution/GlobalVoteInstruction.", "a guideline of the specification: advice, not a condition", true)]
 public partial class Instruction2Validator : AbstractValidator<IInstruction2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -29,8 +30,9 @@ public partial class Instruction2Validator : AbstractValidator<IInstruction2>
         RuleForEach(x => x.MeetingAttendee).SetValidator(individualPerson17Validator!);
         RuleFor(x => x.SpecificInstructionRequest).SetValidator(specificInstructionRequest1Validator!);
 
-        // VoteInstruction1Guideline: a guideline of the specification, not a rule to check:
+        // VoteInstruction1Guideline: a guideline of the specification, delegated to the caller:
         //   If instructions are provided via a proxy, then it is recommended that vote instructions are provided via the element Proxy/VoteInstructionForAgendaResolution/VoteInstruction or Proxy/VoteInstructionForAgendaResolution/GlobalVoteInstruction. If instructions are not provided via a proxy, then it is recommended to use the element VoteDetails/VoteInstructionForAgendaResolution/VoteInstruction or VoteDetails/VoteInstructionForAgendaResolution/GlobalVoteInstruction.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "VoteInstruction1Guideline", "Instruction2", "If instructions are provided via a proxy, then it is recommended that vote instructions are provided via the element Proxy/VoteInstructionForAgendaResolution/VoteInstruction or Proxy/VoteInstructionForAgendaResolution/GlobalVoteInstruction. If instructions are not provided via a proxy, then it is recommended to use the element VoteDetails/VoteInstructionForAgendaResolution/VoteInstruction or VoteDetails/VoteInstructionForAgendaResolution/GlobalVoteInstruction."));
 
         AddHandWrittenRules();
     }

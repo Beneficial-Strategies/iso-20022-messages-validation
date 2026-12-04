@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides the detailed information for the investigation response.
 /// </remarks>
+[DelegatedSpecificationRule("InvestigationDataGuideline", "InvestigationData should only be repeated when the original investigation request contained multiple occurences of the InvestigationData block.", "a guideline of the specification: advice, not a condition", true)]
 public partial class InvestigationData6Validator : AbstractValidator<IInvestigationData6>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -31,8 +32,9 @@ public partial class InvestigationData6Validator : AbstractValidator<IInvestigat
         RuleForEach(x => x.RelatedFileData).SetValidator(fileData1Validator!);
         RuleFor(x => x.ResponseOriginator).SetValidator(party40ChoiceValidator!);
 
-        // InvestigationDataGuideline: a guideline of the specification, not a rule to check:
+        // InvestigationDataGuideline: a guideline of the specification, delegated to the caller:
         //   InvestigationData should only be repeated when the original investigation request contained multiple occurences of the InvestigationData block.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "InvestigationDataGuideline", "InvestigationData6", "InvestigationData should only be repeated when the original investigation request contained multiple occurences of the InvestigationData block."));
 
         AddHandWrittenRules();
     }

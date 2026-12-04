@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies periods of a corporate action.
 /// </remarks>
-[UncheckedSpecificationRule("InterestPeriodRule", "InterestPeriod must be used only if it is different from a normal accrued interest period.", "usage guidance: InterestPeriod is to be used only if it differs from a normal accrued interest period; what a normal period is is not in the message data")]
+[DelegatedSpecificationRule("InterestPeriodRule", "InterestPeriod must be used only if it is different from a normal accrued interest period.", "usage guidance: InterestPeriod is to be used only if it differs from a normal accrued interest period; what a normal period is is not in the message data")]
 public partial class CorporateActionPeriod6Validator : AbstractValidator<ICorporateActionPeriod6>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -32,8 +32,9 @@ public partial class CorporateActionPeriod6Validator : AbstractValidator<ICorpor
         RuleFor(x => x.DepositorySuspensionPeriodForWithdrawalInStreetName).SetValidator(period3ChoiceValidator!);
         RuleFor(x => x.BookClosurePeriod).SetValidator(period3ChoiceValidator!);
 
-        // InterestPeriodRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: InterestPeriod is to be used only if it differs from a normal accrued interest period; what a normal period is is not in the message data
+        // InterestPeriodRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance: InterestPeriod is to be used only if it differs from a normal accrued interest period; what a normal period is is not in the message data
         //   InterestPeriod must be used only if it is different from a normal accrued interest period.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "InterestPeriodRule", "CorporateActionPeriod6", "InterestPeriod must be used only if it is different from a normal accrued interest period."));
 
         AddHandWrittenRules();
     }

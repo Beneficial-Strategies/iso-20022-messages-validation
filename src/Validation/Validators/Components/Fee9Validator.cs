@@ -10,8 +10,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Amount of money associated with a service.
 /// </remarks>
 [SpecificationRule("FeeElementRule", "One of the elements (Basis, StandardAmount, StandardRate, DiscountDetails, RequestedAmount, RequestedRate, NonStandardSLAReference, RecipientIdentification) must be present.")]
-[UncheckedSpecificationRule("StandardFeeAmountCalculation", "If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount.", "Checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.")]
-[UncheckedSpecificationRule("StandardFeeRateCalculation", "If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate.", "Checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work.")]
+[DelegatedSpecificationRule("StandardFeeAmountCalculation", "If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount.", "Checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.")]
+[DelegatedSpecificationRule("StandardFeeRateCalculation", "If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate.", "Checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work.")]
 public partial class Fee9Validator : AbstractValidator<IFee9>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -41,11 +41,13 @@ public partial class Fee9Validator : AbstractValidator<IFee9>
                 Fail("Basis", "one of these must hold: Basis is present or StandardAmount is present or StandardRate is present or DiscountDetails is present or RequestedAmount is present or RequestedRate is present or NonStandardSLAReference is present or RecipientIdentification is present");
         });
 
-        // StandardFeeAmountCalculation: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.
+        // StandardFeeAmountCalculation: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.
         //   If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "StandardFeeAmountCalculation", "Fee9", "If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount."));
 
-        // StandardFeeRateCalculation: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work.
+        // StandardFeeRateCalculation: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work.
         //   If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "StandardFeeRateCalculation", "Fee9", "If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate."));
 
         AddHandWrittenRules();
     }

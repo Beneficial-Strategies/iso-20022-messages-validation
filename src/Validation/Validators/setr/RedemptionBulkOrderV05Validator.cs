@@ -15,7 +15,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// For a single redemption order, the RedemptionOrder message, not the RedemptionBulkOrder message, must be used.
 /// If there are redemption orders for different financial instruments but for the same account, then the RedemptionOrder must be used.
 /// </remarks>
-[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
+[DelegatedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
 public partial class RedemptionBulkOrderV05Validator : AbstractValidator<IRedemptionBulkOrderV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -37,8 +37,9 @@ public partial class RedemptionBulkOrderV05Validator : AbstractValidator<IRedemp
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation5Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 
-        // AccountIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+        // AccountIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
         //   If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AccountIdentificationRule", "RedemptionBulkOrderV05", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in BulkOrderDetails/IndividualOrderDetails/InvestmentAccountDetails must be UNKNOWN."));
 
         AddHandWrittenRules();
     }

@@ -9,7 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the triparty collateral transaction deal.
 /// </remarks>
-[UncheckedSpecificationRule("OvernightFrequencyRateFixingForFloatingOnly", "The Overnight Frequency Rate Fixing flag can be used only for floating rates.", "the text does not say which element makes a rate floating (PricingRateAndIndex holds a Rate or a RateIndexDetails) and names a flag where the element is a choice: no meaning is guessed; to be ruled on")]
+[DelegatedSpecificationRule("OvernightFrequencyRateFixingGuideline", "If the indicator is not present then the default interpretation is that the rate fixing frequency is periodic.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("OvernightFrequencyRateFixingForFloatingOnly", "The Overnight Frequency Rate Fixing flag can be used only for floating rates.", "the text does not say which element makes a rate floating (PricingRateAndIndex holds a Rate or a RateIndexDetails) and names a flag where the element is a choice: no meaning is guessed; to be ruled on")]
 [SpecificationRule("OptionTypePresenceRule", "If OptionType is present then TerminationOption is not allowed.")]
 [SpecificationRule("TerminationOptionPresenceRule", "If TerminationOption is present then OptionType is not allowed.")]
 public partial class DealTransactionDetails6Validator : AbstractValidator<IDealTransactionDetails6>
@@ -32,11 +33,13 @@ public partial class DealTransactionDetails6Validator : AbstractValidator<IDealT
         RuleFor(x => x.DayCountBasis).SetValidator(interestComputationMethodFormat4ChoiceValidator!);
         RuleFor(x => x.OptionType).SetValidator(optionType6ChoiceValidator!);
 
-        // OvernightFrequencyRateFixingGuideline: a guideline of the specification, not a rule to check:
+        // OvernightFrequencyRateFixingGuideline: a guideline of the specification, delegated to the caller:
         //   If the indicator is not present then the default interpretation is that the rate fixing frequency is periodic.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OvernightFrequencyRateFixingGuideline", "DealTransactionDetails6", "If the indicator is not present then the default interpretation is that the rate fixing frequency is periodic."));
 
-        // OvernightFrequencyRateFixingForFloatingOnly: a known issue (docs/KnownRuleChallenges.md), not checked: the text does not say which element makes a rate floating (PricingRateAndIndex holds a Rate or a RateIndexDetails) and names a flag where the element is a choice: no meaning is guessed; to be ruled on
+        // OvernightFrequencyRateFixingForFloatingOnly: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text does not say which element makes a rate floating (PricingRateAndIndex holds a Rate or a RateIndexDetails) and names a flag where the element is a choice: no meaning is guessed; to be ruled on
         //   The Overnight Frequency Rate Fixing flag can be used only for floating rates.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OvernightFrequencyRateFixingForFloatingOnly", "DealTransactionDetails6", "The Overnight Frequency Rate Fixing flag can be used only for floating rates."));
 
         // ── OptionTypePresenceRule ── if OptionType is present: TerminationOption is absent
         // If OptionType is present then TerminationOption is not allowed.

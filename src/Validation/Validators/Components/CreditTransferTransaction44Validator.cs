@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provide further details specific to the individual transaction(s) included in the message.
 /// </remarks>
+[DelegatedSpecificationRule("UltimateDebtorGuideline", "UltimateDebtor may only be present if different from Debtor.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("UltimateCreditorGuideline", "UltimateCreditor may only be present if different from Creditor.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("IntermediaryAgent2Rule", "If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.")]
 [SpecificationRule("IntermediaryAgent3Rule", "If IntermediaryAgent3 is present, then IntermediaryAgent2 must be present.")]
 [SpecificationRule("IntermediaryAgent1Rule", "If IntermediaryAgent1 is present, then CreditorAgent must be present.")]
@@ -22,6 +24,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 [SpecificationRule("PreviousInstructingAgent3AccountRule", "If PreviousInstructingAgent3Account is present, then PreviousInstructingAgent3 must be present.")]
 [SpecificationRule("PreviousInstructingAgent2Rule", "If PreviousInstructingAgent2 is present, then PreviousInstructingAgent1 must be present.")]
 [SpecificationRule("PreviousInstructingAgent3Rule", "If PreviousInstructingAgent3 is present, then PreviousInstructingAgent2 must be present.")]
+[DelegatedSpecificationRule("PreviousInstructingAgent1Guideline", "It is recommended that, when present, PreviousInstructingAgent1 is the closest to the DebtorAgent in the payment chain.", "a guideline of the specification: advice, not a condition", true)]
 public partial class CreditTransferTransaction44Validator : AbstractValidator<ICreditTransferTransaction44>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -80,11 +83,13 @@ public partial class CreditTransferTransaction44Validator : AbstractValidator<IC
         RuleFor(x => x.UnderlyingCustomerCreditTransfer).SetValidator(creditTransferTransaction45Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // UltimateDebtorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateDebtorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateDebtor may only be present if different from Debtor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateDebtorGuideline", "CreditTransferTransaction44", "UltimateDebtor may only be present if different from Debtor."));
 
-        // UltimateCreditorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateCreditorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateCreditor may only be present if different from Creditor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateCreditorGuideline", "CreditTransferTransaction44", "UltimateCreditor may only be present if different from Creditor."));
 
         // ── IntermediaryAgent2Rule ── if IntermediaryAgent2 is present: IntermediaryAgent1 is present
         // If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.
@@ -255,8 +260,9 @@ public partial class CreditTransferTransaction44Validator : AbstractValidator<IC
             }
         });
 
-        // PreviousInstructingAgent1Guideline: a guideline of the specification, not a rule to check:
+        // PreviousInstructingAgent1Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that, when present, PreviousInstructingAgent1 is the closest to the DebtorAgent in the payment chain.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "PreviousInstructingAgent1Guideline", "CreditTransferTransaction44", "It is recommended that, when present, PreviousInstructingAgent1 is the closest to the DebtorAgent in the payment chain."));
 
         AddHandWrittenRules();
     }

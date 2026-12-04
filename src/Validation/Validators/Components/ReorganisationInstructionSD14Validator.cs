@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides additional information regarding corporate action reorganisation instruction details.
 /// </remarks>
+[DelegatedSpecificationRule("ContactPersonGuideline", "ContactPerson is required for voluntary offer instruction transaction (VOIT), protect transaction (PROT) and protect on behalf of another participant transaction (PROP); not required for cover protect instructions like cover protect transaction (COVR), cover protect directly to agent transaction (COVA) and cover protect on behalf of another participant transaction (COVP).", "a guideline of the specification: advice, not a condition", true)]
 public partial class ReorganisationInstructionSD14Validator : AbstractValidator<IReorganisationInstructionSD14>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,8 +22,9 @@ public partial class ReorganisationInstructionSD14Validator : AbstractValidator<
         RuleFor(x => x.RejectionReason).MaximumItems(6).WithMessage("ReorganisationInstructionSD14.RejectionReason may have at most 6 items."); 
         RuleFor(x => x.ContactPerson).SetValidator(contactIdentification5Validator!);
 
-        // ContactPersonGuideline: a guideline of the specification, not a rule to check:
+        // ContactPersonGuideline: a guideline of the specification, delegated to the caller:
         //   ContactPerson is required for voluntary offer instruction transaction (VOIT), protect transaction (PROT) and protect on behalf of another participant transaction (PROP); not required for cover protect instructions like cover protect transaction (COVR), cover protect directly to agent transaction (COVA) and cover protect on behalf of another participant transaction (COVP).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ContactPersonGuideline", "ReorganisationInstructionSD14", "ContactPerson is required for voluntary offer instruction transaction (VOIT), protect transaction (PROT) and protect on behalf of another participant transaction (PROP); not required for cover protect instructions like cover protect transaction (COVR), cover protect directly to agent transaction (COVA) and cover protect on behalf of another participant transaction (COVP)."));
 
         AddHandWrittenRules();
     }

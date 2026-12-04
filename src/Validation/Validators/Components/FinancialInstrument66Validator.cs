@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Security that is a sub-set of an investment fund, and is governed by the same investment fund policy, for example, dividend option or valuation currency.
 /// </remarks>
+[DelegatedSpecificationRule("EMTFundDetailsGuideline", "In the European MiFID Template (EMT) v1, the elements DistributionPolicy and PerformanceFee are not supported.", "a guideline of the specification: advice, not a condition", true)]
 public partial class FinancialInstrument66Validator : AbstractValidator<IFinancialInstrument66>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -18,8 +19,9 @@ public partial class FinancialInstrument66Validator : AbstractValidator<IFinanci
     {
         RuleForEach(x => x.AdditionalInformation).SetValidator(additionalInformation15Validator!);
 
-        // EMTFundDetailsGuideline: a guideline of the specification, not a rule to check:
+        // EMTFundDetailsGuideline: a guideline of the specification, delegated to the caller:
         //   In the European MiFID Template (EMT) v1, the elements DistributionPolicy and PerformanceFee are not supported.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "EMTFundDetailsGuideline", "FinancialInstrument66", "In the European MiFID Template (EMT) v1, the elements DistributionPolicy and PerformanceFee are not supported."));
 
         AddHandWrittenRules();
     }

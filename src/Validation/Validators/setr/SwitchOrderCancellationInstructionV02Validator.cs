@@ -16,8 +16,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// The deadline and acceptance of a cancellation instruction is subject to a service level agreement (SLA). This cancellation message is a cancellation instruction. There is no automatic acceptance of the cancellation instruction.
 /// The rejection or acceptance of a cancellation message instruction is made using an OrderCancellationStatusReport message.
 /// </remarks>
-[UncheckedSpecificationRule("SwitchRule", "The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed e.g. cancellation of a given leg.", "a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message")]
-[UncheckedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/SwitchOrderDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
+[DelegatedSpecificationRule("SwitchRule", "The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed e.g. cancellation of a given leg.", "a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message")]
+[DelegatedSpecificationRule("AccountIdentificationRule", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/SwitchOrderDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
 public partial class SwitchOrderCancellationInstructionV02Validator : AbstractValidator<ISwitchOrderCancellationInstructionV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -32,11 +32,13 @@ public partial class SwitchOrderCancellationInstructionV02Validator : AbstractVa
         RuleFor(x => x.PreviousReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.OrderToBeCancelled).SetValidator(switchOrderInstruction1Validator!);
 
-        // SwitchRule: a known issue (docs/KnownRuleChallenges.md), not checked: a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message
+        // SwitchRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: a rule about what the cancellation of a switch order must be (full, not a given leg), which names no element and is about the order the request refers to, not this message
         //   The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed e.g. cancellation of a given leg.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SwitchRule", "SwitchOrderCancellationInstructionV02", "The cancellation of a switch order must be a full cancellation. Partial cancellations are not allowed e.g. cancellation of a given leg."));
 
-        // AccountIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+        // AccountIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
         //   If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/SwitchOrderDetails/InvestmentAccountDetails must be UNKNOWN.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AccountIdentificationRule", "SwitchOrderCancellationInstructionV02", "If this message is linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in OrderToBeCancelled/SwitchOrderDetails/InvestmentAccountDetails must be UNKNOWN."));
 
         AddHandWrittenRules();
     }

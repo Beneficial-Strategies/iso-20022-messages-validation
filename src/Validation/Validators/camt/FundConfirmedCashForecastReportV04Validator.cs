@@ -25,6 +25,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.camt;
 [SpecificationRule("TradeDate1Rule", "If any occurrence of FundCashForecastDetails is present, then any occurrence of FundOrSubFundDetails/TradeDateTime is not allowed.")]
 [SpecificationRule("TradeDate2Rule", "If FundCashForecastDetails is not present, then at least one occurrence of FundOrSubFundDetails/TradeDateTime must be present.")]
 [SpecificationRule("ConsolidatedNetCashRule", "If ConsolidatedNetCashForecast is present, then at least one occurrence of either FundOrSubFundDetails or FundCashForecastDetails must be present. Both FundOrSubFundDetails and FundCashForecastDetails may be present.")]
+[DelegatedSpecificationRule("FundOrSubFundAndShareClassGuideline", "When using the message to provide cash in and cash out amounts for more than one fund/sub fund, and more than one share classes, (two or more FundOrSubFundDetails sequences and two or more FundCashForecastDetails sequences and used), in this usage there is no way to determine which share class belongs to which fund/sub fund from the message content itself, which may not be desirable and this type of usage should be bilaterally agreed.", "a guideline of the specification: advice, not a condition", true)]
 public partial class FundConfirmedCashForecastReportV04Validator : AbstractValidator<IFundConfirmedCashForecastReportV04>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -121,8 +122,9 @@ public partial class FundConfirmedCashForecastReportV04Validator : AbstractValid
             }
         });
 
-        // FundOrSubFundAndShareClassGuideline: a guideline of the specification, not a rule to check:
+        // FundOrSubFundAndShareClassGuideline: a guideline of the specification, delegated to the caller:
         //   When using the message to provide cash in and cash out amounts for more than one fund/sub fund, and more than one share classes, (two or more FundOrSubFundDetails sequences and two or more FundCashForecastDetails sequences and used), in this usage there is no way to determine which share class belongs to which fund/sub fund from the message content itself, which may not be desirable and this type of usage should be bilaterally agreed.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "FundOrSubFundAndShareClassGuideline", "FundConfirmedCashForecastReportV04", "When using the message to provide cash in and cash out amounts for more than one fund/sub fund, and more than one share classes, (two or more FundOrSubFundDetails sequences and two or more FundCashForecastDetails sequences and used), in this usage there is no way to determine which share class belongs to which fund/sub fund from the message content itself, which may not be desirable and this type of usage should be bilaterally agreed."));
 
         AddHandWrittenRules();
     }

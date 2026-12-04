@@ -9,13 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies additional parameters to the message or transaction.
 /// </remarks>
+[DelegatedSpecificationRule("PartialSettlementGuideline", "Partial settlement information only applies to markets where partial settlement is allowed. The PartialSettlement field should be used as follows: - with code PAIN in the first message(s) (there may be more than one) confirming the partial settlement of an instruction. - with code PARC in the very last message sent to confirm the settlement of the remaining part. For more details, see the relevant market practice document on www.smpg.info.", "a guideline of the specification: advice, not a condition", true)]
 public partial class AdditionalParameters22Validator : AbstractValidator<IAdditionalParameters22>
 {
     /// <summary>Validates the type.</summary>
     public AdditionalParameters22Validator()
     {
-        // PartialSettlementGuideline: a guideline of the specification, not a rule to check:
+        // PartialSettlementGuideline: a guideline of the specification, delegated to the caller:
         //   Partial settlement information only applies to markets where partial settlement is allowed. The PartialSettlement field should be used as follows: - with code PAIN in the first message(s) (there may be more than one) confirming the partial settlement of an instruction. - with code PARC in the very last message sent to confirm the settlement of the remaining part. For more details, see the relevant market practice document on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "PartialSettlementGuideline", "AdditionalParameters22", "Partial settlement information only applies to markets where partial settlement is allowed. The PartialSettlement field should be used as follows: - with code PAIN in the first message(s) (there may be more than one) confirming the partial settlement of an instruction. - with code PARC in the very last message sent to confirm the settlement of the remaining part. For more details, see the relevant market practice document on www.smpg.info."));
 
         AddHandWrittenRules();
     }

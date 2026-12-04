@@ -10,9 +10,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Provides the cancellation requests data in the report.
 /// </remarks>
 [SpecificationRule("CashAccountRule", "CashAccount must be present or Cancellation(*)/CashAccount must be present, but not both.")]
-[UncheckedSpecificationRule("CashAccountOwnerRule", "CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both.", "the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[DelegatedSpecificationRule("CashAccountOwnerRule", "CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both.", "the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
 [SpecificationRule("ProcessingStatusRule", "ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both.")]
-[UncheckedSpecificationRule("CashAccountServicerRule", "CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both.", "the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[DelegatedSpecificationRule("CashAccountServicerRule", "CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both.", "the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
 public partial class IntraBalanceCancellation5Validator : AbstractValidator<IIntraBalanceCancellation5>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -66,8 +66,9 @@ public partial class IntraBalanceCancellation5Validator : AbstractValidator<IInt
             }
         });
 
-        // CashAccountOwnerRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+        // CashAccountOwnerRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names Cancellation(*)/AccountOwner, but this type has no such element (a Cancellation has CashAccountOwner, and a Modification type has no Cancellation): the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CashAccountOwnerRule", "IntraBalanceCancellation5", "CashAccountOwner must be present or Cancellation(*)/AccountOwner must be present, but not both."));
 
         // ── ProcessingStatusRule ── if ProcessingStatus is absent: Cancellation is present and Cancellation[*].ProcessingStatus is present; and if ProcessingStatus is present: Cancellation[*].ProcessingStatus is absent
         // ProcessingStatus must be present or Cancellation(*)/ProcessingStatus must be present, but not both.
@@ -104,8 +105,9 @@ public partial class IntraBalanceCancellation5Validator : AbstractValidator<IInt
             }
         });
 
-        // CashAccountServicerRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+        // CashAccountServicerRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names Cancellation(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CashAccountServicerRule", "IntraBalanceCancellation5", "CashAccountServicer must be present or Cancellation(*)/AccountOwner must be present, but not both."));
 
         AddHandWrittenRules();
     }

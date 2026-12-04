@@ -24,7 +24,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 [SpecificationRule("MatchingStatusPresenceRule", "If ProcessingStatus, InferredMatchingStatus and SettlementStatus are absent, then MatchingStatus must be present.")]
 [SpecificationRule("SettlementStatusPresenceRule", "If ProcessingStatus, InferredMatchingStatus and MatchingStatus are absent, then SettlementStatus must be present.")]
 [SpecificationRule("InferredMatchingStatusStatusPresenceRule", "If ProcessingStatus, MatchingStatus and SettlementStatus are absent, then InferredMatchingStatus must be present.")]
-[UncheckedSpecificationRule("SettlementStatusAndMatchedRule", "If settlement status/reason is present alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "States what a combination of elements means (a settlement status reason alone means that the transaction is matched): depends on meaning.")]
+[DelegatedSpecificationRule("SettlementStatusAndMatchedRule", "If settlement status/reason is present alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "States what a combination of elements means (a settlement status reason alone means that the transaction is matched): depends on meaning.")]
+[DelegatedSpecificationRule("SecuritiesMarketPracticeGroupGuideline", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.", "a guideline of the specification: advice, not a condition", true)]
 public partial class SecuritiesSettlementTransactionStatusAdviceV12Validator : AbstractValidator<ISecuritiesSettlementTransactionStatusAdviceV12>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -100,11 +101,13 @@ public partial class SecuritiesSettlementTransactionStatusAdviceV12Validator : A
             }
         });
 
-        // SettlementStatusAndMatchedRule: a known issue (docs/KnownRuleChallenges.md), not checked: States what a combination of elements means (a settlement status reason alone means that the transaction is matched): depends on meaning.
+        // SettlementStatusAndMatchedRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: States what a combination of elements means (a settlement status reason alone means that the transaction is matched): depends on meaning.
         //   If settlement status/reason is present alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SettlementStatusAndMatchedRule", "SecuritiesSettlementTransactionStatusAdviceV12", "If settlement status/reason is present alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer)."));
 
-        // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, not a rule to check:
+        // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, delegated to the caller:
         //   The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "SecuritiesMarketPracticeGroupGuideline", "SecuritiesSettlementTransactionStatusAdviceV12", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info."));
 
         AddHandWrittenRules();
     }

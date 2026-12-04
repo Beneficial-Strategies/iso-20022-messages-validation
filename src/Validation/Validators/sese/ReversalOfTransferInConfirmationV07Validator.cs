@@ -17,7 +17,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// The message identification of the TransferInConfirmation message in which the transfer confirmation was conveyed may also be quoted in PreviousReference.
 /// The message reference (MessageIdentification) of the TransferInInstruction message in which the transfer instruction was conveyed may also be quoted in RelatedReference.
 /// </remarks>
-[UncheckedSpecificationRule("EffectiveTradeDateRule", "If Function is ADVI (Advice) or Function is not present, and Reversal/TransferInConfirmationDetails is present, then EffectiveTransferDate must be present.", "The text requires EffectiveTransferDate, an element that the message does not have (the confirmation details carry EffectiveSettlementDate): a defect of the specification; no reading is guessed.")]
+[DelegatedSpecificationRule("EffectiveTradeDateRule", "If Function is ADVI (Advice) or Function is not present, and Reversal/TransferInConfirmationDetails is present, then EffectiveTransferDate must be present.", "The text requires EffectiveTransferDate, an element that the message does not have (the confirmation details carry EffectiveSettlementDate): a defect of the specification; no reading is guessed.")]
 public partial class ReversalOfTransferInConfirmationV07Validator : AbstractValidator<IReversalOfTransferInConfirmationV07>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -37,8 +37,9 @@ public partial class ReversalOfTransferInConfirmationV07Validator : AbstractVali
         RuleFor(x => x.MarketPracticeVersion).SetValidator(marketPracticeVersion1Validator!);
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation4Validator!);
 
-        // EffectiveTradeDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: The text requires EffectiveTransferDate, an element that the message does not have (the confirmation details carry EffectiveSettlementDate): a defect of the specification; no reading is guessed.
+        // EffectiveTradeDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: The text requires EffectiveTransferDate, an element that the message does not have (the confirmation details carry EffectiveSettlementDate): a defect of the specification; no reading is guessed.
         //   If Function is ADVI (Advice) or Function is not present, and Reversal/TransferInConfirmationDetails is present, then EffectiveTransferDate must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "EffectiveTradeDateRule", "ReversalOfTransferInConfirmationV07", "If Function is ADVI (Advice) or Function is not present, and Reversal/TransferInConfirmationDetails is present, then EffectiveTransferDate must be present."));
 
         AddHandWrittenRules();
     }

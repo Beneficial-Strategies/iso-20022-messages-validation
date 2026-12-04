@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Net position of a segregated holding, in a single security, within the overall position held in a securities account at a specified place of safekeeping.
 /// </remarks>
+[DelegatedSpecificationRule("AggregateQuantityGuideline", "The AggregateQuantity should be the sum of AvailableQuantity and NonAvailableQuantity if AvailableQuantityand NonAvailableQuantity are both present.", "a guideline of the specification: advice, not a condition", true)]
 public partial class AggregateBalancePerSafekeepingPlace1Validator : AbstractValidator<IAggregateBalancePerSafekeepingPlace1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -34,8 +35,9 @@ public partial class AggregateBalancePerSafekeepingPlace1Validator : AbstractVal
         RuleForEach(x => x.BalanceBreakdownDetails).SetValidator(subBalanceInformation1Validator!);
         RuleForEach(x => x.AdditionalBalanceBreakdownDetails).SetValidator(additionalBalanceInformationValidator!);
 
-        // AggregateQuantityGuideline: a guideline of the specification, not a rule to check:
+        // AggregateQuantityGuideline: a guideline of the specification, delegated to the caller:
         //   The AggregateQuantity should be the sum of AvailableQuantity and NonAvailableQuantity if AvailableQuantityand NonAvailableQuantity are both present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AggregateQuantityGuideline", "AggregateBalancePerSafekeepingPlace1", "The AggregateQuantity should be the sum of AvailableQuantity and NonAvailableQuantity if AvailableQuantityand NonAvailableQuantity are both present."));
 
         AddHandWrittenRules();
     }

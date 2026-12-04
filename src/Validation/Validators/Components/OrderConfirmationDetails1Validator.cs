@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Order confirmation details.
 /// </remarks>
-[UncheckedSpecificationRule("OrderReferenceRule", "If the confirmation message was not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.", "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated")]
+[DelegatedSpecificationRule("OrderReferenceRule", "If the confirmation message was not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.", "whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated")]
 [SpecificationRule("RelatedPartiesDetailsRule", "Either RelatedPartiesDetails or BulkExecutionDetails/IndividualExecutionDetails/RelatedPartiesDetails may be present, but not both.")]
 public partial class OrderConfirmationDetails1Validator : AbstractValidator<IOrderConfirmationDetails1>
 {
@@ -27,8 +27,9 @@ public partial class OrderConfirmationDetails1Validator : AbstractValidator<IOrd
         RuleForEach(x => x.RelatedPartyDetails).SetValidator(intermediary9Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 
-        // OrderReferenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated
+        // OrderReferenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether the message was solicited by the receiver is not in the message data (no element says it), so the condition cannot be evaluated
         //   If the confirmation message was not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OrderReferenceRule", "OrderConfirmationDetails1", "If the confirmation message was not solicited by the receiver, then the value of the OrderReference element in every occurrence of BulkExecutionDetails/IndividualExecutionDetails must be UNSOLICITED."));
 
         // ── RelatedPartiesDetailsRule ── if RelatedPartyDetails is present: BulkExecutionDetails.IndividualExecutionDetails[*].RelatedPartyDetails[*] is absent
         // Either RelatedPartiesDetails or BulkExecutionDetails/IndividualExecutionDetails/RelatedPartiesDetails may be present, but not both.

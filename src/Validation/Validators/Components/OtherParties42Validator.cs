@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Other parties information.
 /// </remarks>
-[UncheckedSpecificationRule("InvestorCountryCodeRule", "If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.", "Explains what a country code means (the nationality of the investor); it states no check on the data")]
+[DelegatedSpecificationRule("InvestorCountryCodeRule", "If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.", "Explains what a country code means (the nationality of the investor); it states no check on the data")]
 public partial class OtherParties42Validator : AbstractValidator<IOtherParties42>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -22,8 +22,9 @@ public partial class OtherParties42Validator : AbstractValidator<IOtherParties42
         RuleFor(x => x.StockExchange).SetValidator(partyIdentification157Validator!);
         RuleFor(x => x.TradeRegulator).SetValidator(partyIdentification157Validator!);
 
-        // InvestorCountryCodeRule: a known issue (docs/KnownRuleChallenges.md), not checked: Explains what a country code means (the nationality of the investor); it states no check on the data
+        // InvestorCountryCodeRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Explains what a country code means (the nationality of the investor); it states no check on the data
         //   If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "InvestorCountryCodeRule", "OtherParties42", "If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation."));
 
         AddHandWrittenRules();
     }

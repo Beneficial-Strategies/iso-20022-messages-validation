@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// General information about the corporate action event.
 /// </remarks>
+[DelegatedSpecificationRule("OfficialCorporateActionEventReferenceGuideline", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the structure and usage of the Official Corporate Action Event Reference (COAF). These recommendations are available in the SMPG Global Market Practices Part 1 document on www.smpg.info.", "a guideline of the specification: advice, not a condition", true)]
 public partial class CorporateActionGeneralInformation181Validator : AbstractValidator<ICorporateActionGeneralInformation181>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -22,8 +23,9 @@ public partial class CorporateActionGeneralInformation181Validator : AbstractVal
         RuleFor(x => x.EventType).SetValidator(corporateActionEventType111ChoiceValidator!);
         RuleFor(x => x.FinancialInstrumentIdentification).SetValidator(securityIdentification19Validator!);
 
-        // OfficialCorporateActionEventReferenceGuideline: a guideline of the specification, not a rule to check:
+        // OfficialCorporateActionEventReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   The Securities Market Practice Group (SMPG) has published market practice recommendations on the structure and usage of the Official Corporate Action Event Reference (COAF). These recommendations are available in the SMPG Global Market Practices Part 1 document on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OfficialCorporateActionEventReferenceGuideline", "CorporateActionGeneralInformation181", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the structure and usage of the Official Corporate Action Event Reference (COAF). These recommendations are available in the SMPG Global Market Practices Part 1 document on www.smpg.info."));
 
         AddHandWrittenRules();
     }

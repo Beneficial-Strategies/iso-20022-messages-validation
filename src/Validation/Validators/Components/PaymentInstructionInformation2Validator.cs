@@ -11,6 +11,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// </remarks>
 [SpecificationRule("ChargeBearerRule", "If ChargeBearer is present, then DirectDebitTransactionInformation/ChargeBearer is not allowed. If DirectDebitTransactionInformation/ChargeBearer is present, then ChargeBearer is not allowed. DirectDebitTransactionInformation/ChargeBearer and ChargeBearer may both be absent.")]
 [SpecificationRule("ChargesAccountAgentRule", "If ChargesAccountAgent is present, it must contain a branch of the CreditorAgent. It must not contain a completely different financial institution.")]
+[DelegatedSpecificationRule("UltimateCreditorGuideline", "UltimateCreditor may only be present if different from Creditor.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("ChargesAccountRule", "If ChargesAccountAgent is present, then ChargesAccount must be present.")]
 [SpecificationRule("PaymentTypeInformationRule", "If PaymentTypeInformation is present, then DirectDebitTransactionInformation/PaymentTypeInformation is not allowed.")]
 public partial class PaymentInstructionInformation2Validator : AbstractValidator<IPaymentInstructionInformation2>
@@ -77,8 +78,9 @@ public partial class PaymentInstructionInformation2Validator : AbstractValidator
             }
         });
 
-        // UltimateCreditorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateCreditorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateCreditor may only be present if different from Creditor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateCreditorGuideline", "PaymentInstructionInformation2", "UltimateCreditor may only be present if different from Creditor."));
 
         // ── ChargesAccountRule ── if ChargesAccountAgent is present: ChargesAccount is present
         // If ChargesAccountAgent is present, then ChargesAccount must be present.

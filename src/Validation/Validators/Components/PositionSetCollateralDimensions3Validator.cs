@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Variables related to derivatives that are used to group derivatives together into positions for collateral position sets and currency collateral position sets reports.
 /// </remarks>
-[UncheckedSpecificationRule("OneElementPresentRule", "At least one element must be present.", "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed")]
+[DelegatedSpecificationRule("OneElementPresentRule", "At least one element must be present.", "the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed")]
 public partial class PositionSetCollateralDimensions3Validator : AbstractValidator<IPositionSetCollateralDimensions3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -28,8 +28,9 @@ public partial class PositionSetCollateralDimensions3Validator : AbstractValidat
         When(x => x.ExcessCollateralPostedCurrency is not null, () => RuleFor(x => x.ExcessCollateralPostedCurrency!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
         When(x => x.ExcessCollateralReceivedCurrency is not null, () => RuleFor(x => x.ExcessCollateralReceivedCurrency!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
 
-        // OneElementPresentRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed
+        // OneElementPresentRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text does not say which elements are meant ('at least one element'), and the fourteen types that carry it have different members, some of them settings and not content: no reading is guessed
         //   At least one element must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OneElementPresentRule", "PositionSetCollateralDimensions3", "At least one element must be present."));
 
         AddHandWrittenRules();
     }

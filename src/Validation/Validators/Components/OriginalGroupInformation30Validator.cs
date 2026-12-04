@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Provides information on the original group, to which the message refers.
 /// </remarks>
 [SpecificationRule("StatusReasonInformationRule", "If GroupStatus is present and is different from RJCT or PDNG then StatusReasonInformation/AdditionalInformation must be absent.")]
+[DelegatedSpecificationRule("NumberOfTransactionPerStatusGuideline", "OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupStatus equals 'PART'.", "a guideline of the specification: advice, not a condition", true)]
 public partial class OriginalGroupInformation30Validator : AbstractValidator<IOriginalGroupInformation30>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -36,8 +37,9 @@ public partial class OriginalGroupInformation30Validator : AbstractValidator<IOr
             }
         });
 
-        // NumberOfTransactionPerStatusGuideline: a guideline of the specification, not a rule to check:
+        // NumberOfTransactionPerStatusGuideline: a guideline of the specification, delegated to the caller:
         //   OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupStatus equals 'PART'.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "NumberOfTransactionPerStatusGuideline", "OriginalGroupInformation30", "OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupStatus equals 'PART'."));
 
         AddHandWrittenRules();
     }

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Environment of the transaction.
 /// </remarks>
-[UncheckedSpecificationRule("OneElementPresenceRule", "At least one of these subelements mut be present.", "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.")]
+[DelegatedSpecificationRule("OneElementPresenceRule", "At least one of these subelements mut be present.", "The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.")]
 public partial class CardPaymentEnvironment82Validator : AbstractValidator<ICardPaymentEnvironment82>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -45,8 +45,9 @@ public partial class CardPaymentEnvironment82Validator : AbstractValidator<ICard
         RuleFor(x => x.ProtectedCardholderData).SetValidator(contentInformationType40Validator!);
         RuleFor(x => x.SaleEnvironment).SetValidator(retailerSaleEnvironment2Validator!);
 
-        // OneElementPresenceRule: a known issue (docs/KnownRuleChallenges.md), not checked: The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.
+        // OneElementPresenceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: The text does not say which subelements are meant ('these'), and the eight types that carry it have different members, some of them settings and not content (a flag, a version): no reading is guessed, so the rule is not checked.
         //   At least one of these subelements mut be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OneElementPresenceRule", "CardPaymentEnvironment82", "At least one of these subelements mut be present."));
 
         AddHandWrittenRules();
     }

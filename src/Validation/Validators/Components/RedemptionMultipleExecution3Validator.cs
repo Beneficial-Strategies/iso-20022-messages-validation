@@ -10,7 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Execution of a redemption order.
 /// </remarks>
 [SpecificationRule("BulkCashSettlementDetails2Rule", "Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.")]
-[UncheckedSpecificationRule("SettlementCurrency4Rule", "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails.", "the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed")]
+[DelegatedSpecificationRule("SettlementCurrency4Rule", "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails.", "the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed")]
 [SpecificationRule("CashSettlementDateRule", "Either CashSettlementDate is present or all occurrences of IndividualExecutionDetails/CashSettlementDate are present, but not both.")]
 [SpecificationRule("OrderOriginatorEligibility3Rule", "Either InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of IndividualExecutionDetails/RelatedPartiesDetails/OrderOriginatorEligibility) may be present, but not both.")]
 public partial class RedemptionMultipleExecution3Validator : AbstractValidator<IRedemptionMultipleExecution3>
@@ -47,8 +47,9 @@ public partial class RedemptionMultipleExecution3Validator : AbstractValidator<I
             }
         });
 
-        // SettlementCurrency4Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed
+        // SettlementCurrency4Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed
         //   If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SettlementCurrency4Rule", "RedemptionMultipleExecution3", "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails."));
 
         // ── CashSettlementDateRule ── if CashSettlementDate is absent: IndividualExecutionDetails is present and IndividualExecutionDetails[*].CashSettlementDate is present; and if CashSettlementDate is present: IndividualExecutionDetails[*].CashSettlementDate is absent
         // Either CashSettlementDate is present or all occurrences of IndividualExecutionDetails/CashSettlementDate are present, but not both.

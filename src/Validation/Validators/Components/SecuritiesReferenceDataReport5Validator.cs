@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the securities reference data for the required financial instruments.
 /// </remarks>
-[UncheckedSpecificationRule("ValidDebtMaturityDateRule", "DebtInstrumentAttributes/MaturityDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate.", "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.")]
-[UncheckedSpecificationRule("ValidDerivativeExpiryDateRule", "DerivativesInstrumentAttributes/ExpiryDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate.", "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.")]
+[DelegatedSpecificationRule("ValidDebtMaturityDateRule", "DebtInstrumentAttributes/MaturityDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate.", "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.")]
+[DelegatedSpecificationRule("ValidDerivativeExpiryDateRule", "DerivativesInstrumentAttributes/ExpiryDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate.", "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.")]
 public partial class SecuritiesReferenceDataReport5Validator : AbstractValidator<ISecuritiesReferenceDataReport5>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -31,11 +31,13 @@ public partial class SecuritiesReferenceDataReport5Validator : AbstractValidator
         RuleFor(x => x.DerivativeInstrumentAttributes).SetValidator(derivativeInstrument5Validator!);
         RuleFor(x => x.TechnicalAttributes).SetValidator(recordTechnicalData3Validator!);
 
-        // ValidDebtMaturityDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.
+        // ValidDebtMaturityDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.
         //   DebtInstrumentAttributes/MaturityDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValidDebtMaturityDateRule", "SecuritiesReferenceDataReport5", "DebtInstrumentAttributes/MaturityDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate."));
 
-        // ValidDerivativeExpiryDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.
+        // ValidDerivativeExpiryDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.
         //   DerivativesInstrumentAttributes/ExpiryDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValidDerivativeExpiryDateRule", "SecuritiesReferenceDataReport5", "DerivativesInstrumentAttributes/ExpiryDate cannot be a date earlier than TradingVenueRelatedAttributes/FirstTradeDate, TradingVenueRelatedAttributes/RequestForAdmissionDate or TradingVenueRelatedAttributes/AdmissionApprovalDate."));
 
         AddHandWrittenRules();
     }

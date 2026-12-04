@@ -159,3 +159,26 @@ public record AgreementCandidate(string Rule, string Type, string Element);
 /// <param name="Type">The name of the type that holds the block (<c>BankToCustomerStatementV10</c>), or of the block itself when the rule is about the component (<c>SupplementaryData1</c>).</param>
 /// <param name="Block">The block of supplementary data, the <c>ISupplementaryData1</c> of the message: the caller reads its <c>PlaceAndName</c> and its <c>Envelope</c>.</param>
 public record SupplementaryDataCandidate(string Rule, string Type, ISupplementaryData1 Block);
+
+/// <summary>
+/// An object that a rule of the specification leaves to the caller to judge, as <see cref="IDelegatedRuleChangesRuleBehavior.JudgeRule"/> is given it. Like the context, it is not sealed.
+/// </summary>
+/// <param name="Rule">The name of the rule, which is also the member of the context that holds its settings.</param>
+/// <param name="Text">The text of the rule in the specification.</param>
+/// <param name="Type">The name of the type that carries the rule (<c>SettlementDetails43</c>).</param>
+/// <param name="Data">The object being examined: the instance of that type.</param>
+/// <param name="Container">The object that holds <paramref name="Data"/> (the component above it, or the message), or <see langword="null"/> when it is the message.</param>
+public record DelegatedRuleCandidate(string Rule, string Text, string Type, object Data, object? Container);
+
+/// <summary>An object that a guideline of the specification is about, as <see cref="IGuidelineChangesRuleBehavior.CheckGuideline"/> is given it.</summary>
+/// <param name="Rule">The name of the guideline, which is also the member of the context that holds its settings.</param>
+/// <param name="Text">The text of the guideline in the specification.</param>
+/// <param name="Type">The name of the type that carries the guideline.</param>
+/// <param name="Data">The object being examined: the instance of that type.</param>
+/// <param name="Container">The object that holds <paramref name="Data"/>, or <see langword="null"/> when it is the message.</param>
+public record GuidelineCandidate(string Rule, string Text, string Type, object Data, object? Container);
+
+/// <summary>A way the data departs from a guideline.</summary>
+/// <param name="Message">What departs from the guideline.</param>
+/// <param name="Property">The member of the examined object it concerns, if any (<c>Narrative</c>); the failure names it.</param>
+public record GuidelineViolation(string Message, string? Property = null);

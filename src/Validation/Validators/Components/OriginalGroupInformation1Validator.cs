@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Unique and unambiguous identifier of the group of transactions as assigned by the original instructing party.
 /// </remarks>
 [SpecificationRule("StatusReasonInformationRule", "StatusReasonInformation/AdditionalStatusReasonInformation may only be present when GroupStatus is present and is equal to RJCTor PDNG.")]
+[DelegatedSpecificationRule("NumberOfTransactionPerStatusGuideline", "OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupStatus equals 'PART'.", "a guideline of the specification: advice, not a condition", true)]
 public partial class OriginalGroupInformation1Validator : AbstractValidator<IOriginalGroupInformation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -38,8 +39,9 @@ public partial class OriginalGroupInformation1Validator : AbstractValidator<IOri
             }
         });
 
-        // NumberOfTransactionPerStatusGuideline: a guideline of the specification, not a rule to check:
+        // NumberOfTransactionPerStatusGuideline: a guideline of the specification, delegated to the caller:
         //   OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupStatus equals 'PART'.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "NumberOfTransactionPerStatusGuideline", "OriginalGroupInformation1", "OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupStatus equals 'PART'."));
 
         AddHandWrittenRules();
     }

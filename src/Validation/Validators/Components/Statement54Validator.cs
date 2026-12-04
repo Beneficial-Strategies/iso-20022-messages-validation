@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics of the statement.
 /// </remarks>
-[UncheckedSpecificationRule("StatementTypeRule", "If StatementType is used, then the statement requested must be a SecuritiesBalanceAccountingReport, a SecuritiesBalanceCustodyReport or a SecuritiesTransactionPostingReport.", "depends on which statement is requested (a SecuritiesBalanceAccountingReport, a SecuritiesBalanceCustodyReport or a SecuritiesTransactionPostingReport), which is the kind of message and not an element of this type")]
-[UncheckedSpecificationRule("StatementBasisRule", "If StatementBasis is used, then the statement requested must be a SecuritiesBalanceAccountingReport or a SecuritiesBalanceCustodyReport.", "depends on which statement is requested (a SecuritiesBalanceAccountingReport or a SecuritiesBalanceCustodyReport), which is the kind of message and not an element of this type")]
+[DelegatedSpecificationRule("StatementTypeRule", "If StatementType is used, then the statement requested must be a SecuritiesBalanceAccountingReport, a SecuritiesBalanceCustodyReport or a SecuritiesTransactionPostingReport.", "depends on which statement is requested (a SecuritiesBalanceAccountingReport, a SecuritiesBalanceCustodyReport or a SecuritiesTransactionPostingReport), which is the kind of message and not an element of this type")]
+[DelegatedSpecificationRule("StatementBasisRule", "If StatementBasis is used, then the statement requested must be a SecuritiesBalanceAccountingReport or a SecuritiesBalanceCustodyReport.", "depends on which statement is requested (a SecuritiesBalanceAccountingReport or a SecuritiesBalanceCustodyReport), which is the kind of message and not an element of this type")]
 public partial class Statement54Validator : AbstractValidator<IStatement54>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -28,11 +28,13 @@ public partial class Statement54Validator : AbstractValidator<IStatement54>
         RuleFor(x => x.StatementBasis).SetValidator(statementBasis9ChoiceValidator!);
         RuleFor(x => x.StatementType).SetValidator(statementType6ChoiceValidator!);
 
-        // StatementTypeRule: a known issue (docs/KnownRuleChallenges.md), not checked: depends on which statement is requested (a SecuritiesBalanceAccountingReport, a SecuritiesBalanceCustodyReport or a SecuritiesTransactionPostingReport), which is the kind of message and not an element of this type
+        // StatementTypeRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: depends on which statement is requested (a SecuritiesBalanceAccountingReport, a SecuritiesBalanceCustodyReport or a SecuritiesTransactionPostingReport), which is the kind of message and not an element of this type
         //   If StatementType is used, then the statement requested must be a SecuritiesBalanceAccountingReport, a SecuritiesBalanceCustodyReport or a SecuritiesTransactionPostingReport.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "StatementTypeRule", "Statement54", "If StatementType is used, then the statement requested must be a SecuritiesBalanceAccountingReport, a SecuritiesBalanceCustodyReport or a SecuritiesTransactionPostingReport."));
 
-        // StatementBasisRule: a known issue (docs/KnownRuleChallenges.md), not checked: depends on which statement is requested (a SecuritiesBalanceAccountingReport or a SecuritiesBalanceCustodyReport), which is the kind of message and not an element of this type
+        // StatementBasisRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: depends on which statement is requested (a SecuritiesBalanceAccountingReport or a SecuritiesBalanceCustodyReport), which is the kind of message and not an element of this type
         //   If StatementBasis is used, then the statement requested must be a SecuritiesBalanceAccountingReport or a SecuritiesBalanceCustodyReport.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "StatementBasisRule", "Statement54", "If StatementBasis is used, then the statement requested must be a SecuritiesBalanceAccountingReport or a SecuritiesBalanceCustodyReport."));
 
         AddHandWrittenRules();
     }

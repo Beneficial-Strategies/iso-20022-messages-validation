@@ -10,8 +10,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Traded venue related fields.
 /// </remarks>
 [SpecificationRule("ValidateAdmissionIssuerRule", "When IssuerRequest is equal to true, then AdmissionApprovalDateByIssuer must be present.")]
-[UncheckedSpecificationRule("ValidMICRule", "Market Identification code must be an active market at the time of reporting.", "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data")]
-[UncheckedSpecificationRule("ValidTerminationDateRule", "TerminationDate cannot be a date earlier than FirstTradeDate, RequestForAdmissionDate or AdmissionApprovalDate.", "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.")]
+[DelegatedSpecificationRule("ValidMICRule", "Market Identification code must be an active market at the time of reporting.", "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data")]
+[DelegatedSpecificationRule("ValidTerminationDateRule", "TerminationDate cannot be a date earlier than FirstTradeDate, RequestForAdmissionDate or AdmissionApprovalDate.", "Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.")]
 public partial class TradingVenueAttributes1Validator : AbstractValidator<ITradingVenueAttributes1>
 {
     /// <summary>Validates the type.</summary>
@@ -33,11 +33,13 @@ public partial class TradingVenueAttributes1Validator : AbstractValidator<ITradi
             }
         });
 
-        // ValidMICRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
+        // ValidMICRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
         //   Market Identification code must be an active market at the time of reporting.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValidMICRule", "TradingVenueAttributes1", "Market Identification code must be an active market at the time of reporting."));
 
-        // ValidTerminationDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.
+        // ValidTerminationDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (a date is not earlier than another), but the vocabulary has no date order: a follow-up of the area work.
         //   TerminationDate cannot be a date earlier than FirstTradeDate, RequestForAdmissionDate or AdmissionApprovalDate.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValidTerminationDateRule", "TradingVenueAttributes1", "TerminationDate cannot be a date earlier than FirstTradeDate, RequestForAdmissionDate or AdmissionApprovalDate."));
 
         AddHandWrittenRules();
     }

@@ -172,18 +172,20 @@ class Unsupported(Exception):
 # data, not a different element; the list is the whole of what the data has, found by generating every expression.
 RULE_KINDS = {}      # the rules of this run by name, and the settings each reads: "rule" (a severity only), "coexistence", "occurrence", "misplaced"
 RULE_CONFLICTS = []  # a name that two readings give different kinds: the settings of a rule must be of one type
-RESERVED_MEMBERS = {"Default", "Rule", "SettingsOf", "WithRules", "SetAllSeverity", "WithCoexistence", "WithOccurrenceKey", "WithMisplacedValueFilter", "WithAgreement", "WithSupplementaryDataCheck", "WithCustomValidations", "CustomValidations", "CustomProperties", "SetCustomProperty", "GetCustomProperty", "TryGetCustomProperty",
+RESERVED_MEMBERS = {"Default", "Rule", "SettingsOf", "WithRules", "SetAllSeverity", "WithCoexistence", "WithOccurrenceKey", "WithMisplacedValueFilter", "WithAgreement", "WithSupplementaryDataCheck", "WithRuleJudgement", "WithGuidelineCheck", "WithCustomValidations", "CustomValidations", "CustomProperties", "SetCustomProperty", "GetCustomProperty", "TryGetCustomProperty",
                     "WithMessageUpdater", "UpdateContextForMessage", "EqualityContract", "Equals", "GetHashCode", "ToString", "GetType", "Deconstruct", "MemberwiseClone"}
 SEVERITY = "ISeverityChangesRuleBehavior"
 # the settings a rule of each kind has: the record, and the interfaces it implements (what a rule reads is told by its interfaces, not by its class: a rule may have a record of its own, declared in
 # rule-types.json, and be swept by the same methods)
+DELEGATES = ["IDelegatedRuleChangesRuleBehavior", "IGuidelineChangesRuleBehavior"]  # every rule can be given to the caller, so every settings record has them (they are members of RuleSettings)
 RULE_SETTINGS = {
-    "rule": ("RuleSettings", [SEVERITY]),
-    "coexistence": ("CoexistenceRuleSettings", [SEVERITY, "ICoexistenceWith15022ChangesRuleBehavior"]),
-    "occurrence": ("OccurrenceRuleSettings", [SEVERITY, "IOccurrenceKeyChangesRuleBehavior"]),
-    "misplaced": ("MisplacedValueRuleSettings", [SEVERITY, "IMisplacedValueReportingChangesRuleBehavior"]),
-    "agreement": ("AgreementRuleSettings", [SEVERITY, "IAgreementChangesRuleBehavior"]),
-    "supplementary": ("SupplementaryDataRuleSettings", [SEVERITY, "ISupplementaryDataChangesRuleBehavior"]),
+    "rule": ("RuleSettings", [SEVERITY, *DELEGATES]),
+    "coexistence": ("CoexistenceRuleSettings", [SEVERITY, "ICoexistenceWith15022ChangesRuleBehavior", *DELEGATES]),
+    "occurrence": ("OccurrenceRuleSettings", [SEVERITY, "IOccurrenceKeyChangesRuleBehavior", *DELEGATES]),
+    "misplaced": ("MisplacedValueRuleSettings", [SEVERITY, "IMisplacedValueReportingChangesRuleBehavior", *DELEGATES]),
+    "agreement": ("AgreementRuleSettings", [SEVERITY, "IAgreementChangesRuleBehavior", *DELEGATES]),
+    "supplementary": ("SupplementaryDataRuleSettings", [SEVERITY, "ISupplementaryDataChangesRuleBehavior", *DELEGATES]),
+    "guideline": ("GuidelineRuleSettings", [SEVERITY, *DELEGATES]),
 }
 RULE_SETTINGS_TYPES = {k: v[0] for k, v in RULE_SETTINGS.items()}
 # one method of IsoValidationContext for each capability: (name, parameter, interface, assignment, what it does)
@@ -198,6 +200,10 @@ SWEEPS = [
      "a misplaced value is reported only where <paramref name=\"report\"/> says so, for every rule that implements <see cref=\"IMisplacedValueReportingChangesRuleBehavior\"/>"),
     ("WithAgreement", "Func<AgreementCandidate, bool> isAgreed", "IAgreementChangesRuleBehavior", "IsAgreed = isAgreed",
      "<paramref name=\"isAgreed\"/> says whether the use of an element was agreed, for every rule that implements <see cref=\"IAgreementChangesRuleBehavior\"/>"),
+    ("WithRuleJudgement", "Func<DelegatedRuleCandidate, IEnumerable<string>> judge", "IDelegatedRuleChangesRuleBehavior", "JudgeRule = judge",
+     "<paramref name=\"judge\"/> judges the object of every rule that the message cannot decide and returns what is wrong with it, for every rule that implements <see cref=\"IDelegatedRuleChangesRuleBehavior\"/>"),
+    ("WithGuidelineCheck", "Func<GuidelineCandidate, IEnumerable<GuidelineViolation>> check", "IGuidelineChangesRuleBehavior", "CheckGuideline = check",
+     "<paramref name=\"check\"/> says where the data departs from a guideline, for every rule that implements <see cref=\"IGuidelineChangesRuleBehavior\"/>"),
     ("WithSupplementaryDataCheck", "Func<SupplementaryDataCandidate, IEnumerable<string>> check", "ISupplementaryDataChangesRuleBehavior", "CheckSupplementaryData = check",
      "<paramref name=\"check\"/> judges each block of supplementary data and returns its errors, for every rule that implements <see cref=\"ISupplementaryDataChangesRuleBehavior\"/>"),
 ]
@@ -234,10 +240,24 @@ def inject_rule_settings(lines):
     return out
 
 
+SUBSUMED = {}  # a kind whose settings do everything another kind's do, so that the rule may be read as either
+
+
 def note_kind(cname, kind):
     """a rule reads the settings of a kind (see RULE_KINDS); a rule that reads none beyond the severity is "rule", and gives way to any other"""
     old = RULE_KINDS.get(cname)
+    if kind == "guideline":
+        if old is None:
+            RULE_KINDS[cname] = kind  # a guideline is a warning by default, unless the name is also a rule of the specification
+        return
+    if old == "guideline":
+        RULE_KINDS[cname] = kind
+        return
     if old is None or old == "rule":
+        RULE_KINDS[cname] = kind
+    elif kind in SUBSUMED.get(old, ()):
+        pass  # the settings of the rule already do what this kind does
+    elif old in SUBSUMED.get(kind, ()):
         RULE_KINDS[cname] = kind
     elif kind not in ("rule", old):
         RULE_CONFLICTS.append((cname, old, kind))
@@ -612,16 +632,20 @@ def spec_rule_attributes(rule_lines):
         if m:
             out.append(f'[SpecificationRule("{m.group(1)}", "{cs_str(nxt[3:].strip())}")]')
         else:
-            m = re.match(r"^// (\w+): (a known issue .*?, not checked: (.*)|never applies to this type: (.*?)(?: \(docs.*)?\.?|implemented by hand .*|NOT IMPLEMENTED.*)$", line)
+            m = re.match(r"^// (\w+): (a known issue .*?, not checked: (.*)|delegated to the caller \(docs/KnownRuleChallenges.md\), not decided by the message: (.*)|a guideline of the specification, delegated to the caller:|never applies to this type: (.*?)(?: \(docs.*)?\.?|implemented by hand .*|NOT IMPLEMENTED.*)$", line)
             if m:
                 name, rest = m.group(1), m.group(2)
                 text = cs_str(nxt[3:].strip()) if nxt.startswith("//") else ""
                 if rest.startswith("implemented by hand"):
                     out.append(f'[SpecificationRule("{name}", "{text}")]')
+                elif rest.startswith("delegated"):
+                    out.append(f'[DelegatedSpecificationRule("{name}", "{text}", "{cs_str(m.group(4))}")]')
+                elif rest.startswith("a guideline"):
+                    out.append(f'[DelegatedSpecificationRule("{name}", "{text}", "a guideline of the specification: advice, not a condition", true)]')
                 elif rest.startswith("a known issue"):
                     out.append(f'[UncheckedSpecificationRule("{name}", "{text}", "{cs_str(m.group(3))}")]')
                 elif rest.startswith("never applies"):
-                    out.append(f'[UncheckedSpecificationRule("{name}", "{text}", "it never applies to this type: {cs_str(m.group(4) or "")}")]')
+                    out.append(f'[UncheckedSpecificationRule("{name}", "{text}", "it never applies to this type: {cs_str(m.group(5) or "")}")]')
                 elif rest.startswith("NOT IMPLEMENTED"):
                     out.append(f'[UncheckedSpecificationRule("{name}", "{text}", "not implemented: {cs_str(rest)}")]')
         i += 1
@@ -1083,9 +1107,11 @@ def emit_type(g, e, report):
         else:
             if c["guideline"]:
                 report["guidelines"].append(f"{name}.{cname}")
-                rule_lines.append(f"// {cname}: a guideline of the specification, not a rule to check:")
+                rule_lines.append(f"// {cname}: a guideline of the specification, delegated to the caller:")
                 rule_lines.append(f"//   {prose}")
+                rule_lines.append(f'RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "{cname}", "{name}", "{cs_str(prose)}"));')
                 rule_lines.append("")
+                note_kind(cname, "guideline")
                 continue
             report["prose_only"].append(f"{name}.{cname}")
             why = "the specification gives the rule in prose only"
@@ -1144,9 +1170,11 @@ def emit_type(g, e, report):
             # kept in docs/KnownRuleChallenges.md
             report["known_issues"].append(f"{name}.{cname}")
             report.setdefault("known_issue_details", {})[f"{name}.{cname}"] = {"why": tr["known_issue"], "text": prose}
-            rule_lines.append(f"// {cname}: a known issue (docs/KnownRuleChallenges.md), not checked: {tr['known_issue']}")
+            rule_lines.append(f"// {cname}: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: {tr['known_issue']}")
             rule_lines.append(f"//   {prose}")
+            rule_lines.append(f'RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "{cname}", "{name}", "{cs_str(prose)}"));')
             rule_lines.append("")
+            note_kind(cname, "rule")
             continue
         if rules is None and tr is not None and tr.get("hand"):
             why = tr["hand"]  # a rule that is to be written in C#, and why it cannot be a reading
@@ -1853,9 +1881,10 @@ def known_issues_markdown(issues):
         typ, _, rule = key.partition(".")
         groups.setdefault((rule, v["why"], v["text"]), []).append(typ)
     out = ["<!-- Generated by src/Validation/tools/generator/generate_validators.py. Do not edit: regenerate. -->", "",
-           "# Rules of the specification that no validator checks", "",
-           f"{len(issues):,} rules of the types that have a generated validator cannot be checked on the message. They raise no error and no warning:",
-           "a message the standard would accept is not refused for a rule we do not understand. Each is listed once for each rule and reason, with the",
+           "# Rules of the specification that the message cannot decide", "",
+           f"{len(issues):,} rules of the types that have a generated validator cannot be decided on the message. By default they raise no error and no warning: a message the standard",
+           "would accept is not refused for a rule we do not understand. Each is **delegated to the caller**: the object it is about is given to `JudgeRule` of the rule in the validation context",
+           "(`iso.WithRuleJudgement(...)`, or the member of the rule), which returns what is wrong with it, and each text is a failure. Each is listed once for each rule and reason, with the",
            "types that carry it. The reasons are in `docs/KnownRuleChallenges.md`; the rules that can be written by hand go in",
            "`<Type>Validator.Rules.cs` next to the validator.", ""]
     for (rule, why, text), types in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):

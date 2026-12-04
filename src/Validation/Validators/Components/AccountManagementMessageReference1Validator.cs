@@ -10,6 +10,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Information about the message reference of the account management instruction message for which the status is requested.
 /// </remarks>
 [SpecificationRule("PreviousOrOtherReferenceOrAccountApplicationIdentificationRule", "At least one message element in the list (PreviousReference, OtherReference, AccountApplicationIdentification) must be present.")]
+[DelegatedSpecificationRule("OtherReferenceGuideline", "OtherReference should be used for an account opening or an account modification instruction sent by proprietary way or for system references. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("PreviousReferenceGuideline", "If PreviousReference/MessageName is present, it must start with acmt.001 or acmt.003 and Reference must contain the business reference of a message in this list.", "a guideline of the specification: advice, not a condition", true)]
 public partial class AccountManagementMessageReference1Validator : AbstractValidator<IAccountManagementMessageReference1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -33,11 +35,13 @@ public partial class AccountManagementMessageReference1Validator : AbstractValid
                 Fail("PreviousReference", "one of these must hold: PreviousReference is present or OtherReference is present or AccountApplicationIdentification is present");
         });
 
-        // OtherReferenceGuideline: a guideline of the specification, not a rule to check:
+        // OtherReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   OtherReference should be used for an account opening or an account modification instruction sent by proprietary way or for system references. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OtherReferenceGuideline", "AccountManagementMessageReference1", "OtherReference should be used for an account opening or an account modification instruction sent by proprietary way or for system references. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."));
 
-        // PreviousReferenceGuideline: a guideline of the specification, not a rule to check:
+        // PreviousReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   If PreviousReference/MessageName is present, it must start with acmt.001 or acmt.003 and Reference must contain the business reference of a message in this list.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "PreviousReferenceGuideline", "AccountManagementMessageReference1", "If PreviousReference/MessageName is present, it must start with acmt.001 or acmt.003 and Reference must contain the business reference of a message in this list."));
 
         AddHandWrittenRules();
     }

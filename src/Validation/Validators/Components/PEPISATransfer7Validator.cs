@@ -10,11 +10,11 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Information about a transfer instruction.
 /// </remarks>
 [SpecificationRule("PEPISARule", "If ProductTransfer\\ISA or ProductTransfer\\PEP is present, then SecondaryIndividualInvestor and/or OtherIndividualInvestor is not allowed. If ProductTransfer\\ISA or ProductTransfer\\PEP is present then the message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) are not allowed.")]
-[UncheckedSpecificationRule("PorfolioRule", "If ProductTransfer\\Portfolio is present, then one or more message elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present If ProductTransfer\\Portfolio is present, then one or more message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.", "only says what may be present ('may be present'); it forbids nothing, so there is nothing to check")]
+[DelegatedSpecificationRule("PorfolioRule", "If ProductTransfer\\Portfolio is present, then one or more message elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present If ProductTransfer\\Portfolio is present, then one or more message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.", "only says what may be present ('may be present'); it forbids nothing, so there is nothing to check")]
 [SpecificationRule("InvestorRule", "If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed.")]
 [SpecificationRule("CorporateRule", "If PrimaryCorporateInvestor is present, then SecondaryCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then SecondaryCorporateInvestor is not allowed. If PrimaryCorporateInvestor is present, then OtherCorporateInvestor may be present. If PrimaryCorporateInvestor is not present, then OtherCorporateInvestor is not allowed.")]
 [SpecificationRule("DesignationRule", "If ProductTransfer\\ISA or ProductTransfer\\PEP is present, then ClientAccount\\Designation is not allowed. If ProductTransfer\\Portfolio is present, then ClientAccount\\Designation is allowed.")]
-[UncheckedSpecificationRule("NomineeAccountServicerRule", "NomineeAccount/Servicer must be present when and only when different from ClientAccount/Servicer.", "'Present when and only when different from ClientAccount/Servicer' compares two structured Servicer elements, and the 'when' half (different, therefore present) says nothing that can be checked when the element is absent: no reading is guessed.")]
+[DelegatedSpecificationRule("NomineeAccountServicerRule", "NomineeAccount/Servicer must be present when and only when different from ClientAccount/Servicer.", "'Present when and only when different from ClientAccount/Servicer' compares two structured Servicer elements, and the 'when' half (different, therefore present) says nothing that can be checked when the element is absent: no reading is guessed.")]
 public partial class PEPISATransfer7Validator : AbstractValidator<IPEPISATransfer7>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -67,8 +67,9 @@ public partial class PEPISATransfer7Validator : AbstractValidator<IPEPISATransfe
             }
         });
 
-        // PorfolioRule: a known issue (docs/KnownRuleChallenges.md), not checked: only says what may be present ('may be present'); it forbids nothing, so there is nothing to check
+        // PorfolioRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: only says what may be present ('may be present'); it forbids nothing, so there is nothing to check
         //   If ProductTransfer\Portfolio is present, then one or more message elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present If ProductTransfer\Portfolio is present, then one or more message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PorfolioRule", "PEPISATransfer7", "If ProductTransfer\\Portfolio is present, then one or more message elements in the list (PrimaryIndividualInvestor, SecondaryIndividualInvestor, OtherIndividualInvestor) may be present If ProductTransfer\\Portfolio is present, then one or more message elements in the list (PrimaryCorporateInvestor, SecondaryCorporateInvestor, OtherCorporateInvestor) may be present."));
 
         // ── InvestorRule ── if PrimaryIndividualInvestor is absent: SecondaryIndividualInvestor is absent and OtherIndividualInvestor is absent
         // If PrimaryIndividualInvestor is present, then SecondaryIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then SecondaryIndividualInvestor is not allowed. If PrimaryIndividualInvestor is present, then OtherIndividualInvestor may be present. If PrimaryIndividualInvestor is not present, then OtherIndividualInvestor is not allowed.
@@ -116,8 +117,9 @@ public partial class PEPISATransfer7Validator : AbstractValidator<IPEPISATransfe
             }
         });
 
-        // NomineeAccountServicerRule: a known issue (docs/KnownRuleChallenges.md), not checked: 'Present when and only when different from ClientAccount/Servicer' compares two structured Servicer elements, and the 'when' half (different, therefore present) says nothing that can be checked when the element is absent: no reading is guessed.
+        // NomineeAccountServicerRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: 'Present when and only when different from ClientAccount/Servicer' compares two structured Servicer elements, and the 'when' half (different, therefore present) says nothing that can be checked when the element is absent: no reading is guessed.
         //   NomineeAccount/Servicer must be present when and only when different from ClientAccount/Servicer.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "NomineeAccountServicerRule", "PEPISATransfer7", "NomineeAccount/Servicer must be present when and only when different from ClientAccount/Servicer."));
 
         AddHandWrittenRules();
     }

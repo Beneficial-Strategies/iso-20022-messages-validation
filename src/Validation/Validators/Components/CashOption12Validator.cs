@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the cash option.
 /// </remarks>
+[DelegatedSpecificationRule("GenericCashPricePerProductGuideline", "GenericCashPriceReceivedPerProduct and GenericCashPricePaidPerProduct are prices received or paid in the course of an event. The specific meaning (redemption price, subscription price, reinvestment price, ETC.) is derived from the event type.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class CashOption12Validator : AbstractValidator<ICashOption12>
 {
@@ -37,8 +38,9 @@ public partial class CashOption12Validator : AbstractValidator<ICashOption12>
         RuleFor(x => x.RateAndAmountDetails).SetValidator(rateDetails2Validator!);
         RuleFor(x => x.PriceDetails).SetValidator(priceDetails2Validator!);
 
-        // GenericCashPricePerProductGuideline: a guideline of the specification, not a rule to check:
+        // GenericCashPricePerProductGuideline: a guideline of the specification, delegated to the caller:
         //   GenericCashPriceReceivedPerProduct and GenericCashPricePaidPerProduct are prices received or paid in the course of an event. The specific meaning (redemption price, subscription price, reinvestment price, ETC.) is derived from the event type.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "GenericCashPricePerProductGuideline", "CashOption12", "GenericCashPriceReceivedPerProduct and GenericCashPricePaidPerProduct are prices received or paid in the course of an event. The specific meaning (redemption price, subscription price, reinvestment price, ETC.) is derived from the event type."));
 
         // ── CoexistenceAmountRule ── every amount of the message is at most 15 characters, the decimal point included (while the coexistence is on)
         // During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.

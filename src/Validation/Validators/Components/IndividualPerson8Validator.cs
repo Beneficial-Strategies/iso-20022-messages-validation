@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Human entity, as distinguished from a corporate entity (which is sometimes referred to as an 'artificial person').
 /// </remarks>
+[DelegatedSpecificationRule("SocialSecurityNumberGuideline", "The UK Insurance Number must be indicated without spaces.", "a guideline of the specification: advice, not a condition", true)]
 public partial class IndividualPerson8Validator : AbstractValidator<IIndividualPerson8>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,8 +22,9 @@ public partial class IndividualPerson8Validator : AbstractValidator<IIndividualP
         RuleFor(x => x.IndividualInvestorAddress).NotNull().WithMessage("IndividualPerson8.IndividualInvestorAddress is required (1..1)."); 
         RuleFor(x => x.IndividualInvestorAddress).SetValidator(postalAddress1Validator!);
 
-        // SocialSecurityNumberGuideline: a guideline of the specification, not a rule to check:
+        // SocialSecurityNumberGuideline: a guideline of the specification, delegated to the caller:
         //   The UK Insurance Number must be indicated without spaces.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "SocialSecurityNumberGuideline", "IndividualPerson8", "The UK Insurance Number must be indicated without spaces."));
 
         AddHandWrittenRules();
     }

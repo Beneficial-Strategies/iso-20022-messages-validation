@@ -9,9 +9,13 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details specific to the individual transaction(s) included in the message.
 /// </remarks>
+[DelegatedSpecificationRule("ChargesInformationGuideline", "The repetitive ChargesInformation should contain all information on charges amount and which party has taken the charges, separately for each agent along the payment chain.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("UltimateDebtorGuideline", "UltimateDebtor may only be present if different from Debtor.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("UltimateCreditorGuideline", "UltimateCreditor may only be present if different from Creditor.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("InstructedAmountAndExchangeRate1Rule", "If InstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present.")]
 [SpecificationRule("InstructedAmountAndExchangeRate2Rule", "If InstructedAmount is present and the currency is the same as the currency in InterbankSettlementAmount, then ExchangeRate is not allowed.")]
 [SpecificationRule("ChargesInformationAndInstructedAmountRule", "If ChargesInformation is present, then InstructedAmount must be present.")]
+[DelegatedSpecificationRule("ChargesAmountGuideline", "If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount is recommended to be the same as the currency of InterbankSettlementAmount.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("ChargeBearerAndChargesInformationRule", "If ChargeBearer contains DEBT, then ChargesInformation may be present to communicate charges that have been added for (the) InstructedAgent(s). If ChargeBearer contains CRED, then at least one occurrence of ChargesInformation must be present to communicate charges that have been deducted from the InstructedAmount by (the) InstructingAgent(s). If ChargeBearer contains SHAR or SLEV, then ChargesInformation is optional.")]
 [SpecificationRule("InstructionForCreditorAgentRule", "If InstructionForCreditorAgent/Code contains CHQB (PayCreditorByCheque), then CreditorAccount is not allowed.")]
 [SpecificationRule("IntermediaryAgent2Rule", "If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.")]
@@ -88,14 +92,17 @@ public partial class CreditTransferTransaction25Validator : AbstractValidator<IC
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation11Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // ChargesInformationGuideline: a guideline of the specification, not a rule to check:
+        // ChargesInformationGuideline: a guideline of the specification, delegated to the caller:
         //   The repetitive ChargesInformation should contain all information on charges amount and which party has taken the charges, separately for each agent along the payment chain.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ChargesInformationGuideline", "CreditTransferTransaction25", "The repetitive ChargesInformation should contain all information on charges amount and which party has taken the charges, separately for each agent along the payment chain."));
 
-        // UltimateDebtorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateDebtorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateDebtor may only be present if different from Debtor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateDebtorGuideline", "CreditTransferTransaction25", "UltimateDebtor may only be present if different from Debtor."));
 
-        // UltimateCreditorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateCreditorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateCreditor may only be present if different from Creditor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateCreditorGuideline", "CreditTransferTransaction25", "UltimateCreditor may only be present if different from Creditor."));
 
         // ── InstructedAmountAndExchangeRate1Rule ── if InstructedAmount is present and InstructedAmount.@Currency differs from /InterbankSettlementAmount/@Currency: ExchangeRate is present
         // If InstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present.
@@ -136,8 +143,9 @@ public partial class CreditTransferTransaction25Validator : AbstractValidator<IC
             }
         });
 
-        // ChargesAmountGuideline: a guideline of the specification, not a rule to check:
+        // ChargesAmountGuideline: a guideline of the specification, delegated to the caller:
         //   If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount is recommended to be the same as the currency of InterbankSettlementAmount.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ChargesAmountGuideline", "CreditTransferTransaction25", "If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount is recommended to be the same as the currency of InterbankSettlementAmount."));
 
         // ── ChargeBearerAndChargesInformationRule ── if ChargeBearer equals BorneByCreditor: ChargesInformation[1] is present
         // If ChargeBearer contains DEBT, then ChargesInformation may be present to communicate charges that have been added for (the) InstructedAgent(s). If ChargeBearer contains CRED, then at least one occurrence of ChargesInformation must be present to communicate charges that have been deducted from the InstructedAmount by (the) InstructingAgent(s). If ChargeBearer contains SHAR or SLEV, then ChargesInformation is optional.

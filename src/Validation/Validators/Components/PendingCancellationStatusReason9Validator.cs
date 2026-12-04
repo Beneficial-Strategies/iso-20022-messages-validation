@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Specifies reasons for the pending cancellation status.
 /// </remarks>
 [SpecificationRule("AdditionalReasonInforrmationRule", "The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed.")]
+[DelegatedSpecificationRule("AccountServicerDeadlineMissedGuideline", "When ReasonCode/Code is ADEA (Account Servicer Deadline Missed), the instruction is assumed to be processed “on a best effort basis” by the account servicer.", "a guideline of the specification: advice, not a condition", true)]
 public partial class PendingCancellationStatusReason9Validator : AbstractValidator<IPendingCancellationStatusReason9>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -31,8 +32,9 @@ public partial class PendingCancellationStatusReason9Validator : AbstractValidat
                 ctx.Report("AdditionalReasonInforrmationRule", "PendingCancellationStatusReason9: The AdditionalReasonInformation element must not contain information that can be provided in a structured field unless bilaterally agreed. (AdditionalReasonInforrmationRule).", finding.Property, finding.Detail + (finding.Related is null ? string.Empty : ctx.Path(finding.Related)));
         });
 
-        // AccountServicerDeadlineMissedGuideline: a guideline of the specification, not a rule to check:
+        // AccountServicerDeadlineMissedGuideline: a guideline of the specification, delegated to the caller:
         //   When ReasonCode/Code is ADEA (Account Servicer Deadline Missed), the instruction is assumed to be processed “on a best effort basis” by the account servicer.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AccountServicerDeadlineMissedGuideline", "PendingCancellationStatusReason9", "When ReasonCode/Code is ADEA (Account Servicer Deadline Missed), the instruction is assumed to be processed “on a best effort basis” by the account servicer."));
 
         AddHandWrittenRules();
     }

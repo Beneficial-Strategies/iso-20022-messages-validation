@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Fund reference data.
 /// </remarks>
+[DelegatedSpecificationRule("CostsAndCharges1Guideline", "One repetition of CostsAndCharges may be present for the specification of Ex Ante costs and charges.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("CostsAndCharges2Guideline", "One repetition of CostsAndCharges may be present for the specification of Ex Post costs and charges", "a guideline of the specification: advice, not a condition", true)]
 public partial class FundReferenceDataReport3Validator : AbstractValidator<IFundReferenceDataReport3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -59,11 +61,13 @@ public partial class FundReferenceDataReport3Validator : AbstractValidator<IFund
         RuleForEach(x => x.CostsAndCharges).SetValidator(costsAndCharges2Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 
-        // CostsAndCharges1Guideline: a guideline of the specification, not a rule to check:
+        // CostsAndCharges1Guideline: a guideline of the specification, delegated to the caller:
         //   One repetition of CostsAndCharges may be present for the specification of Ex Ante costs and charges.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "CostsAndCharges1Guideline", "FundReferenceDataReport3", "One repetition of CostsAndCharges may be present for the specification of Ex Ante costs and charges."));
 
-        // CostsAndCharges2Guideline: a guideline of the specification, not a rule to check:
+        // CostsAndCharges2Guideline: a guideline of the specification, delegated to the caller:
         //   One repetition of CostsAndCharges may be present for the specification of Ex Post costs and charges
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "CostsAndCharges2Guideline", "FundReferenceDataReport3", "One repetition of CostsAndCharges may be present for the specification of Ex Post costs and charges"));
 
         AddHandWrittenRules();
     }

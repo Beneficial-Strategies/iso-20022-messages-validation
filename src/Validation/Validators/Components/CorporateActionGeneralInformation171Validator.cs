@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// General information about the corporate action event.
 /// </remarks>
-[UncheckedSpecificationRule("OfficialCorporateActionEventReference", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the structure and usage of the Official Corporate Action Event Reference (COAF). These recommendations are available in the SMPG Global Market Practices Part 1 document on www.smpg.info.", "governance: the SMPG market practice recommendations on the Official Corporate Action Event Reference are guidance, not a constraint on the data")]
+[DelegatedSpecificationRule("OfficialCorporateActionEventReference", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the structure and usage of the Official Corporate Action Event Reference (COAF). These recommendations are available in the SMPG Global Market Practices Part 1 document on www.smpg.info.", "governance: the SMPG market practice recommendations on the Official Corporate Action Event Reference are guidance, not a constraint on the data")]
 public partial class CorporateActionGeneralInformation171Validator : AbstractValidator<ICorporateActionGeneralInformation171>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -32,8 +32,9 @@ public partial class CorporateActionGeneralInformation171Validator : AbstractVal
         RuleFor(x => x.UnderlyingSecurity).NotNull().WithMessage("CorporateActionGeneralInformation171.UnderlyingSecurity is required (1..1)."); 
         RuleFor(x => x.UnderlyingSecurity).SetValidator(financialInstrumentDescription4Validator!);
 
-        // OfficialCorporateActionEventReference: a known issue (docs/KnownRuleChallenges.md), not checked: governance: the SMPG market practice recommendations on the Official Corporate Action Event Reference are guidance, not a constraint on the data
+        // OfficialCorporateActionEventReference: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: governance: the SMPG market practice recommendations on the Official Corporate Action Event Reference are guidance, not a constraint on the data
         //   The Securities Market Practice Group (SMPG) has published market practice recommendations on the structure and usage of the Official Corporate Action Event Reference (COAF). These recommendations are available in the SMPG Global Market Practices Part 1 document on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OfficialCorporateActionEventReference", "CorporateActionGeneralInformation171", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the structure and usage of the Official Corporate Action Event Reference (COAF). These recommendations are available in the SMPG Global Market Practices Part 1 document on www.smpg.info."));
 
         AddHandWrittenRules();
     }

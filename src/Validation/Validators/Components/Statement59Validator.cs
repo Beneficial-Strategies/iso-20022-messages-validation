@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// General characteristics related to a statement which reports information for a precise date.
 /// </remarks>
+[DelegatedSpecificationRule("FrequencyGranularityGuideline", "FrequencyGranularity should be within the limits of the Frequency, such as Frequency equals Monthly and FrequencyGranularity equals Daily.", "a guideline of the specification: advice, not a condition", true)]
 public partial class Statement59Validator : AbstractValidator<IStatement59>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -30,8 +31,9 @@ public partial class Statement59Validator : AbstractValidator<IStatement59>
         RuleFor(x => x.UpdateType).SetValidator(updateType4ChoiceValidator!);
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("Statement59.ActivityIndicator is required (1..1)."); 
 
-        // FrequencyGranularityGuideline: a guideline of the specification, not a rule to check:
+        // FrequencyGranularityGuideline: a guideline of the specification, delegated to the caller:
         //   FrequencyGranularity should be within the limits of the Frequency, such as Frequency equals Monthly and FrequencyGranularity equals Daily.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "FrequencyGranularityGuideline", "Statement59", "FrequencyGranularity should be within the limits of the Frequency, such as Frequency equals Monthly and FrequencyGranularity equals Daily."));
 
         AddHandWrittenRules();
     }

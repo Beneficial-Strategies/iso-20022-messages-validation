@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// List of elements which provide the parameters of an option trade.
 /// </remarks>
-[UncheckedSpecificationRule("EarliestExerciseDateRule", "If ExerciseStyle is AMER, then EarliestExerciseDate must be present.", "the text requires EarliestExerciseDate, an element that the type (Option16, Option10) does not have: a defect of the specification")]
+[DelegatedSpecificationRule("EarliestExerciseDateRule", "If ExerciseStyle is AMER, then EarliestExerciseDate must be present.", "the text requires EarliestExerciseDate, an element that the type (Option16, Option10) does not have: a defect of the specification")]
 public partial class Option3Validator : AbstractValidator<IOption3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -28,8 +28,9 @@ public partial class Option3Validator : AbstractValidator<IOption3>
         RuleFor(x => x.Premium).NotNull().WithMessage("Option3.Premium is required (1..1)."); 
         RuleFor(x => x.Premium).SetValidator(premiumAmount2Validator!);
 
-        // EarliestExerciseDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text requires EarliestExerciseDate, an element that the type (Option16, Option10) does not have: a defect of the specification
+        // EarliestExerciseDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text requires EarliestExerciseDate, an element that the type (Option16, Option10) does not have: a defect of the specification
         //   If ExerciseStyle is AMER, then EarliestExerciseDate must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "EarliestExerciseDateRule", "Option3", "If ExerciseStyle is AMER, then EarliestExerciseDate must be present."));
 
         AddHandWrittenRules();
     }

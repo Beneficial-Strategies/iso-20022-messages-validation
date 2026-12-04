@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Costs and charges associated with the distribution or selling of a financial instrument. These may be one-off or recurring charges. These may be intended (ex ante) or actual (ex post).
 /// </remarks>
+[DelegatedSpecificationRule("IndividualCostAndCharge1Guideline", "If ExAnteReferenceDate is present, then all repetitions of IndividualCostOrCharge must specify Ex Ante costs", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("ExAnteReferenceDateGuideline", "The ex-ante reference date should not be confused with the reporting date as specified in the European MiFID Template (EMT) reference 00050.", "a guideline of the specification: advice, not a condition", true)]
 public partial class CostsAndCharges2Validator : AbstractValidator<ICostsAndCharges2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,11 +23,13 @@ public partial class CostsAndCharges2Validator : AbstractValidator<ICostsAndChar
         RuleForEach(x => x.IndividualCostOrCharge).SetValidator(individualCostOrCharge2Validator!);
         RuleFor(x => x.AdditionalInformation).SetValidator(additionalInformation15Validator!);
 
-        // IndividualCostAndCharge1Guideline: a guideline of the specification, not a rule to check:
+        // IndividualCostAndCharge1Guideline: a guideline of the specification, delegated to the caller:
         //   If ExAnteReferenceDate is present, then all repetitions of IndividualCostOrCharge must specify Ex Ante costs
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "IndividualCostAndCharge1Guideline", "CostsAndCharges2", "If ExAnteReferenceDate is present, then all repetitions of IndividualCostOrCharge must specify Ex Ante costs"));
 
-        // ExAnteReferenceDateGuideline: a guideline of the specification, not a rule to check:
+        // ExAnteReferenceDateGuideline: a guideline of the specification, delegated to the caller:
         //   The ex-ante reference date should not be confused with the reporting date as specified in the European MiFID Template (EMT) reference 00050.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ExAnteReferenceDateGuideline", "CostsAndCharges2", "The ex-ante reference date should not be confused with the reporting date as specified in the European MiFID Template (EMT) reference 00050."));
 
         AddHandWrittenRules();
     }

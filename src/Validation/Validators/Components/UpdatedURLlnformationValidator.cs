@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Additional information with update description and date.
 /// </remarks>
-[UncheckedSpecificationRule("CoexistenceCharacterSetZRule", "During ISO 15022 – 20022 coexistence, characters used in URLAdress must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF.", "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)")]
+[DelegatedSpecificationRule("CoexistenceCharacterSetZRule", "During ISO 15022 – 20022 coexistence, characters used in URLAdress must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF.", "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)")]
 public partial class UpdatedURLlnformationValidator : AbstractValidator<IUpdatedURLlnformation>
 {
     /// <summary>Validates the type.</summary>
@@ -17,8 +17,9 @@ public partial class UpdatedURLlnformationValidator : AbstractValidator<IUpdated
     {
         RuleFor(x => x.URLAddress).NotDefaultValue().WithMessage("UpdatedURLlnformation.URLAddress is required (1..1)."); 
 
-        // CoexistenceCharacterSetZRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+        // CoexistenceCharacterSetZRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, characters used in URLAdress must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CoexistenceCharacterSetZRule", "UpdatedURLlnformation", "During ISO 15022 – 20022 coexistence, characters used in URLAdress must correspond to character set Z, that is, a-z A-Z / - ? : ( ) . , ‘ += ! “ % & * < > ; @ # { CR LF."));
 
         AddHandWrittenRules();
     }

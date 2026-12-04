@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to provide details of the currency exchange.
 /// </remarks>
+[DelegatedSpecificationRule("ExchangeRateBaseGuideline", "Exchange Rate Base may only be present if bilaterally agreed.", "a guideline of the specification: advice, not a condition", true)]
 public partial class CurrencyExchange24Validator : AbstractValidator<ICurrencyExchange24>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -22,8 +23,9 @@ public partial class CurrencyExchange24Validator : AbstractValidator<ICurrencyEx
         When(x => x.UnitCurrency is not null, () => RuleFor(x => x.UnitCurrency!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
         RuleFor(x => x.ExchangeRate).NotDefaultValue().WithMessage("CurrencyExchange24.ExchangeRate is required (1..1)."); 
 
-        // ExchangeRateBaseGuideline: a guideline of the specification, not a rule to check:
+        // ExchangeRateBaseGuideline: a guideline of the specification, delegated to the caller:
         //   Exchange Rate Base may only be present if bilaterally agreed.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ExchangeRateBaseGuideline", "CurrencyExchange24", "Exchange Rate Base may only be present if bilaterally agreed."));
 
         AddHandWrittenRules();
     }

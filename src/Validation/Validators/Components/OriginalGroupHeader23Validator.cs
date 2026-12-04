@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Provides the details on the original group, to which the message refers.
 /// </remarks>
 [SpecificationRule("CancellationStatusReasonInformationRule", "If GroupCancellationStatus is present and is different from RejectedCancellationRequest (RJCR) or PendingCancellationRequest (PDCR), then CancellationStatusReasonInformation/AdditionalInformation is not allowed.")]
+[DelegatedSpecificationRule("NumberOfTransactionsPerCancellationStatusGuideline", "OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupCancellationStatus equals PACR.", "a guideline of the specification: advice, not a condition", true)]
 public partial class OriginalGroupHeader23Validator : AbstractValidator<IOriginalGroupHeader23>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -38,8 +39,9 @@ public partial class OriginalGroupHeader23Validator : AbstractValidator<IOrigina
             }
         });
 
-        // NumberOfTransactionsPerCancellationStatusGuideline: a guideline of the specification, not a rule to check:
+        // NumberOfTransactionsPerCancellationStatusGuideline: a guideline of the specification, delegated to the caller:
         //   OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupCancellationStatus equals PACR.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "NumberOfTransactionsPerCancellationStatusGuideline", "OriginalGroupHeader23", "OriginalGroupInformationAndStatus/NumberOfTransactionsPerStatus should only be present if GroupCancellationStatus equals PACR."));
 
         AddHandWrittenRules();
     }

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides additional information such as the taxation conditions.
 /// </remarks>
-[UncheckedSpecificationRule("AdditionalInforrmationRule", "The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.", "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)")]
+[DelegatedSpecificationRule("AdditionalInforrmationRule", "The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.", "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)")]
 public partial class CorporateActionNarrative5Validator : AbstractValidator<ICorporateActionNarrative5>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -26,8 +26,9 @@ public partial class CorporateActionNarrative5Validator : AbstractValidator<ICor
         RuleFor(x => x.TaxationConditions).SetValidator(updatedAdditionalInformation1Validator!);
         RuleFor(x => x.Disclaimer).SetValidator(updatedAdditionalInformation1Validator!);
 
-        // AdditionalInforrmationRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+        // AdditionalInforrmationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
         //   The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AdditionalInforrmationRule", "CorporateActionNarrative5", "The AdditionalInformation field in all elements must not contain information that can be provided in a structured field unless bilaterally agreed or advised differently in the element definition as in NarrativeVersion."));
 
         AddHandWrittenRules();
     }

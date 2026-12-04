@@ -12,10 +12,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 [SpecificationRule("ForeignExchangeTradeProduct1Rule", "If ForeignExchangeTradeProduct is equal to 'FORW' (Foreign Exchange Forward) or 'NDFO' (Foreign Exchange Non Deliverable Forward) or 'SPOT' (Foreign Exchange Spot), then ForeignExchangeDetails must be present.")]
 [SpecificationRule("ForeignExchangeTradeProduct2Rule", "If Foreign Exchange Trade Product is equal to 'SWAP' (Foreign Exchange Swap), then SwapLeg must be present.")]
 [SpecificationRule("SwapLegRule", "If Foreign ExchangeTradeProduct is equal to 'SWAP' (Foreign Exchange Swap), then SwapLeg must be present.")]
-[UncheckedSpecificationRule("FixingCurrencyAndFixingDateRule", "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward), then FixingCurrency and FixingDate must be present.", "names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
-[UncheckedSpecificationRule("DeltaIndicatorRule", "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot) or 'FORW' (Foreign Exchange Forward) , then DeltaIndicator must be present.", "names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
-[UncheckedSpecificationRule("OptionIndicatorRule", "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot), then OptionIndicator Must be present.", "the text requires OptionIndicator, which Trade9 does not have: a defect of the specification's text")]
-[UncheckedSpecificationRule("ForwardPointsRule", "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward) or 'FORW' (Foreign Exchange Forward), then ForwardPoints must be present.", "names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
+[DelegatedSpecificationRule("FixingCurrencyAndFixingDateRule", "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward), then FixingCurrency and FixingDate must be present.", "names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
+[DelegatedSpecificationRule("DeltaIndicatorRule", "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot) or 'FORW' (Foreign Exchange Forward) , then DeltaIndicator must be present.", "names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
+[DelegatedSpecificationRule("OptionIndicatorRule", "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot), then OptionIndicator Must be present.", "the text requires OptionIndicator, which Trade9 does not have: a defect of the specification's text")]
+[DelegatedSpecificationRule("ForwardPointsRule", "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward) or 'FORW' (Foreign Exchange Forward), then ForwardPoints must be present.", "names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said")]
 public partial class Trade9Validator : AbstractValidator<ITrade9>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -76,17 +76,21 @@ public partial class Trade9Validator : AbstractValidator<ITrade9>
             }
         });
 
-        // FixingCurrencyAndFixingDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
+        // FixingCurrencyAndFixingDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: names FixingCurrency and FixingDate as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
         //   If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward), then FixingCurrency and FixingDate must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "FixingCurrencyAndFixingDateRule", "Trade9", "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward), then FixingCurrency and FixingDate must be present."));
 
-        // DeltaIndicatorRule: a known issue (docs/KnownRuleChallenges.md), not checked: names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
+        // DeltaIndicatorRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: names DeltaIndicator as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
         //   If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot) or 'FORW' (Foreign Exchange Forward) , then DeltaIndicator must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "DeltaIndicatorRule", "Trade9", "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot) or 'FORW' (Foreign Exchange Forward) , then DeltaIndicator must be present."));
 
-        // OptionIndicatorRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text requires OptionIndicator, which Trade9 does not have: a defect of the specification's text
+        // OptionIndicatorRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text requires OptionIndicator, which Trade9 does not have: a defect of the specification's text
         //   If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot), then OptionIndicator Must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OptionIndicatorRule", "Trade9", "If ForeignExchangeTradeProduct is equal to value 'SPOT' (Foreign Exchange Spot), then OptionIndicator Must be present."));
 
-        // ForwardPointsRule: a known issue (docs/KnownRuleChallenges.md), not checked: names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
+        // ForwardPointsRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: names ForwardPoints as an element of the type, but it is an element of ForeignExchangeDetails (Trade does not have it): the text does not give the path, and which element it means is not said
         //   If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward) or 'FORW' (Foreign Exchange Forward), then ForwardPoints must be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ForwardPointsRule", "Trade9", "If ForeignExchangeTradeProduct is equal to value 'NDFO' (Foreign Exchange Non Deliverable Forward) or 'FORW' (Foreign Exchange Forward), then ForwardPoints must be present."));
 
         AddHandWrittenRules();
     }

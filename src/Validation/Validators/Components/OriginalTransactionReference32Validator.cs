@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies key elements as defined in the original transaction.
 /// </remarks>
-[UncheckedSpecificationRule("UnderlyingCustomerCreditTransferRule", "The UnderlyingCustomerCreditTransfer element can only be present if present in the original transaction being returned.", "depends on the original transaction that is being returned, which is not in the message")]
+[DelegatedSpecificationRule("UnderlyingCustomerCreditTransferRule", "The UnderlyingCustomerCreditTransfer element can only be present if present in the original transaction being returned.", "depends on the original transaction that is being returned, which is not in the message")]
 public partial class OriginalTransactionReference32Validator : AbstractValidator<IOriginalTransactionReference32>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -49,8 +49,9 @@ public partial class OriginalTransactionReference32Validator : AbstractValidator
         RuleFor(x => x.Purpose).SetValidator(purpose2ChoiceValidator!);
         RuleFor(x => x.UnderlyingCustomerCreditTransfer).SetValidator(creditTransferTransaction45Validator!);
 
-        // UnderlyingCustomerCreditTransferRule: a known issue (docs/KnownRuleChallenges.md), not checked: depends on the original transaction that is being returned, which is not in the message
+        // UnderlyingCustomerCreditTransferRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: depends on the original transaction that is being returned, which is not in the message
         //   The UnderlyingCustomerCreditTransfer element can only be present if present in the original transaction being returned.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "UnderlyingCustomerCreditTransferRule", "OriginalTransactionReference32", "The UnderlyingCustomerCreditTransfer element can only be present if present in the original transaction being returned."));
 
         AddHandWrittenRules();
     }

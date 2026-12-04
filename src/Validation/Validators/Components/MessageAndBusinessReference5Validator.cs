@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information to identify the funds order confirmations.
 /// </remarks>
+[DelegatedSpecificationRule("PreviousReferenceGuideline", "If PreviousReference/MessageName is present, it must contain 515 or must start with setr.003, setr.006, setr.009, setr.012, setr.015, setr.047, setr.048, setr.049, setr.050, setr.051, setr.052, setr.053, setr.054, setr.055 or setr.056 and PreviousReference/Reference must contain the reference of a message in this list.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("OtherReferenceGuideline", "OtherReference should be used to reference an order confirmation, order confirmation cancellation or order confirmation amendment 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "a guideline of the specification: advice, not a condition", true)]
 public partial class MessageAndBusinessReference5Validator : AbstractValidator<IMessageAndBusinessReference5>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -22,11 +24,13 @@ public partial class MessageAndBusinessReference5Validator : AbstractValidator<I
         RuleFor(x => x.RelatedReference).SetValidator(additionalReference3Validator!);
         RuleForEach(x => x.OrderReference).SetValidator(investmentFundOrder3Validator!);
 
-        // PreviousReferenceGuideline: a guideline of the specification, not a rule to check:
+        // PreviousReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   If PreviousReference/MessageName is present, it must contain 515 or must start with setr.003, setr.006, setr.009, setr.012, setr.015, setr.047, setr.048, setr.049, setr.050, setr.051, setr.052, setr.053, setr.054, setr.055 or setr.056 and PreviousReference/Reference must contain the reference of a message in this list.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "PreviousReferenceGuideline", "MessageAndBusinessReference5", "If PreviousReference/MessageName is present, it must contain 515 or must start with setr.003, setr.006, setr.009, setr.012, setr.015, setr.047, setr.048, setr.049, setr.050, setr.051, setr.052, setr.053, setr.054, setr.055 or setr.056 and PreviousReference/Reference must contain the reference of a message in this list."));
 
-        // OtherReferenceGuideline: a guideline of the specification, not a rule to check:
+        // OtherReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   OtherReference should be used to reference an order confirmation, order confirmation cancellation or order confirmation amendment 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OtherReferenceGuideline", "MessageAndBusinessReference5", "OtherReference should be used to reference an order confirmation, order confirmation cancellation or order confirmation amendment 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."));
 
         AddHandWrittenRules();
     }

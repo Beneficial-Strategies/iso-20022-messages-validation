@@ -14,7 +14,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.colr;
 /// Usage:
 /// This message is sent to provide the details of the valuation of both the collateral and the exposure.
 /// </remarks>
-[UncheckedSpecificationRule("AggregationFullRule", "Aggregation information, overall, by exposure or by counterparty, should be provided in a complete report.", "a recommendation ('should') about which aggregations a complete report carries; it does not say which elements, and whether a report is complete is not in the message data")]
+[DelegatedSpecificationRule("AggregationFullRule", "Aggregation information, overall, by exposure or by counterparty, should be provided in a complete report.", "a recommendation ('should') about which aggregations a complete report carries; it does not say which elements, and whether a report is complete is not in the message data")]
 [SpecificationRule("CashBalancePresenceRule", "If Summary Indicator is set to Y Cash Balance cannot be present")]
 [SpecificationRule("CollateralIndicatorValueRule", "If Summary Indicator is set to Yes and securitiesbalance/Collateral Indicator is present and it is a securities lending, then securitiesbalance/collateral indicator must be set to No.")]
 public partial class TripartyCollateralAndExposureReportV01Validator : AbstractValidator<ITripartyCollateralAndExposureReportV01>
@@ -45,8 +45,9 @@ public partial class TripartyCollateralAndExposureReportV01Validator : AbstractV
         RuleFor(x => x.AccountBaseCurrencyTotalAmounts).SetValidator(totalValueInPageAndStatement5Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // AggregationFullRule: a known issue (docs/KnownRuleChallenges.md), not checked: a recommendation ('should') about which aggregations a complete report carries; it does not say which elements, and whether a report is complete is not in the message data
+        // AggregationFullRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: a recommendation ('should') about which aggregations a complete report carries; it does not say which elements, and whether a report is complete is not in the message data
         //   Aggregation information, overall, by exposure or by counterparty, should be provided in a complete report.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AggregationFullRule", "TripartyCollateralAndExposureReportV01", "Aggregation information, overall, by exposure or by counterparty, should be provided in a complete report."));
 
         // ── CashBalancePresenceRule ── if StatementGeneralDetails.SummaryIndicator equals true: Transactions[*].CashBalance[*] is absent
         // If Summary Indicator is set to Y Cash Balance cannot be present

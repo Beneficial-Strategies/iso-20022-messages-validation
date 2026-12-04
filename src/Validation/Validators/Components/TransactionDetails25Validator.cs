@@ -11,7 +11,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// </remarks>
 [SpecificationRule("AdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if TransactionAdditionalDetails is present, then it must not contain information that can be provided in a structured field.")]
 [SpecificationRule("PostingAmountRule", "If the instruction is against payment, PostingAmount must be present.")]
-[UncheckedSpecificationRule("LateDeliveryDateRule", "If LateDeliveryDate is used, then the transaction must be a pool trades that result from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late.", "Depends on the meaning of the transaction (a pool trade resulting from an original TBA), which is not in the message data; the closing sentence (a date after the settlement date) is a description of the element, not a condition of the rule")]
+[DelegatedSpecificationRule("LateDeliveryDateRule", "If LateDeliveryDate is used, then the transaction must be a pool trades that result from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late.", "Depends on the meaning of the transaction (a pool trade resulting from an original TBA), which is not in the message data; the closing sentence (a date after the settlement date) is a description of the element, not a condition of the rule")]
 [SpecificationRule("ReceivingParty1Rule", "If the instruction is a delivery, then ReceivingParty 1 must be present.")]
 [SpecificationRule("DeliveringParty1Rule", "If the instruction is a receive, then DeliveringParty1 must be present.")]
 [SpecificationRule("CoexistenceQuantityRule", "During ISO 15022 – 20022 coexistence, Quantity length must not be greater than 15, including the decimal point.")]
@@ -80,8 +80,9 @@ public partial class TransactionDetails25Validator : AbstractValidator<ITransact
             }
         });
 
-        // LateDeliveryDateRule: a known issue (docs/KnownRuleChallenges.md), not checked: Depends on the meaning of the transaction (a pool trade resulting from an original TBA), which is not in the message data; the closing sentence (a date after the settlement date) is a description of the element, not a condition of the rule
+        // LateDeliveryDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Depends on the meaning of the transaction (a pool trade resulting from an original TBA), which is not in the message data; the closing sentence (a date after the settlement date) is a description of the element, not a condition of the rule
         //   If LateDeliveryDate is used, then the transaction must be a pool trades that result from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "LateDeliveryDateRule", "TransactionDetails25", "If LateDeliveryDate is used, then the transaction must be a pool trades that result from the original TBA (To Be Announced). The original TBA would be offset by an opposite transaction and replaced by buys or sells of individual pools. It is a date greater than the settlement date stated in the trade, for pools designed as settling late."));
 
         // ── ReceivingParty1Rule ── if SecuritiesMovementType equals Delivery: ReceivingSettlementParties.Party1 is present
         // If the instruction is a delivery, then ReceivingParty 1 must be present.

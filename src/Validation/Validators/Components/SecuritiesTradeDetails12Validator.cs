@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Details of the securities trade.
 /// </remarks>
-[UncheckedSpecificationRule("TradeDateTimeUTCRule", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.", "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it")]
+[DelegatedSpecificationRule("TradeDateTimeUTCRule", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.", "that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it")]
 [SpecificationRule("AdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.")]
 public partial class SecuritiesTradeDetails12Validator : AbstractValidator<ISecuritiesTradeDetails12>
 {
@@ -22,8 +22,9 @@ public partial class SecuritiesTradeDetails12Validator : AbstractValidator<ISecu
         RuleFor(x => x.OpeningSettlementDate).NotNull().WithMessage("SecuritiesTradeDetails12.OpeningSettlementDate is required (1..1)."); 
         RuleFor(x => x.OpeningSettlementDate).SetValidator(dateAndDateTimeChoiceValidator!);
 
-        // TradeDateTimeUTCRule: a known issue (docs/KnownRuleChallenges.md), not checked: that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
+        // TradeDateTimeUTCRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: that the time is the local time of the place of trade (or of the selling broker) is not checkable on the message data: the place's time zone is not in it
         //   If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TradeDateTimeUTCRule", "SecuritiesTradeDetails12", "If Trade Date/Time is used with a time or a time + UTC indicator, then it must be the local time of the place of trade, eg, of the stock exchange, or of the selling broker for OTC."));
 
         // ── AdditionalDetailsRule ── a value in InstructionProcessingAdditionalDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs
         // Unless bilaterally agreed between the Sender and Receiver, if InstructionProcessingAdditionalDetails is present, then it must not contain information that can be provided in a structured field.

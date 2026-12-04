@@ -9,9 +9,13 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details specific to the individual transaction(s) included in the message.
 /// </remarks>
+[DelegatedSpecificationRule("ChargesInformationGuideline", "The repetitive ChargesInformation should contain all information on charges amount and which party has taken the charges, separately for each agent along the payment chain.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("UltimateDebtorGuideline", "UltimateDebtor may only be present if different from Debtor.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("UltimateCreditorGuideline", "UltimateCreditor may only be present if different from Creditor.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("InstructedAmountAndExchangeRate1Rule", "If InstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present.")]
 [SpecificationRule("InstructedAmountAndExchangeRate2Rule", "If InstructedAmount is present and the currency is the same as the currency in InterbankSettlementAmount, then ExchangeRate is not allowed.")]
 [SpecificationRule("ChargesInformationAndInstructedAmountRule", "If ChargesInformation is present, then InstructedAmount must be present.")]
+[DelegatedSpecificationRule("ChargesAmountGuideline", "If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount is recommended to be the same as the currency of InterbankSettlementAmount.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("ChargeBearerAndChargesInformationRule", "If ChargeBearer contains DEBT, then ChargesInformation may be present to communicate charges that have been added for (the) InstructedAgent(s). If ChargeBearer contains CRED, then at least one occurrence of ChargesInformation must be present to communicate charges that have been deducted from the InstructedAmount by (the) InstructingAgent(s). If ChargeBearer contains SHAR or SLEV, then ChargesInformation is optional.")]
 [SpecificationRule("InstructionForCreditorAgentRule", "If InstructionForCreditorAgent/Code contains CHQB (PayCreditorByCheque), then CreditorAccount is not allowed.")]
 [SpecificationRule("IntermediaryAgent2Rule", "If IntermediaryAgent2 is present, then IntermediaryAgent1 must be present.")]
@@ -22,6 +26,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 [SpecificationRule("InstructedAmountAndExchangeRate3Rule", "If InstructedAmount is not present, then ExchangeRate is not allowed.")]
 [SpecificationRule("PreviousInstructingAgent2AccountRule", "If PreviousInstructingAgent2Account is present, then PreviousInstructingAgent2 must be present.")]
 [SpecificationRule("PreviousInstructingAgent3AccountRule", "If PreviousInstructingAgent3Account is present, then PreviousInstructingAgent3 must be present.")]
+[DelegatedSpecificationRule("PreviousInstructingAgent1Guideline", "It is recommended that, when present, PreviousInstructingAgent1 is the closest to the DebtorAgent in the payment chain.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("PreviousInstructingAgent2Rule", "If PreviousInstructingAgent2 is present, then PreviousInstructingAgent1 must be present.")]
 [SpecificationRule("PreviousInstructingAgent3Rule", "If PreviousInstructingAgent3 is present, then PreviousInstructingAgent2 must be present.")]
 [SpecificationRule("PreviousInstructingAgent1AccountRule", "If PreviousInstructingAgent1Account is present, then PreviousInstructingAgent1 must be present.")]
@@ -98,14 +103,17 @@ public partial class CreditTransferTransaction43Validator : AbstractValidator<IC
         RuleFor(x => x.RemittanceInformation).SetValidator(remittanceInformation16Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // ChargesInformationGuideline: a guideline of the specification, not a rule to check:
+        // ChargesInformationGuideline: a guideline of the specification, delegated to the caller:
         //   The repetitive ChargesInformation should contain all information on charges amount and which party has taken the charges, separately for each agent along the payment chain.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ChargesInformationGuideline", "CreditTransferTransaction43", "The repetitive ChargesInformation should contain all information on charges amount and which party has taken the charges, separately for each agent along the payment chain."));
 
-        // UltimateDebtorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateDebtorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateDebtor may only be present if different from Debtor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateDebtorGuideline", "CreditTransferTransaction43", "UltimateDebtor may only be present if different from Debtor."));
 
-        // UltimateCreditorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateCreditorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateCreditor may only be present if different from Creditor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateCreditorGuideline", "CreditTransferTransaction43", "UltimateCreditor may only be present if different from Creditor."));
 
         // ── InstructedAmountAndExchangeRate1Rule ── if InstructedAmount is present and InstructedAmount.@Currency differs from /InterbankSettlementAmount/@Currency: ExchangeRate is present
         // If InstructedAmount is present and the currency is different from the currency in InterbankSettlementAmount, then ExchangeRate must be present.
@@ -146,8 +154,9 @@ public partial class CreditTransferTransaction43Validator : AbstractValidator<IC
             }
         });
 
-        // ChargesAmountGuideline: a guideline of the specification, not a rule to check:
+        // ChargesAmountGuideline: a guideline of the specification, delegated to the caller:
         //   If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount is recommended to be the same as the currency of InterbankSettlementAmount.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ChargesAmountGuideline", "CreditTransferTransaction43", "If ChargesInformation is present, then the currency of ChargesInformation/ChargesAmount is recommended to be the same as the currency of InterbankSettlementAmount."));
 
         // ── ChargeBearerAndChargesInformationRule ── if ChargeBearer equals BorneByCreditor: ChargesInformation[1] is present
         // If ChargeBearer contains DEBT, then ChargesInformation may be present to communicate charges that have been added for (the) InstructedAgent(s). If ChargeBearer contains CRED, then at least one occurrence of ChargesInformation must be present to communicate charges that have been deducted from the InstructedAmount by (the) InstructingAgent(s). If ChargeBearer contains SHAR or SLEV, then ChargesInformation is optional.
@@ -279,8 +288,9 @@ public partial class CreditTransferTransaction43Validator : AbstractValidator<IC
             }
         });
 
-        // PreviousInstructingAgent1Guideline: a guideline of the specification, not a rule to check:
+        // PreviousInstructingAgent1Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that, when present, PreviousInstructingAgent1 is the closest to the DebtorAgent in the payment chain.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "PreviousInstructingAgent1Guideline", "CreditTransferTransaction43", "It is recommended that, when present, PreviousInstructingAgent1 is the closest to the DebtorAgent in the payment chain."));
 
         // ── PreviousInstructingAgent2Rule ── if PreviousInstructingAgent2 is present: PreviousInstructingAgent1 is present
         // If PreviousInstructingAgent2 is present, then PreviousInstructingAgent1 must be present.

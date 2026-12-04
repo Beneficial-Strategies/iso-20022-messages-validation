@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Information about the message reference of the account management instruction message for which the status is requested.
 /// </remarks>
+[DelegatedSpecificationRule("OtherReferenceGuideline", "LinkedReference/OtherReference should be used for an account opening or an account modification instruction sent by proprietary way or for system references. If LinkedReference/OtherReference is present, LinkedReference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("PreviousReferenceGuideline", "If LinkedReference/PreviousReference/MessageName is present, it must start with acmt.001 or acmt.003 and Reference must contain the business reference of a message in this list.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("LinkedReferenceOrAccountApplicationIdentificationRule", "Either LinkedReference or AccountApplicationIdentification must be present.")]
 public partial class AccountManagementMessageReference2Validator : AbstractValidator<IAccountManagementMessageReference2>
 {
@@ -21,11 +23,13 @@ public partial class AccountManagementMessageReference2Validator : AbstractValid
         RuleFor(x => x.LinkedReference).SetValidator(linkedMessage2ChoiceValidator!);
         RuleFor(x => x.InvestmentAccount).SetValidator(investmentAccount45Validator!);
 
-        // OtherReferenceGuideline: a guideline of the specification, not a rule to check:
+        // OtherReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   LinkedReference/OtherReference should be used for an account opening or an account modification instruction sent by proprietary way or for system references. If LinkedReference/OtherReference is present, LinkedReference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OtherReferenceGuideline", "AccountManagementMessageReference2", "LinkedReference/OtherReference should be used for an account opening or an account modification instruction sent by proprietary way or for system references. If LinkedReference/OtherReference is present, LinkedReference/OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."));
 
-        // PreviousReferenceGuideline: a guideline of the specification, not a rule to check:
+        // PreviousReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   If LinkedReference/PreviousReference/MessageName is present, it must start with acmt.001 or acmt.003 and Reference must contain the business reference of a message in this list.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "PreviousReferenceGuideline", "AccountManagementMessageReference2", "If LinkedReference/PreviousReference/MessageName is present, it must start with acmt.001 or acmt.003 and Reference must contain the business reference of a message in this list."));
 
         // ── LinkedReferenceOrAccountApplicationIdentificationRule ── LinkedReference is present or AccountApplicationIdentification is present
         // Either LinkedReference or AccountApplicationIdentification must be present.

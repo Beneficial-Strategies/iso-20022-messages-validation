@@ -9,6 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Individual cost or charge associated with the distribution or selling of a financial instrument. It may be one-off or recurring charge. It may be intended (ex ante) or actual (ex post).
 /// </remarks>
+[DelegatedSpecificationRule("ExAnteOrExPost2Guideline", "If ExAnteOrExPost contains POST then CostType must be an ex post cost or charge.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("ExAnteOrExPost1Guideline", "If ExAnteOrExPost contains ANTE then CostType must be an ex ante cost or charge.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("SignAmount2Rule", "Sign must only be used to express a negative value for Amount.")]
 [SpecificationRule("SignAmount1Rule", "If Amount is not present, then Sign is not allowed.")]
 public partial class IndividualCostOrCharge2Validator : AbstractValidator<IIndividualCostOrCharge2>
@@ -26,11 +28,13 @@ public partial class IndividualCostOrCharge2Validator : AbstractValidator<IIndiv
         RuleFor(x => x.ReferencePeriod).SetValidator(period15Validator!);
         RuleFor(x => x.AdditionalInformation).SetValidator(additionalInformation15Validator!);
 
-        // ExAnteOrExPost2Guideline: a guideline of the specification, not a rule to check:
+        // ExAnteOrExPost2Guideline: a guideline of the specification, delegated to the caller:
         //   If ExAnteOrExPost contains POST then CostType must be an ex post cost or charge.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ExAnteOrExPost2Guideline", "IndividualCostOrCharge2", "If ExAnteOrExPost contains POST then CostType must be an ex post cost or charge."));
 
-        // ExAnteOrExPost1Guideline: a guideline of the specification, not a rule to check:
+        // ExAnteOrExPost1Guideline: a guideline of the specification, delegated to the caller:
         //   If ExAnteOrExPost contains ANTE then CostType must be an ex ante cost or charge.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ExAnteOrExPost1Guideline", "IndividualCostOrCharge2", "If ExAnteOrExPost contains ANTE then CostType must be an ex ante cost or charge."));
 
         // ── SignAmount2Rule ── if Sign is present: Sign equals false
         // Sign must only be used to express a negative value for Amount.

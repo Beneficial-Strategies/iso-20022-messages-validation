@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Choice of status.
 /// </remarks>
-[UncheckedSpecificationRule("PendingToFailingRule", "A pending transaction (PEND) becomes a failing transaction (PENF) on the settlement date instructed in the message, during the end of day reporting.", "describes how a status changes over time (PEND becomes PENF on the settlement date, in end of day reporting): a process of the reporting service, not a constraint on the message data")]
-[UncheckedSpecificationRule("SettlementStatusAndMatchedRule", "If SettlementStatus/Reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "gives the meaning of a status used alone (the transaction is matched), and depends on whether a matching process exists in the market: not a constraint on the data")]
+[DelegatedSpecificationRule("PendingToFailingRule", "A pending transaction (PEND) becomes a failing transaction (PENF) on the settlement date instructed in the message, during the end of day reporting.", "describes how a status changes over time (PEND becomes PENF on the settlement date, in end of day reporting): a process of the reporting service, not a constraint on the message data")]
+[DelegatedSpecificationRule("SettlementStatusAndMatchedRule", "If SettlementStatus/Reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).", "gives the meaning of a status used alone (the transaction is matched), and depends on whether a matching process exists in the market: not a constraint on the data")]
 public partial class StatusAndReason52Validator : AbstractValidator<IStatusAndReason52>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -29,11 +29,13 @@ public partial class StatusAndReason52Validator : AbstractValidator<IStatusAndRe
         RuleFor(x => x.Settled).SetValidator(proprietaryReason4Validator!);
         RuleFor(x => x.Proprietary).SetValidator(proprietaryStatusAndReason6Validator!);
 
-        // PendingToFailingRule: a known issue (docs/KnownRuleChallenges.md), not checked: describes how a status changes over time (PEND becomes PENF on the settlement date, in end of day reporting): a process of the reporting service, not a constraint on the message data
+        // PendingToFailingRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: describes how a status changes over time (PEND becomes PENF on the settlement date, in end of day reporting): a process of the reporting service, not a constraint on the message data
         //   A pending transaction (PEND) becomes a failing transaction (PENF) on the settlement date instructed in the message, during the end of day reporting.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PendingToFailingRule", "StatusAndReason52", "A pending transaction (PEND) becomes a failing transaction (PENF) on the settlement date instructed in the message, during the end of day reporting."));
 
-        // SettlementStatusAndMatchedRule: a known issue (docs/KnownRuleChallenges.md), not checked: gives the meaning of a status used alone (the transaction is matched), and depends on whether a matching process exists in the market: not a constraint on the data
+        // SettlementStatusAndMatchedRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: gives the meaning of a status used alone (the transaction is matched), and depends on whether a matching process exists in the market: not a constraint on the data
         //   If SettlementStatus/Reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SettlementStatusAndMatchedRule", "StatusAndReason52", "If SettlementStatus/Reason is used alone, then it means that the transaction is matched (if a matching process exists in the concerned market or at the concerned account servicer)."));
 
         AddHandWrittenRules();
     }

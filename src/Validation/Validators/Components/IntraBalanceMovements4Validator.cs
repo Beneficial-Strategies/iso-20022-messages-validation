@@ -10,9 +10,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Provides the intra-balance movements in the report.
 /// </remarks>
 [SpecificationRule("CashAccountRule", "CashAccount must be present or Movement(*)/CashAccount must be present, but not both.")]
-[UncheckedSpecificationRule("CashAccountOwnerRule", "CashAccountOwner must be present or Movement(*)/AccountOwner must be present, but not both.", "the text names Movement(*)/AccountOwner, but a Movement has CashAccountOwner and no AccountOwner: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[DelegatedSpecificationRule("CashAccountOwnerRule", "CashAccountOwner must be present or Movement(*)/AccountOwner must be present, but not both.", "the text names Movement(*)/AccountOwner, but a Movement has CashAccountOwner and no AccountOwner: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
 [SpecificationRule("StatusAndReasonRule", "StatusAndReason must be present or Movement(*)/StatusAndReason must be present, but not both.")]
-[UncheckedSpecificationRule("CashAccountServicerRule", "CashAccountServicer must be present or Movement(*)/AccountOwner must be present, but not both.", "the text names Movement(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
+[DelegatedSpecificationRule("CashAccountServicerRule", "CashAccountServicer must be present or Movement(*)/AccountOwner must be present, but not both.", "the text names Movement(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)")]
 public partial class IntraBalanceMovements4Validator : AbstractValidator<IIntraBalanceMovements4>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -66,8 +66,9 @@ public partial class IntraBalanceMovements4Validator : AbstractValidator<IIntraB
             }
         });
 
-        // CashAccountOwnerRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names Movement(*)/AccountOwner, but a Movement has CashAccountOwner and no AccountOwner: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+        // CashAccountOwnerRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names Movement(*)/AccountOwner, but a Movement has CashAccountOwner and no AccountOwner: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   CashAccountOwner must be present or Movement(*)/AccountOwner must be present, but not both.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CashAccountOwnerRule", "IntraBalanceMovements4", "CashAccountOwner must be present or Movement(*)/AccountOwner must be present, but not both."));
 
         // ── StatusAndReasonRule ── if StatusAndReason is absent: Movement is present and Movement[*].StatusAndReason is present; and if StatusAndReason is present: Movement[*].StatusAndReason is absent
         // StatusAndReason must be present or Movement(*)/StatusAndReason must be present, but not both.
@@ -104,8 +105,9 @@ public partial class IntraBalanceMovements4Validator : AbstractValidator<IIntraB
             }
         });
 
-        // CashAccountServicerRule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names Movement(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
+        // CashAccountServicerRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names Movement(*)/AccountOwner where CashAccountServicer is meant: the type's own text contradicts its members (no meaning is guessed; to be ruled on)
         //   CashAccountServicer must be present or Movement(*)/AccountOwner must be present, but not both.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CashAccountServicerRule", "IntraBalanceMovements4", "CashAccountServicer must be present or Movement(*)/AccountOwner must be present, but not both."));
 
         AddHandWrittenRules();
     }

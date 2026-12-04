@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies various prices of a corporate action.
 /// </remarks>
+[DelegatedSpecificationRule("GenericCashPricePerProductGuideline", "GenericCashPriceReceivedPerProduct and GenericCashPricePaidPerProduct are prices received or paid in the course of an event. The specific meaning (redemption price, subscription price, reinvestment price, etc.) is derived from the event type.", "a guideline of the specification: advice, not a condition", true)]
 public partial class CorporateActionPrice93Validator : AbstractValidator<ICorporateActionPrice93>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -26,8 +27,9 @@ public partial class CorporateActionPrice93Validator : AbstractValidator<ICorpor
         RuleFor(x => x.GenericCashPricePaidPerProduct).SetValidator(priceFormat86ChoiceValidator!);
         RuleFor(x => x.GenericCashPriceReceivedPerProduct).SetValidator(priceFormat87ChoiceValidator!);
 
-        // GenericCashPricePerProductGuideline: a guideline of the specification, not a rule to check:
+        // GenericCashPricePerProductGuideline: a guideline of the specification, delegated to the caller:
         //   GenericCashPriceReceivedPerProduct and GenericCashPricePaidPerProduct are prices received or paid in the course of an event. The specific meaning (redemption price, subscription price, reinvestment price, etc.) is derived from the event type.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "GenericCashPricePerProductGuideline", "CorporateActionPrice93", "GenericCashPriceReceivedPerProduct and GenericCashPricePaidPerProduct are prices received or paid in the course of an event. The specific meaning (redemption price, subscription price, reinvestment price, etc.) is derived from the event type."));
 
         AddHandWrittenRules();
     }

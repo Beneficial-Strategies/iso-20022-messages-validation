@@ -13,6 +13,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// This message must be answered by a MeetingInstructionStatus message. Some instructions in the previously sent MeetingInstruction message may have already been executed and cannot be cancelled. This information should appear clearly in the status message.
 /// This message definition is intended for use with the Business Application Header.
 /// </remarks>
+[DelegatedSpecificationRule("Cancellation3Guideline", "It is recommended to cancel an instruction message by using PreviousReference only. It is recommended to avoid the repetition of optional building blocks, unless otherwise specified by market practise rules and or legislation. If any information is present in the optional building blocks, it must be identical to the information being present into the instruction message being cancelled.", "a guideline of the specification: advice, not a condition", true)]
 public partial class MeetingInstructionCancellationRequestV05Validator : AbstractValidator<IMeetingInstructionCancellationRequestV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -31,8 +32,9 @@ public partial class MeetingInstructionCancellationRequestV05Validator : Abstrac
         RuleForEach(x => x.InstructedPosition).SetValidator(safekeepingAccount6Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // Cancellation3Guideline: a guideline of the specification, not a rule to check:
+        // Cancellation3Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended to cancel an instruction message by using PreviousReference only. It is recommended to avoid the repetition of optional building blocks, unless otherwise specified by market practise rules and or legislation. If any information is present in the optional building blocks, it must be identical to the information being present into the instruction message being cancelled.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "Cancellation3Guideline", "MeetingInstructionCancellationRequestV05", "It is recommended to cancel an instruction message by using PreviousReference only. It is recommended to avoid the repetition of optional building blocks, unless otherwise specified by market practise rules and or legislation. If any information is present in the optional building blocks, it must be identical to the information being present into the instruction message being cancelled."));
 
         AddHandWrittenRules();
     }

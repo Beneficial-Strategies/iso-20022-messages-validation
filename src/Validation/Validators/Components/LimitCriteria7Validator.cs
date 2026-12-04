@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Defines the criteria to extract the limit information and the expected limit report. A name may be given to the new query.
 /// </remarks>
+[DelegatedSpecificationRule("LimitCriteriaGuideline", "If a bilateral limit regarding specific members in the system is required, then the identification of the bilateral counterpart should be given. By default, if there is no identification of the bilateral counterpart and the current or default bilateral limit is required, then all the bilateral limits with the relevant counterpart identifications are returned.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("ReturnCriteriaAndOrSearchCriteriaRule", "If ReturnCriteria is not present, then at least one occurrence of SearchCriteria must be present. If ReturnCriteria is present, then any occurrence of SearchCriteria is optional.")]
 public partial class LimitCriteria7Validator : AbstractValidator<ILimitCriteria7>
 {
@@ -21,8 +22,9 @@ public partial class LimitCriteria7Validator : AbstractValidator<ILimitCriteria7
         RuleForEach(x => x.SearchCriteria).SetValidator(limitSearchCriteria7Validator!);
         RuleFor(x => x.ReturnCriteria).SetValidator(limitReturnCriteria2Validator!);
 
-        // LimitCriteriaGuideline: a guideline of the specification, not a rule to check:
+        // LimitCriteriaGuideline: a guideline of the specification, delegated to the caller:
         //   If a bilateral limit regarding specific members in the system is required, then the identification of the bilateral counterpart should be given. By default, if there is no identification of the bilateral counterpart and the current or default bilateral limit is required, then all the bilateral limits with the relevant counterpart identifications are returned.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "LimitCriteriaGuideline", "LimitCriteria7", "If a bilateral limit regarding specific members in the system is required, then the identification of the bilateral counterpart should be given. By default, if there is no identification of the bilateral counterpart and the current or default bilateral limit is required, then all the bilateral limits with the relevant counterpart identifications are returned."));
 
         // ── ReturnCriteriaAndOrSearchCriteriaRule ── if ReturnCriteria is absent: SearchCriteria[1] is present
         // If ReturnCriteria is not present, then at least one occurrence of SearchCriteria must be present. If ReturnCriteria is present, then any occurrence of SearchCriteria is optional.

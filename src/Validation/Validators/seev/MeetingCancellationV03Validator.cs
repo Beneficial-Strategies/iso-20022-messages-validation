@@ -14,6 +14,10 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// First, it is used to cancel a previously sent MeetingNotification message. In this case, the MessageCancellation, the MeetingReference and the Reason building blocks need to be present.
 /// Second, it is used to advise that the meeting is cancelled. In this case, only the MeetingReference and Reason building blocks need to be present.
 /// </remarks>
+[DelegatedSpecificationRule("Cancellation1Guideline", "It is recommended to cancel a meeting by using MeetingReference/MeetingIdentification and Reason only. It is recommended to avoid the repetition of optional building blocks or components.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("Cancellation2Guideline", "It is recommended to cancel a meeting notification message by using MessageCancellation, MeetingReference/MeetingIdentification and Reason only. It is recommended to avoid the repetition of optional building blocks or components.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("MeetingIdentificationAndPreviousReference1Guideline", "If MessageCancellation is not present, then the meeting has been cancelled by the issuer.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("MeetingIdentificationAndPreviousReference2Guideline", "If MessageCancellation is present, then the MeetingNotification message is cancelled however the meeting itself is not cancelled.", "a guideline of the specification: advice, not a condition", true)]
 public partial class MeetingCancellationV03Validator : AbstractValidator<IMeetingCancellationV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -37,17 +41,21 @@ public partial class MeetingCancellationV03Validator : AbstractValidator<IMeetin
         RuleFor(x => x.Reason).NotNull().WithMessage("MeetingCancellationV03.Reason is required (1..1)."); 
         RuleFor(x => x.Reason).SetValidator(meetingCancellationReason2Validator!);
 
-        // Cancellation1Guideline: a guideline of the specification, not a rule to check:
+        // Cancellation1Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended to cancel a meeting by using MeetingReference/MeetingIdentification and Reason only. It is recommended to avoid the repetition of optional building blocks or components.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "Cancellation1Guideline", "MeetingCancellationV03", "It is recommended to cancel a meeting by using MeetingReference/MeetingIdentification and Reason only. It is recommended to avoid the repetition of optional building blocks or components."));
 
-        // Cancellation2Guideline: a guideline of the specification, not a rule to check:
+        // Cancellation2Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended to cancel a meeting notification message by using MessageCancellation, MeetingReference/MeetingIdentification and Reason only. It is recommended to avoid the repetition of optional building blocks or components.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "Cancellation2Guideline", "MeetingCancellationV03", "It is recommended to cancel a meeting notification message by using MessageCancellation, MeetingReference/MeetingIdentification and Reason only. It is recommended to avoid the repetition of optional building blocks or components."));
 
-        // MeetingIdentificationAndPreviousReference1Guideline: a guideline of the specification, not a rule to check:
+        // MeetingIdentificationAndPreviousReference1Guideline: a guideline of the specification, delegated to the caller:
         //   If MessageCancellation is not present, then the meeting has been cancelled by the issuer.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "MeetingIdentificationAndPreviousReference1Guideline", "MeetingCancellationV03", "If MessageCancellation is not present, then the meeting has been cancelled by the issuer."));
 
-        // MeetingIdentificationAndPreviousReference2Guideline: a guideline of the specification, not a rule to check:
+        // MeetingIdentificationAndPreviousReference2Guideline: a guideline of the specification, delegated to the caller:
         //   If MessageCancellation is present, then the MeetingNotification message is cancelled however the meeting itself is not cancelled.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "MeetingIdentificationAndPreviousReference2Guideline", "MeetingCancellationV03", "If MessageCancellation is present, then the MeetingNotification message is cancelled however the meeting itself is not cancelled."));
 
         AddHandWrittenRules();
     }

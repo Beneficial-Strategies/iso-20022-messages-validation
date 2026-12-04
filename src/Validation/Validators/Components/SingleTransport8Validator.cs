@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies individually each leg of a transport of goods.
 /// </remarks>
-[UncheckedSpecificationRule("CarrierNameBPORule", "At least one of AirCarrierName / SeaCarrierName / RoadCarrierName / RailCarrierName must be present if PaymentObligation (BPO) is used in this transaction.", "the condition (PaymentObligation (BPO) is used in this transaction) is about the transaction and the other messages, not in this message; the text also names AirCarrierName, SeaCarrierName, RoadCarrierName and RailCarrierName, which are not elements of the type")]
-[UncheckedSpecificationRule("VesselNameBPORule", "In case of transport by sea, VesselName must be present if PaymentObligation (BPO) is used in this transaction.”.", "the condition is that PaymentObligation (BPO) is used 'in this transaction', and PaymentObligation is not an element of SingleTransport (it is of the message that contains it); VesselName is also deeper in TransportBySea: a defect of the text for this type, no meaning is guessed")]
+[DelegatedSpecificationRule("CarrierNameBPORule", "At least one of AirCarrierName / SeaCarrierName / RoadCarrierName / RailCarrierName must be present if PaymentObligation (BPO) is used in this transaction.", "the condition (PaymentObligation (BPO) is used in this transaction) is about the transaction and the other messages, not in this message; the text also names AirCarrierName, SeaCarrierName, RoadCarrierName and RailCarrierName, which are not elements of the type")]
+[DelegatedSpecificationRule("VesselNameBPORule", "In case of transport by sea, VesselName must be present if PaymentObligation (BPO) is used in this transaction.”.", "the condition is that PaymentObligation (BPO) is used 'in this transaction', and PaymentObligation is not an element of SingleTransport (it is of the message that contains it); VesselName is also deeper in TransportBySea: a defect of the text for this type, no meaning is guessed")]
 public partial class SingleTransport8Validator : AbstractValidator<ISingleTransport8>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -26,11 +26,13 @@ public partial class SingleTransport8Validator : AbstractValidator<ISingleTransp
         RuleForEach(x => x.TransportByRoad).SetValidator(transportByRoad4Validator!);
         RuleForEach(x => x.TransportByRail).SetValidator(transportByRail4Validator!);
 
-        // CarrierNameBPORule: a known issue (docs/KnownRuleChallenges.md), not checked: the condition (PaymentObligation (BPO) is used in this transaction) is about the transaction and the other messages, not in this message; the text also names AirCarrierName, SeaCarrierName, RoadCarrierName and RailCarrierName, which are not elements of the type
+        // CarrierNameBPORule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the condition (PaymentObligation (BPO) is used in this transaction) is about the transaction and the other messages, not in this message; the text also names AirCarrierName, SeaCarrierName, RoadCarrierName and RailCarrierName, which are not elements of the type
         //   At least one of AirCarrierName / SeaCarrierName / RoadCarrierName / RailCarrierName must be present if PaymentObligation (BPO) is used in this transaction.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CarrierNameBPORule", "SingleTransport8", "At least one of AirCarrierName / SeaCarrierName / RoadCarrierName / RailCarrierName must be present if PaymentObligation (BPO) is used in this transaction."));
 
-        // VesselNameBPORule: a known issue (docs/KnownRuleChallenges.md), not checked: the condition is that PaymentObligation (BPO) is used 'in this transaction', and PaymentObligation is not an element of SingleTransport (it is of the message that contains it); VesselName is also deeper in TransportBySea: a defect of the text for this type, no meaning is guessed
+        // VesselNameBPORule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the condition is that PaymentObligation (BPO) is used 'in this transaction', and PaymentObligation is not an element of SingleTransport (it is of the message that contains it); VesselName is also deeper in TransportBySea: a defect of the text for this type, no meaning is guessed
         //   In case of transport by sea, VesselName must be present if PaymentObligation (BPO) is used in this transaction.”.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "VesselNameBPORule", "SingleTransport8", "In case of transport by sea, VesselName must be present if PaymentObligation (BPO) is used in this transaction.”."));
 
         AddHandWrittenRules();
     }

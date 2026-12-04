@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Description of the financial instrument.
 /// </remarks>
-[UncheckedSpecificationRule("PreviousNextFactorRule", "In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption.", "a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks")]
+[DelegatedSpecificationRule("PreviousNextFactorRule", "In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption.", "a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks")]
 public partial class FinancialInstrumentAttributes81Validator : AbstractValidator<IFinancialInstrumentAttributes81>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -30,8 +30,9 @@ public partial class FinancialInstrumentAttributes81Validator : AbstractValidato
         RuleFor(x => x.MinimumNominalQuantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
         RuleFor(x => x.ContractSize).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
 
-        // PreviousNextFactorRule: a known issue (docs/KnownRuleChallenges.md), not checked: a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks
+        // PreviousNextFactorRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: a definition of the meaning of two elements (PreviousFactor before, NextFactor after a partial redemption by pool factor), not a constraint that a message breaks
         //   In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "PreviousNextFactorRule", "FinancialInstrumentAttributes81", "In case of partial redemption by pool factor, PreviousFactor provides the factor applicable before redemption and NextFactor provides the factor applicable after redemption."));
 
         AddHandWrittenRules();
     }

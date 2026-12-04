@@ -9,7 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Net position of a segregated holding, in a single security, within the overall position held in a securities account at a specified place of safekeeping.
 /// </remarks>
-[UncheckedSpecificationRule("HoldingAdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.", "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text")]
+[DelegatedSpecificationRule("AggregateBalanceGuideline", "If AvailableQuantity and NotAvailableQuantity are both present, then the AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("HoldingAdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.", "The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text")]
 public partial class AggregateBalancePerSafekeepingPlace42Validator : AbstractValidator<IAggregateBalancePerSafekeepingPlace42>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -45,11 +46,13 @@ public partial class AggregateBalancePerSafekeepingPlace42Validator : AbstractVa
         RuleForEach(x => x.BalanceBreakdown).SetValidator(subBalanceInformation22Validator!);
         RuleForEach(x => x.AdditionalBalanceBreakdown).SetValidator(additionalBalanceInformation22Validator!);
 
-        // AggregateBalanceGuideline: a guideline of the specification, not a rule to check:
+        // AggregateBalanceGuideline: a guideline of the specification, delegated to the caller:
         //   If AvailableQuantity and NotAvailableQuantity are both present, then the AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AggregateBalanceGuideline", "AggregateBalancePerSafekeepingPlace42", "If AvailableQuantity and NotAvailableQuantity are both present, then the AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity."));
 
-        // HoldingAdditionalDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text
+        // HoldingAdditionalDetailsRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: The text names SubBalanceAdditionnalDetails, which the type does not have (the element is HoldingAdditionalDetails): a specification defect, no reading is guessed; the rule also depends on a bilateral agreement and on the meaning of the free text
         //   Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "HoldingAdditionalDetailsRule", "AggregateBalancePerSafekeepingPlace42", "Unless bilaterally agreed between the Sender and Receiver, if SubBalanceAdditionnalDetails is present, then it must not contain information that can be provided in a structured field."));
 
         AddHandWrittenRules();
     }

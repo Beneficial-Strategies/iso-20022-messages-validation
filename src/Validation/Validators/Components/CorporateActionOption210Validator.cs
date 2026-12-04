@@ -10,8 +10,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Provides information about the corporate action option.
 /// </remarks>
 [SpecificationRule("AdditionalTextRule", "If OptionType/Code is OTHR (Other), then at least one occurrence of AdditionalInformation/AdditionalText/AdditionalInformation must be present. (MT564 NVR C5).")]
+[DelegatedSpecificationRule("OptionNumberGuideline", "For differentiation between options, it is recommended to use the OptionNumber rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("RevocabilityPeriodRule", "If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.")]
-[UncheckedSpecificationRule("OptionTypeUnknownProceedsUsageRule", "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event.", "a rule on the whole life cycle of the event (the code PRUN is to be maintained throughout), across messages, and a recommendation ('should'): not checkable on one message")]
+[DelegatedSpecificationRule("OptionTypeUnknownProceedsUsageRule", "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event.", "a rule on the whole life cycle of the event (the code PRUN is to be maintained throughout), across messages, and a recommendation ('should'): not checkable on one message")]
 [SpecificationRule("AppliedOptionRule", "If DefaultProcessingOrStandingInstruction/DefaultOptionIndicator is present and its value is '1' or 'true' (Yes), then AppliedOptionIndicator value must not be '1' or 'true' (Yes).")]
 [SpecificationRule("InstructCashAmountRule", "If OptionFeatures/Code QCAS (InstructCashAmount) is not present, then any message elements in the list (PriceDetails/MaximumCashToInstruct, PriceDetails/MinimumCashToInstruct, PriceDetails/MinimumMutipleCashToInstruct) must not be present. (MT564 NVR C20).")]
 [SpecificationRule("DissenterRights1UGRule", "If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27)")]
@@ -93,8 +94,9 @@ public partial class CorporateActionOption210Validator : AbstractValidator<ICorp
             }
         });
 
-        // OptionNumberGuideline: a guideline of the specification, not a rule to check:
+        // OptionNumberGuideline: a guideline of the specification, delegated to the caller:
         //   For differentiation between options, it is recommended to use the OptionNumber rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OptionNumberGuideline", "CorporateActionOption210", "For differentiation between options, it is recommended to use the OptionNumber rather than the OptionType, for example, in the case where two or more offers can be described by the same corporate action option code."));
 
         // ── RevocabilityPeriodRule ── if WithdrawalAllowedIndicator equals true or ChangeAllowedIndicator equals true: PeriodDetails.RevocabilityPeriod is present
         // If WithdrawalAllowedIndicator or ChangeAllowedIndicator is present and is 'true' or '1' (Yes), then PeriodDetails/RevocabilityPeriod must be present to indicate the period during which the change or withdrawal of instruction is allowed.
@@ -110,8 +112,9 @@ public partial class CorporateActionOption210Validator : AbstractValidator<ICorp
             }
         });
 
-        // OptionTypeUnknownProceedsUsageRule: a known issue (docs/KnownRuleChallenges.md), not checked: a rule on the whole life cycle of the event (the code PRUN is to be maintained throughout), across messages, and a recommendation ('should'): not checkable on one message
+        // OptionTypeUnknownProceedsUsageRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: a rule on the whole life cycle of the event (the code PRUN is to be maintained throughout), across messages, and a recommendation ('should'): not checkable on one message
         //   When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "OptionTypeUnknownProceedsUsageRule", "CorporateActionOption210", "When used, the corporate action option code PRUN (Unknown Proceeds) should be maintained throughout the full lifecycle of the event."));
 
         // ── AppliedOptionRule ── if DefaultProcessingOrStandingInstruction.DefaultOptionIndicator equals true: AppliedOptionIndicator differs from true
         // If DefaultProcessingOrStandingInstruction/DefaultOptionIndicator is present and its value is '1' or 'true' (Yes), then AppliedOptionIndicator value must not be '1' or 'true' (Yes).

@@ -21,6 +21,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// - the order is cancelled.
 /// When the cancellation is rejected, the reason for the rejection must be specified.
 /// </remarks>
+[DelegatedSpecificationRule("MessageNameAndReferenceGuideline", "If Reference/RelatedReference/MessageName or Reference/OtherReference/MessageName is present, it must it must contain 502 or must start with setr.002, setr.005, setr.008, setr.011, setr.014 or setr.018 and Reference/RelatedReference/Reference must contain the message reference of a message in this list.", "a guideline of the specification: advice, not a condition", true)]
+[DelegatedSpecificationRule("OtherReferenceGuideline", "OtherReference should be used to reference an order cancellation 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.", "a guideline of the specification: advice, not a condition", true)]
 public partial class OrderCancellationStatusReportV05Validator : AbstractValidator<IOrderCancellationStatusReportV05>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -38,11 +40,13 @@ public partial class OrderCancellationStatusReportV05Validator : AbstractValidat
         RuleFor(x => x.StatusReport).SetValidator(status42ChoiceValidator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 
-        // MessageNameAndReferenceGuideline: a guideline of the specification, not a rule to check:
+        // MessageNameAndReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   If Reference/RelatedReference/MessageName or Reference/OtherReference/MessageName is present, it must it must contain 502 or must start with setr.002, setr.005, setr.008, setr.011, setr.014 or setr.018 and Reference/RelatedReference/Reference must contain the message reference of a message in this list.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "MessageNameAndReferenceGuideline", "OrderCancellationStatusReportV05", "If Reference/RelatedReference/MessageName or Reference/OtherReference/MessageName is present, it must it must contain 502 or must start with setr.002, setr.005, setr.008, setr.011, setr.014 or setr.018 and Reference/RelatedReference/Reference must contain the message reference of a message in this list."));
 
-        // OtherReferenceGuideline: a guideline of the specification, not a rule to check:
+        // OtherReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   OtherReference should be used to reference an order cancellation 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "OtherReferenceGuideline", "OrderCancellationStatusReportV05", "OtherReference should be used to reference an order cancellation 'message' sent in a proprietary way or used for a system reference. If OtherReference is present, OtherReference/MessageName must contain 'fax' or 'phone' or 'email', etc."));
 
         AddHandWrittenRules();
     }

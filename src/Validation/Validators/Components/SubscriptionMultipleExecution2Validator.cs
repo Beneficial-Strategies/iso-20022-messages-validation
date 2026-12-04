@@ -10,7 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Execution of a subscription order.
 /// </remarks>
 [SpecificationRule("BulkCashSettlementDetails2Rule", "Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.")]
-[UncheckedSpecificationRule("SettlementCurrency4Rule", "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/NetAmount and GrossAmount must be the same as IndividualExecutionDetails/RequestedSettlementCurrency in all occurrences of IndividualExecutionDetails.", "the text names IndividualExecutionDetails/RequestedSettlementCurrency, which the type does not have (RequestedSettlementCurrency is not in the items of SubscriptionMultipleExecution2): a defect of the specification's text, no meaning is guessed")]
+[DelegatedSpecificationRule("SettlementCurrency4Rule", "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/NetAmount and GrossAmount must be the same as IndividualExecutionDetails/RequestedSettlementCurrency in all occurrences of IndividualExecutionDetails.", "the text names IndividualExecutionDetails/RequestedSettlementCurrency, which the type does not have (RequestedSettlementCurrency is not in the items of SubscriptionMultipleExecution2): a defect of the specification's text, no meaning is guessed")]
 public partial class SubscriptionMultipleExecution2Validator : AbstractValidator<ISubscriptionMultipleExecution2>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -46,8 +46,9 @@ public partial class SubscriptionMultipleExecution2Validator : AbstractValidator
             }
         });
 
-        // SettlementCurrency4Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text names IndividualExecutionDetails/RequestedSettlementCurrency, which the type does not have (RequestedSettlementCurrency is not in the items of SubscriptionMultipleExecution2): a defect of the specification's text, no meaning is guessed
+        // SettlementCurrency4Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text names IndividualExecutionDetails/RequestedSettlementCurrency, which the type does not have (RequestedSettlementCurrency is not in the items of SubscriptionMultipleExecution2): a defect of the specification's text, no meaning is guessed
         //   If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/NetAmount and GrossAmount must be the same as IndividualExecutionDetails/RequestedSettlementCurrency in all occurrences of IndividualExecutionDetails.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SettlementCurrency4Rule", "SubscriptionMultipleExecution2", "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/NetAmount and GrossAmount must be the same as IndividualExecutionDetails/RequestedSettlementCurrency in all occurrences of IndividualExecutionDetails."));
 
         AddHandWrittenRules();
     }

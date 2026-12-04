@@ -10,7 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Provides information about the cash option.
 /// </remarks>
 [SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
-[UncheckedSpecificationRule("IssuerOfferorTaxabilityIndicatorUsageRule", "The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest.", "usage guidance: whether no tax rate is provided in the message and whether the event is 'such as dividend or interest' depend on the meaning of the event, which no element of this type states")]
+[DelegatedSpecificationRule("IssuerOfferorTaxabilityIndicatorUsageRule", "The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest.", "usage guidance: whether no tax rate is provided in the message and whether the event is 'such as dividend or interest' depend on the meaning of the event, which no element of this type states")]
 public partial class CashOption16Validator : AbstractValidator<ICashOption16>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -47,8 +47,9 @@ public partial class CashOption16Validator : AbstractValidator<ICashOption16>
                 ctx.Report("CoexistenceAmountRule", "CashOption16: During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point. (CoexistenceAmountRule).", finding.Property, finding.Detail);
         });
 
-        // IssuerOfferorTaxabilityIndicatorUsageRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: whether no tax rate is provided in the message and whether the event is 'such as dividend or interest' depend on the meaning of the event, which no element of this type states
+        // IssuerOfferorTaxabilityIndicatorUsageRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance: whether no tax rate is provided in the message and whether the event is 'such as dividend or interest' depend on the meaning of the event, which no element of this type states
         //   The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "IssuerOfferorTaxabilityIndicatorUsageRule", "CashOption16", "The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest."));
 
         AddHandWrittenRules();
     }

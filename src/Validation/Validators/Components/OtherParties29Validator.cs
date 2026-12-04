@@ -9,8 +9,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Other parties information.
 /// </remarks>
-[UncheckedSpecificationRule("InvestorCountryCodeRule", "If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.", "Explains what a country code means (the nationality of the investor); it states no check on the data")]
-[UncheckedSpecificationRule("QualifiedForeignIntermediaryRule", "If Qualified Foreign Intermediary is used, then the instruction must be a delivery.", "'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed")]
+[DelegatedSpecificationRule("InvestorCountryCodeRule", "If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.", "Explains what a country code means (the nationality of the investor); it states no check on the data")]
+[DelegatedSpecificationRule("QualifiedForeignIntermediaryRule", "If Qualified Foreign Intermediary is used, then the instruction must be a delivery.", "'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed")]
 public partial class OtherParties29Validator : AbstractValidator<IOtherParties29>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -27,11 +27,13 @@ public partial class OtherParties29Validator : AbstractValidator<IOtherParties29
         RuleFor(x => x.TripartyAgent).SetValidator(partyIdentificationAndAccount136Validator!);
         RuleFor(x => x.Broker).SetValidator(partyIdentificationAndAccount136Validator!);
 
-        // InvestorCountryCodeRule: a known issue (docs/KnownRuleChallenges.md), not checked: Explains what a country code means (the nationality of the investor); it states no check on the data
+        // InvestorCountryCodeRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Explains what a country code means (the nationality of the investor); it states no check on the data
         //   If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "InvestorCountryCodeRule", "OtherParties29", "If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation."));
 
-        // QualifiedForeignIntermediaryRule: a known issue (docs/KnownRuleChallenges.md), not checked: 'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed
+        // QualifiedForeignIntermediaryRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: 'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed
         //   If Qualified Foreign Intermediary is used, then the instruction must be a delivery.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "QualifiedForeignIntermediaryRule", "OtherParties29", "If Qualified Foreign Intermediary is used, then the instruction must be a delivery."));
 
         AddHandWrittenRules();
     }

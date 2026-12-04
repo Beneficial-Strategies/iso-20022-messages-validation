@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Double volume cap report.
 /// </remarks>
-[UncheckedSpecificationRule("ValidMICRule", "Where populated, the market identification code must be an active market at the time of reporting.", "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data")]
+[DelegatedSpecificationRule("ValidMICRule", "Where populated, the market identification code must be an active market at the time of reporting.", "whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data")]
 public partial class VolumeCapReport1Validator : AbstractValidator<IVolumeCapReport1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -22,8 +22,9 @@ public partial class VolumeCapReport1Validator : AbstractValidator<IVolumeCapRep
         RuleFor(x => x.InstrumentReport).NotEmpty().WithMessage("VolumeCapReport1.InstrumentReport must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.InstrumentReport).SetValidator(volumeCapReport2Validator!);
 
-        // ValidMICRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
+        // ValidMICRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether a market identification code was an active market at the time (or for the period) of reporting needs the register of MICs over time; it is not in the message data
         //   Where populated, the market identification code must be an active market at the time of reporting.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValidMICRule", "VolumeCapReport1", "Where populated, the market identification code must be an active market at the time of reporting."));
 
         AddHandWrittenRules();
     }

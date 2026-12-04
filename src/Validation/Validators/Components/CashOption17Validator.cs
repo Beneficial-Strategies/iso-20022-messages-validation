@@ -9,8 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the cash option.
 /// </remarks>
+[DelegatedSpecificationRule("GenericCashPricePerProductGuideline", "GenericCashPriceReceivedPerProduct and GenericCashPricePaidPerProduct are prices received or paid in the course of an event. The specific meaning (redemption price, subscription price, reinvestment price, ETC.) is derived from the event type.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
-[UncheckedSpecificationRule("IssuerOfferorTaxabilityIndicatorUsageRule", "The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest.", "usage guidance: whether no tax rate is provided in the message and whether the event is 'such as dividend or interest' depend on the meaning of the event, which no element of this type states")]
+[DelegatedSpecificationRule("IssuerOfferorTaxabilityIndicatorUsageRule", "The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest.", "usage guidance: whether no tax rate is provided in the message and whether the event is 'such as dividend or interest' depend on the meaning of the event, which no element of this type states")]
 public partial class CashOption17Validator : AbstractValidator<ICashOption17>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -35,8 +36,9 @@ public partial class CashOption17Validator : AbstractValidator<ICashOption17>
         RuleFor(x => x.RateAndAmountDetails).SetValidator(rateDetails3Validator!);
         RuleFor(x => x.PriceDetails).SetValidator(priceDetails6Validator!);
 
-        // GenericCashPricePerProductGuideline: a guideline of the specification, not a rule to check:
+        // GenericCashPricePerProductGuideline: a guideline of the specification, delegated to the caller:
         //   GenericCashPriceReceivedPerProduct and GenericCashPricePaidPerProduct are prices received or paid in the course of an event. The specific meaning (redemption price, subscription price, reinvestment price, ETC.) is derived from the event type.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "GenericCashPricePerProductGuideline", "CashOption17", "GenericCashPriceReceivedPerProduct and GenericCashPricePaidPerProduct are prices received or paid in the course of an event. The specific meaning (redemption price, subscription price, reinvestment price, ETC.) is derived from the event type."));
 
         // ── CoexistenceAmountRule ── every amount of the message is at most 15 characters, the decimal point included (while the coexistence is on)
         // During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.
@@ -50,8 +52,9 @@ public partial class CashOption17Validator : AbstractValidator<ICashOption17>
                 ctx.Report("CoexistenceAmountRule", "CashOption17: During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point. (CoexistenceAmountRule).", finding.Property, finding.Detail);
         });
 
-        // IssuerOfferorTaxabilityIndicatorUsageRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: whether no tax rate is provided in the message and whether the event is 'such as dividend or interest' depend on the meaning of the event, which no element of this type states
+        // IssuerOfferorTaxabilityIndicatorUsageRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance: whether no tax rate is provided in the message and whether the event is 'such as dividend or interest' depend on the meaning of the event, which no element of this type states
         //   The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "IssuerOfferorTaxabilityIndicatorUsageRule", "CashOption17", "The IssuerOfferorTaxabilityIndicator may only be used when no tax rate is provided in the message and it must not be used in events such as dividend or interest."));
 
         AddHandWrittenRules();
     }

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides details on the collateral valuation.
 /// </remarks>
-[UncheckedSpecificationRule("CashFailUsageRule", "Whenever any cash is present in the transaction not by intent of the provider but because the provider is unable to provide eligible securities to cover, the exposure should be reported in Cash Fail Amount (TCFA) and not as a part of Cash Movement Block. Whenever any cash is present in the trade as intended by provider acting as cash collateral then it should be reported in the Cash Movement block and not as Cash Fail Amount.", "usage guidance on where cash is reported (cash fail amount or cash movement); the provider's intent is not in the message data, and the text names no element condition")]
+[DelegatedSpecificationRule("CashFailUsageRule", "Whenever any cash is present in the transaction not by intent of the provider but because the provider is unable to provide eligible securities to cover, the exposure should be reported in Cash Fail Amount (TCFA) and not as a part of Cash Movement Block. Whenever any cash is present in the trade as intended by provider acting as cash collateral then it should be reported in the Cash Movement block and not as Cash Fail Amount.", "usage guidance on where cash is reported (cash fail amount or cash movement); the provider's intent is not in the message data, and the text names no element condition")]
 public partial class CollateralAmount15Validator : AbstractValidator<ICollateralAmount15>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -32,8 +32,9 @@ public partial class CollateralAmount15Validator : AbstractValidator<ICollateral
         When(x => x.TotalValueOfReusedCollateral is not null, () => RuleFor(x => (string)x.TotalValueOfReusedCollateral!.Currency).NotEmpty().WithMessage("CollateralAmount15.TotalValueOfReusedCollateral.Currency is required.")); 
         When(x => x.TotalCashFailed is not null, () => RuleFor(x => (string)x.TotalCashFailed!.Currency).NotEmpty().WithMessage("CollateralAmount15.TotalCashFailed.Currency is required.")); 
 
-        // CashFailUsageRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance on where cash is reported (cash fail amount or cash movement); the provider's intent is not in the message data, and the text names no element condition
+        // CashFailUsageRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance on where cash is reported (cash fail amount or cash movement); the provider's intent is not in the message data, and the text names no element condition
         //   Whenever any cash is present in the transaction not by intent of the provider but because the provider is unable to provide eligible securities to cover, the exposure should be reported in Cash Fail Amount (TCFA) and not as a part of Cash Movement Block. Whenever any cash is present in the trade as intended by provider acting as cash collateral then it should be reported in the Cash Movement block and not as Cash Fail Amount.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CashFailUsageRule", "CollateralAmount15", "Whenever any cash is present in the transaction not by intent of the provider but because the provider is unable to provide eligible securities to cover, the exposure should be reported in Cash Fail Amount (TCFA) and not as a part of Cash Movement Block. Whenever any cash is present in the trade as intended by provider acting as cash collateral then it should be reported in the Cash Movement block and not as Cash Fail Amount."));
 
         AddHandWrittenRules();
     }

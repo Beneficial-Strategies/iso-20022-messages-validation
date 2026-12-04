@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Credit default swap derivative specific for reporting derivatives on a single name.
 /// </remarks>
-[UncheckedSpecificationRule("ValidISINRule", "ISIN code must pass checksum validation.", "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here")]
+[DelegatedSpecificationRule("ValidISINRule", "ISIN code must pass checksum validation.", "the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here")]
 public partial class CreditDefaultSwapDerivative6Validator : AbstractValidator<ICreditDefaultSwapDerivative6>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -21,8 +21,9 @@ public partial class CreditDefaultSwapDerivative6Validator : AbstractValidator<I
         RuleFor(x => x.SingleName).NotNull().WithMessage("CreditDefaultSwapDerivative6.SingleName is required (1..1)."); 
         RuleFor(x => x.SingleName).SetValidator(creditDefaultSwapSingleName2Validator!);
 
-        // ValidISINRule: a known issue (docs/KnownRuleChallenges.md), not checked: the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here
+        // ValidISINRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the ISIN checksum is checked by the type of the element itself (ISINOct2015Identifier), so the rule is already enforced when the value is read; it is not repeated here
         //   ISIN code must pass checksum validation.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ValidISINRule", "CreditDefaultSwapDerivative6", "ISIN code must pass checksum validation."));
 
         AddHandWrittenRules();
     }

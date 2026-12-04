@@ -14,9 +14,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.setr;
 /// Each order confirmation amendment specified is identified in DealReference. The reference of the original order is specified in OrderReference.
 /// The message identification of the SwitchOrder message in which the switch order was conveyed may also be quoted in RelatedReference. The message identification of the SwitchOrderConfirmation message in which the original switch order confirmation was conveyed may also be quoted in PreviousReference.
 /// </remarks>
-[UncheckedSpecificationRule("AccountIdentificationRule", "If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
+[DelegatedSpecificationRule("AccountIdentificationRule", "If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN.", "the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data")]
 [SpecificationRule("OrderOriginatorEligibility4Rule", "Either SwitchExecutionDetails/InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of SwitchExecutionDetails/RelatedPartyDetails/OrderOriginatorEligibility) may be present, but not both.")]
-[UncheckedSpecificationRule("MultipleSwitchExecutionRule", "If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails may only be present once.", "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.")]
+[DelegatedSpecificationRule("MultipleSwitchExecutionRule", "If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails may only be present once.", "Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.")]
 public partial class SwitchOrderConfirmationAmendmentV01Validator : AbstractValidator<ISwitchOrderConfirmationAmendmentV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -38,8 +38,9 @@ public partial class SwitchOrderConfirmationAmendmentV01Validator : AbstractVali
         RuleFor(x => x.CopyDetails).SetValidator(copyInformation2Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);
 
-        // AccountIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
+        // AccountIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the condition (the message is linked to an account opening request and the account identification is not yet known) is a state of the business and a relation to another message, not in the message data
         //   If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AccountIdentificationRule", "SwitchOrderConfirmationAmendmentV01", "If the confirmation message was linked to an account opening request and the account identification is not yet known then the value of the AccountIdentification element in SwitchExecutionDetails/InvestmentAccountDetails must be UNKNOWN."));
 
         // ── OrderOriginatorEligibility4Rule ── in each SwitchExecutionDetails: if InvestmentAccountDetails.OrderOriginatorEligibility is present: RelatedPartyDetails[*].OrderOriginatorEligibility is absent
         // Either SwitchExecutionDetails/InvestmentAccountDetails/OrderOriginatorEligibility or (one or more instances of SwitchExecutionDetails/RelatedPartyDetails/OrderOriginatorEligibility) may be present, but not both.
@@ -65,8 +66,9 @@ public partial class SwitchOrderConfirmationAmendmentV01Validator : AbstractVali
             }
         });
 
-        // MultipleSwitchExecutionRule: a known issue (docs/KnownRuleChallenges.md), not checked: Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.
+        // MultipleSwitchExecutionRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (a count of at least two occurrences), but the reading vocabulary has no count of at least two: a follow-up of the area work.
         //   If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails may only be present once.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "MultipleSwitchExecutionRule", "SwitchOrderConfirmationAmendmentV01", "If SwitchExecutionDetails is present more than once, then SwitchExecutionDetails/RedemptionLegDetails and SwitchExecutionDetails/SubscriptionLegDetails may only be present once."));
 
         AddHandWrittenRules();
     }

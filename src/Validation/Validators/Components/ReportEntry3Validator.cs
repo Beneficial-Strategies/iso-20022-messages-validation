@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides further details on an entry in the report.
 /// </remarks>
+[DelegatedSpecificationRule("ReferenceGuideline", "At least one reference should be present to identify the underlying transaction(s).", "a guideline of the specification: advice, not a condition", true)]
 public partial class ReportEntry3Validator : AbstractValidator<IReportEntry3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -40,8 +41,9 @@ public partial class ReportEntry3Validator : AbstractValidator<IReportEntry3>
         RuleFor(x => x.CardTransaction).SetValidator(cardEntry1Validator!);
         RuleForEach(x => x.EntryDetails).SetValidator(entryDetails2Validator!);
 
-        // ReferenceGuideline: a guideline of the specification, not a rule to check:
+        // ReferenceGuideline: a guideline of the specification, delegated to the caller:
         //   At least one reference should be present to identify the underlying transaction(s).
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ReferenceGuideline", "ReportEntry3", "At least one reference should be present to identify the underlying transaction(s)."));
 
         AddHandWrittenRules();
     }

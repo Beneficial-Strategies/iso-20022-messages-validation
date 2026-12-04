@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Set of elements used to identify each underlying allocation.
 /// </remarks>
+[DelegatedSpecificationRule("UnderlyingAllocationGuideline", "UnderlyingAllocation may only be present if bilaterally agreed.", "a guideline of the specification: advice, not a condition", true)]
 public partial class TransactionAllocation1Validator : AbstractValidator<ITransactionAllocation1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -27,8 +28,9 @@ public partial class TransactionAllocation1Validator : AbstractValidator<ITransa
         RuleFor(x => x.Reference).NotDefaultValue().WithMessage("TransactionAllocation1.Reference is required (1..1)."); 
         RuleForEach(x => x.RelatedReferences).SetValidator(references74ChoiceValidator!);
 
-        // UnderlyingAllocationGuideline: a guideline of the specification, not a rule to check:
+        // UnderlyingAllocationGuideline: a guideline of the specification, delegated to the caller:
         //   UnderlyingAllocation may only be present if bilaterally agreed.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UnderlyingAllocationGuideline", "TransactionAllocation1", "UnderlyingAllocation may only be present if bilaterally agreed."));
 
         AddHandWrittenRules();
     }

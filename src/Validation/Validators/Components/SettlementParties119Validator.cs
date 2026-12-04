@@ -12,6 +12,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 [SpecificationRule("Party3PresenceRule", "If Party3 is present, then Party2 must be present.")]
 [SpecificationRule("Party4PresenceRule", "If Party4 is present, then Party3 must be present.")]
 [SpecificationRule("Party5PresenceRule", "If Party5 is present, then Party4 must be present.")]
+[DelegatedSpecificationRule("BookTransferGuideline", "In case of own account internal transfer, own account external transfer, portfolio transfer and in specie transfer (see SecuritiesTransactionType), the account of (delivering) Party2 at (delivering) Party1 must be provided. For more details, see the relevant market practice document on www.smpg.info.", "a guideline of the specification: advice, not a condition", true)]
 public partial class SettlementParties119Validator : AbstractValidator<ISettlementParties119>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -63,8 +64,9 @@ public partial class SettlementParties119Validator : AbstractValidator<ISettleme
             }
         });
 
-        // BookTransferGuideline: a guideline of the specification, not a rule to check:
+        // BookTransferGuideline: a guideline of the specification, delegated to the caller:
         //   In case of own account internal transfer, own account external transfer, portfolio transfer and in specie transfer (see SecuritiesTransactionType), the account of (delivering) Party2 at (delivering) Party1 must be provided. For more details, see the relevant market practice document on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "BookTransferGuideline", "SettlementParties119", "In case of own account internal transfer, own account external transfer, portfolio transfer and in specie transfer (see SecuritiesTransactionType), the account of (delivering) Party2 at (delivering) Party1 must be provided. For more details, see the relevant market practice document on www.smpg.info."));
 
         AddHandWrittenRules();
     }

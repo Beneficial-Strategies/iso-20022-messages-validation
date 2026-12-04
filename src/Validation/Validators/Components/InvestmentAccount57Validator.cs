@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Account between an investor(s) and a fund manager or a fund. The account can contain holdings in any investment fund or investment fund class managed (or distributed) by the fund manager, within the same fund family.
 /// </remarks>
 [SpecificationRule("AccountIdentificationRule", "At least one occurrence of one message element in the list (OwnerIdentification, AccountIdentification, AccountName) must be present. If an element in the list is repetitive, more than one occurrence of this message element may be present. More than one message element in the list may be present.")]
+[DelegatedSpecificationRule("AccountIdentificationGuideline", "It is recommended that AccountIdentification be used to identify an account.", "a guideline of the specification: advice, not a condition", true)]
 public partial class InvestmentAccount57Validator : AbstractValidator<IInvestmentAccount57>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -38,8 +39,9 @@ public partial class InvestmentAccount57Validator : AbstractValidator<IInvestmen
                 Fail("OwnerIdentification", "one of these must hold: OwnerIdentification is present or AccountIdentification is present or AccountName is present");
         });
 
-        // AccountIdentificationGuideline: a guideline of the specification, not a rule to check:
+        // AccountIdentificationGuideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that AccountIdentification be used to identify an account.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AccountIdentificationGuideline", "InvestmentAccount57", "It is recommended that AccountIdentification be used to identify an account."));
 
         AddHandWrittenRules();
     }

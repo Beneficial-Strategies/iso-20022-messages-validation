@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Security that is a sub-set of an investment fund, and is governed by the same investment fund policy, eg, dividend option or valuation currency.
 /// </remarks>
+[DelegatedSpecificationRule("FinancialInstrumentIdentificationGuideline", "It is recommended that ISIN be used in Assets\\SecurityIdentification3Choice.", "a guideline of the specification: advice, not a condition", true)]
 public partial class FinancialInstrument34Validator : AbstractValidator<IFinancialInstrument34>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -30,8 +31,9 @@ public partial class FinancialInstrument34Validator : AbstractValidator<IFinanci
         RuleFor(x => x.ReceivingAgentDetails).SetValidator(partyIdentificationAndAccount93Validator!);
         RuleFor(x => x.DeliveringAgentDetails).SetValidator(partyIdentificationAndAccount93Validator!);
 
-        // FinancialInstrumentIdentificationGuideline: a guideline of the specification, not a rule to check:
+        // FinancialInstrumentIdentificationGuideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that ISIN be used in Assets\SecurityIdentification3Choice.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "FinancialInstrumentIdentificationGuideline", "FinancialInstrument34", "It is recommended that ISIN be used in Assets\\SecurityIdentification3Choice."));
 
         AddHandWrittenRules();
     }

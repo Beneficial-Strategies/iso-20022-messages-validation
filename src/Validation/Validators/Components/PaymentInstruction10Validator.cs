@@ -10,6 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Characteristics that apply to the credit side of the payment transactions included in the direct debit initiation.
 /// </remarks>
 [SpecificationRule("ChargeBearerRule", "If ChargeBearer is present, then DirectDebitTransactionInformation/ChargeBearer is not allowed. If DirectDebitTransactionInformation/ChargeBearer is present, then ChargeBearer is not allowed. DirectDebitTransactionInformation/ChargeBearer and ChargeBearer may both be absent.")]
+[DelegatedSpecificationRule("UltimateCreditorGuideline", "UltimateCreditor may only be present if different from Creditor.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("ChargesAccountRule", "If ChargesAccountAgent is present, then ChargesAccount must be present.")]
 [SpecificationRule("PaymentTypeInformationRule", "If PaymentTypeInformation is present, then DirectDebitTransactionInformation/PaymentTypeInformation is not allowed.")]
 [SpecificationRule("CreditorSchemeIdentificationRule", "If CreditorSchemeIdentification is present, then DirectDebitTransactionInformation/CreditorSchemeIdentification is not allowed. If DirectDebitTransactionInformation/CreditorSchemeIdentification is present, then CreditorSchemeIdentification is not allowed. DirectDebitTransactionInformation/CreditorSchemeIdentification and CreditorSchemeIdentification may both be absent.")]
@@ -53,8 +54,9 @@ public partial class PaymentInstruction10Validator : AbstractValidator<IPaymentI
                 Fail("ChargeBearer", "one of these must hold: ChargeBearer is absent or DirectDebitTransactionInformation[*].ChargeBearer is absent");
         });
 
-        // UltimateCreditorGuideline: a guideline of the specification, not a rule to check:
+        // UltimateCreditorGuideline: a guideline of the specification, delegated to the caller:
         //   UltimateCreditor may only be present if different from Creditor.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "UltimateCreditorGuideline", "PaymentInstruction10", "UltimateCreditor may only be present if different from Creditor."));
 
         // ── ChargesAccountRule ── if ChargesAccountAgent is present: ChargesAccount is present
         // If ChargesAccountAgent is present, then ChargesAccount must be present.

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics of the report.
 /// </remarks>
-[UncheckedSpecificationRule("ReportIdentificationRule", "If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc.", "the same on all pages and different from the reports sent before compare separate messages, and the type does not have the long number and UpdateType that a similar text names: not checkable on one message")]
+[DelegatedSpecificationRule("ReportIdentificationRule", "If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc.", "the same on all pages and different from the reports sent before compare separate messages, and the type does not have the long number and UpdateType that a similar text names: not checkable on one message")]
 public partial class IntraPositionReport4Validator : AbstractValidator<IIntraPositionReport4>
 {
     /// <summary>Validates the type.</summary>
@@ -17,8 +17,9 @@ public partial class IntraPositionReport4Validator : AbstractValidator<IIntraPos
     {
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("IntraPositionReport4.ActivityIndicator is required (1..1)."); 
 
-        // ReportIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: the same on all pages and different from the reports sent before compare separate messages, and the type does not have the long number and UpdateType that a similar text names: not checkable on one message
+        // ReportIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the same on all pages and different from the reports sent before compare separate messages, and the type does not have the long number and UpdateType that a similar text names: not checkable on one message
         //   If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ReportIdentificationRule", "IntraPositionReport4", "If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc."));
 
         AddHandWrittenRules();
     }

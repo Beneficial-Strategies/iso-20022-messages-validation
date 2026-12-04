@@ -9,9 +9,9 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Other parties information.
 /// </remarks>
-[UncheckedSpecificationRule("InvestorCountryCodeRule", "If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.", "Explains what a country code means (the nationality of the investor); it states no check on the data")]
-[UncheckedSpecificationRule("QualifiedForeignIntermediaryRule", "If Qualified Foreign Intermediary is used, then the instruction must be a delivery.", "'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed")]
-[UncheckedSpecificationRule("CoexistencePartyProprietaryIdentificationRule", "During ISO 15022 – 20022 coexistence, Party ProprietaryIdentification must be 34 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.", "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)")]
+[DelegatedSpecificationRule("InvestorCountryCodeRule", "If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.", "Explains what a country code means (the nationality of the investor); it states no check on the data")]
+[DelegatedSpecificationRule("QualifiedForeignIntermediaryRule", "If Qualified Foreign Intermediary is used, then the instruction must be a delivery.", "'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed")]
+[DelegatedSpecificationRule("CoexistencePartyProprietaryIdentificationRule", "During ISO 15022 – 20022 coexistence, Party ProprietaryIdentification must be 34 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.", "Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)")]
 public partial class OtherParties12Validator : AbstractValidator<IOtherParties12>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -28,14 +28,17 @@ public partial class OtherParties12Validator : AbstractValidator<IOtherParties12
         RuleFor(x => x.TripartyAgent).SetValidator(partyIdentificationAndAccount47Validator!);
         RuleFor(x => x.Broker).SetValidator(partyIdentificationAndAccount41Validator!);
 
-        // InvestorCountryCodeRule: a known issue (docs/KnownRuleChallenges.md), not checked: Explains what a country code means (the nationality of the investor); it states no check on the data
+        // InvestorCountryCodeRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Explains what a country code means (the nationality of the investor); it states no check on the data
         //   If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "InvestorCountryCodeRule", "OtherParties12", "If Investor is used with a country code, then the country code specifies the nationality of the investor, for example for the settlement of certain securities (that is airlines, defence manufacturers) under the EU legislation."));
 
-        // QualifiedForeignIntermediaryRule: a known issue (docs/KnownRuleChallenges.md), not checked: 'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed
+        // QualifiedForeignIntermediaryRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: 'the instruction must be a delivery' names no element of OtherParties (the instruction is of the message that contains it): no reading is guessed
         //   If Qualified Foreign Intermediary is used, then the instruction must be a delivery.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "QualifiedForeignIntermediaryRule", "OtherParties12", "If Qualified Foreign Intermediary is used, then the instruction must be a delivery."));
 
-        // CoexistencePartyProprietaryIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
+        // CoexistencePartyProprietaryIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Rule of the period of coexistence of ISO 15022 and ISO 20022, not of the message itself: not checked (a coexistence rule)
         //   During ISO 15022 – 20022 coexistence, Party ProprietaryIdentification must be 34 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "CoexistencePartyProprietaryIdentificationRule", "OtherParties12", "During ISO 15022 – 20022 coexistence, Party ProprietaryIdentification must be 34 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’."));
 
         AddHandWrittenRules();
     }

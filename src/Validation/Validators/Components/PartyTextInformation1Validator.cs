@@ -9,13 +9,15 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides additional information regarding the party, for example, the contact unit or person responsible for the transaction identified in the message.
 /// </remarks>
+[DelegatedSpecificationRule("AdditonalDetailsGuideline", "Unless bilaterally agreed between the Sender and Receiver, DeclarationlDetails, RegistrationDetails and PartyContactDetails must not contain information that can be provided in a structured field.", "a guideline of the specification: advice, not a condition", true)]
 public partial class PartyTextInformation1Validator : AbstractValidator<IPartyTextInformation1>
 {
     /// <summary>Validates the type.</summary>
     public PartyTextInformation1Validator()
     {
-        // AdditonalDetailsGuideline: a guideline of the specification, not a rule to check:
+        // AdditonalDetailsGuideline: a guideline of the specification, delegated to the caller:
         //   Unless bilaterally agreed between the Sender and Receiver, DeclarationlDetails, RegistrationDetails and PartyContactDetails must not contain information that can be provided in a structured field.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AdditonalDetailsGuideline", "PartyTextInformation1", "Unless bilaterally agreed between the Sender and Receiver, DeclarationlDetails, RegistrationDetails and PartyContactDetails must not contain information that can be provided in a structured field."));
 
         AddHandWrittenRules();
     }

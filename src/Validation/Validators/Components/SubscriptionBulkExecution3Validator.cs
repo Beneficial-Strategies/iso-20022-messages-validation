@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Execution of a subscription order.
 /// </remarks>
-[UncheckedSpecificationRule("SettlementCurrency3Rule", "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails.", "the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed")]
+[DelegatedSpecificationRule("SettlementCurrency3Rule", "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails.", "the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed")]
 [SpecificationRule("BulkCashSettlementDetails4Rule", "Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.")]
 [SpecificationRule("CashSettlementDateRule", "Either CashSettlementDate is present or all occurrences of IndividualExecutionDetails/CashSettlementDate are present, but not both.")]
 [SpecificationRule("RequestedSettlementCurrencyRule", "If RequestedSettlementCurrency is present, it must be the same Currency as in all occurrences of IndividualExecutionDetails/SettlementAmount.")]
@@ -35,8 +35,9 @@ public partial class SubscriptionBulkExecution3Validator : AbstractValidator<ISu
         When(x => x.TotalSettlementAmount is not null, () => RuleFor(x => (string)x.TotalSettlementAmount!.Currency).NotEmpty().WithMessage("SubscriptionBulkExecution3.TotalSettlementAmount.Currency is required.")); 
         RuleFor(x => x.BulkCashSettlementDetails).SetValidator(paymentTransaction24Validator!);
 
-        // SettlementCurrency3Rule: a known issue (docs/KnownRuleChallenges.md), not checked: the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed
+        // SettlementCurrency3Rule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text compares the currency of IndividualExecutionDetails/SettlementAmount 'in all occurrences of IndividualOrderDetails', which the type does not have (it has IndividualExecutionDetails): a defect of the specification's text, no meaning is guessed
         //   If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "SettlementCurrency3Rule", "SubscriptionBulkExecution3", "If BulkCashSettlementDetails is present, then Currency in IndividualExecutionDetails/SettlementAmount must be the same in all occurrences of IndividualOrderDetails."));
 
         // ── BulkCashSettlementDetails4Rule ── if IndividualExecutionDetails.CashSettlementDetails is present: BulkCashSettlementDetails is absent
         // Either IndividualExecutionDetails/CashSettlementDetails or BulkCashSettlementDetails may be present, but not both.

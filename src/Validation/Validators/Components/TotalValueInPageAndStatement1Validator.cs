@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Totals for the value of the holdings reported in the statement or page.
 /// </remarks>
-[UncheckedSpecificationRule("TotalEligibleCollateralValueRule", "Total eligible collateral value is only to be used in (I)CSD-participant communication or if bilaterally agreed between the sender and receiver.", "usage guidance: whether the communication is (I)CSD-participant, or bilaterally agreed, is not in the message data")]
+[DelegatedSpecificationRule("TotalEligibleCollateralValueRule", "Total eligible collateral value is only to be used in (I)CSD-participant communication or if bilaterally agreed between the sender and receiver.", "usage guidance: whether the communication is (I)CSD-participant, or bilaterally agreed, is not in the message data")]
 public partial class TotalValueInPageAndStatement1Validator : AbstractValidator<ITotalValueInPageAndStatement1>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -23,8 +23,9 @@ public partial class TotalValueInPageAndStatement1Validator : AbstractValidator<
         RuleFor(x => x.TotalBookValueOfStatement).SetValidator(amountAndDirection6Validator!);
         RuleFor(x => x.TotalEligibleCollateralValue).SetValidator(amountAndDirection6Validator!);
 
-        // TotalEligibleCollateralValueRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance: whether the communication is (I)CSD-participant, or bilaterally agreed, is not in the message data
+        // TotalEligibleCollateralValueRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance: whether the communication is (I)CSD-participant, or bilaterally agreed, is not in the message data
         //   Total eligible collateral value is only to be used in (I)CSD-participant communication or if bilaterally agreed between the sender and receiver.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "TotalEligibleCollateralValueRule", "TotalValueInPageAndStatement1", "Total eligible collateral value is only to be used in (I)CSD-participant communication or if bilaterally agreed between the sender and receiver."));
 
         AddHandWrittenRules();
     }

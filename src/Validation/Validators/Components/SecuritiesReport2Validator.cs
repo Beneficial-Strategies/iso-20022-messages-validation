@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Characteristics of the report.
 /// </remarks>
-[UncheckedSpecificationRule("ReportIdentificationRule", "If Long number (Exact5NumericText) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc.", "the type has neither the long number nor UpdateType the text names, and the rest (same on all pages, unique across reports) compares separate messages")]
+[DelegatedSpecificationRule("ReportIdentificationRule", "If Long number (Exact5NumericText) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc.", "the type has neither the long number nor UpdateType the text names, and the rest (same on all pages, unique across reports) compares separate messages")]
 public partial class SecuritiesReport2Validator : AbstractValidator<ISecuritiesReport2>
 {
     /// <summary>Validates the type.</summary>
@@ -17,8 +17,9 @@ public partial class SecuritiesReport2Validator : AbstractValidator<ISecuritiesR
     {
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("SecuritiesReport2.ActivityIndicator is required (1..1)."); 
 
-        // ReportIdentificationRule: a known issue (docs/KnownRuleChallenges.md), not checked: the type has neither the long number nor UpdateType the text names, and the rest (same on all pages, unique across reports) compares separate messages
+        // ReportIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the type has neither the long number nor UpdateType the text names, and the rest (same on all pages, unique across reports) compares separate messages
         //   If Long number (Exact5NumericText) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "ReportIdentificationRule", "SecuritiesReport2", "If Long number (Exact5NumericText) is used, then the report must be a delta reports (UpdateType: DELT). If the report has multiple pages, then the ReportIdentification must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different report identifications. For example, a daily report sent on day 1 would have ReportIdentification 001, on day 2, 002, etc."));
 
         AddHandWrittenRules();
     }

@@ -20,6 +20,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.sese;
 /// - re-send to a third party a copy of a message for information
 /// using the relevant elements in the Business Application Header.
 /// </remarks>
+[DelegatedSpecificationRule("SecuritiesMarketPracticeGroupGuideline", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.", "a guideline of the specification: advice, not a condition", true)]
 public partial class SecuritiesTransactionCancellationRequestStatusAdviceV07Validator : AbstractValidator<ISecuritiesTransactionCancellationRequestStatusAdviceV07>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -37,8 +38,9 @@ public partial class SecuritiesTransactionCancellationRequestStatusAdviceV07Vali
         RuleFor(x => x.TransactionDetails).SetValidator(transactionDetails152Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, not a rule to check:
+        // SecuritiesMarketPracticeGroupGuideline: a guideline of the specification, delegated to the caller:
         //   The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "SecuritiesMarketPracticeGroupGuideline", "SecuritiesTransactionCancellationRequestStatusAdviceV07", "The Securities Market Practice Group (SMPG) has published market practice recommendations on the use of this message. These market practices are available on www.smpg.info."));
 
         AddHandWrittenRules();
     }

@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Provides information about the beneficial owner of the securities.
 /// </remarks>
-[UncheckedSpecificationRule("DeclarationDetailsRule", "Unless bilaterally agreed, DeclarionDetails must not contain information that can be provided in a structured field.", "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)")]
+[DelegatedSpecificationRule("DeclarationDetailsRule", "Unless bilaterally agreed, DeclarionDetails must not contain information that can be provided in a structured field.", "whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)")]
 public partial class PartyIdentification33Validator : AbstractValidator<IPartyIdentification33>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -30,8 +30,9 @@ public partial class PartyIdentification33Validator : AbstractValidator<IPartyId
         RuleFor(x => x.OwnedSecuritiesQuantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
         RuleForEach(x => x.CertificationType).SetValidator(beneficiaryCertificationType2ChoiceValidator!);
 
-        // DeclarationDetailsRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
+        // DeclarationDetailsRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether the free text holds information that a structured field could carry, and whether the parties agreed otherwise, is not in the message data (usage guidance: bilaterally agreed)
         //   Unless bilaterally agreed, DeclarionDetails must not contain information that can be provided in a structured field.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "DeclarationDetailsRule", "PartyIdentification33", "Unless bilaterally agreed, DeclarionDetails must not contain information that can be provided in a structured field."));
 
         AddHandWrittenRules();
     }

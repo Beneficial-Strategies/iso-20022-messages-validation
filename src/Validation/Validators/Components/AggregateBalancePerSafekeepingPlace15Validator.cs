@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Net position of a segregated holding, in a single security, within the overall position held in a securities account at a specified place of safekeeping.
 /// </remarks>
+[DelegatedSpecificationRule("AggregateBalanceGuideline", "If AvailableQuantity and NotAvailableQuantity are both present, then the AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity.", "a guideline of the specification: advice, not a condition", true)]
 [SpecificationRule("HoldingAdditionalDetailsRule", "Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.")]
 [SpecificationRule("CoexistenceAmountRule", "During ISO 15022 – 20022 coexistence, Amount length must not be greater than 15, including the decimal point.")]
 public partial class AggregateBalancePerSafekeepingPlace15Validator : AbstractValidator<IAggregateBalancePerSafekeepingPlace15>
@@ -42,8 +43,9 @@ public partial class AggregateBalancePerSafekeepingPlace15Validator : AbstractVa
         RuleForEach(x => x.BalanceBreakdown).SetValidator(subBalanceInformation9Validator!);
         RuleForEach(x => x.AdditionalBalanceBreakdown).SetValidator(additionalBalanceInformation9Validator!);
 
-        // AggregateBalanceGuideline: a guideline of the specification, not a rule to check:
+        // AggregateBalanceGuideline: a guideline of the specification, delegated to the caller:
         //   If AvailableQuantity and NotAvailableQuantity are both present, then the AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "AggregateBalanceGuideline", "AggregateBalancePerSafekeepingPlace15", "If AvailableQuantity and NotAvailableQuantity are both present, then the AggregateQuantity should be the sum of AvailableQuantity and NotAvailableQuantity."));
 
         // ── HoldingAdditionalDetailsRule ── a value in HoldingAdditionalDetails that looks like a value with a field of its own next to it (a BIC, an IBAN, an LEI, an ISIN, a UUID) is reported as a warning, with where it is and where it belongs; the text writes HoldingAdditionnalDetails, a misspelling that the maintainer ruled is HoldingAdditionalDetails
         // Unless bilaterally agreed between the Sender and Receiver, if HoldingAdditionnalDetails is present, then it must not contain information that can be provided in a structured field.

@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Specifies the details of an investigation request, including identification and type.
 /// </remarks>
+[DelegatedSpecificationRule("ResponderInvestigationIdentificationGuideline", "Where the ResponderInvestigationIdentification has previously been provided to the requestor as part of an earlier response the ResponderInvestigationIdentification should be present.", "a guideline of the specification: advice, not a condition", true)]
 public partial class InvestigationRequest3Validator : AbstractValidator<IInvestigationRequest3>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -37,8 +38,9 @@ public partial class InvestigationRequest3Validator : AbstractValidator<IInvesti
         RuleFor(x => x.ExpectedResponder).SetValidator(party40ChoiceValidator!);
         RuleForEach(x => x.ServiceLevel).SetValidator(investigationServiceLevel1ChoiceValidator!);
 
-        // ResponderInvestigationIdentificationGuideline: a guideline of the specification, not a rule to check:
+        // ResponderInvestigationIdentificationGuideline: a guideline of the specification, delegated to the caller:
         //   Where the ResponderInvestigationIdentification has previously been provided to the requestor as part of an earlier response the ResponderInvestigationIdentification should be present.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "ResponderInvestigationIdentificationGuideline", "InvestigationRequest3", "Where the ResponderInvestigationIdentification has previously been provided to the requestor as part of an earlier response the ResponderInvestigationIdentification should be present."));
 
         AddHandWrittenRules();
     }

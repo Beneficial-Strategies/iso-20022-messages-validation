@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Eligible and not eligible balance of securities for a corporate action event.
 /// </remarks>
-[UncheckedSpecificationRule("AffectedAndUnaffectedBalanceRule", "UnaffectedBalance and AffectedBalance should only be mentioned as a result of the process that was run through the event. For instance lottery results, Dutch auction results or tender offer results.", "usage guidance ('should only be mentioned as a result of the process that was run through the event'): which process produced the balances is not in the message data, and the text gives no condition on the elements")]
+[DelegatedSpecificationRule("AffectedAndUnaffectedBalanceRule", "UnaffectedBalance and AffectedBalance should only be mentioned as a result of the process that was run through the event. For instance lottery results, Dutch auction results or tender offer results.", "usage guidance ('should only be mentioned as a result of the process that was run through the event'): which process produced the balances is not in the message data, and the text gives no condition on the elements")]
 public partial class CorporateActionBalanceDetails43Validator : AbstractValidator<ICorporateActionBalanceDetails43>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -39,8 +39,9 @@ public partial class CorporateActionBalanceDetails43Validator : AbstractValidato
         RuleFor(x => x.AffectedBalance).SetValidator(balanceFormat11ChoiceValidator!);
         RuleFor(x => x.UnaffectedBalance).SetValidator(balanceFormat11ChoiceValidator!);
 
-        // AffectedAndUnaffectedBalanceRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance ('should only be mentioned as a result of the process that was run through the event'): which process produced the balances is not in the message data, and the text gives no condition on the elements
+        // AffectedAndUnaffectedBalanceRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: usage guidance ('should only be mentioned as a result of the process that was run through the event'): which process produced the balances is not in the message data, and the text gives no condition on the elements
         //   UnaffectedBalance and AffectedBalance should only be mentioned as a result of the process that was run through the event. For instance lottery results, Dutch auction results or tender offer results.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "AffectedAndUnaffectedBalanceRule", "CorporateActionBalanceDetails43", "UnaffectedBalance and AffectedBalance should only be mentioned as a result of the process that was run through the event. For instance lottery results, Dutch auction results or tender offer results."));
 
         AddHandWrittenRules();
     }

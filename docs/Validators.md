@@ -49,8 +49,8 @@ What it does not check, and why, is in the next section.
 
 | | Where it is recorded |
 |---|---|
-| **Known issues**: rules that cannot be checked on the message (they are about meaning, about another message, or about governance). They raise **no error and no warning**. | `src/Validation/Validators/known-issues.md`, generated: one entry for each rule and reason, with the text and the types that carry it. The reasons are in `docs/KnownRuleChallenges.md`. Also a comment in each validator. |
-| **Guidelines**: advice, not a rule a message can break (the name ends in `Guideline`). The user interface is presumed to follow them. | A comment in each validator. |
+| **Known issues**: rules that cannot be decided on the message (they are about meaning, about another message, or about governance). Each is **delegated to the caller**: the object it is about goes to `JudgeRule` of the rule in the validation context, and each text returned is a failure; with none supplied, they raise **no error and no warning**. | `src/Validation/Validators/known-issues.md`, generated: one entry for each rule and reason, with the text and the types that carry it. The reasons are in `docs/KnownRuleChallenges.md`. Also a comment in each validator. |
+| **Guidelines**: advice, not a rule a message can break (the name ends in `Guideline`). Each is given to `CheckGuideline` of the rule, which returns the departures (`GuidelineViolation`); they are warnings by default, and none is reported until the caller supplies one. | A rule in each validator that asks the caller. |
 | **Facets of the simple types** (length, pattern, range, the codes of a code set, the currency of an amount). | Checked by the types themselves, by their constructors, and counted as their own line in `docs/KnownRuleChallenges.md`. |
 
 The numbers (rules of the specification, implemented, known issues) and the sentence for the release are in

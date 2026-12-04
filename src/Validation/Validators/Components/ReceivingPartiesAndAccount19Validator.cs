@@ -9,6 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 ///
 /// Chain of parties involved in the settlement of a transaction, including receipts and deliveries, book transfers, treasury deals, or other activities, resulting in the movement of a security or amount of money from one account to another.
 /// </remarks>
+[DelegatedSpecificationRule("DepositoryGuideline", "In a delivery, the receiving depository is to be understood as the requested depository of the receiving counterparty. The field must be populated with the BIC of a national or international CSD. When no CSD exists in a particular market, the stock exchange BIC will be used.", "a guideline of the specification: advice, not a condition", true)]
 public partial class ReceivingPartiesAndAccount19Validator : AbstractValidator<IReceivingPartiesAndAccount19>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -24,8 +25,9 @@ public partial class ReceivingPartiesAndAccount19Validator : AbstractValidator<I
         RuleFor(x => x.Party1).SetValidator(partyIdentificationAndAccount200Validator!);
         RuleFor(x => x.Party2).SetValidator(partyIdentificationAndAccount201Validator!);
 
-        // DepositoryGuideline: a guideline of the specification, not a rule to check:
+        // DepositoryGuideline: a guideline of the specification, delegated to the caller:
         //   In a delivery, the receiving depository is to be understood as the requested depository of the receiving counterparty. The field must be populated with the BIC of a national or international CSD. When no CSD exists in a particular market, the stock exchange BIC will be used.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "DepositoryGuideline", "ReceivingPartiesAndAccount19", "In a delivery, the receiving depository is to be understood as the requested depository of the receiving counterparty. The field must be populated with the BIC of a national or international CSD. When no CSD exists in a particular market, the stock exchange BIC will be used."));
 
         AddHandWrittenRules();
     }

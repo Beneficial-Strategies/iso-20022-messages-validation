@@ -12,6 +12,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.seev;
 /// Usage
 /// This message must be answered by a MeetingInstructionStatus message. Some instructions in the previously sent MeetingInstruction message may have already been executed and cannot be cancelled. This information should appear clearly in the status message.
 /// </remarks>
+[DelegatedSpecificationRule("Cancellation3Guideline", "It is recommended to cancel an instruction message by using PreviousReference only. It is recommended to avoid the repetition of optional building blocks, unless otherwise specified by market practise rules and or legislation.", "a guideline of the specification: advice, not a condition", true)]
 public partial class MeetingInstructionCancellationRequestV03Validator : AbstractValidator<IMeetingInstructionCancellationRequestV03>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -33,8 +34,9 @@ public partial class MeetingInstructionCancellationRequestV03Validator : Abstrac
         RuleFor(x => x.SecurityIdentification).SetValidator(securityIdentification11Validator!);
         RuleForEach(x => x.InstructedPosition).SetValidator(safekeepingAccount4Validator!);
 
-        // Cancellation3Guideline: a guideline of the specification, not a rule to check:
+        // Cancellation3Guideline: a guideline of the specification, delegated to the caller:
         //   It is recommended to cancel an instruction message by using PreviousReference only. It is recommended to avoid the repetition of optional building blocks, unless otherwise specified by market practise rules and or legislation.
+        RuleFor(x => x).Custom((x, ctx) => ctx.Guide(x, "Cancellation3Guideline", "MeetingInstructionCancellationRequestV03", "It is recommended to cancel an instruction message by using PreviousReference only. It is recommended to avoid the repetition of optional building blocks, unless otherwise specified by market practise rules and or legislation."));
 
         AddHandWrittenRules();
     }
