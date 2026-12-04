@@ -11,15 +11,17 @@ The validators are written for the **interfaces** of the model (`IValidator<IGro
 ## What is covered
 
 **✅ All of ISO 20022: every one of the 3,339 message definitions of the model, in 35 business areas, with all the components and choices beneath them.**
-**More than 4.2 million checks across those messages: about 1,300 for a typical message, and more than 23,000 for the largest (`caaa.026.001.03`).** Every message resolves; none is missing. The counts are not asserted, they are proved: a test asks each of the 3,339 compiled validators what it enforces, by reflection (`validator.DescribeRules()`, [described here](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/DescribingRules.md)), and it must agree with the published number for every message.
+**More than 4.2 million checks across those messages: about 1,300 per message on average, and more than 23,000 for the largest (`caaa.026.001.03`).** Every message resolves; none is missing. The counts are not asserted, they are proved: a test asks each of the 3,339 compiled validators what it enforces, by reflection (`validator.DescribeRules()`, [described here](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/DescribingRules.md)), and it must agree with the published number for every message.
 Each validator checks what the definition requires (mandatory members, multiplicity, patterns, lengths, code sets) and the rules the specification adds on top, written as the specification states them.
 
 * **[The coverage of every message](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/MessageCoverage.md)**: a table for each area, one row for each message with its ✅ and **how many checks it makes**
   on an instance, however deep: a mandatory member, a multiplicity, a length, a format, a code set, the choice of a variant, a rule of the specification. The number is found by walking the definition of the message down through
   everything it contains (one item for each collection, every variant of a choice), and one message is [written out in full](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/coverage/rules/caam.001.001.05.md), so that you can see what a number is made of.
-* About **three quarters of the rules of the specification are checked** (the counts are in [KnownRuleChallenges](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/KnownRuleChallenges.md)). The rest are **not guessed**: each is documented with its reason (it depends on
+* **More than three quarters of the rules of the specification are checked** (the counts are in [KnownRuleChallenges](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/KnownRuleChallenges.md)). The rest are **not guessed**: each is documented with its reason (it depends on
   an agreement between the parties, on another message, on the meaning of a text, or the specification itself is defective), and where the application knows the answer, the validation asks it: whether an agreement exists, what counts as
   the same occurrence, whether the coexistence with ISO 15022 is in force, and validations of your own ([CustomizingValidation](https://github.com/Beneficial-Strategies/iso-20022-messages-validation/blob/main/docs/CustomizingValidation.md)).
+* **A rule that the message alone cannot decide is yours to decide.** Each such rule, and each guideline, hands the object it is about to a delegate of the validation context; every error the delegate returns is a failure of that rule. By default the delegates return nothing,
+  so these rules refuse no message until you supply one, and they are not counted among the checks above.
 * Every message, component and choice has its validator, and a code set its own; you name the versions of the messages you validate (below), and nothing else is loaded.
 
 ## How to use

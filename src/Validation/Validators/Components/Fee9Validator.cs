@@ -10,8 +10,8 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.Components;
 /// Amount of money associated with a service.
 /// </remarks>
 [SpecificationRule("FeeElementRule", "One of the elements (Basis, StandardAmount, StandardRate, DiscountDetails, RequestedAmount, RequestedRate, NonStandardSLAReference, RecipientIdentification) must be present.")]
-[DelegatedSpecificationRule("StandardFeeAmountCalculation", "If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount.", "Checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.")]
-[DelegatedSpecificationRule("StandardFeeRateCalculation", "If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate.", "Checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work.")]
+[SpecificationRule("StandardFeeAmountCalculation", "If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount.")]
+[SpecificationRule("StandardFeeRateCalculation", "If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate.")]
 public partial class Fee9Validator : AbstractValidator<IFee9>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -41,13 +41,33 @@ public partial class Fee9Validator : AbstractValidator<IFee9>
                 Fail("Basis", "one of these must hold: Basis is present or StandardAmount is present or StandardRate is present or DiscountDetails is present or RequestedAmount is present or RequestedRate is present or NonStandardSLAReference is present or RecipientIdentification is present");
         });
 
-        // StandardFeeAmountCalculation: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (StandardAmount minus DiscountDetails/Amount equals RequestedAmount), but the reading vocabulary has no difference of amounts: a follow-up of the area work.
-        //   If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount.
-        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "StandardFeeAmountCalculation", "Fee9", "If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount."));
+        // ── StandardFeeAmountCalculation ── if StandardAmount is present and RequestedAmount is present and DiscountDetails.Amount is present: RequestedAmount equals the sum of +/StandardAmount,-/DiscountDetails/Amount
+        // If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount.
+        // (the rule is read from the prose (translations/StandardFeeAmountCalculation.5fbb0115.json))
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StandardFeeAmountCalculation", "Fee9: If StandardAmount, RequestedAmount and DiscountDetails/Amount are all present, then StandardAmount minus DiscountDetails/Amount must equal RequestedAmount. (StandardFeeAmountCalculation).", property, expected);
+            if ((x?.StandardAmount is not null) && (x?.RequestedAmount is not null) && (x?.DiscountDetails?.Amount is not null))
+            {
+                if (!(RuleOps.IsSum(x?.RequestedAmount, (1, (object?)x?.StandardAmount), (-1, (object?)x?.DiscountDetails?.Amount))))
+                    Fail("RequestedAmount", "RequestedAmount equals the sum of +/StandardAmount,-/DiscountDetails/Amount when StandardAmount is present and RequestedAmount is present and DiscountDetails.Amount is present");
+            }
+        });
 
-        // StandardFeeRateCalculation: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: Checkable (StandardRate minus DiscountDetails/Rate equals RequestedRate), but the reading vocabulary has no difference of numbers: a follow-up of the area work.
-        //   If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate.
-        RuleFor(x => x).Custom((x, ctx) => ctx.Judge(x, "StandardFeeRateCalculation", "Fee9", "If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate."));
+        // ── StandardFeeRateCalculation ── if StandardRate is present and RequestedRate is present and DiscountDetails.Rate is present: RequestedRate equals the sum of +/StandardRate,-/DiscountDetails/Rate
+        // If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate.
+        // (the rule is read from the prose (translations/StandardFeeRateCalculation.f1a91125.json))
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            void Fail(string property, string expected) =>
+                ctx.Report("StandardFeeRateCalculation", "Fee9: If StandardRate, RequestedRate and DiscountDetails/Rate are all present, then StandardRate minus DiscountDetails/Rate must equal RequestedRate. (StandardFeeRateCalculation).", property, expected);
+            if ((x?.StandardRate is not null) && (x?.RequestedRate is not null) && (x?.DiscountDetails?.Rate is not null))
+            {
+                if (!(RuleOps.IsSum(x?.RequestedRate, (1, (object?)x?.StandardRate), (-1, (object?)x?.DiscountDetails?.Rate))))
+                    Fail("RequestedRate", "RequestedRate equals the sum of +/StandardRate,-/DiscountDetails/Rate when StandardRate is present and RequestedRate is present and DiscountDetails.Rate is present");
+            }
+        });
 
         AddHandWrittenRules();
     }

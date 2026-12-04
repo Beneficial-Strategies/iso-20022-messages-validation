@@ -110,46 +110,46 @@ a message with a link has them written out.
 | ✅ | `sese.011.001.08` | Transfer Instruction Status Report | 1,084 | 5 | 3 | 31 |
 | ✅ | `sese.011.001.09` | Transfer Instruction Status Report | 1,580 | 6 | 6 | 34 |
 | ✅ | `sese.011.001.10` **latest** | Transfer Instruction Status Report | 1,720 | 10 | 9 | 35 |
-| ✅ | `sese.012.001.02` | PEP Or ISA Or Portfolio Transfer Instruction | 423 | 5 | 9 | 1 |
-| ✅ | `sese.012.001.03` | Portfolio Transfer Instruction | 456 | 3 | 10 | 3 |
-| ✅ | `sese.012.001.04` | Portfolio Transfer Instruction | 540 | 3 | 10 | 3 |
-| ✅ | `sese.012.001.05` | Portfolio Transfer Instruction | 552 | 5 | 8 | 3 |
-| ✅ | `sese.012.001.06` | Portfolio Transfer Instruction | 553 | 5 | 8 | 3 |
-| ✅ | `sese.012.001.07` | Portfolio Transfer Instruction | 772 | 7 | 8 | 5 |
-| ✅ | `sese.012.001.08` | Portfolio Transfer Instruction | 812 | 7 | 8 | 5 |
-| ✅ | `sese.012.001.09` | Portfolio Transfer Instruction | 2,826 | 17 | 29 | 46 |
-| ✅ | `sese.012.001.10` | Portfolio Transfer Instruction | 2,947 | 19 | 29 | 46 |
-| ✅ | `sese.012.001.11` | Portfolio Transfer Instruction | 2,950 | 19 | 29 | 46 |
-| ✅ | `sese.012.001.12` **latest** | Portfolio Transfer Instruction | 3,129 | 23 | 32 | 47 |
-| ✅ | `sese.013.001.02` | PEP Or ISA Or Portfolio Transfer Confirmation | 428 | 5 | 9 | 1 |
-| ✅ | `sese.013.001.03` | Portfolio Transfer Confirmation | 455 | 3 | 9 | 2 |
-| ✅ | `sese.013.001.04` | Portfolio Transfer Confirmation | 546 | 3 | 9 | 3 |
-| ✅ | `sese.013.001.05` | Portfolio Transfer Confirmation | 556 | 5 | 7 | 3 |
-| ✅ | `sese.013.001.06` | Portfolio Transfer Confirmation | 557 | 5 | 7 | 3 |
-| ✅ | `sese.013.001.07` | Portfolio Transfer Confirmation | 776 | 7 | 7 | 5 |
-| ✅ | `sese.013.001.08` | Portfolio Transfer Confirmation | 814 | 7 | 7 | 5 |
-| ✅ | `sese.013.001.09` | Portfolio Transfer Confirmation | 2,976 | 17 | 31 | 52 |
-| ✅ | `sese.013.001.10` | Portfolio Transfer Confirmation | 3,121 | 18 | 30 | 53 |
-| ✅ | `sese.013.001.11` | Portfolio Transfer Confirmation | 3,126 | 18 | 30 | 53 |
-| ✅ | `sese.013.001.12` **latest** | Portfolio Transfer Confirmation | 3,305 | 22 | 33 | 54 |
-| ✅ | `sese.014.001.02` | PEP Or ISA Or Portfolio Transfer Cancellation Request | 429 | 5 | 9 | 1 |
-| ✅ | `sese.014.001.03` | Portfolio Transfer Cancellation Request | 447 | 3 | 10 | 2 |
-| ✅ | `sese.014.001.04` | Portfolio Transfer Cancellation Request | 528 | 0 | 7 | 2 |
-| ✅ | `sese.014.001.05` | Portfolio Transfer Cancellation Request | 556 | 0 | 7 | 3 |
-| ✅ | `sese.014.001.06` | Portfolio Transfer Cancellation Request | 557 | 0 | 7 | 3 |
-| ✅ | `sese.014.001.07` | Portfolio Transfer Cancellation Request | 776 | 2 | 7 | 5 |
+| ✅ | `sese.012.001.02` | PEP Or ISA Or Portfolio Transfer Instruction | 424 | 6 | 8 | 1 |
+| ✅ | `sese.012.001.03` | Portfolio Transfer Instruction | 457 | 4 | 9 | 3 |
+| ✅ | `sese.012.001.04` | Portfolio Transfer Instruction | 541 | 4 | 9 | 3 |
+| ✅ | `sese.012.001.05` | Portfolio Transfer Instruction | 553 | 6 | 7 | 3 |
+| ✅ | `sese.012.001.06` | Portfolio Transfer Instruction | 554 | 6 | 7 | 3 |
+| ✅ | `sese.012.001.07` | Portfolio Transfer Instruction | 773 | 8 | 7 | 5 |
+| ✅ | `sese.012.001.08` | Portfolio Transfer Instruction | 813 | 8 | 7 | 5 |
+| ✅ | `sese.012.001.09` | Portfolio Transfer Instruction | 2,827 | 18 | 28 | 46 |
+| ✅ | `sese.012.001.10` | Portfolio Transfer Instruction | 2,948 | 20 | 28 | 46 |
+| ✅ | `sese.012.001.11` | Portfolio Transfer Instruction | 2,951 | 20 | 28 | 46 |
+| ✅ | `sese.012.001.12` **latest** | Portfolio Transfer Instruction | 3,130 | 24 | 31 | 47 |
+| ✅ | `sese.013.001.02` | PEP Or ISA Or Portfolio Transfer Confirmation | 429 | 6 | 8 | 1 |
+| ✅ | `sese.013.001.03` | Portfolio Transfer Confirmation | 456 | 4 | 8 | 2 |
+| ✅ | `sese.013.001.04` | Portfolio Transfer Confirmation | 547 | 4 | 8 | 3 |
+| ✅ | `sese.013.001.05` | Portfolio Transfer Confirmation | 557 | 6 | 6 | 3 |
+| ✅ | `sese.013.001.06` | Portfolio Transfer Confirmation | 558 | 6 | 6 | 3 |
+| ✅ | `sese.013.001.07` | Portfolio Transfer Confirmation | 777 | 8 | 6 | 5 |
+| ✅ | `sese.013.001.08` | Portfolio Transfer Confirmation | 815 | 8 | 6 | 5 |
+| ✅ | `sese.013.001.09` | Portfolio Transfer Confirmation | 2,977 | 18 | 30 | 52 |
+| ✅ | `sese.013.001.10` | Portfolio Transfer Confirmation | 3,122 | 19 | 29 | 53 |
+| ✅ | `sese.013.001.11` | Portfolio Transfer Confirmation | 3,127 | 19 | 29 | 53 |
+| ✅ | `sese.013.001.12` **latest** | Portfolio Transfer Confirmation | 3,306 | 23 | 32 | 54 |
+| ✅ | `sese.014.001.02` | PEP Or ISA Or Portfolio Transfer Cancellation Request | 430 | 6 | 8 | 1 |
+| ✅ | `sese.014.001.03` | Portfolio Transfer Cancellation Request | 448 | 4 | 9 | 2 |
+| ✅ | `sese.014.001.04` | Portfolio Transfer Cancellation Request | 529 | 1 | 6 | 2 |
+| ✅ | `sese.014.001.05` | Portfolio Transfer Cancellation Request | 557 | 1 | 6 | 3 |
+| ✅ | `sese.014.001.06` | Portfolio Transfer Cancellation Request | 558 | 1 | 6 | 3 |
+| ✅ | `sese.014.001.07` | Portfolio Transfer Cancellation Request | 777 | 3 | 6 | 5 |
 | ✅ | `sese.014.001.08` | Portfolio Transfer Cancellation Request | 136 | 0 | 0 | 0 |
 | ✅ | `sese.014.001.09` **latest** | Portfolio Transfer Cancellation Request | 136 | 0 | 0 | 0 |
-| ✅ | `sese.018.001.01` | PEP Or ISA Or Portfolio Information | 355 | 5 | 9 | 0 |
-| ✅ | `sese.018.001.02` | Account Holding Information | 383 | 3 | 10 | 1 |
-| ✅ | `sese.018.001.03` | Account Holding Information | 425 | 3 | 10 | 1 |
-| ✅ | `sese.018.001.04` | Account Holding Information | 437 | 5 | 8 | 1 |
-| ✅ | `sese.018.001.05` | Account Holding Information | 432 | 5 | 8 | 1 |
-| ✅ | `sese.018.001.06` | Account Holding Information | 456 | 5 | 8 | 1 |
-| ✅ | `sese.018.001.07` | Account Holding Information | 1,910 | 14 | 28 | 38 |
-| ✅ | `sese.018.001.08` | Account Holding Information | 2,159 | 16 | 28 | 40 |
-| ✅ | `sese.018.001.09` | Account Holding Information | 2,167 | 16 | 28 | 40 |
-| ✅ | `sese.018.001.10` **latest** | Account Holding Information | 2,250 | 20 | 30 | 41 |
+| ✅ | `sese.018.001.01` | PEP Or ISA Or Portfolio Information | 356 | 6 | 8 | 0 |
+| ✅ | `sese.018.001.02` | Account Holding Information | 384 | 4 | 9 | 1 |
+| ✅ | `sese.018.001.03` | Account Holding Information | 426 | 4 | 9 | 1 |
+| ✅ | `sese.018.001.04` | Account Holding Information | 438 | 6 | 7 | 1 |
+| ✅ | `sese.018.001.05` | Account Holding Information | 433 | 6 | 7 | 1 |
+| ✅ | `sese.018.001.06` | Account Holding Information | 457 | 6 | 7 | 1 |
+| ✅ | `sese.018.001.07` | Account Holding Information | 1,911 | 15 | 27 | 38 |
+| ✅ | `sese.018.001.08` | Account Holding Information | 2,160 | 17 | 27 | 40 |
+| ✅ | `sese.018.001.09` | Account Holding Information | 2,168 | 17 | 27 | 40 |
+| ✅ | `sese.018.001.10` **latest** | Account Holding Information | 2,251 | 21 | 29 | 41 |
 | ✅ | `sese.019.001.01` | Request For PEP Or ISA Or Portfolio Information | 341 | 5 | 7 | 0 |
 | ✅ | `sese.019.001.02` | Account Holding Information Request | 359 | 3 | 8 | 1 |
 | ✅ | `sese.019.001.03` | Account Holding Information Request | 369 | 4 | 7 | 1 |
@@ -478,7 +478,7 @@ a message with a link has them written out.
 | ✅ | `sese.041.001.02` **latest** | Buy In Regulatory Advice | 73 | 5 | 3 | 3 |
 | ✅ | `sese.042.001.01` | Buy In Regulatory Advice Response | 99 | 5 | 2 | 7 |
 | ✅ | `sese.042.001.02` **latest** | Buy In Regulatory Advice Response | 100 | 5 | 2 | 7 |
-| ✅ | `sese.043.001.01` | Portfolio Transfer Completion | 3,126 | 18 | 30 | 53 |
-| ✅ | `sese.043.001.02` **latest** | Portfolio Transfer Completion | 3,305 | 22 | 33 | 54 |
+| ✅ | `sese.043.001.01` | Portfolio Transfer Completion | 3,127 | 19 | 29 | 53 |
+| ✅ | `sese.043.001.02` **latest** | Portfolio Transfer Completion | 3,306 | 23 | 32 | 54 |
 
 [All areas](../MessageCoverage.md)

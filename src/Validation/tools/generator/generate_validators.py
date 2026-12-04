@@ -523,6 +523,13 @@ class Gen:
             if not parts:
                 raise Unsupported(f"none of the alternatives {left} is in the type")
             return "RuleOps.AtMostOne(" + ".Concat(".join(parts[:1] + [q + ")" for q in parts[1:]]) + ")"
+        if typ == "NotZero":
+            # (ours) the number at the path, when there is one, is not zero (compared as a number: 0, 0.0 and 0.00 are all zero)
+            return self.walk(x, itype, left, lambda e, t, c: f"RuleOps.Number({e}) != 0m")
+        if typ == "EqualsSum":
+            # (ours) the value at the path is the sum of the terms on the right ("+path" is added, "-path" subtracted); see RuleOps.IsSum
+            terms = ", ".join(f"({'-1' if q.startswith('-') else '1'}, (object?){self.expr_of(x, itype, q[1:])[0]})" for q in right.split(","))
+            return f"RuleOps.IsSum({self.expr_of(x, itype, left)[0]}, {terms})"
         if typ == "AllDifferent":
             # (ours) the values at the path, and at the second one if there is one, are all different from each other (an absent value is not one)
             both = self.values_of(x, itype, left) + (f".Concat({self.values_of(x, itype, right)})" if right else "")
@@ -607,7 +614,7 @@ class Gen:
     def english(self, sec):
         conn, brs = sec
         w = {"Presence": "{} is present", "Absence": "{} is absent", "EqualToNode": "{} equals {r}", "DifferentFromNode": "{} differs from {r}",
-             "IsBranchOf": "{} is a branch of {r}", "SameInAll": "{} is one value in all items (with {r})", "AllDifferent": "{} are all different", "AtMostOne": "at most one of {} {r} is there", "StartsWithOne": "{} starts with one of {r}", "SumAtMost": "the sum of {} is at most {r}", "CountEquals": "{} occurs {r} time(s)", "EqualToValue": "{} equals {r}", "DifferentFromValue": "{} differs from {r}", "WithInList": "{} is in {r}", "NotWithInList": "{} is not in {r}"}
+             "IsBranchOf": "{} is a branch of {r}", "SameInAll": "{} is one value in all items (with {r})", "AllDifferent": "{} are all different", "AtMostOne": "at most one of {} {r} is there", "StartsWithOne": "{} starts with one of {r}", "SumAtMost": "the sum of {} is at most {r}", "NotZero": "{} is not zero", "EqualsSum": "{} equals the sum of {r}", "CountEquals": "{} occurs {r} time(s)", "EqualToValue": "{} equals {r}", "DifferentFromValue": "{} differs from {r}", "WithInList": "{} is in {r}", "NotWithInList": "{} is not in {r}"}
         s = [w[t].format(l.strip("/").replace("/", "."), r=(r or "")) for t, l, r in brs]
         return (" " + conn.lower() + " ").join(s)
 
@@ -1498,6 +1505,19 @@ internal static class RuleOps
     /// <summary>The text of the value starts with one of the prefixes (compared exactly).</summary>
     internal static bool StartsWithAny(object? v, params string[] prefixes) =>
         v is not null && prefixes.Any(p => v.ToString()!.StartsWith(p, StringComparison.Ordinal));
+
+    /// <summary>The sum of the values of the rows, with how many rows had a value, when it is greater than the limit (nothing when it is not).</summary>
+    /// <summary>
+    /// Whether the total is the sum of the terms, each added (1) or subtracted (-1). An absent term counts as nothing. There is nothing to compare, so it holds, when the total or every term
+    /// is absent, and when the amounts are not all in one currency (amounts of different currencies cannot be added).
+    /// </summary>
+    internal static bool IsSum(object? total, params (int Sign, object? Value)[] terms)
+    {
+        var present = terms.Where(t => t.Value is not null).ToList();
+        if (Number(total) is not { } expected || present.Count == 0) return true;
+        var currencies = present.Select(t => t.Value).Append(total).Select(v => v!.GetType().GetProperty("Currency")?.GetValue(v)?.ToString()).Where(c => c is not null).Distinct();
+        return currencies.Count() > 1 || present.Sum(t => t.Sign * (Number(t.Value) ?? 0m)) == expected;
+    }
 
     /// <summary>The sum of the values of the rows, with how many rows had a value, when it is greater than the limit (nothing when it is not).</summary>
     internal static IEnumerable<(decimal Total, int Rows)> SumOver(IEnumerable<(string Property, object? Value, int Row)> rows, decimal limit)
