@@ -172,7 +172,7 @@ class Unsupported(Exception):
 # data, not a different element; the list is the whole of what the data has, found by generating every expression.
 RULE_KINDS = {}      # the rules of this run by name, and the settings each reads: "rule" (a severity only), "coexistence", "occurrence", "misplaced"
 RULE_CONFLICTS = []  # a name that two readings give different kinds: the settings of a rule must be of one type
-RESERVED_MEMBERS = {"Default", "Rule", "SettingsOf", "WithRules", "SetAllSeverity", "WithCoexistence", "WithOccurrenceKey", "WithMisplacedValueFilter", "WithAgreement", "WithCustomValidations", "CustomValidations", "CustomProperties", "SetCustomProperty", "GetCustomProperty", "TryGetCustomProperty",
+RESERVED_MEMBERS = {"Default", "Rule", "SettingsOf", "WithRules", "SetAllSeverity", "WithCoexistence", "WithOccurrenceKey", "WithMisplacedValueFilter", "WithAgreement", "WithSupplementaryDataCheck", "WithCustomValidations", "CustomValidations", "CustomProperties", "SetCustomProperty", "GetCustomProperty", "TryGetCustomProperty",
                     "WithMessageUpdater", "UpdateContextForMessage", "EqualityContract", "Equals", "GetHashCode", "ToString", "GetType", "Deconstruct", "MemberwiseClone"}
 SEVERITY = "ISeverityChangesRuleBehavior"
 # the settings a rule of each kind has: the record, and the interfaces it implements (what a rule reads is told by its interfaces, not by its class: a rule may have a record of its own, declared in
@@ -183,6 +183,7 @@ RULE_SETTINGS = {
     "occurrence": ("OccurrenceRuleSettings", [SEVERITY, "IOccurrenceKeyChangesRuleBehavior"]),
     "misplaced": ("MisplacedValueRuleSettings", [SEVERITY, "IMisplacedValueReportingChangesRuleBehavior"]),
     "agreement": ("AgreementRuleSettings", [SEVERITY, "IAgreementChangesRuleBehavior"]),
+    "supplementary": ("SupplementaryDataRuleSettings", [SEVERITY, "ISupplementaryDataChangesRuleBehavior"]),
 }
 RULE_SETTINGS_TYPES = {k: v[0] for k, v in RULE_SETTINGS.items()}
 # one method of IsoValidationContext for each capability: (name, parameter, interface, assignment, what it does)
@@ -197,6 +198,8 @@ SWEEPS = [
      "a misplaced value is reported only where <paramref name=\"report\"/> says so, for every rule that implements <see cref=\"IMisplacedValueReportingChangesRuleBehavior\"/>"),
     ("WithAgreement", "Func<AgreementCandidate, bool> isAgreed", "IAgreementChangesRuleBehavior", "IsAgreed = isAgreed",
      "<paramref name=\"isAgreed\"/> says whether the use of an element was agreed, for every rule that implements <see cref=\"IAgreementChangesRuleBehavior\"/>"),
+    ("WithSupplementaryDataCheck", "Func<SupplementaryDataCandidate, IEnumerable<string>> check", "ISupplementaryDataChangesRuleBehavior", "CheckSupplementaryData = check",
+     "<paramref name=\"check\"/> judges each block of supplementary data and returns its errors, for every rule that implements <see cref=\"ISupplementaryDataChangesRuleBehavior\"/>"),
 ]
 
 
@@ -1107,7 +1110,7 @@ def emit_type(g, e, report):
             rule_lines.append(f"// (the rule is read from the prose (translations/{tr['file']}), and checked by {check_cs}, which names each field it refuses)")
             rule_lines.append("RuleFor(x => x).Custom((x, ctx) =>")
             rule_lines.append("{")
-            note_kind(cname, "coexistence" if state == "Iso15022CoexistenceEnabled" else "misplaced" if tr.get("context") and "MisplacedValueChecks" in tr["check"] else "agreement" if "AgreementChecks" in tr["check"] else "rule")
+            note_kind(cname, "coexistence" if state == "Iso15022CoexistenceEnabled" else "misplaced" if tr.get("context") and "MisplacedValueChecks" in tr["check"] else "agreement" if "AgreementChecks" in tr["check"] else "supplementary" if "SupplementaryDataChecks" in tr["check"] else "rule")
             if state:
                 rule_lines.append(f"    if (!rule.{state}) return;")
             # "context": the check reads the state of the validation (it is given ctx.Iso()); "related": a finding names a property its detail ends with; "severity": Warning for a heuristic

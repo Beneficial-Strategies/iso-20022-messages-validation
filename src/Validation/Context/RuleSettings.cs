@@ -122,3 +122,29 @@ public record AgreementRuleSettings : RuleSettings, IAgreementChangesRuleBehavio
     /// <inheritdoc/>
     public Func<AgreementCandidate, bool> IsAgreed { get; init; } = static _ => true;
 }
+
+/// <summary>
+/// Implemented by any rule that says what the supplementary data of a message may hold, which the message cannot tell (the information is "about a transaction"; the use of the component is "approved by a SEG").
+/// The caller judges each block.
+/// </summary>
+public interface ISupplementaryDataChangesRuleBehavior
+{
+    /// <summary>
+    /// Judges a block of supplementary data (<see cref="SupplementaryDataCandidate"/>), once for each block of the message the rule is about, and returns the errors it finds in it, as the text of each. A block
+    /// with no error returns nothing and passes; each text returned is a failure of the rule. The default returns nothing, so that a rule of this kind fails only where the caller has a judgement to make
+    /// (set it in the updater of the message, <see cref="IsoValidationContext.UpdateContextForMessage"/>, or for every such rule with <see cref="IsoValidationContext.WithSupplementaryDataCheck"/>).
+    /// </summary>
+    Func<SupplementaryDataCandidate, IEnumerable<string>> CheckSupplementaryData { get; init; }
+}
+
+/// <summary>The settings of a rule that leaves the judgement of a block of supplementary data to the caller.</summary>
+public record SupplementaryDataRuleSettings : RuleSettings, ISupplementaryDataChangesRuleBehavior
+{
+    /// <inheritdoc/>
+    public Func<SupplementaryDataCandidate, IEnumerable<string>> CheckSupplementaryData { get; init; } = static _ => NoErrors();
+
+    private static IEnumerable<string> NoErrors()
+    {
+        yield break;
+    }
+}

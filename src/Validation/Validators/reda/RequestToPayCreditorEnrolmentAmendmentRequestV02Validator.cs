@@ -10,7 +10,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.reda;
 /// The RequestToPayCreditorEnrolmentAmendmentRequest message is sent by the creditor RTP (Request To Pay) provider to an RTP directory provider and optionally by the creditor to a creditor RTP provider to request for the amendment of the creditor registration in the RTP directory.
 /// The message may also be forwarded to any authorised third party, as defined in the local scheme
 /// </remarks>
-[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
+[SpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.")]
 public partial class RequestToPayCreditorEnrolmentAmendmentRequestV02Validator : AbstractValidator<IRequestToPayCreditorEnrolmentAmendmentRequestV02>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -26,8 +26,16 @@ public partial class RequestToPayCreditorEnrolmentAmendmentRequestV02Validator :
         RuleForEach(x => x.AmendmentData).SetValidator(creditorEnrolmentAmendment5Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
-        //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
+        // ── SupplementaryDataRule ── each block of the message's SupplementaryData is given to the caller to judge, whose errors are the failures of the rule (the default finds none)
+        // The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
+        // (the rule is read from the prose (translations/SupplementaryDataRule.7b54d5a4.json), and checked by SupplementaryDataChecks.BlocksAreAccepted, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            var rule = ctx.Iso().SupplementaryDataRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in SupplementaryDataChecks.BlocksAreAccepted(x, rule, "SupplementaryDataRule"))
+                ctx.Report("SupplementaryDataRule", "RequestToPayCreditorEnrolmentAmendmentRequestV02: The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose. (SupplementaryDataRule).", finding.Property, finding.Detail);
+        });
 
         AddHandWrittenRules();
     }

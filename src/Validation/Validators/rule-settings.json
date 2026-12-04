@@ -39,6 +39,7 @@
  "SettlementCurrencyRule": "occurrence",
  "SettlementDetailsRule": "agreement",
  "SubBalanceAdditionalDetailsRule": "misplaced",
+ "SupplementaryDataRule": "supplementary",
  "TaxCreditRate1Rule": "occurrence",
  "TaxCreditRate2Rule": "occurrence",
  "TaxRelatedRateRule": "occurrence",

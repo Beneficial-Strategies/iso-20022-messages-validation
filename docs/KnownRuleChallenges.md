@@ -64,7 +64,6 @@ when it is doubtful moved here and relaxed, not kept as an error.
 
 | Rule | Where | Why it cannot be checked |
 |---|---:|---|
-| `SupplementaryDataRule` "the building block at message level must not be used to provide additional information about a transaction" | 168 | Whether text or data is about a transaction is a matter of meaning. |
 | `SupplementaryDataRule` "may not be used without the explicit approval of a SEG" | 1 | Governance, not data. |
 | `UnderlyingCustomerCreditTransferRule`, `UnderlyingFinancialInstitutionCreditTransferRule` "can only be present if present in the original transaction being returned" | 7 | Needs the original transaction, which is not in the message. |
 | `Grouping1Rule`, `Grouping2Rule` | 4 | Never apply: their condition is about `GroupHeader/Grouping`, which `GroupHeader45` (creditor payment activation request, V01 and V02) does not have. |
@@ -116,6 +115,11 @@ Rules whose satisfaction cannot (or cannot completely) be measured on the messag
   The default is that everything is agreed, so the rule never fires until a caller says otherwise (`iso.WithAgreement(...)` for every such rule, or the member of one rule, per counterparty in
   `UpdateContextForMessage`). Not read, because the text does not say which element: `SubSafekeepingReportingRule` (25), `SettlementDetailsElementsUsageRule` (16), and `QuantityRule` (11), whose text
   is a statement of use, not a condition.
+* **"The supplementary data must not hold information about a transaction, a party or a benchmark"** (`SupplementaryDataRule`, 236 types). Whether a block is about a transaction is a matter of
+  meaning, so the caller judges. **Configurable**: each block of the message's `SupplementaryData` is given to `CheckSupplementaryData` of the rule (with the rule, the type and the block), and each text
+  it returns is a failure that names the block (`SupplementaryData[1]`). The default returns nothing, so the rule passes until a caller supplies a judgement (`iso.WithSupplementaryDataCheck(...)`, or the
+  member of one rule, per counterparty in `UpdateContextForMessage`). The rule that says the component itself needs the approval of a SEG stays unchecked (`SupplementaryData1`): it shares the
+  name, so reading it too would give the caller every block twice.
 * **A branch of the same agent.** `ChargesAccountAgentRule` (26 types): the charges account agent "must contain a branch of the
   debtor (creditor) agent". Measurable when both agents carry the same kind of identifier (BIC, clearing member, LEI) and partly
   when not. **Done in part**: an error only when both carry the same kind of identifier and the institutions differ (a BIC by its first eight characters; an LEI; a clearing member of the same system); silent otherwise.

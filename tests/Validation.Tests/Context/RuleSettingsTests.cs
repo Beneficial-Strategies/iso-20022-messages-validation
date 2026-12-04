@@ -32,6 +32,7 @@ public class RuleSettingsTests
         ["coexistence"] = typeof(CoexistenceRuleSettings),
         ["occurrence"] = typeof(OccurrenceRuleSettings),
         ["misplaced"] = typeof(MisplacedValueRuleSettings),
+        ["supplementary"] = typeof(SupplementaryDataRuleSettings),
         ["agreement"] = typeof(AgreementRuleSettings),
     };
 

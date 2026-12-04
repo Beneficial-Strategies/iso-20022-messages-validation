@@ -22,7 +22,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.pain;
 /// The CustomerCreditTransferInitiation message can be used in domestic and cross-border scenarios.
 /// The CustomerCreditTransferInitiation message must not be used by the debtor agent to execute the credit transfer instruction(s). The FIToFICustomerCreditTransfer message must be used instead.
 /// </remarks>
-[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.", "whether the information is about a transaction is a matter of meaning, not of the message's data")]
+[SpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.")]
 public partial class CustomerCreditTransferInitiationV11Validator : AbstractValidator<ICustomerCreditTransferInitiationV11>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -38,8 +38,16 @@ public partial class CustomerCreditTransferInitiationV11Validator : AbstractVali
         RuleForEach(x => x.PaymentInformation).SetValidator(paymentInstruction40Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: whether the information is about a transaction is a matter of meaning, not of the message's data
-        //   The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
+        // ── SupplementaryDataRule ── each block of the message's SupplementaryData is given to the caller to judge, whose errors are the failures of the rule (the default finds none)
+        // The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.
+        // (the rule is read from the prose (translations/SupplementaryDataRule.7b54d5a4.json), and checked by SupplementaryDataChecks.BlocksAreAccepted, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            var rule = ctx.Iso().SupplementaryDataRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in SupplementaryDataChecks.BlocksAreAccepted(x, rule, "SupplementaryDataRule"))
+                ctx.Report("SupplementaryDataRule", "CustomerCreditTransferInitiationV11: The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose. (SupplementaryDataRule).", finding.Property, finding.Detail);
+        });
 
         AddHandWrittenRules();
     }

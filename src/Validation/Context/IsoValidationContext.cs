@@ -150,3 +150,12 @@ public record OccurrenceCandidate(string Rule, string Collection, OccurrenceKind
 /// <param name="Type">The name of the type that holds the element (<c>SecuritiesTradeDetails1</c>).</param>
 /// <param name="Element">The member that is in use (<c>InvestorCapacity</c>).</param>
 public record AgreementCandidate(string Rule, string Type, string Element);
+
+/// <summary>
+/// A block of supplementary data that a rule of the specification leaves to the caller to judge (it may not be used for information about a transaction, a party or a benchmark, or without the approval of
+/// a standards evaluation group), as <see cref="ISupplementaryDataChangesRuleBehavior.CheckSupplementaryData"/> is given it. Like the context, it is not sealed.
+/// </summary>
+/// <param name="Rule">The name of the rule (<c>SupplementaryDataRule</c>), which is also the member of the context that holds its settings.</param>
+/// <param name="Type">The name of the type that holds the block (<c>BankToCustomerStatementV10</c>), or of the block itself when the rule is about the component (<c>SupplementaryData1</c>).</param>
+/// <param name="Block">The block of supplementary data, the <c>ISupplementaryData1</c> of the message: the caller reads its <c>PlaceAndName</c> and its <c>Envelope</c>.</param>
+public record SupplementaryDataCandidate(string Rule, string Type, ISupplementaryData1 Block);

@@ -1,5 +1,9 @@
 {
  "rule": "SupplementaryDataRule",
  "text": "The SupplementaryData building block at message level must not be used to provide additional information about a transaction. The SupplementaryData element at transaction level should be used for that purpose.",
- "known_issue": "whether the information is about a transaction is a matter of meaning, not of the message's data"
+ "reading": "each block of the message's SupplementaryData is given to the caller to judge, whose errors are the failures of the rule (the default finds none)",
+ "rules": [],
+ "check": "SupplementaryDataChecks.BlocksAreAccepted",
+ "context": true,
+ "rule_name": true
 }

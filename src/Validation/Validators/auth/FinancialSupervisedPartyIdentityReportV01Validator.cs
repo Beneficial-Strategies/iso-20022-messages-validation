@@ -9,7 +9,7 @@ namespace BeneficialStrategies.Iso20022.Messages.Validation.auth;
 ///
 /// This FinancialSupervisedPartyIdentityReport message is sent by the competent institution to report parties used for the purpose of the local regulation.
 /// </remarks>
-[UncheckedSpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide any information about a party. The SupplementaryData element at party level should be used for that purpose.", "usage guidance on what the message-level SupplementaryData must not carry (information about a party); the meaning of free supplementary content is not in the message data")]
+[SpecificationRule("SupplementaryDataRule", "The SupplementaryData building block at message level must not be used to provide any information about a party. The SupplementaryData element at party level should be used for that purpose.")]
 public partial class FinancialSupervisedPartyIdentityReportV01Validator : AbstractValidator<IFinancialSupervisedPartyIdentityReportV01>
 {
     /// <summary>Validates with the given validators of its members.</summary>
@@ -22,8 +22,16 @@ public partial class FinancialSupervisedPartyIdentityReportV01Validator : Abstra
         RuleForEach(x => x.PartyData).SetValidator(partyReport1ChoiceValidator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
-        // SupplementaryDataRule: a known issue (docs/KnownRuleChallenges.md), not checked: usage guidance on what the message-level SupplementaryData must not carry (information about a party); the meaning of free supplementary content is not in the message data
-        //   The SupplementaryData building block at message level must not be used to provide any information about a party. The SupplementaryData element at party level should be used for that purpose.
+        // ── SupplementaryDataRule ── each block of the message's SupplementaryData is given to the caller to judge, whose errors are the failures of the rule (the default finds none)
+        // The SupplementaryData building block at message level must not be used to provide any information about a party. The SupplementaryData element at party level should be used for that purpose.
+        // (the rule is read from the prose (translations/SupplementaryDataRule.5b1b7d2a.json), and checked by SupplementaryDataChecks.BlocksAreAccepted, which names each field it refuses)
+        RuleFor(x => x).Custom((x, ctx) =>
+        {
+            var rule = ctx.Iso().SupplementaryDataRule;
+            if (rule.Severity == RuleSeverity.None) return;
+            foreach (var finding in SupplementaryDataChecks.BlocksAreAccepted(x, rule, "SupplementaryDataRule"))
+                ctx.Report("SupplementaryDataRule", "FinancialSupervisedPartyIdentityReportV01: The SupplementaryData building block at message level must not be used to provide any information about a party. The SupplementaryData element at party level should be used for that purpose. (SupplementaryDataRule).", finding.Property, finding.Detail);
+        });
 
         AddHandWrittenRules();
     }

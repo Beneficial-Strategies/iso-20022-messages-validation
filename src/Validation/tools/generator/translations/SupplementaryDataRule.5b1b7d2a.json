@@ -1,5 +1,9 @@
 {
  "rule": "SupplementaryDataRule",
  "text": "The SupplementaryData building block at message level must not be used to provide any information about a party. The SupplementaryData element at party level should be used for that purpose.",
- "known_issue": "usage guidance on what the message-level SupplementaryData must not carry (information about a party); the meaning of free supplementary content is not in the message data"
+ "reading": "each block of the message's SupplementaryData is given to the caller to judge, whose errors are the failures of the rule (the default finds none)",
+ "rules": [],
+ "check": "SupplementaryDataChecks.BlocksAreAccepted",
+ "context": true,
+ "rule_name": true
 }
