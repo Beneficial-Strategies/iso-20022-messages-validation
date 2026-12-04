@@ -56,4 +56,31 @@ public class AgreementTests(Xunit.Abstractions.ITestOutputHelper output)
         Assert.Equal(FluentValidation.Severity.Warning, failure.Severity);
         Assert.Equal(RuleSeverity.Error, IsoValidationContext.Default.InvestorCapacityRule.Severity);
     }
+
+    [Fact]
+    public void WhereBilateralAgreementsAreNotEnabled_AnyUseIsAFailure_AndTheCallerIsNotAsked()
+    {
+        var asked = 0;
+        var state = IsoValidationContext.Default.WithAgreement(_ => { asked++; return true; }).WithBilateralAgreements(false);
+
+        var failure = Assert.Single(Failures(Used(), state));
+
+        Assert.Equal("OtherProcessing", failure.PropertyName);
+        Assert.Contains("Data not allowed when bilateral agreements not enabled", failure.ErrorMessage);
+        Assert.Equal(0, asked);
+    }
+
+    [Fact]
+    public void WhereBilateralAgreementsAreEnabled_TheCallerChecksWhatTheMessageProvides_AgainstTheAgreement()
+    {
+        var seen = new List<object?>();
+        _ = Failures(Used(), IsoValidationContext.Default.WithBilateralAgreements(true).WithAgreement(c => { seen.Add(c.Value); return false; }));
+
+        var provided = Assert.IsAssignableFrom<System.Collections.IEnumerable>(Assert.Single(seen));
+        Assert.NotEmpty(provided.Cast<object>());
+    }
+
+    [Fact]
+    public void ByDefault_AgreementsAreEnabled_AndEveryUseIsAgreed() =>
+        Assert.True(IsoValidationContext.Default.OtherProcessingRule.BilateralAgreementsEnabled);
 }

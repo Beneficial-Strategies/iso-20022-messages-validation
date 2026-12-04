@@ -120,6 +120,13 @@ public interface IAgreementChangesRuleBehavior
     /// fails only where the caller says an agreement does not exist (a counterparty without one: set it in the updater of the message, <see cref="IsoValidationContext.UpdateContextForMessage"/>).
     /// </summary>
     Func<AgreementCandidate, bool> IsAgreed { get; init; }
+
+    /// <summary>
+    /// Whether bilateral agreements are in force between the parties of the message (the first of two steps). When they are not, data that the specification allows only by agreement is not allowed:
+    /// each element in use is a failure, "Data not allowed when bilateral agreements not enabled", and <see cref="IsAgreed"/> is not asked. When they are, <see cref="IsAgreed"/> is asked about what the message provides.
+    /// The default is <see langword="true"/>, so that a caller who says nothing is not refused for data that an agreement may well allow.
+    /// </summary>
+    bool BilateralAgreementsEnabled { get; init; }
 }
 
 /// <summary>The settings of a rule that says the use of an element must be agreed between the parties.</summary>
@@ -127,6 +134,9 @@ public record AgreementRuleSettings : RuleSettings, IAgreementChangesRuleBehavio
 {
     /// <inheritdoc/>
     public Func<AgreementCandidate, bool> IsAgreed { get; init; } = static _ => true;
+
+    /// <inheritdoc/>
+    public bool BilateralAgreementsEnabled { get; init; } = true;
 }
 
 /// <summary>

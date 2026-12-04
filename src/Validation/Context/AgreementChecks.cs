@@ -19,9 +19,15 @@ internal static class AgreementChecks
         foreach (var (member, _) in CoexistenceChecks.MembersOf(type))
         {
             if (elements.Length > 0 && Array.IndexOf(elements, member.Name) < 0) continue;
-            if (!IsUsed(member.GetValue(message))) continue;
+            var value = member.GetValue(message);
+            if (!IsUsed(value)) continue;
+            if (!settings.BilateralAgreementsEnabled)
+            {
+                yield return new CoexistenceChecks.TextFieldFinding(member.Name, "Data not allowed when bilateral agreements not enabled");
+                continue;
+            }
             var typeName = member.DeclaringType is { } declaring ? declaring.Name.TrimStart('I') : type.Name;  // the interface of the model that declares the element, not the class of the object
-            if (!settings.IsAgreed(new AgreementCandidate(rule, typeName, member.Name)))
+            if (!settings.IsAgreed(new AgreementCandidate(rule, typeName, member.Name, value)))
                 yield return new CoexistenceChecks.TextFieldFinding(member.Name, "is used and no agreement for its use is known");
         }
     }

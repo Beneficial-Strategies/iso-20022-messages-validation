@@ -172,7 +172,7 @@ class Unsupported(Exception):
 # data, not a different element; the list is the whole of what the data has, found by generating every expression.
 RULE_KINDS = {}      # the rules of this run by name, and the settings each reads: "rule" (a severity only), "coexistence", "occurrence", "misplaced"
 RULE_CONFLICTS = []  # a name that two readings give different kinds: the settings of a rule must be of one type
-RESERVED_MEMBERS = {"Default", "Rule", "SettingsOf", "WithRules", "SetAllSeverity", "WithCoexistence", "WithOccurrenceKey", "WithMisplacedValueFilter", "WithAgreement", "WithSupplementaryDataCheck", "WithRuleJudgement", "WithGuidelineCheck", "WithCustomValidations", "CustomValidations", "CustomProperties", "SetCustomProperty", "GetCustomProperty", "TryGetCustomProperty",
+RESERVED_MEMBERS = {"Default", "Rule", "SettingsOf", "WithRules", "SetAllSeverity", "WithCoexistence", "WithOccurrenceKey", "WithMisplacedValueFilter", "WithAgreement", "WithBilateralAgreements", "WithSupplementaryDataCheck", "WithRuleJudgement", "WithGuidelineCheck", "WithCustomValidations", "CustomValidations", "CustomProperties", "SetCustomProperty", "GetCustomProperty", "TryGetCustomProperty",
                     "WithMessageUpdater", "UpdateContextForMessage", "EqualityContract", "Equals", "GetHashCode", "ToString", "GetType", "Deconstruct", "MemberwiseClone"}
 SEVERITY = "ISeverityChangesRuleBehavior"
 # the settings a rule of each kind has: the record, and the interfaces it implements (what a rule reads is told by its interfaces, not by its class: a rule may have a record of its own, declared in
@@ -204,6 +204,8 @@ SWEEPS = [
      "<paramref name=\"judge\"/> judges the object of every rule that the message cannot decide and returns what is wrong with it, for every rule that implements <see cref=\"IDelegatedRuleChangesRuleBehavior\"/>"),
     ("WithGuidelineCheck", "Func<GuidelineCandidate, IEnumerable<GuidelineViolation>> check", "IGuidelineChangesRuleBehavior", "CheckGuideline = check",
      "<paramref name=\"check\"/> says where the data departs from a guideline, for every rule that implements <see cref=\"IGuidelineChangesRuleBehavior\"/>"),
+    ("WithBilateralAgreements", "bool enabled", "IAgreementChangesRuleBehavior", "BilateralAgreementsEnabled = enabled",
+     "bilateral agreements are (or are not) in force for every rule that implements <see cref=\"IAgreementChangesRuleBehavior\"/>: where they are not, data that is allowed only by agreement is not allowed"),
     ("WithSupplementaryDataCheck", "Func<SupplementaryDataCandidate, IEnumerable<string>> check", "ISupplementaryDataChangesRuleBehavior", "CheckSupplementaryData = check",
      "<paramref name=\"check\"/> judges each block of supplementary data and returns its errors, for every rule that implements <see cref=\"ISupplementaryDataChangesRuleBehavior\"/>"),
 ]
