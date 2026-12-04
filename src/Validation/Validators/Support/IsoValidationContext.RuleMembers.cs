@@ -1176,6 +1176,18 @@ public partial record IsoValidationContext
         };
     }
 
+    /// <summary>A copy in which bilateral agreements are (or are not) in force for every rule that implements <see cref="IAgreementChangesRuleBehavior"/>: where they are not, data that is allowed only by agreement is not allowed: 4 rules of the specification.</summary>
+    public IsoValidationContext WithBilateralAgreements(bool enabled)
+    {
+        return this with
+        {
+            InvestorCapacityRule = InvestorCapacityRule with { BilateralAgreementsEnabled = enabled },
+            LinkedQuantityRule = LinkedQuantityRule with { BilateralAgreementsEnabled = enabled },
+            OtherProcessingRule = OtherProcessingRule with { BilateralAgreementsEnabled = enabled },
+            SettlementDetailsRule = SettlementDetailsRule with { BilateralAgreementsEnabled = enabled },
+        };
+    }
+
     /// <summary>A copy in which <paramref name="check"/> judges each block of supplementary data and returns its errors, for every rule that implements <see cref="ISupplementaryDataChangesRuleBehavior"/>: 1 rules of the specification.</summary>
     public IsoValidationContext WithSupplementaryDataCheck(Func<SupplementaryDataCandidate, IEnumerable<string>> check)
     {

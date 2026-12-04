@@ -149,7 +149,8 @@ public record OccurrenceCandidate(string Rule, string Collection, OccurrenceKind
 /// <param name="Rule">The name of the rule (<c>InvestorCapacityRule</c>), which is also the member of the context that holds its settings.</param>
 /// <param name="Type">The name of the type that holds the element (<c>SecuritiesTradeDetails1</c>).</param>
 /// <param name="Element">The member that is in use (<c>InvestorCapacity</c>).</param>
-public record AgreementCandidate(string Rule, string Type, string Element);
+/// <param name="Value">What the message provides there (a code, a collection of them, a component): the caller checks it against the agreement.</param>
+public record AgreementCandidate(string Rule, string Type, string Element, object? Value = null);
 
 /// <summary>
 /// A block of supplementary data that a rule of the specification leaves to the caller to judge (it may not be used for information about a transaction, a party or a benchmark, or without the approval of
