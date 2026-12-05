@@ -14,6 +14,7 @@ public partial class PaymentContext2Validator : AbstractValidator<IPaymentContex
     /// <summary>Validates the type.</summary>
     public PaymentContext2Validator()
     {
+        RuleFor(x => x.CardDataEntryMode).NotDefaultValue().WithMessage("PaymentContext2.CardDataEntryMode is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -25,6 +25,7 @@ public partial class Statement70Validator : AbstractValidator<IStatement70>
         RuleFor(x => x.StatementDateTime).SetValidator(dateAndDateTime2ChoiceValidator!);
         RuleFor(x => x.Frequency).SetValidator(frequency26ChoiceValidator!);
         RuleFor(x => x.UpdateType).SetValidator(updateType16ChoiceValidator!);
+        RuleFor(x => x.StatementStructure).NotDefaultValue().WithMessage("Statement70.StatementStructure is required (1..1)."); 
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("Statement70.ActivityIndicator is required (1..1)."); 
 
         // ── ReportNumberRule ── if ReportNumber.Long is present: UpdateType.Code equals DELT

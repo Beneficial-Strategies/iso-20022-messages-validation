@@ -18,6 +18,8 @@ public partial class Price6Validator : AbstractValidator<IPrice6>
     {
         RuleFor(x => x.RateOrAmount).NotNull().WithMessage("Price6.RateOrAmount is required (1..1)."); 
         RuleFor(x => x.RateOrAmount).SetValidator(priceRateOrAmountChoiceValidator!);
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Price6.Type is required (1..1)."); 
+        RuleFor(x => x.Source).NotDefaultValue().WithMessage("Price6.Source is required (1..1)."); 
         AddHandWrittenRules();
     }
 

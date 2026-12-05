@@ -15,6 +15,7 @@ public class PartiallySettled21Choice_Validator : AbstractValidator<IPartiallySe
     public PartiallySettled21Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PartiallySettled21Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PartiallySettled21Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PartiallySettled21Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("PartiallySettled21Choice.Proprietary.Identification is required (1..1)."); 

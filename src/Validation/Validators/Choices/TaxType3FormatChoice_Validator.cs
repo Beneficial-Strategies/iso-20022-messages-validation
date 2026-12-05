@@ -15,6 +15,7 @@ public class TaxType3FormatChoice_Validator : AbstractValidator<ITaxType3FormatC
     public TaxType3FormatChoice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxType3FormatChoice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxType3FormatChoice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxType3FormatChoice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TaxType3FormatChoice.Proprietary.Identification is required (1..1)."); 

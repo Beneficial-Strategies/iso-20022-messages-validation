@@ -199,8 +199,6 @@ internal sealed class RuleDescriber(List<EnforcedRule> rows)
 
         if (required)
             rows.Add(Row(EnforcedBy.Validator, EnforcedKind.Required, "is required"));
-        else if (!isCollection && underlying.IsEnum && Nullable.GetUnderlyingType(itemType) is null)
-            rows.Add(Row(EnforcedBy.TypeSystem, EnforcedKind.Required, "is not enforced as required: an unset code reads as the first code of the set", status: EnforcementStatus.NotEnforced, reason: "a code of a code set cannot tell unset from its first value"));
         if (min is { } lowest)
             rows.Add(Row(EnforcedBy.Validator, EnforcedKind.ItemCount, $"has at least {lowest} item{(lowest == 1 ? "" : "s")}", conditional));
         if (max is { } highest)

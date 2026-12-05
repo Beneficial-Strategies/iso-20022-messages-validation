@@ -15,6 +15,7 @@ public class TerminationReason1Choice_Validator : AbstractValidator<ITermination
     public TerminationReason1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TerminationReason1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TerminationReason1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TerminationReason1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TerminationReason1Choice.Proprietary.Identification is required (1..1)."); 

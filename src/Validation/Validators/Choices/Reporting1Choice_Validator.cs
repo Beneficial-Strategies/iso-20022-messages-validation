@@ -15,6 +15,7 @@ public class Reporting1Choice_Validator : AbstractValidator<IReporting1Choice>
     public Reporting1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Reporting1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Reporting1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Reporting1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("Reporting1Choice.Proprietary.Identification is required (1..1)."); 

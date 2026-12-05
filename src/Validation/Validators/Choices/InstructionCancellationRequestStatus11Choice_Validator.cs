@@ -21,6 +21,7 @@ public class InstructionCancellationRequestStatus11Choice_Validator : AbstractVa
     )
     {
         var acceptedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionCancellationRequestStatus11Choice.IAccepted>();
+        acceptedVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("InstructionCancellationRequestStatus11Choice.Accepted.NoSpecifiedReason is required (1..1)."); 
 
         var cancellationCompletedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionCancellationRequestStatus11Choice.ICancellationCompleted>();
         cancellationCompletedVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("InstructionCancellationRequestStatus11Choice.CancellationCompleted.Value is required (1..1)."); 

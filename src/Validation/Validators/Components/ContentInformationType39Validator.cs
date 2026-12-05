@@ -19,6 +19,7 @@ public partial class ContentInformationType39Validator : AbstractValidator<ICont
         IValidator<IDigestedData6> digestedData6Validator
     )
     {
+        RuleFor(x => x.ContentType).NotDefaultValue().WithMessage("ContentInformationType39.ContentType is required (1..1)."); 
         RuleFor(x => x.EnvelopedData).SetValidator(envelopedData11Validator!);
         RuleFor(x => x.AuthenticatedData).SetValidator(authenticatedData10Validator!);
         RuleFor(x => x.SignedData).SetValidator(signedData9Validator!);

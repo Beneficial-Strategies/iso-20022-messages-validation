@@ -18,6 +18,7 @@ public partial class CountryAndResidentialStatusType2Validator : AbstractValidat
     {
         RuleFor(x => x.Country).NotDefaultValue().WithMessage("CountryAndResidentialStatusType2.Country is required (1..1)."); 
         RuleFor(x => x.Country).SetValidator(countryCodeValidator!);
+        RuleFor(x => x.ResidentialStatus).NotDefaultValue().WithMessage("CountryAndResidentialStatusType2.ResidentialStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

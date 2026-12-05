@@ -18,6 +18,7 @@ public partial class Header24Validator : AbstractValidator<IHeader24>
         IValidator<ITraceability5> traceability5Validator
     )
     {
+        RuleFor(x => x.MessageFunction).NotDefaultValue().WithMessage("Header24.MessageFunction is required (1..1)."); 
         RuleFor(x => x.ProtocolVersion).NotDefaultValue().WithMessage("Header24.ProtocolVersion is required (1..1)."); 
         RuleFor(x => x.ExchangeIdentification).NotDefaultValue().WithMessage("Header24.ExchangeIdentification is required (1..1)."); 
         RuleFor(x => x.CreationDateTime).NotDefaultValue().WithMessage("Header24.CreationDateTime is required (1..1)."); 

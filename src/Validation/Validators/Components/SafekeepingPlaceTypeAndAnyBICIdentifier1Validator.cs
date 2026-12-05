@@ -14,6 +14,7 @@ public partial class SafekeepingPlaceTypeAndAnyBICIdentifier1Validator : Abstrac
     /// <summary>Validates the type.</summary>
     public SafekeepingPlaceTypeAndAnyBICIdentifier1Validator()
     {
+        RuleFor(x => x.SafekeepingPlaceType).NotDefaultValue().WithMessage("SafekeepingPlaceTypeAndAnyBICIdentifier1.SafekeepingPlaceType is required (1..1)."); 
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SafekeepingPlaceTypeAndAnyBICIdentifier1.Identification is required (1..1)."); 
         AddHandWrittenRules();
     }

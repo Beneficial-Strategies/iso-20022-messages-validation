@@ -16,6 +16,7 @@ public partial class SecuritiesCancellationQueryDefinition1Validator : AbstractV
         IValidator<ISecuritiesCancellationQueryCriteria1> securitiesCancellationQueryCriteria1Validator
     )
     {
+        RuleFor(x => x.QueryType).NotDefaultValue().WithMessage("SecuritiesCancellationQueryDefinition1.QueryType is required (1..1)."); 
         RuleFor(x => x.SearchCriteria).NotNull().WithMessage("SecuritiesCancellationQueryDefinition1.SearchCriteria is required (1..1)."); 
         RuleFor(x => x.SearchCriteria).SetValidator(securitiesCancellationQueryCriteria1Validator!);
         AddHandWrittenRules();

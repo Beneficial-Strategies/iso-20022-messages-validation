@@ -17,6 +17,7 @@ public class PendingStatus82Choice_Validator : AbstractValidator<IPendingStatus8
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingStatus82Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PendingStatus82Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingStatus82Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("PendingStatus82Choice.Reason.Value is required (1..1)."); 

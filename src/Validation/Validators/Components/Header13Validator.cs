@@ -17,6 +17,7 @@ public partial class Header13Validator : AbstractValidator<IHeader13>
         IValidator<ITraceability2> traceability2Validator
     )
     {
+        RuleFor(x => x.MessageFunction).NotDefaultValue().WithMessage("Header13.MessageFunction is required (1..1)."); 
         RuleFor(x => x.ProtocolVersion).NotDefaultValue().WithMessage("Header13.ProtocolVersion is required (1..1)."); 
         RuleFor(x => x.CreationDateTime).NotDefaultValue().WithMessage("Header13.CreationDateTime is required (1..1)."); 
         RuleFor(x => x.InitiatingParty).SetValidator(genericIdentification53Validator!);

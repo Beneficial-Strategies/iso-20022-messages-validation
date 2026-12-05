@@ -17,6 +17,7 @@ public class SettlementTransactionCondition45Choice_Validator : AbstractValidato
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SettlementTransactionCondition45Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SettlementTransactionCondition45Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SettlementTransactionCondition45Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("SettlementTransactionCondition45Choice.Proprietary.Value is required (1..1)."); 

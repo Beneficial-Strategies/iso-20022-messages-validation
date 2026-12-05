@@ -20,6 +20,7 @@ public partial class ReportParameters6Validator : AbstractValidator<IReportParam
         RuleFor(x => x.ReportIdentification).NotDefaultValue().WithMessage("ReportParameters6.ReportIdentification is required (1..1)."); 
         RuleFor(x => x.ReportDateAndTime).NotNull().WithMessage("ReportParameters6.ReportDateAndTime is required (1..1)."); 
         RuleFor(x => x.ReportDateAndTime).SetValidator(dateAndDateTime2ChoiceValidator!);
+        RuleFor(x => x.Frequency).NotDefaultValue().WithMessage("ReportParameters6.Frequency is required (1..1)."); 
         RuleFor(x => x.ReportCurrency).NotDefaultValue().WithMessage("ReportParameters6.ReportCurrency is required (1..1)."); 
         RuleFor(x => x.ReportCurrency).SetValidator(activeCurrencyCodeValidator!);
         AddHandWrittenRules();

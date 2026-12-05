@@ -14,6 +14,7 @@ public partial class ReinvestedCashTypeAndAmount1Validator : AbstractValidator<I
     /// <summary>Validates the type.</summary>
     public ReinvestedCashTypeAndAmount1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ReinvestedCashTypeAndAmount1.Type is required (1..1)."); 
         RuleFor(x => x.ReinvestedCashAmount).NotNull().WithMessage("ReinvestedCashTypeAndAmount1.ReinvestedCashAmount is required (1..1)."); 
         When(x => x.ReinvestedCashAmount is not null, () => RuleFor(x => (string)x.ReinvestedCashAmount!.Currency).NotEmpty().WithMessage("ReinvestedCashTypeAndAmount1.ReinvestedCashAmount.Currency is required.")); 
         AddHandWrittenRules();

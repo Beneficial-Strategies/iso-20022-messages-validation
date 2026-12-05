@@ -15,6 +15,7 @@ public class StatementSource1Choice_Validator : AbstractValidator<IStatementSour
     public StatementSource1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatementSource1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("StatementSource1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatementSource1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("StatementSource1Choice.Proprietary.Identification is required (1..1)."); 

@@ -19,6 +19,8 @@ public partial class ScenarioDefinition1Validator : AbstractValidator<IScenarioD
     {
         RuleFor(x => x.Identification).NotNull().WithMessage("ScenarioDefinition1.Identification is required (1..1)."); 
         RuleFor(x => x.Identification).SetValidator(genericIdentification165Validator!);
+        RuleFor(x => x.ScenarioType).NotDefaultValue().WithMessage("ScenarioDefinition1.ScenarioType is required (1..1)."); 
+        RuleFor(x => x.StrategyStressType).NotDefaultValue().WithMessage("ScenarioDefinition1.StrategyStressType is required (1..1)."); 
         RuleFor(x => x.StressItem).NotEmpty().WithMessage("ScenarioDefinition1.StressItem must have at least 1 item(s) (1..2)."); 
         RuleFor(x => x.StressItem).MaximumItems(2).WithMessage("ScenarioDefinition1.StressItem may have at most 2 items."); 
         RuleForEach(x => x.StressItem).SetValidator(stressItem1Validator!);

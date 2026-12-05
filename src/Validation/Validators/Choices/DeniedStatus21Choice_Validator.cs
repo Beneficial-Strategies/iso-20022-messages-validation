@@ -17,6 +17,7 @@ public class DeniedStatus21Choice_Validator : AbstractValidator<IDeniedStatus21C
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DeniedStatus21Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DeniedStatus21Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DeniedStatus21Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Code).NotNull().WithMessage("DeniedStatus21Choice.Reason.Code is required (1..1)."); 

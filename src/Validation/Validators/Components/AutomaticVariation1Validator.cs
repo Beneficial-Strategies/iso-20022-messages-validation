@@ -17,6 +17,7 @@ public partial class AutomaticVariation1Validator : AbstractValidator<IAutomatic
     )
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("AutomaticVariation1.Identification is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("AutomaticVariation1.Type is required (1..1)."); 
         RuleFor(x => x.AmountAndTrigger).NotEmpty().WithMessage("AutomaticVariation1.AmountAndTrigger must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.AmountAndTrigger).SetValidator(amountAndTrigger1Validator!);
         RuleFor(x => x.AdditionalInformation).MaximumItems(5).WithMessage("AutomaticVariation1.AdditionalInformation may have at most 5 items."); 

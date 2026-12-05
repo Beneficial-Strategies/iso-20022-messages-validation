@@ -15,6 +15,7 @@ public class ExposureType24Choice_Validator : AbstractValidator<IExposureType24C
     public ExposureType24Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ExposureType24Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ExposureType24Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ExposureType24Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ExposureType24Choice.Proprietary.Identification is required (1..1)."); 

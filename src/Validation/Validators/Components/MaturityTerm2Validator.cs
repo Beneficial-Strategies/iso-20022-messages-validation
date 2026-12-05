@@ -14,6 +14,7 @@ public partial class MaturityTerm2Validator : AbstractValidator<IMaturityTerm2>
     /// <summary>Validates the type.</summary>
     public MaturityTerm2Validator()
     {
+        RuleFor(x => x.Unit).NotDefaultValue().WithMessage("MaturityTerm2.Unit is required (1..1)."); 
         RuleFor(x => x.Value).NotDefaultValue().WithMessage("MaturityTerm2.Value is required (1..1)."); 
         AddHandWrittenRules();
     }

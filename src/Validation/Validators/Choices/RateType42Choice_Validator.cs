@@ -15,6 +15,7 @@ public class RateType42Choice_Validator : AbstractValidator<IRateType42Choice>
     public RateType42Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RateType42Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RateType42Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RateType42Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("RateType42Choice.Proprietary.Identification is required (1..1)."); 

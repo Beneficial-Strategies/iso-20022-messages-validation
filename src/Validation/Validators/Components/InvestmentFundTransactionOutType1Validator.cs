@@ -15,6 +15,8 @@ public partial class InvestmentFundTransactionOutType1Validator : AbstractValida
     /// <summary>Validates the type.</summary>
     public InvestmentFundTransactionOutType1Validator()
     {
+        RuleFor(x => x.Structured).NotDefaultValue().WithMessage("InvestmentFundTransactionOutType1.Structured is required (1..1)."); 
+
         // ── OtherCodeRule ── if Structured equals OTHR: AdditionalInformation is present
         // If Structured is OTHR, then AdditionalInformation is mandatory.
         // (the rule is read from the prose (translations/OtherCodeRule.8677fa95.json))

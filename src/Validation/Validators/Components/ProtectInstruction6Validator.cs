@@ -16,6 +16,7 @@ public partial class ProtectInstruction6Validator : AbstractValidator<IProtectIn
         IValidator<IFinancialInstrumentQuantity31Choice> financialInstrumentQuantity31ChoiceValidator
     )
     {
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("ProtectInstruction6.TransactionType is required (1..1)."); 
         RuleFor(x => x.UncoveredProtectQuantity).SetValidator(financialInstrumentQuantity31ChoiceValidator!);
         AddHandWrittenRules();
     }

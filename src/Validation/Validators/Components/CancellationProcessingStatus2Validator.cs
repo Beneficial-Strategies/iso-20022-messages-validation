@@ -14,6 +14,7 @@ public partial class CancellationProcessingStatus2Validator : AbstractValidator<
     /// <summary>Validates the type.</summary>
     public CancellationProcessingStatus2Validator()
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("CancellationProcessingStatus2.Status is required (1..1)."); 
         AddHandWrittenRules();
     }
 

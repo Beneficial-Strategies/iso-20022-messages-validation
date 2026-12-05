@@ -27,6 +27,7 @@ public partial class CorporateActionInstructedBalanceOptionInstructionDetailsSD2
         RuleFor(x => x.TransactionIdentificationQuantity).NotNull().WithMessage("CorporateActionInstructedBalanceOptionInstructionDetailsSD2.TransactionIdentificationQuantity is required (1..1)."); 
         RuleFor(x => x.TransactionIdentificationQuantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
         RuleFor(x => x.TransactionIdentificationOversubscriptionQuantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
+        RuleFor(x => x.TransactionIdentificationStatus).NotDefaultValue().WithMessage("CorporateActionInstructedBalanceOptionInstructionDetailsSD2.TransactionIdentificationStatus is required (1..1)."); 
         RuleFor(x => x.TransactionConditionalQuantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
         RuleFor(x => x.TransactionTenderBidPrice).SetValidator(priceFormat57ChoiceValidator!);
         AddHandWrittenRules();

@@ -15,6 +15,7 @@ public partial class NumberOfReportsPerStatus4Validator : AbstractValidator<INum
     public NumberOfReportsPerStatus4Validator()
     {
         RuleFor(x => x.DetailedNumberOfReports).NotDefaultValue().WithMessage("NumberOfReportsPerStatus4.DetailedNumberOfReports is required (1..1)."); 
+        RuleFor(x => x.DetailedStatus).NotDefaultValue().WithMessage("NumberOfReportsPerStatus4.DetailedStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

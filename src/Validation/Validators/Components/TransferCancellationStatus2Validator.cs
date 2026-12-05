@@ -14,6 +14,7 @@ public partial class TransferCancellationStatus2Validator : AbstractValidator<IT
     /// <summary>Validates the type.</summary>
     public TransferCancellationStatus2Validator()
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("TransferCancellationStatus2.Status is required (1..1)."); 
         AddHandWrittenRules();
     }
 

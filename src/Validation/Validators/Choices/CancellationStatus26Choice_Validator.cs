@@ -22,6 +22,7 @@ public class CancellationStatus26Choice_Validator : AbstractValidator<ICancellat
         pendingCancellationVariantValidator.RuleFor(x => x.Value).SetValidator(pendingCancellationStatus10ChoiceValidator!);
 
         var processingStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CancellationStatus26Choice.IProcessingStatus>();
+        processingStatusVariantValidator.RuleFor(x => x.Status).NotDefaultValue().WithMessage("CancellationStatus26Choice.ProcessingStatus.Status is required (1..1)."); 
 
         var rejectedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CancellationStatus26Choice.IRejected>();
         rejectedVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("CancellationStatus26Choice.Rejected.Value is required (1..1)."); 

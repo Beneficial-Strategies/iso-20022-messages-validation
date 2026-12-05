@@ -17,6 +17,7 @@ public partial class TMSEvent3Validator : AbstractValidator<ITMSEvent3>
     )
     {
         RuleFor(x => x.TimeStamp).NotDefaultValue().WithMessage("TMSEvent3.TimeStamp is required (1..1)."); 
+        RuleFor(x => x.Result).NotDefaultValue().WithMessage("TMSEvent3.Result is required (1..1)."); 
         RuleFor(x => x.ActionIdentification).NotNull().WithMessage("TMSEvent3.ActionIdentification is required (1..1)."); 
         RuleFor(x => x.ActionIdentification).SetValidator(tMSActionIdentification3Validator!);
         AddHandWrittenRules();

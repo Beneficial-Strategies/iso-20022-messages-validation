@@ -32,6 +32,7 @@ public partial class TradeLeg13Validator : AbstractValidator<ITradeLeg13>
         RuleFor(x => x.SettlementDate).NotNull().WithMessage("TradeLeg13.SettlementDate is required (1..1)."); 
         RuleFor(x => x.SettlementDate).SetValidator(dateFormat66ChoiceValidator!);
         When(x => x.TradingCurrency is not null, () => RuleFor(x => x.TradingCurrency!.Value).SetValidator(currencyCodeValidator!));
+        RuleFor(x => x.BuySellIndicator).NotDefaultValue().WithMessage("TradeLeg13.BuySellIndicator is required (1..1)."); 
         RuleFor(x => x.TradeQuantity).NotNull().WithMessage("TradeLeg13.TradeQuantity is required (1..1)."); 
         RuleFor(x => x.TradeQuantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
         RuleFor(x => x.DealPrice).NotNull().WithMessage("TradeLeg13.DealPrice is required (1..1)."); 
@@ -40,10 +41,12 @@ public partial class TradeLeg13Validator : AbstractValidator<ITradeLeg13>
         RuleFor(x => x.PlaceOfTrade).NotNull().WithMessage("TradeLeg13.PlaceOfTrade is required (1..1)."); 
         RuleFor(x => x.PlaceOfTrade).SetValidator(marketIdentification84Validator!);
         RuleFor(x => x.PlaceOfListing).SetValidator(marketIdentification85Validator!);
+        RuleFor(x => x.TradeType).NotDefaultValue().WithMessage("TradeLeg13.TradeType is required (1..1)."); 
         RuleFor(x => x.Broker).SetValidator(partyIdentificationAndAccount230Validator!);
         RuleFor(x => x.TradingParty).NotNull().WithMessage("TradeLeg13.TradingParty is required (1..1)."); 
         RuleFor(x => x.TradingParty).SetValidator(partyIdentification253ChoiceValidator!);
         RuleFor(x => x.TradingPartyAccount).SetValidator(securitiesAccount19Validator!);
+        RuleFor(x => x.TradingCapacity).NotDefaultValue().WithMessage("TradeLeg13.TradingCapacity is required (1..1)."); 
         RuleFor(x => x.SafekeepingPlace).SetValidator(safekeepingPlaceFormat43ChoiceValidator!);
         RuleFor(x => x.SafekeepingAccount).SetValidator(securitiesAccount19Validator!);
 

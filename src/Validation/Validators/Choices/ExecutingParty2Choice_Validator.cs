@@ -20,6 +20,7 @@ public class ExecutingParty2Choice_Validator : AbstractValidator<IExecutingParty
         algorithmVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ExecutingParty2Choice.Algorithm.Value is required (1..1)."); 
 
         var clientVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ExecutingParty2Choice.IClient>();
+        clientVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ExecutingParty2Choice.Client.Value is required (1..1)."); 
 
         var personVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ExecutingParty2Choice.IPerson>();
         personVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("ExecutingParty2Choice.Person.Value is required (1..1)."); 

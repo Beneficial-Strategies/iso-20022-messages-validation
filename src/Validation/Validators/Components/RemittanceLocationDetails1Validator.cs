@@ -16,6 +16,7 @@ public partial class RemittanceLocationDetails1Validator : AbstractValidator<IRe
         IValidator<INameAndAddress10> nameAndAddress10Validator
     )
     {
+        RuleFor(x => x.Method).NotDefaultValue().WithMessage("RemittanceLocationDetails1.Method is required (1..1)."); 
         RuleFor(x => x.PostalAddress).SetValidator(nameAndAddress10Validator!);
         AddHandWrittenRules();
     }

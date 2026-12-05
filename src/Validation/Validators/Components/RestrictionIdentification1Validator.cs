@@ -14,6 +14,7 @@ public partial class RestrictionIdentification1Validator : AbstractValidator<IRe
     /// <summary>Validates the type.</summary>
     public RestrictionIdentification1Validator()
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("RestrictionIdentification1.Code is required (1..1)."); 
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("RestrictionIdentification1.Identification is required (1..1)."); 
         AddHandWrittenRules();
     }

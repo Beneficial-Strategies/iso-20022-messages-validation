@@ -15,8 +15,10 @@ public class RequestType4Choice_Validator : AbstractValidator<IRequestType4Choic
     public RequestType4Choice_Validator()
     {
         var enquiryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RequestType4Choice.IEnquiry>();
+        enquiryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RequestType4Choice.Enquiry.Value is required (1..1)."); 
 
         var paymentControlVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RequestType4Choice.IPaymentControl>();
+        paymentControlVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RequestType4Choice.PaymentControl.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RequestType4Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("RequestType4Choice.Proprietary.Identification is required (1..1)."); 

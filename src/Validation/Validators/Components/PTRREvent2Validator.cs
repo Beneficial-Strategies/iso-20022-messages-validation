@@ -16,6 +16,7 @@ public partial class PTRREvent2Validator : AbstractValidator<IPTRREvent2>
         IValidator<IOrganisationIdentification15Choice> organisationIdentification15ChoiceValidator
     )
     {
+        RuleFor(x => x.Technique).NotDefaultValue().WithMessage("PTRREvent2.Technique is required (1..1)."); 
         RuleFor(x => x.ServiceProvider).SetValidator(organisationIdentification15ChoiceValidator!);
         AddHandWrittenRules();
     }

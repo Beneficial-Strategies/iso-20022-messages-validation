@@ -15,6 +15,7 @@ public class UnitOfMeasure8Choice_Validator : AbstractValidator<IUnitOfMeasure8C
     public UnitOfMeasure8Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UnitOfMeasure8Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("UnitOfMeasure8Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UnitOfMeasure8Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("UnitOfMeasure8Choice.Proprietary.Identification is required (1..1)."); 

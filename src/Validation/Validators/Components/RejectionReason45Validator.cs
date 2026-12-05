@@ -17,6 +17,7 @@ public partial class RejectionReason45Validator : AbstractValidator<IRejectionRe
     )
     {
         RuleFor(x => x.MessageReportIdentification).NotDefaultValue().WithMessage("RejectionReason45.MessageReportIdentification is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("RejectionReason45.Status is required (1..1)."); 
         RuleFor(x => x.DetailedValidationRule).SetValidator(genericValidationRuleIdentification1Validator!);
         AddHandWrittenRules();
     }

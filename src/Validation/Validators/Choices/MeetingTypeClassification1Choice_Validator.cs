@@ -15,6 +15,7 @@ public class MeetingTypeClassification1Choice_Validator : AbstractValidator<IMee
     public MeetingTypeClassification1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MeetingTypeClassification1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("MeetingTypeClassification1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MeetingTypeClassification1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("MeetingTypeClassification1Choice.Proprietary.Identification is required (1..1)."); 

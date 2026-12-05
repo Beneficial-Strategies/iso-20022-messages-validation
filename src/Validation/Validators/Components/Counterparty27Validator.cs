@@ -21,6 +21,8 @@ public partial class Counterparty27Validator : AbstractValidator<ICounterparty27
         RuleFor(x => x.Identification).SetValidator(organisationIdentification7ChoiceValidator!);
         RuleFor(x => x.Nature).NotNull().WithMessage("Counterparty27.Nature is required (1..1)."); 
         RuleFor(x => x.Nature).SetValidator(counterpartyTradeNature4ChoiceValidator!);
+        RuleFor(x => x.TradingCapacity).NotDefaultValue().WithMessage("Counterparty27.TradingCapacity is required (1..1)."); 
+        RuleFor(x => x.CounterpartySide).NotDefaultValue().WithMessage("Counterparty27.CounterpartySide is required (1..1)."); 
         AddHandWrittenRules();
     }
 

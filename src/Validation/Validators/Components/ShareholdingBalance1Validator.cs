@@ -19,6 +19,7 @@ public partial class ShareholdingBalance1Validator : AbstractValidator<ISharehol
         IValidator<ISupplementaryData1> supplementaryData1Validator
     )
     {
+        RuleFor(x => x.ShareholdingType).NotDefaultValue().WithMessage("ShareholdingBalance1.ShareholdingType is required (1..1)."); 
         RuleFor(x => x.Quantity).NotNull().WithMessage("ShareholdingBalance1.Quantity is required (1..1)."); 
         RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity18ChoiceValidator!);
         RuleFor(x => x.InitialDateOfShareholding).SetValidator(dateFormat57ChoiceValidator!);

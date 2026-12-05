@@ -14,6 +14,7 @@ public partial class FertilizerCommodityAmmonia2Validator : AbstractValidator<IF
     /// <summary>Validates the type.</summary>
     public FertilizerCommodityAmmonia2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("FertilizerCommodityAmmonia2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

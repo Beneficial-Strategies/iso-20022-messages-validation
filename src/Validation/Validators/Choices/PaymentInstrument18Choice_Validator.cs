@@ -37,6 +37,7 @@ public class PaymentInstrument18Choice_Validator : AbstractValidator<IPaymentIns
         directDebitDetailsVariantValidator.When(x => x.CreditorAgentBranch is not null, () => directDebitDetailsVariantValidator.RuleFor(x => x.CreditorAgentBranch).SetValidator(branchDataValidator!));
 
         var paymentCardDetailsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentInstrument18Choice.IPaymentCardDetails>();
+        paymentCardDetailsVariantValidator.RuleFor(x => x.Type).NotDefaultValue().WithMessage("PaymentInstrument18Choice.PaymentCardDetails.Type is required (1..1)."); 
         paymentCardDetailsVariantValidator.RuleFor(x => x.Number).NotDefaultValue().WithMessage("PaymentInstrument18Choice.PaymentCardDetails.Number is required (1..1)."); 
         paymentCardDetailsVariantValidator.RuleFor(x => x.HolderName).NotDefaultValue().WithMessage("PaymentInstrument18Choice.PaymentCardDetails.HolderName is required (1..1)."); 
         paymentCardDetailsVariantValidator.RuleFor(x => x.ExpiryDate).NotDefaultValue().WithMessage("PaymentInstrument18Choice.PaymentCardDetails.ExpiryDate is required (1..1)."); 

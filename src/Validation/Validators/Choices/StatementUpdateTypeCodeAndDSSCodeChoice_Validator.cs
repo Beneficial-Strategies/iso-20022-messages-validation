@@ -15,6 +15,7 @@ public class StatementUpdateTypeCodeAndDSSCodeChoice_Validator : AbstractValidat
     public StatementUpdateTypeCodeAndDSSCodeChoice_Validator()
     {
         var statementUpdateTypeAsCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatementUpdateTypeCodeAndDSSCodeChoice.IStatementUpdateTypeAsCode>();
+        statementUpdateTypeAsCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("StatementUpdateTypeCodeAndDSSCodeChoice.StatementUpdateTypeAsCode.Value is required (1..1)."); 
 
         var statementUpdateTypeAsDSSVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatementUpdateTypeCodeAndDSSCodeChoice.IStatementUpdateTypeAsDSS>();
         statementUpdateTypeAsDSSVariantValidator.RuleFor(x => x.Issuer).NotDefaultValue().WithMessage("StatementUpdateTypeCodeAndDSSCodeChoice.StatementUpdateTypeAsDSS.Issuer is required (1..1)."); 

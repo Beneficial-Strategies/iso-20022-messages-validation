@@ -15,11 +15,14 @@ public class PriceFormat19Choice_Validator : AbstractValidator<IPriceFormat19Cho
     public PriceFormat19Choice_Validator()
     {
         var amountPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat19Choice.IAmountPrice>();
+        amountPriceVariantValidator.RuleFor(x => x.AmountPriceType).NotDefaultValue().WithMessage("PriceFormat19Choice.AmountPrice.AmountPriceType is required (1..1)."); 
         amountPriceVariantValidator.RuleFor(x => x.PriceValue).NotNull().WithMessage("PriceFormat19Choice.AmountPrice.PriceValue is required (1..1)."); 
 
         var notSpecifiedPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat19Choice.INotSpecifiedPrice>();
+        notSpecifiedPriceVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PriceFormat19Choice.NotSpecifiedPrice.Value is required (1..1)."); 
 
         var percentagePriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat19Choice.IPercentagePrice>();
+        percentagePriceVariantValidator.RuleFor(x => x.PercentagePriceType).NotDefaultValue().WithMessage("PriceFormat19Choice.PercentagePrice.PercentagePriceType is required (1..1)."); 
         percentagePriceVariantValidator.RuleFor(x => x.PriceValue).NotDefaultValue().WithMessage("PriceFormat19Choice.PercentagePrice.PriceValue is required (1..1)."); 
 
         this.SetVariantValidators(v =>

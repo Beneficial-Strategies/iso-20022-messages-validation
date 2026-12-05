@@ -20,6 +20,7 @@ public partial class CertificateManagementResponse3Validator : AbstractValidator
         RuleFor(x => x.POIIdentification).NotNull().WithMessage("CertificateManagementResponse3.POIIdentification is required (1..1)."); 
         RuleFor(x => x.POIIdentification).SetValidator(genericIdentification176Validator!);
         RuleFor(x => x.TMIdentification).SetValidator(genericIdentification176Validator!);
+        RuleFor(x => x.CertificateService).NotDefaultValue().WithMessage("CertificateManagementResponse3.CertificateService is required (1..1)."); 
         RuleFor(x => x.Result).NotNull().WithMessage("CertificateManagementResponse3.Result is required (1..1)."); 
         RuleFor(x => x.Result).SetValidator(responseType6Validator!);
         RuleFor(x => x.POIChallengeValue).NotDefaultValue().WithMessage("CertificateManagementResponse3.POIChallengeValue is required (1..1)."); 

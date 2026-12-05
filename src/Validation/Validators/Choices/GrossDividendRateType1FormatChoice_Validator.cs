@@ -15,6 +15,7 @@ public class GrossDividendRateType1FormatChoice_Validator : AbstractValidator<IG
     public GrossDividendRateType1FormatChoice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.GrossDividendRateType1FormatChoice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("GrossDividendRateType1FormatChoice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.GrossDividendRateType1FormatChoice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("GrossDividendRateType1FormatChoice.Proprietary.Identification is required (1..1)."); 

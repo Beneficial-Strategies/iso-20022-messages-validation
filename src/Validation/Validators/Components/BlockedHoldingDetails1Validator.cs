@@ -18,6 +18,8 @@ public partial class BlockedHoldingDetails1Validator : AbstractValidator<IBlocke
     /// <summary>Validates the type.</summary>
     public BlockedHoldingDetails1Validator()
     {
+        RuleFor(x => x.BlockedHolding).NotDefaultValue().WithMessage("BlockedHoldingDetails1.BlockedHolding is required (1..1)."); 
+
         // ── PartialHoldingUnits1Rule ── if BlockedHolding equals NonPartialHolding: PartialHoldingUnits is absent
         // If BlockHolding is “NPRH” then PartialHoldingUnits must not be present.
         RuleFor(x => x).Custom((x, ctx) =>

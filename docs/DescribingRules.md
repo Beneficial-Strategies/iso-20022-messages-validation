@@ -13,7 +13,7 @@ IReadOnlyList<EnforcedRule> rules = validator.DescribeRules();
 foreach (var rule in rules)
     Console.WriteLine($"{rule.ReadablePath}: {rule.Description}");
 // Message Function: is required
-// Message Function › Function: is not enforced as required: an unset code reads as the first code of the set
+// Message Function › Function: is required
 // Message Function › Function: is one of the 37 values of MessageFunction11Code
 // Message Function › ATM Service Code: is 1–35 characters
 // Protocol Version: is required

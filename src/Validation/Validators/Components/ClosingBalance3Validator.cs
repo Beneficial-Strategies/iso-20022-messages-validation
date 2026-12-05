@@ -17,6 +17,7 @@ public partial class ClosingBalance3Validator : AbstractValidator<IClosingBalanc
         IValidator<IClosingBalance4Choice> closingBalance4ChoiceValidator
     )
     {
+        RuleFor(x => x.ShortLongIndicator).NotDefaultValue().WithMessage("ClosingBalance3.ShortLongIndicator is required (1..1)."); 
         RuleFor(x => x.ClosingBalance).NotNull().WithMessage("ClosingBalance3.ClosingBalance is required (1..1)."); 
         RuleFor(x => x.ClosingBalance).SetValidator(closingBalance4ChoiceValidator!);
 

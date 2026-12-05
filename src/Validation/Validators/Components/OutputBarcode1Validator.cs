@@ -14,6 +14,8 @@ public partial class OutputBarcode1Validator : AbstractValidator<IOutputBarcode1
     /// <summary>Validates the type.</summary>
     public OutputBarcode1Validator()
     {
+        RuleFor(x => x.BarcodeType).NotDefaultValue().WithMessage("OutputBarcode1.BarcodeType is required (1..1)."); 
+        RuleFor(x => x.QRCodeEncodingMode).NotDefaultValue().WithMessage("OutputBarcode1.QRCodeEncodingMode is required (1..1)."); 
         AddHandWrittenRules();
     }
 

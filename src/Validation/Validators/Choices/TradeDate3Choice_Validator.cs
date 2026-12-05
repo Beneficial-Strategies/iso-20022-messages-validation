@@ -18,6 +18,7 @@ public class TradeDate3Choice_Validator : AbstractValidator<ITradeDate3Choice>
         dateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradeDate3Choice.Date.Value is required (1..1)."); 
 
         var dateCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeDate3Choice.IDateCode>();
+        dateCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradeDate3Choice.DateCode.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

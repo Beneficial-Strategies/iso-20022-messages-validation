@@ -26,6 +26,7 @@ public class AccountIdentification42Choice_Validator : AbstractValidator<IAccoun
         accountsListAndBalanceDetailsVariantValidator.RuleFor(x => x.ConfirmedBalance).SetValidator(balanceFormat5ChoiceValidator!);
 
         var forAllAccountsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AccountIdentification42Choice.IForAllAccounts>();
+        forAllAccountsVariantValidator.RuleFor(x => x.IdentificationCode).NotDefaultValue().WithMessage("AccountIdentification42Choice.ForAllAccounts.IdentificationCode is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

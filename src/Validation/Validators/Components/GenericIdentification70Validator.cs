@@ -14,6 +14,7 @@ public partial class GenericIdentification70Validator : AbstractValidator<IGener
     /// <summary>Validates the type.</summary>
     public GenericIdentification70Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("GenericIdentification70.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

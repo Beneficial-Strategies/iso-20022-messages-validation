@@ -17,6 +17,7 @@ public partial class CorporateActionNotificationSD2Validator : AbstractValidator
     )
     {
         RuleFor(x => x.PlaceAndName).NotDefaultValue().WithMessage("CorporateActionNotificationSD2.PlaceAndName is required (1..1)."); 
+        RuleFor(x => x.DerivativeWorkflowStatus).NotDefaultValue().WithMessage("CorporateActionNotificationSD2.DerivativeWorkflowStatus is required (1..1)."); 
         RuleFor(x => x.DerivativeExchange).NotDefaultValue().WithMessage("CorporateActionNotificationSD2.DerivativeExchange is required (1..1)."); 
         RuleFor(x => x.DerivativeAdjustmentDate).NotDefaultValue().WithMessage("CorporateActionNotificationSD2.DerivativeAdjustmentDate is required (1..1)."); 
         When(x => x.ReferencePriceCurrency is not null, () => RuleFor(x => x.ReferencePriceCurrency!.Value).SetValidator(activeCurrencyCodeValidator!));

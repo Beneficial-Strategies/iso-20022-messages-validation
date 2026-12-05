@@ -15,8 +15,10 @@ public class AssetClassCommodityPolypropylene4Choice_Validator : AbstractValidat
     public AssetClassCommodityPolypropylene4Choice_Validator()
     {
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityPolypropylene4Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityPolypropylene4Choice.Other.BaseProduct is required (1..1)."); 
 
         var plasticVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityPolypropylene4Choice.IPlastic>();
+        plasticVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityPolypropylene4Choice.Plastic.BaseProduct is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

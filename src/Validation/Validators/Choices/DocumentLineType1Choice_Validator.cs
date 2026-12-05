@@ -15,6 +15,7 @@ public class DocumentLineType1Choice_Validator : AbstractValidator<IDocumentLine
     public DocumentLineType1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DocumentLineType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DocumentLineType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DocumentLineType1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DocumentLineType1Choice.Proprietary.Value is required (1..1)."); 

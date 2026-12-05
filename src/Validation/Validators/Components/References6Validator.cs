@@ -16,6 +16,7 @@ public partial class References6Validator : AbstractValidator<IReferences6>
         IValidator<IMessageIdentification1> messageIdentification1Validator
     )
     {
+        RuleFor(x => x.RejectedRequestType).NotDefaultValue().WithMessage("References6.RejectedRequestType is required (1..1)."); 
         RuleFor(x => x.RejectionReason).NotEmpty().WithMessage("References6.RejectionReason must have at least 1 item(s) (1..n)."); 
         RuleFor(x => x.RejectedRequestIdentification).NotNull().WithMessage("References6.RejectedRequestIdentification is required (1..1)."); 
         RuleFor(x => x.RejectedRequestIdentification).SetValidator(messageIdentification1Validator!);

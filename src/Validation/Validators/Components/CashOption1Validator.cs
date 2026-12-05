@@ -19,6 +19,7 @@ public partial class CashOption1Validator : AbstractValidator<ICashOption1>
         IValidator<ActiveCurrencyCode> activeCurrencyCodeValidator
     )
     {
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("CashOption1.CreditDebitIndicator is required (1..1)."); 
         When(x => x.Currency is not null, () => RuleFor(x => x.Currency!.Value).SetValidator(activeCurrencyCodeValidator!));
         RuleFor(x => x.DateDetails).SetValidator(corporateActionDate5Validator!);
         RuleFor(x => x.AmountDetails).SetValidator(corporateActionAmounts1Validator!);

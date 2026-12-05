@@ -8,11 +8,11 @@ a message with a link has them written out.
 
 | | Message | Name | Checks | Of them rules | Delegated to the caller | Not enforced |
 |:-:|---|---|--:|--:|--:|--:|
-| ✅ | `casr.001.001.01` | Settlement Reporting Initiation | 275 | 0 | 1 | 10 |
-| ✅ | `casr.001.001.03` | Settlement Reporting Initiation | 340 | 0 | 1 | 9 |
-| ✅ | `casr.001.001.04` **latest** | Settlement Reporting Initiation | 389 | 0 | 0 | 1 |
-| ✅ | `casr.002.001.01` | Settlement Reporting Response | 227 | 0 | 1 | 9 |
-| ✅ | `casr.002.001.03` | Settlement Reporting Response | 305 | 0 | 1 | 9 |
+| ✅ | `casr.001.001.01` | Settlement Reporting Initiation | 285 | 0 | 1 | 0 |
+| ✅ | `casr.001.001.03` | Settlement Reporting Initiation | 349 | 0 | 1 | 0 |
+| ✅ | `casr.001.001.04` **latest** | Settlement Reporting Initiation | 390 | 0 | 0 | 0 |
+| ✅ | `casr.002.001.01` | Settlement Reporting Response | 236 | 0 | 1 | 0 |
+| ✅ | `casr.002.001.03` | Settlement Reporting Response | 314 | 0 | 1 | 0 |
 | ✅ | `casr.002.001.04` **latest** | Settlement Reporting Response | 359 | 0 | 0 | 0 |
 
 [All areas](../MessageCoverage.md)

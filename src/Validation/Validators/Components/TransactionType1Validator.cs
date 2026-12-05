@@ -16,6 +16,8 @@ public partial class TransactionType1Validator : AbstractValidator<ITransactionT
         IValidator<ILimit2> limit2Validator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("TransactionType1.Status is required (1..1)."); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("TransactionType1.CreditDebitIndicator is required (1..1)."); 
         RuleForEach(x => x.FloorLimit).SetValidator(limit2Validator!);
         AddHandWrittenRules();
     }

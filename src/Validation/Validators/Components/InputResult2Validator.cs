@@ -16,6 +16,8 @@ public partial class InputResult2Validator : AbstractValidator<IInputResult2>
         IValidator<IInputResultData2> inputResultData2Validator
     )
     {
+        RuleFor(x => x.DeviceType).NotDefaultValue().WithMessage("InputResult2.DeviceType is required (1..1)."); 
+        RuleFor(x => x.InformationQualifier).NotDefaultValue().WithMessage("InputResult2.InformationQualifier is required (1..1)."); 
         RuleFor(x => x.InputResultData).NotNull().WithMessage("InputResult2.InputResultData is required (1..1)."); 
         RuleFor(x => x.InputResultData).SetValidator(inputResultData2Validator!);
         AddHandWrittenRules();

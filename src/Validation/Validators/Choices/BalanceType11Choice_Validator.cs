@@ -15,6 +15,7 @@ public class BalanceType11Choice_Validator : AbstractValidator<IBalanceType11Cho
     public BalanceType11Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceType11Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BalanceType11Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceType11Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BalanceType11Choice.Proprietary.Value is required (1..1)."); 

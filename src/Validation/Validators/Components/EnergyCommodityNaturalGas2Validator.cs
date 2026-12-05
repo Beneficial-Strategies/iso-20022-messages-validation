@@ -14,6 +14,9 @@ public partial class EnergyCommodityNaturalGas2Validator : AbstractValidator<IEn
     /// <summary>Validates the type.</summary>
     public EnergyCommodityNaturalGas2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("EnergyCommodityNaturalGas2.BaseProduct is required (1..1)."); 
+        RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("EnergyCommodityNaturalGas2.SubProduct is required (1..1)."); 
+        RuleFor(x => x.AdditionalSubProduct).NotDefaultValue().WithMessage("EnergyCommodityNaturalGas2.AdditionalSubProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -16,6 +16,7 @@ public partial class ApprovalEntity2Validator : AbstractValidator<IApprovalEntit
         IValidator<ISOMax3ACountryCode> iSOMax3ACountryCodeValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ApprovalEntity2.Type is required (1..1)."); 
         When(x => x.Country is not null, () => RuleFor(x => x.Country!.Value).SetValidator(iSOMax3ACountryCodeValidator!));
         AddHandWrittenRules();
     }

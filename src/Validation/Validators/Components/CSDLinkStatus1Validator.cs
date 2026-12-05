@@ -17,6 +17,7 @@ public partial class CSDLinkStatus1Validator : AbstractValidator<ICSDLinkStatus1
         IValidator<IStatusReasonInformation10> statusReasonInformation10Validator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("CSDLinkStatus1.Status is required (1..1)."); 
         RuleForEach(x => x.StatusReason).SetValidator(statusReasonInformation10Validator!);
 
         // ── StatusReasonRule ── if Status equals REJT: StatusReason is present

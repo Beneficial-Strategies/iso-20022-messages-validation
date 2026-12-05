@@ -15,6 +15,7 @@ public class SecuritiesBalanceType6FormatChoice_Validator : AbstractValidator<IS
     public SecuritiesBalanceType6FormatChoice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6FormatChoice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecuritiesBalanceType6FormatChoice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType6FormatChoice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SecuritiesBalanceType6FormatChoice.Proprietary.Identification is required (1..1)."); 

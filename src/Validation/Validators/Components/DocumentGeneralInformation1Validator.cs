@@ -14,6 +14,7 @@ public partial class DocumentGeneralInformation1Validator : AbstractValidator<ID
     /// <summary>Validates the type.</summary>
     public DocumentGeneralInformation1Validator()
     {
+        RuleFor(x => x.DocumentType).NotDefaultValue().WithMessage("DocumentGeneralInformation1.DocumentType is required (1..1)."); 
         RuleFor(x => x.DocumentNumber).NotDefaultValue().WithMessage("DocumentGeneralInformation1.DocumentNumber is required (1..1)."); 
         RuleFor(x => x.IssueDate).NotDefaultValue().WithMessage("DocumentGeneralInformation1.IssueDate is required (1..1)."); 
         AddHandWrittenRules();

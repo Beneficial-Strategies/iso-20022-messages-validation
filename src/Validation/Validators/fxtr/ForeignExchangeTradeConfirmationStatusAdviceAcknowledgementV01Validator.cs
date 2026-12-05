@@ -28,6 +28,9 @@ public partial class ForeignExchangeTradeConfirmationStatusAdviceAcknowledgement
         RuleFor(x => x.RequestIdentification).SetValidator(messageIdentification1Validator!);
         RuleFor(x => x.TradeDate).NotDefaultValue().WithMessage("ForeignExchangeTradeConfirmationStatusAdviceAcknowledgementV01.TradeDate is required (1..1)."); 
         RuleFor(x => x.TradeIdentification).NotDefaultValue().WithMessage("ForeignExchangeTradeConfirmationStatusAdviceAcknowledgementV01.TradeIdentification is required (1..1)."); 
+        RuleFor(x => x.TradingMode).NotDefaultValue().WithMessage("ForeignExchangeTradeConfirmationStatusAdviceAcknowledgementV01.TradingMode is required (1..1)."); 
+        RuleFor(x => x.AffirmationStatus).NotDefaultValue().WithMessage("ForeignExchangeTradeConfirmationStatusAdviceAcknowledgementV01.AffirmationStatus is required (1..1)."); 
+        RuleFor(x => x.ConfirmationStatus).NotDefaultValue().WithMessage("ForeignExchangeTradeConfirmationStatusAdviceAcknowledgementV01.ConfirmationStatus is required (1..1)."); 
         RuleFor(x => x.MarketIdentification).NotNull().WithMessage("ForeignExchangeTradeConfirmationStatusAdviceAcknowledgementV01.MarketIdentification is required (1..1)."); 
         RuleFor(x => x.MarketIdentification).SetValidator(marketIdentification88Validator!);
         RuleFor(x => x.AdditionalInformation).SetValidator(additionalInformation5Validator!);

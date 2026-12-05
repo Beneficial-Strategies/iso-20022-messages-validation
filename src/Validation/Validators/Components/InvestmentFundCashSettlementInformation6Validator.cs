@@ -17,6 +17,7 @@ public partial class InvestmentFundCashSettlementInformation6Validator : Abstrac
         IValidator<IPaymentInstrument10> paymentInstrument10Validator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("InvestmentFundCashSettlementInformation6.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.SubscriptionPaymentInstrument).SetValidator(paymentInstrument11Validator!);
         RuleFor(x => x.RedemptionPaymentInstrument).SetValidator(paymentInstrument10Validator!);
         RuleFor(x => x.DividendPaymentInstrument).SetValidator(paymentInstrument10Validator!);

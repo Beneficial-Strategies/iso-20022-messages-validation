@@ -18,6 +18,7 @@ public class FinancialInstrumentQuantity22Choice_Validator : AbstractValidator<I
         amortisedValueVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FinancialInstrumentQuantity22Choice.AmortisedValue.Value is required (1..1)."); 
 
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity22Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FinancialInstrumentQuantity22Choice.Code.Value is required (1..1)."); 
 
         var faceAmountVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity22Choice.IFaceAmount>();
         faceAmountVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FinancialInstrumentQuantity22Choice.FaceAmount.Value is required (1..1)."); 

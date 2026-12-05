@@ -8,11 +8,11 @@ a message with a link has them written out.
 
 | | Message | Name | Checks | Of them rules | Delegated to the caller | Not enforced |
 |:-:|---|---|--:|--:|--:|--:|
-| ✅ | `cafc.001.001.01` | Fee Collection Initiation | 380 | 0 | 1 | 11 |
-| ✅ | `cafc.001.001.03` | Fee Collection Initiation | 446 | 0 | 1 | 9 |
-| ✅ | `cafc.001.001.04` **latest** | Fee Collection Initiation | 660 | 0 | 0 | 1 |
-| ✅ | `cafc.002.001.01` | Fee Collection Response | 300 | 0 | 1 | 4 |
-| ✅ | `cafc.002.001.03` | Fee Collection Response | 453 | 0 | 1 | 10 |
-| ✅ | `cafc.002.001.04` **latest** | Fee Collection Response | 611 | 0 | 0 | 1 |
+| ✅ | `cafc.001.001.01` | Fee Collection Initiation | 391 | 0 | 1 | 0 |
+| ✅ | `cafc.001.001.03` | Fee Collection Initiation | 455 | 0 | 1 | 0 |
+| ✅ | `cafc.001.001.04` **latest** | Fee Collection Initiation | 661 | 0 | 0 | 0 |
+| ✅ | `cafc.002.001.01` | Fee Collection Response | 304 | 0 | 1 | 0 |
+| ✅ | `cafc.002.001.03` | Fee Collection Response | 463 | 0 | 1 | 0 |
+| ✅ | `cafc.002.001.04` **latest** | Fee Collection Response | 612 | 0 | 0 | 0 |
 
 [All areas](../MessageCoverage.md)

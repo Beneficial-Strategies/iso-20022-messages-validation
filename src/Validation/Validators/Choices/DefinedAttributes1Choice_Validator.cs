@@ -22,6 +22,7 @@ public class DefinedAttributes1Choice_Validator : AbstractValidator<IDefinedAttr
         var quantityDefinedAttributesVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DefinedAttributes1Choice.IQuantityDefinedAttributes>();
         quantityDefinedAttributesVariantValidator.RuleFor(x => x.ContractSize).NotNull().WithMessage("DefinedAttributes1Choice.QuantityDefinedAttributes.ContractSize is required (1..1)."); 
         quantityDefinedAttributesVariantValidator.RuleFor(x => x.ContractSize).SetValidator(contractSize1Validator!);
+        quantityDefinedAttributesVariantValidator.RuleFor(x => x.DeliveryType).NotDefaultValue().WithMessage("DefinedAttributes1Choice.QuantityDefinedAttributes.DeliveryType is required (1..1)."); 
         quantityDefinedAttributesVariantValidator.RuleFor(x => x.UnderlyingIdentification).NotNull().WithMessage("DefinedAttributes1Choice.QuantityDefinedAttributes.UnderlyingIdentification is required (1..1)."); 
         quantityDefinedAttributesVariantValidator.RuleFor(x => x.UnderlyingIdentification).SetValidator(genericIdentification165Validator!);
         quantityDefinedAttributesVariantValidator.RuleFor(x => x.PriceCurrency).NotDefaultValue().WithMessage("DefinedAttributes1Choice.QuantityDefinedAttributes.PriceCurrency is required (1..1)."); 

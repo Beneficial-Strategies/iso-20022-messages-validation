@@ -17,6 +17,7 @@ public partial class ReportData3Validator : AbstractValidator<IReportData3>
         RuleFor(x => x.MessageIdentification).NotDefaultValue().WithMessage("ReportData3.MessageIdentification is required (1..1)."); 
         RuleFor(x => x.ValueDate).NotDefaultValue().WithMessage("ReportData3.ValueDate is required (1..1)."); 
         RuleFor(x => x.DateAndTimeStamp).NotDefaultValue().WithMessage("ReportData3.DateAndTimeStamp is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ReportData3.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

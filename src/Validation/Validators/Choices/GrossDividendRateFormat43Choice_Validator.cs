@@ -25,6 +25,7 @@ public class GrossDividendRateFormat43Choice_Validator : AbstractValidator<IGros
         amountAndRateStatusVariantValidator.RuleFor(x => x.Value).SetValidator(amountAndRateStatus1Validator!);
 
         var notSpecifiedRateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat43Choice.INotSpecifiedRate>();
+        notSpecifiedRateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("GrossDividendRateFormat43Choice.NotSpecifiedRate.Value is required (1..1)."); 
 
         var rateTypeAndAmountAndRateStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.GrossDividendRateFormat43Choice.IRateTypeAndAmountAndRateStatus>();
         rateTypeAndAmountAndRateStatusVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("GrossDividendRateFormat43Choice.RateTypeAndAmountAndRateStatus.Value is required (1..1)."); 

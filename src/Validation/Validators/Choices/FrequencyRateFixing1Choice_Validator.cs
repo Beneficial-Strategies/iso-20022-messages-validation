@@ -15,6 +15,7 @@ public class FrequencyRateFixing1Choice_Validator : AbstractValidator<IFrequency
     public FrequencyRateFixing1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FrequencyRateFixing1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FrequencyRateFixing1Choice.Code.Value is required (1..1)."); 
 
         var numberOfDaysVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FrequencyRateFixing1Choice.INumberOfDays>();
         numberOfDaysVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FrequencyRateFixing1Choice.NumberOfDays.Value is required (1..1)."); 

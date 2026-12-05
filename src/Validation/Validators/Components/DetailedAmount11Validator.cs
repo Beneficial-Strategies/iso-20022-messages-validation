@@ -16,6 +16,7 @@ public partial class DetailedAmount11Validator : AbstractValidator<IDetailedAmou
         IValidator<IAmountAndDirection41> amountAndDirection41Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("DetailedAmount11.Type is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("DetailedAmount11.Amount is required (1..1)."); 
         RuleFor(x => x.Amount).SetValidator(amountAndDirection41Validator!);
         RuleFor(x => x.OriginalAmount).SetValidator(amountAndDirection41Validator!);

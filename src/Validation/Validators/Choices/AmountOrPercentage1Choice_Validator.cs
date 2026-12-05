@@ -19,6 +19,7 @@ public class AmountOrPercentage1Choice_Validator : AbstractValidator<IAmountOrPe
 
         var percentageAmountVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AmountOrPercentage1Choice.IPercentageAmount>();
         percentageAmountVariantValidator.RuleFor(x => x.Rate).NotDefaultValue().WithMessage("AmountOrPercentage1Choice.PercentageAmount.Rate is required (1..1)."); 
+        percentageAmountVariantValidator.RuleFor(x => x.RelativeTo).NotDefaultValue().WithMessage("AmountOrPercentage1Choice.PercentageAmount.RelativeTo is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

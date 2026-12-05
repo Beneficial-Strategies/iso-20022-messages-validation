@@ -17,6 +17,7 @@ public partial class TransactionTotals12Validator : AbstractValidator<ITransacti
     )
     {
         When(x => x.Currency is not null, () => RuleFor(x => x.Currency!.Value).SetValidator(activeCurrencyCodeValidator!));
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("TransactionTotals12.Type is required (1..1)."); 
         RuleFor(x => x.TotalNumber).NotDefaultValue().WithMessage("TransactionTotals12.TotalNumber is required (1..1)."); 
         RuleFor(x => x.CumulativeAmount).NotDefaultValue().WithMessage("TransactionTotals12.CumulativeAmount is required (1..1)."); 
         AddHandWrittenRules();

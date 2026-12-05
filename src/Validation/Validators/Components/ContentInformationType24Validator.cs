@@ -16,6 +16,7 @@ public partial class ContentInformationType24Validator : AbstractValidator<ICont
         IValidator<IAuthenticatedData6> authenticatedData6Validator
     )
     {
+        RuleFor(x => x.ContentType).NotDefaultValue().WithMessage("ContentInformationType24.ContentType is required (1..1)."); 
         RuleFor(x => x.AuthenticatedData).NotNull().WithMessage("ContentInformationType24.AuthenticatedData is required (1..1)."); 
         RuleFor(x => x.AuthenticatedData).SetValidator(authenticatedData6Validator!);
         AddHandWrittenRules();

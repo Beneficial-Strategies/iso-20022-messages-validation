@@ -20,6 +20,7 @@ public partial class NonFinancialResponseContentComponent6Validator : AbstractVa
         IValidator<IResponseType11> responseType11Validator
     )
     {
+        RuleFor(x => x.NonFinancialRequestType).NotDefaultValue().WithMessage("NonFinancialResponseContentComponent6.NonFinancialRequestType is required (1..1)."); 
         RuleFor(x => x.AcquirerSelected).SetValidator(acquirer10Validator!);
         RuleForEach(x => x.Instalment).SetValidator(recurringTransaction7Validator!);
         RuleForEach(x => x.AdditionalResponse).SetValidator(externallyDefinedData5Validator!);

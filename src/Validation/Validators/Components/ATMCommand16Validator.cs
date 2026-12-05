@@ -16,6 +16,7 @@ public partial class ATMCommand16Validator : AbstractValidator<IATMCommand16>
         IValidator<IATMCommandIdentification1> aTMCommandIdentification1Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ATMCommand16.Type is required (1..1)."); 
         RuleFor(x => x.CommandIdentification).SetValidator(aTMCommandIdentification1Validator!);
         AddHandWrittenRules();
     }

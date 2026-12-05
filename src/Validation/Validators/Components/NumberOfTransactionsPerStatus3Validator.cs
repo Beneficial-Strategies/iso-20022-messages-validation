@@ -15,6 +15,7 @@ public partial class NumberOfTransactionsPerStatus3Validator : AbstractValidator
     public NumberOfTransactionsPerStatus3Validator()
     {
         RuleFor(x => x.DetailedNumberOfTransactions).NotDefaultValue().WithMessage("NumberOfTransactionsPerStatus3.DetailedNumberOfTransactions is required (1..1)."); 
+        RuleFor(x => x.DetailedStatus).NotDefaultValue().WithMessage("NumberOfTransactionsPerStatus3.DetailedStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

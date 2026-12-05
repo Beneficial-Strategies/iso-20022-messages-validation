@@ -17,6 +17,7 @@ public partial class InputResultData6Validator : AbstractValidator<IInputResultD
         IValidator<ICapturedSignature1> capturedSignature1Validator
     )
     {
+        RuleFor(x => x.InputCommand).NotDefaultValue().WithMessage("InputResultData6.InputCommand is required (1..1)."); 
         RuleFor(x => x.Password).SetValidator(contentInformationType39Validator!);
         RuleFor(x => x.ImageCapturedSignature).SetValidator(capturedSignature1Validator!);
         AddHandWrittenRules();

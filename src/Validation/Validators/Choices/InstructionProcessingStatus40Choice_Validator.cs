@@ -30,6 +30,7 @@ public class InstructionProcessingStatus40Choice_Validator : AbstractValidator<I
         cancelledVariantValidator.RuleFor(x => x.Value).SetValidator(cancelledStatus12ChoiceValidator!);
 
         var defaultActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus40Choice.IDefaultAction>();
+        defaultActionVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("InstructionProcessingStatus40Choice.DefaultAction.NoSpecifiedReason is required (1..1)."); 
 
         var pendingVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus40Choice.IPending>();
         pendingVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("InstructionProcessingStatus40Choice.Pending.Value is required (1..1)."); 
@@ -45,6 +46,7 @@ public class InstructionProcessingStatus40Choice_Validator : AbstractValidator<I
         rejectedVariantValidator.RuleFor(x => x.Value).SetValidator(rejectedStatus34ChoiceValidator!);
 
         var standingInstructionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus40Choice.IStandingInstruction>();
+        standingInstructionVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("InstructionProcessingStatus40Choice.StandingInstruction.NoSpecifiedReason is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

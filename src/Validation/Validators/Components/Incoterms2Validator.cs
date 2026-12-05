@@ -14,6 +14,7 @@ public partial class Incoterms2Validator : AbstractValidator<IIncoterms2>
     /// <summary>Validates the type.</summary>
     public Incoterms2Validator()
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("Incoterms2.Code is required (1..1)."); 
         RuleFor(x => x.Other).NotDefaultValue().WithMessage("Incoterms2.Other is required (1..1)."); 
         RuleFor(x => x.Location).NotDefaultValue().WithMessage("Incoterms2.Location is required (1..1)."); 
         AddHandWrittenRules();

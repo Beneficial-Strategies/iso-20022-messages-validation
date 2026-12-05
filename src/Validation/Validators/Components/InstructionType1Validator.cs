@@ -14,6 +14,7 @@ public partial class InstructionType1Validator : AbstractValidator<IInstructionT
     /// <summary>Validates the type.</summary>
     public InstructionType1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("InstructionType1.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

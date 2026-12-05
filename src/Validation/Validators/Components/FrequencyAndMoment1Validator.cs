@@ -14,6 +14,7 @@ public partial class FrequencyAndMoment1Validator : AbstractValidator<IFrequency
     /// <summary>Validates the type.</summary>
     public FrequencyAndMoment1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("FrequencyAndMoment1.Type is required (1..1)."); 
         RuleFor(x => x.PointInTime).NotDefaultValue().WithMessage("FrequencyAndMoment1.PointInTime is required (1..1)."); 
         AddHandWrittenRules();
     }

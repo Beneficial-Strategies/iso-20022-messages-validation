@@ -33,10 +33,12 @@ public class CertifiedCharacteristics1Choice_Validator : AbstractValidator<ICert
         qualityVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CertifiedCharacteristics1Choice.Quality.Value is required (1..1)."); 
 
         var quantityVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CertifiedCharacteristics1Choice.IQuantity>();
+        quantityVariantValidator.RuleFor(x => x.UnitOfMeasureCode).NotDefaultValue().WithMessage("CertifiedCharacteristics1Choice.Quantity.UnitOfMeasureCode is required (1..1)."); 
         quantityVariantValidator.RuleFor(x => x.OtherUnitOfMeasure).NotDefaultValue().WithMessage("CertifiedCharacteristics1Choice.Quantity.OtherUnitOfMeasure is required (1..1)."); 
         quantityVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CertifiedCharacteristics1Choice.Quantity.Value is required (1..1)."); 
 
         var weightVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CertifiedCharacteristics1Choice.IWeight>();
+        weightVariantValidator.RuleFor(x => x.UnitOfMeasureCode).NotDefaultValue().WithMessage("CertifiedCharacteristics1Choice.Weight.UnitOfMeasureCode is required (1..1)."); 
         weightVariantValidator.RuleFor(x => x.OtherUnitOfMeasure).NotDefaultValue().WithMessage("CertifiedCharacteristics1Choice.Weight.OtherUnitOfMeasure is required (1..1)."); 
         weightVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CertifiedCharacteristics1Choice.Weight.Value is required (1..1)."); 
 

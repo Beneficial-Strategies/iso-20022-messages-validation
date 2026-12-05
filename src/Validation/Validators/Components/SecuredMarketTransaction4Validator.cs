@@ -22,6 +22,7 @@ public partial class SecuredMarketTransaction4Validator : AbstractValidator<ISec
         IValidator<ISupplementaryData1> supplementaryData1Validator
     )
     {
+        RuleFor(x => x.ReportedTransactionStatus).NotDefaultValue().WithMessage("SecuredMarketTransaction4.ReportedTransactionStatus is required (1..1)."); 
         RuleFor(x => x.ProprietaryTransactionIdentification).NotDefaultValue().WithMessage("SecuredMarketTransaction4.ProprietaryTransactionIdentification is required (1..1)."); 
         RuleFor(x => x.CounterpartyIdentification).NotNull().WithMessage("SecuredMarketTransaction4.CounterpartyIdentification is required (1..1)."); 
         RuleFor(x => x.CounterpartyIdentification).SetValidator(counterpartyIdentification3ChoiceValidator!);
@@ -29,8 +30,10 @@ public partial class SecuredMarketTransaction4Validator : AbstractValidator<ISec
         RuleFor(x => x.TradeDate).SetValidator(dateAndDateTimeChoiceValidator!);
         RuleFor(x => x.SettlementDate).NotDefaultValue().WithMessage("SecuredMarketTransaction4.SettlementDate is required (1..1)."); 
         RuleFor(x => x.MaturityDate).NotDefaultValue().WithMessage("SecuredMarketTransaction4.MaturityDate is required (1..1)."); 
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("SecuredMarketTransaction4.TransactionType is required (1..1)."); 
         RuleFor(x => x.TransactionNominalAmount).NotNull().WithMessage("SecuredMarketTransaction4.TransactionNominalAmount is required (1..1)."); 
         When(x => x.TransactionNominalAmount is not null, () => RuleFor(x => (string)x.TransactionNominalAmount!.Currency).NotEmpty().WithMessage("SecuredMarketTransaction4.TransactionNominalAmount.Currency is required.")); 
+        RuleFor(x => x.RateType).NotDefaultValue().WithMessage("SecuredMarketTransaction4.RateType is required (1..1)."); 
         RuleFor(x => x.FloatingRateRepurchaseAgreement).SetValidator(floatingRateNote2Validator!);
         RuleFor(x => x.Collateral).NotNull().WithMessage("SecuredMarketTransaction4.Collateral is required (1..1)."); 
         RuleFor(x => x.Collateral).SetValidator(collateral18Validator!);

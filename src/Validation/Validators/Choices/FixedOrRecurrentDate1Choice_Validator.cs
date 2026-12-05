@@ -19,6 +19,7 @@ public class FixedOrRecurrentDate1Choice_Validator : AbstractValidator<IFixedOrR
 
         var recurrentDateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FixedOrRecurrentDate1Choice.IRecurrentDate>();
         recurrentDateVariantValidator.RuleFor(x => x.StartDate).NotDefaultValue().WithMessage("FixedOrRecurrentDate1Choice.RecurrentDate.StartDate is required (1..1)."); 
+        recurrentDateVariantValidator.RuleFor(x => x.Frequency).NotDefaultValue().WithMessage("FixedOrRecurrentDate1Choice.RecurrentDate.Frequency is required (1..1)."); 
         recurrentDateVariantValidator.RuleFor(x => x.Number).NotDefaultValue().WithMessage("FixedOrRecurrentDate1Choice.RecurrentDate.Number is required (1..1)."); 
 
         this.SetVariantValidators(v =>

@@ -8,10 +8,10 @@ a message with a link has them written out.
 
 | | Message | Name | Checks | Of them rules | Delegated to the caller | Not enforced |
 |:-:|---|---|--:|--:|--:|--:|
-| ✅ | `head.001.001.01` | Business Application Header | 369 | 1 | 0 | 12 |
-| ✅ | `head.001.001.02` | Business Application Header | 558 | 1 | 0 | 24 |
-| ✅ | `head.001.001.03` | Business Application Header | 563 | 1 | 0 | 24 |
-| ✅ | `head.001.001.04` **latest** | Business Application Header | 607 | 1 | 0 | 24 |
+| ✅ | `head.001.001.01` | Business Application Header | 381 | 1 | 0 | 0 |
+| ✅ | `head.001.001.02` | Business Application Header | 582 | 1 | 0 | 0 |
+| ✅ | `head.001.001.03` | Business Application Header | 587 | 1 | 0 | 0 |
+| ✅ | `head.001.001.04` **latest** | Business Application Header | 631 | 1 | 0 | 0 |
 | ✅ | `head.002.001.01` **latest** | Business File Header | 18 | 0 | 0 | 0 |
 
 [All areas](../MessageCoverage.md)

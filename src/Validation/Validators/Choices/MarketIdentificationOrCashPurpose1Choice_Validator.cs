@@ -19,6 +19,7 @@ public class MarketIdentificationOrCashPurpose1Choice_Validator : AbstractValida
     )
     {
         var cashSSIPurposeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MarketIdentificationOrCashPurpose1Choice.ICashSSIPurpose>();
+        cashSSIPurposeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("MarketIdentificationOrCashPurpose1Choice.CashSSIPurpose.Value is required (1..1)."); 
 
         var settlementInstructionMarketIdentificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MarketIdentificationOrCashPurpose1Choice.ISettlementInstructionMarketIdentification>();
         settlementInstructionMarketIdentificationVariantValidator.RuleFor(x => x.Country).NotDefaultValue().WithMessage("MarketIdentificationOrCashPurpose1Choice.SettlementInstructionMarketIdentification.Country is required (1..1)."); 

@@ -15,6 +15,7 @@ public class ReplacementProcessingStatus8Choice_Validator : AbstractValidator<IR
     public ReplacementProcessingStatus8Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReplacementProcessingStatus8Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReplacementProcessingStatus8Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReplacementProcessingStatus8Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ReplacementProcessingStatus8Choice.Proprietary.Identification is required (1..1)."); 

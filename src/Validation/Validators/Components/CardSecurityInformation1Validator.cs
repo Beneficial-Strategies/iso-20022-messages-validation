@@ -14,6 +14,7 @@ public partial class CardSecurityInformation1Validator : AbstractValidator<ICard
     /// <summary>Validates the type.</summary>
     public CardSecurityInformation1Validator()
     {
+        RuleFor(x => x.CSCManagement).NotDefaultValue().WithMessage("CardSecurityInformation1.CSCManagement is required (1..1)."); 
         AddHandWrittenRules();
     }
 

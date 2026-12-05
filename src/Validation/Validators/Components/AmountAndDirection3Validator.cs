@@ -16,6 +16,7 @@ public partial class AmountAndDirection3Validator : AbstractValidator<IAmountAnd
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("AmountAndDirection3.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("AmountAndDirection3.Amount.Currency is required.")); 
+        RuleFor(x => x.CreditDebit).NotDefaultValue().WithMessage("AmountAndDirection3.CreditDebit is required (1..1)."); 
         AddHandWrittenRules();
     }
 

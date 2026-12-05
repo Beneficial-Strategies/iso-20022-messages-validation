@@ -29,6 +29,7 @@ public partial class BillingStatement5Validator : AbstractValidator<IBillingStat
         RuleFor(x => x.FromToDate).NotNull().WithMessage("BillingStatement5.FromToDate is required (1..1)."); 
         RuleFor(x => x.FromToDate).SetValidator(datePeriod1Validator!);
         RuleFor(x => x.CreationDateTime).NotDefaultValue().WithMessage("BillingStatement5.CreationDateTime is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("BillingStatement5.Status is required (1..1)."); 
         RuleFor(x => x.AccountCharacteristics).NotNull().WithMessage("BillingStatement5.AccountCharacteristics is required (1..1)."); 
         RuleFor(x => x.AccountCharacteristics).SetValidator(cashAccountCharacteristics5Validator!);
         RuleForEach(x => x.RateData).SetValidator(billingRate1Validator!);

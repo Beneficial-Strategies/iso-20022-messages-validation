@@ -19,7 +19,12 @@ public partial class Option10Validator : AbstractValidator<IOption10>
         IValidator<IPremiumAmount3> premiumAmount3Validator
     )
     {
+        RuleFor(x => x.Data).NotDefaultValue().WithMessage("Option10.Data is required (1..1)."); 
+        RuleFor(x => x.ExerciseStatus).NotDefaultValue().WithMessage("Option10.ExerciseStatus is required (1..1)."); 
+        RuleFor(x => x.ExerciseStyle).NotDefaultValue().WithMessage("Option10.ExerciseStyle is required (1..1)."); 
+        RuleFor(x => x.OptionType).NotDefaultValue().WithMessage("Option10.OptionType is required (1..1)."); 
         RuleFor(x => x.DerivativeOptionIdentification).NotDefaultValue().WithMessage("Option10.DerivativeOptionIdentification is required (1..1)."); 
+        RuleFor(x => x.OptionPayoutType).NotDefaultValue().WithMessage("Option10.OptionPayoutType is required (1..1)."); 
         RuleFor(x => x.ValuationRate).NotNull().WithMessage("Option10.ValuationRate is required (1..1)."); 
         RuleFor(x => x.ValuationRate).SetValidator(agreedRate3Validator!);
         RuleFor(x => x.StrikePrice).NotNull().WithMessage("Option10.StrikePrice is required (1..1)."); 
@@ -29,10 +34,12 @@ public partial class Option10Validator : AbstractValidator<IOption10>
         When(x => x.RiskAmount is not null, () => RuleFor(x => (string)x.RiskAmount!.Currency).NotEmpty().WithMessage("Option10.RiskAmount.Currency is required.")); 
         RuleFor(x => x.ExpiryDateAndTime).NotDefaultValue().WithMessage("Option10.ExpiryDateAndTime is required (1..1)."); 
         RuleFor(x => x.ExpiryLocation).NotDefaultValue().WithMessage("Option10.ExpiryLocation is required (1..1)."); 
+        RuleFor(x => x.SettlementType).NotDefaultValue().WithMessage("Option10.SettlementType is required (1..1)."); 
         RuleFor(x => x.OptionAmounts).NotNull().WithMessage("Option10.OptionAmounts is required (1..1)."); 
         RuleFor(x => x.OptionAmounts).SetValidator(amountsAndValueDate4Validator!);
         RuleFor(x => x.Premium).NotNull().WithMessage("Option10.Premium is required (1..1)."); 
         RuleFor(x => x.Premium).SetValidator(premiumAmount3Validator!);
+        RuleFor(x => x.SettlementAmountType).NotDefaultValue().WithMessage("Option10.SettlementAmountType is required (1..1)."); 
         RuleFor(x => x.AdditionalOptionInformation).NotDefaultValue().WithMessage("Option10.AdditionalOptionInformation is required (1..1)."); 
 
         // EarliestExerciseDateRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the text requires EarliestExerciseDate, an element that the type (Option16, Option10) does not have: a defect of the specification

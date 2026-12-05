@@ -17,6 +17,7 @@ public class DetailedAbnormalValuesStatistics4Choice_Validator : AbstractValidat
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DetailedAbnormalValuesStatistics4Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DetailedAbnormalValuesStatistics4Choice.DataSetAction.Value is required (1..1)."); 
 
         var reportVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DetailedAbnormalValuesStatistics4Choice.IReport>();
         reportVariantValidator.RuleFor(x => x.NumberOfDerivativesReported).NotDefaultValue().WithMessage("DetailedAbnormalValuesStatistics4Choice.Report.NumberOfDerivativesReported is required (1..1)."); 

@@ -18,6 +18,7 @@ public partial class Context19Validator : AbstractValidator<IContext19>
         IValidator<ISO18245MerchantCategoryCode> iSO18245MerchantCategoryCodeValidator
     )
     {
+        RuleFor(x => x.CardDataEntryMode).NotDefaultValue().WithMessage("Context19.CardDataEntryMode is required (1..1)."); 
         RuleFor(x => x.MerchantCategoryCode).NotDefaultValue().WithMessage("Context19.MerchantCategoryCode is required (1..1)."); 
         RuleFor(x => x.MerchantCategoryCode).SetValidator(iSO18245MerchantCategoryCodeValidator!);
         RuleForEach(x => x.ECommerceData).SetValidator(eCommerceData1Validator!);

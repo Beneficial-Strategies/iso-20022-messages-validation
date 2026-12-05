@@ -14,6 +14,10 @@ public partial class ReconciliationCategory3Validator : AbstractValidator<IRecon
     /// <summary>Validates the type.</summary>
     public ReconciliationCategory3Validator()
     {
+        RuleFor(x => x.ReportingType).NotDefaultValue().WithMessage("ReconciliationCategory3.ReportingType is required (1..1)."); 
+        RuleFor(x => x.Pairing).NotDefaultValue().WithMessage("ReconciliationCategory3.Pairing is required (1..1)."); 
+        RuleFor(x => x.Reconciliation).NotDefaultValue().WithMessage("ReconciliationCategory3.Reconciliation is required (1..1)."); 
+        RuleFor(x => x.ValuationReconciliation).NotDefaultValue().WithMessage("ReconciliationCategory3.ValuationReconciliation is required (1..1)."); 
         RuleFor(x => x.Revived).NotDefaultValue().WithMessage("ReconciliationCategory3.Revived is required (1..1)."); 
         RuleFor(x => x.FurtherModification).NotDefaultValue().WithMessage("ReconciliationCategory3.FurtherModification is required (1..1)."); 
         AddHandWrittenRules();

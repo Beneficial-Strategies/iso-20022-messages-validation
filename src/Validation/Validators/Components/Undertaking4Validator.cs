@@ -26,6 +26,8 @@ public partial class Undertaking4Validator : AbstractValidator<IUndertaking4>
         IValidator<ICommunicationChannel1> communicationChannel1Validator
     )
     {
+        RuleFor(x => x.Name).NotDefaultValue().WithMessage("Undertaking4.Name is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Undertaking4.Type is required (1..1)."); 
         RuleFor(x => x.Applicant).NotEmpty().WithMessage("Undertaking4.Applicant must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.Applicant).SetValidator(partyIdentification43Validator!);
         RuleFor(x => x.Beneficiary).NotEmpty().WithMessage("Undertaking4.Beneficiary must have at least 1 item(s) (1..n)."); 

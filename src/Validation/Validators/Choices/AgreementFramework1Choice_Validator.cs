@@ -15,6 +15,7 @@ public class AgreementFramework1Choice_Validator : AbstractValidator<IAgreementF
     public AgreementFramework1Choice_Validator()
     {
         var agreementFrameworkVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AgreementFramework1Choice.IAgreementFramework>();
+        agreementFrameworkVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AgreementFramework1Choice.AgreementFramework.Value is required (1..1)."); 
 
         var proprietaryIdentificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AgreementFramework1Choice.IProprietaryIdentification>();
         proprietaryIdentificationVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("AgreementFramework1Choice.ProprietaryIdentification.Identification is required (1..1)."); 

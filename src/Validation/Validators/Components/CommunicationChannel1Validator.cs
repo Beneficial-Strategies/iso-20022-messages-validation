@@ -18,6 +18,7 @@ public partial class CommunicationChannel1Validator : AbstractValidator<ICommuni
         IValidator<IPostalAddress6> postalAddress6Validator
     )
     {
+        RuleFor(x => x.Method).NotDefaultValue().WithMessage("CommunicationChannel1.Method is required (1..1)."); 
         RuleFor(x => x.DeliverToPartyType).NotNull().WithMessage("CommunicationChannel1.DeliverToPartyType is required (1..1)."); 
         RuleFor(x => x.DeliverToPartyType).SetValidator(partyType1ChoiceValidator!);
         RuleFor(x => x.DeliverToAddress).SetValidator(postalAddress6Validator!);

@@ -15,6 +15,7 @@ public partial class MovementReport1Validator : AbstractValidator<IMovementRepor
     /// <summary>Validates the type.</summary>
     public MovementReport1Validator()
     {
+        RuleFor(x => x.QueryType).NotDefaultValue().WithMessage("MovementReport1.QueryType is required (1..1)."); 
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("MovementReport1.ActivityIndicator is required (1..1)."); 
 
         // ReportIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the type has neither the long number nor UpdateType the text names, and the rest (same on all pages, unique across reports) compares separate messages

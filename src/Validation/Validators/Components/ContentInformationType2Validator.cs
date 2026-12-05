@@ -16,6 +16,7 @@ public partial class ContentInformationType2Validator : AbstractValidator<IConte
         IValidator<IEnvelopedData1> envelopedData1Validator
     )
     {
+        RuleFor(x => x.ContentType).NotDefaultValue().WithMessage("ContentInformationType2.ContentType is required (1..1)."); 
         RuleFor(x => x.EnvelopedData).NotNull().WithMessage("ContentInformationType2.EnvelopedData is required (1..1)."); 
         RuleFor(x => x.EnvelopedData).SetValidator(envelopedData1Validator!);
         AddHandWrittenRules();

@@ -15,6 +15,7 @@ public class RejectionAndRepairReason36Choice_Validator : AbstractValidator<IRej
     public RejectionAndRepairReason36Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectionAndRepairReason36Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RejectionAndRepairReason36Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectionAndRepairReason36Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("RejectionAndRepairReason36Choice.Proprietary.Identification is required (1..1)."); 

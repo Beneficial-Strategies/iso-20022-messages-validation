@@ -30,6 +30,7 @@ public partial class LoanData143Validator : AbstractValidator<ILoanData143>
         RuleFor(x => x.MasterAgreement).SetValidator(masterAgreement7Validator!);
         RuleFor(x => x.ValueDate).NotDefaultValue().WithMessage("LoanData143.ValueDate is required (1..1)."); 
         RuleFor(x => x.DeliveryByValue).NotDefaultValue().WithMessage("LoanData143.DeliveryByValue is required (1..1)."); 
+        RuleFor(x => x.CollateralDeliveryMethod).NotDefaultValue().WithMessage("LoanData143.CollateralDeliveryMethod is required (1..1)."); 
         RuleForEach(x => x.Term).SetValidator(contractTerm7ChoiceValidator!);
         RuleFor(x => x.InterestRate).SetValidator(interestRate27ChoiceValidator!);
         RuleFor(x => x.PrincipalAmount).SetValidator(principalAmount3Validator!);

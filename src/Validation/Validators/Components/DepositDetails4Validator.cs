@@ -14,6 +14,7 @@ public partial class DepositDetails4Validator : AbstractValidator<IDepositDetail
     /// <summary>Validates the type.</summary>
     public DepositDetails4Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("DepositDetails4.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

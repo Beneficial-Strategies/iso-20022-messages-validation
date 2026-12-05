@@ -15,6 +15,7 @@ public class Restriction6Choice_Validator : AbstractValidator<IRestriction6Choic
     public Restriction6Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Restriction6Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Restriction6Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Restriction6Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("Restriction6Choice.Proprietary.Identification is required (1..1)."); 

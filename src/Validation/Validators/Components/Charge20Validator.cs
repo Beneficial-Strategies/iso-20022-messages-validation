@@ -16,6 +16,7 @@ public partial class Charge20Validator : AbstractValidator<ICharge20>
         IValidator<IPartyIdentification2Choice> partyIdentification2ChoiceValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Charge20.Type is required (1..1)."); 
         RuleFor(x => x.ExtendedType).NotDefaultValue().WithMessage("Charge20.ExtendedType is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("Charge20.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("Charge20.Amount.Currency is required.")); 

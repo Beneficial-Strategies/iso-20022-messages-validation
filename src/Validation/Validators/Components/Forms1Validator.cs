@@ -15,6 +15,7 @@ public partial class Forms1Validator : AbstractValidator<IForms1>
     public Forms1Validator()
     {
         RuleFor(x => x.ApplicationForm).NotDefaultValue().WithMessage("Forms1.ApplicationForm is required (1..1)."); 
+        RuleFor(x => x.SignatureType).NotDefaultValue().WithMessage("Forms1.SignatureType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

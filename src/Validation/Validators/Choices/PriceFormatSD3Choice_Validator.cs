@@ -17,11 +17,13 @@ public class PriceFormatSD3Choice_Validator : AbstractValidator<IPriceFormatSD3C
     )
     {
         var amountPricePerFinancialInstrumentQuantityVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormatSD3Choice.IAmountPricePerFinancialInstrumentQuantity>();
+        amountPricePerFinancialInstrumentQuantityVariantValidator.RuleFor(x => x.AmountPriceType).NotDefaultValue().WithMessage("PriceFormatSD3Choice.AmountPricePerFinancialInstrumentQuantity.AmountPriceType is required (1..1)."); 
         amountPricePerFinancialInstrumentQuantityVariantValidator.RuleFor(x => x.PriceValue).NotNull().WithMessage("PriceFormatSD3Choice.AmountPricePerFinancialInstrumentQuantity.PriceValue is required (1..1)."); 
         amountPricePerFinancialInstrumentQuantityVariantValidator.RuleFor(x => x.FinancialInstrumentQuantity).NotNull().WithMessage("PriceFormatSD3Choice.AmountPricePerFinancialInstrumentQuantity.FinancialInstrumentQuantity is required (1..1)."); 
         amountPricePerFinancialInstrumentQuantityVariantValidator.RuleFor(x => x.FinancialInstrumentQuantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
 
         var notSpecifiedPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormatSD3Choice.INotSpecifiedPrice>();
+        notSpecifiedPriceVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PriceFormatSD3Choice.NotSpecifiedPrice.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

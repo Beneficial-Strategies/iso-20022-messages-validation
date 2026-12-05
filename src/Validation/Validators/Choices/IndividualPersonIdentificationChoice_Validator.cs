@@ -16,6 +16,7 @@ public class IndividualPersonIdentificationChoice_Validator : AbstractValidator<
     {
         var identificationNumberVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.IndividualPersonIdentificationChoice.IIdentificationNumber>();
         identificationNumberVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("IndividualPersonIdentificationChoice.IdentificationNumber.Identification is required (1..1)."); 
+        identificationNumberVariantValidator.RuleFor(x => x.IdentificationType).NotDefaultValue().WithMessage("IndividualPersonIdentificationChoice.IdentificationNumber.IdentificationType is required (1..1)."); 
         identificationNumberVariantValidator.RuleFor(x => x.ExtendedIdentificationType).NotDefaultValue().WithMessage("IndividualPersonIdentificationChoice.IdentificationNumber.ExtendedIdentificationType is required (1..1)."); 
 
         var personNameVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.IndividualPersonIdentificationChoice.IPersonName>();

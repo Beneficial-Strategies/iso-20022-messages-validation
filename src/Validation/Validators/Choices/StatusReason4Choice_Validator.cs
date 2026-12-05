@@ -15,6 +15,7 @@ public class StatusReason4Choice_Validator : AbstractValidator<IStatusReason4Cho
     public StatusReason4Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatusReason4Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("StatusReason4Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatusReason4Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("StatusReason4Choice.Proprietary.Value is required (1..1)."); 

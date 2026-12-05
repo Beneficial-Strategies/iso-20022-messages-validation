@@ -16,6 +16,7 @@ public partial class CurrencyConversion11Validator : AbstractValidator<ICurrency
         IValidator<ICurrencyConversion12> currencyConversion12Validator
     )
     {
+        RuleFor(x => x.Result).NotDefaultValue().WithMessage("CurrencyConversion11.Result is required (1..1)."); 
         RuleForEach(x => x.ConversionDetails).SetValidator(currencyConversion12Validator!);
         AddHandWrittenRules();
     }

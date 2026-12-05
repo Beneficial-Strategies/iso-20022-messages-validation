@@ -17,6 +17,7 @@ public partial class ATMSecurityContext2Validator : AbstractValidator<IATMSecuri
         IValidator<IATMSecurityConfiguration1> aTMSecurityConfiguration1Validator
     )
     {
+        RuleFor(x => x.CurrentSecurityScheme).NotDefaultValue().WithMessage("ATMSecurityContext2.CurrentSecurityScheme is required (1..1)."); 
         RuleFor(x => x.DeviceProperty).SetValidator(aTMEquipment3Validator!);
         RuleFor(x => x.CurrentConfiguration).SetValidator(aTMSecurityConfiguration1Validator!);
         AddHandWrittenRules();

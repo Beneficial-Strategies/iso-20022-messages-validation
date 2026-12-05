@@ -15,6 +15,7 @@ public class AdviceType1Choice_Validator : AbstractValidator<IAdviceType1Choice>
     public AdviceType1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AdviceType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AdviceType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AdviceType1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AdviceType1Choice.Proprietary.Value is required (1..1)."); 

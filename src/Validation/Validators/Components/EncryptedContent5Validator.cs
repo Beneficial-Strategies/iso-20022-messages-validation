@@ -17,6 +17,7 @@ public partial class EncryptedContent5Validator : AbstractValidator<IEncryptedCo
         IValidator<IEncryptedDataElement1> encryptedDataElement1Validator
     )
     {
+        RuleFor(x => x.ContentType).NotDefaultValue().WithMessage("EncryptedContent5.ContentType is required (1..1)."); 
         RuleFor(x => x.ContentEncryptionAlgorithm).NotNull().WithMessage("EncryptedContent5.ContentEncryptionAlgorithm is required (1..1)."); 
         RuleFor(x => x.ContentEncryptionAlgorithm).SetValidator(algorithmIdentification25Validator!);
         RuleFor(x => x.EncryptedDataElement).NotEmpty().WithMessage("EncryptedContent5.EncryptedDataElement must have at least 1 item(s) (1..n)."); 

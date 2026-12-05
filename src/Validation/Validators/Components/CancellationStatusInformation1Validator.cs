@@ -16,6 +16,7 @@ public partial class CancellationStatusInformation1Validator : AbstractValidator
         IValidator<IStatusReason4Choice> statusReason4ChoiceValidator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("CancellationStatusInformation1.Status is required (1..1)."); 
         RuleFor(x => x.StatusReason).SetValidator(statusReason4ChoiceValidator!);
         AddHandWrittenRules();
     }

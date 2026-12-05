@@ -16,6 +16,7 @@ public partial class Balance28Validator : AbstractValidator<IBalance28>
         IValidator<ISO3NumericCurrencyCode> iSO3NumericCurrencyCodeValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Balance28.Type is required (1..1)."); 
         RuleFor(x => x.Amount).NotDefaultValue().WithMessage("Balance28.Amount is required (1..1)."); 
         When(x => x.Currency is not null, () => RuleFor(x => x.Currency!.Value).SetValidator(iSO3NumericCurrencyCodeValidator!));
         AddHandWrittenRules();

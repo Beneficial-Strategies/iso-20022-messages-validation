@@ -18,6 +18,7 @@ public partial class Tax16Validator : AbstractValidator<ITax16>
         IValidator<CountryCode> countryCodeValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Tax16.Type is required (1..1)."); 
         RuleFor(x => x.ExtendedType).NotDefaultValue().WithMessage("Tax16.ExtendedType is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("Tax16.Amount.Currency is required.")); 
         When(x => x.Country is not null, () => RuleFor(x => x.Country!.Value).SetValidator(countryCodeValidator!));

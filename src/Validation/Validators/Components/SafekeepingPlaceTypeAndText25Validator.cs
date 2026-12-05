@@ -14,6 +14,7 @@ public partial class SafekeepingPlaceTypeAndText25Validator : AbstractValidator<
     /// <summary>Validates the type.</summary>
     public SafekeepingPlaceTypeAndText25Validator()
     {
+        RuleFor(x => x.SafekeepingPlaceType).NotDefaultValue().WithMessage("SafekeepingPlaceTypeAndText25.SafekeepingPlaceType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

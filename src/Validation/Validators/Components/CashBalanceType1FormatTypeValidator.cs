@@ -16,6 +16,7 @@ public partial class CashBalanceType1FormatTypeValidator : AbstractValidator<ICa
         IValidator<IGenericIdentification13> genericIdentification13Validator
     )
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("CashBalanceType1FormatType.Code is required (1..1)."); 
         RuleFor(x => x.Proprietary).NotNull().WithMessage("CashBalanceType1FormatType.Proprietary is required (1..1)."); 
         RuleFor(x => x.Proprietary).SetValidator(genericIdentification13Validator!);
         AddHandWrittenRules();

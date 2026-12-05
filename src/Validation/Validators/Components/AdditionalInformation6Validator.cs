@@ -14,6 +14,7 @@ public partial class AdditionalInformation6Validator : AbstractValidator<IAdditi
     /// <summary>Validates the type.</summary>
     public AdditionalInformation6Validator()
     {
+        RuleFor(x => x.InformationType).NotDefaultValue().WithMessage("AdditionalInformation6.InformationType is required (1..1)."); 
         RuleFor(x => x.InformationValue).NotDefaultValue().WithMessage("AdditionalInformation6.InformationValue is required (1..1)."); 
         AddHandWrittenRules();
     }

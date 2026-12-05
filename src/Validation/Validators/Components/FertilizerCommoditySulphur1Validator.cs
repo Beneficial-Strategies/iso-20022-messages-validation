@@ -14,6 +14,8 @@ public partial class FertilizerCommoditySulphur1Validator : AbstractValidator<IF
     /// <summary>Validates the type.</summary>
     public FertilizerCommoditySulphur1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("FertilizerCommoditySulphur1.BaseProduct is required (1..1)."); 
+        RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("FertilizerCommoditySulphur1.SubProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

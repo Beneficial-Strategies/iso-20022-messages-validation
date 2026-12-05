@@ -15,6 +15,8 @@ public partial class TaxType3Validator : AbstractValidator<ITaxType3>
     /// <summary>Validates the type.</summary>
     public TaxType3Validator()
     {
+        RuleFor(x => x.Structured).NotDefaultValue().WithMessage("TaxType3.Structured is required (1..1)."); 
+
         // ── OtherCodeRule ── if Structured equals OTHR: AdditionalInformation is present
         // If Structured is OTHR, then AdditionalInformation is mandatory.
         // (the rule is read from the prose (translations/OtherCodeRule.8677fa95.json))

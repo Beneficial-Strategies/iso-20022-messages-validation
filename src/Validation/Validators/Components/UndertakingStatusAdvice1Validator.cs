@@ -24,6 +24,8 @@ public partial class UndertakingStatusAdvice1Validator : AbstractValidator<IUnde
         RuleFor(x => x.InitiatingParty).NotNull().WithMessage("UndertakingStatusAdvice1.InitiatingParty is required (1..1)."); 
         RuleFor(x => x.InitiatingParty).SetValidator(partyIdentification43Validator!);
         RuleFor(x => x.UndertakingIdentification).SetValidator(undertaking8Validator!);
+        RuleFor(x => x.StatusCategory).NotDefaultValue().WithMessage("UndertakingStatusAdvice1.StatusCategory is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("UndertakingStatusAdvice1.Status is required (1..1)."); 
         RuleForEach(x => x.StatusReason).SetValidator(statusReasonInformation8Validator!);
         RuleForEach(x => x.ReportedAmount).SetValidator(reportedAmount1Validator!);
         RuleFor(x => x.OriginalMessageDetails).SetValidator(originalMessage1Validator!);

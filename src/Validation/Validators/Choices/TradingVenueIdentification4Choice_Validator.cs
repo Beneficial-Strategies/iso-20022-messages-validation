@@ -18,6 +18,7 @@ public class TradingVenueIdentification4Choice_Validator : AbstractValidator<ITr
         marketIdentificationCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradingVenueIdentification4Choice.MarketIdentificationCode.Value is required (1..1)."); 
 
         var systematicInternaliserVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradingVenueIdentification4Choice.ISystematicInternaliser>();
+        systematicInternaliserVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradingVenueIdentification4Choice.SystematicInternaliser.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

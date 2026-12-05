@@ -14,6 +14,7 @@ public partial class PolypropyleneCommodityOther2Validator : AbstractValidator<I
     /// <summary>Validates the type.</summary>
     public PolypropyleneCommodityOther2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("PolypropyleneCommodityOther2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -14,6 +14,7 @@ public partial class UnitPrice9Validator : AbstractValidator<IUnitPrice9>
     /// <summary>Validates the type.</summary>
     public UnitPrice9Validator()
     {
+        RuleFor(x => x.UnitOfMeasureCode).NotDefaultValue().WithMessage("UnitPrice9.UnitOfMeasureCode is required (1..1)."); 
         RuleFor(x => x.OtherUnitOfMeasure).NotDefaultValue().WithMessage("UnitPrice9.OtherUnitOfMeasure is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("UnitPrice9.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("UnitPrice9.Amount.Currency is required.")); 

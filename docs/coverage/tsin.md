@@ -8,18 +8,18 @@ a message with a link has them written out.
 
 | | Message | Name | Checks | Of them rules | Delegated to the caller | Not enforced |
 |:-:|---|---|--:|--:|--:|--:|
-| ✅ | `tsin.001.001.01` **latest** | Invoice Financing Request | 375 | 0 | 3 | 9 |
-| ✅ | `tsin.002.001.01` **latest** | Invoice Financing Request Status | 307 | 0 | 3 | 12 |
-| ✅ | `tsin.003.001.01` **latest** | Invoice Financing Cancellation Request | 157 | 0 | 0 | 2 |
-| ✅ | `tsin.004.001.01` **latest** | Financial Invoice | 1,295 | 1 | 0 | 90 |
-| ✅ | `tsin.005.001.01` **latest** | Undertaking Application | 882 | 19 | 0 | 51 |
-| ✅ | `tsin.006.001.01` **latest** | Invoice Assignment Request | 3,601 | 0 | 64 | 148 |
-| ✅ | `tsin.007.001.01` **latest** | Invoice Assignment Status | 3,601 | 0 | 64 | 148 |
-| ✅ | `tsin.008.001.01` **latest** | Invoice Assignment Notification | 3,601 | 0 | 64 | 148 |
-| ✅ | `tsin.009.001.01` **latest** | Party Registration And Guarantee Request | 3,489 | 0 | 69 | 132 |
-| ✅ | `tsin.010.001.01` **latest** | Party Registration And Guarantee Status | 3,489 | 0 | 69 | 132 |
-| ✅ | `tsin.011.001.01` **latest** | Party Registration And Guarantee Notification | 3,489 | 0 | 69 | 132 |
-| ✅ | `tsin.012.001.01` **latest** | Party Registration And Guarantee Acknowledgement | 3,490 | 0 | 69 | 132 |
-| ✅ | `tsin.013.001.01` **latest** | Invoice Assignment Acknowledgement | 3,601 | 0 | 64 | 148 |
+| ✅ | `tsin.001.001.01` **latest** | Invoice Financing Request | 384 | 0 | 3 | 0 |
+| ✅ | `tsin.002.001.01` **latest** | Invoice Financing Request Status | 319 | 0 | 3 | 0 |
+| ✅ | `tsin.003.001.01` **latest** | Invoice Financing Cancellation Request | 159 | 0 | 0 | 0 |
+| ✅ | `tsin.004.001.01` **latest** | Financial Invoice | 1,385 | 1 | 0 | 0 |
+| ✅ | `tsin.005.001.01` **latest** | Undertaking Application | 933 | 19 | 0 | 0 |
+| ✅ | `tsin.006.001.01` **latest** | Invoice Assignment Request | 3,749 | 0 | 64 | 0 |
+| ✅ | `tsin.007.001.01` **latest** | Invoice Assignment Status | 3,749 | 0 | 64 | 0 |
+| ✅ | `tsin.008.001.01` **latest** | Invoice Assignment Notification | 3,749 | 0 | 64 | 0 |
+| ✅ | `tsin.009.001.01` **latest** | Party Registration And Guarantee Request | 3,621 | 0 | 69 | 0 |
+| ✅ | `tsin.010.001.01` **latest** | Party Registration And Guarantee Status | 3,621 | 0 | 69 | 0 |
+| ✅ | `tsin.011.001.01` **latest** | Party Registration And Guarantee Notification | 3,621 | 0 | 69 | 0 |
+| ✅ | `tsin.012.001.01` **latest** | Party Registration And Guarantee Acknowledgement | 3,622 | 0 | 69 | 0 |
+| ✅ | `tsin.013.001.01` **latest** | Invoice Assignment Acknowledgement | 3,749 | 0 | 64 | 0 |
 
 [All areas](../MessageCoverage.md)

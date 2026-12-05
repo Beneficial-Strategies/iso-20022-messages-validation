@@ -16,6 +16,7 @@ public partial class NotificationGeneralInformation3Validator : AbstractValidato
         IValidator<IEventStatus1> eventStatus1Validator
     )
     {
+        RuleFor(x => x.NotificationType).NotDefaultValue().WithMessage("NotificationGeneralInformation3.NotificationType is required (1..1)."); 
         RuleFor(x => x.NotificationStatus).NotNull().WithMessage("NotificationGeneralInformation3.NotificationStatus is required (1..1)."); 
         RuleFor(x => x.NotificationStatus).SetValidator(eventStatus1Validator!);
         AddHandWrittenRules();

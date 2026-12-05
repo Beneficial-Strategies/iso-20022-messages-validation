@@ -15,6 +15,7 @@ public class ElectionMovementType1FormatChoice_Validator : AbstractValidator<IEl
     public ElectionMovementType1FormatChoice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ElectionMovementType1FormatChoice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ElectionMovementType1FormatChoice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ElectionMovementType1FormatChoice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ElectionMovementType1FormatChoice.Proprietary.Identification is required (1..1)."); 

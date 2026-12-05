@@ -16,6 +16,7 @@ public partial class CorporateActionPreliminaryAdviceType1Validator : AbstractVa
         IValidator<ICorporateActionProcessingStatus1Choice> corporateActionProcessingStatus1ChoiceValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("CorporateActionPreliminaryAdviceType1.Type is required (1..1)."); 
         RuleFor(x => x.ProcessingStatus).NotNull().WithMessage("CorporateActionPreliminaryAdviceType1.ProcessingStatus is required (1..1)."); 
         RuleFor(x => x.ProcessingStatus).SetValidator(corporateActionProcessingStatus1ChoiceValidator!);
         AddHandWrittenRules();

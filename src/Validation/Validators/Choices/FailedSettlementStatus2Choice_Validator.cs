@@ -18,6 +18,7 @@ public class FailedSettlementStatus2Choice_Validator : AbstractValidator<IFailed
         dataSourceSchemeVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("FailedSettlementStatus2Choice.DataSourceScheme.Identification is required (1..1)."); 
 
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FailedSettlementStatus2Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FailedSettlementStatus2Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FailedSettlementStatus2Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FailedSettlementStatus2Choice.Reason.Value is required (1..1)."); 

@@ -61,6 +61,7 @@ public partial class CreditTransferTransaction43Validator : AbstractValidator<IC
         RuleFor(x => x.SettlementTimeIndication).SetValidator(settlementDateTimeIndication1Validator!);
         RuleFor(x => x.SettlementTimeRequest).SetValidator(settlementTimeRequest2Validator!);
         When(x => x.InstructedAmount is not null, () => RuleFor(x => (string)x.InstructedAmount!.Currency).NotEmpty().WithMessage("CreditTransferTransaction43.InstructedAmount.Currency is required.")); 
+        RuleFor(x => x.ChargeBearer).NotDefaultValue().WithMessage("CreditTransferTransaction43.ChargeBearer is required (1..1)."); 
         RuleForEach(x => x.ChargesInformation).SetValidator(charges7Validator!);
         RuleFor(x => x.MandateRelatedInformation).SetValidator(creditTransferMandateData1Validator!);
         RuleFor(x => x.PreviousInstructingAgent1).SetValidator(branchAndFinancialInstitutionIdentification6Validator!);

@@ -18,6 +18,7 @@ public partial class CashOptionSD12Validator : AbstractValidator<ICashOptionSD12
         IValidator<IGenericIdentification47> genericIdentification47Validator
     )
     {
+        RuleFor(x => x.PayoutType).NotDefaultValue().WithMessage("CashOptionSD12.PayoutType is required (1..1)."); 
         RuleFor(x => x.DeclaredCashRate).SetValidator(priceFormatSD3ChoiceValidator!);
         RuleFor(x => x.DeclaredGrossRate).SetValidator(priceFormatSD3ChoiceValidator!);
         RuleFor(x => x.DeclaredNetRate).SetValidator(priceFormatSD3ChoiceValidator!);

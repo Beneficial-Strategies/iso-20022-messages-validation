@@ -15,6 +15,7 @@ public class DisputeResolutionType2Choice_Validator : AbstractValidator<IDispute
     public DisputeResolutionType2Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DisputeResolutionType2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DisputeResolutionType2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryIdentificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DisputeResolutionType2Choice.IProprietaryIdentification>();
         proprietaryIdentificationVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("DisputeResolutionType2Choice.ProprietaryIdentification.Identification is required (1..1)."); 

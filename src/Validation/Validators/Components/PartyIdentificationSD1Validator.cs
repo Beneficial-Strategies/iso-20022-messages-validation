@@ -19,6 +19,7 @@ public partial class PartyIdentificationSD1Validator : AbstractValidator<IPartyI
     )
     {
         RuleFor(x => x.PlaceAndName).NotDefaultValue().WithMessage("PartyIdentificationSD1.PlaceAndName is required (1..1)."); 
+        RuleFor(x => x.AgentType).NotDefaultValue().WithMessage("PartyIdentificationSD1.AgentType is required (1..1)."); 
         RuleFor(x => x.AgentNameAndAddress).NotNull().WithMessage("PartyIdentificationSD1.AgentNameAndAddress is required (1..1)."); 
         RuleFor(x => x.AgentNameAndAddress).SetValidator(nameAndAddress5Validator!);
         RuleFor(x => x.ContactInformation).SetValidator(partyIdentificationSD4Validator!);

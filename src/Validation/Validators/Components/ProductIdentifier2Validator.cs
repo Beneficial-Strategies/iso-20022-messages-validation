@@ -14,6 +14,7 @@ public partial class ProductIdentifier2Validator : AbstractValidator<IProductIde
     /// <summary>Validates the type.</summary>
     public ProductIdentifier2Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ProductIdentifier2.Type is required (1..1)."); 
         RuleFor(x => x.Identifier).NotDefaultValue().WithMessage("ProductIdentifier2.Identifier is required (1..1)."); 
         AddHandWrittenRules();
     }

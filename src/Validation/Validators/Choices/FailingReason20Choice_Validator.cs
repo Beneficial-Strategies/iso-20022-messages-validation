@@ -17,6 +17,7 @@ public class FailingReason20Choice_Validator : AbstractValidator<IFailingReason2
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FailingReason20Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FailingReason20Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FailingReason20Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("FailingReason20Choice.Proprietary.Value is required (1..1)."); 

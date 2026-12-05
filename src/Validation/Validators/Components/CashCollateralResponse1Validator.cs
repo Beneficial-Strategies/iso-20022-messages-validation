@@ -17,6 +17,7 @@ public partial class CashCollateralResponse1Validator : AbstractValidator<ICashC
         IValidator<IAccountIdentification4Choice> accountIdentification4ChoiceValidator
     )
     {
+        RuleFor(x => x.ResponseType).NotDefaultValue().WithMessage("CashCollateralResponse1.ResponseType is required (1..1)."); 
         RuleFor(x => x.CashAccountIdentification).SetValidator(accountIdentification4ChoiceValidator!);
 
         // ── ProposalRejectionRule ── if ResponseType equals Rejected: RejectionReason is present

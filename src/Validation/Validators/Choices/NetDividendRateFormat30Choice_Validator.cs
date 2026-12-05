@@ -25,6 +25,7 @@ public class NetDividendRateFormat30Choice_Validator : AbstractValidator<INetDiv
 
         var amountAndRateStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat30Choice.IAmountAndRateStatus>();
         amountAndRateStatusVariantValidator.RuleFor(x => x.Amount).NotNull().WithMessage("NetDividendRateFormat30Choice.AmountAndRateStatus.Amount is required (1..1)."); 
+        amountAndRateStatusVariantValidator.RuleFor(x => x.RateStatus).NotDefaultValue().WithMessage("NetDividendRateFormat30Choice.AmountAndRateStatus.RateStatus is required (1..1)."); 
 
         var rateTypeAndAmountAndRateStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat30Choice.IRateTypeAndAmountAndRateStatus>();
         rateTypeAndAmountAndRateStatusVariantValidator.RuleFor(x => x.RateType).NotNull().WithMessage("NetDividendRateFormat30Choice.RateTypeAndAmountAndRateStatus.RateType is required (1..1)."); 

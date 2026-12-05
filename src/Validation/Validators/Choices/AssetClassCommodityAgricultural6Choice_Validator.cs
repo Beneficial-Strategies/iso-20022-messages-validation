@@ -15,24 +15,34 @@ public class AssetClassCommodityAgricultural6Choice_Validator : AbstractValidato
     public AssetClassCommodityAgricultural6Choice_Validator()
     {
         var dairyVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityAgricultural6Choice.IDairy>();
+        dairyVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityAgricultural6Choice.Dairy.BaseProduct is required (1..1)."); 
 
         var forestryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityAgricultural6Choice.IForestry>();
+        forestryVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityAgricultural6Choice.Forestry.BaseProduct is required (1..1)."); 
 
         var grainVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityAgricultural6Choice.IGrain>();
+        grainVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityAgricultural6Choice.Grain.BaseProduct is required (1..1)."); 
 
         var grainOilSeedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityAgricultural6Choice.IGrainOilSeed>();
+        grainOilSeedVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityAgricultural6Choice.GrainOilSeed.BaseProduct is required (1..1)."); 
 
         var liveStockVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityAgricultural6Choice.ILiveStock>();
+        liveStockVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityAgricultural6Choice.LiveStock.BaseProduct is required (1..1)."); 
 
         var oliveOilVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityAgricultural6Choice.IOliveOil>();
+        oliveOilVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityAgricultural6Choice.OliveOil.BaseProduct is required (1..1)."); 
 
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityAgricultural6Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityAgricultural6Choice.Other.BaseProduct is required (1..1)."); 
 
         var potatoVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityAgricultural6Choice.IPotato>();
+        potatoVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityAgricultural6Choice.Potato.BaseProduct is required (1..1)."); 
 
         var seafoodVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityAgricultural6Choice.ISeafood>();
+        seafoodVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityAgricultural6Choice.Seafood.BaseProduct is required (1..1)."); 
 
         var softVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityAgricultural6Choice.ISoft>();
+        softVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityAgricultural6Choice.Soft.BaseProduct is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

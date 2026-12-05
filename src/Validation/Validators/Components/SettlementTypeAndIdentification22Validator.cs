@@ -15,6 +15,8 @@ public partial class SettlementTypeAndIdentification22Validator : AbstractValida
     public SettlementTypeAndIdentification22Validator()
     {
         RuleFor(x => x.TransactionIdentification).NotDefaultValue().WithMessage("SettlementTypeAndIdentification22.TransactionIdentification is required (1..1)."); 
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("SettlementTypeAndIdentification22.SecuritiesMovementType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("SettlementTypeAndIdentification22.Payment is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -18,6 +18,7 @@ public partial class CardTransaction8Validator : AbstractValidator<ICardTransact
         IValidator<IResponseType2> responseType2Validator
     )
     {
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("CardTransaction8.TransactionType is required (1..1)."); 
         RuleFor(x => x.Reconciliation).SetValidator(transactionIdentifier2Validator!);
         RuleFor(x => x.AcceptorTransactionDateTime).NotDefaultValue().WithMessage("CardTransaction8.AcceptorTransactionDateTime is required (1..1)."); 
         RuleFor(x => x.InitiatorTransactionIdentification).NotDefaultValue().WithMessage("CardTransaction8.InitiatorTransactionIdentification is required (1..1)."); 

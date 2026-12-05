@@ -224,9 +224,6 @@ def walk(model, interface, path, stack, out):
         if not mem["nullable"] and not mem["collection"]:
             if mem["name"] in model.required.get(interface, ()):
                 out.append((p, "required", "is required"))
-            elif mem["type"] in model.codes:
-                # the type cannot be null, but an unset code is the first code of the set: nothing tells the two apart, so the requirement is not enforced
-                out.append((p, "gap", "is not enforced as required: an unset code reads as the first code of the set"))
             else:
                 out.append((p, "required", "is required (by the type: it cannot be null)"))
         if mem["collection"]:

@@ -14,6 +14,7 @@ public partial class AmountPrice3Validator : AbstractValidator<IAmountPrice3>
     /// <summary>Validates the type.</summary>
     public AmountPrice3Validator()
     {
+        RuleFor(x => x.AmountPriceType).NotDefaultValue().WithMessage("AmountPrice3.AmountPriceType is required (1..1)."); 
         RuleFor(x => x.PriceValue).NotNull().WithMessage("AmountPrice3.PriceValue is required (1..1)."); 
         When(x => x.PriceValue is not null, () => RuleFor(x => (string)x.PriceValue!.Currency).NotEmpty().WithMessage("AmountPrice3.PriceValue.Currency is required.")); 
         AddHandWrittenRules();

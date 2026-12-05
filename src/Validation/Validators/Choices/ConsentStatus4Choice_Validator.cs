@@ -17,6 +17,7 @@ public class ConsentStatus4Choice_Validator : AbstractValidator<IConsentStatus4C
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ConsentStatus4Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ConsentStatus4Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ConsentStatus4Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Code).NotNull().WithMessage("ConsentStatus4Choice.Reason.Code is required (1..1)."); 

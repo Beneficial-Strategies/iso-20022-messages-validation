@@ -21,6 +21,7 @@ public partial class TransferUnmatchedStatusValidator : AbstractValidator<ITrans
         RuleFor(x => x.Reason).SetValidator(transferUnmatchedStatusReason1Validator!);
         RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("TransferUnmatchedStatus.DataSourceScheme is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);
+        RuleFor(x => x.NoReason).NotDefaultValue().WithMessage("TransferUnmatchedStatus.NoReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

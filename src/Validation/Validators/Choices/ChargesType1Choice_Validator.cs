@@ -18,6 +18,7 @@ public class ChargesType1Choice_Validator : AbstractValidator<IChargesType1Choic
         otherChargesTypeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ChargesType1Choice.OtherChargesType.Value is required (1..1)."); 
 
         var typeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ChargesType1Choice.IType>();
+        typeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ChargesType1Choice.Type.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

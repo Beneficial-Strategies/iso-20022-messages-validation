@@ -16,6 +16,7 @@ public partial class Credentials2Validator : AbstractValidator<ICredentials2>
         IValidator<IAuthority1> authority1Validator
     )
     {
+        RuleFor(x => x.IdentificationCode).NotDefaultValue().WithMessage("Credentials2.IdentificationCode is required (1..1)."); 
         RuleFor(x => x.IdentificationValue).NotDefaultValue().WithMessage("Credentials2.IdentificationValue is required (1..1)."); 
         RuleFor(x => x.AssignerAuthority).SetValidator(authority1Validator!);
         AddHandWrittenRules();

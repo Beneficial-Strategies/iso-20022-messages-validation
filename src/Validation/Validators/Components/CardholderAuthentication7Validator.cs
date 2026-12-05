@@ -19,6 +19,7 @@ public partial class CardholderAuthentication7Validator : AbstractValidator<ICar
         IValidator<IAddressVerification1> addressVerification1Validator
     )
     {
+        RuleFor(x => x.AuthenticationMethod).NotDefaultValue().WithMessage("CardholderAuthentication7.AuthenticationMethod is required (1..1)."); 
         RuleFor(x => x.ProtectedAuthenticationValue).SetValidator(contentInformationType10Validator!);
         RuleFor(x => x.CardholderOnLinePIN).SetValidator(onLinePIN4Validator!);
         RuleFor(x => x.CardholderIdentification).SetValidator(personIdentification7Validator!);

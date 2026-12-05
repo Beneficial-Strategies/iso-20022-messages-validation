@@ -16,6 +16,7 @@ public partial class Option12Validator : AbstractValidator<IOption12>
         IValidator<IOptionDateOrPeriod1Choice> optionDateOrPeriod1ChoiceValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Option12.Type is required (1..1)."); 
         RuleFor(x => x.DateOrPeriod).NotNull().WithMessage("Option12.DateOrPeriod is required (1..1)."); 
         RuleFor(x => x.DateOrPeriod).SetValidator(optionDateOrPeriod1ChoiceValidator!);
         AddHandWrittenRules();

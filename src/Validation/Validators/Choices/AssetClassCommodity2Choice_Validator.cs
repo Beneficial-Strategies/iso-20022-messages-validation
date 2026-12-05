@@ -15,20 +15,28 @@ public class AssetClassCommodity2Choice_Validator : AbstractValidator<IAssetClas
     public AssetClassCommodity2Choice_Validator()
     {
         var agriculturalVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity2Choice.IAgricultural>();
+        agriculturalVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AssetClassCommodity2Choice.Agricultural.Value is required (1..1)."); 
 
         var energyVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity2Choice.IEnergy>();
+        energyVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AssetClassCommodity2Choice.Energy.Value is required (1..1)."); 
 
         var environmentalVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity2Choice.IEnvironmental>();
+        environmentalVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AssetClassCommodity2Choice.Environmental.Value is required (1..1)."); 
 
         var exoticVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity2Choice.IExotic>();
+        exoticVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AssetClassCommodity2Choice.Exotic.Value is required (1..1)."); 
 
         var freightVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity2Choice.IFreight>();
+        freightVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AssetClassCommodity2Choice.Freight.Value is required (1..1)."); 
 
         var indexVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity2Choice.IIndex>();
+        indexVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AssetClassCommodity2Choice.Index.Value is required (1..1)."); 
 
         var metalVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity2Choice.IMetal>();
+        metalVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AssetClassCommodity2Choice.Metal.Value is required (1..1)."); 
 
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity2Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AssetClassCommodity2Choice.Other.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

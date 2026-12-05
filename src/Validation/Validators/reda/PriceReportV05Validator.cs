@@ -37,6 +37,7 @@ public partial class PriceReportV05Validator : AbstractValidator<IPriceReportV05
         RuleFor(x => x.MessagePagination).NotNull().WithMessage("PriceReportV05.MessagePagination is required (1..1)."); 
         RuleFor(x => x.MessagePagination).SetValidator(pagination1Validator!);
         RuleFor(x => x.PriceReportIdentification).NotDefaultValue().WithMessage("PriceReportV05.PriceReportIdentification is required (1..1)."); 
+        RuleFor(x => x.Function).NotDefaultValue().WithMessage("PriceReportV05.Function is required (1..1)."); 
         RuleFor(x => x.PriceValuationDetails).NotEmpty().WithMessage("PriceReportV05.PriceValuationDetails must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.PriceValuationDetails).SetValidator(priceValuation5Validator!);
         RuleForEach(x => x.Extension).SetValidator(extension1Validator!);

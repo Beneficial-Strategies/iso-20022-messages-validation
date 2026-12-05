@@ -16,6 +16,7 @@ public partial class DeviceSecureInputRequest1Validator : AbstractValidator<IDev
         IValidator<IOnLinePIN6> onLinePIN6Validator
     )
     {
+        RuleFor(x => x.PINRequestType).NotDefaultValue().WithMessage("DeviceSecureInputRequest1.PINRequestType is required (1..1)."); 
         RuleFor(x => x.CardholderPIN).SetValidator(onLinePIN6Validator!);
         AddHandWrittenRules();
     }

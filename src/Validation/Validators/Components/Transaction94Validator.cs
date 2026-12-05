@@ -19,6 +19,8 @@ public partial class Transaction94Validator : AbstractValidator<ITransaction94>
         IValidator<IAdditionalData1> additionalData1Validator
     )
     {
+        RuleFor(x => x.ReconciliationFunction).NotDefaultValue().WithMessage("Transaction94.ReconciliationFunction is required (1..1)."); 
+        RuleFor(x => x.ReconciliationType).NotDefaultValue().WithMessage("Transaction94.ReconciliationType is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(transactionIdentification12Validator!);
         RuleForEach(x => x.ReconciliationTotals).SetValidator(transactionTotals11Validator!);
         RuleForEach(x => x.AdditionalFees).SetValidator(additionalFee1Validator!);

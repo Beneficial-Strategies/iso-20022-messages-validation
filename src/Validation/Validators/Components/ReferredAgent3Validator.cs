@@ -17,6 +17,7 @@ public partial class ReferredAgent3Validator : AbstractValidator<IReferredAgent3
         IValidator<IPartyIdentification125Choice> partyIdentification125ChoiceValidator
     )
     {
+        RuleFor(x => x.Referred).NotDefaultValue().WithMessage("ReferredAgent3.Referred is required (1..1)."); 
         RuleFor(x => x.ReferredPlacementAgent).SetValidator(partyIdentification125ChoiceValidator!);
 
         // ── ReferredPlacementAgentRule ── if Referred differs from REFR: ReferredPlacementAgent is absent

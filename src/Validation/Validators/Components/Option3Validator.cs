@@ -23,8 +23,10 @@ public partial class Option3Validator : AbstractValidator<IOption3>
         RuleFor(x => x.OptionAmounts).SetValidator(amountsAndValueDate2Validator!);
         RuleFor(x => x.StrikePrice).NotNull().WithMessage("Option3.StrikePrice is required (1..1)."); 
         RuleFor(x => x.StrikePrice).SetValidator(agreedRate1Validator!);
+        RuleFor(x => x.ExerciseStyle).NotDefaultValue().WithMessage("Option3.ExerciseStyle is required (1..1)."); 
         RuleFor(x => x.ExpiryDateAndTime).NotDefaultValue().WithMessage("Option3.ExpiryDateAndTime is required (1..1)."); 
         RuleFor(x => x.ExpiryLocation).NotDefaultValue().WithMessage("Option3.ExpiryLocation is required (1..1)."); 
+        RuleFor(x => x.SettlementType).NotDefaultValue().WithMessage("Option3.SettlementType is required (1..1)."); 
         RuleFor(x => x.Premium).NotNull().WithMessage("Option3.Premium is required (1..1)."); 
         RuleFor(x => x.Premium).SetValidator(premiumAmount2Validator!);
 

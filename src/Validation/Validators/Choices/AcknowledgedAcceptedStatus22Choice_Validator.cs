@@ -17,6 +17,7 @@ public class AcknowledgedAcceptedStatus22Choice_Validator : AbstractValidator<IA
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AcknowledgedAcceptedStatus22Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AcknowledgedAcceptedStatus22Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AcknowledgedAcceptedStatus22Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Code).NotNull().WithMessage("AcknowledgedAcceptedStatus22Choice.Reason.Code is required (1..1)."); 

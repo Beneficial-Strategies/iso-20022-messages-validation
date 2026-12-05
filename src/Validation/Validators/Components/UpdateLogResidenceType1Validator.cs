@@ -14,6 +14,8 @@ public partial class UpdateLogResidenceType1Validator : AbstractValidator<IUpdat
     /// <summary>Validates the type.</summary>
     public UpdateLogResidenceType1Validator()
     {
+        RuleFor(x => x.Old).NotDefaultValue().WithMessage("UpdateLogResidenceType1.Old is required (1..1)."); 
+        RuleFor(x => x.New).NotDefaultValue().WithMessage("UpdateLogResidenceType1.New is required (1..1)."); 
         AddHandWrittenRules();
     }
 

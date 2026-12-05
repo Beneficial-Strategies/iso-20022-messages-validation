@@ -14,6 +14,7 @@ public partial class TMSTrigger1Validator : AbstractValidator<ITMSTrigger1>
     /// <summary>Validates the type.</summary>
     public TMSTrigger1Validator()
     {
+        RuleFor(x => x.TMSContactLevel).NotDefaultValue().WithMessage("TMSTrigger1.TMSContactLevel is required (1..1)."); 
         AddHandWrittenRules();
     }
 

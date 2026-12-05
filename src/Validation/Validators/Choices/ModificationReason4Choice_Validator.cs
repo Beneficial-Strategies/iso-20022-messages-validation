@@ -15,6 +15,7 @@ public class ModificationReason4Choice_Validator : AbstractValidator<IModificati
     public ModificationReason4Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ModificationReason4Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ModificationReason4Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ModificationReason4Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ModificationReason4Choice.Proprietary.Identification is required (1..1)."); 

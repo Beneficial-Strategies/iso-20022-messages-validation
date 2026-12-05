@@ -15,6 +15,7 @@ public class RiskLevel1Choice_Validator : AbstractValidator<IRiskLevel1Choice>
     public RiskLevel1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RiskLevel1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RiskLevel1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RiskLevel1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("RiskLevel1Choice.Proprietary.Identification is required (1..1)."); 

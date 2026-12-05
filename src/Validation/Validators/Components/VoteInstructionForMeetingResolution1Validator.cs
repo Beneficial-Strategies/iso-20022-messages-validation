@@ -16,6 +16,7 @@ public partial class VoteInstructionForMeetingResolution1Validator : AbstractVal
         IValidator<INameAndAddress9> nameAndAddress9Validator
     )
     {
+        RuleFor(x => x.VoteIndication).NotDefaultValue().WithMessage("VoteInstructionForMeetingResolution1.VoteIndication is required (1..1)."); 
         RuleFor(x => x.Shareholder).NotNull().WithMessage("VoteInstructionForMeetingResolution1.Shareholder is required (1..1)."); 
         RuleFor(x => x.Shareholder).SetValidator(nameAndAddress9Validator!);
         AddHandWrittenRules();

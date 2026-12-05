@@ -16,6 +16,7 @@ public partial class Charge25Validator : AbstractValidator<ICharge25>
         IValidator<IChargesDetails4> chargesDetails4Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Charge25.Type is required (1..1)."); 
         RuleForEach(x => x.Charges).SetValidator(chargesDetails4Validator!);
         AddHandWrittenRules();
     }

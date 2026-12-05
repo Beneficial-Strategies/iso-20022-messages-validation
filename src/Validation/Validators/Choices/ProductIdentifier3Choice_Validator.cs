@@ -15,6 +15,7 @@ public class ProductIdentifier3Choice_Validator : AbstractValidator<IProductIden
     public ProductIdentifier3Choice_Validator()
     {
         var underlyingProductIdentifierVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProductIdentifier3Choice.IUnderlyingProductIdentifier>();
+        underlyingProductIdentifierVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ProductIdentifier3Choice.UnderlyingProductIdentifier.Value is required (1..1)."); 
 
         var uniqueProductIdentifierVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProductIdentifier3Choice.IUniqueProductIdentifier>();
         uniqueProductIdentifierVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ProductIdentifier3Choice.UniqueProductIdentifier.Value is required (1..1)."); 

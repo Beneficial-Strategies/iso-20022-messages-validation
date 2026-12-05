@@ -22,10 +22,12 @@ public partial class CashAccountCharacteristics4Validator : AbstractValidator<IC
         IValidator<ActiveOrHistoricCurrencyCode> activeOrHistoricCurrencyCodeValidator
     )
     {
+        RuleFor(x => x.AccountLevel).NotDefaultValue().WithMessage("CashAccountCharacteristics4.AccountLevel is required (1..1)."); 
         RuleFor(x => x.CashAccount).NotNull().WithMessage("CashAccountCharacteristics4.CashAccount is required (1..1)."); 
         RuleFor(x => x.CashAccount).SetValidator(cashAccount40Validator!);
         RuleFor(x => x.AccountServicer).SetValidator(branchAndFinancialInstitutionIdentification6Validator!);
         RuleFor(x => x.ParentAccount).SetValidator(parentCashAccount4Validator!);
+        RuleFor(x => x.CompensationMethod).NotDefaultValue().WithMessage("CashAccountCharacteristics4.CompensationMethod is required (1..1)."); 
         RuleFor(x => x.DebitAccount).SetValidator(accountIdentification4ChoiceValidator!);
         RuleFor(x => x.AccountBalanceCurrencyCode).NotDefaultValue().WithMessage("CashAccountCharacteristics4.AccountBalanceCurrencyCode is required (1..1)."); 
         RuleFor(x => x.AccountBalanceCurrencyCode).SetValidator(activeOrHistoricCurrencyCodeValidator!);

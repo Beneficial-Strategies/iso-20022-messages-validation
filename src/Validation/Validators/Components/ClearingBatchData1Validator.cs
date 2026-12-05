@@ -17,6 +17,7 @@ public partial class ClearingBatchData1Validator : AbstractValidator<IClearingBa
         IValidator<IAmount14> amount14Validator
     )
     {
+        RuleFor(x => x.ClearingMethod).NotDefaultValue().WithMessage("ClearingBatchData1.ClearingMethod is required (1..1)."); 
         RuleFor(x => x.ClearingTotals).SetValidator(clearingTotals1Validator!);
         RuleFor(x => x.InterchangeFee).SetValidator(amount14Validator!);
         RuleFor(x => x.AgentFee).SetValidator(amount14Validator!);

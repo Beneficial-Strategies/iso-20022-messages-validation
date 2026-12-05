@@ -15,6 +15,7 @@ public class RateFormat5Choice_Validator : AbstractValidator<IRateFormat5Choice>
     public RateFormat5Choice_Validator()
     {
         var notSpecifiedRateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RateFormat5Choice.INotSpecifiedRate>();
+        notSpecifiedRateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RateFormat5Choice.NotSpecifiedRate.Value is required (1..1)."); 
 
         var rateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RateFormat5Choice.IRate>();
         rateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RateFormat5Choice.Rate.Value is required (1..1)."); 

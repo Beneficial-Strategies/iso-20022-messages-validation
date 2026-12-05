@@ -14,6 +14,7 @@ public partial class ClearingBrokerIdentification1Validator : AbstractValidator<
     /// <summary>Validates the type.</summary>
     public ClearingBrokerIdentification1Validator()
     {
+        RuleFor(x => x.SideIndicator).NotDefaultValue().WithMessage("ClearingBrokerIdentification1.SideIndicator is required (1..1)."); 
         RuleFor(x => x.ClearingBrokerIdentification).NotDefaultValue().WithMessage("ClearingBrokerIdentification1.ClearingBrokerIdentification is required (1..1)."); 
         AddHandWrittenRules();
     }

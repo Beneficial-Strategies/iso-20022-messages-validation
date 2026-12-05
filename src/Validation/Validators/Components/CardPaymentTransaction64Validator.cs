@@ -18,6 +18,7 @@ public partial class CardPaymentTransaction64Validator : AbstractValidator<ICard
         IValidator<ICardPaymentTransactionDetails33> cardPaymentTransactionDetails33Validator
     )
     {
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("CardPaymentTransaction64.TransactionType is required (1..1)."); 
         RuleFor(x => x.MerchantCategoryCode).NotDefaultValue().WithMessage("CardPaymentTransaction64.MerchantCategoryCode is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).NotNull().WithMessage("CardPaymentTransaction64.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(transactionIdentifier1Validator!);

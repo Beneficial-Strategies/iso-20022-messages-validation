@@ -18,6 +18,7 @@ public class CancellationPendingStatus7Choice_Validator : AbstractValidator<ICan
         dataSourceSchemeVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CancellationPendingStatus7Choice.DataSourceScheme.Identification is required (1..1)."); 
 
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CancellationPendingStatus7Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CancellationPendingStatus7Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CancellationPendingStatus7Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CancellationPendingStatus7Choice.Reason.Value is required (1..1)."); 

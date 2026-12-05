@@ -17,6 +17,7 @@ public partial class AccountLinkStatus1Validator : AbstractValidator<IAccountLin
         IValidator<IStatusReasonInformation10> statusReasonInformation10Validator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("AccountLinkStatus1.Status is required (1..1)."); 
         RuleForEach(x => x.StatusReason).SetValidator(statusReasonInformation10Validator!);
 
         // ── StatusReasonRule ── if Status equals REJT: StatusReason is present

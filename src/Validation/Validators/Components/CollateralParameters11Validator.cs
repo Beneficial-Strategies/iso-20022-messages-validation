@@ -24,6 +24,7 @@ public partial class CollateralParameters11Validator : AbstractValidator<ICollat
         RuleFor(x => x.CollateralInstructionType).SetValidator(collateralTransactionType1ChoiceValidator!);
         RuleFor(x => x.ExposureType).NotNull().WithMessage("CollateralParameters11.ExposureType is required (1..1)."); 
         RuleFor(x => x.ExposureType).SetValidator(exposureType23ChoiceValidator!);
+        RuleFor(x => x.CollateralSide).NotDefaultValue().WithMessage("CollateralParameters11.CollateralSide is required (1..1)."); 
         RuleFor(x => x.ValueSoughtMarginRate).SetValidator(rateOrType1ChoiceValidator!);
         RuleFor(x => x.EligibilitySetProfile).SetValidator(genericIdentification1Validator!);
         RuleFor(x => x.SettlementProcess).SetValidator(genericIdentification30Validator!);

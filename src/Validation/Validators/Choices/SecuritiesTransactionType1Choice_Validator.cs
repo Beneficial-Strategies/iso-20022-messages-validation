@@ -15,6 +15,7 @@ public class SecuritiesTransactionType1Choice_Validator : AbstractValidator<ISec
     public SecuritiesTransactionType1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecuritiesTransactionType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionType1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SecuritiesTransactionType1Choice.Proprietary.Identification is required (1..1)."); 

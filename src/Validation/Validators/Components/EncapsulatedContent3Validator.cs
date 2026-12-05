@@ -14,6 +14,7 @@ public partial class EncapsulatedContent3Validator : AbstractValidator<IEncapsul
     /// <summary>Validates the type.</summary>
     public EncapsulatedContent3Validator()
     {
+        RuleFor(x => x.ContentType).NotDefaultValue().WithMessage("EncapsulatedContent3.ContentType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

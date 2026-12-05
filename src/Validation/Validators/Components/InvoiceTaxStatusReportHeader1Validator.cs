@@ -23,6 +23,7 @@ public partial class InvoiceTaxStatusReportHeader1Validator : AbstractValidator<
         RuleFor(x => x.MessageIdentification).SetValidator(messageIdentification1Validator!);
         RuleFor(x => x.OriginalMessageIdentification).NotNull().WithMessage("InvoiceTaxStatusReportHeader1.OriginalMessageIdentification is required (1..1)."); 
         RuleFor(x => x.OriginalMessageIdentification).SetValidator(messageIdentification1Validator!);
+        RuleFor(x => x.ReportStatus).NotDefaultValue().WithMessage("InvoiceTaxStatusReportHeader1.ReportStatus is required (1..1)."); 
         RuleForEach(x => x.ValidationRule).SetValidator(genericValidationRuleIdentification1Validator!);
         AddHandWrittenRules();
     }

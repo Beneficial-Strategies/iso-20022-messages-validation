@@ -16,6 +16,7 @@ public partial class ModificationScope12Validator : AbstractValidator<IModificat
         IValidator<IFinancialInstrument10> financialInstrument10Validator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("ModificationScope12.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.FundDetails).NotNull().WithMessage("ModificationScope12.FundDetails is required (1..1)."); 
         RuleFor(x => x.FundDetails).SetValidator(financialInstrument10Validator!);
         AddHandWrittenRules();

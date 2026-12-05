@@ -16,6 +16,7 @@ public partial class ATMTransactionAmounts9Validator : AbstractValidator<IATMTra
         IValidator<ActiveCurrencyCode> activeCurrencyCodeValidator
     )
     {
+        RuleFor(x => x.MediaType).NotDefaultValue().WithMessage("ATMTransactionAmounts9.MediaType is required (1..1)."); 
         When(x => x.Currency is not null, () => RuleFor(x => x.Currency!.Value).SetValidator(activeCurrencyCodeValidator!));
         AddHandWrittenRules();
     }

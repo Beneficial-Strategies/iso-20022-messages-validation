@@ -18,6 +18,7 @@ public partial class MarginCollateralReport4Validator : AbstractValidator<IMargi
     {
         RuleFor(x => x.CollateralPortfolioCode).NotNull().WithMessage("MarginCollateralReport4.CollateralPortfolioCode is required (1..1)."); 
         RuleFor(x => x.CollateralPortfolioCode).SetValidator(collateralPortfolioCode5ChoiceValidator!);
+        RuleFor(x => x.CollateralisationCategory).NotDefaultValue().WithMessage("MarginCollateralReport4.CollateralisationCategory is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -19,6 +19,7 @@ public partial class CashOption106Validator : AbstractValidator<ICashOption106>
         IValidator<IDateFormat43Choice> dateFormat43ChoiceValidator
     )
     {
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("CashOption106.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.CashAccountIdentification).SetValidator(cashAccountIdentification9ChoiceValidator!);
         When(x => x.GrossCashAmount is not null, () => RuleFor(x => (string)x.GrossCashAmount!.Currency).NotEmpty().WithMessage("CashOption106.GrossCashAmount.Currency is required.")); 
         When(x => x.NetCashAmount is not null, () => RuleFor(x => (string)x.NetCashAmount!.Currency).NotEmpty().WithMessage("CashOption106.NetCashAmount.Currency is required.")); 

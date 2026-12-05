@@ -15,6 +15,7 @@ public class Authorisation1Choice_Validator : AbstractValidator<IAuthorisation1C
     public Authorisation1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Authorisation1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Authorisation1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Authorisation1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Authorisation1Choice.Proprietary.Value is required (1..1)."); 

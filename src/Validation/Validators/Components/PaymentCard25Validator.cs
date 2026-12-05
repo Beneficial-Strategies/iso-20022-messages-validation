@@ -16,6 +16,7 @@ public partial class PaymentCard25Validator : AbstractValidator<IPaymentCard25>
         IValidator<IPartyIdentification113> partyIdentification113Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("PaymentCard25.Type is required (1..1)."); 
         RuleFor(x => x.Number).NotDefaultValue().WithMessage("PaymentCard25.Number is required (1..1)."); 
         RuleFor(x => x.HolderName).NotDefaultValue().WithMessage("PaymentCard25.HolderName is required (1..1)."); 
         RuleFor(x => x.ExpiryDate).NotDefaultValue().WithMessage("PaymentCard25.ExpiryDate is required (1..1)."); 

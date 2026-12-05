@@ -14,6 +14,7 @@ public partial class AssetClassCommodityOther1Validator : AbstractValidator<IAss
     /// <summary>Validates the type.</summary>
     public AssetClassCommodityOther1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityOther1.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

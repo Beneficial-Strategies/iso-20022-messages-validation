@@ -16,6 +16,7 @@ public partial class AccountManagementConfirmation2Validator : AbstractValidator
         IValidator<IAdditionalReference2> additionalReference2Validator
     )
     {
+        RuleFor(x => x.ConfirmationType).NotDefaultValue().WithMessage("AccountManagementConfirmation2.ConfirmationType is required (1..1)."); 
         RuleFor(x => x.CounterpartyReference).SetValidator(additionalReference2Validator!);
         AddHandWrittenRules();
     }

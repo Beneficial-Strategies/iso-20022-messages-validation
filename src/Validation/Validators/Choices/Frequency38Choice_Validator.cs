@@ -15,6 +15,7 @@ public class Frequency38Choice_Validator : AbstractValidator<IFrequency38Choice>
     public Frequency38Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Frequency38Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Frequency38Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Frequency38Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("Frequency38Choice.Proprietary.Identification is required (1..1)."); 

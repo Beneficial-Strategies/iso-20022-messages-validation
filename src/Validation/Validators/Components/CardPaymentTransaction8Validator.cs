@@ -21,6 +21,7 @@ public partial class CardPaymentTransaction8Validator : AbstractValidator<ICardP
         RuleFor(x => x.TransactionIdentification).NotNull().WithMessage("CardPaymentTransaction8.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(transactionIdentifier1Validator!);
         RuleFor(x => x.POIIdentification).SetValidator(genericIdentification32Validator!);
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("CardPaymentTransaction8.TransactionType is required (1..1)."); 
         RuleFor(x => x.TransactionResult).SetValidator(cardPaymentTransactionResult1Validator!);
         AddHandWrittenRules();
     }

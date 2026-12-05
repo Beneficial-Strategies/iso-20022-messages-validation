@@ -14,6 +14,7 @@ public partial class IndustrialProductCommodityConstruction2Validator : Abstract
     /// <summary>Validates the type.</summary>
     public IndustrialProductCommodityConstruction2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("IndustrialProductCommodityConstruction2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -19,6 +19,10 @@ public class ReportingRequirement2Choice_Validator : AbstractValidator<IReportin
         noReportingRequirementVariantValidator.RuleFor(x => x.FurtherModification).NotDefaultValue().WithMessage("ReportingRequirement2Choice.NoReportingRequirement.FurtherModification is required (1..1)."); 
 
         var reportingRequirementVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReportingRequirement2Choice.IReportingRequirement>();
+        reportingRequirementVariantValidator.RuleFor(x => x.ReportingType).NotDefaultValue().WithMessage("ReportingRequirement2Choice.ReportingRequirement.ReportingType is required (1..1)."); 
+        reportingRequirementVariantValidator.RuleFor(x => x.Pairing).NotDefaultValue().WithMessage("ReportingRequirement2Choice.ReportingRequirement.Pairing is required (1..1)."); 
+        reportingRequirementVariantValidator.RuleFor(x => x.Reconciliation).NotDefaultValue().WithMessage("ReportingRequirement2Choice.ReportingRequirement.Reconciliation is required (1..1)."); 
+        reportingRequirementVariantValidator.RuleFor(x => x.ValuationReconciliation).NotDefaultValue().WithMessage("ReportingRequirement2Choice.ReportingRequirement.ValuationReconciliation is required (1..1)."); 
         reportingRequirementVariantValidator.RuleFor(x => x.Revived).NotDefaultValue().WithMessage("ReportingRequirement2Choice.ReportingRequirement.Revived is required (1..1)."); 
         reportingRequirementVariantValidator.RuleFor(x => x.FurtherModification).NotDefaultValue().WithMessage("ReportingRequirement2Choice.ReportingRequirement.FurtherModification is required (1..1)."); 
 

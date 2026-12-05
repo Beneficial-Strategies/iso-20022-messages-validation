@@ -15,8 +15,10 @@ public class CorporateActionEventType105Choice_Validator : AbstractValidator<ICo
     public CorporateActionEventType105Choice_Validator()
     {
         var extendedCorporateEventTypeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionEventType105Choice.IExtendedCorporateEventType>();
+        extendedCorporateEventTypeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CorporateActionEventType105Choice.ExtendedCorporateEventType.Value is required (1..1)."); 
 
         var plainCorporateEventTypeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionEventType105Choice.IPlainCorporateEventType>();
+        plainCorporateEventTypeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CorporateActionEventType105Choice.PlainCorporateEventType.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

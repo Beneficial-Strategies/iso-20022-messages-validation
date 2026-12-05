@@ -15,6 +15,7 @@ public class InvestorType3Choice_Validator : AbstractValidator<IInvestorType3Cho
     public InvestorType3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InvestorType3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InvestorType3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InvestorType3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("InvestorType3Choice.Proprietary.Identification is required (1..1)."); 

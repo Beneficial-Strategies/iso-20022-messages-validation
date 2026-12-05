@@ -17,6 +17,7 @@ public class PriceCalculationMethod1Choice_Validator : AbstractValidator<IPriceC
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceCalculationMethod1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PriceCalculationMethod1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceCalculationMethod1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("PriceCalculationMethod1Choice.Proprietary.Value is required (1..1)."); 

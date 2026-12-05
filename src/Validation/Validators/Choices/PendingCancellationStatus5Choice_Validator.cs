@@ -17,6 +17,7 @@ public class PendingCancellationStatus5Choice_Validator : AbstractValidator<IPen
     )
     {
         var notSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingCancellationStatus5Choice.INotSpecifiedReason>();
+        notSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PendingCancellationStatus5Choice.NotSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingCancellationStatus5Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.ReasonCode).NotNull().WithMessage("PendingCancellationStatus5Choice.Reason.ReasonCode is required (1..1)."); 

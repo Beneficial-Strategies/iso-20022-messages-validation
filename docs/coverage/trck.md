@@ -8,11 +8,11 @@ a message with a link has them written out.
 
 | | Message | Name | Checks | Of them rules | Delegated to the caller | Not enforced |
 |:-:|---|---|--:|--:|--:|--:|
-| ✅ | `trck.001.001.04` | Payment Status Tracker Update | 5,639 | 24 | 4 | 331 |
-| ✅ | `trck.001.001.05` **latest** | Payment Status Tracker Update | 5,711 | 25 | 4 | 335 |
-| ✅ | `trck.002.001.03` | Payment Status Tracker Report | 5,641 | 21 | 4 | 331 |
-| ✅ | `trck.002.001.04` **latest** | Payment Status Tracker Report | 5,713 | 22 | 4 | 335 |
-| ✅ | `trck.004.001.03` | Payment Status Customer Tracker Report | 5,641 | 21 | 4 | 331 |
-| ✅ | `trck.004.001.04` **latest** | Payment Status Customer Tracker Report | 5,713 | 22 | 4 | 335 |
+| ✅ | `trck.001.001.04` | Payment Status Tracker Update | 5,970 | 24 | 4 | 0 |
+| ✅ | `trck.001.001.05` **latest** | Payment Status Tracker Update | 6,046 | 25 | 4 | 0 |
+| ✅ | `trck.002.001.03` | Payment Status Tracker Report | 5,972 | 21 | 4 | 0 |
+| ✅ | `trck.002.001.04` **latest** | Payment Status Tracker Report | 6,048 | 22 | 4 | 0 |
+| ✅ | `trck.004.001.03` | Payment Status Customer Tracker Report | 5,972 | 21 | 4 | 0 |
+| ✅ | `trck.004.001.04` **latest** | Payment Status Customer Tracker Report | 6,048 | 22 | 4 | 0 |
 
 [All areas](../MessageCoverage.md)

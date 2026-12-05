@@ -19,6 +19,7 @@ public class MatchingStatus2Choice_Validator : AbstractValidator<IMatchingStatus
     )
     {
         var matchedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MatchingStatus2Choice.IMatched>();
+        matchedVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("MatchingStatus2Choice.Matched.NoSpecifiedReason is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MatchingStatus2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.ProprietaryStatus).NotNull().WithMessage("MatchingStatus2Choice.Proprietary.ProprietaryStatus is required (1..1)."); 

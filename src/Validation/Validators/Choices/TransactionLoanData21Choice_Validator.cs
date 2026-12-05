@@ -45,6 +45,7 @@ public class TransactionLoanData21Choice_Validator : AbstractValidator<ITransact
         repurchaseTradeVariantValidator.When(x => x.MasterAgreement is not null, () => repurchaseTradeVariantValidator.RuleFor(x => x.MasterAgreement).SetValidator(masterAgreement6Validator!));
         repurchaseTradeVariantValidator.RuleFor(x => x.ValueDate).NotDefaultValue().WithMessage("TransactionLoanData21Choice.RepurchaseTrade.ValueDate is required (1..1)."); 
         repurchaseTradeVariantValidator.RuleFor(x => x.DeliveryByValue).NotDefaultValue().WithMessage("TransactionLoanData21Choice.RepurchaseTrade.DeliveryByValue is required (1..1)."); 
+        repurchaseTradeVariantValidator.RuleFor(x => x.CollateralDeliveryMethod).NotDefaultValue().WithMessage("TransactionLoanData21Choice.RepurchaseTrade.CollateralDeliveryMethod is required (1..1)."); 
         repurchaseTradeVariantValidator.RuleForEach(x => x.Term).SetValidator(contractTerm3ChoiceValidator!);
         repurchaseTradeVariantValidator.When(x => x.InterestRate is not null, () => repurchaseTradeVariantValidator.RuleFor(x => x.InterestRate).SetValidator(interestRate20ChoiceValidator!));
         repurchaseTradeVariantValidator.When(x => x.PrincipalAmount is not null, () => repurchaseTradeVariantValidator.RuleFor(x => x.PrincipalAmount).SetValidator(principalAmount2Validator!));

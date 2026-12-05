@@ -14,6 +14,7 @@ public partial class ATMStatus2Validator : AbstractValidator<IATMStatus2>
     /// <summary>Validates the type.</summary>
     public ATMStatus2Validator()
     {
+        RuleFor(x => x.CurrentStatus).NotDefaultValue().WithMessage("ATMStatus2.CurrentStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

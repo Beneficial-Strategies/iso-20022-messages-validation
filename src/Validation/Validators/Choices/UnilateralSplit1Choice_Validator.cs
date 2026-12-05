@@ -15,6 +15,7 @@ public class UnilateralSplit1Choice_Validator : AbstractValidator<IUnilateralSpl
     public UnilateralSplit1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UnilateralSplit1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("UnilateralSplit1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UnilateralSplit1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("UnilateralSplit1Choice.Proprietary.Identification is required (1..1)."); 

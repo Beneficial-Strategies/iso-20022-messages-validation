@@ -36,6 +36,8 @@ public partial class TransactionDetails186Validator : AbstractValidator<ITransac
         RuleFor(x => x.TransactionActivity).NotNull().WithMessage("TransactionDetails186.TransactionActivity is required (1..1)."); 
         RuleFor(x => x.TransactionActivity).SetValidator(transactionActivity3ChoiceValidator!);
         RuleFor(x => x.SettlementTransactionOrCorporateActionEventType).SetValidator(settlementOrCorporateActionEvent35ChoiceValidator!);
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("TransactionDetails186.SecuritiesMovementType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("TransactionDetails186.Payment is required (1..1)."); 
         RuleFor(x => x.SettlementParameters).SetValidator(settlementDetails231Validator!);
         RuleFor(x => x.PlaceOfTrade).SetValidator(placeOfTradeIdentification1Validator!);
         RuleFor(x => x.SafekeepingPlace).SetValidator(safeKeepingPlace5Validator!);

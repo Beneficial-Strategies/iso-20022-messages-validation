@@ -14,6 +14,7 @@ public partial class AttendanceAdmissionConditions2Validator : AbstractValidator
     /// <summary>Validates the type.</summary>
     public AttendanceAdmissionConditions2Validator()
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("AttendanceAdmissionConditions2.Code is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -18,6 +18,7 @@ public partial class YieldCalculation7Validator : AbstractValidator<IYieldCalcul
     )
     {
         RuleFor(x => x.Value).NotDefaultValue().WithMessage("YieldCalculation7.Value is required (1..1)."); 
+        RuleFor(x => x.CalculationType).NotDefaultValue().WithMessage("YieldCalculation7.CalculationType is required (1..1)."); 
         RuleFor(x => x.RedemptionPrice).SetValidator(price14Validator!);
         RuleFor(x => x.ValuePeriod).SetValidator(dateTimePeriod1ChoiceValidator!);
         AddHandWrittenRules();

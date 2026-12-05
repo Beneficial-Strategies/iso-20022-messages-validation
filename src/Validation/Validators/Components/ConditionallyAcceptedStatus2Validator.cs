@@ -16,6 +16,7 @@ public partial class ConditionallyAcceptedStatus2Validator : AbstractValidator<I
         IValidator<IConditionallyAcceptedStatusReason2> conditionallyAcceptedStatusReason2Validator
     )
     {
+        RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("ConditionallyAcceptedStatus2.NoSpecifiedReason is required (1..1)."); 
         RuleFor(x => x.ReasonDetails).NotEmpty().WithMessage("ConditionallyAcceptedStatus2.ReasonDetails must have at least 1 item(s) (1..5)."); 
         RuleFor(x => x.ReasonDetails).MaximumItems(5).WithMessage("ConditionallyAcceptedStatus2.ReasonDetails may have at most 5 items."); 
         RuleForEach(x => x.ReasonDetails).SetValidator(conditionallyAcceptedStatusReason2Validator!);

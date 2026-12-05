@@ -17,6 +17,7 @@ public partial class SuspendedStatus1Validator : AbstractValidator<ISuspendedSta
         IValidator<IGenericIdentification1> genericIdentification1Validator
     )
     {
+        RuleFor(x => x.NoReason).NotDefaultValue().WithMessage("SuspendedStatus1.NoReason is required (1..1)."); 
         RuleFor(x => x.Reason).NotNull().WithMessage("SuspendedStatus1.Reason is required (1..1)."); 
         RuleFor(x => x.Reason).SetValidator(suspendedStatusReason1Validator!);
         RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("SuspendedStatus1.DataSourceScheme is required (1..1)."); 

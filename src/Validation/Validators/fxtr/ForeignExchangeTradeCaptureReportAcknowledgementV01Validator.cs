@@ -24,6 +24,7 @@ public partial class ForeignExchangeTradeCaptureReportAcknowledgementV01Validato
     {
         RuleFor(x => x.AcknowledgementIdentification).SetValidator(messageIdentification1Validator!);
         RuleFor(x => x.TradeIdentification).NotDefaultValue().WithMessage("ForeignExchangeTradeCaptureReportAcknowledgementV01.TradeIdentification is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("ForeignExchangeTradeCaptureReportAcknowledgementV01.Status is required (1..1)."); 
         RuleFor(x => x.Reference).SetValidator(additionalReferencesValidator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
         AddHandWrittenRules();

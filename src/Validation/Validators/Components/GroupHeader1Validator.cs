@@ -21,6 +21,7 @@ public partial class GroupHeader1Validator : AbstractValidator<IGroupHeader1>
         RuleFor(x => x.CreationDateTime).NotDefaultValue().WithMessage("GroupHeader1.CreationDateTime is required (1..1)."); 
         RuleFor(x => x.Authorisation).MaximumItems(2).WithMessage("GroupHeader1.Authorisation may have at most 2 items."); 
         RuleFor(x => x.NumberOfTransactions).NotDefaultValue().WithMessage("GroupHeader1.NumberOfTransactions is required (1..1)."); 
+        RuleFor(x => x.Grouping).NotDefaultValue().WithMessage("GroupHeader1.Grouping is required (1..1)."); 
         RuleFor(x => x.InitiatingParty).NotNull().WithMessage("GroupHeader1.InitiatingParty is required (1..1)."); 
         RuleFor(x => x.InitiatingParty).SetValidator(partyIdentification8Validator!);
         RuleFor(x => x.ForwardingAgent).SetValidator(branchAndFinancialInstitutionIdentification3Validator!);

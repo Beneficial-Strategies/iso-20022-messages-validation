@@ -15,6 +15,7 @@ public class CorporateActionEventStageFormat15Choice_Validator : AbstractValidat
     public CorporateActionEventStageFormat15Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionEventStageFormat15Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CorporateActionEventStageFormat15Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionEventStageFormat15Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CorporateActionEventStageFormat15Choice.Proprietary.Identification is required (1..1)."); 

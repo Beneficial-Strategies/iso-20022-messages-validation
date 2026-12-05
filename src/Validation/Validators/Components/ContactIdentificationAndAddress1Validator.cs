@@ -16,6 +16,7 @@ public partial class ContactIdentificationAndAddress1Validator : AbstractValidat
         IValidator<ICommunicationAddress8> communicationAddress8Validator
     )
     {
+        RuleFor(x => x.Role).NotDefaultValue().WithMessage("ContactIdentificationAndAddress1.Role is required (1..1)."); 
         RuleFor(x => x.CommunicationAddress).NotNull().WithMessage("ContactIdentificationAndAddress1.CommunicationAddress is required (1..1)."); 
         RuleFor(x => x.CommunicationAddress).SetValidator(communicationAddress8Validator!);
         AddHandWrittenRules();

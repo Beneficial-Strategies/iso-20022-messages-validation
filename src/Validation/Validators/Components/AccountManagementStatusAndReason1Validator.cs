@@ -16,6 +16,7 @@ public partial class AccountManagementStatusAndReason1Validator : AbstractValida
         IValidator<IRejectedStatus5> rejectedStatus5Validator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("AccountManagementStatusAndReason1.Status is required (1..1)."); 
         RuleFor(x => x.Rejected).NotNull().WithMessage("AccountManagementStatusAndReason1.Rejected is required (1..1)."); 
         RuleFor(x => x.Rejected).SetValidator(rejectedStatus5Validator!);
         AddHandWrittenRules();

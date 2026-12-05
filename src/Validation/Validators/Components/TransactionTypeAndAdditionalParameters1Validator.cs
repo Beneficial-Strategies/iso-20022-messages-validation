@@ -15,6 +15,9 @@ public partial class TransactionTypeAndAdditionalParameters1Validator : Abstract
     /// <summary>Validates the type.</summary>
     public TransactionTypeAndAdditionalParameters1Validator()
     {
+        RuleFor(x => x.SecuritiesFinancingTransactionType).NotDefaultValue().WithMessage("TransactionTypeAndAdditionalParameters1.SecuritiesFinancingTransactionType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("TransactionTypeAndAdditionalParameters1.Payment is required (1..1)."); 
+
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
         // During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
         // (the rule is read from the prose (translations/CoexistenceIdentificationRule.3ea2c265.json), and checked by CoexistenceChecks.ReferenceFieldsAreValid, which names each field it refuses)

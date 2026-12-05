@@ -20,6 +20,8 @@ public partial class Statement86Validator : AbstractValidator<IStatement86>
         RuleFor(x => x.StatementIdentification).NotDefaultValue().WithMessage("Statement86.StatementIdentification is required (1..1)."); 
         RuleFor(x => x.StatementDateAndTime).NotNull().WithMessage("Statement86.StatementDateAndTime is required (1..1)."); 
         RuleFor(x => x.StatementDateAndTime).SetValidator(dateAndDateTime2ChoiceValidator!);
+        RuleFor(x => x.UpdateType).NotDefaultValue().WithMessage("Statement86.UpdateType is required (1..1)."); 
+        RuleFor(x => x.Frequency).NotDefaultValue().WithMessage("Statement86.Frequency is required (1..1)."); 
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("Statement86.ActivityIndicator is required (1..1)."); 
 
         // ReportNumberRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: its sentences compare separate messages (the pages of a report, and reports sent one after the other): not checkable on one message

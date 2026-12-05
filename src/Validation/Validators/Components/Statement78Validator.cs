@@ -31,6 +31,7 @@ public partial class Statement78Validator : AbstractValidator<IStatement78>
         RuleFor(x => x.Frequency).SetValidator(frequency22ChoiceValidator!);
         RuleFor(x => x.UpdateType).NotNull().WithMessage("Statement78.UpdateType is required (1..1)."); 
         RuleFor(x => x.UpdateType).SetValidator(updateType15ChoiceValidator!);
+        RuleFor(x => x.CollateralSide).NotDefaultValue().WithMessage("Statement78.CollateralSide is required (1..1)."); 
         RuleFor(x => x.StatementBasis).NotNull().WithMessage("Statement78.StatementBasis is required (1..1)."); 
         RuleFor(x => x.StatementBasis).SetValidator(statementBasis14ChoiceValidator!);
         RuleFor(x => x.SummaryIndicator).NotDefaultValue().WithMessage("Statement78.SummaryIndicator is required (1..1)."); 

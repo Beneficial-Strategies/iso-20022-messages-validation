@@ -30,6 +30,7 @@ public class Derivative2Choice_Validator : AbstractValidator<IDerivative2Choice>
         commodityVariantValidator.RuleFor(x => x.NotionalCurrency).SetValidator(activeOrHistoricCurrencyCodeValidator!);
 
         var contractForDifferenceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Derivative2Choice.IContractForDifference>();
+        contractForDifferenceVariantValidator.RuleFor(x => x.UnderlyingType).NotDefaultValue().WithMessage("Derivative2Choice.ContractForDifference.UnderlyingType is required (1..1)."); 
         contractForDifferenceVariantValidator.When(x => x.NotionalCurrency1 is not null, () => contractForDifferenceVariantValidator.RuleFor(x => x.NotionalCurrency1!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
         contractForDifferenceVariantValidator.When(x => x.NotionalCurrency2 is not null, () => contractForDifferenceVariantValidator.RuleFor(x => x.NotionalCurrency2!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
 
@@ -38,12 +39,14 @@ public class Derivative2Choice_Validator : AbstractValidator<IDerivative2Choice>
         creditVariantValidator.RuleFor(x => x.Value).SetValidator(creditDefaultSwapsDerivative3ChoiceValidator!);
 
         var emissionAllowanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Derivative2Choice.IEmissionAllowance>();
+        emissionAllowanceVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Derivative2Choice.EmissionAllowance.Value is required (1..1)."); 
 
         var equityVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Derivative2Choice.IEquity>();
         equityVariantValidator.RuleFor(x => x.UnderlyingType).NotNull().WithMessage("Derivative2Choice.Equity.UnderlyingType is required (1..1)."); 
         equityVariantValidator.RuleFor(x => x.UnderlyingType).SetValidator(equityDerivative3ChoiceValidator!);
 
         var foreignExchangeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Derivative2Choice.IForeignExchange>();
+        foreignExchangeVariantValidator.RuleFor(x => x.ContractSubType).NotDefaultValue().WithMessage("Derivative2Choice.ForeignExchange.ContractSubType is required (1..1)."); 
 
         var interestRateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Derivative2Choice.IInterestRate>();
         interestRateVariantValidator.RuleFor(x => x.UnderlyingType).NotNull().WithMessage("Derivative2Choice.InterestRate.UnderlyingType is required (1..1)."); 

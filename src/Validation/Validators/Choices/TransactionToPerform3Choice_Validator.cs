@@ -32,6 +32,7 @@ public class TransactionToPerform3Choice_Validator : AbstractValidator<ITransact
         var reversalRequestVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransactionToPerform3Choice.IReversalRequest>();
         reversalRequestVariantValidator.When(x => x.ReversalTransaction is not null, () => reversalRequestVariantValidator.RuleFor(x => x.ReversalTransaction).SetValidator(cardPaymentTransaction110Validator!));
         reversalRequestVariantValidator.RuleForEach(x => x.LoyaltyData).SetValidator(loyaltyRequestData2Validator!);
+        reversalRequestVariantValidator.RuleFor(x => x.ReversalReason).NotDefaultValue().WithMessage("TransactionToPerform3Choice.ReversalRequest.ReversalReason is required (1..1)."); 
         reversalRequestVariantValidator.When(x => x.CustomerOrder is not null, () => reversalRequestVariantValidator.RuleFor(x => x.CustomerOrder).SetValidator(customerOrder1Validator!));
 
         this.SetVariantValidators(v =>

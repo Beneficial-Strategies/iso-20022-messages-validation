@@ -23,6 +23,7 @@ public class SettlementDailyFailureReason1Choice_Validator : AbstractValidator<I
         dataVariantValidator.RuleFor(x => x.FailedCash).SetValidator(settlementTotalData1ChoiceValidator!);
 
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SettlementDailyFailureReason1Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SettlementDailyFailureReason1Choice.DataSetAction.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

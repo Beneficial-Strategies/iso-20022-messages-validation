@@ -14,6 +14,8 @@ public partial class SettlementTypeAndAdditionalParameters20Validator : Abstract
     /// <summary>Validates the type.</summary>
     public SettlementTypeAndAdditionalParameters20Validator()
     {
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("SettlementTypeAndAdditionalParameters20.SecuritiesMovementType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("SettlementTypeAndAdditionalParameters20.Payment is required (1..1)."); 
         AddHandWrittenRules();
     }
 

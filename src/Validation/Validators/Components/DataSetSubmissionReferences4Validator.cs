@@ -26,6 +26,7 @@ public partial class DataSetSubmissionReferences4Validator : AbstractValidator<I
         RuleFor(x => x.ForcedMatch).NotDefaultValue().WithMessage("DataSetSubmissionReferences4.ForcedMatch is required (1..1)."); 
         RuleFor(x => x.EstablishedBaselineIdentification).NotNull().WithMessage("DataSetSubmissionReferences4.EstablishedBaselineIdentification is required (1..1)."); 
         RuleFor(x => x.EstablishedBaselineIdentification).SetValidator(documentIdentification3Validator!);
+        RuleFor(x => x.TransactionStatus).NotDefaultValue().WithMessage("DataSetSubmissionReferences4.TransactionStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -23,6 +23,7 @@ public partial class UnsecuredMarketTransaction4Validator : AbstractValidator<IU
         IValidator<ISupplementaryData1> supplementaryData1Validator
     )
     {
+        RuleFor(x => x.ReportedTransactionStatus).NotDefaultValue().WithMessage("UnsecuredMarketTransaction4.ReportedTransactionStatus is required (1..1)."); 
         RuleFor(x => x.ProprietaryTransactionIdentification).NotDefaultValue().WithMessage("UnsecuredMarketTransaction4.ProprietaryTransactionIdentification is required (1..1)."); 
         RuleFor(x => x.CounterpartyIdentification).NotNull().WithMessage("UnsecuredMarketTransaction4.CounterpartyIdentification is required (1..1)."); 
         RuleFor(x => x.CounterpartyIdentification).SetValidator(counterpartyIdentification3ChoiceValidator!);
@@ -30,9 +31,12 @@ public partial class UnsecuredMarketTransaction4Validator : AbstractValidator<IU
         RuleFor(x => x.TradeDate).SetValidator(dateAndDateTimeChoiceValidator!);
         RuleFor(x => x.SettlementDate).NotDefaultValue().WithMessage("UnsecuredMarketTransaction4.SettlementDate is required (1..1)."); 
         RuleFor(x => x.MaturityDate).NotDefaultValue().WithMessage("UnsecuredMarketTransaction4.MaturityDate is required (1..1)."); 
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("UnsecuredMarketTransaction4.TransactionType is required (1..1)."); 
+        RuleFor(x => x.InstrumentType).NotDefaultValue().WithMessage("UnsecuredMarketTransaction4.InstrumentType is required (1..1)."); 
         RuleFor(x => x.TransactionNominalAmount).NotNull().WithMessage("UnsecuredMarketTransaction4.TransactionNominalAmount is required (1..1)."); 
         When(x => x.TransactionNominalAmount is not null, () => RuleFor(x => (string)x.TransactionNominalAmount!.Currency).NotEmpty().WithMessage("UnsecuredMarketTransaction4.TransactionNominalAmount.Currency is required.")); 
         RuleFor(x => x.DealPrice).NotDefaultValue().WithMessage("UnsecuredMarketTransaction4.DealPrice is required (1..1)."); 
+        RuleFor(x => x.RateType).NotDefaultValue().WithMessage("UnsecuredMarketTransaction4.RateType is required (1..1)."); 
         RuleFor(x => x.FloatingRateNote).SetValidator(floatingRateNote2Validator!);
         RuleFor(x => x.CallPutOption).MaximumItems(2).WithMessage("UnsecuredMarketTransaction4.CallPutOption may have at most 2 items."); 
         RuleForEach(x => x.CallPutOption).SetValidator(option12Validator!);

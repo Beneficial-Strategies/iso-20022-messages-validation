@@ -15,6 +15,7 @@ public class SupportLetterType1Choice_Validator : AbstractValidator<ISupportLett
     public SupportLetterType1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SupportLetterType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SupportLetterType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SupportLetterType1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SupportLetterType1Choice.Proprietary.Value is required (1..1)."); 

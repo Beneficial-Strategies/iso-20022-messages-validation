@@ -16,6 +16,8 @@ public partial class SecuritiesOptionSD4Validator : AbstractValidator<ISecuritie
     {
         RuleFor(x => x.PlaceAndName).NotDefaultValue().WithMessage("SecuritiesOptionSD4.PlaceAndName is required (1..1)."); 
         RuleFor(x => x.PayoutNumber).NotDefaultValue().WithMessage("SecuritiesOptionSD4.PayoutNumber is required (1..1)."); 
+        RuleFor(x => x.PayoutType).NotDefaultValue().WithMessage("SecuritiesOptionSD4.PayoutType is required (1..1)."); 
+        RuleFor(x => x.PayoutStatus).NotDefaultValue().WithMessage("SecuritiesOptionSD4.PayoutStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

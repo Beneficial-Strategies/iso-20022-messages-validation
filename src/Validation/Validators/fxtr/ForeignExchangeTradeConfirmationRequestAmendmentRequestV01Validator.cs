@@ -35,6 +35,7 @@ public partial class ForeignExchangeTradeConfirmationRequestAmendmentRequestV01V
         RuleFor(x => x.QueryPeriod).NotNull().WithMessage("ForeignExchangeTradeConfirmationRequestAmendmentRequestV01.QueryPeriod is required (1..1)."); 
         RuleFor(x => x.QueryPeriod).SetValidator(period4Validator!);
         RuleFor(x => x.QueryStartNumber).NotDefaultValue().WithMessage("ForeignExchangeTradeConfirmationRequestAmendmentRequestV01.QueryStartNumber is required (1..1)."); 
+        RuleFor(x => x.QueryTradeStatus).NotDefaultValue().WithMessage("ForeignExchangeTradeConfirmationRequestAmendmentRequestV01.QueryTradeStatus is required (1..1)."); 
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
         AddHandWrittenRules();
     }

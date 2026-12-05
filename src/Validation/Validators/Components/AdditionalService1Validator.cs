@@ -14,6 +14,7 @@ public partial class AdditionalService1Validator : AbstractValidator<IAdditional
     /// <summary>Validates the type.</summary>
     public AdditionalService1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("AdditionalService1.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -15,6 +15,7 @@ public class TaxableIncomePerShareCalculated3Choice_Validator : AbstractValidato
     public TaxableIncomePerShareCalculated3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxableIncomePerShareCalculated3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxableIncomePerShareCalculated3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxableIncomePerShareCalculated3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxableIncomePerShareCalculated3Choice.Proprietary.Value is required (1..1)."); 

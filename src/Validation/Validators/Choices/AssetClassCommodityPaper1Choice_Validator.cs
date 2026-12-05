@@ -15,12 +15,16 @@ public class AssetClassCommodityPaper1Choice_Validator : AbstractValidator<IAsse
     public AssetClassCommodityPaper1Choice_Validator()
     {
         var containerBoardVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityPaper1Choice.IContainerBoard>();
+        containerBoardVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityPaper1Choice.ContainerBoard.BaseProduct is required (1..1)."); 
 
         var newsprintVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityPaper1Choice.INewsprint>();
+        newsprintVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityPaper1Choice.Newsprint.BaseProduct is required (1..1)."); 
 
         var pulpVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityPaper1Choice.IPulp>();
+        pulpVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityPaper1Choice.Pulp.BaseProduct is required (1..1)."); 
 
         var recoveredPaperVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityPaper1Choice.IRecoveredPaper>();
+        recoveredPaperVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityPaper1Choice.RecoveredPaper.BaseProduct is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

@@ -14,6 +14,7 @@ public partial class MetalCommodityPrecious2Validator : AbstractValidator<IMetal
     /// <summary>Validates the type.</summary>
     public MetalCommodityPrecious2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("MetalCommodityPrecious2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

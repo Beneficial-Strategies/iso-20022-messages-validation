@@ -16,9 +16,11 @@ public partial class PendingSettlementStatus2Validator : AbstractValidator<IPend
         IValidator<IGenericIdentification1> genericIdentification1Validator
     )
     {
+        RuleFor(x => x.Reason).NotDefaultValue().WithMessage("PendingSettlementStatus2.Reason is required (1..1)."); 
         RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("PendingSettlementStatus2.ExtendedReason is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("PendingSettlementStatus2.DataSourceScheme is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);
+        RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("PendingSettlementStatus2.NoSpecifiedReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

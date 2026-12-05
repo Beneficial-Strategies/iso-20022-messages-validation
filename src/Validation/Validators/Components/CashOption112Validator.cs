@@ -17,6 +17,7 @@ public partial class CashOption112Validator : AbstractValidator<ICashOption112>
         IValidator<IDateAndDateTime2Choice> dateAndDateTime2ChoiceValidator
     )
     {
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("CashOption112.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.Account).SetValidator(account12ChoiceValidator!);
         RuleFor(x => x.PostingDate).NotNull().WithMessage("CashOption112.PostingDate is required (1..1)."); 
         RuleFor(x => x.PostingDate).SetValidator(dateAndDateTime2ChoiceValidator!);

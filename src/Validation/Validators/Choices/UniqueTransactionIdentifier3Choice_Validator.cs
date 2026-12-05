@@ -15,6 +15,7 @@ public class UniqueTransactionIdentifier3Choice_Validator : AbstractValidator<IU
     public UniqueTransactionIdentifier3Choice_Validator()
     {
         var notAvailableVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UniqueTransactionIdentifier3Choice.INotAvailable>();
+        notAvailableVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("UniqueTransactionIdentifier3Choice.NotAvailable.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UniqueTransactionIdentifier3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("UniqueTransactionIdentifier3Choice.Proprietary.Identification is required (1..1)."); 

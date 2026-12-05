@@ -14,6 +14,8 @@ public partial class EnvironmentalCommodityCarbonRelated1Validator : AbstractVal
     /// <summary>Validates the type.</summary>
     public EnvironmentalCommodityCarbonRelated1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("EnvironmentalCommodityCarbonRelated1.BaseProduct is required (1..1)."); 
+        RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("EnvironmentalCommodityCarbonRelated1.SubProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -15,6 +15,7 @@ public class InterestComputationMethodFormat4Choice_Validator : AbstractValidato
     public InterestComputationMethodFormat4Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InterestComputationMethodFormat4Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InterestComputationMethodFormat4Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InterestComputationMethodFormat4Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("InterestComputationMethodFormat4Choice.Proprietary.Identification is required (1..1)."); 

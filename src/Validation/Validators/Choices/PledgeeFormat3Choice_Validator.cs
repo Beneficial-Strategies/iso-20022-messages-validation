@@ -17,6 +17,7 @@ public class PledgeeFormat3Choice_Validator : AbstractValidator<IPledgeeFormat3C
     )
     {
         var identificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PledgeeFormat3Choice.IIdentification>();
+        identificationVariantValidator.RuleFor(x => x.PledgeeType).NotDefaultValue().WithMessage("PledgeeFormat3Choice.Identification.PledgeeType is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PledgeeFormat3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Type).NotNull().WithMessage("PledgeeFormat3Choice.Proprietary.Type is required (1..1)."); 
@@ -24,6 +25,7 @@ public class PledgeeFormat3Choice_Validator : AbstractValidator<IPledgeeFormat3C
 
         var typeAndIdentificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PledgeeFormat3Choice.ITypeAndIdentification>();
         typeAndIdentificationVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("PledgeeFormat3Choice.TypeAndIdentification.Identification is required (1..1)."); 
+        typeAndIdentificationVariantValidator.RuleFor(x => x.PledgeeType).NotDefaultValue().WithMessage("PledgeeFormat3Choice.TypeAndIdentification.PledgeeType is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

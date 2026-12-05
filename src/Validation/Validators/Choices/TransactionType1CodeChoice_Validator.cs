@@ -15,6 +15,7 @@ public class TransactionType1CodeChoice_Validator : AbstractValidator<ITransacti
     public TransactionType1CodeChoice_Validator()
     {
         var structuredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransactionType1CodeChoice.IStructured>();
+        structuredVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TransactionType1CodeChoice.Structured.Value is required (1..1)."); 
 
         var unstructuredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransactionType1CodeChoice.IUnstructured>();
         unstructuredVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TransactionType1CodeChoice.Unstructured.Value is required (1..1)."); 

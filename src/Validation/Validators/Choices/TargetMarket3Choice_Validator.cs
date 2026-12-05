@@ -15,12 +15,14 @@ public class TargetMarket3Choice_Validator : AbstractValidator<ITargetMarket3Cho
     public TargetMarket3Choice_Validator()
     {
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TargetMarket3Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TargetMarket3Choice.Other.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TargetMarket3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TargetMarket3Choice.Proprietary.Identification is required (1..1)."); 
         proprietaryVariantValidator.RuleFor(x => x.Issuer).NotDefaultValue().WithMessage("TargetMarket3Choice.Proprietary.Issuer is required (1..1)."); 
 
         var typeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TargetMarket3Choice.IType>();
+        typeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TargetMarket3Choice.Type.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

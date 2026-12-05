@@ -16,6 +16,7 @@ public partial class EqualisationMethodologyType2Validator : AbstractValidator<I
         IValidator<IRelatedSubscription1> relatedSubscription1Validator
     )
     {
+        RuleFor(x => x.EqualisationMethodologyTypeCode).NotDefaultValue().WithMessage("EqualisationMethodologyType2.EqualisationMethodologyTypeCode is required (1..1)."); 
         RuleForEach(x => x.RelatedSubscription).SetValidator(relatedSubscription1Validator!);
         AddHandWrittenRules();
     }

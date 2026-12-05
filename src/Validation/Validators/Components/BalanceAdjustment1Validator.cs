@@ -16,6 +16,7 @@ public partial class BalanceAdjustment1Validator : AbstractValidator<IBalanceAdj
         IValidator<IAmountAndDirection34> amountAndDirection34Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("BalanceAdjustment1.Type is required (1..1)."); 
         RuleFor(x => x.Description).NotDefaultValue().WithMessage("BalanceAdjustment1.Description is required (1..1)."); 
         RuleFor(x => x.BalanceAmount).NotNull().WithMessage("BalanceAdjustment1.BalanceAmount is required (1..1)."); 
         RuleFor(x => x.BalanceAmount).SetValidator(amountAndDirection34Validator!);

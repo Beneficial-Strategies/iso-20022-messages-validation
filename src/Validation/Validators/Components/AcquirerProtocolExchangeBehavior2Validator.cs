@@ -17,6 +17,7 @@ public partial class AcquirerProtocolExchangeBehavior2Validator : AbstractValida
         IValidator<IExchangeConfiguration10> exchangeConfiguration10Validator
     )
     {
+        RuleFor(x => x.FinancialCapture).NotDefaultValue().WithMessage("AcquirerProtocolExchangeBehavior2.FinancialCapture is required (1..1)."); 
         RuleFor(x => x.BatchTransfer).SetValidator(exchangeConfiguration9Validator!);
         RuleFor(x => x.CompletionExchange).SetValidator(exchangeConfiguration10Validator!);
         AddHandWrittenRules();

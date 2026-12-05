@@ -14,6 +14,7 @@ public partial class ReportType1Validator : AbstractValidator<IReportType1>
     /// <summary>Validates the type.</summary>
     public ReportType1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ReportType1.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -21,6 +21,7 @@ public class VoteInstructionType3Choice_Validator : AbstractValidator<IVoteInstr
         proprietaryVariantValidator.RuleFor(x => x.Value).SetValidator(genericIdentification30Validator!);
 
         var typeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.VoteInstructionType3Choice.IType>();
+        typeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("VoteInstructionType3Choice.Type.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

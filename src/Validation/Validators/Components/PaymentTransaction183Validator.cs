@@ -24,6 +24,7 @@ public partial class PaymentTransaction183Validator : AbstractValidator<IPayment
     )
     {
         RuleFor(x => x.PaymentTypeInformation).SetValidator(paymentTypeInformation26Validator!);
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("PaymentTransaction183.TransactionType is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).NotNull().WithMessage("PaymentTransaction183.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(transactionIdentifier1Validator!);
         RuleFor(x => x.OriginalTransaction).SetValidator(cardPaymentTransaction148Validator!);

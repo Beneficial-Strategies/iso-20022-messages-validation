@@ -16,6 +16,8 @@ public partial class SettlementTypeAndIdentification3Validator : AbstractValidat
     public SettlementTypeAndIdentification3Validator()
     {
         RuleFor(x => x.TransactionIdentification).NotDefaultValue().WithMessage("SettlementTypeAndIdentification3.TransactionIdentification is required (1..1)."); 
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("SettlementTypeAndIdentification3.SecuritiesMovementType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("SettlementTypeAndIdentification3.Payment is required (1..1)."); 
 
         // ── CoexistenceIdentificationRule ── during the coexistence with ISO 15022, the references named in the list (the transaction and document identifications of the type, and, for a message, those of the components below it that do not carry the rule) are at most 16 characters and do not start or end with a slash or contain two consecutive slashes
         // During ISO 15022 – 20022 coexistence, all transaction and document identifications or references must be 16 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.

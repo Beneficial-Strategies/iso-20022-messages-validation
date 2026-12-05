@@ -18,6 +18,7 @@ public partial class CurrencyControlPackageStatus3Validator : AbstractValidator<
     )
     {
         RuleFor(x => x.PackageIdentification).NotDefaultValue().WithMessage("CurrencyControlPackageStatus3.PackageIdentification is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("CurrencyControlPackageStatus3.Status is required (1..1)."); 
         RuleForEach(x => x.StatusReason).SetValidator(validationStatusReason3Validator!);
         RuleForEach(x => x.RecordStatus).SetValidator(currencyControlRecordStatus3Validator!);
         AddHandWrittenRules();

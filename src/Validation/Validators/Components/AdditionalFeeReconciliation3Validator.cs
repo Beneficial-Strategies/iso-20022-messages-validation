@@ -14,6 +14,8 @@ public partial class AdditionalFeeReconciliation3Validator : AbstractValidator<I
     /// <summary>Validates the type.</summary>
     public AdditionalFeeReconciliation3Validator()
     {
+        RuleFor(x => x.Impact).NotDefaultValue().WithMessage("AdditionalFeeReconciliation3.Impact is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("AdditionalFeeReconciliation3.Type is required (1..1)."); 
         RuleFor(x => x.Amount).NotDefaultValue().WithMessage("AdditionalFeeReconciliation3.Amount is required (1..1)."); 
         RuleFor(x => x.Count).NotDefaultValue().WithMessage("AdditionalFeeReconciliation3.Count is required (1..1)."); 
         AddHandWrittenRules();

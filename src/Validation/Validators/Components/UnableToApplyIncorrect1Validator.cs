@@ -15,6 +15,8 @@ public partial class UnableToApplyIncorrect1Validator : AbstractValidator<IUnabl
     /// <summary>Validates the type.</summary>
     public UnableToApplyIncorrect1Validator()
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("UnableToApplyIncorrect1.Code is required (1..1)."); 
+
         // ── AdditionalIncorrectInformationRule ── if Code equals Narrative: AdditionalIncorrectInformation is present
         // If Code is equal to NARR (Narrative), then AdditionalIncorrectInformation must be present.
         RuleFor(x => x).Custom((x, ctx) =>

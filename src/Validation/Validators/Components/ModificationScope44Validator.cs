@@ -16,6 +16,7 @@ public partial class ModificationScope44Validator : AbstractValidator<IModificat
         IValidator<IDocumentToSend4> documentToSend4Validator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("ModificationScope44.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.ServiceLevelAgreement).NotNull().WithMessage("ModificationScope44.ServiceLevelAgreement is required (1..1)."); 
         RuleFor(x => x.ServiceLevelAgreement).SetValidator(documentToSend4Validator!);
         AddHandWrittenRules();

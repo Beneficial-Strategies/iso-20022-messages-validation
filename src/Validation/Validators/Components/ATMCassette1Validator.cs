@@ -17,6 +17,7 @@ public partial class ATMCassette1Validator : AbstractValidator<IATMCassette1>
     )
     {
         RuleFor(x => x.LogicalIdentification).NotDefaultValue().WithMessage("ATMCassette1.LogicalIdentification is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ATMCassette1.Type is required (1..1)."); 
         RuleForEach(x => x.MediaCounters).SetValidator(aTMCassetteCounters1Validator!);
         AddHandWrittenRules();
     }

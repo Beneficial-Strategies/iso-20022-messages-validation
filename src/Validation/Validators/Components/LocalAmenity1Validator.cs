@@ -14,6 +14,7 @@ public partial class LocalAmenity1Validator : AbstractValidator<ILocalAmenity1>
     /// <summary>Validates the type.</summary>
     public LocalAmenity1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("LocalAmenity1.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

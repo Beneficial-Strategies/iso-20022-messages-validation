@@ -18,6 +18,8 @@ public partial class CustodianDetailsSD1Validator : AbstractValidator<ICustodian
     {
         RuleFor(x => x.PlaceAndName).NotDefaultValue().WithMessage("CustodianDetailsSD1.PlaceAndName is required (1..1)."); 
         RuleFor(x => x.CustodianCorporateActionRecordIdentification).NotDefaultValue().WithMessage("CustodianDetailsSD1.CustodianCorporateActionRecordIdentification is required (1..1)."); 
+        RuleFor(x => x.AgreeIndicator).NotDefaultValue().WithMessage("CustodianDetailsSD1.AgreeIndicator is required (1..1)."); 
+        RuleFor(x => x.CompletenessIndicator).NotDefaultValue().WithMessage("CustodianDetailsSD1.CompletenessIndicator is required (1..1)."); 
         RuleFor(x => x.ReceivingBIC).NotDefaultValue().WithMessage("CustodianDetailsSD1.ReceivingBIC is required (1..1)."); 
         RuleFor(x => x.OriginatingBIC).NotDefaultValue().WithMessage("CustodianDetailsSD1.OriginatingBIC is required (1..1)."); 
         RuleFor(x => x.CompositeNotInSubscriptionFlag).NotDefaultValue().WithMessage("CustodianDetailsSD1.CompositeNotInSubscriptionFlag is required (1..1)."); 

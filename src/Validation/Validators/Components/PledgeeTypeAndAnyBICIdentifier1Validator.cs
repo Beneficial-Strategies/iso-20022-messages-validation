@@ -15,6 +15,7 @@ public partial class PledgeeTypeAndAnyBICIdentifier1Validator : AbstractValidato
     public PledgeeTypeAndAnyBICIdentifier1Validator()
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("PledgeeTypeAndAnyBICIdentifier1.Identification is required (1..1)."); 
+        RuleFor(x => x.PledgeeType).NotDefaultValue().WithMessage("PledgeeTypeAndAnyBICIdentifier1.PledgeeType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

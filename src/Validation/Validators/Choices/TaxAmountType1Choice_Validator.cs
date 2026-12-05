@@ -15,6 +15,7 @@ public class TaxAmountType1Choice_Validator : AbstractValidator<ITaxAmountType1C
     public TaxAmountType1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxAmountType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxAmountType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxAmountType1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxAmountType1Choice.Proprietary.Value is required (1..1)."); 

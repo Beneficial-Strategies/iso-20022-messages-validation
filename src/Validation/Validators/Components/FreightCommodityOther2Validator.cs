@@ -14,6 +14,7 @@ public partial class FreightCommodityOther2Validator : AbstractValidator<IFreigh
     /// <summary>Validates the type.</summary>
     public FreightCommodityOther2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("FreightCommodityOther2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

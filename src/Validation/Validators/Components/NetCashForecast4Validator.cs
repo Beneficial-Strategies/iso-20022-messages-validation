@@ -21,6 +21,7 @@ public partial class NetCashForecast4Validator : AbstractValidator<INetCashForec
         RuleFor(x => x.CashSettlementDate).NotDefaultValue().WithMessage("NetCashForecast4.CashSettlementDate is required (1..1)."); 
         When(x => x.NetAmount is not null, () => RuleFor(x => (string)x.NetAmount!.Currency).NotEmpty().WithMessage("NetCashForecast4.NetAmount.Currency is required.")); 
         RuleFor(x => x.NetUnitsNumber).SetValidator(financialInstrumentQuantity1Validator!);
+        RuleFor(x => x.FlowDirection).NotDefaultValue().WithMessage("NetCashForecast4.FlowDirection is required (1..1)."); 
         RuleFor(x => x.AdditionalBalance).SetValidator(fundBalance1Validator!);
 
         // ── AdditionalBalanceRule ── if AdditionalBalance is present: AdditionalBalance.TotalUnitsFromUnitOrders is present or AdditionalBalance.TotalUnitsFromCashOrders is present or AdditionalBalance.TotalCashFromUnitOrders is present or AdditionalBalance.TotalCashFromCashOrders is present

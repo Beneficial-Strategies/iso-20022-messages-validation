@@ -25,6 +25,7 @@ public partial class SessionManagementRequest4Validator : AbstractValidator<ISes
         RuleFor(x => x.Environment).SetValidator(cardPaymentEnvironment77Validator!);
         RuleFor(x => x.Context).NotNull().WithMessage("SessionManagementRequest4.Context is required (1..1)."); 
         RuleFor(x => x.Context).SetValidator(cardPaymentContext28Validator!);
+        RuleFor(x => x.ServiceContent).NotDefaultValue().WithMessage("SessionManagementRequest4.ServiceContent is required (1..1)."); 
         RuleFor(x => x.LoginRequest).SetValidator(loginRequest3Validator!);
         RuleFor(x => x.LogoutRequest).SetValidator(logoutRequest1Validator!);
         RuleFor(x => x.DiagnosisRequest).SetValidator(diagnosisRequest1Validator!);

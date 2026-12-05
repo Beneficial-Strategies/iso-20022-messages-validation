@@ -18,6 +18,7 @@ public class SafekeepingPlaceFormatChoice_Validator : AbstractValidator<ISafekee
     )
     {
         var identificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SafekeepingPlaceFormatChoice.IIdentification>();
+        identificationVariantValidator.RuleFor(x => x.PlaceSafekeeping).NotDefaultValue().WithMessage("SafekeepingPlaceFormatChoice.Identification.PlaceSafekeeping is required (1..1)."); 
         identificationVariantValidator.When(x => x.Party is not null, () => identificationVariantValidator.RuleFor(x => x.Party).SetValidator(partyIdentification3Validator!));
 
         var identificationAsCountryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SafekeepingPlaceFormatChoice.IIdentificationAsCountry>();

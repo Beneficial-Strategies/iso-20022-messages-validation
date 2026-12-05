@@ -26,6 +26,7 @@ public class SecuritiesTransactionPrice22Choice_Validator : AbstractValidator<IS
         digitalTokenPriceVariantValidator.RuleFor(x => x.DigitalTokenQuantity).SetValidator(digitalTokenAmount2Validator!);
 
         var noPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionPrice22Choice.INoPrice>();
+        noPriceVariantValidator.RuleFor(x => x.Pending).NotDefaultValue().WithMessage("SecuritiesTransactionPrice22Choice.NoPrice.Pending is required (1..1)."); 
         noPriceVariantValidator.When(x => x.Currency is not null, () => noPriceVariantValidator.RuleFor(x => x.Currency!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
         noPriceVariantValidator.RuleForEach(x => x.DigitalToken).SetValidator(digitalTokenAmount2Validator!);
 

@@ -19,6 +19,7 @@ public class StatisticsPerCounterparty16Choice_Validator : AbstractValidator<ISt
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatisticsPerCounterparty16Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("StatisticsPerCounterparty16Choice.DataSetAction.Value is required (1..1)."); 
 
         var reportVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatisticsPerCounterparty16Choice.IReport>();
         reportVariantValidator.RuleFor(x => x.ReferenceDate).NotDefaultValue().WithMessage("StatisticsPerCounterparty16Choice.Report.ReferenceDate is required (1..1)."); 

@@ -18,6 +18,7 @@ public class SecuritiesTransactionPrice3Choice_Validator : AbstractValidator<ISe
         monetaryValueVariantValidator.RuleFor(x => x.Amount).NotDefaultValue().WithMessage("SecuritiesTransactionPrice3Choice.MonetaryValue.Amount is required (1..1)."); 
 
         var pendingPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionPrice3Choice.IPendingPrice>();
+        pendingPriceVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecuritiesTransactionPrice3Choice.PendingPrice.Value is required (1..1)."); 
 
         var percentageVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionPrice3Choice.IPercentage>();
         percentageVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecuritiesTransactionPrice3Choice.Percentage.Value is required (1..1)."); 

@@ -15,6 +15,7 @@ public class SystemMemberStatus1Choice_Validator : AbstractValidator<ISystemMemb
     public SystemMemberStatus1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SystemMemberStatus1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SystemMemberStatus1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SystemMemberStatus1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SystemMemberStatus1Choice.Proprietary.Value is required (1..1)."); 

@@ -14,6 +14,7 @@ public partial class TransactionStatus4Validator : AbstractValidator<ITransactio
     /// <summary>Validates the type.</summary>
     public TransactionStatus4Validator()
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("TransactionStatus4.Status is required (1..1)."); 
         AddHandWrittenRules();
     }
 

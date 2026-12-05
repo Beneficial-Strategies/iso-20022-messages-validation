@@ -15,6 +15,7 @@ public class DateOrBlankQuery2Choice_Validator : AbstractValidator<IDateOrBlankQ
     public DateOrBlankQuery2Choice_Validator()
     {
         var notReportedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DateOrBlankQuery2Choice.INotReported>();
+        notReportedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DateOrBlankQuery2Choice.NotReported.Value is required (1..1)."); 
 
         var rangeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DateOrBlankQuery2Choice.IRange>();
         rangeVariantValidator.RuleFor(x => x.ToDate).NotDefaultValue().WithMessage("DateOrBlankQuery2Choice.Range.ToDate is required (1..1)."); 

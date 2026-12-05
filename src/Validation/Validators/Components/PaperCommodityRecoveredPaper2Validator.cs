@@ -14,6 +14,7 @@ public partial class PaperCommodityRecoveredPaper2Validator : AbstractValidator<
     /// <summary>Validates the type.</summary>
     public PaperCommodityRecoveredPaper2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("PaperCommodityRecoveredPaper2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

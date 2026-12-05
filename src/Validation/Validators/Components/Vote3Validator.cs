@@ -15,6 +15,7 @@ public partial class Vote3Validator : AbstractValidator<IVote3>
     public Vote3Validator()
     {
         RuleFor(x => x.IssuerLabel).NotDefaultValue().WithMessage("Vote3.IssuerLabel is required (1..1)."); 
+        RuleFor(x => x.VoteOption).NotDefaultValue().WithMessage("Vote3.VoteOption is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -21,6 +21,7 @@ public partial class CashBalance12Validator : AbstractValidator<ICashBalance12>
     )
     {
         RuleForEach(x => x.Type).SetValidator(balanceType11ChoiceValidator!);
+        RuleFor(x => x.CounterpartyType).NotDefaultValue().WithMessage("CashBalance12.CounterpartyType is required (1..1)."); 
         RuleForEach(x => x.CounterpartyIdentification).SetValidator(branchAndFinancialInstitutionIdentification6Validator!);
         RuleForEach(x => x.ValueDate).SetValidator(dateAndDateTimeSearch4ChoiceValidator!);
         RuleFor(x => x.ProcessingDate).SetValidator(dateAndDateTimeSearch4ChoiceValidator!);

@@ -17,6 +17,7 @@ public partial class PaymentCard23Validator : AbstractValidator<IPaymentCard23>
         IValidator<IPlainCardData19> plainCardData19Validator
     )
     {
+        RuleFor(x => x.CardDataEntryMode).NotDefaultValue().WithMessage("PaymentCard23.CardDataEntryMode is required (1..1)."); 
         RuleFor(x => x.ProtectedCardData).SetValidator(contentInformationType10Validator!);
         RuleFor(x => x.PlainCardData).SetValidator(plainCardData19Validator!);
         When(x => x.ElectronicPurseBalance is not null, () => RuleFor(x => (string)x.ElectronicPurseBalance!.Currency).NotEmpty().WithMessage("PaymentCard23.ElectronicPurseBalance.Currency is required.")); 

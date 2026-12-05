@@ -14,6 +14,7 @@ public partial class PaymentPeriod2Validator : AbstractValidator<IPaymentPeriod2
     /// <summary>Validates the type.</summary>
     public PaymentPeriod2Validator()
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("PaymentPeriod2.Code is required (1..1)."); 
         AddHandWrittenRules();
     }
 

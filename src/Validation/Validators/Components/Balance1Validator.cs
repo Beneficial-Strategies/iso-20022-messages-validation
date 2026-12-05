@@ -17,6 +17,7 @@ public partial class Balance1Validator : AbstractValidator<IBalance1>
         IValidator<IBalanceQuantity4Choice> balanceQuantity4ChoiceValidator
     )
     {
+        RuleFor(x => x.ShortLongIndicator).NotDefaultValue().WithMessage("Balance1.ShortLongIndicator is required (1..1)."); 
         RuleFor(x => x.Quantity).NotNull().WithMessage("Balance1.Quantity is required (1..1)."); 
         RuleFor(x => x.Quantity).SetValidator(balanceQuantity4ChoiceValidator!);
 

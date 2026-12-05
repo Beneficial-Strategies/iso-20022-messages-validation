@@ -15,6 +15,7 @@ public class VoteThroughNetwork1Choice_Validator : AbstractValidator<IVoteThroug
     public VoteThroughNetwork1Choice_Validator()
     {
         var voteChannelVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.VoteThroughNetwork1Choice.IVoteChannel>();
+        voteChannelVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("VoteThroughNetwork1Choice.VoteChannel.Value is required (1..1)."); 
 
         var voteDirectlyToIssuerVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.VoteThroughNetwork1Choice.IVoteDirectlyToIssuer>();
         voteDirectlyToIssuerVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("VoteThroughNetwork1Choice.VoteDirectlyToIssuer.Value is required (1..1)."); 

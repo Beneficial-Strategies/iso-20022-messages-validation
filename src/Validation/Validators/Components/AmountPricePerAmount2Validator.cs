@@ -16,6 +16,7 @@ public partial class AmountPricePerAmount2Validator : AbstractValidator<IAmountP
     /// <summary>Validates the type.</summary>
     public AmountPricePerAmount2Validator()
     {
+        RuleFor(x => x.AmountPriceType).NotDefaultValue().WithMessage("AmountPricePerAmount2.AmountPriceType is required (1..1)."); 
         RuleFor(x => x.PriceValue).NotNull().WithMessage("AmountPricePerAmount2.PriceValue is required (1..1)."); 
         When(x => x.PriceValue is not null, () => RuleFor(x => (string)x.PriceValue!.Currency).NotEmpty().WithMessage("AmountPricePerAmount2.PriceValue.Currency is required.")); 
         RuleFor(x => x.Amount).NotNull().WithMessage("AmountPricePerAmount2.Amount is required (1..1)."); 

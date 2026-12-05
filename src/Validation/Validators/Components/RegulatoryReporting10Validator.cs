@@ -17,6 +17,7 @@ public partial class RegulatoryReporting10Validator : AbstractValidator<IRegulat
         IValidator<IStructuredRegulatoryReporting5> structuredRegulatoryReporting5Validator
     )
     {
+        RuleFor(x => x.DebitCreditReportingIndicator).NotDefaultValue().WithMessage("RegulatoryReporting10.DebitCreditReportingIndicator is required (1..1)."); 
         RuleFor(x => x.Authority).SetValidator(regulatoryAuthority2Validator!);
         RuleForEach(x => x.Details).SetValidator(structuredRegulatoryReporting5Validator!);
         AddHandWrittenRules();

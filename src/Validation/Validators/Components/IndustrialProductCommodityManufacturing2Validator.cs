@@ -14,6 +14,7 @@ public partial class IndustrialProductCommodityManufacturing2Validator : Abstrac
     /// <summary>Validates the type.</summary>
     public IndustrialProductCommodityManufacturing2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("IndustrialProductCommodityManufacturing2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

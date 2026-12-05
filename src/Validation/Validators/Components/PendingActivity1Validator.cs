@@ -14,6 +14,7 @@ public partial class PendingActivity1Validator : AbstractValidator<IPendingActiv
     /// <summary>Validates the type.</summary>
     public PendingActivity1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("PendingActivity1.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -17,6 +17,7 @@ public class ProcessingStatus70Choice_Validator : AbstractValidator<IProcessingS
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessingStatus70Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ProcessingStatus70Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessingStatus70Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("ProcessingStatus70Choice.Proprietary.Value is required (1..1)."); 

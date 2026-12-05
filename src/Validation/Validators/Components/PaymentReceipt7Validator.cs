@@ -16,6 +16,7 @@ public partial class PaymentReceipt7Validator : AbstractValidator<IPaymentReceip
         IValidator<IActionMessage12> actionMessage12Validator
     )
     {
+        RuleFor(x => x.DocumentQualifier).NotDefaultValue().WithMessage("PaymentReceipt7.DocumentQualifier is required (1..1)."); 
         RuleFor(x => x.OutputContent).NotNull().WithMessage("PaymentReceipt7.OutputContent is required (1..1)."); 
         RuleFor(x => x.OutputContent).SetValidator(actionMessage12Validator!);
         AddHandWrittenRules();

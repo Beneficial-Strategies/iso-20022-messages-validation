@@ -14,6 +14,7 @@ public partial class ProductCharacteristics1Validator : AbstractValidator<IProdu
     /// <summary>Validates the type.</summary>
     public ProductCharacteristics1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ProductCharacteristics1.Type is required (1..1)."); 
         RuleFor(x => x.Characteristics).NotDefaultValue().WithMessage("ProductCharacteristics1.Characteristics is required (1..1)."); 
         AddHandWrittenRules();
     }

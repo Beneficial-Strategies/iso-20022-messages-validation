@@ -26,6 +26,7 @@ public partial class SettlementInformation13Validator : AbstractValidator<ISettl
         IValidator<IBranchAndFinancialInstitutionIdentification4> branchAndFinancialInstitutionIdentification4Validator
     )
     {
+        RuleFor(x => x.SettlementMethod).NotDefaultValue().WithMessage("SettlementInformation13.SettlementMethod is required (1..1)."); 
         RuleFor(x => x.SettlementAccount).SetValidator(cashAccount16Validator!);
         RuleFor(x => x.ClearingSystem).SetValidator(clearingSystemIdentification3ChoiceValidator!);
         RuleFor(x => x.InstructingReimbursementAgent).SetValidator(branchAndFinancialInstitutionIdentification4Validator!);

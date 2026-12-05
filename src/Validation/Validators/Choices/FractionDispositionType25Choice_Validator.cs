@@ -15,6 +15,7 @@ public class FractionDispositionType25Choice_Validator : AbstractValidator<IFrac
     public FractionDispositionType25Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FractionDispositionType25Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FractionDispositionType25Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FractionDispositionType25Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("FractionDispositionType25Choice.Proprietary.Identification is required (1..1)."); 

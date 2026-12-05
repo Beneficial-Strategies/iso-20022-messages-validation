@@ -19,6 +19,7 @@ public partial class InstrumentData1Validator : AbstractValidator<IInstrumentDat
     {
         RuleFor(x => x.Instrument).NotNull().WithMessage("InstrumentData1.Instrument is required (1..1)."); 
         RuleFor(x => x.Instrument).SetValidator(financialInstrumentAttributes140Validator!);
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("InstrumentData1.Status is required (1..1)."); 
         RuleFor(x => x.StatusStartDateTime).NotDefaultValue().WithMessage("InstrumentData1.StatusStartDateTime is required (1..1)."); 
         RuleFor(x => x.TradingVenue).NotDefaultValue().WithMessage("InstrumentData1.TradingVenue is required (1..1)."); 
         RuleFor(x => x.TradingSystem).SetValidator(tradingSystemData3Validator!);

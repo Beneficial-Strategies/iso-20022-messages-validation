@@ -16,6 +16,7 @@ public partial class DocumentGeneralInformation2Validator : AbstractValidator<ID
         IValidator<IBinaryFile1> binaryFile1Validator
     )
     {
+        RuleFor(x => x.DocumentType).NotDefaultValue().WithMessage("DocumentGeneralInformation2.DocumentType is required (1..1)."); 
         RuleFor(x => x.DocumentNumber).NotDefaultValue().WithMessage("DocumentGeneralInformation2.DocumentNumber is required (1..1)."); 
         RuleForEach(x => x.AttachedBinaryFile).SetValidator(binaryFile1Validator!);
         AddHandWrittenRules();

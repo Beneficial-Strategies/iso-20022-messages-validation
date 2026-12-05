@@ -17,6 +17,7 @@ public partial class SecuritiesAccount12Validator : AbstractValidator<ISecuritie
         IValidator<ISecuritiesBalanceType6FormatChoice> securitiesBalanceType6FormatChoiceValidator
     )
     {
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("SecuritiesAccount12.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.AccountOwnerIdentification).SetValidator(partyIdentification2ChoiceValidator!);
         RuleFor(x => x.AccountIdentification).NotDefaultValue().WithMessage("SecuritiesAccount12.AccountIdentification is required (1..1)."); 
         RuleFor(x => x.BalanceType).SetValidator(securitiesBalanceType6FormatChoiceValidator!);

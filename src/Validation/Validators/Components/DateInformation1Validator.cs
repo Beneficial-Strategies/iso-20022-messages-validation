@@ -15,6 +15,7 @@ public partial class DateInformation1Validator : AbstractValidator<IDateInformat
     public DateInformation1Validator()
     {
         RuleFor(x => x.StartDate).NotDefaultValue().WithMessage("DateInformation1.StartDate is required (1..1)."); 
+        RuleFor(x => x.Frequency).NotDefaultValue().WithMessage("DateInformation1.Frequency is required (1..1)."); 
         RuleFor(x => x.Number).NotDefaultValue().WithMessage("DateInformation1.Number is required (1..1)."); 
         AddHandWrittenRules();
     }

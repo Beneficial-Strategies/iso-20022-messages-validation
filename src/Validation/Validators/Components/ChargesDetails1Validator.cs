@@ -14,6 +14,7 @@ public partial class ChargesDetails1Validator : AbstractValidator<IChargesDetail
     /// <summary>Validates the type.</summary>
     public ChargesDetails1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ChargesDetails1.Type is required (1..1)."); 
         RuleFor(x => x.OtherChargesType).NotDefaultValue().WithMessage("ChargesDetails1.OtherChargesType is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("ChargesDetails1.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("ChargesDetails1.Amount.Currency is required.")); 

@@ -14,6 +14,7 @@ public partial class ResponseType1Validator : AbstractValidator<IResponseType1>
     /// <summary>Validates the type.</summary>
     public ResponseType1Validator()
     {
+        RuleFor(x => x.Response).NotDefaultValue().WithMessage("ResponseType1.Response is required (1..1)."); 
         AddHandWrittenRules();
     }
 

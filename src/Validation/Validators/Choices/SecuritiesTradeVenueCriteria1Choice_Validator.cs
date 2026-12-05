@@ -15,6 +15,7 @@ public class SecuritiesTradeVenueCriteria1Choice_Validator : AbstractValidator<I
     public SecuritiesTradeVenueCriteria1Choice_Validator()
     {
         var anyMICVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesTradeVenueCriteria1Choice.IAnyMIC>();
+        anyMICVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecuritiesTradeVenueCriteria1Choice.AnyMIC.Value is required (1..1)."); 
 
         var mICVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesTradeVenueCriteria1Choice.IMIC>();
         mICVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecuritiesTradeVenueCriteria1Choice.MIC.Value is required (1..1)."); 

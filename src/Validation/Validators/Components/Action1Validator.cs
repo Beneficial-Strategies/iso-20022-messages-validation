@@ -16,6 +16,7 @@ public partial class Action1Validator : AbstractValidator<IAction1>
         IValidator<IActionMessage1> actionMessage1Validator
     )
     {
+        RuleFor(x => x.ActionType).NotDefaultValue().WithMessage("Action1.ActionType is required (1..1)."); 
         RuleFor(x => x.MessageToPresent).SetValidator(actionMessage1Validator!);
         AddHandWrittenRules();
     }

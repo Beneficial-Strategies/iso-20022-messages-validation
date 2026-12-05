@@ -16,6 +16,7 @@ public partial class AdditionalFeeReconciliation4Validator : AbstractValidator<I
         IValidator<ISO8583FeeTypeCode> iSO8583FeeTypeCodeValidator
     )
     {
+        RuleFor(x => x.Impact).NotDefaultValue().WithMessage("AdditionalFeeReconciliation4.Impact is required (1..1)."); 
         RuleFor(x => x.Type).NotDefaultValue().WithMessage("AdditionalFeeReconciliation4.Type is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(iSO8583FeeTypeCodeValidator!);
         RuleFor(x => x.Amount).NotDefaultValue().WithMessage("AdditionalFeeReconciliation4.Amount is required (1..1)."); 

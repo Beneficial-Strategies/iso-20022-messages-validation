@@ -21,6 +21,7 @@ public class VoteInstructionForMeetingResolution1Choice_Validator : AbstractVali
         shareholderVariantValidator.When(x => x.Address is not null, () => shareholderVariantValidator.RuleFor(x => x.Address).SetValidator(longPostalAddress2ChoiceValidator!));
 
         var voteIndicationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.VoteInstructionForMeetingResolution1Choice.IVoteIndication>();
+        voteIndicationVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("VoteInstructionForMeetingResolution1Choice.VoteIndication.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

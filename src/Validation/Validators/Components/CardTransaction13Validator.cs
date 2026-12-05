@@ -18,6 +18,7 @@ public partial class CardTransaction13Validator : AbstractValidator<ICardTransac
         IValidator<IResponseType2> responseType2Validator
     )
     {
+        RuleFor(x => x.KeyExchangeType).NotDefaultValue().WithMessage("CardTransaction13.KeyExchangeType is required (1..1)."); 
         RuleFor(x => x.InitiatorDateTime).NotDefaultValue().WithMessage("CardTransaction13.InitiatorDateTime is required (1..1)."); 
         RuleForEach(x => x.RequestedKey).SetValidator(kEKIdentifier3Validator!);
         RuleForEach(x => x.Key).SetValidator(cryptographicKey6Validator!);

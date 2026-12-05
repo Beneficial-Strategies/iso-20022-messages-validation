@@ -16,6 +16,7 @@ public partial class EventContext5Validator : AbstractValidator<IEventContext5>
         IValidator<IPointOfInteractionComponent14> pointOfInteractionComponent14Validator
     )
     {
+        RuleFor(x => x.ServiceType).NotDefaultValue().WithMessage("EventContext5.ServiceType is required (1..1)."); 
         RuleFor(x => x.ComponentIdentification).SetValidator(pointOfInteractionComponent14Validator!);
         AddHandWrittenRules();
     }

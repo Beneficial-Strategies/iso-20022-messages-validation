@@ -14,6 +14,8 @@ public partial class AgriculturalCommoditySeafood1Validator : AbstractValidator<
     /// <summary>Validates the type.</summary>
     public AgriculturalCommoditySeafood1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AgriculturalCommoditySeafood1.BaseProduct is required (1..1)."); 
+        RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AgriculturalCommoditySeafood1.SubProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

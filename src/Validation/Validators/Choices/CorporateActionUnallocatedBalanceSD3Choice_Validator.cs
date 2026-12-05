@@ -17,30 +17,37 @@ public class CorporateActionUnallocatedBalanceSD3Choice_Validator : AbstractVali
     )
     {
         var borrowedBalanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionUnallocatedBalanceSD3Choice.IBorrowedBalance>();
+        borrowedBalanceVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.BorrowedBalance.ShortLongPosition is required (1..1)."); 
         borrowedBalanceVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.BorrowedBalance.Quantity is required (1..1)."); 
         borrowedBalanceVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
 
         var collateralInBalanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionUnallocatedBalanceSD3Choice.ICollateralInBalance>();
+        collateralInBalanceVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.CollateralInBalance.ShortLongPosition is required (1..1)."); 
         collateralInBalanceVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.CollateralInBalance.Quantity is required (1..1)."); 
         collateralInBalanceVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
 
         var collateralOutBalanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionUnallocatedBalanceSD3Choice.ICollateralOutBalance>();
+        collateralOutBalanceVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.CollateralOutBalance.ShortLongPosition is required (1..1)."); 
         collateralOutBalanceVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.CollateralOutBalance.Quantity is required (1..1)."); 
         collateralOutBalanceVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
 
         var onLoanBalanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionUnallocatedBalanceSD3Choice.IOnLoanBalance>();
+        onLoanBalanceVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.OnLoanBalance.ShortLongPosition is required (1..1)."); 
         onLoanBalanceVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.OnLoanBalance.Quantity is required (1..1)."); 
         onLoanBalanceVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
 
         var pendingDeliveryBalanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionUnallocatedBalanceSD3Choice.IPendingDeliveryBalance>();
+        pendingDeliveryBalanceVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.PendingDeliveryBalance.ShortLongPosition is required (1..1)."); 
         pendingDeliveryBalanceVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.PendingDeliveryBalance.Quantity is required (1..1)."); 
         pendingDeliveryBalanceVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
 
         var pendingReceiptBalanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionUnallocatedBalanceSD3Choice.IPendingReceiptBalance>();
+        pendingReceiptBalanceVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.PendingReceiptBalance.ShortLongPosition is required (1..1)."); 
         pendingReceiptBalanceVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.PendingReceiptBalance.Quantity is required (1..1)."); 
         pendingReceiptBalanceVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
 
         var totalEligibleBalanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionUnallocatedBalanceSD3Choice.ITotalEligibleBalance>();
+        totalEligibleBalanceVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.TotalEligibleBalance.ShortLongPosition is required (1..1)."); 
         totalEligibleBalanceVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("CorporateActionUnallocatedBalanceSD3Choice.TotalEligibleBalance.Quantity is required (1..1)."); 
         totalEligibleBalanceVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
 

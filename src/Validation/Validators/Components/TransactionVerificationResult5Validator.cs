@@ -14,6 +14,7 @@ public partial class TransactionVerificationResult5Validator : AbstractValidator
     /// <summary>Validates the type.</summary>
     public TransactionVerificationResult5Validator()
     {
+        RuleFor(x => x.Method).NotDefaultValue().WithMessage("TransactionVerificationResult5.Method is required (1..1)."); 
         AddHandWrittenRules();
     }
 

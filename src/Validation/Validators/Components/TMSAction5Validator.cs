@@ -22,10 +22,12 @@ public partial class TMSAction5Validator : AbstractValidator<ITMSAction5>
         IValidator<IErrorAction2> errorAction2Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("TMSAction5.Type is required (1..1)."); 
         RuleFor(x => x.RemoteAccess).SetValidator(networkParameters5Validator!);
         RuleFor(x => x.TerminalManagerIdentification).SetValidator(genericIdentification71Validator!);
         RuleFor(x => x.DataSetIdentification).SetValidator(dataSetIdentification6Validator!);
         RuleFor(x => x.ProtectedDelegationProof).SetValidator(contentInformationType12Validator!);
+        RuleFor(x => x.Trigger).NotDefaultValue().WithMessage("TMSAction5.Trigger is required (1..1)."); 
         RuleFor(x => x.ReTry).SetValidator(processRetry2Validator!);
         RuleFor(x => x.TimeCondition).SetValidator(processTiming3Validator!);
         RuleForEach(x => x.ErrorAction).SetValidator(errorAction2Validator!);

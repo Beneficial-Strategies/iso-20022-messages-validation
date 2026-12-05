@@ -23,6 +23,7 @@ public class Cleared12Choice_Validator : AbstractValidator<ICleared12Choice>
         intendToClearVariantValidator.When(x => x.CCP is not null, () => intendToClearVariantValidator.RuleFor(x => x.CCP).SetValidator(organisationIdentification10ChoiceValidator!));
 
         var nonClearedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Cleared12Choice.INonCleared>();
+        nonClearedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Cleared12Choice.NonCleared.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

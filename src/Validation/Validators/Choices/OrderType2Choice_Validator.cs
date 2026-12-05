@@ -19,6 +19,7 @@ public class OrderType2Choice_Validator : AbstractValidator<IOrderType2Choice>
         proprietaryVariantValidator.RuleFor(x => x.Issuer).NotDefaultValue().WithMessage("OrderType2Choice.Proprietary.Issuer is required (1..1)."); 
 
         var typeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OrderType2Choice.IType>();
+        typeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OrderType2Choice.Type.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

@@ -19,6 +19,7 @@ public partial class MarketIdentification92Validator : AbstractValidator<IMarket
     {
         RuleFor(x => x.Operating).NotDefaultValue().WithMessage("MarketIdentification92.Operating is required (1..1)."); 
         RuleFor(x => x.Segment).NotDefaultValue().WithMessage("MarketIdentification92.Segment is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("MarketIdentification92.Type is required (1..1)."); 
         RuleFor(x => x.InstitutionName).NotDefaultValue().WithMessage("MarketIdentification92.InstitutionName is required (1..1)."); 
         RuleFor(x => x.Country).NotNull().WithMessage("MarketIdentification92.Country is required (1..1)."); 
         RuleFor(x => x.Country).SetValidator(countryCodeAndName3Validator!);

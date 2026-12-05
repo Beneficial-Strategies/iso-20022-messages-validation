@@ -15,12 +15,22 @@ public class AssetClassCommodityFreight3Choice_Validator : AbstractValidator<IAs
     public AssetClassCommodityFreight3Choice_Validator()
     {
         var containerShipVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFreight3Choice.IContainerShip>();
+        containerShipVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight3Choice.ContainerShip.BaseProduct is required (1..1)."); 
+        containerShipVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight3Choice.ContainerShip.SubProduct is required (1..1)."); 
 
         var dryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFreight3Choice.IDry>();
+        dryVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight3Choice.Dry.BaseProduct is required (1..1)."); 
+        dryVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight3Choice.Dry.SubProduct is required (1..1)."); 
+        dryVariantValidator.RuleFor(x => x.AdditionalSubProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight3Choice.Dry.AdditionalSubProduct is required (1..1)."); 
 
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFreight3Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight3Choice.Other.BaseProduct is required (1..1)."); 
+        otherVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight3Choice.Other.SubProduct is required (1..1)."); 
 
         var wetVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFreight3Choice.IWet>();
+        wetVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight3Choice.Wet.BaseProduct is required (1..1)."); 
+        wetVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight3Choice.Wet.SubProduct is required (1..1)."); 
+        wetVariantValidator.RuleFor(x => x.AdditionalSubProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight3Choice.Wet.AdditionalSubProduct is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

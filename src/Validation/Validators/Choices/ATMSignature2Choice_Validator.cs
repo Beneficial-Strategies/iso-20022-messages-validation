@@ -17,6 +17,7 @@ public class ATMSignature2Choice_Validator : AbstractValidator<IATMSignature2Cho
     )
     {
         var digitalSignatureVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ATMSignature2Choice.IDigitalSignature>();
+        digitalSignatureVariantValidator.RuleFor(x => x.ContentType).NotDefaultValue().WithMessage("ATMSignature2Choice.DigitalSignature.ContentType is required (1..1)."); 
         digitalSignatureVariantValidator.RuleFor(x => x.SignedData).NotNull().WithMessage("ATMSignature2Choice.DigitalSignature.SignedData is required (1..1)."); 
         digitalSignatureVariantValidator.RuleFor(x => x.SignedData).SetValidator(signedData4Validator!);
 

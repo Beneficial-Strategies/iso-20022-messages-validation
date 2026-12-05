@@ -17,6 +17,7 @@ public partial class RetailerEvent6Validator : AbstractValidator<IRetailerEvent6
     )
     {
         RuleFor(x => x.EventTimeStamp).NotDefaultValue().WithMessage("RetailerEvent6.EventTimeStamp is required (1..1)."); 
+        RuleFor(x => x.EventToNotify).NotDefaultValue().WithMessage("RetailerEvent6.EventToNotify is required (1..1)."); 
         RuleFor(x => x.EventContext).SetValidator(eventContext6Validator!);
         AddHandWrittenRules();
     }

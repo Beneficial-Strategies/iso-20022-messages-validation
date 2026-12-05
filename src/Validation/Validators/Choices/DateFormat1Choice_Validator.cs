@@ -15,6 +15,7 @@ public class DateFormat1Choice_Validator : AbstractValidator<IDateFormat1Choice>
     public DateFormat1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DateFormat1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DateFormat1Choice.Code.Value is required (1..1)."); 
 
         var dateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DateFormat1Choice.IDate>();
         dateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DateFormat1Choice.Date.Value is required (1..1)."); 

@@ -19,6 +19,7 @@ public class InstructionProcessingStatus59Choice_Validator : AbstractValidator<I
     )
     {
         var acceptedAndConfirmedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus59Choice.IAcceptedAndConfirmed>();
+        acceptedAndConfirmedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InstructionProcessingStatus59Choice.AcceptedAndConfirmed.Value is required (1..1)."); 
 
         var pendingVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus59Choice.IPending>();
         pendingVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("InstructionProcessingStatus59Choice.Pending.Value is required (1..1)."); 

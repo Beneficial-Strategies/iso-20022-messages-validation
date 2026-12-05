@@ -14,6 +14,7 @@ public partial class ErrorDetails3Validator : AbstractValidator<IErrorDetails3>
     /// <summary>Validates the type.</summary>
     public ErrorDetails3Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ErrorDetails3.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

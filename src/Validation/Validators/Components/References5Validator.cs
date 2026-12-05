@@ -16,6 +16,7 @@ public partial class References5Validator : AbstractValidator<IReferences5>
         IValidator<IMessageIdentification1> messageIdentification1Validator
     )
     {
+        RuleFor(x => x.RequestType).NotDefaultValue().WithMessage("References5.RequestType is required (1..1)."); 
         RuleFor(x => x.MessageIdentification).NotNull().WithMessage("References5.MessageIdentification is required (1..1)."); 
         RuleFor(x => x.MessageIdentification).SetValidator(messageIdentification1Validator!);
         RuleFor(x => x.ProcessIdentification).NotNull().WithMessage("References5.ProcessIdentification is required (1..1)."); 

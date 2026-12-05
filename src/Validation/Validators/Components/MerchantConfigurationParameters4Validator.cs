@@ -16,6 +16,7 @@ public partial class MerchantConfigurationParameters4Validator : AbstractValidat
         IValidator<INetworkParameters6> networkParameters6Validator
     )
     {
+        RuleFor(x => x.ActionType).NotDefaultValue().WithMessage("MerchantConfigurationParameters4.ActionType is required (1..1)."); 
         RuleFor(x => x.Proxy).SetValidator(networkParameters6Validator!);
         AddHandWrittenRules();
     }

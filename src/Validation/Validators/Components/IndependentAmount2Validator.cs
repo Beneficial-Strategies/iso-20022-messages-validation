@@ -16,6 +16,7 @@ public partial class IndependentAmount2Validator : AbstractValidator<IIndependen
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("IndependentAmount2.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("IndependentAmount2.Amount.Currency is required.")); 
+        RuleFor(x => x.Convention).NotDefaultValue().WithMessage("IndependentAmount2.Convention is required (1..1)."); 
         AddHandWrittenRules();
     }
 

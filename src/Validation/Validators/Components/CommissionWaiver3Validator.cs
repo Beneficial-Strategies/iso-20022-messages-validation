@@ -14,6 +14,7 @@ public partial class CommissionWaiver3Validator : AbstractValidator<ICommissionW
     /// <summary>Validates the type.</summary>
     public CommissionWaiver3Validator()
     {
+        RuleFor(x => x.InstructionBasis).NotDefaultValue().WithMessage("CommissionWaiver3.InstructionBasis is required (1..1)."); 
         RuleFor(x => x.ExtendedInstructionBasis).NotDefaultValue().WithMessage("CommissionWaiver3.ExtendedInstructionBasis is required (1..1)."); 
         RuleFor(x => x.WaivedRate).NotDefaultValue().WithMessage("CommissionWaiver3.WaivedRate is required (1..1)."); 
         AddHandWrittenRules();

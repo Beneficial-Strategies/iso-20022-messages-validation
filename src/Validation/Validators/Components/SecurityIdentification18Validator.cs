@@ -14,6 +14,7 @@ public partial class SecurityIdentification18Validator : AbstractValidator<ISecu
     /// <summary>Validates the type.</summary>
     public SecurityIdentification18Validator()
     {
+        RuleFor(x => x.SecurityIdentificationSource).NotDefaultValue().WithMessage("SecurityIdentification18.SecurityIdentificationSource is required (1..1)."); 
         RuleFor(x => x.SecurityIdentification).NotDefaultValue().WithMessage("SecurityIdentification18.SecurityIdentification is required (1..1)."); 
         AddHandWrittenRules();
     }

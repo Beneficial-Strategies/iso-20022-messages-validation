@@ -15,12 +15,15 @@ public class Frequency36Choice_Validator : AbstractValidator<IFrequency36Choice>
     public Frequency36Choice_Validator()
     {
         var periodVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Frequency36Choice.IPeriod>();
+        periodVariantValidator.RuleFor(x => x.Type).NotDefaultValue().WithMessage("Frequency36Choice.Period.Type is required (1..1)."); 
         periodVariantValidator.RuleFor(x => x.CountPerPeriod).NotDefaultValue().WithMessage("Frequency36Choice.Period.CountPerPeriod is required (1..1)."); 
 
         var pointInTimeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Frequency36Choice.IPointInTime>();
+        pointInTimeVariantValidator.RuleFor(x => x.Type).NotDefaultValue().WithMessage("Frequency36Choice.PointInTime.Type is required (1..1)."); 
         pointInTimeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Frequency36Choice.PointInTime.Value is required (1..1)."); 
 
         var typeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Frequency36Choice.IType>();
+        typeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Frequency36Choice.Type.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

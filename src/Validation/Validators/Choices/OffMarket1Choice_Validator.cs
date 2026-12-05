@@ -15,6 +15,7 @@ public class OffMarket1Choice_Validator : AbstractValidator<IOffMarket1Choice>
     public OffMarket1Choice_Validator()
     {
         var offMarketIndicatorVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OffMarket1Choice.IOffMarketIndicator>();
+        offMarketIndicatorVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OffMarket1Choice.OffMarketIndicator.Value is required (1..1)."); 
 
         var systematicInternaliserVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OffMarket1Choice.ISystematicInternaliser>();
         systematicInternaliserVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OffMarket1Choice.SystematicInternaliser.Value is required (1..1)."); 

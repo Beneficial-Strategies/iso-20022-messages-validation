@@ -19,6 +19,7 @@ public partial class AmountAndDirection94Validator : AbstractValidator<IAmountAn
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("AmountAndDirection94.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("AmountAndDirection94.Amount.Currency is required.")); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("AmountAndDirection94.CreditDebitIndicator is required (1..1)."); 
         When(x => x.OriginalCurrencyAndOrderedAmount is not null, () => RuleFor(x => (string)x.OriginalCurrencyAndOrderedAmount!.Currency).NotEmpty().WithMessage("AmountAndDirection94.OriginalCurrencyAndOrderedAmount.Currency is required.")); 
         RuleFor(x => x.ForeignExchangeDetails).SetValidator(foreignExchangeTerms23Validator!);
         RuleFor(x => x.ValueDate).SetValidator(dateAndDateTime2ChoiceValidator!);

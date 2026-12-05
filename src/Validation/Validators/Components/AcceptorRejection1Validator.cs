@@ -14,6 +14,7 @@ public partial class AcceptorRejection1Validator : AbstractValidator<IAcceptorRe
     /// <summary>Validates the type.</summary>
     public AcceptorRejection1Validator()
     {
+        RuleFor(x => x.RejectReason).NotDefaultValue().WithMessage("AcceptorRejection1.RejectReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

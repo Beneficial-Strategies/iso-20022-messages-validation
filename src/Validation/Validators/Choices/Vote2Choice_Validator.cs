@@ -16,6 +16,7 @@ public class Vote2Choice_Validator : AbstractValidator<IVote2Choice>
     {
         var globalVoteInstructionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Vote2Choice.IGlobalVoteInstruction>();
         globalVoteInstructionVariantValidator.RuleFor(x => x.IssuerLabel).NotDefaultValue().WithMessage("Vote2Choice.GlobalVoteInstruction.IssuerLabel is required (1..1)."); 
+        globalVoteInstructionVariantValidator.RuleFor(x => x.VoteOption).NotDefaultValue().WithMessage("Vote2Choice.GlobalVoteInstruction.VoteOption is required (1..1)."); 
 
         var voteInstructionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Vote2Choice.IVoteInstruction>();
         voteInstructionVariantValidator.RuleFor(x => x.IssuerLabel).NotDefaultValue().WithMessage("Vote2Choice.VoteInstruction.IssuerLabel is required (1..1)."); 

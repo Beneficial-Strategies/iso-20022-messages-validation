@@ -58,6 +58,7 @@ public partial class AdministrativeResponseV03Validator : AbstractValidator<IAdm
     {
         RuleFor(x => x.Header).NotNull().WithMessage("AdministrativeResponseV03.Header is required (1..1)."); 
         RuleFor(x => x.Header).SetValidator(header72Validator!);
+        RuleFor(x => x.AdministrativeType).NotDefaultValue().WithMessage("AdministrativeResponseV03.AdministrativeType is required (1..1)."); 
         RuleForEach(x => x.MessageReason).SetValidator(iSO8583MessageReasonCodeValidator!);
         RuleForEach(x => x.LocalData).SetValidator(localData17Validator!);
         RuleFor(x => x.Originator).SetValidator(originatorData2Validator!);

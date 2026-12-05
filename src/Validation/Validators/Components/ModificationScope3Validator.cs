@@ -16,6 +16,7 @@ public partial class ModificationScope3Validator : AbstractValidator<IModificati
         IValidator<ICitizenshipInformation> citizenshipInformationValidator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("ModificationScope3.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.Citizenship).NotNull().WithMessage("ModificationScope3.Citizenship is required (1..1)."); 
         RuleFor(x => x.Citizenship).SetValidator(citizenshipInformationValidator!);
         AddHandWrittenRules();

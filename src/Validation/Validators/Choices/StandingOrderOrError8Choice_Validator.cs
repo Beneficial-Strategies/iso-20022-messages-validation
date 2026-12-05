@@ -32,6 +32,7 @@ public class StandingOrderOrError8Choice_Validator : AbstractValidator<IStanding
         var standingOrderVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StandingOrderOrError8Choice.IStandingOrder>();
         standingOrderVariantValidator.RuleFor(x => x.Amount).NotNull().WithMessage("StandingOrderOrError8Choice.StandingOrder.Amount is required (1..1)."); 
         standingOrderVariantValidator.RuleFor(x => x.Amount).SetValidator(amount2ChoiceValidator!);
+        standingOrderVariantValidator.RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("StandingOrderOrError8Choice.StandingOrder.CreditDebitIndicator is required (1..1)."); 
         standingOrderVariantValidator.When(x => x.Currency is not null, () => standingOrderVariantValidator.RuleFor(x => x.Currency!.Value).SetValidator(activeCurrencyCodeValidator!));
         standingOrderVariantValidator.When(x => x.Type is not null, () => standingOrderVariantValidator.RuleFor(x => x.Type).SetValidator(standingOrderType1ChoiceValidator!));
         standingOrderVariantValidator.When(x => x.AssociatedPoolAccount is not null, () => standingOrderVariantValidator.RuleFor(x => x.AssociatedPoolAccount).SetValidator(accountIdentification4ChoiceValidator!));

@@ -19,6 +19,7 @@ public partial class RejectionReason71Validator : AbstractValidator<IRejectionRe
     {
         RuleFor(x => x.TransactionIdentification).NotNull().WithMessage("RejectionReason71.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(tradeTransactionIdentification24Validator!);
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("RejectionReason71.Status is required (1..1)."); 
         RuleForEach(x => x.DetailedValidationRule).SetValidator(genericValidationRuleIdentification1Validator!);
         AddHandWrittenRules();
     }

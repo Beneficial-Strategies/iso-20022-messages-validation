@@ -20,6 +20,7 @@ public partial class ReversalRequest3Validator : AbstractValidator<IReversalRequ
     {
         RuleFor(x => x.ReversalTransaction).SetValidator(cardPaymentTransaction110Validator!);
         RuleForEach(x => x.LoyaltyData).SetValidator(loyaltyRequestData2Validator!);
+        RuleFor(x => x.ReversalReason).NotDefaultValue().WithMessage("ReversalRequest3.ReversalReason is required (1..1)."); 
         RuleFor(x => x.CustomerOrder).SetValidator(customerOrder1Validator!);
         AddHandWrittenRules();
     }

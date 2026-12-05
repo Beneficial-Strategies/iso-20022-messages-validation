@@ -17,6 +17,7 @@ public class SuspendedStatusReason4Choice_Validator : AbstractValidator<ISuspend
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SuspendedStatusReason4Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SuspendedStatusReason4Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonDetailsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SuspendedStatusReason4Choice.IReasonDetails>();
         reasonDetailsVariantValidator.RuleFor(x => x.Reason).NotNull().WithMessage("SuspendedStatusReason4Choice.ReasonDetails.Reason is required (1..1)."); 

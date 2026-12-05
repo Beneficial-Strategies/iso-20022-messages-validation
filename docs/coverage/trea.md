@@ -14,12 +14,12 @@ a message with a link has them written out.
 | ✅ | `trea.004.001.02` **latest** | Create Non Deliverable Forward Valuation | 156 | 0 | 0 | 0 |
 | ✅ | `trea.005.001.02` **latest** | Amend Non Deliverable Forward Valuation | 159 | 0 | 0 | 0 |
 | ✅ | `trea.006.001.02` **latest** | Cancel Non Deliverable Forward Valuation | 154 | 0 | 0 | 0 |
-| ✅ | `trea.007.001.02` **latest** | Non Deliverable Forward Notification | 265 | 0 | 0 | 1 |
-| ✅ | `trea.008.001.02` **latest** | Status Notification | 16 | 0 | 0 | 1 |
-| ✅ | `trea.009.001.02` **latest** | Create Foreign Exchange Option | 177 | 0 | 1 | 4 |
-| ✅ | `trea.010.001.02` **latest** | Amend Foreign Exchange Option | 180 | 0 | 1 | 4 |
-| ✅ | `trea.011.001.02` **latest** | Cancel Foreign Exchange Option | 177 | 0 | 1 | 4 |
-| ✅ | `trea.012.001.02` **latest** | Foreign Exchange Option Notification | 243 | 0 | 1 | 5 |
+| ✅ | `trea.007.001.02` **latest** | Non Deliverable Forward Notification | 266 | 0 | 0 | 0 |
+| ✅ | `trea.008.001.02` **latest** | Status Notification | 17 | 0 | 0 | 0 |
+| ✅ | `trea.009.001.02` **latest** | Create Foreign Exchange Option | 181 | 0 | 1 | 0 |
+| ✅ | `trea.010.001.02` **latest** | Amend Foreign Exchange Option | 184 | 0 | 1 | 0 |
+| ✅ | `trea.011.001.02` **latest** | Cancel Foreign Exchange Option | 181 | 0 | 1 | 0 |
+| ✅ | `trea.012.001.02` **latest** | Foreign Exchange Option Notification | 248 | 0 | 1 | 0 |
 | ✅ | `trea.013.001.01` **latest** | Withdrawal Notification | 3 | 0 | 0 | 0 |
 
 [All areas](../MessageCoverage.md)

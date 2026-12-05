@@ -18,6 +18,7 @@ public partial class CreditDebitAmount1Validator : AbstractValidator<ICreditDebi
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("CreditDebitAmount1.Amount is required (1..1)."); 
         RuleFor(x => x.Amount).SetValidator(amount2ChoiceValidator!);
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("CreditDebitAmount1.CreditDebitIndicator is required (1..1)."); 
         AddHandWrittenRules();
     }
 

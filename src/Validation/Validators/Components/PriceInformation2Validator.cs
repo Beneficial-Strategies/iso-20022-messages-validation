@@ -21,6 +21,7 @@ public partial class PriceInformation2Validator : AbstractValidator<IPriceInform
     {
         RuleFor(x => x.Value).NotNull().WithMessage("PriceInformation2.Value is required (1..1)."); 
         RuleFor(x => x.Value).SetValidator(priceRateOrAmountOrUnknownChoiceValidator!);
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("PriceInformation2.Type is required (1..1)."); 
         RuleFor(x => x.ExtendedType).NotDefaultValue().WithMessage("PriceInformation2.ExtendedType is required (1..1)."); 
         RuleFor(x => x.SourceOfPrice).SetValidator(priceSourceFormatChoiceValidator!);
         RuleFor(x => x.QuotationDate).SetValidator(dateAndDateTimeChoiceValidator!);

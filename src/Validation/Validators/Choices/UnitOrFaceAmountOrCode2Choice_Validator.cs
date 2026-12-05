@@ -15,6 +15,7 @@ public class UnitOrFaceAmountOrCode2Choice_Validator : AbstractValidator<IUnitOr
     public UnitOrFaceAmountOrCode2Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UnitOrFaceAmountOrCode2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("UnitOrFaceAmountOrCode2Choice.Code.Value is required (1..1)."); 
 
         var faceAmountVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UnitOrFaceAmountOrCode2Choice.IFaceAmount>();
         faceAmountVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("UnitOrFaceAmountOrCode2Choice.FaceAmount.Value is required (1..1)."); 

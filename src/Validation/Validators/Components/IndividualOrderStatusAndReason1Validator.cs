@@ -24,6 +24,7 @@ public partial class IndividualOrderStatusAndReason1Validator : AbstractValidato
         IValidator<IExpectedExecutionDetails1> expectedExecutionDetails1Validator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("IndividualOrderStatusAndReason1.Status is required (1..1)."); 
         RuleFor(x => x.Cancelled).NotNull().WithMessage("IndividualOrderStatusAndReason1.Cancelled is required (1..1)."); 
         RuleFor(x => x.Cancelled).SetValidator(cancelledStatus1Validator!);
         RuleFor(x => x.ConditionallyAccepted).NotNull().WithMessage("IndividualOrderStatusAndReason1.ConditionallyAccepted is required (1..1)."); 

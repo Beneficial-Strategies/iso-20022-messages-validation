@@ -15,6 +15,7 @@ public class OpeningClosing3Choice_Validator : AbstractValidator<IOpeningClosing
     public OpeningClosing3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OpeningClosing3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OpeningClosing3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OpeningClosing3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("OpeningClosing3Choice.Proprietary.Identification is required (1..1)."); 

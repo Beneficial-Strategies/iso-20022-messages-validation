@@ -30,6 +30,7 @@ public partial class ServiceResponse9Validator : AbstractValidator<IServiceRespo
         RuleFor(x => x.Environment).SetValidator(cardPaymentEnvironment81Validator!);
         RuleFor(x => x.Context).NotNull().WithMessage("ServiceResponse9.Context is required (1..1)."); 
         RuleFor(x => x.Context).SetValidator(paymentContext30Validator!);
+        RuleFor(x => x.ServiceContent).NotDefaultValue().WithMessage("ServiceResponse9.ServiceContent is required (1..1)."); 
         RuleFor(x => x.PaymentResponse).SetValidator(paymentResponse7Validator!);
         RuleFor(x => x.ReversalResponse).SetValidator(reversalResponse9Validator!);
         RuleFor(x => x.BalanceInquiryResponse).SetValidator(balanceInquiryResponse6Validator!);

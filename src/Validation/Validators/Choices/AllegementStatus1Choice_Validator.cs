@@ -15,6 +15,7 @@ public class AllegementStatus1Choice_Validator : AbstractValidator<IAllegementSt
     public AllegementStatus1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AllegementStatus1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AllegementStatus1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AllegementStatus1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("AllegementStatus1Choice.Proprietary.Identification is required (1..1)."); 

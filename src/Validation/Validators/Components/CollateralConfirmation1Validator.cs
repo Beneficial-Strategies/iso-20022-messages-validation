@@ -15,6 +15,7 @@ public partial class CollateralConfirmation1Validator : AbstractValidator<IColla
     public CollateralConfirmation1Validator()
     {
         RuleFor(x => x.CollateralSubstitutionRequestIdentification).NotDefaultValue().WithMessage("CollateralConfirmation1.CollateralSubstitutionRequestIdentification is required (1..1)."); 
+        RuleFor(x => x.ConfirmationType).NotDefaultValue().WithMessage("CollateralConfirmation1.ConfirmationType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

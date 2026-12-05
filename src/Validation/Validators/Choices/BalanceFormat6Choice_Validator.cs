@@ -18,22 +18,27 @@ public class BalanceFormat6Choice_Validator : AbstractValidator<IBalanceFormat6C
     )
     {
         var balanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceFormat6Choice.IBalance>();
+        balanceVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("BalanceFormat6Choice.Balance.ShortLongPosition is required (1..1)."); 
         balanceVariantValidator.RuleFor(x => x.QuantityChoice).NotNull().WithMessage("BalanceFormat6Choice.Balance.QuantityChoice is required (1..1)."); 
         balanceVariantValidator.RuleFor(x => x.QuantityChoice).SetValidator(quantity19ChoiceValidator!);
 
         var eligibleBalanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceFormat6Choice.IEligibleBalance>();
+        eligibleBalanceVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("BalanceFormat6Choice.EligibleBalance.ShortLongPosition is required (1..1)."); 
         eligibleBalanceVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("BalanceFormat6Choice.EligibleBalance.Quantity is required (1..1)."); 
         eligibleBalanceVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
 
         var fullPeriodUnitsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceFormat6Choice.IFullPeriodUnits>();
+        fullPeriodUnitsVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("BalanceFormat6Choice.FullPeriodUnits.ShortLongPosition is required (1..1)."); 
         fullPeriodUnitsVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("BalanceFormat6Choice.FullPeriodUnits.Quantity is required (1..1)."); 
         fullPeriodUnitsVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
 
         var notEligibleBalanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceFormat6Choice.INotEligibleBalance>();
+        notEligibleBalanceVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("BalanceFormat6Choice.NotEligibleBalance.ShortLongPosition is required (1..1)."); 
         notEligibleBalanceVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("BalanceFormat6Choice.NotEligibleBalance.Quantity is required (1..1)."); 
         notEligibleBalanceVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
 
         var partWayPeriodUnitsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceFormat6Choice.IPartWayPeriodUnits>();
+        partWayPeriodUnitsVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("BalanceFormat6Choice.PartWayPeriodUnits.ShortLongPosition is required (1..1)."); 
         partWayPeriodUnitsVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("BalanceFormat6Choice.PartWayPeriodUnits.Quantity is required (1..1)."); 
         partWayPeriodUnitsVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
 

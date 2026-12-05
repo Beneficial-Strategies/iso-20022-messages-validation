@@ -20,6 +20,8 @@ public partial class ReportParameters1Validator : AbstractValidator<IReportParam
         RuleFor(x => x.NetPositionIdentification).NotDefaultValue().WithMessage("ReportParameters1.NetPositionIdentification is required (1..1)."); 
         RuleFor(x => x.ReportDateAndTime).NotNull().WithMessage("ReportParameters1.ReportDateAndTime is required (1..1)."); 
         RuleFor(x => x.ReportDateAndTime).SetValidator(dateAndDateTimeChoiceValidator!);
+        RuleFor(x => x.UpdateType).NotDefaultValue().WithMessage("ReportParameters1.UpdateType is required (1..1)."); 
+        RuleFor(x => x.Frequency).NotDefaultValue().WithMessage("ReportParameters1.Frequency is required (1..1)."); 
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("ReportParameters1.ActivityIndicator is required (1..1)."); 
 
         // ReportNumberRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: its sentences compare separate messages (the pages of a report, and reports sent one after the other): not checkable on one message

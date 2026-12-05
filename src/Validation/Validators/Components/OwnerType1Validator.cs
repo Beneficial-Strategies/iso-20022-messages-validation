@@ -16,6 +16,7 @@ public partial class OwnerType1Validator : AbstractValidator<IOwnerType1>
         IValidator<IGenericIdentification1> genericIdentification1Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("OwnerType1.Type is required (1..1)."); 
         RuleFor(x => x.Proprietary).SetValidator(genericIdentification1Validator!);
         AddHandWrittenRules();
     }

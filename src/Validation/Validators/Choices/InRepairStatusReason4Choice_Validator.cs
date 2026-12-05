@@ -17,6 +17,7 @@ public class InRepairStatusReason4Choice_Validator : AbstractValidator<IInRepair
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InRepairStatusReason4Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InRepairStatusReason4Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonDetailsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InRepairStatusReason4Choice.IReasonDetails>();
         reasonDetailsVariantValidator.RuleFor(x => x.Reason).NotNull().WithMessage("InRepairStatusReason4Choice.ReasonDetails.Reason is required (1..1)."); 

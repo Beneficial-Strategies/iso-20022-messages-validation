@@ -18,6 +18,7 @@ public class NamePrefix2Choice_Validator : AbstractValidator<INamePrefix2Choice>
         extendedNamePrefixVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("NamePrefix2Choice.ExtendedNamePrefix.Value is required (1..1)."); 
 
         var namePrefixVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.NamePrefix2Choice.INamePrefix>();
+        namePrefixVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("NamePrefix2Choice.NamePrefix.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

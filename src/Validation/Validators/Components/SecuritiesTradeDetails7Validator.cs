@@ -33,6 +33,8 @@ public partial class SecuritiesTradeDetails7Validator : AbstractValidator<ISecur
         IValidator<IExtension2> extension2Validator
     )
     {
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("SecuritiesTradeDetails7.SecuritiesMovementType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("SecuritiesTradeDetails7.Payment is required (1..1)."); 
         RuleFor(x => x.TradeDate).SetValidator(tradeDate1ChoiceValidator!);
         RuleFor(x => x.SettlementDate).NotNull().WithMessage("SecuritiesTradeDetails7.SettlementDate is required (1..1)."); 
         RuleFor(x => x.SettlementDate).SetValidator(settlementDate1ChoiceValidator!);

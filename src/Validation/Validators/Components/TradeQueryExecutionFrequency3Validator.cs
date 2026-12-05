@@ -17,6 +17,8 @@ public partial class TradeQueryExecutionFrequency3Validator : AbstractValidator<
     /// <summary>Validates the type.</summary>
     public TradeQueryExecutionFrequency3Validator()
     {
+        RuleFor(x => x.FrequencyType).NotDefaultValue().WithMessage("TradeQueryExecutionFrequency3.FrequencyType is required (1..1)."); 
+
         // ── Frequency1Rule ── if FrequencyType equals ADHO: DeliveryDay is present
         // If FrequencyType is Adhoc (ADHO), then DeliveryDay must be present.
         // (the rule is read from the prose (translations/Frequency1Rule.7f826a32.json))

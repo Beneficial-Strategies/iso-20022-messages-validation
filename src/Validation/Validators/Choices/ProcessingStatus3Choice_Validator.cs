@@ -28,12 +28,14 @@ public class ProcessingStatus3Choice_Validator : AbstractValidator<IProcessingSt
         acknowledgedAcceptedVariantValidator.RuleFor(x => x.Value).SetValidator(acknowledgedAcceptedStatus3ChoiceValidator!);
 
         var cancellationRequestedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessingStatus3Choice.ICancellationRequested>();
+        cancellationRequestedVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("ProcessingStatus3Choice.CancellationRequested.NoSpecifiedReason is required (1..1)."); 
 
         var cancelledVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessingStatus3Choice.ICancelled>();
         cancelledVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("ProcessingStatus3Choice.Cancelled.Value is required (1..1)."); 
         cancelledVariantValidator.RuleFor(x => x.Value).SetValidator(cancellationStatus4ChoiceValidator!);
 
         var modificationRequestedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessingStatus3Choice.IModificationRequested>();
+        modificationRequestedVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("ProcessingStatus3Choice.ModificationRequested.NoSpecifiedReason is required (1..1)."); 
 
         var pendingCancellationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessingStatus3Choice.IPendingCancellation>();
         pendingCancellationVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("ProcessingStatus3Choice.PendingCancellation.Value is required (1..1)."); 

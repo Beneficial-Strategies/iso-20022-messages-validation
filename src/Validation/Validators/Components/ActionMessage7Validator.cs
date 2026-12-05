@@ -17,6 +17,7 @@ public partial class ActionMessage7Validator : AbstractValidator<IActionMessage7
         IValidator<IOutputBarcode1> outputBarcode1Validator
     )
     {
+        RuleFor(x => x.MessageDestination).NotDefaultValue().WithMessage("ActionMessage7.MessageDestination is required (1..1)."); 
         RuleFor(x => x.MessageContent).NotDefaultValue().WithMessage("ActionMessage7.MessageContent is required (1..1)."); 
         RuleFor(x => x.MessageContentSignature).SetValidator(contentInformationType21Validator!);
         RuleFor(x => x.OutputBarcode).SetValidator(outputBarcode1Validator!);

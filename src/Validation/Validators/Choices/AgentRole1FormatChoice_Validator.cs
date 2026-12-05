@@ -15,6 +15,7 @@ public class AgentRole1FormatChoice_Validator : AbstractValidator<IAgentRole1For
     public AgentRole1FormatChoice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AgentRole1FormatChoice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AgentRole1FormatChoice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AgentRole1FormatChoice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("AgentRole1FormatChoice.Proprietary.Identification is required (1..1)."); 

@@ -16,6 +16,7 @@ public class CategoryPurpose1Choice_Validator : AbstractValidator<ICategoryPurpo
     public CategoryPurpose1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CategoryPurpose1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CategoryPurpose1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CategoryPurpose1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CategoryPurpose1Choice.Proprietary.Value is required (1..1)."); 

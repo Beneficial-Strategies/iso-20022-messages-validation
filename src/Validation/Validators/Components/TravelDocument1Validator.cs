@@ -14,6 +14,7 @@ public partial class TravelDocument1Validator : AbstractValidator<ITravelDocumen
     /// <summary>Validates the type.</summary>
     public TravelDocument1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("TravelDocument1.Type is required (1..1)."); 
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TravelDocument1.Identification is required (1..1)."); 
         AddHandWrittenRules();
     }

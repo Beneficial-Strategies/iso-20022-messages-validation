@@ -18,6 +18,7 @@ public class CounterpartyTradeNature15Choice_Validator : AbstractValidator<ICoun
     )
     {
         var centralCounterPartyVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CounterpartyTradeNature15Choice.ICentralCounterParty>();
+        centralCounterPartyVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CounterpartyTradeNature15Choice.CentralCounterParty.Value is required (1..1)."); 
 
         var financialInstitutionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CounterpartyTradeNature15Choice.IFinancialInstitution>();
         financialInstitutionVariantValidator.RuleForEach(x => x.Sector).SetValidator(financialPartyClassification2ChoiceValidator!);
@@ -26,6 +27,7 @@ public class CounterpartyTradeNature15Choice_Validator : AbstractValidator<ICoun
         nonFinancialInstitutionVariantValidator.RuleForEach(x => x.Sector).SetValidator(genericIdentification175Validator!);
 
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CounterpartyTradeNature15Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CounterpartyTradeNature15Choice.Other.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

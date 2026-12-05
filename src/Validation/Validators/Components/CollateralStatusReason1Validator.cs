@@ -17,6 +17,7 @@ public partial class CollateralStatusReason1Validator : AbstractValidator<IColla
         IValidator<IStatusReasonInformation10> statusReasonInformation10Validator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("CollateralStatusReason1.Status is required (1..1)."); 
         RuleForEach(x => x.Reason).SetValidator(statusReasonInformation10Validator!);
 
         // ── StatusReasonRule ── if Status equals REJT: Reason is present

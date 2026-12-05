@@ -28,6 +28,7 @@ public class Investment1Choice_Validator : AbstractValidator<IInvestment1Choice>
         var outrightInvestmentVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Investment1Choice.IOutrightInvestment>();
         outrightInvestmentVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("Investment1Choice.OutrightInvestment.Identification is required (1..1)."); 
         outrightInvestmentVariantValidator.RuleFor(x => x.MarketValue).NotNull().WithMessage("Investment1Choice.OutrightInvestment.MarketValue is required (1..1)."); 
+        outrightInvestmentVariantValidator.RuleFor(x => x.FinancialInstrumentType).NotDefaultValue().WithMessage("Investment1Choice.OutrightInvestment.FinancialInstrumentType is required (1..1)."); 
 
         var repurchaseAgreementVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Investment1Choice.IRepurchaseAgreement>();
         repurchaseAgreementVariantValidator.RuleFor(x => x.MaturityDate).NotDefaultValue().WithMessage("Investment1Choice.RepurchaseAgreement.MaturityDate is required (1..1)."); 

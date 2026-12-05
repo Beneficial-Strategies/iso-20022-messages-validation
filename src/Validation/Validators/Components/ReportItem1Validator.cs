@@ -19,6 +19,7 @@ public partial class ReportItem1Validator : AbstractValidator<IReportItem1>
     {
         RuleFor(x => x.AccountIdentification).NotNull().WithMessage("ReportItem1.AccountIdentification is required (1..1)."); 
         RuleFor(x => x.AccountIdentification).SetValidator(securitiesAccount19Validator!);
+        RuleFor(x => x.AccountLevel).NotDefaultValue().WithMessage("ReportItem1.AccountLevel is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentIdentification).SetValidator(securityIdentification19Validator!);
         AddHandWrittenRules();
     }

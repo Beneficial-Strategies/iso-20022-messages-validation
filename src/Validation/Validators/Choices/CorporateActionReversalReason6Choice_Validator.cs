@@ -15,6 +15,7 @@ public class CorporateActionReversalReason6Choice_Validator : AbstractValidator<
     public CorporateActionReversalReason6Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionReversalReason6Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CorporateActionReversalReason6Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionReversalReason6Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CorporateActionReversalReason6Choice.Proprietary.Identification is required (1..1)."); 

@@ -14,6 +14,8 @@ public partial class EnergyCommodityOil1Validator : AbstractValidator<IEnergyCom
     /// <summary>Validates the type.</summary>
     public EnergyCommodityOil1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("EnergyCommodityOil1.BaseProduct is required (1..1)."); 
+        RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("EnergyCommodityOil1.SubProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

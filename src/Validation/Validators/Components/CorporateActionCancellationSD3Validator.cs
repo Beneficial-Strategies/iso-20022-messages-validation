@@ -15,6 +15,7 @@ public partial class CorporateActionCancellationSD3Validator : AbstractValidator
     public CorporateActionCancellationSD3Validator()
     {
         RuleFor(x => x.LinkedCorporateActionIdentification).NotDefaultValue().WithMessage("CorporateActionCancellationSD3.LinkedCorporateActionIdentification is required (1..1)."); 
+        RuleFor(x => x.LinkageType).NotDefaultValue().WithMessage("CorporateActionCancellationSD3.LinkageType is required (1..1)."); 
         RuleFor(x => x.LinkAddedDate).NotDefaultValue().WithMessage("CorporateActionCancellationSD3.LinkAddedDate is required (1..1)."); 
         AddHandWrittenRules();
     }

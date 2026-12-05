@@ -18,6 +18,7 @@ public class ReportItemStatus1Choice_Validator : AbstractValidator<IReportItemSt
     )
     {
         var acceptedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReportItemStatus1Choice.IAccepted>();
+        acceptedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReportItemStatus1Choice.Accepted.Value is required (1..1)."); 
 
         var acceptedWithExceptionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReportItemStatus1Choice.IAcceptedWithException>();
         acceptedWithExceptionVariantValidator.RuleFor(x => x.Exception).NotNull().WithMessage("ReportItemStatus1Choice.AcceptedWithException.Exception is required (1..1)."); 

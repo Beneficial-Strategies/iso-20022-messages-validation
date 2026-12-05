@@ -17,6 +17,7 @@ public partial class AdditionalFee2Validator : AbstractValidator<IAdditionalFee2
         IValidator<IAdditionalData1> additionalData1Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("AdditionalFee2.Type is required (1..1)."); 
         RuleFor(x => x.FeeAmount).NotNull().WithMessage("AdditionalFee2.FeeAmount is required (1..1)."); 
         RuleFor(x => x.FeeAmount).SetValidator(feeAmount3Validator!);
         RuleFor(x => x.FeeReconciliationAmount).SetValidator(feeAmount3Validator!);

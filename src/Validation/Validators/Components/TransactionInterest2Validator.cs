@@ -20,6 +20,7 @@ public partial class TransactionInterest2Validator : AbstractValidator<ITransact
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("TransactionInterest2.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("TransactionInterest2.Amount.Currency is required.")); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("TransactionInterest2.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(interestType1ChoiceValidator!);
         RuleForEach(x => x.Rate).SetValidator(rate3Validator!);
         RuleFor(x => x.FromToDate).SetValidator(dateTimePeriodDetailsValidator!);

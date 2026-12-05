@@ -31,6 +31,7 @@ public partial class KeyExchangeResponseV04Validator : AbstractValidator<IKeyExc
     {
         RuleFor(x => x.Header).NotNull().WithMessage("KeyExchangeResponseV04.Header is required (1..1)."); 
         RuleFor(x => x.Header).SetValidator(header71Validator!);
+        RuleFor(x => x.KeyExchangeFunction).NotDefaultValue().WithMessage("KeyExchangeResponseV04.KeyExchangeFunction is required (1..1)."); 
         RuleForEach(x => x.MessageReason).SetValidator(iSO8583MessageReasonCodeValidator!);
         RuleFor(x => x.Programme).SetValidator(programmeMode5Validator!);
         RuleFor(x => x.SystemTraceAuditNumber).NotDefaultValue().WithMessage("KeyExchangeResponseV04.SystemTraceAuditNumber is required (1..1)."); 

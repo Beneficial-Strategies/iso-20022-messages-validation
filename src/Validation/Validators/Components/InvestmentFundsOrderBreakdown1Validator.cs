@@ -14,6 +14,7 @@ public partial class InvestmentFundsOrderBreakdown1Validator : AbstractValidator
     /// <summary>Validates the type.</summary>
     public InvestmentFundsOrderBreakdown1Validator()
     {
+        RuleFor(x => x.OrderBreakdownType).NotDefaultValue().WithMessage("InvestmentFundsOrderBreakdown1.OrderBreakdownType is required (1..1)."); 
         RuleFor(x => x.ExtendedOrderBreakdownType).NotDefaultValue().WithMessage("InvestmentFundsOrderBreakdown1.ExtendedOrderBreakdownType is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("InvestmentFundsOrderBreakdown1.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("InvestmentFundsOrderBreakdown1.Amount.Currency is required.")); 

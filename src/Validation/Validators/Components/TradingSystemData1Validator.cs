@@ -15,6 +15,8 @@ public partial class TradingSystemData1Validator : AbstractValidator<ITradingSys
     public TradingSystemData1Validator()
     {
         RuleFor(x => x.TradingVenue).NotDefaultValue().WithMessage("TradingSystemData1.TradingVenue is required (1..1)."); 
+        RuleFor(x => x.TradingSystemType).NotDefaultValue().WithMessage("TradingSystemData1.TradingSystemType is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("TradingSystemData1.Status is required (1..1)."); 
         RuleFor(x => x.StatusStartDateTime).NotDefaultValue().WithMessage("TradingSystemData1.StatusStartDateTime is required (1..1)."); 
         AddHandWrittenRules();
     }

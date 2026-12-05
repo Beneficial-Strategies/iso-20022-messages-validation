@@ -15,6 +15,7 @@ public class DocumentAmountType1Choice_Validator : AbstractValidator<IDocumentAm
     public DocumentAmountType1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DocumentAmountType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DocumentAmountType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DocumentAmountType1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DocumentAmountType1Choice.Proprietary.Value is required (1..1)."); 

@@ -18,6 +18,7 @@ public class SecuredCollateral2Choice_Validator : AbstractValidator<ISecuredColl
         multipleCollateralVariantValidator.RuleFor(x => x.ISIN).NotDefaultValue().WithMessage("SecuredCollateral2Choice.MultipleCollateral.ISIN is required (1..1)."); 
 
         var otherCollateralVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuredCollateral2Choice.IOtherCollateral>();
+        otherCollateralVariantValidator.RuleFor(x => x.PoolStatus).NotDefaultValue().WithMessage("SecuredCollateral2Choice.OtherCollateral.PoolStatus is required (1..1)."); 
         otherCollateralVariantValidator.RuleFor(x => x.Type).NotDefaultValue().WithMessage("SecuredCollateral2Choice.OtherCollateral.Type is required (1..1)."); 
         otherCollateralVariantValidator.RuleFor(x => x.Sector).NotDefaultValue().WithMessage("SecuredCollateral2Choice.OtherCollateral.Sector is required (1..1)."); 
 

@@ -15,6 +15,7 @@ public partial class MessageItemCondition2Validator : AbstractValidator<IMessage
     public MessageItemCondition2Validator()
     {
         RuleFor(x => x.ItemIdentification).NotDefaultValue().WithMessage("MessageItemCondition2.ItemIdentification is required (1..1)."); 
+        RuleFor(x => x.Condition).NotDefaultValue().WithMessage("MessageItemCondition2.Condition is required (1..1)."); 
         AddHandWrittenRules();
     }
 

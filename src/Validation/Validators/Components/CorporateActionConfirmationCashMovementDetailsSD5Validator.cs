@@ -17,6 +17,8 @@ public partial class CorporateActionConfirmationCashMovementDetailsSD5Validator 
         IValidator<IFinancialInstrumentQuantity15Choice> financialInstrumentQuantity15ChoiceValidator
     )
     {
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("CorporateActionConfirmationCashMovementDetailsSD5.CreditDebitIndicator is required (1..1)."); 
+        RuleFor(x => x.PayoutType).NotDefaultValue().WithMessage("CorporateActionConfirmationCashMovementDetailsSD5.PayoutType is required (1..1)."); 
         When(x => x.TransactionAmount is not null, () => RuleFor(x => (string)x.TransactionAmount!.Currency).NotEmpty().WithMessage("CorporateActionConfirmationCashMovementDetailsSD5.TransactionAmount.Currency is required.")); 
         RuleFor(x => x.PostingDate).SetValidator(dateFormat48ChoiceValidator!);
         RuleFor(x => x.TransactionQuantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);

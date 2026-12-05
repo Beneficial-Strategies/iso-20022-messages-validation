@@ -22,6 +22,7 @@ public partial class PenaltyRecord4Validator : AbstractValidator<IPenaltyRecord4
     {
         RuleFor(x => x.Identification).NotNull().WithMessage("PenaltyRecord4.Identification is required (1..1)."); 
         RuleFor(x => x.Identification).SetValidator(penaltyIdentification1Validator!);
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("PenaltyRecord4.Type is required (1..1)."); 
         RuleFor(x => x.Status).SetValidator(penaltyStatus2Validator!);
         RuleFor(x => x.ComputedAmount).NotNull().WithMessage("PenaltyRecord4.ComputedAmount is required (1..1)."); 
         RuleFor(x => x.ComputedAmount).SetValidator(amountAndDirection5Validator!);

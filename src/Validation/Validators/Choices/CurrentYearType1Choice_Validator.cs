@@ -15,6 +15,7 @@ public class CurrentYearType1Choice_Validator : AbstractValidator<ICurrentYearTy
     public CurrentYearType1Choice_Validator()
     {
         var currentYearTypeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CurrentYearType1Choice.ICurrentYearType>();
+        currentYearTypeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CurrentYearType1Choice.CurrentYearType.Value is required (1..1)."); 
 
         var extendedCurrentYearTypeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CurrentYearType1Choice.IExtendedCurrentYearType>();
         extendedCurrentYearTypeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CurrentYearType1Choice.ExtendedCurrentYearType.Value is required (1..1)."); 

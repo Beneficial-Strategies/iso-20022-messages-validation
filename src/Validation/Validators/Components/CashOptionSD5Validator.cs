@@ -16,6 +16,8 @@ public partial class CashOptionSD5Validator : AbstractValidator<ICashOptionSD5>
     {
         RuleFor(x => x.PlaceAndName).NotDefaultValue().WithMessage("CashOptionSD5.PlaceAndName is required (1..1)."); 
         RuleFor(x => x.PayoutNumber).NotDefaultValue().WithMessage("CashOptionSD5.PayoutNumber is required (1..1)."); 
+        RuleFor(x => x.PayoutType).NotDefaultValue().WithMessage("CashOptionSD5.PayoutType is required (1..1)."); 
+        RuleFor(x => x.PayoutStatus).NotDefaultValue().WithMessage("CashOptionSD5.PayoutStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

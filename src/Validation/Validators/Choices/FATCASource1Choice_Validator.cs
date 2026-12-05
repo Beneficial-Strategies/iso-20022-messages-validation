@@ -15,6 +15,7 @@ public class FATCASource1Choice_Validator : AbstractValidator<IFATCASource1Choic
     public FATCASource1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FATCASource1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FATCASource1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FATCASource1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("FATCASource1Choice.Proprietary.Identification is required (1..1)."); 

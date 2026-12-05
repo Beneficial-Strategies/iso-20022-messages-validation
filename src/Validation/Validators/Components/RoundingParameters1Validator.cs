@@ -14,6 +14,7 @@ public partial class RoundingParameters1Validator : AbstractValidator<IRoundingP
     /// <summary>Validates the type.</summary>
     public RoundingParameters1Validator()
     {
+        RuleFor(x => x.RoundingDirection).NotDefaultValue().WithMessage("RoundingParameters1.RoundingDirection is required (1..1)."); 
         AddHandWrittenRules();
     }
 

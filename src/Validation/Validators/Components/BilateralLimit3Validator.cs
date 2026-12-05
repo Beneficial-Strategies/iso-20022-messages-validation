@@ -22,6 +22,7 @@ public partial class BilateralLimit3Validator : AbstractValidator<IBilateralLimi
         RuleFor(x => x.CounterpartyIdentification).SetValidator(branchAndFinancialInstitutionIdentification6Validator!);
         RuleFor(x => x.LimitAmount).NotNull().WithMessage("BilateralLimit3.LimitAmount is required (1..1)."); 
         RuleFor(x => x.LimitAmount).SetValidator(amount2ChoiceValidator!);
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("BilateralLimit3.CreditDebitIndicator is required (1..1)."); 
         RuleForEach(x => x.BilateralBalance).SetValidator(cashBalance11Validator!);
         AddHandWrittenRules();
     }

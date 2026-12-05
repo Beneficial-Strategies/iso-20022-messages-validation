@@ -19,6 +19,7 @@ public partial class ATMConfigurationControlComponent1Validator : AbstractValida
     {
         RuleFor(x => x.Environment).NotNull().WithMessage("ATMConfigurationControlComponent1.Environment is required (1..1)."); 
         RuleFor(x => x.Environment).SetValidator(aTMEnvironment7Validator!);
+        RuleFor(x => x.ActionRequired).NotDefaultValue().WithMessage("ATMConfigurationControlComponent1.ActionRequired is required (1..1)."); 
         RuleForEach(x => x.Property).SetValidator(aTMPropertyComponent1Validator!);
         AddHandWrittenRules();
     }

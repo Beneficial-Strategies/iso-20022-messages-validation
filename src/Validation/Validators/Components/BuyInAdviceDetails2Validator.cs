@@ -23,6 +23,8 @@ public partial class BuyInAdviceDetails2Validator : AbstractValidator<IBuyInAdvi
     {
         RuleFor(x => x.Reference).NotNull().WithMessage("BuyInAdviceDetails2.Reference is required (1..1)."); 
         RuleFor(x => x.Reference).SetValidator(references31Validator!);
+        RuleFor(x => x.BuyInState).NotDefaultValue().WithMessage("BuyInAdviceDetails2.BuyInState is required (1..1)."); 
+        RuleFor(x => x.BuyInDeferral).NotDefaultValue().WithMessage("BuyInAdviceDetails2.BuyInDeferral is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentIdentification).SetValidator(securityIdentification19Validator!);
         RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
         RuleFor(x => x.BuyInPrice).SetValidator(rateAndAmountFormat39ChoiceValidator!);

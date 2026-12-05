@@ -17,6 +17,7 @@ public class PendingCancellationReason10Choice_Validator : AbstractValidator<IPe
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingCancellationReason10Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PendingCancellationReason10Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingCancellationReason10Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("PendingCancellationReason10Choice.Proprietary.Value is required (1..1)."); 

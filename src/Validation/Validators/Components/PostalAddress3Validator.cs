@@ -17,6 +17,7 @@ public partial class PostalAddress3Validator : AbstractValidator<IPostalAddress3
         IValidator<INameAndAddress4> nameAndAddress4Validator
     )
     {
+        RuleFor(x => x.AddressType).NotDefaultValue().WithMessage("PostalAddress3.AddressType is required (1..1)."); 
         RuleFor(x => x.MailingIndicator).NotDefaultValue().WithMessage("PostalAddress3.MailingIndicator is required (1..1)."); 
         RuleFor(x => x.RegistrationAddressIndicator).NotDefaultValue().WithMessage("PostalAddress3.RegistrationAddressIndicator is required (1..1)."); 
         RuleFor(x => x.NameAndAddress).NotNull().WithMessage("PostalAddress3.NameAndAddress is required (1..1)."); 

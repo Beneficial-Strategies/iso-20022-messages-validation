@@ -14,6 +14,7 @@ public partial class PointOfInteractionComponent16Validator : AbstractValidator<
     /// <summary>Validates the type.</summary>
     public PointOfInteractionComponent16Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("PointOfInteractionComponent16.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

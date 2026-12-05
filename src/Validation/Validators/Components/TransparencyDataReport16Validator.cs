@@ -20,6 +20,7 @@ public partial class TransparencyDataReport16Validator : AbstractValidator<ITran
     )
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TransparencyDataReport16.Identification is required (1..1)."); 
+        RuleFor(x => x.FinancialInstrumentClassification).NotDefaultValue().WithMessage("TransparencyDataReport16.FinancialInstrumentClassification is required (1..1)."); 
         RuleFor(x => x.Bond).SetValidator(debtInstrument5Validator!);
         RuleFor(x => x.Derivative).SetValidator(derivative3ChoiceValidator!);
 

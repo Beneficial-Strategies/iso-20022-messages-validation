@@ -24,6 +24,7 @@ public class SolicitationFeeRateFormat15Choice_Validator : AbstractValidator<ISo
         amountToQuantityVariantValidator.RuleFor(x => x.Value).SetValidator(amountAndQuantityRatio5Validator!);
 
         var notSpecifiedRateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SolicitationFeeRateFormat15Choice.INotSpecifiedRate>();
+        notSpecifiedRateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SolicitationFeeRateFormat15Choice.NotSpecifiedRate.Value is required (1..1)."); 
 
         var rateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SolicitationFeeRateFormat15Choice.IRate>();
         rateVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("SolicitationFeeRateFormat15Choice.Rate.Value is required (1..1)."); 

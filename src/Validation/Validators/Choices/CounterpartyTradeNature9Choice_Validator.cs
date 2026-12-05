@@ -17,13 +17,17 @@ public class CounterpartyTradeNature9Choice_Validator : AbstractValidator<ICount
     )
     {
         var centralCounterPartyVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CounterpartyTradeNature9Choice.ICentralCounterParty>();
+        centralCounterPartyVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CounterpartyTradeNature9Choice.CentralCounterParty.Value is required (1..1)."); 
 
         var financialInstitutionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CounterpartyTradeNature9Choice.IFinancialInstitution>();
+        financialInstitutionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CounterpartyTradeNature9Choice.FinancialInstitution.Value is required (1..1)."); 
 
         var nonFinancialInstitutionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CounterpartyTradeNature9Choice.INonFinancialInstitution>();
+        nonFinancialInstitutionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CounterpartyTradeNature9Choice.NonFinancialInstitution.Value is required (1..1)."); 
         nonFinancialInstitutionVariantValidator.When(x => x.NonFinancialInstitutionIdentifier is not null, () => nonFinancialInstitutionVariantValidator.RuleFor(x => x.NonFinancialInstitutionIdentifier).SetValidator(nonFinancialInstitutionSector2Validator!));
 
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CounterpartyTradeNature9Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CounterpartyTradeNature9Choice.Other.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

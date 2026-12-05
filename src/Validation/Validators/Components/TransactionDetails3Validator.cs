@@ -30,11 +30,13 @@ public partial class TransactionDetails3Validator : AbstractValidator<ITransacti
         RuleFor(x => x.TradeDateTime).NotDefaultValue().WithMessage("TransactionDetails3.TradeDateTime is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentDetails).NotNull().WithMessage("TransactionDetails3.FinancialInstrumentDetails is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentDetails).SetValidator(financialInstrument15Validator!);
+        RuleFor(x => x.Side).NotDefaultValue().WithMessage("TransactionDetails3.Side is required (1..1)."); 
         RuleFor(x => x.TransactionReportMarker).MaximumItems(10).WithMessage("TransactionDetails3.TransactionReportMarker may have at most 10 items."); 
         RuleForEach(x => x.TransactionReportMarker).SetValidator(partyIdentification24ChoiceValidator!);
         RuleFor(x => x.Counterparty).NotNull().WithMessage("TransactionDetails3.Counterparty is required (1..1)."); 
         RuleFor(x => x.Counterparty).SetValidator(partyIdentification11ChoiceValidator!);
         RuleFor(x => x.Client).SetValidator(partyIdentification23Validator!);
+        RuleFor(x => x.Capacity).NotDefaultValue().WithMessage("TransactionDetails3.Capacity is required (1..1)."); 
         RuleFor(x => x.ExecutedTradePrice).NotNull().WithMessage("TransactionDetails3.ExecutedTradePrice is required (1..1)."); 
         RuleFor(x => x.ExecutedTradePrice).SetValidator(priceRateOrAmountChoiceValidator!);
         RuleFor(x => x.ExecutedTradeQuantity).NotNull().WithMessage("TransactionDetails3.ExecutedTradeQuantity is required (1..1)."); 

@@ -28,6 +28,7 @@ public partial class MeetingEntitlementNotificationV10Validator : AbstractValida
         IValidator<ISupplementaryData1> supplementaryData1Validator
     )
     {
+        RuleFor(x => x.NotificationType).NotDefaultValue().WithMessage("MeetingEntitlementNotificationV10.NotificationType is required (1..1)."); 
         RuleFor(x => x.MeetingReference).NotNull().WithMessage("MeetingEntitlementNotificationV10.MeetingReference is required (1..1)."); 
         RuleFor(x => x.MeetingReference).SetValidator(meetingReference10Validator!);
         RuleFor(x => x.Issuer).NotNull().WithMessage("MeetingEntitlementNotificationV10.Issuer is required (1..1)."); 

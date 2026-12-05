@@ -18,6 +18,7 @@ public partial class OnLinePIN6Validator : AbstractValidator<IOnLinePIN6>
     {
         RuleFor(x => x.EncryptedPINBlock).NotNull().WithMessage("OnLinePIN6.EncryptedPINBlock is required (1..1)."); 
         RuleFor(x => x.EncryptedPINBlock).SetValidator(contentInformationType17Validator!);
+        RuleFor(x => x.PINFormat).NotDefaultValue().WithMessage("OnLinePIN6.PINFormat is required (1..1)."); 
         AddHandWrittenRules();
     }
 

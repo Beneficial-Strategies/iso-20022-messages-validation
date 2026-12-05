@@ -15,6 +15,7 @@ public partial class Vote7Validator : AbstractValidator<IVote7>
     public Vote7Validator()
     {
         RuleFor(x => x.IssuerLabel).NotDefaultValue().WithMessage("Vote7.IssuerLabel is required (1..1)."); 
+        RuleFor(x => x.ResolutionStatus).NotDefaultValue().WithMessage("Vote7.ResolutionStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

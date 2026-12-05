@@ -15,6 +15,8 @@ public partial class RejectedStatusReason5Validator : AbstractValidator<IRejecte
     /// <summary>Validates the type.</summary>
     public RejectedStatusReason5Validator()
     {
+        RuleFor(x => x.Structured).NotDefaultValue().WithMessage("RejectedStatusReason5.Structured is required (1..1)."); 
+
         // ── OtherStatusRule ── if Structured equals OTHR: AdditionalInformation is present
         // If Structured is Other, then AdditionalInformation is mandatory.
         // (the rule is read from the prose (translations/OtherStatusRule.816401e7.json))

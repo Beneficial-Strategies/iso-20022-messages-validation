@@ -23,6 +23,7 @@ public partial class TradeTransactionCorrection13Validator : AbstractValidator<I
         RuleFor(x => x.CounterpartySpecificData).SetValidator(counterpartyData88Validator!);
         RuleFor(x => x.LoanData).SetValidator(transactionLoanData31ChoiceValidator!);
         RuleFor(x => x.CollateralData).SetValidator(transactionCollateralData18ChoiceValidator!);
+        RuleFor(x => x.LevelType).NotDefaultValue().WithMessage("TradeTransactionCorrection13.LevelType is required (1..1)."); 
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
         AddHandWrittenRules();
     }

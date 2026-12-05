@@ -19,6 +19,7 @@ public partial class ATMTransaction47Validator : AbstractValidator<IATMTransacti
     {
         RuleFor(x => x.TransactionIdentification).NotNull().WithMessage("ATMTransaction47.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(transactionIdentifier3Validator!);
+        RuleFor(x => x.TransactionStatus).NotDefaultValue().WithMessage("ATMTransaction47.TransactionStatus is required (1..1)."); 
         RuleFor(x => x.AuthorisationResult).SetValidator(authorisationResult20Validator!);
         AddHandWrittenRules();
     }

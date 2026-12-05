@@ -15,6 +15,7 @@ public class BlockTrade5Choice_Validator : AbstractValidator<IBlockTrade5Choice>
     public BlockTrade5Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BlockTrade5Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BlockTrade5Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BlockTrade5Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("BlockTrade5Choice.Proprietary.Identification is required (1..1)."); 

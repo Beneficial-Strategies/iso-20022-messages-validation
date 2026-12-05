@@ -14,7 +14,9 @@ public partial class Adjustment4Validator : AbstractValidator<IAdjustment4>
     /// <summary>Validates the type.</summary>
     public Adjustment4Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Adjustment4.Type is required (1..1)."); 
         RuleFor(x => x.OtherAdjustmentType).NotDefaultValue().WithMessage("Adjustment4.OtherAdjustmentType is required (1..1)."); 
+        RuleFor(x => x.Direction).NotDefaultValue().WithMessage("Adjustment4.Direction is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("Adjustment4.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("Adjustment4.Amount.Currency is required.")); 
         AddHandWrittenRules();

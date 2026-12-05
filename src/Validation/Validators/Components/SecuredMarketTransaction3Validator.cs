@@ -23,6 +23,7 @@ public partial class SecuredMarketTransaction3Validator : AbstractValidator<ISec
         IValidator<ISupplementaryData1> supplementaryData1Validator
     )
     {
+        RuleFor(x => x.ReportedTransactionStatus).NotDefaultValue().WithMessage("SecuredMarketTransaction3.ReportedTransactionStatus is required (1..1)."); 
         RuleFor(x => x.ProprietaryTransactionIdentification).NotDefaultValue().WithMessage("SecuredMarketTransaction3.ProprietaryTransactionIdentification is required (1..1)."); 
         RuleFor(x => x.CounterpartyIdentification).NotNull().WithMessage("SecuredMarketTransaction3.CounterpartyIdentification is required (1..1)."); 
         RuleFor(x => x.CounterpartyIdentification).SetValidator(counterpartyIdentification2ChoiceValidator!);
@@ -30,8 +31,10 @@ public partial class SecuredMarketTransaction3Validator : AbstractValidator<ISec
         RuleFor(x => x.TradeDate).SetValidator(dateAndDateTimeChoiceValidator!);
         RuleFor(x => x.SettlementDate).NotDefaultValue().WithMessage("SecuredMarketTransaction3.SettlementDate is required (1..1)."); 
         RuleFor(x => x.MaturityDate).NotDefaultValue().WithMessage("SecuredMarketTransaction3.MaturityDate is required (1..1)."); 
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("SecuredMarketTransaction3.TransactionType is required (1..1)."); 
         RuleFor(x => x.TransactionNominalAmount).NotNull().WithMessage("SecuredMarketTransaction3.TransactionNominalAmount is required (1..1)."); 
         When(x => x.TransactionNominalAmount is not null, () => RuleFor(x => (string)x.TransactionNominalAmount!.Currency).NotEmpty().WithMessage("SecuredMarketTransaction3.TransactionNominalAmount.Currency is required.")); 
+        RuleFor(x => x.RateType).NotDefaultValue().WithMessage("SecuredMarketTransaction3.RateType is required (1..1)."); 
         RuleFor(x => x.DealRate).SetValidator(rate2Validator!);
         RuleFor(x => x.FloatingRateRepurchaseAgreement).SetValidator(floatingRateNote2Validator!);
         RuleFor(x => x.Collateral).NotNull().WithMessage("SecuredMarketTransaction3.Collateral is required (1..1)."); 

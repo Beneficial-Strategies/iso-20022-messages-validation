@@ -19,6 +19,7 @@ public class VoteInstructionType1Choice_Validator : AbstractValidator<IVoteInstr
         proprietaryVariantValidator.RuleFor(x => x.Issuer).NotDefaultValue().WithMessage("VoteInstructionType1Choice.Proprietary.Issuer is required (1..1)."); 
 
         var typeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.VoteInstructionType1Choice.IType>();
+        typeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("VoteInstructionType1Choice.Type.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

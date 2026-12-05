@@ -16,6 +16,7 @@ public partial class ResourceContent1Validator : AbstractValidator<IResourceCont
         IValidator<LanguageCode> languageCodeValidator
     )
     {
+        RuleFor(x => x.ResourceType).NotDefaultValue().WithMessage("ResourceContent1.ResourceType is required (1..1)."); 
         When(x => x.Language is not null, () => RuleFor(x => x.Language!.Value).SetValidator(languageCodeValidator!));
         AddHandWrittenRules();
     }
