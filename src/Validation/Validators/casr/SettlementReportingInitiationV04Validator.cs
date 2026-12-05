@@ -44,6 +44,7 @@ public partial class SettlementReportingInitiationV04Validator : AbstractValidat
         RuleForEach(x => x.Programme).SetValidator(programmeMode6Validator!);
         RuleFor(x => x.SystemTraceAuditNumber).NotDefaultValue().WithMessage("SettlementReportingInitiationV04.SystemTraceAuditNumber is required (1..1)."); 
         RuleFor(x => x.TransmissionDateTime).NotDefaultValue().WithMessage("SettlementReportingInitiationV04.TransmissionDateTime is required (1..1)."); 
+        RuleFor(x => x.SettlementReportType).NotDefaultValue().WithMessage("SettlementReportingInitiationV04.SettlementReportType is required (1..1)."); 
         RuleForEach(x => x.MessageReason).SetValidator(iSO8583MessageReasonCodeValidator!);
         RuleFor(x => x.AcquirerSettlementTotals).SetValidator(settlementCategoryTotal3Validator!);
         RuleFor(x => x.IssuerSettlementTotals).SetValidator(settlementCategoryTotal3Validator!);

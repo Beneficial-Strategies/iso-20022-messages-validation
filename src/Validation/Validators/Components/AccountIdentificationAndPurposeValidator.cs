@@ -18,6 +18,7 @@ public partial class AccountIdentificationAndPurposeValidator : AbstractValidato
     {
         RuleFor(x => x.Identification).NotNull().WithMessage("AccountIdentificationAndPurpose.Identification is required (1..1)."); 
         RuleFor(x => x.Identification).SetValidator(accountIdentification1Validator!);
+        RuleFor(x => x.Purpose).NotDefaultValue().WithMessage("AccountIdentificationAndPurpose.Purpose is required (1..1)."); 
         AddHandWrittenRules();
     }
 

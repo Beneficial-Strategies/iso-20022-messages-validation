@@ -15,6 +15,7 @@ public class PortfolioCode1Choice_Validator : AbstractValidator<IPortfolioCode1C
     public PortfolioCode1Choice_Validator()
     {
         var noCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PortfolioCode1Choice.INoCode>();
+        noCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PortfolioCode1Choice.NoCode.Value is required (1..1)."); 
 
         var portfolioVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PortfolioCode1Choice.IPortfolio>();
         portfolioVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PortfolioCode1Choice.Portfolio.Value is required (1..1)."); 

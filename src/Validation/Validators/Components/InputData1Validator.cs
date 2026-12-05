@@ -16,6 +16,9 @@ public partial class InputData1Validator : AbstractValidator<IInputData1>
         IValidator<IActionMessage6> actionMessage6Validator
     )
     {
+        RuleFor(x => x.DeviceType).NotDefaultValue().WithMessage("InputData1.DeviceType is required (1..1)."); 
+        RuleFor(x => x.InformationQualifier).NotDefaultValue().WithMessage("InputData1.InformationQualifier is required (1..1)."); 
+        RuleFor(x => x.InputCommand).NotDefaultValue().WithMessage("InputData1.InputCommand is required (1..1)."); 
         RuleFor(x => x.NotifyCardInputFlag).NotDefaultValue().WithMessage("InputData1.NotifyCardInputFlag is required (1..1)."); 
         RuleFor(x => x.InputText).SetValidator(actionMessage6Validator!);
         AddHandWrittenRules();

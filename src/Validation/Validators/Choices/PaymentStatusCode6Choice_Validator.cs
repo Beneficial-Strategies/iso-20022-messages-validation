@@ -15,8 +15,10 @@ public class PaymentStatusCode6Choice_Validator : AbstractValidator<IPaymentStat
     public PaymentStatusCode6Choice_Validator()
     {
         var finalVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentStatusCode6Choice.IFinal>();
+        finalVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentStatusCode6Choice.Final.Value is required (1..1)."); 
 
         var pendingVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentStatusCode6Choice.IPending>();
+        pendingVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentStatusCode6Choice.Pending.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentStatusCode6Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentStatusCode6Choice.Proprietary.Value is required (1..1)."); 

@@ -15,6 +15,7 @@ public class RateStatus4Choice_Validator : AbstractValidator<IRateStatus4Choice>
     public RateStatus4Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RateStatus4Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RateStatus4Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RateStatus4Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("RateStatus4Choice.Proprietary.Identification is required (1..1)."); 

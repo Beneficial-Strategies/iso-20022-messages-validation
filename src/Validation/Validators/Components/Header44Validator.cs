@@ -19,6 +19,7 @@ public partial class Header44Validator : AbstractValidator<IHeader44>
         IValidator<ITraceability7> traceability7Validator
     )
     {
+        RuleFor(x => x.MessageFunction).NotDefaultValue().WithMessage("Header44.MessageFunction is required (1..1)."); 
         RuleFor(x => x.ProtocolVersion).NotDefaultValue().WithMessage("Header44.ProtocolVersion is required (1..1)."); 
         RuleFor(x => x.CreationDateTime).NotDefaultValue().WithMessage("Header44.CreationDateTime is required (1..1)."); 
         RuleFor(x => x.BatchManagementInformation).SetValidator(batchManagementInformation1Validator!);

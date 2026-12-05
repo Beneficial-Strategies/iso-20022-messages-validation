@@ -21,8 +21,11 @@ public class TransferStatus1Choice_Validator : AbstractValidator<ITransferStatus
         cancellationPendingVariantValidator.RuleFor(x => x.Reason).NotDefaultValue().WithMessage("TransferStatus1Choice.CancellationPending.Reason is required (1..1)."); 
         cancellationPendingVariantValidator.RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("TransferStatus1Choice.CancellationPending.DataSourceScheme is required (1..1)."); 
         cancellationPendingVariantValidator.RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);
+        cancellationPendingVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("TransferStatus1Choice.CancellationPending.NoSpecifiedReason is required (1..1)."); 
 
         var cancelledVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransferStatus1Choice.ICancelled>();
+        cancelledVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("TransferStatus1Choice.Cancelled.NoSpecifiedReason is required (1..1)."); 
+        cancelledVariantValidator.RuleFor(x => x.Reason).NotDefaultValue().WithMessage("TransferStatus1Choice.Cancelled.Reason is required (1..1)."); 
         cancelledVariantValidator.RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("TransferStatus1Choice.Cancelled.ExtendedReason is required (1..1)."); 
         cancelledVariantValidator.RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("TransferStatus1Choice.Cancelled.DataSourceScheme is required (1..1)."); 
         cancelledVariantValidator.RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);
@@ -31,16 +34,20 @@ public class TransferStatus1Choice_Validator : AbstractValidator<ITransferStatus
         failedSettlementVariantValidator.RuleFor(x => x.Reason).NotDefaultValue().WithMessage("TransferStatus1Choice.FailedSettlement.Reason is required (1..1)."); 
         failedSettlementVariantValidator.RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("TransferStatus1Choice.FailedSettlement.DataSourceScheme is required (1..1)."); 
         failedSettlementVariantValidator.RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);
+        failedSettlementVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("TransferStatus1Choice.FailedSettlement.NoSpecifiedReason is required (1..1)."); 
 
         var inRepairVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransferStatus1Choice.IInRepair>();
         inRepairVariantValidator.RuleFor(x => x.Reason).NotDefaultValue().WithMessage("TransferStatus1Choice.InRepair.Reason is required (1..1)."); 
         inRepairVariantValidator.RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("TransferStatus1Choice.InRepair.DataSourceScheme is required (1..1)."); 
         inRepairVariantValidator.RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);
+        inRepairVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("TransferStatus1Choice.InRepair.NoSpecifiedReason is required (1..1)."); 
 
         var pendingSettlementVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransferStatus1Choice.IPendingSettlement>();
+        pendingSettlementVariantValidator.RuleFor(x => x.Reason).NotDefaultValue().WithMessage("TransferStatus1Choice.PendingSettlement.Reason is required (1..1)."); 
         pendingSettlementVariantValidator.RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("TransferStatus1Choice.PendingSettlement.ExtendedReason is required (1..1)."); 
         pendingSettlementVariantValidator.RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("TransferStatus1Choice.PendingSettlement.DataSourceScheme is required (1..1)."); 
         pendingSettlementVariantValidator.RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);
+        pendingSettlementVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("TransferStatus1Choice.PendingSettlement.NoSpecifiedReason is required (1..1)."); 
 
         var rejectedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransferStatus1Choice.IRejected>();
         rejectedVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("TransferStatus1Choice.Rejected.Value is required (1..1)."); 
@@ -50,10 +57,14 @@ public class TransferStatus1Choice_Validator : AbstractValidator<ITransferStatus
         reversedVariantValidator.RuleFor(x => x.Reason).NotDefaultValue().WithMessage("TransferStatus1Choice.Reversed.Reason is required (1..1)."); 
         reversedVariantValidator.RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("TransferStatus1Choice.Reversed.DataSourceScheme is required (1..1)."); 
         reversedVariantValidator.RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);
+        reversedVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("TransferStatus1Choice.Reversed.NoSpecifiedReason is required (1..1)."); 
 
         var statusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransferStatus1Choice.IStatus>();
+        statusVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TransferStatus1Choice.Status.Value is required (1..1)."); 
 
         var unmatchedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransferStatus1Choice.IUnmatched>();
+        unmatchedVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("TransferStatus1Choice.Unmatched.NoSpecifiedReason is required (1..1)."); 
+        unmatchedVariantValidator.RuleFor(x => x.Reason).NotDefaultValue().WithMessage("TransferStatus1Choice.Unmatched.Reason is required (1..1)."); 
         unmatchedVariantValidator.RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("TransferStatus1Choice.Unmatched.ExtendedReason is required (1..1)."); 
         unmatchedVariantValidator.RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("TransferStatus1Choice.Unmatched.DataSourceScheme is required (1..1)."); 
         unmatchedVariantValidator.RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);

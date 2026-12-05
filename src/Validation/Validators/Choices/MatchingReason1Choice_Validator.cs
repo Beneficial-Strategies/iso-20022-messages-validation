@@ -17,6 +17,7 @@ public class MatchingReason1Choice_Validator : AbstractValidator<IMatchingReason
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MatchingReason1Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("MatchingReason1Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MatchingReason1Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Code).NotNull().WithMessage("MatchingReason1Choice.Reason.Code is required (1..1)."); 

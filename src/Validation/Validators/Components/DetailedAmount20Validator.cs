@@ -16,6 +16,7 @@ public partial class DetailedAmount20Validator : AbstractValidator<IDetailedAmou
         IValidator<IAmount5> amount5Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("DetailedAmount20.Type is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("DetailedAmount20.Amount is required (1..1)."); 
         RuleFor(x => x.Amount).SetValidator(amount5Validator!);
         AddHandWrittenRules();

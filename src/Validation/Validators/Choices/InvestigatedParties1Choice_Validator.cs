@@ -15,6 +15,7 @@ public class InvestigatedParties1Choice_Validator : AbstractValidator<IInvestiga
     public InvestigatedParties1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InvestigatedParties1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InvestigatedParties1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InvestigatedParties1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InvestigatedParties1Choice.Proprietary.Value is required (1..1)."); 

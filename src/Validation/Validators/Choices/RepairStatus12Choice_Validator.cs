@@ -17,6 +17,7 @@ public class RepairStatus12Choice_Validator : AbstractValidator<IRepairStatus12C
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RepairStatus12Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RepairStatus12Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RepairStatus12Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Code).NotNull().WithMessage("RepairStatus12Choice.Reason.Code is required (1..1)."); 

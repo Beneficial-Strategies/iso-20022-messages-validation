@@ -22,6 +22,7 @@ public class ClearingExceptionOrExemption3Choice_Validator : AbstractValidator<I
         counterpartiesVariantValidator.When(x => x.OtherCounterparty is not null, () => counterpartiesVariantValidator.RuleFor(x => x.OtherCounterparty).SetValidator(nonClearingReason2Validator!));
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ClearingExceptionOrExemption3Choice.IReason>();
+        reasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ClearingExceptionOrExemption3Choice.Reason.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

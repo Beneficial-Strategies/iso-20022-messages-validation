@@ -15,6 +15,7 @@ public partial class Quantity17Validator : AbstractValidator<IQuantity17>
     public Quantity17Validator()
     {
         RuleFor(x => x.Value).NotDefaultValue().WithMessage("Quantity17.Value is required (1..1)."); 
+        RuleFor(x => x.UnitOfMeasure).NotDefaultValue().WithMessage("Quantity17.UnitOfMeasure is required (1..1)."); 
         AddHandWrittenRules();
     }
 

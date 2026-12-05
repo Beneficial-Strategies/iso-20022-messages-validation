@@ -19,6 +19,7 @@ public partial class ClearingMember1Validator : AbstractValidator<IClearingMembe
     {
         RuleFor(x => x.Identification).NotNull().WithMessage("ClearingMember1.Identification is required (1..1)."); 
         RuleFor(x => x.Identification).SetValidator(partyIdentification118ChoiceValidator!);
+        RuleFor(x => x.CreditQuality).NotDefaultValue().WithMessage("ClearingMember1.CreditQuality is required (1..1)."); 
         RuleFor(x => x.UltimateParentIdentification).SetValidator(partyIdentification118ChoiceValidator!);
         RuleFor(x => x.FuturesCommissionMerchantIndicator).NotDefaultValue().WithMessage("ClearingMember1.FuturesCommissionMerchantIndicator is required (1..1)."); 
         RuleFor(x => x.MembershipValidFrom).NotDefaultValue().WithMessage("ClearingMember1.MembershipValidFrom is required (1..1)."); 

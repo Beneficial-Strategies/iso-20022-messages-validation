@@ -15,6 +15,7 @@ public partial class ReportedAmount1Validator : AbstractValidator<IReportedAmoun
     public ReportedAmount1Validator()
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ReportedAmount1.Identification is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ReportedAmount1.Type is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("ReportedAmount1.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("ReportedAmount1.Amount.Currency is required.")); 
         AddHandWrittenRules();

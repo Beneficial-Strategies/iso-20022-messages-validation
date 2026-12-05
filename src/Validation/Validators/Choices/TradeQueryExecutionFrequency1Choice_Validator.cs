@@ -15,11 +15,13 @@ public class TradeQueryExecutionFrequency1Choice_Validator : AbstractValidator<I
     public TradeQueryExecutionFrequency1Choice_Validator()
     {
         var dailyVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeQueryExecutionFrequency1Choice.IDaily>();
+        dailyVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradeQueryExecutionFrequency1Choice.Daily.Value is required (1..1)."); 
 
         var monthlyVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeQueryExecutionFrequency1Choice.IMonthly>();
         monthlyVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradeQueryExecutionFrequency1Choice.Monthly.Value is required (1..1)."); 
 
         var weeklyVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeQueryExecutionFrequency1Choice.IWeekly>();
+        weeklyVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradeQueryExecutionFrequency1Choice.Weekly.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

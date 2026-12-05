@@ -17,6 +17,7 @@ public class AccountStatusUpdateInstructionReason1Choice_Validator : AbstractVal
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AccountStatusUpdateInstructionReason1Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AccountStatusUpdateInstructionReason1Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AccountStatusUpdateInstructionReason1Choice.IReason>();
         reasonVariantValidator.When(x => x.Code is not null, () => reasonVariantValidator.RuleFor(x => x.Code).SetValidator(accountStatusUpdateInstructionReason2ChoiceValidator!));

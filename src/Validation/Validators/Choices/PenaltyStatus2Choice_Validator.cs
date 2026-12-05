@@ -17,6 +17,7 @@ public class PenaltyStatus2Choice_Validator : AbstractValidator<IPenaltyStatus2C
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PenaltyStatus2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PenaltyStatus2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PenaltyStatus2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("PenaltyStatus2Choice.Proprietary.Value is required (1..1)."); 

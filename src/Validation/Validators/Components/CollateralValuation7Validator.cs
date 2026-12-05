@@ -14,6 +14,7 @@ public partial class CollateralValuation7Validator : AbstractValidator<ICollater
     /// <summary>Validates the type.</summary>
     public CollateralValuation7Validator()
     {
+        RuleFor(x => x.PoolStatus).NotDefaultValue().WithMessage("CollateralValuation7.PoolStatus is required (1..1)."); 
         RuleFor(x => x.Type).NotDefaultValue().WithMessage("CollateralValuation7.Type is required (1..1)."); 
         RuleFor(x => x.Sector).NotDefaultValue().WithMessage("CollateralValuation7.Sector is required (1..1)."); 
         When(x => x.NominalAmount is not null, () => RuleFor(x => (string)x.NominalAmount!.Currency).NotEmpty().WithMessage("CollateralValuation7.NominalAmount.Currency is required.")); 

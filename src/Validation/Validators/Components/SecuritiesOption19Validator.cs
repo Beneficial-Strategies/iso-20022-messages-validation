@@ -21,6 +21,7 @@ public partial class SecuritiesOption19Validator : AbstractValidator<ISecurities
     {
         RuleFor(x => x.SecurityIdentification).NotNull().WithMessage("SecuritiesOption19.SecurityIdentification is required (1..1)."); 
         RuleFor(x => x.SecurityIdentification).SetValidator(securityIdentification14Validator!);
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("SecuritiesOption19.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.PostingQuantity).NotNull().WithMessage("SecuritiesOption19.PostingQuantity is required (1..1)."); 
         RuleFor(x => x.PostingQuantity).SetValidator(quantity6ChoiceValidator!);
         RuleFor(x => x.PostingDate).NotNull().WithMessage("SecuritiesOption19.PostingDate is required (1..1)."); 

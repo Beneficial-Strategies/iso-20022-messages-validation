@@ -42,6 +42,7 @@ public class OrderStatus6Choice_Validator : AbstractValidator<IOrderStatus6Choic
         rejectedVariantValidator.RuleFor(x => x.Value).SetValidator(rejectedStatus14Validator!);
 
         var statusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OrderStatus6Choice.IStatus>();
+        statusVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OrderStatus6Choice.Status.Value is required (1..1)."); 
 
         var suspendedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OrderStatus6Choice.ISuspended>();
         suspendedVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("OrderStatus6Choice.Suspended.Value is required (1..1)."); 

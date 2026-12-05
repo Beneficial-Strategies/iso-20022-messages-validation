@@ -20,12 +20,15 @@ public partial class InvestmentFundTransaction3Validator : AbstractValidator<IIn
         IValidator<IUnitPrice11> unitPrice11Validator
     )
     {
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("InvestmentFundTransaction3.TransactionType is required (1..1)."); 
         RuleFor(x => x.ExtendedTransactionType).NotDefaultValue().WithMessage("InvestmentFundTransaction3.ExtendedTransactionType is required (1..1)."); 
+        RuleFor(x => x.CorporateActionEventType).NotDefaultValue().WithMessage("InvestmentFundTransaction3.CorporateActionEventType is required (1..1)."); 
         RuleFor(x => x.ExtendedCorporateActionEventType).NotDefaultValue().WithMessage("InvestmentFundTransaction3.ExtendedCorporateActionEventType is required (1..1)."); 
         RuleFor(x => x.SettledTransactionIndicator).NotDefaultValue().WithMessage("InvestmentFundTransaction3.SettledTransactionIndicator is required (1..1)."); 
         RuleFor(x => x.RegisteredTransactionIndicator).NotDefaultValue().WithMessage("InvestmentFundTransaction3.RegisteredTransactionIndicator is required (1..1)."); 
         RuleFor(x => x.UnitsQuantity).NotNull().WithMessage("InvestmentFundTransaction3.UnitsQuantity is required (1..1)."); 
         RuleFor(x => x.UnitsQuantity).SetValidator(financialInstrumentQuantity1Validator!);
+        RuleFor(x => x.CreditDebit).NotDefaultValue().WithMessage("InvestmentFundTransaction3.CreditDebit is required (1..1)."); 
         When(x => x.SettlementAmount is not null, () => RuleFor(x => (string)x.SettlementAmount!.Currency).NotEmpty().WithMessage("InvestmentFundTransaction3.SettlementAmount.Currency is required.")); 
         RuleFor(x => x.TradeDateTime).NotNull().WithMessage("InvestmentFundTransaction3.TradeDateTime is required (1..1)."); 
         RuleFor(x => x.TradeDateTime).SetValidator(dateAndDateTimeChoiceValidator!);

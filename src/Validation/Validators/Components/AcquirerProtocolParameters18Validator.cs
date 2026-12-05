@@ -20,6 +20,7 @@ public partial class AcquirerProtocolParameters18Validator : AbstractValidator<I
         IValidator<IMessageItemCondition2> messageItemCondition2Validator
     )
     {
+        RuleFor(x => x.ActionType).NotDefaultValue().WithMessage("AcquirerProtocolParameters18.ActionType is required (1..1)."); 
         RuleFor(x => x.AcquirerIdentification).NotEmpty().WithMessage("AcquirerProtocolParameters18.AcquirerIdentification must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.AcquirerIdentification).SetValidator(genericIdentification176Validator!);
         RuleFor(x => x.Version).NotDefaultValue().WithMessage("AcquirerProtocolParameters18.Version is required (1..1)."); 

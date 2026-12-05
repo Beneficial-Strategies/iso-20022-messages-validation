@@ -20,6 +20,7 @@ public partial class MeetingNotice2Validator : AbstractValidator<IMeetingNotice2
         IValidator<IDateFormat3Choice> dateFormat3ChoiceValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("MeetingNotice2.Type is required (1..1)."); 
         RuleFor(x => x.AttendanceRequired).NotDefaultValue().WithMessage("MeetingNotice2.AttendanceRequired is required (1..1)."); 
         RuleFor(x => x.AttendanceConfirmationDeadline).SetValidator(dateFormat2ChoiceValidator!);
         RuleFor(x => x.AttendanceConfirmationSTPDeadline).SetValidator(dateFormat2ChoiceValidator!);

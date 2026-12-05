@@ -23,6 +23,7 @@ public partial class MeetingNotice4Validator : AbstractValidator<IMeetingNotice4
         IValidator<IDateFormat3Choice> dateFormat3ChoiceValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("MeetingNotice4.Type is required (1..1)."); 
         RuleFor(x => x.Classification).SetValidator(meetingTypeClassification1ChoiceValidator!);
         RuleFor(x => x.AttendanceConfirmationDeadline).SetValidator(dateFormat29ChoiceValidator!);
         RuleFor(x => x.AttendanceConfirmationSTPDeadline).SetValidator(dateFormat29ChoiceValidator!);

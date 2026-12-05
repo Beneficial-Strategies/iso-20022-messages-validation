@@ -16,6 +16,7 @@ public partial class PaymentInformation15Validator : AbstractValidator<IPaymentI
         IValidator<ICashAccount7> cashAccount7Validator
     )
     {
+        RuleFor(x => x.PaymentMethod).NotDefaultValue().WithMessage("PaymentInformation15.PaymentMethod is required (1..1)."); 
         RuleFor(x => x.PaymentAccount).SetValidator(cashAccount7Validator!);
         AddHandWrittenRules();
     }

@@ -15,6 +15,7 @@ public class RepurchaseType20Choice_Validator : AbstractValidator<IRepurchaseTyp
     public RepurchaseType20Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RepurchaseType20Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RepurchaseType20Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RepurchaseType20Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("RepurchaseType20Choice.Proprietary.Identification is required (1..1)."); 

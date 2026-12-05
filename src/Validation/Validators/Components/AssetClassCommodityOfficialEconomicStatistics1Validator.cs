@@ -14,6 +14,7 @@ public partial class AssetClassCommodityOfficialEconomicStatistics1Validator : A
     /// <summary>Validates the type.</summary>
     public AssetClassCommodityOfficialEconomicStatistics1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityOfficialEconomicStatistics1.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

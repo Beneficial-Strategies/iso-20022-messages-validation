@@ -25,9 +25,13 @@ public class References59Choice_Validator : AbstractValidator<IReferences59Choic
 
         var securitiesFinancingTransactionIdentificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.References59Choice.ISecuritiesFinancingTransactionIdentification>();
         securitiesFinancingTransactionIdentificationVariantValidator.RuleFor(x => x.TransactionIdentification).NotDefaultValue().WithMessage("References59Choice.SecuritiesFinancingTransactionIdentification.TransactionIdentification is required (1..1)."); 
+        securitiesFinancingTransactionIdentificationVariantValidator.RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("References59Choice.SecuritiesFinancingTransactionIdentification.SecuritiesMovementType is required (1..1)."); 
+        securitiesFinancingTransactionIdentificationVariantValidator.RuleFor(x => x.Payment).NotDefaultValue().WithMessage("References59Choice.SecuritiesFinancingTransactionIdentification.Payment is required (1..1)."); 
 
         var securitiesSettlementTransactionIdentificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.References59Choice.ISecuritiesSettlementTransactionIdentification>();
         securitiesSettlementTransactionIdentificationVariantValidator.RuleFor(x => x.TransactionIdentification).NotDefaultValue().WithMessage("References59Choice.SecuritiesSettlementTransactionIdentification.TransactionIdentification is required (1..1)."); 
+        securitiesSettlementTransactionIdentificationVariantValidator.RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("References59Choice.SecuritiesSettlementTransactionIdentification.SecuritiesMovementType is required (1..1)."); 
+        securitiesSettlementTransactionIdentificationVariantValidator.RuleFor(x => x.Payment).NotDefaultValue().WithMessage("References59Choice.SecuritiesSettlementTransactionIdentification.Payment is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

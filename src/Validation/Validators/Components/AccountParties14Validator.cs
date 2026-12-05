@@ -20,6 +20,7 @@ public partial class AccountParties14Validator : AbstractValidator<IAccountParti
         IValidator<IRegisteredShareholderName1Choice> registeredShareholderName1ChoiceValidator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("AccountParties14.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.PrincipalAccountParty).SetValidator(accountParties9ChoiceValidator!);
         RuleFor(x => x.SecondaryOwner).SetValidator(investmentAccountOwnershipInformation13Validator!);
         RuleFor(x => x.Beneficiary).SetValidator(investmentAccountOwnershipInformation13Validator!);

@@ -17,6 +17,7 @@ public partial class CashAccount19Validator : AbstractValidator<ICashAccount19>
         IValidator<IAccountIdentification2Choice> accountIdentification2ChoiceValidator
     )
     {
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("CashAccount19.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.AccountOwnerIdentification).SetValidator(partyIdentification2ChoiceValidator!);
         RuleFor(x => x.AccountIdentification).NotNull().WithMessage("CashAccount19.AccountIdentification is required (1..1)."); 
         RuleFor(x => x.AccountIdentification).SetValidator(accountIdentification2ChoiceValidator!);

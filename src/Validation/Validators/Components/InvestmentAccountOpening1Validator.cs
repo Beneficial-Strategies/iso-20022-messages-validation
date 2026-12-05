@@ -16,6 +16,7 @@ public partial class InvestmentAccountOpening1Validator : AbstractValidator<IInv
         IValidator<IAdditionalReference2> additionalReference2Validator
     )
     {
+        RuleFor(x => x.OpeningType).NotDefaultValue().WithMessage("InvestmentAccountOpening1.OpeningType is required (1..1)."); 
         RuleFor(x => x.CounterpartyReference).SetValidator(additionalReference2Validator!);
         AddHandWrittenRules();
     }

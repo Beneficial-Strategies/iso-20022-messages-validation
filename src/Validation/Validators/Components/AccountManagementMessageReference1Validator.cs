@@ -22,6 +22,7 @@ public partial class AccountManagementMessageReference1Validator : AbstractValid
     {
         RuleFor(x => x.OtherReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.PreviousReference).SetValidator(additionalReference3Validator!);
+        RuleFor(x => x.StatusRequestType).NotDefaultValue().WithMessage("AccountManagementMessageReference1.StatusRequestType is required (1..1)."); 
         RuleFor(x => x.InvestmentAccount).SetValidator(investmentAccount14Validator!);
 
         // ── PreviousOrOtherReferenceOrAccountApplicationIdentificationRule ── PreviousReference is present or OtherReference is present or AccountApplicationIdentification is present

@@ -17,6 +17,7 @@ public class PendingProcessingStatus23Choice_Validator : AbstractValidator<IPend
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingProcessingStatus23Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PendingProcessingStatus23Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingProcessingStatus23Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("PendingProcessingStatus23Choice.Reason.Value is required (1..1)."); 

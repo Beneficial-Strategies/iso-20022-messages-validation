@@ -17,6 +17,7 @@ public partial class RejectionReason3Validator : AbstractValidator<IRejectionRea
         IValidator<IAdditionalReference3> additionalReference3Validator
     )
     {
+        RuleFor(x => x.Reason).NotDefaultValue().WithMessage("RejectionReason3.Reason is required (1..1)."); 
         RuleFor(x => x.LinkedMessagePreviousReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.LinkedMessageOtherReference).SetValidator(additionalReference3Validator!);
         RuleFor(x => x.LinkedMessageRelatedReference).SetValidator(additionalReference3Validator!);

@@ -15,6 +15,7 @@ public class TaxType1Choice_Validator : AbstractValidator<ITaxType1Choice>
     public TaxType1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxType1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TaxType1Choice.Proprietary.Identification is required (1..1)."); 

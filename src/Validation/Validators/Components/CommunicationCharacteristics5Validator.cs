@@ -17,6 +17,7 @@ public partial class CommunicationCharacteristics5Validator : AbstractValidator<
         IValidator<IPhysicalInterfaceParameter1> physicalInterfaceParameter1Validator
     )
     {
+        RuleFor(x => x.CommunicationType).NotDefaultValue().WithMessage("CommunicationCharacteristics5.CommunicationType is required (1..1)."); 
         RuleFor(x => x.RemoteParty).NotEmpty().WithMessage("CommunicationCharacteristics5.RemoteParty must have at least 1 item(s) (1..n)."); 
         RuleFor(x => x.Active).NotDefaultValue().WithMessage("CommunicationCharacteristics5.Active is required (1..1)."); 
         RuleFor(x => x.Parameters).SetValidator(networkParameters7Validator!);

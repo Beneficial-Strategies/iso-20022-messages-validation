@@ -15,12 +15,16 @@ public class AssetClassCommodityEnvironmental3Choice_Validator : AbstractValidat
     public AssetClassCommodityEnvironmental3Choice_Validator()
     {
         var carbonRelatedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityEnvironmental3Choice.ICarbonRelated>();
+        carbonRelatedVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnvironmental3Choice.CarbonRelated.BaseProduct is required (1..1)."); 
 
         var emissionsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityEnvironmental3Choice.IEmissions>();
+        emissionsVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnvironmental3Choice.Emissions.BaseProduct is required (1..1)."); 
 
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityEnvironmental3Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnvironmental3Choice.Other.BaseProduct is required (1..1)."); 
 
         var weatherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityEnvironmental3Choice.IWeather>();
+        weatherVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnvironmental3Choice.Weather.BaseProduct is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

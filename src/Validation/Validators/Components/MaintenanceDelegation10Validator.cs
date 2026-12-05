@@ -19,6 +19,7 @@ public partial class MaintenanceDelegation10Validator : AbstractValidator<IMaint
         IValidator<IAcceptorConfigurationDataSet1> acceptorConfigurationDataSet1Validator
     )
     {
+        RuleFor(x => x.DelegationType).NotDefaultValue().WithMessage("MaintenanceDelegation10.DelegationType is required (1..1)."); 
         RuleFor(x => x.MaintenanceService).NotEmpty().WithMessage("MaintenanceDelegation10.MaintenanceService must have at least 1 item(s) (1..n)."); 
         RuleFor(x => x.DelegatedAction).SetValidator(maintenanceDelegateAction5Validator!);
         RuleForEach(x => x.POIIdentificationAssociation).SetValidator(maintenanceIdentificationAssociation1Validator!);

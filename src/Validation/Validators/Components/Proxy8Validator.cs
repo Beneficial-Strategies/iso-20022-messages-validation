@@ -17,6 +17,7 @@ public partial class Proxy8Validator : AbstractValidator<IProxy8>
         IValidator<IIndividualPerson40> individualPerson40Validator
     )
     {
+        RuleFor(x => x.ProxyType).NotDefaultValue().WithMessage("Proxy8.ProxyType is required (1..1)."); 
         RuleFor(x => x.PersonDetails).SetValidator(individualPerson40Validator!);
 
         // ── ProxyAppointment1Rule ── if ProxyType equals Discretionary or ProxyType equals SecurityHolder: PersonDetails is present

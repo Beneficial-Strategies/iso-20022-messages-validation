@@ -21,6 +21,7 @@ public class MarketClaimCancellationRequestStatus1Choice_Validator : AbstractVal
     )
     {
         var acceptedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MarketClaimCancellationRequestStatus1Choice.IAccepted>();
+        acceptedVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("MarketClaimCancellationRequestStatus1Choice.Accepted.NoSpecifiedReason is required (1..1)."); 
 
         var cancellationCompletedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MarketClaimCancellationRequestStatus1Choice.ICancellationCompleted>();
         cancellationCompletedVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("MarketClaimCancellationRequestStatus1Choice.CancellationCompleted.Value is required (1..1)."); 

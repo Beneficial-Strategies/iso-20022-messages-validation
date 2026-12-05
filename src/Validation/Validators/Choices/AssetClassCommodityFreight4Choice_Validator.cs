@@ -15,12 +15,16 @@ public class AssetClassCommodityFreight4Choice_Validator : AbstractValidator<IAs
     public AssetClassCommodityFreight4Choice_Validator()
     {
         var containerShipVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFreight4Choice.IContainerShip>();
+        containerShipVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight4Choice.ContainerShip.BaseProduct is required (1..1)."); 
 
         var dryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFreight4Choice.IDry>();
+        dryVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight4Choice.Dry.BaseProduct is required (1..1)."); 
 
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFreight4Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight4Choice.Other.BaseProduct is required (1..1)."); 
 
         var wetVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFreight4Choice.IWet>();
+        wetVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFreight4Choice.Wet.BaseProduct is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

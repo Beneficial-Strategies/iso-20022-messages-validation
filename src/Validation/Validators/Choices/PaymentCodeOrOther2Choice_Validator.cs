@@ -18,6 +18,7 @@ public class PaymentCodeOrOther2Choice_Validator : AbstractValidator<IPaymentCod
         otherPaymentTermsVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentCodeOrOther2Choice.OtherPaymentTerms.Value is required (1..1)."); 
 
         var paymentCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentCodeOrOther2Choice.IPaymentCode>();
+        paymentCodeVariantValidator.RuleFor(x => x.Code).NotDefaultValue().WithMessage("PaymentCodeOrOther2Choice.PaymentCode.Code is required (1..1)."); 
 
         var paymentDueDateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentCodeOrOther2Choice.IPaymentDueDate>();
         paymentDueDateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentCodeOrOther2Choice.PaymentDueDate.Value is required (1..1)."); 

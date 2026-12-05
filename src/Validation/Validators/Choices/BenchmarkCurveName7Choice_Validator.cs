@@ -15,6 +15,7 @@ public class BenchmarkCurveName7Choice_Validator : AbstractValidator<IBenchmarkC
     public BenchmarkCurveName7Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BenchmarkCurveName7Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BenchmarkCurveName7Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BenchmarkCurveName7Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("BenchmarkCurveName7Choice.Proprietary.Identification is required (1..1)."); 

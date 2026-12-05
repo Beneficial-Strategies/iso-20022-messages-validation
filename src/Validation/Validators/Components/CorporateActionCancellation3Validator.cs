@@ -16,6 +16,7 @@ public partial class CorporateActionCancellation3Validator : AbstractValidator<I
         IValidator<ICorporateActionEventStatus1> corporateActionEventStatus1Validator
     )
     {
+        RuleFor(x => x.CancellationReasonCode).NotDefaultValue().WithMessage("CorporateActionCancellation3.CancellationReasonCode is required (1..1)."); 
         RuleFor(x => x.ProcessingStatus).NotNull().WithMessage("CorporateActionCancellation3.ProcessingStatus is required (1..1)."); 
         RuleFor(x => x.ProcessingStatus).SetValidator(corporateActionEventStatus1Validator!);
         AddHandWrittenRules();

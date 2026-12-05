@@ -17,6 +17,7 @@ public class BidRangeType2Choice_Validator : AbstractValidator<IBidRangeType2Cho
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BidRangeType2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BidRangeType2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BidRangeType2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("BidRangeType2Choice.Proprietary.Value is required (1..1)."); 

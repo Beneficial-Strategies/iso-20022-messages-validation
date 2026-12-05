@@ -21,6 +21,7 @@ public partial class AccountManagementMessageReference2Validator : AbstractValid
     )
     {
         RuleFor(x => x.LinkedReference).SetValidator(linkedMessage2ChoiceValidator!);
+        RuleFor(x => x.StatusRequestType).NotDefaultValue().WithMessage("AccountManagementMessageReference2.StatusRequestType is required (1..1)."); 
         RuleFor(x => x.InvestmentAccount).SetValidator(investmentAccount45Validator!);
 
         // OtherReferenceGuideline: a guideline of the specification, delegated to the caller:

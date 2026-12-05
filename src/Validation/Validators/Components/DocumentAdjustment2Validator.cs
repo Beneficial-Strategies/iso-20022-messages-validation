@@ -16,6 +16,7 @@ public partial class DocumentAdjustment2Validator : AbstractValidator<IDocumentA
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("DocumentAdjustment2.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("DocumentAdjustment2.Amount.Currency is required.")); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("DocumentAdjustment2.CreditDebitIndicator is required (1..1)."); 
         AddHandWrittenRules();
     }
 

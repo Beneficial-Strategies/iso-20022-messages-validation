@@ -16,6 +16,7 @@ public partial class NetworkParameters8Validator : AbstractValidator<INetworkPar
         IValidator<INetworkParameters7> networkParameters7Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("NetworkParameters8.Type is required (1..1)."); 
         RuleFor(x => x.Access).NotNull().WithMessage("NetworkParameters8.Access is required (1..1)."); 
         RuleFor(x => x.Access).SetValidator(networkParameters7Validator!);
         AddHandWrittenRules();

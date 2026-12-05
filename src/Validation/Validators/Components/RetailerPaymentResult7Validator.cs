@@ -23,6 +23,7 @@ public partial class RetailerPaymentResult7Validator : AbstractValidator<IRetail
     )
     {
         RuleFor(x => x.PaymentTypeInformation).SetValidator(paymentTypeInformation26Validator!);
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("RetailerPaymentResult7.TransactionType is required (1..1)."); 
         RuleFor(x => x.RequestedTransaction).SetValidator(paymentTransaction165Validator!);
         RuleFor(x => x.TransactionResponse).SetValidator(cardPaymentTransaction144Validator!);
         RuleForEach(x => x.CustomerOrder).SetValidator(customerOrder1Validator!);

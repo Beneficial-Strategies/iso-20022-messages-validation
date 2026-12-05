@@ -15,6 +15,7 @@ public class ProprietaryReason1Choice_Validator : AbstractValidator<IProprietary
     public ProprietaryReason1Choice_Validator()
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProprietaryReason1Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ProprietaryReason1Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProprietaryReason1Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ProprietaryReason1Choice.Reason.Identification is required (1..1)."); 

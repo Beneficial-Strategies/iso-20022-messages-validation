@@ -15,6 +15,7 @@ public class CorporateActionFrequencyType1FormatChoice_Validator : AbstractValid
     public CorporateActionFrequencyType1FormatChoice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionFrequencyType1FormatChoice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CorporateActionFrequencyType1FormatChoice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionFrequencyType1FormatChoice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CorporateActionFrequencyType1FormatChoice.Proprietary.Identification is required (1..1)."); 

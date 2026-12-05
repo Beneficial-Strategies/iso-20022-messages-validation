@@ -16,6 +16,7 @@ public partial class ModificationScope20Validator : AbstractValidator<IModificat
         IValidator<IIntermediary24> intermediary24Validator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("ModificationScope20.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.Intermediary).NotNull().WithMessage("ModificationScope20.Intermediary is required (1..1)."); 
         RuleFor(x => x.Intermediary).SetValidator(intermediary24Validator!);
         AddHandWrittenRules();

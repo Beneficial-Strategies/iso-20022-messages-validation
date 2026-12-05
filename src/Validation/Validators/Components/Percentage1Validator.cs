@@ -15,6 +15,7 @@ public partial class Percentage1Validator : AbstractValidator<IPercentage1>
     public Percentage1Validator()
     {
         RuleFor(x => x.Rate).NotDefaultValue().WithMessage("Percentage1.Rate is required (1..1)."); 
+        RuleFor(x => x.RelativeTo).NotDefaultValue().WithMessage("Percentage1.RelativeTo is required (1..1)."); 
         AddHandWrittenRules();
     }
 

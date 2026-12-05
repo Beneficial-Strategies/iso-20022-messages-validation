@@ -18,6 +18,7 @@ public partial class Limit5Validator : AbstractValidator<ILimit5>
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("Limit5.Amount is required (1..1)."); 
         RuleFor(x => x.Amount).SetValidator(amount2ChoiceValidator!);
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("Limit5.CreditDebitIndicator is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -14,6 +14,7 @@ public partial class DataSetIdentification8Validator : AbstractValidator<IDataSe
     /// <summary>Validates the type.</summary>
     public DataSetIdentification8Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("DataSetIdentification8.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

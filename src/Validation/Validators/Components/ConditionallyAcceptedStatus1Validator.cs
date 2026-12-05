@@ -17,6 +17,7 @@ public partial class ConditionallyAcceptedStatus1Validator : AbstractValidator<I
         IValidator<IGenericIdentification1> genericIdentification1Validator
     )
     {
+        RuleFor(x => x.NoReason).NotDefaultValue().WithMessage("ConditionallyAcceptedStatus1.NoReason is required (1..1)."); 
         RuleFor(x => x.Reason).NotNull().WithMessage("ConditionallyAcceptedStatus1.Reason is required (1..1)."); 
         RuleFor(x => x.Reason).SetValidator(conditionallyAcceptedStatusReason1Validator!);
         RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("ConditionallyAcceptedStatus1.DataSourceScheme is required (1..1)."); 

@@ -20,6 +20,7 @@ public class AccountIdentificationFormatChoice_Validator : AbstractValidator<IAc
         var identificationAndPurposeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AccountIdentificationFormatChoice.IIdentificationAndPurpose>();
         identificationAndPurposeVariantValidator.RuleFor(x => x.Identification).NotNull().WithMessage("AccountIdentificationFormatChoice.IdentificationAndPurpose.Identification is required (1..1)."); 
         identificationAndPurposeVariantValidator.RuleFor(x => x.Identification).SetValidator(accountIdentification1Validator!);
+        identificationAndPurposeVariantValidator.RuleFor(x => x.Purpose).NotDefaultValue().WithMessage("AccountIdentificationFormatChoice.IdentificationAndPurpose.Purpose is required (1..1)."); 
 
         var identificationAsDSSVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AccountIdentificationFormatChoice.IIdentificationAsDSS>();
         identificationAsDSSVariantValidator.RuleFor(x => x.Identification).NotNull().WithMessage("AccountIdentificationFormatChoice.IdentificationAsDSS.Identification is required (1..1)."); 

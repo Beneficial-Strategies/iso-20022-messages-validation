@@ -15,6 +15,7 @@ public class EUDividendStatusType3Choice_Validator : AbstractValidator<IEUDivide
     public EUDividendStatusType3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.EUDividendStatusType3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("EUDividendStatusType3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.EUDividendStatusType3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("EUDividendStatusType3Choice.Proprietary.Value is required (1..1)."); 

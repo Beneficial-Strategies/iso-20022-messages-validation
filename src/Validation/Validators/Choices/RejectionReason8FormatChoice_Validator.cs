@@ -15,6 +15,7 @@ public class RejectionReason8FormatChoice_Validator : AbstractValidator<IRejecti
     public RejectionReason8FormatChoice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectionReason8FormatChoice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RejectionReason8FormatChoice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectionReason8FormatChoice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("RejectionReason8FormatChoice.Proprietary.Identification is required (1..1)."); 

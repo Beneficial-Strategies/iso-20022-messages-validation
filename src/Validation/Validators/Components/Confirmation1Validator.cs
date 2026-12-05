@@ -16,6 +16,8 @@ public partial class Confirmation1Validator : AbstractValidator<IConfirmation1>
         IValidator<IMessageIdentification1> messageIdentification1Validator
     )
     {
+        RuleFor(x => x.ConfirmationStatus).NotDefaultValue().WithMessage("Confirmation1.ConfirmationStatus is required (1..1)."); 
+        RuleFor(x => x.ConfirmationType).NotDefaultValue().WithMessage("Confirmation1.ConfirmationType is required (1..1)."); 
         RuleFor(x => x.RequestIdentification).NotNull().WithMessage("Confirmation1.RequestIdentification is required (1..1)."); 
         RuleFor(x => x.RequestIdentification).SetValidator(messageIdentification1Validator!);
         RuleFor(x => x.QueryStartNumber).NotDefaultValue().WithMessage("Confirmation1.QueryStartNumber is required (1..1)."); 

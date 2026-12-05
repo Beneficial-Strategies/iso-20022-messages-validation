@@ -15,8 +15,10 @@ public class InterestRateDerivative2Choice_Validator : AbstractValidator<IIntere
     public InterestRateDerivative2Choice_Validator()
     {
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InterestRateDerivative2Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InterestRateDerivative2Choice.Other.Value is required (1..1)."); 
 
         var swapRelatedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InterestRateDerivative2Choice.ISwapRelated>();
+        swapRelatedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InterestRateDerivative2Choice.SwapRelated.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

@@ -58,6 +58,9 @@ public partial class SecuritiesFinancingTransactionDetails21Validator : Abstract
         RuleFor(x => x.ExpectedValueDate).SetValidator(dateAndDateTimeChoiceValidator!);
         RuleFor(x => x.LateDeliveryDate).SetValidator(dateAndDateTimeChoiceValidator!);
         RuleFor(x => x.RateChangeDate).SetValidator(dateAndDateTimeChoiceValidator!);
+        RuleFor(x => x.SecuritiesFinancingTransactionType).NotDefaultValue().WithMessage("SecuritiesFinancingTransactionDetails21.SecuritiesFinancingTransactionType is required (1..1)."); 
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("SecuritiesFinancingTransactionDetails21.SecuritiesMovementType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("SecuritiesFinancingTransactionDetails21.Payment is required (1..1)."); 
         RuleFor(x => x.SettlementParameters).SetValidator(settlementDetails73Validator!);
         RuleFor(x => x.RateType).SetValidator(rateType5ChoiceValidator!);
         RuleFor(x => x.VariableRateSupport).SetValidator(rateName1Validator!);

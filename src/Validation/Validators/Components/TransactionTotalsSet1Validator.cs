@@ -18,6 +18,7 @@ public partial class TransactionTotalsSet1Validator : AbstractValidator<ITransac
         IValidator<ILoyaltyTransactionTotals1> loyaltyTransactionTotals1Validator
     )
     {
+        RuleFor(x => x.PaymentInstrumentType).NotDefaultValue().WithMessage("TransactionTotalsSet1.PaymentInstrumentType is required (1..1)."); 
         RuleForEach(x => x.SponsoredMerchant).SetValidator(organisation26Validator!);
         RuleFor(x => x.TransactionTotal).NotNull().WithMessage("TransactionTotalsSet1.TransactionTotal is required (1..1)."); 
         RuleFor(x => x.TransactionTotal).SetValidator(transactionTotals8Validator!);

@@ -16,6 +16,7 @@ public partial class ModificationScope21Validator : AbstractValidator<IModificat
         IValidator<INewIssueAllocation2> newIssueAllocation2Validator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("ModificationScope21.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.IssueAllocation).NotNull().WithMessage("ModificationScope21.IssueAllocation is required (1..1)."); 
         RuleFor(x => x.IssueAllocation).SetValidator(newIssueAllocation2Validator!);
         AddHandWrittenRules();

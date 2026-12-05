@@ -16,6 +16,7 @@ public partial class ModificationScope30Validator : AbstractValidator<IModificat
         IValidator<IAccountRestrictions1> accountRestrictions1Validator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("ModificationScope30.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.AdditionalInformation).NotEmpty().WithMessage("ModificationScope30.AdditionalInformation must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.AdditionalInformation).SetValidator(accountRestrictions1Validator!);
         AddHandWrittenRules();

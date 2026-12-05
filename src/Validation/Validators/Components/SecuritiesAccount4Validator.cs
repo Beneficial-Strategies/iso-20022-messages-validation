@@ -21,6 +21,7 @@ public partial class SecuritiesAccount4Validator : AbstractValidator<ISecurities
         RuleFor(x => x.Identification).SetValidator(accountIdentification1Validator!);
         RuleFor(x => x.Name).NotDefaultValue().WithMessage("SecuritiesAccount4.Name is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentIdentification).SetValidator(securityIdentification3ChoiceValidator!);
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("SecuritiesAccount4.Status is required (1..1)."); 
         AddHandWrittenRules();
     }
 

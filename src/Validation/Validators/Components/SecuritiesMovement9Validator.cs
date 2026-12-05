@@ -21,6 +21,7 @@ public partial class SecuritiesMovement9Validator : AbstractValidator<ISecuritie
         IValidator<IBlockChainAddressWallet3> blockChainAddressWallet3Validator
     )
     {
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("SecuritiesMovement9.SecuritiesMovementType is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentIdentification).NotNull().WithMessage("SecuritiesMovement9.FinancialInstrumentIdentification is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentIdentification).SetValidator(securityIdentification19Validator!);
         RuleFor(x => x.Quantity).NotNull().WithMessage("SecuritiesMovement9.Quantity is required (1..1)."); 

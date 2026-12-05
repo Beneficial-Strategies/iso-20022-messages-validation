@@ -20,6 +20,7 @@ public class CancellationStatus22Choice_Validator : AbstractValidator<ICancellat
         rejectedVariantValidator.When(x => x.Reason is not null, () => rejectedVariantValidator.RuleFor(x => x.Reason).SetValidator(rejectedReason21ChoiceValidator!));
 
         var statusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CancellationStatus22Choice.IStatus>();
+        statusVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CancellationStatus22Choice.Status.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

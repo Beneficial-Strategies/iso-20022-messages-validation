@@ -14,6 +14,7 @@ public partial class NetworkParameters9Validator : AbstractValidator<INetworkPar
     /// <summary>Validates the type.</summary>
     public NetworkParameters9Validator()
     {
+        RuleFor(x => x.NetworkType).NotDefaultValue().WithMessage("NetworkParameters9.NetworkType is required (1..1)."); 
         RuleFor(x => x.AddressValue).NotDefaultValue().WithMessage("NetworkParameters9.AddressValue is required (1..1)."); 
         AddHandWrittenRules();
     }

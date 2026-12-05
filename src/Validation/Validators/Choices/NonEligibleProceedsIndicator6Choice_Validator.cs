@@ -17,6 +17,7 @@ public class NonEligibleProceedsIndicator6Choice_Validator : AbstractValidator<I
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.NonEligibleProceedsIndicator6Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("NonEligibleProceedsIndicator6Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.NonEligibleProceedsIndicator6Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("NonEligibleProceedsIndicator6Choice.Proprietary.Value is required (1..1)."); 

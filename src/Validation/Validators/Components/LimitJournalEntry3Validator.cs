@@ -19,6 +19,7 @@ public partial class LimitJournalEntry3Validator : AbstractValidator<ILimitJourn
     {
         RuleFor(x => x.JournalDate).NotNull().WithMessage("LimitJournalEntry3.JournalDate is required (1..1)."); 
         RuleFor(x => x.JournalDate).SetValidator(dateAndDateTime2ChoiceValidator!);
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("LimitJournalEntry3.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("LimitJournalEntry3.Amount is required (1..1)."); 
         RuleFor(x => x.Amount).SetValidator(amount2ChoiceValidator!);
         AddHandWrittenRules();

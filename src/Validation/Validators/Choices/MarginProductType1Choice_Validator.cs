@@ -15,6 +15,7 @@ public class MarginProductType1Choice_Validator : AbstractValidator<IMarginProdu
     public MarginProductType1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MarginProductType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("MarginProductType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MarginProductType1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("MarginProductType1Choice.Proprietary.Identification is required (1..1)."); 

@@ -14,6 +14,7 @@ public partial class GenericIdentification33Validator : AbstractValidator<IGener
     /// <summary>Validates the type.</summary>
     public GenericIdentification33Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("GenericIdentification33.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

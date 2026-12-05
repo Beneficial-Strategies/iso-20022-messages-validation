@@ -16,6 +16,7 @@ public partial class AdditionalFee1Validator : AbstractValidator<IAdditionalFee1
         IValidator<IFeeAmount2> feeAmount2Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("AdditionalFee1.Type is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("AdditionalFee1.Amount is required (1..1)."); 
         RuleFor(x => x.Amount).SetValidator(feeAmount2Validator!);
         AddHandWrittenRules();

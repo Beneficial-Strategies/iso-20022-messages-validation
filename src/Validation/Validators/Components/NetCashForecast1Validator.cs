@@ -18,6 +18,7 @@ public partial class NetCashForecast1Validator : AbstractValidator<INetCashForec
     {
         When(x => x.NetAmount is not null, () => RuleFor(x => (string)x.NetAmount!.Currency).NotEmpty().WithMessage("NetCashForecast1.NetAmount.Currency is required.")); 
         RuleFor(x => x.NetUnitsNumber).SetValidator(financialInstrumentQuantity1Validator!);
+        RuleFor(x => x.FlowDirection).NotDefaultValue().WithMessage("NetCashForecast1.FlowDirection is required (1..1)."); 
         AddHandWrittenRules();
     }
 

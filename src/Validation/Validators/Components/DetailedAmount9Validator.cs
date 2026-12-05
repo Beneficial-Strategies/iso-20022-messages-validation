@@ -14,6 +14,7 @@ public partial class DetailedAmount9Validator : AbstractValidator<IDetailedAmoun
     /// <summary>Validates the type.</summary>
     public DetailedAmount9Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("DetailedAmount9.Type is required (1..1)."); 
         RuleFor(x => x.Amount).NotDefaultValue().WithMessage("DetailedAmount9.Amount is required (1..1)."); 
         AddHandWrittenRules();
     }

@@ -17,6 +17,7 @@ public partial class OpeningBalance6Validator : AbstractValidator<IOpeningBalanc
         IValidator<IOpeningBalance7Choice> openingBalance7ChoiceValidator
     )
     {
+        RuleFor(x => x.ShortLongIndicator).NotDefaultValue().WithMessage("OpeningBalance6.ShortLongIndicator is required (1..1)."); 
         RuleFor(x => x.OpeningBalance).NotNull().WithMessage("OpeningBalance6.OpeningBalance is required (1..1)."); 
         RuleFor(x => x.OpeningBalance).SetValidator(openingBalance7ChoiceValidator!);
 

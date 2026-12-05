@@ -15,9 +15,11 @@ public class PriceFormat29Choice_Validator : AbstractValidator<IPriceFormat29Cho
     public PriceFormat29Choice_Validator()
     {
         var amountPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat29Choice.IAmountPrice>();
+        amountPriceVariantValidator.RuleFor(x => x.AmountPriceType).NotDefaultValue().WithMessage("PriceFormat29Choice.AmountPrice.AmountPriceType is required (1..1)."); 
         amountPriceVariantValidator.RuleFor(x => x.PriceValue).NotNull().WithMessage("PriceFormat29Choice.AmountPrice.PriceValue is required (1..1)."); 
 
         var notSpecifiedPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat29Choice.INotSpecifiedPrice>();
+        notSpecifiedPriceVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PriceFormat29Choice.NotSpecifiedPrice.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

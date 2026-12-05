@@ -17,6 +17,7 @@ public class CorporateActionEventType110Choice_Validator : AbstractValidator<ICo
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionEventType110Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CorporateActionEventType110Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionEventType110Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("CorporateActionEventType110Choice.Proprietary.Value is required (1..1)."); 

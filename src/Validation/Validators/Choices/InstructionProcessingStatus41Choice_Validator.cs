@@ -19,16 +19,20 @@ public class InstructionProcessingStatus41Choice_Validator : AbstractValidator<I
     )
     {
         var acceptedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus41Choice.IAccepted>();
+        acceptedVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("InstructionProcessingStatus41Choice.Accepted.NoSpecifiedReason is required (1..1)."); 
 
         var acceptedForFurtherProcessingVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus41Choice.IAcceptedForFurtherProcessing>();
+        acceptedForFurtherProcessingVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("InstructionProcessingStatus41Choice.AcceptedForFurtherProcessing.NoSpecifiedReason is required (1..1)."); 
 
         var cancelledVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus41Choice.ICancelled>();
         cancelledVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("InstructionProcessingStatus41Choice.Cancelled.Value is required (1..1)."); 
         cancelledVariantValidator.RuleFor(x => x.Value).SetValidator(cancelledStatus12ChoiceValidator!);
 
         var coveredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus41Choice.ICovered>();
+        coveredVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("InstructionProcessingStatus41Choice.Covered.NoSpecifiedReason is required (1..1)."); 
 
         var pendingVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus41Choice.IPending>();
+        pendingVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("InstructionProcessingStatus41Choice.Pending.NoSpecifiedReason is required (1..1)."); 
 
         var pendingCancellationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus41Choice.IPendingCancellation>();
         pendingCancellationVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("InstructionProcessingStatus41Choice.PendingCancellation.Value is required (1..1)."); 
@@ -39,6 +43,7 @@ public class InstructionProcessingStatus41Choice_Validator : AbstractValidator<I
         rejectedVariantValidator.RuleFor(x => x.Value).SetValidator(rejectedStatus35ChoiceValidator!);
 
         var uncoveredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingStatus41Choice.IUncovered>();
+        uncoveredVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("InstructionProcessingStatus41Choice.Uncovered.NoSpecifiedReason is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

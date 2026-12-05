@@ -15,6 +15,7 @@ public class IntermediateSecuritiesDistributionTypeFormat18Choice_Validator : Ab
     public IntermediateSecuritiesDistributionTypeFormat18Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.IntermediateSecuritiesDistributionTypeFormat18Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("IntermediateSecuritiesDistributionTypeFormat18Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.IntermediateSecuritiesDistributionTypeFormat18Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("IntermediateSecuritiesDistributionTypeFormat18Choice.Proprietary.Identification is required (1..1)."); 

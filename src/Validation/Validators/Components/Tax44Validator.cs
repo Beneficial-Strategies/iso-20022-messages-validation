@@ -14,6 +14,7 @@ public partial class Tax44Validator : AbstractValidator<ITax44>
     /// <summary>Validates the type.</summary>
     public Tax44Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Tax44.Type is required (1..1)."); 
         RuleFor(x => x.Amount).NotDefaultValue().WithMessage("Tax44.Amount is required (1..1)."); 
         AddHandWrittenRules();
     }

@@ -24,6 +24,7 @@ public class CollateralProposalResponse2Choice_Validator : AbstractValidator<ICo
 
         var segregatedIndependentAmountVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CollateralProposalResponse2Choice.ISegregatedIndependentAmount>();
         segregatedIndependentAmountVariantValidator.RuleFor(x => x.CollateralProposalIdentification).NotDefaultValue().WithMessage("CollateralProposalResponse2Choice.SegregatedIndependentAmount.CollateralProposalIdentification is required (1..1)."); 
+        segregatedIndependentAmountVariantValidator.RuleFor(x => x.Type).NotDefaultValue().WithMessage("CollateralProposalResponse2Choice.SegregatedIndependentAmount.Type is required (1..1)."); 
         segregatedIndependentAmountVariantValidator.RuleFor(x => x.Response).NotNull().WithMessage("CollateralProposalResponse2Choice.SegregatedIndependentAmount.Response is required (1..1)."); 
         segregatedIndependentAmountVariantValidator.RuleFor(x => x.Response).SetValidator(collateralResponse1Validator!);
 

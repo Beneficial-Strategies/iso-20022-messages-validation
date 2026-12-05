@@ -23,6 +23,7 @@ public class Period6Choice_Validator : AbstractValidator<IPeriod6Choice>
         periodVariantValidator.RuleFor(x => x.EndDate).SetValidator(dateFormat45ChoiceValidator!);
 
         var periodCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Period6Choice.IPeriodCode>();
+        periodCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Period6Choice.PeriodCode.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

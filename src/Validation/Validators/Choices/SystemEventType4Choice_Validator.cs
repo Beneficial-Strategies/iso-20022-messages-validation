@@ -15,6 +15,7 @@ public class SystemEventType4Choice_Validator : AbstractValidator<ISystemEventTy
     public SystemEventType4Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SystemEventType4Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SystemEventType4Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SystemEventType4Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SystemEventType4Choice.Proprietary.Identification is required (1..1)."); 

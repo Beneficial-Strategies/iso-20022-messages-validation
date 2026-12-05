@@ -14,6 +14,7 @@ public partial class PaperCommodityNewsprint2Validator : AbstractValidator<IPape
     /// <summary>Validates the type.</summary>
     public PaperCommodityNewsprint2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("PaperCommodityNewsprint2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

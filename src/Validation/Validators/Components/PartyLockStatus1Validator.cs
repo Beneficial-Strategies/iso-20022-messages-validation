@@ -14,6 +14,7 @@ public partial class PartyLockStatus1Validator : AbstractValidator<IPartyLockSta
     /// <summary>Validates the type.</summary>
     public PartyLockStatus1Validator()
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("PartyLockStatus1.Status is required (1..1)."); 
         AddHandWrittenRules();
     }
 

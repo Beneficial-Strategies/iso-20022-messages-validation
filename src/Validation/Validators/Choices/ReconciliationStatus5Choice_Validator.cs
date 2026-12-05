@@ -17,6 +17,7 @@ public class ReconciliationStatus5Choice_Validator : AbstractValidator<IReconcil
     )
     {
         var noReconciliationRequiredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReconciliationStatus5Choice.INoReconciliationRequired>();
+        noReconciliationRequiredVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReconciliationStatus5Choice.NoReconciliationRequired.Value is required (1..1)."); 
 
         var reportingDataVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReconciliationStatus5Choice.IReportingData>();
         reportingDataVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("ReconciliationStatus5Choice.ReportingData.Value is required (1..1)."); 

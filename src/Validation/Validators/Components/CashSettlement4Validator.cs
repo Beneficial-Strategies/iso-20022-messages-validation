@@ -17,6 +17,7 @@ public partial class CashSettlement4Validator : AbstractValidator<ICashSettlemen
         IValidator<IPaymentInstrument17> paymentInstrument17Validator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("CashSettlement4.ModificationScopeIndication is required (1..1)."); 
         RuleForEach(x => x.CashAccountDetails).SetValidator(cashAccount204Validator!);
         RuleForEach(x => x.OtherCashSettlementDetails).SetValidator(paymentInstrument17Validator!);
         AddHandWrittenRules();

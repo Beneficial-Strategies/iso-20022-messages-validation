@@ -15,6 +15,7 @@ public class SettlementUnitType3Choice_Validator : AbstractValidator<ISettlement
     public SettlementUnitType3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SettlementUnitType3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SettlementUnitType3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SettlementUnitType3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SettlementUnitType3Choice.Proprietary.Identification is required (1..1)."); 

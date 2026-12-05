@@ -15,6 +15,8 @@ public partial class CommissionType1Validator : AbstractValidator<ICommissionTyp
     /// <summary>Validates the type.</summary>
     public CommissionType1Validator()
     {
+        RuleFor(x => x.Structured).NotDefaultValue().WithMessage("CommissionType1.Structured is required (1..1)."); 
+
         // ── OtherCodeRule ── if Structured equals OTHR: AdditionalInformation is present
         // If Structured is OTHR, then AdditionalInformation is mandatory.
         // (the rule is read from the prose (translations/OtherCodeRule.8677fa95.json))

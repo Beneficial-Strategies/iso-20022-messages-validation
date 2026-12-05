@@ -31,6 +31,7 @@ public partial class BatchManagementResponseV03Validator : AbstractValidator<IBa
     {
         RuleFor(x => x.Header).NotNull().WithMessage("BatchManagementResponseV03.Header is required (1..1)."); 
         RuleFor(x => x.Header).SetValidator(header71Validator!);
+        RuleFor(x => x.BatchManagementType).NotDefaultValue().WithMessage("BatchManagementResponseV03.BatchManagementType is required (1..1)."); 
         RuleFor(x => x.Originator).SetValidator(partyIdentification286Validator!);
         RuleFor(x => x.Sender).SetValidator(partyIdentification286Validator!);
         RuleFor(x => x.Receiver).SetValidator(partyIdentification286Validator!);

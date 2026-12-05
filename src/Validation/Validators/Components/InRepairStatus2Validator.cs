@@ -18,6 +18,7 @@ public partial class InRepairStatus2Validator : AbstractValidator<IInRepairStatu
     {
         RuleFor(x => x.ReasonDetails).NotNull().WithMessage("InRepairStatus2.ReasonDetails is required (1..1)."); 
         RuleFor(x => x.ReasonDetails).SetValidator(inRepairStatusReason3Validator!);
+        RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("InRepairStatus2.NoSpecifiedReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

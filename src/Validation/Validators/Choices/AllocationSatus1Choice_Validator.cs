@@ -15,6 +15,7 @@ public class AllocationSatus1Choice_Validator : AbstractValidator<IAllocationSat
     public AllocationSatus1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AllocationSatus1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AllocationSatus1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AllocationSatus1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("AllocationSatus1Choice.Proprietary.Identification is required (1..1)."); 

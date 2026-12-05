@@ -19,6 +19,7 @@ public partial class PartyStatus2Validator : AbstractValidator<IPartyStatus2>
         IValidator<ISystemPartyIdentification8> systemPartyIdentification8Validator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("PartyStatus2.Status is required (1..1)."); 
         RuleForEach(x => x.StatusReason).SetValidator(statusReasonInformation10Validator!);
         RuleFor(x => x.SystemPartyIdentification).SetValidator(systemPartyIdentification8Validator!);
 

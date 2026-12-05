@@ -15,6 +15,7 @@ public class PensionTransferScope1Choice_Validator : AbstractValidator<IPensionT
     public PensionTransferScope1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PensionTransferScope1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PensionTransferScope1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PensionTransferScope1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("PensionTransferScope1Choice.Proprietary.Identification is required (1..1)."); 

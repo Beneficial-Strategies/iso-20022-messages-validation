@@ -24,6 +24,7 @@ public partial class ShareholdersIdentificationDisclosureRequestV04Validator : A
     )
     {
         RuleFor(x => x.IssuerDisclosureRequestIdentification).NotDefaultValue().WithMessage("ShareholdersIdentificationDisclosureRequestV04.IssuerDisclosureRequestIdentification is required (1..1)."); 
+        RuleFor(x => x.DisclosureRequestType).NotDefaultValue().WithMessage("ShareholdersIdentificationDisclosureRequestV04.DisclosureRequestType is required (1..1)."); 
         When(x => x.PlaceOfJurisdiction is not null, () => RuleFor(x => x.PlaceOfJurisdiction!.Value).SetValidator(countryCodeValidator!));
         RuleFor(x => x.FinancialInstrumentIdentification).NotNull().WithMessage("ShareholdersIdentificationDisclosureRequestV04.FinancialInstrumentIdentification is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentIdentification).SetValidator(securityIdentification19Validator!);

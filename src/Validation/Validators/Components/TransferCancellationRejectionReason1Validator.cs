@@ -14,6 +14,7 @@ public partial class TransferCancellationRejectionReason1Validator : AbstractVal
     /// <summary>Validates the type.</summary>
     public TransferCancellationRejectionReason1Validator()
     {
+        RuleFor(x => x.Structured).NotDefaultValue().WithMessage("TransferCancellationRejectionReason1.Structured is required (1..1)."); 
         AddHandWrittenRules();
     }
 

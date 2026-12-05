@@ -19,6 +19,7 @@ public partial class Action18Validator : AbstractValidator<IAction18>
         IValidator<IProcessTiming6> processTiming6Validator
     )
     {
+        RuleFor(x => x.ActionType).NotDefaultValue().WithMessage("Action18.ActionType is required (1..1)."); 
         RuleFor(x => x.MessageToPresent).SetValidator(actionMessage12Validator!);
         RuleFor(x => x.RemoteAccess).SetValidator(networkParameters7Validator!);
         RuleFor(x => x.Retry).SetValidator(processRetry3Validator!);

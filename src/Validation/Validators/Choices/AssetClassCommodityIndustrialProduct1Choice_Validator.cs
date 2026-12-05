@@ -15,8 +15,10 @@ public class AssetClassCommodityIndustrialProduct1Choice_Validator : AbstractVal
     public AssetClassCommodityIndustrialProduct1Choice_Validator()
     {
         var constructionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityIndustrialProduct1Choice.IConstruction>();
+        constructionVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityIndustrialProduct1Choice.Construction.BaseProduct is required (1..1)."); 
 
         var manufacturingVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityIndustrialProduct1Choice.IManufacturing>();
+        manufacturingVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityIndustrialProduct1Choice.Manufacturing.BaseProduct is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

@@ -16,6 +16,8 @@ public partial class DevicePrintRequest6Validator : AbstractValidator<IDevicePri
         IValidator<IActionMessage11> actionMessage11Validator
     )
     {
+        RuleFor(x => x.DocumentQualifier).NotDefaultValue().WithMessage("DevicePrintRequest6.DocumentQualifier is required (1..1)."); 
+        RuleFor(x => x.ResponseMode).NotDefaultValue().WithMessage("DevicePrintRequest6.ResponseMode is required (1..1)."); 
         RuleFor(x => x.OutputContent).NotNull().WithMessage("DevicePrintRequest6.OutputContent is required (1..1)."); 
         RuleFor(x => x.OutputContent).SetValidator(actionMessage11Validator!);
         AddHandWrittenRules();

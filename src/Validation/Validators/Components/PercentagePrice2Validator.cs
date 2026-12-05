@@ -14,6 +14,7 @@ public partial class PercentagePrice2Validator : AbstractValidator<IPercentagePr
     /// <summary>Validates the type.</summary>
     public PercentagePrice2Validator()
     {
+        RuleFor(x => x.PercentagePriceType).NotDefaultValue().WithMessage("PercentagePrice2.PercentagePriceType is required (1..1)."); 
         RuleFor(x => x.PriceValue).NotNull().WithMessage("PercentagePrice2.PriceValue is required (1..1)."); 
         AddHandWrittenRules();
     }

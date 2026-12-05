@@ -14,7 +14,9 @@ public partial class CryptographicKey11Validator : AbstractValidator<ICryptograp
     /// <summary>Validates the type.</summary>
     public CryptographicKey11Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("CryptographicKey11.Type is required (1..1)."); 
         RuleFor(x => x.Function).NotEmpty().WithMessage("CryptographicKey11.Function must have at least 1 item(s) (1..n)."); 
+        RuleFor(x => x.CurrentStatus).NotDefaultValue().WithMessage("CryptographicKey11.CurrentStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

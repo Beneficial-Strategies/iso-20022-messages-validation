@@ -15,8 +15,10 @@ public class TargetMarket4Choice_Validator : AbstractValidator<ITargetMarket4Cho
     public TargetMarket4Choice_Validator()
     {
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TargetMarket4Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TargetMarket4Choice.Other.Value is required (1..1)."); 
 
         var typeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TargetMarket4Choice.IType>();
+        typeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TargetMarket4Choice.Type.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

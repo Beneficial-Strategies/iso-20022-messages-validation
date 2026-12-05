@@ -16,6 +16,7 @@ public partial class Parameter11Validator : AbstractValidator<IParameter11>
         IValidator<IAlgorithmIdentification12> algorithmIdentification12Validator
     )
     {
+        RuleFor(x => x.DigestAlgorithm).NotDefaultValue().WithMessage("Parameter11.DigestAlgorithm is required (1..1)."); 
         RuleFor(x => x.MaskGeneratorAlgorithm).NotNull().WithMessage("Parameter11.MaskGeneratorAlgorithm is required (1..1)."); 
         RuleFor(x => x.MaskGeneratorAlgorithm).SetValidator(algorithmIdentification12Validator!);
         RuleFor(x => x.SaltLength).NotDefaultValue().WithMessage("Parameter11.SaltLength is required (1..1)."); 

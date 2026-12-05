@@ -15,6 +15,7 @@ public class CashBalanceType3Choice_Validator : AbstractValidator<ICashBalanceTy
     public CashBalanceType3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CashBalanceType3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CashBalanceType3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CashBalanceType3Choice.Proprietary.Identification is required (1..1)."); 

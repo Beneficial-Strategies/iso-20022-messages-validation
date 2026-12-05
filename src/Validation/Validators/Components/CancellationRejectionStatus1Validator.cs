@@ -14,6 +14,7 @@ public partial class CancellationRejectionStatus1Validator : AbstractValidator<I
     /// <summary>Validates the type.</summary>
     public CancellationRejectionStatus1Validator()
     {
+        RuleFor(x => x.Reason).NotDefaultValue().WithMessage("CancellationRejectionStatus1.Reason is required (1..1)."); 
         RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("CancellationRejectionStatus1.ExtendedReason is required (1..1)."); 
         AddHandWrittenRules();
     }

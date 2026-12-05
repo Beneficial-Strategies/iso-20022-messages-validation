@@ -14,6 +14,7 @@ public partial class PaperCommodityContainerBoard1Validator : AbstractValidator<
     /// <summary>Validates the type.</summary>
     public PaperCommodityContainerBoard1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("PaperCommodityContainerBoard1.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

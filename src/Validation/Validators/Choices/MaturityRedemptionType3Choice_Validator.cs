@@ -15,6 +15,7 @@ public class MaturityRedemptionType3Choice_Validator : AbstractValidator<IMaturi
     public MaturityRedemptionType3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MaturityRedemptionType3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("MaturityRedemptionType3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MaturityRedemptionType3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("MaturityRedemptionType3Choice.Proprietary.Identification is required (1..1)."); 

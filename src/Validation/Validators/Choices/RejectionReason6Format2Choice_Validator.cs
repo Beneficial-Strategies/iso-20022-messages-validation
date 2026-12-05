@@ -17,6 +17,7 @@ public class RejectionReason6Format2Choice_Validator : AbstractValidator<IReject
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectionReason6Format2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RejectionReason6Format2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectionReason6Format2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("RejectionReason6Format2Choice.Proprietary.Value is required (1..1)."); 

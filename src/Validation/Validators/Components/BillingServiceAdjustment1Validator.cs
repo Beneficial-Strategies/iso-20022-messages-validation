@@ -17,6 +17,7 @@ public partial class BillingServiceAdjustment1Validator : AbstractValidator<IBil
         IValidator<IBillingSubServiceIdentification1> billingSubServiceIdentification1Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("BillingServiceAdjustment1.Type is required (1..1)."); 
         RuleFor(x => x.Description).NotDefaultValue().WithMessage("BillingServiceAdjustment1.Description is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("BillingServiceAdjustment1.Amount is required (1..1)."); 
         RuleFor(x => x.Amount).SetValidator(amountAndDirection34Validator!);

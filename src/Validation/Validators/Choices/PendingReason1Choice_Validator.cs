@@ -15,6 +15,7 @@ public class PendingReason1Choice_Validator : AbstractValidator<IPendingReason1C
     public PendingReason1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingReason1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PendingReason1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingReason1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("PendingReason1Choice.Proprietary.Identification is required (1..1)."); 

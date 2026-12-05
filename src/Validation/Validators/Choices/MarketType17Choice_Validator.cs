@@ -15,6 +15,7 @@ public class MarketType17Choice_Validator : AbstractValidator<IMarketType17Choic
     public MarketType17Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MarketType17Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("MarketType17Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MarketType17Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("MarketType17Choice.Proprietary.Identification is required (1..1)."); 

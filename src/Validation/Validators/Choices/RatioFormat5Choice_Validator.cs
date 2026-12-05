@@ -19,6 +19,7 @@ public class RatioFormat5Choice_Validator : AbstractValidator<IRatioFormat5Choic
         amountToAmountVariantValidator.RuleFor(x => x.Amount2).NotNull().WithMessage("RatioFormat5Choice.AmountToAmount.Amount2 is required (1..1)."); 
 
         var notSpecifiedRateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RatioFormat5Choice.INotSpecifiedRate>();
+        notSpecifiedRateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RatioFormat5Choice.NotSpecifiedRate.Value is required (1..1)."); 
 
         var quantityToQuantityVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RatioFormat5Choice.IQuantityToQuantity>();
         quantityToQuantityVariantValidator.RuleFor(x => x.Quantity1).NotDefaultValue().WithMessage("RatioFormat5Choice.QuantityToQuantity.Quantity1 is required (1..1)."); 

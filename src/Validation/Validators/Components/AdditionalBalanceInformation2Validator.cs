@@ -18,6 +18,7 @@ public partial class AdditionalBalanceInformation2Validator : AbstractValidator<
     {
         RuleFor(x => x.Quantity).NotNull().WithMessage("AdditionalBalanceInformation2.Quantity is required (1..1)."); 
         RuleFor(x => x.Quantity).SetValidator(subBalanceQuantity1ChoiceValidator!);
+        RuleFor(x => x.SubBalanceType).NotDefaultValue().WithMessage("AdditionalBalanceInformation2.SubBalanceType is required (1..1)."); 
         RuleFor(x => x.ExtendedSubBalanceType).NotDefaultValue().WithMessage("AdditionalBalanceInformation2.ExtendedSubBalanceType is required (1..1)."); 
         AddHandWrittenRules();
     }

@@ -19,6 +19,8 @@ public partial class GroupHeader69Validator : AbstractValidator<IGroupHeader69>
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("GroupHeader69.Identification is required (1..1)."); 
         RuleFor(x => x.IssuedDate).NotDefaultValue().WithMessage("GroupHeader69.IssuedDate is required (1..1)."); 
+        RuleFor(x => x.ReportCategory).NotDefaultValue().WithMessage("GroupHeader69.ReportCategory is required (1..1)."); 
+        RuleFor(x => x.TaxReportPurpose).NotDefaultValue().WithMessage("GroupHeader69.TaxReportPurpose is required (1..1)."); 
         RuleFor(x => x.SellerTaxRepresentative).SetValidator(partyIdentification116Validator!);
         RuleFor(x => x.BuyerTaxRepresentative).SetValidator(partyIdentification116Validator!);
         When(x => x.LanguageCode is not null, () => RuleFor(x => x.LanguageCode!.Value).SetValidator(languageCodeValidator!));

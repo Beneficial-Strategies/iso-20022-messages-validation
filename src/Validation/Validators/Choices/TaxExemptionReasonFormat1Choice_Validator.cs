@@ -15,6 +15,7 @@ public class TaxExemptionReasonFormat1Choice_Validator : AbstractValidator<ITaxE
     public TaxExemptionReasonFormat1Choice_Validator()
     {
         var structuredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxExemptionReasonFormat1Choice.IStructured>();
+        structuredVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxExemptionReasonFormat1Choice.Structured.Value is required (1..1)."); 
 
         var unstructuredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxExemptionReasonFormat1Choice.IUnstructured>();
         unstructuredVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxExemptionReasonFormat1Choice.Unstructured.Value is required (1..1)."); 

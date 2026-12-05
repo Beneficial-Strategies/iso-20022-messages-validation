@@ -18,6 +18,7 @@ public partial class AccountSwitchDetails1Validator : AbstractValidator<IAccount
     {
         RuleFor(x => x.UniqueReferenceNumber).NotDefaultValue().WithMessage("AccountSwitchDetails1.UniqueReferenceNumber is required (1..1)."); 
         RuleFor(x => x.RoutingUniqueReferenceNumber).NotDefaultValue().WithMessage("AccountSwitchDetails1.RoutingUniqueReferenceNumber is required (1..1)."); 
+        RuleFor(x => x.SwitchType).NotDefaultValue().WithMessage("AccountSwitchDetails1.SwitchType is required (1..1)."); 
         RuleForEach(x => x.Response).SetValidator(responseDetails1Validator!);
         AddHandWrittenRules();
     }

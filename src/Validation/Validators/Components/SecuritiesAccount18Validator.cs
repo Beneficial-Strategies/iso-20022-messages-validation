@@ -15,6 +15,7 @@ public partial class SecuritiesAccount18Validator : AbstractValidator<ISecuritie
     public SecuritiesAccount18Validator()
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SecuritiesAccount18.Identification is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("SecuritiesAccount18.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

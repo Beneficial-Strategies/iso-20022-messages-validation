@@ -21,6 +21,7 @@ public class DateFormat48Choice_Validator : AbstractValidator<IDateFormat48Choic
         dateVariantValidator.RuleFor(x => x.Value).SetValidator(dateAndDateTime2ChoiceValidator!);
 
         var dateCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DateFormat48Choice.IDateCode>();
+        dateCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DateFormat48Choice.DateCode.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

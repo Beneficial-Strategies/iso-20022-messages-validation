@@ -18,6 +18,7 @@ public partial class MoneyMarketTransactionStatus2Validator : AbstractValidator<
     )
     {
         RuleFor(x => x.ProprietaryTransactionIdentification).NotDefaultValue().WithMessage("MoneyMarketTransactionStatus2.ProprietaryTransactionIdentification is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("MoneyMarketTransactionStatus2.Status is required (1..1)."); 
         RuleForEach(x => x.ValidationRule).SetValidator(genericValidationRuleIdentification1Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
         AddHandWrittenRules();

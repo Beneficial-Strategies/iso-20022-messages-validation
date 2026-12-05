@@ -26,6 +26,7 @@ public partial class SwitchOrderStatusAndReason1Validator : AbstractValidator<IS
     )
     {
         RuleFor(x => x.OrderReference).NotDefaultValue().WithMessage("SwitchOrderStatusAndReason1.OrderReference is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("SwitchOrderStatusAndReason1.Status is required (1..1)."); 
         RuleFor(x => x.Cancelled).NotNull().WithMessage("SwitchOrderStatusAndReason1.Cancelled is required (1..1)."); 
         RuleFor(x => x.Cancelled).SetValidator(cancelledStatus2Validator!);
         RuleFor(x => x.ConditionallyAccepted).NotNull().WithMessage("SwitchOrderStatusAndReason1.ConditionallyAccepted is required (1..1)."); 

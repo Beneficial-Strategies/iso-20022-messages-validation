@@ -17,6 +17,7 @@ public partial class PaymentTerminalParameters4Validator : AbstractValidator<IPa
         IValidator<ILocalDateTime1> localDateTime1Validator
     )
     {
+        RuleFor(x => x.ActionType).NotDefaultValue().WithMessage("PaymentTerminalParameters4.ActionType is required (1..1)."); 
         RuleFor(x => x.ClockSynchronisation).SetValidator(clockSynchronisation1Validator!);
         RuleForEach(x => x.LocalDateTime).SetValidator(localDateTime1Validator!);
         AddHandWrittenRules();

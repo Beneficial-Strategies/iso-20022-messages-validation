@@ -16,6 +16,7 @@ public partial class EnableServiceRequest4Validator : AbstractValidator<IEnableS
         IValidator<IActionMessage9> actionMessage9Validator
     )
     {
+        RuleFor(x => x.TransactionAction).NotDefaultValue().WithMessage("EnableServiceRequest4.TransactionAction is required (1..1)."); 
         RuleFor(x => x.DisplayOutput).SetValidator(actionMessage9Validator!);
         AddHandWrittenRules();
     }

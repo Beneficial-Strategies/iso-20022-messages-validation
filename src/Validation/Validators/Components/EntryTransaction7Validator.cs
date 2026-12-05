@@ -40,6 +40,7 @@ public partial class EntryTransaction7Validator : AbstractValidator<IEntryTransa
         RuleFor(x => x.References).SetValidator(transactionReferences3Validator!);
         RuleFor(x => x.Amount).NotNull().WithMessage("EntryTransaction7.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("EntryTransaction7.Amount.Currency is required.")); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("EntryTransaction7.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.AmountDetails).SetValidator(amountAndCurrencyExchange3Validator!);
         RuleForEach(x => x.Availability).SetValidator(cashBalanceAvailability2Validator!);
         RuleFor(x => x.BankTransactionCode).SetValidator(bankTransactionCodeStructure4Validator!);

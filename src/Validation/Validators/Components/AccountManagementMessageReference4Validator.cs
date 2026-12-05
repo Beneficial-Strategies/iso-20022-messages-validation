@@ -20,6 +20,7 @@ public partial class AccountManagementMessageReference4Validator : AbstractValid
     )
     {
         RuleFor(x => x.LinkedReference).SetValidator(linkedMessage4ChoiceValidator!);
+        RuleFor(x => x.StatusRequestType).NotDefaultValue().WithMessage("AccountManagementMessageReference4.StatusRequestType is required (1..1)."); 
         RuleFor(x => x.ExistingAccountIdentification).SetValidator(account23Validator!);
         RuleFor(x => x.InvestmentAccount).SetValidator(investmentAccount53Validator!);
 

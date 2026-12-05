@@ -16,6 +16,7 @@ public partial class TMSProtocolParameters2Validator : AbstractValidator<ITMSPro
         IValidator<IGenericIdentification71> genericIdentification71Validator
     )
     {
+        RuleFor(x => x.ActionType).NotDefaultValue().WithMessage("TMSProtocolParameters2.ActionType is required (1..1)."); 
         RuleFor(x => x.TerminalManagerIdentification).NotNull().WithMessage("TMSProtocolParameters2.TerminalManagerIdentification is required (1..1)."); 
         RuleFor(x => x.TerminalManagerIdentification).SetValidator(genericIdentification71Validator!);
         RuleFor(x => x.MaintenanceService).NotEmpty().WithMessage("TMSProtocolParameters2.MaintenanceService must have at least 1 item(s) (1..n)."); 

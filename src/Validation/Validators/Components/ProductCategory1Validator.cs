@@ -14,6 +14,7 @@ public partial class ProductCategory1Validator : AbstractValidator<IProductCateg
     /// <summary>Validates the type.</summary>
     public ProductCategory1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ProductCategory1.Type is required (1..1)."); 
         RuleFor(x => x.Category).NotDefaultValue().WithMessage("ProductCategory1.Category is required (1..1)."); 
         AddHandWrittenRules();
     }

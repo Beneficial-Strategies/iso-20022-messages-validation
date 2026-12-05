@@ -16,6 +16,7 @@ public partial class NotificationCancellation1Validator : AbstractValidator<INot
         IValidator<IDocumentIdentification8> documentIdentification8Validator
     )
     {
+        RuleFor(x => x.NotificationCancellationType).NotDefaultValue().WithMessage("NotificationCancellation1.NotificationCancellationType is required (1..1)."); 
         RuleFor(x => x.LinkedAgentCANotificationAdviceIdentification).NotNull().WithMessage("NotificationCancellation1.LinkedAgentCANotificationAdviceIdentification is required (1..1)."); 
         RuleFor(x => x.LinkedAgentCANotificationAdviceIdentification).SetValidator(documentIdentification8Validator!);
         AddHandWrittenRules();

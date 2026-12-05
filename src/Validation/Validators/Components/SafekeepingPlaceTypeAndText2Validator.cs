@@ -15,6 +15,8 @@ public partial class SafekeepingPlaceTypeAndText2Validator : AbstractValidator<I
     /// <summary>Validates the type.</summary>
     public SafekeepingPlaceTypeAndText2Validator()
     {
+        RuleFor(x => x.SafekeepingPlaceType).NotDefaultValue().WithMessage("SafekeepingPlaceTypeAndText2.SafekeepingPlaceType is required (1..1)."); 
+
         // Coexistence35to30TextFieldRule: implemented by hand in SafekeepingPlaceTypeAndText2Validator.Rules.cs (Identification of SafekeepingPlaceTypeAndText2: checked when the coexistence is in force (IsoValidationContext.Iso15022CoexistenceEnabled)).
         //   During ISO 15022 – 20022 coexistence, Identification must be 30 characters or less. The field must not start or end with a slash ‘/’ or contain two consecutive slashes ‘//’.
 

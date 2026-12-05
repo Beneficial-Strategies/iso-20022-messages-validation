@@ -16,6 +16,7 @@ public partial class ATMDepositedMedia3Validator : AbstractValidator<IATMDeposit
         IValidator<IATMDepositedMedia2> aTMDepositedMedia2Validator
     )
     {
+        RuleFor(x => x.MediaType).NotDefaultValue().WithMessage("ATMDepositedMedia3.MediaType is required (1..1)."); 
         RuleFor(x => x.MediaItems).NotEmpty().WithMessage("ATMDepositedMedia3.MediaItems must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.MediaItems).SetValidator(aTMDepositedMedia2Validator!);
         AddHandWrittenRules();

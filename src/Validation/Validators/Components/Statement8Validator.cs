@@ -21,6 +21,7 @@ public partial class Statement8Validator : AbstractValidator<IStatement8>
         RuleFor(x => x.StatementPeriod).NotNull().WithMessage("Statement8.StatementPeriod is required (1..1)."); 
         RuleFor(x => x.StatementPeriod).SetValidator(datePeriodDetailsValidator!);
         RuleFor(x => x.CreationDateTime).SetValidator(dateAndDateTimeChoiceValidator!);
+        RuleFor(x => x.UpdateType).NotDefaultValue().WithMessage("Statement8.UpdateType is required (1..1)."); 
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("Statement8.ActivityIndicator is required (1..1)."); 
         AddHandWrittenRules();
     }

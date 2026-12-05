@@ -25,6 +25,7 @@ public partial class SessionManagementResponse5Validator : AbstractValidator<ISe
         RuleFor(x => x.Environment).SetValidator(cardPaymentEnvironment78Validator!);
         RuleFor(x => x.Context).NotNull().WithMessage("SessionManagementResponse5.Context is required (1..1)."); 
         RuleFor(x => x.Context).SetValidator(cardPaymentContext29Validator!);
+        RuleFor(x => x.ServiceContent).NotDefaultValue().WithMessage("SessionManagementResponse5.ServiceContent is required (1..1)."); 
         RuleFor(x => x.LoginResponse).SetValidator(loginResponse4Validator!);
         RuleFor(x => x.DiagnosisResponse).SetValidator(diagnosisResponse4Validator!);
         RuleFor(x => x.Response).NotNull().WithMessage("SessionManagementResponse5.Response is required (1..1)."); 

@@ -14,6 +14,8 @@ public partial class CorporateActionPreliminaryAdviceType3Validator : AbstractVa
     /// <summary>Validates the type.</summary>
     public CorporateActionPreliminaryAdviceType3Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("CorporateActionPreliminaryAdviceType3.Type is required (1..1)."); 
+        RuleFor(x => x.Function).NotDefaultValue().WithMessage("CorporateActionPreliminaryAdviceType3.Function is required (1..1)."); 
         AddHandWrittenRules();
     }
 

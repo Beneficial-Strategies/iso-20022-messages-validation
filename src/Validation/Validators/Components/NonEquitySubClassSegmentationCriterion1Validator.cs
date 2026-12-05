@@ -14,6 +14,7 @@ public partial class NonEquitySubClassSegmentationCriterion1Validator : Abstract
     /// <summary>Validates the type.</summary>
     public NonEquitySubClassSegmentationCriterion1Validator()
     {
+        RuleFor(x => x.CriteriaName).NotDefaultValue().WithMessage("NonEquitySubClassSegmentationCriterion1.CriteriaName is required (1..1)."); 
         RuleFor(x => x.CriteriaValue).NotDefaultValue().WithMessage("NonEquitySubClassSegmentationCriterion1.CriteriaValue is required (1..1)."); 
         AddHandWrittenRules();
     }

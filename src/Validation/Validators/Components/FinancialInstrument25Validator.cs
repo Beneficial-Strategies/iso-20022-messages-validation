@@ -20,6 +20,7 @@ public partial class FinancialInstrument25Validator : AbstractValidator<IFinanci
     {
         RuleFor(x => x.Identification).NotNull().WithMessage("FinancialInstrument25.Identification is required (1..1)."); 
         RuleFor(x => x.Identification).SetValidator(securityIdentification3ChoiceValidator!);
+        RuleFor(x => x.TransferType).NotDefaultValue().WithMessage("FinancialInstrument25.TransferType is required (1..1)."); 
         RuleFor(x => x.TransfereeAccount).SetValidator(account6Validator!);
 
         // FinancialInstrumentIdentificationGuideline: a guideline of the specification, delegated to the caller:

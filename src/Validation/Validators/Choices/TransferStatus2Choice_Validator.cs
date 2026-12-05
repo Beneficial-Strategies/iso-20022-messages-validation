@@ -52,6 +52,7 @@ public class TransferStatus2Choice_Validator : AbstractValidator<ITransferStatus
         reversedVariantValidator.RuleFor(x => x.Value).SetValidator(reversedStatus2ChoiceValidator!);
 
         var statusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransferStatus2Choice.IStatus>();
+        statusVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TransferStatus2Choice.Status.Value is required (1..1)."); 
 
         var unmatchedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransferStatus2Choice.IUnmatched>();
         unmatchedVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("TransferStatus2Choice.Unmatched.Value is required (1..1)."); 

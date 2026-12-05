@@ -16,6 +16,7 @@ public partial class SystemPartyModification3Validator : AbstractValidator<ISyst
         IValidator<ISystemPartyModification3Choice> systemPartyModification3ChoiceValidator
     )
     {
+        RuleFor(x => x.ScopeIndication).NotDefaultValue().WithMessage("SystemPartyModification3.ScopeIndication is required (1..1)."); 
         RuleFor(x => x.RequestedModification).NotNull().WithMessage("SystemPartyModification3.RequestedModification is required (1..1)."); 
         RuleFor(x => x.RequestedModification).SetValidator(systemPartyModification3ChoiceValidator!);
         AddHandWrittenRules();

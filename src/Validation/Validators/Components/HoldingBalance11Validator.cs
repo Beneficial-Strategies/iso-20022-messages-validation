@@ -19,6 +19,7 @@ public partial class HoldingBalance11Validator : AbstractValidator<IHoldingBalan
     {
         RuleFor(x => x.Balance).NotNull().WithMessage("HoldingBalance11.Balance is required (1..1)."); 
         RuleFor(x => x.Balance).SetValidator(signedQuantityFormat14Validator!);
+        RuleFor(x => x.BalanceType).NotDefaultValue().WithMessage("HoldingBalance11.BalanceType is required (1..1)."); 
         RuleFor(x => x.SafekeepingPlace).SetValidator(safekeepingPlaceFormat28ChoiceValidator!);
         AddHandWrittenRules();
     }

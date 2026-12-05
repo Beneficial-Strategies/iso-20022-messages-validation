@@ -21,6 +21,8 @@ public partial class Transaction98Validator : AbstractValidator<ITransaction98>
     {
         RuleFor(x => x.TransactionIdentification).NotNull().WithMessage("Transaction98.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(transactionIdentification10Validator!);
+        RuleFor(x => x.FileActionScope).NotDefaultValue().WithMessage("Transaction98.FileActionScope is required (1..1)."); 
+        RuleFor(x => x.FileActionType).NotDefaultValue().WithMessage("Transaction98.FileActionType is required (1..1)."); 
         RuleFor(x => x.FileActionDetails).NotNull().WithMessage("Transaction98.FileActionDetails is required (1..1)."); 
         RuleFor(x => x.FileActionDetails).SetValidator(fileActionDetails1Validator!);
         RuleForEach(x => x.AdditionalFees).SetValidator(additionalFee1Validator!);

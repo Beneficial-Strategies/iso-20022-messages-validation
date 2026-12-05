@@ -18,6 +18,7 @@ public partial class SecuritiesAccount10Validator : AbstractValidator<ISecuritie
         IValidator<NationalityCode> nationalityCodeValidator
     )
     {
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("SecuritiesAccount10.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.AccountOwnerIdentification).SetValidator(partyIdentification2ChoiceValidator!);
         When(x => x.AccountOwnerNationality is not null, () => RuleFor(x => x.AccountOwnerNationality!.Value).SetValidator(nationalityCodeValidator!));
         RuleFor(x => x.AccountIdentification).NotDefaultValue().WithMessage("SecuritiesAccount10.AccountIdentification is required (1..1)."); 

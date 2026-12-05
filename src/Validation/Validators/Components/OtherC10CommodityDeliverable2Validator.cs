@@ -14,6 +14,7 @@ public partial class OtherC10CommodityDeliverable2Validator : AbstractValidator<
     /// <summary>Validates the type.</summary>
     public OtherC10CommodityDeliverable2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("OtherC10CommodityDeliverable2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

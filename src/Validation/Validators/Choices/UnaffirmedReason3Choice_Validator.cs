@@ -15,6 +15,7 @@ public class UnaffirmedReason3Choice_Validator : AbstractValidator<IUnaffirmedRe
     public UnaffirmedReason3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UnaffirmedReason3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("UnaffirmedReason3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UnaffirmedReason3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("UnaffirmedReason3Choice.Proprietary.Identification is required (1..1)."); 

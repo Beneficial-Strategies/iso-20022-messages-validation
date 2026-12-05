@@ -20,6 +20,7 @@ public class InvestigationStatus3Choice_Validator : AbstractValidator<IInvestiga
         assignmentCancellationConfirmationVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InvestigationStatus3Choice.AssignmentCancellationConfirmation.Value is required (1..1)."); 
 
         var confirmationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InvestigationStatus3Choice.IConfirmation>();
+        confirmationVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InvestigationStatus3Choice.Confirmation.Value is required (1..1)."); 
 
         var duplicateOfVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InvestigationStatus3Choice.IDuplicateOf>();
         duplicateOfVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("InvestigationStatus3Choice.DuplicateOf.Identification is required (1..1)."); 
@@ -27,6 +28,7 @@ public class InvestigationStatus3Choice_Validator : AbstractValidator<IInvestiga
         duplicateOfVariantValidator.RuleFor(x => x.Creator).SetValidator(party12ChoiceValidator!);
 
         var rejectedModificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InvestigationStatus3Choice.IRejectedModification>();
+        rejectedModificationVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InvestigationStatus3Choice.RejectedModification.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

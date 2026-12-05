@@ -15,6 +15,7 @@ public partial class GenericIdentification11Validator : AbstractValidator<IGener
     public GenericIdentification11Validator()
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("GenericIdentification11.Identification is required (1..1)."); 
+        RuleFor(x => x.IdentificationType).NotDefaultValue().WithMessage("GenericIdentification11.IdentificationType is required (1..1)."); 
         RuleFor(x => x.ExtendedIdentificationType).NotDefaultValue().WithMessage("GenericIdentification11.ExtendedIdentificationType is required (1..1)."); 
         AddHandWrittenRules();
     }

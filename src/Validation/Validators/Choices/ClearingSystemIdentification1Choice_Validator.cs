@@ -15,6 +15,7 @@ public class ClearingSystemIdentification1Choice_Validator : AbstractValidator<I
     public ClearingSystemIdentification1Choice_Validator()
     {
         var clearingSystemIdentificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ClearingSystemIdentification1Choice.IClearingSystemIdentification>();
+        clearingSystemIdentificationVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ClearingSystemIdentification1Choice.ClearingSystemIdentification.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ClearingSystemIdentification1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ClearingSystemIdentification1Choice.Proprietary.Value is required (1..1)."); 

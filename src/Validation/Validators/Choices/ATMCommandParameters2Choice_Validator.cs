@@ -18,16 +18,20 @@ public class ATMCommandParameters2Choice_Validator : AbstractValidator<IATMComma
     )
     {
         var aTMRequiredGlobalStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ATMCommandParameters2Choice.IATMRequiredGlobalStatus>();
+        aTMRequiredGlobalStatusVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ATMCommandParameters2Choice.ATMRequiredGlobalStatus.Value is required (1..1)."); 
 
         var expectedMessageFunctionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ATMCommandParameters2Choice.IExpectedMessageFunction>();
+        expectedMessageFunctionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ATMCommandParameters2Choice.ExpectedMessageFunction.Value is required (1..1)."); 
 
         var keyVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ATMCommandParameters2Choice.IKey>();
         keyVariantValidator.RuleForEach(x => x.KeyProperties).SetValidator(kEKIdentifier4Validator!);
 
         var requiredConfigurationParameterVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ATMCommandParameters2Choice.IRequiredConfigurationParameter>();
+        requiredConfigurationParameterVariantValidator.RuleFor(x => x.Type).NotDefaultValue().WithMessage("ATMCommandParameters2Choice.RequiredConfigurationParameter.Type is required (1..1)."); 
         requiredConfigurationParameterVariantValidator.RuleFor(x => x.Version).NotDefaultValue().WithMessage("ATMCommandParameters2Choice.RequiredConfigurationParameter.Version is required (1..1)."); 
 
         var requiredSecuritySchemeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ATMCommandParameters2Choice.IRequiredSecurityScheme>();
+        requiredSecuritySchemeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ATMCommandParameters2Choice.RequiredSecurityScheme.Value is required (1..1)."); 
 
         var securityDeviceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ATMCommandParameters2Choice.ISecurityDevice>();
         securityDeviceVariantValidator.When(x => x.RequiredConfiguration is not null, () => securityDeviceVariantValidator.RuleFor(x => x.RequiredConfiguration).SetValidator(aTMSecurityConfiguration1Validator!));

@@ -15,6 +15,7 @@ public class ExemptionReason1Choice_Validator : AbstractValidator<IExemptionReas
     public ExemptionReason1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ExemptionReason1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ExemptionReason1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ExemptionReason1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ExemptionReason1Choice.Proprietary.Identification is required (1..1)."); 

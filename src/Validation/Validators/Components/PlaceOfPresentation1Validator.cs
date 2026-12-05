@@ -17,6 +17,7 @@ public partial class PlaceOfPresentation1Validator : AbstractValidator<IPlaceOfP
         IValidator<CountryCode> countryCodeValidator
     )
     {
+        RuleFor(x => x.Place).NotDefaultValue().WithMessage("PlaceOfPresentation1.Place is required (1..1)."); 
         When(x => x.Country is not null, () => RuleFor(x => x.Country!.Value).SetValidator(countryCodeValidator!));
 
         // ── PlaceOfPresentation2Rule ── if Place is in ValidationRuleAnyBank1Code: Country is present

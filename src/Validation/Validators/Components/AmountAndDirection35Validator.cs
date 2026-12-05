@@ -15,6 +15,7 @@ public partial class AmountAndDirection35Validator : AbstractValidator<IAmountAn
     public AmountAndDirection35Validator()
     {
         RuleFor(x => x.Amount).NotDefaultValue().WithMessage("AmountAndDirection35.Amount is required (1..1)."); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("AmountAndDirection35.CreditDebitIndicator is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -18,6 +18,7 @@ public partial class RequiredSubmission5Validator : AbstractValidator<IRequiredS
     {
         RuleFor(x => x.Submitter).NotEmpty().WithMessage("RequiredSubmission5.Submitter must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.Submitter).SetValidator(bICIdentification1Validator!);
+        RuleFor(x => x.CertificateType).NotDefaultValue().WithMessage("RequiredSubmission5.CertificateType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

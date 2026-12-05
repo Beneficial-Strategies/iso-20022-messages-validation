@@ -17,6 +17,7 @@ public partial class CorporateActionStandingInstruction1Validator : AbstractVali
         IValidator<ISecuritiesAccount6> securitiesAccount6Validator
     )
     {
+        RuleFor(x => x.NetOrGross).NotDefaultValue().WithMessage("CorporateActionStandingInstruction1.NetOrGross is required (1..1)."); 
         RuleFor(x => x.CashDistributionDetails).NotNull().WithMessage("CorporateActionStandingInstruction1.CashDistributionDetails is required (1..1)."); 
         RuleFor(x => x.CashDistributionDetails).SetValidator(cashAccount17Validator!);
         RuleFor(x => x.SecuritiesDistributionDetails).NotNull().WithMessage("CorporateActionStandingInstruction1.SecuritiesDistributionDetails is required (1..1)."); 

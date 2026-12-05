@@ -29,6 +29,7 @@ public partial class MeetingNotice10Validator : AbstractValidator<IMeetingNotice
     )
     {
         RuleFor(x => x.MeetingIdentification).NotDefaultValue().WithMessage("MeetingNotice10.MeetingIdentification is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("MeetingNotice10.Type is required (1..1)."); 
         RuleFor(x => x.Classification).SetValidator(meetingTypeClassification2ChoiceValidator!);
         RuleFor(x => x.AnnouncementDate).SetValidator(dateAndDateTime2ChoiceValidator!);
         RuleForEach(x => x.Participation).SetValidator(participationMethod3Validator!);

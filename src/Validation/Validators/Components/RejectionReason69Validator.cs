@@ -16,6 +16,7 @@ public partial class RejectionReason69Validator : AbstractValidator<IRejectionRe
         IValidator<ILinkedMessage6Choice> linkedMessage6ChoiceValidator
     )
     {
+        RuleFor(x => x.Reason).NotDefaultValue().WithMessage("RejectionReason69.Reason is required (1..1)."); 
         RuleFor(x => x.LinkedMessage).SetValidator(linkedMessage6ChoiceValidator!);
         AddHandWrittenRules();
     }

@@ -15,6 +15,7 @@ public partial class GracePeriod1Validator : AbstractValidator<IGracePeriod1>
     public GracePeriod1Validator()
     {
         RuleFor(x => x.Time).NotDefaultValue().WithMessage("GracePeriod1.Time is required (1..1)."); 
+        RuleFor(x => x.UnitType).NotDefaultValue().WithMessage("GracePeriod1.UnitType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

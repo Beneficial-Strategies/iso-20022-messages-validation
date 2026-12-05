@@ -17,6 +17,7 @@ public partial class SafekeepingPlaceAsCodeAndPartyIdentificationValidator : Abs
         IValidator<IPartyIdentification3> partyIdentification3Validator
     )
     {
+        RuleFor(x => x.PlaceSafekeeping).NotDefaultValue().WithMessage("SafekeepingPlaceAsCodeAndPartyIdentification.PlaceSafekeeping is required (1..1)."); 
         RuleFor(x => x.Party).SetValidator(partyIdentification3Validator!);
 
         // ── Party1Rule ── if PlaceSafekeeping differs from SHHE: Party is present

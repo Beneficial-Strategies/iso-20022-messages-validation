@@ -15,6 +15,7 @@ public class Frequency3Choice_Validator : AbstractValidator<IFrequency3Choice>
     public Frequency3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Frequency3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Frequency3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Frequency3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("Frequency3Choice.Proprietary.Identification is required (1..1)."); 

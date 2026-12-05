@@ -14,6 +14,7 @@ public partial class InvestmentAccountOpeningDetailsValidator : AbstractValidato
     /// <summary>Validates the type.</summary>
     public InvestmentAccountOpeningDetailsValidator()
     {
+        RuleFor(x => x.OpeningType).NotDefaultValue().WithMessage("InvestmentAccountOpeningDetails.OpeningType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

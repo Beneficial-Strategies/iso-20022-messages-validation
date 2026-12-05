@@ -17,6 +17,7 @@ public partial class StatusAdviceReport3Validator : AbstractValidator<IStatusAdv
         IValidator<IOriginalReportStatistics3> originalReportStatistics3Validator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("StatusAdviceReport3.Status is required (1..1)."); 
         RuleForEach(x => x.ValidationRule).SetValidator(genericValidationRuleIdentification1Validator!);
         RuleFor(x => x.Statistics).SetValidator(originalReportStatistics3Validator!);
         AddHandWrittenRules();

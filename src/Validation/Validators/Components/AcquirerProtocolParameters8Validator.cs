@@ -17,6 +17,7 @@ public partial class AcquirerProtocolParameters8Validator : AbstractValidator<IA
         IValidator<IExchangeConfiguration7> exchangeConfiguration7Validator
     )
     {
+        RuleFor(x => x.FinancialCapture).NotDefaultValue().WithMessage("AcquirerProtocolParameters8.FinancialCapture is required (1..1)."); 
         RuleFor(x => x.BatchTransfer).SetValidator(exchangeConfiguration6Validator!);
         RuleFor(x => x.CompletionExchange).SetValidator(exchangeConfiguration7Validator!);
         AddHandWrittenRules();

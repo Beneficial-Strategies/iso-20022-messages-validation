@@ -19,6 +19,7 @@ public partial class SettlementInstruction2Validator : AbstractValidator<ISettle
         IValidator<IClearingSystemIdentification3Choice> clearingSystemIdentification3ChoiceValidator
     )
     {
+        RuleFor(x => x.SettlementMethod).NotDefaultValue().WithMessage("SettlementInstruction2.SettlementMethod is required (1..1)."); 
         RuleFor(x => x.SettlementAccount).SetValidator(cashAccount24Validator!);
         RuleFor(x => x.ClearingSystem).SetValidator(clearingSystemIdentification3ChoiceValidator!);
 

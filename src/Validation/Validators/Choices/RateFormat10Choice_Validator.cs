@@ -17,6 +17,7 @@ public class RateFormat10Choice_Validator : AbstractValidator<IRateFormat10Choic
     )
     {
         var notSpecifiedRateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RateFormat10Choice.INotSpecifiedRate>();
+        notSpecifiedRateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RateFormat10Choice.NotSpecifiedRate.Value is required (1..1)."); 
 
         var rateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RateFormat10Choice.IRate>();
         rateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RateFormat10Choice.Rate.Value is required (1..1)."); 

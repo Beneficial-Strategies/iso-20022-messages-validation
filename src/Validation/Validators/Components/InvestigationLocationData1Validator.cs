@@ -16,6 +16,7 @@ public partial class InvestigationLocationData1Validator : AbstractValidator<IIn
         IValidator<INameAndAddress16> nameAndAddress16Validator
     )
     {
+        RuleFor(x => x.Method).NotDefaultValue().WithMessage("InvestigationLocationData1.Method is required (1..1)."); 
         RuleFor(x => x.PostalAddress).SetValidator(nameAndAddress16Validator!);
         AddHandWrittenRules();
     }

@@ -15,6 +15,7 @@ public class SecuritiesBalanceType1Choice_Validator : AbstractValidator<ISecurit
     public SecuritiesBalanceType1Choice_Validator()
     {
         var structuredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType1Choice.IStructured>();
+        structuredVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecuritiesBalanceType1Choice.Structured.Value is required (1..1)."); 
 
         var unstructuredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType1Choice.IUnstructured>();
         unstructuredVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecuritiesBalanceType1Choice.Unstructured.Value is required (1..1)."); 

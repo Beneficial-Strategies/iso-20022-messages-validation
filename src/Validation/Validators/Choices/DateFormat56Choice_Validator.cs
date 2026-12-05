@@ -21,6 +21,7 @@ public class DateFormat56Choice_Validator : AbstractValidator<IDateFormat56Choic
         dateVariantValidator.RuleFor(x => x.Value).SetValidator(dateAndDateTime1ChoiceValidator!);
 
         var notSpecifiedDateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DateFormat56Choice.INotSpecifiedDate>();
+        notSpecifiedDateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DateFormat56Choice.NotSpecifiedDate.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DateFormat56Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("DateFormat56Choice.Proprietary.Identification is required (1..1)."); 

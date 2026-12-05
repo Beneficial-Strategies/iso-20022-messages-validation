@@ -18,6 +18,7 @@ public class Purpose3Choice_Validator : AbstractValidator<IPurpose3Choice>
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("Purpose3Choice.Proprietary.Identification is required (1..1)."); 
 
         var securitiesPurposeCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Purpose3Choice.ISecuritiesPurposeCode>();
+        securitiesPurposeCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Purpose3Choice.SecuritiesPurposeCode.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

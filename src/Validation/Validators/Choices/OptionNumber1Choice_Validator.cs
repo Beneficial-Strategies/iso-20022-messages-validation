@@ -15,6 +15,7 @@ public class OptionNumber1Choice_Validator : AbstractValidator<IOptionNumber1Cho
     public OptionNumber1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OptionNumber1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OptionNumber1Choice.Code.Value is required (1..1)."); 
 
         var numberVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OptionNumber1Choice.INumber>();
         numberVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OptionNumber1Choice.Number.Value is required (1..1)."); 

@@ -24,6 +24,7 @@ public class ClearingPartyAndTime21Choice_Validator : AbstractValidator<IClearin
         detailsVariantValidator.When(x => x.OriginalTradeRepositoryIdentifier is not null, () => detailsVariantValidator.RuleFor(x => x.OriginalTradeRepositoryIdentifier).SetValidator(organisationIdentification15ChoiceValidator!));
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ClearingPartyAndTime21Choice.IReason>();
+        reasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ClearingPartyAndTime21Choice.Reason.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

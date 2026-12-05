@@ -15,6 +15,7 @@ public partial class CorporateActionEventReferenceSD2Validator : AbstractValidat
     public CorporateActionEventReferenceSD2Validator()
     {
         RuleFor(x => x.PlaceAndName).NotDefaultValue().WithMessage("CorporateActionEventReferenceSD2.PlaceAndName is required (1..1)."); 
+        RuleFor(x => x.LinkageType).NotDefaultValue().WithMessage("CorporateActionEventReferenceSD2.LinkageType is required (1..1)."); 
         RuleFor(x => x.LinkAddedDate).NotDefaultValue().WithMessage("CorporateActionEventReferenceSD2.LinkAddedDate is required (1..1)."); 
         AddHandWrittenRules();
     }

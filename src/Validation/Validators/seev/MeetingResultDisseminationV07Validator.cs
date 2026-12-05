@@ -27,6 +27,7 @@ public partial class MeetingResultDisseminationV07Validator : AbstractValidator<
         IValidator<ISupplementaryData1> supplementaryData1Validator
     )
     {
+        RuleFor(x => x.MeetingResultsDisseminationType).NotDefaultValue().WithMessage("MeetingResultDisseminationV07.MeetingResultsDisseminationType is required (1..1)."); 
         RuleFor(x => x.MeetingReference).NotNull().WithMessage("MeetingResultDisseminationV07.MeetingReference is required (1..1)."); 
         RuleFor(x => x.MeetingReference).SetValidator(meetingReference10Validator!);
         RuleFor(x => x.Security).NotEmpty().WithMessage("MeetingResultDisseminationV07.Security must have at least 1 item(s) (1..200)."); 

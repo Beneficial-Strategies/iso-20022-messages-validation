@@ -21,11 +21,13 @@ public partial class InterestAmount1Validator : AbstractValidator<IInterestAmoun
         IValidator<IReference20> reference20Validator
     )
     {
+        RuleFor(x => x.InterestRequestSequence).NotDefaultValue().WithMessage("InterestAmount1.InterestRequestSequence is required (1..1)."); 
         RuleFor(x => x.InterestPeriod).NotNull().WithMessage("InterestAmount1.InterestPeriod is required (1..1)."); 
         RuleFor(x => x.InterestPeriod).SetValidator(datePeriodDetailsValidator!);
         RuleFor(x => x.AccruedInterestAmount).NotNull().WithMessage("InterestAmount1.AccruedInterestAmount is required (1..1)."); 
         When(x => x.AccruedInterestAmount is not null, () => RuleFor(x => (string)x.AccruedInterestAmount!.Currency).NotEmpty().WithMessage("InterestAmount1.AccruedInterestAmount.Currency is required.")); 
         RuleFor(x => x.ValueDate).NotDefaultValue().WithMessage("InterestAmount1.ValueDate is required (1..1)."); 
+        RuleFor(x => x.InterestMethod).NotDefaultValue().WithMessage("InterestAmount1.InterestMethod is required (1..1)."); 
         RuleFor(x => x.InterestRate).SetValidator(interestRate1ChoiceValidator!);
         RuleFor(x => x.CollateralPurpose).NotNull().WithMessage("InterestAmount1.CollateralPurpose is required (1..1)."); 
         RuleFor(x => x.CollateralPurpose).SetValidator(collateralPurpose1ChoiceValidator!);

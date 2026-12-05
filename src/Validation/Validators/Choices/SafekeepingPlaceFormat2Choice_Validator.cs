@@ -22,12 +22,14 @@ public class SafekeepingPlaceFormat2Choice_Validator : AbstractValidator<ISafeke
         countryVariantValidator.RuleFor(x => x.Value).SetValidator(countryCodeValidator!);
 
         var identificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SafekeepingPlaceFormat2Choice.IIdentification>();
+        identificationVariantValidator.RuleFor(x => x.SafekeepingPlaceType).NotDefaultValue().WithMessage("SafekeepingPlaceFormat2Choice.Identification.SafekeepingPlaceType is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SafekeepingPlaceFormat2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Type).NotNull().WithMessage("SafekeepingPlaceFormat2Choice.Proprietary.Type is required (1..1)."); 
         proprietaryVariantValidator.RuleFor(x => x.Type).SetValidator(genericIdentification20Validator!);
 
         var typeAndIdentificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SafekeepingPlaceFormat2Choice.ITypeAndIdentification>();
+        typeAndIdentificationVariantValidator.RuleFor(x => x.SafekeepingPlaceType).NotDefaultValue().WithMessage("SafekeepingPlaceFormat2Choice.TypeAndIdentification.SafekeepingPlaceType is required (1..1)."); 
         typeAndIdentificationVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SafekeepingPlaceFormat2Choice.TypeAndIdentification.Identification is required (1..1)."); 
 
         this.SetVariantValidators(v =>

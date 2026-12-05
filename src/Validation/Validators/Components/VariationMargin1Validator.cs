@@ -20,6 +20,7 @@ public partial class VariationMargin1Validator : AbstractValidator<IVariationMar
         When(x => x.MinimumTransferAmount is not null, () => RuleFor(x => (string)x.MinimumTransferAmount!.Currency).NotEmpty().WithMessage("VariationMargin1.MinimumTransferAmount.Currency is required.")); 
         RuleFor(x => x.RoundingAmount).NotNull().WithMessage("VariationMargin1.RoundingAmount is required (1..1)."); 
         When(x => x.RoundingAmount is not null, () => RuleFor(x => (string)x.RoundingAmount!.Currency).NotEmpty().WithMessage("VariationMargin1.RoundingAmount.Currency is required.")); 
+        RuleFor(x => x.RoundingMethod).NotDefaultValue().WithMessage("VariationMargin1.RoundingMethod is required (1..1)."); 
         AddHandWrittenRules();
     }
 

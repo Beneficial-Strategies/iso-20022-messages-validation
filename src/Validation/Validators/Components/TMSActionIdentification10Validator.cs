@@ -16,6 +16,7 @@ public partial class TMSActionIdentification10Validator : AbstractValidator<ITMS
         IValidator<IDataSetIdentification11> dataSetIdentification11Validator
     )
     {
+        RuleFor(x => x.ActionType).NotDefaultValue().WithMessage("TMSActionIdentification10.ActionType is required (1..1)."); 
         RuleFor(x => x.DataSetIdentification).SetValidator(dataSetIdentification11Validator!);
         AddHandWrittenRules();
     }

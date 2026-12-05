@@ -19,6 +19,7 @@ public partial class FinancialInstrument11Validator : AbstractValidator<IFinanci
     {
         RuleFor(x => x.Identification).NotNull().WithMessage("FinancialInstrument11.Identification is required (1..1)."); 
         RuleFor(x => x.Identification).SetValidator(securityIdentification3ChoiceValidator!);
+        RuleFor(x => x.TransferType).NotDefaultValue().WithMessage("FinancialInstrument11.TransferType is required (1..1)."); 
 
         // FinancialInstrumentIdentificationGuideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that ISIN be used in Assets\SecurityIdentification3Choice.

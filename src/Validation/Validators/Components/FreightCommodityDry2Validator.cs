@@ -14,6 +14,9 @@ public partial class FreightCommodityDry2Validator : AbstractValidator<IFreightC
     /// <summary>Validates the type.</summary>
     public FreightCommodityDry2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("FreightCommodityDry2.BaseProduct is required (1..1)."); 
+        RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("FreightCommodityDry2.SubProduct is required (1..1)."); 
+        RuleFor(x => x.AdditionalSubProduct).NotDefaultValue().WithMessage("FreightCommodityDry2.AdditionalSubProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

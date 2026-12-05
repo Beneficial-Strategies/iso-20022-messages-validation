@@ -28,8 +28,11 @@ public partial class Trade2Validator : AbstractValidator<ITrade2>
     {
         RuleFor(x => x.TradeIdentification).NotDefaultValue().WithMessage("Trade2.TradeIdentification is required (1..1)."); 
         RuleFor(x => x.TradeDate).NotDefaultValue().WithMessage("Trade2.TradeDate is required (1..1)."); 
+        RuleFor(x => x.ForeignExchangeTradeProduct).NotDefaultValue().WithMessage("Trade2.ForeignExchangeTradeProduct is required (1..1)."); 
         When(x => x.TradingCurrency is not null, () => RuleFor(x => x.TradingCurrency!.Value).SetValidator(currencyCodeValidator!));
         When(x => x.SettlementCurrency is not null, () => RuleFor(x => x.SettlementCurrency!.Value).SetValidator(currencyCodeValidator!));
+        RuleFor(x => x.TradingMode).NotDefaultValue().WithMessage("Trade2.TradingMode is required (1..1)."); 
+        RuleFor(x => x.ClearingMethod).NotDefaultValue().WithMessage("Trade2.ClearingMethod is required (1..1)."); 
         RuleFor(x => x.ForeignExchangeDetails).SetValidator(trade3Validator!);
         RuleForEach(x => x.SwapLeg).SetValidator(instrumentLeg6Validator!);
         RuleFor(x => x.ProductIdentification).SetValidator(securityIdentification22ChoiceValidator!);

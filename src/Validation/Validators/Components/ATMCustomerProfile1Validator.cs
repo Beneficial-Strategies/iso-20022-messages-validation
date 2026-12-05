@@ -14,6 +14,7 @@ public partial class ATMCustomerProfile1Validator : AbstractValidator<IATMCustom
     /// <summary>Validates the type.</summary>
     public ATMCustomerProfile1Validator()
     {
+        RuleFor(x => x.RetrievalMode).NotDefaultValue().WithMessage("ATMCustomerProfile1.RetrievalMode is required (1..1)."); 
         AddHandWrittenRules();
     }
 

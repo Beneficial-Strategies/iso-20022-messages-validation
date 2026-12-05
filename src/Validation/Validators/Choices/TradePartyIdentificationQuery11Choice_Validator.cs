@@ -21,6 +21,7 @@ public class TradePartyIdentificationQuery11Choice_Validator : AbstractValidator
         identificationVariantValidator.RuleFor(x => x.Value).SetValidator(organisationIdentification15ChoiceValidator!);
 
         var notReportedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradePartyIdentificationQuery11Choice.INotReported>();
+        notReportedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradePartyIdentificationQuery11Choice.NotReported.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

@@ -19,6 +19,7 @@ public partial class CorporateActionStandingInstructionGeneralInformation1Valida
         IValidator<IFinancialInstrumentDescription3> financialInstrumentDescription3Validator
     )
     {
+        RuleFor(x => x.StandingInstructionType).NotDefaultValue().WithMessage("CorporateActionStandingInstructionGeneralInformation1.StandingInstructionType is required (1..1)."); 
         RuleForEach(x => x.EventType).SetValidator(corporateActionEventType2FormatChoiceValidator!);
         RuleFor(x => x.InstructingPartyIdentification).NotNull().WithMessage("CorporateActionStandingInstructionGeneralInformation1.InstructingPartyIdentification is required (1..1)."); 
         RuleFor(x => x.InstructingPartyIdentification).SetValidator(partyIdentification2ChoiceValidator!);

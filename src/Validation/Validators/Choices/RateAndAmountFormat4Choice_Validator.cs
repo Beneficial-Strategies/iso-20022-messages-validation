@@ -22,6 +22,7 @@ public class RateAndAmountFormat4Choice_Validator : AbstractValidator<IRateAndAm
         amountVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("RateAndAmountFormat4Choice.Amount.Value is required (1..1)."); 
 
         var notSpecifiedRateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RateAndAmountFormat4Choice.INotSpecifiedRate>();
+        notSpecifiedRateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RateAndAmountFormat4Choice.NotSpecifiedRate.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

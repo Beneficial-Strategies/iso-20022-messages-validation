@@ -17,6 +17,7 @@ public partial class ServiceProviderParameters4Validator : AbstractValidator<ISe
         IValidator<IAcquirerHostConfiguration10> acquirerHostConfiguration10Validator
     )
     {
+        RuleFor(x => x.ActionType).NotDefaultValue().WithMessage("ServiceProviderParameters4.ActionType is required (1..1)."); 
         RuleFor(x => x.ServiceProviderIdentification).NotEmpty().WithMessage("ServiceProviderParameters4.ServiceProviderIdentification must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.ServiceProviderIdentification).SetValidator(genericIdentification176Validator!);
         RuleFor(x => x.Version).NotDefaultValue().WithMessage("ServiceProviderParameters4.Version is required (1..1)."); 

@@ -16,6 +16,7 @@ public partial class ReinvestedCashTypeAndAmount2Validator : AbstractValidator<I
         IValidator<ActiveOrHistoricCurrencyCode> activeOrHistoricCurrencyCodeValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ReinvestedCashTypeAndAmount2.Type is required (1..1)."); 
         RuleFor(x => x.ReinvestedCashCurrency).NotDefaultValue().WithMessage("ReinvestedCashTypeAndAmount2.ReinvestedCashCurrency is required (1..1)."); 
         RuleFor(x => x.ReinvestedCashCurrency).SetValidator(activeOrHistoricCurrencyCodeValidator!);
         AddHandWrittenRules();

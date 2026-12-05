@@ -14,6 +14,7 @@ public partial class CashMovement5Validator : AbstractValidator<ICashMovement5>
     /// <summary>Validates the type.</summary>
     public CashMovement5Validator()
     {
+        RuleFor(x => x.CashMovement).NotDefaultValue().WithMessage("CashMovement5.CashMovement is required (1..1)."); 
         RuleFor(x => x.CashAmount).NotNull().WithMessage("CashMovement5.CashAmount is required (1..1)."); 
         When(x => x.CashAmount is not null, () => RuleFor(x => (string)x.CashAmount!.Currency).NotEmpty().WithMessage("CashMovement5.CashAmount.Currency is required.")); 
         RuleFor(x => x.CollateralMovement).NotDefaultValue().WithMessage("CashMovement5.CollateralMovement is required (1..1)."); 

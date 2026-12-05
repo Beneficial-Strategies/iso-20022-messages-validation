@@ -30,6 +30,7 @@ public partial class CashOption110Validator : AbstractValidator<ICashOption110>
         IValidator<CountryCode> countryCodeValidator
     )
     {
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("CashOption110.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.IssuerOfferorTaxabilityIndicator).SetValidator(issuerOfferorTaxabilityIndicator1ChoiceValidator!);
         RuleFor(x => x.IncomeType).SetValidator(genericIdentification47Validator!);
         RuleForEach(x => x.OtherIncomeType).SetValidator(genericIdentification47Validator!);

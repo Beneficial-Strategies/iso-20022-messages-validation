@@ -14,6 +14,7 @@ public partial class ForeignExchangeDerivative2Validator : AbstractValidator<IFo
     /// <summary>Validates the type.</summary>
     public ForeignExchangeDerivative2Validator()
     {
+        RuleFor(x => x.ContractSubType).NotDefaultValue().WithMessage("ForeignExchangeDerivative2.ContractSubType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

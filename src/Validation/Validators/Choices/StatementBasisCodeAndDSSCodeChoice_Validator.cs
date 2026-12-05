@@ -15,6 +15,7 @@ public class StatementBasisCodeAndDSSCodeChoice_Validator : AbstractValidator<IS
     public StatementBasisCodeAndDSSCodeChoice_Validator()
     {
         var statementBasisAsCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatementBasisCodeAndDSSCodeChoice.IStatementBasisAsCode>();
+        statementBasisAsCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("StatementBasisCodeAndDSSCodeChoice.StatementBasisAsCode.Value is required (1..1)."); 
 
         var statementBasisAsDSSVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatementBasisCodeAndDSSCodeChoice.IStatementBasisAsDSS>();
         statementBasisAsDSSVariantValidator.RuleFor(x => x.Issuer).NotDefaultValue().WithMessage("StatementBasisCodeAndDSSCodeChoice.StatementBasisAsDSS.Issuer is required (1..1)."); 

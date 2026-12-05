@@ -17,6 +17,7 @@ public class InstructionProcessingReason4Choice_Validator : AbstractValidator<II
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingReason4Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InstructionProcessingReason4Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionProcessingReason4Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Code).NotNull().WithMessage("InstructionProcessingReason4Choice.Reason.Code is required (1..1)."); 

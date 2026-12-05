@@ -22,6 +22,7 @@ public class PriceFormat82Choice_Validator : AbstractValidator<IPriceFormat82Cho
         amountPriceVariantValidator.RuleFor(x => x.Value).SetValidator(amountPrice5Validator!);
 
         var notSpecifiedPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat82Choice.INotSpecifiedPrice>();
+        notSpecifiedPriceVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PriceFormat82Choice.NotSpecifiedPrice.Value is required (1..1)."); 
 
         var percentagePriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat82Choice.IPercentagePrice>();
         percentagePriceVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("PriceFormat82Choice.PercentagePrice.Value is required (1..1)."); 

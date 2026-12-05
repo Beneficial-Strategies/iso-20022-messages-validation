@@ -28,6 +28,7 @@ public partial class BuyerProtectionInstructionAllegementRemovalAdviceV01Validat
     )
     {
         RuleFor(x => x.ProcessorTransactionIdentification).NotDefaultValue().WithMessage("BuyerProtectionInstructionAllegementRemovalAdviceV01.ProcessorTransactionIdentification is required (1..1)."); 
+        RuleFor(x => x.AllegementRemovalReason).NotDefaultValue().WithMessage("BuyerProtectionInstructionAllegementRemovalAdviceV01.AllegementRemovalReason is required (1..1)."); 
         RuleFor(x => x.CorporateActionGeneralInformation).NotNull().WithMessage("BuyerProtectionInstructionAllegementRemovalAdviceV01.CorporateActionGeneralInformation is required (1..1)."); 
         RuleFor(x => x.CorporateActionGeneralInformation).SetValidator(corporateActionGeneralInformation195Validator!);
         RuleFor(x => x.RelatedSettlementInstruction).SetValidator(relatedSettlementInstruction4Validator!);

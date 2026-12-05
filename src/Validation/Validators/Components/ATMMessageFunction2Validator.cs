@@ -14,6 +14,7 @@ public partial class ATMMessageFunction2Validator : AbstractValidator<IATMMessag
     /// <summary>Validates the type.</summary>
     public ATMMessageFunction2Validator()
     {
+        RuleFor(x => x.Function).NotDefaultValue().WithMessage("ATMMessageFunction2.Function is required (1..1)."); 
         AddHandWrittenRules();
     }
 

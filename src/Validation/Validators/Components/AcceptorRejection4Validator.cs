@@ -16,6 +16,7 @@ public partial class AcceptorRejection4Validator : AbstractValidator<IAcceptorRe
         IValidator<IErrorReporting1> errorReporting1Validator
     )
     {
+        RuleFor(x => x.RejectReason).NotDefaultValue().WithMessage("AcceptorRejection4.RejectReason is required (1..1)."); 
         RuleForEach(x => x.ErrorReporting).SetValidator(errorReporting1Validator!);
         AddHandWrittenRules();
     }

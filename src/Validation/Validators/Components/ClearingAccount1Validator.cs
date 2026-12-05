@@ -16,6 +16,7 @@ public partial class ClearingAccount1Validator : AbstractValidator<IClearingAcco
         IValidator<ICollateralAccount5> collateralAccount5Validator
     )
     {
+        RuleFor(x => x.AccountType).NotDefaultValue().WithMessage("ClearingAccount1.AccountType is required (1..1)."); 
         RuleFor(x => x.CollateralAccountOwner).NotEmpty().WithMessage("ClearingAccount1.CollateralAccountOwner must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.CollateralAccountOwner).SetValidator(collateralAccount5Validator!);
         AddHandWrittenRules();

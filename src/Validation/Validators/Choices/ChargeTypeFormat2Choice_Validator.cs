@@ -15,6 +15,7 @@ public class ChargeTypeFormat2Choice_Validator : AbstractValidator<IChargeTypeFo
     public ChargeTypeFormat2Choice_Validator()
     {
         var structuredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ChargeTypeFormat2Choice.IStructured>();
+        structuredVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ChargeTypeFormat2Choice.Structured.Value is required (1..1)."); 
 
         var unstructuredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ChargeTypeFormat2Choice.IUnstructured>();
         unstructuredVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ChargeTypeFormat2Choice.Unstructured.Value is required (1..1)."); 

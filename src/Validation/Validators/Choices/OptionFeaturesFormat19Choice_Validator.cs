@@ -15,6 +15,7 @@ public class OptionFeaturesFormat19Choice_Validator : AbstractValidator<IOptionF
     public OptionFeaturesFormat19Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OptionFeaturesFormat19Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OptionFeaturesFormat19Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OptionFeaturesFormat19Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("OptionFeaturesFormat19Choice.Proprietary.Identification is required (1..1)."); 

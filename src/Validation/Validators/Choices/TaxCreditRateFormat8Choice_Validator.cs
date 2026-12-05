@@ -24,6 +24,7 @@ public class TaxCreditRateFormat8Choice_Validator : AbstractValidator<ITaxCredit
         amountVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("TaxCreditRateFormat8Choice.Amount.Value is required (1..1)."); 
 
         var notSpecifiedRateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat8Choice.INotSpecifiedRate>();
+        notSpecifiedRateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxCreditRateFormat8Choice.NotSpecifiedRate.Value is required (1..1)."); 
 
         var rateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxCreditRateFormat8Choice.IRate>();
         rateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxCreditRateFormat8Choice.Rate.Value is required (1..1)."); 

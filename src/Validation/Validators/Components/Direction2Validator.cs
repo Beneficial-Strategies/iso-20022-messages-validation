@@ -14,6 +14,7 @@ public partial class Direction2Validator : AbstractValidator<IDirection2>
     /// <summary>Validates the type.</summary>
     public Direction2Validator()
     {
+        RuleFor(x => x.DirectionOfTheFirstLeg).NotDefaultValue().WithMessage("Direction2.DirectionOfTheFirstLeg is required (1..1)."); 
         AddHandWrittenRules();
     }
 

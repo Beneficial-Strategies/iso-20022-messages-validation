@@ -22,6 +22,7 @@ public partial class CorporateActionInstructedBalanceOptionInstructionSD3Validat
         RuleFor(x => x.OptionNumber).SetValidator(optionNumber1ChoiceValidator!);
         RuleFor(x => x.TransactionContraCUSIP).SetValidator(otherIdentification2Validator!);
         RuleFor(x => x.TransactionIdentificationOversubscriptionQuantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
+        RuleFor(x => x.TransactionIdentificationStatus).NotDefaultValue().WithMessage("CorporateActionInstructedBalanceOptionInstructionSD3.TransactionIdentificationStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

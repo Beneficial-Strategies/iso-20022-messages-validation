@@ -14,6 +14,7 @@ public partial class TradeConfirmation5Validator : AbstractValidator<ITradeConfi
     /// <summary>Validates the type.</summary>
     public TradeConfirmation5Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("TradeConfirmation5.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

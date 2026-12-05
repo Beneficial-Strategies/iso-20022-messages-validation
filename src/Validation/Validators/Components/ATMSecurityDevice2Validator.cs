@@ -21,6 +21,7 @@ public partial class ATMSecurityDevice2Validator : AbstractValidator<IATMSecurit
         RuleFor(x => x.CurrentConfiguration).NotNull().WithMessage("ATMSecurityDevice2.CurrentConfiguration is required (1..1)."); 
         RuleFor(x => x.CurrentConfiguration).SetValidator(aTMSecurityConfiguration1Validator!);
         RuleFor(x => x.SupportedConfiguration).SetValidator(aTMSecurityConfiguration1Validator!);
+        RuleFor(x => x.CurrentStatus).NotDefaultValue().WithMessage("ATMSecurityDevice2.CurrentStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

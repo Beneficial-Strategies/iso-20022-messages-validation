@@ -29,6 +29,8 @@ public partial class SettlementObligation10Validator : AbstractValidator<ISettle
         RuleFor(x => x.SettlementAmount).NotNull().WithMessage("SettlementObligation10.SettlementAmount is required (1..1)."); 
         RuleFor(x => x.SettlementAmount).SetValidator(amountAndDirection27Validator!);
         RuleFor(x => x.SettlementDate).NotDefaultValue().WithMessage("SettlementObligation10.SettlementDate is required (1..1)."); 
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("SettlementObligation10.SecuritiesMovementType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("SettlementObligation10.Payment is required (1..1)."); 
         RuleFor(x => x.References).SetValidator(reference24Validator!);
         AddHandWrittenRules();
     }

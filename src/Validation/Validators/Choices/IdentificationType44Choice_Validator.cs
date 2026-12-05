@@ -15,6 +15,7 @@ public class IdentificationType44Choice_Validator : AbstractValidator<IIdentific
     public IdentificationType44Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.IdentificationType44Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("IdentificationType44Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.IdentificationType44Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("IdentificationType44Choice.Proprietary.Identification is required (1..1)."); 

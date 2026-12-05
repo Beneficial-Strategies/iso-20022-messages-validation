@@ -25,6 +25,7 @@ public class TradingVenueIdentification1Choice_Validator : AbstractValidator<ITr
 
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradingVenueIdentification1Choice.IOther>();
         otherVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TradingVenueIdentification1Choice.Other.Identification is required (1..1)."); 
+        otherVariantValidator.RuleFor(x => x.Type).NotDefaultValue().WithMessage("TradingVenueIdentification1Choice.Other.Type is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

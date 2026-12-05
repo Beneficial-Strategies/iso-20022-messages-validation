@@ -14,6 +14,7 @@ public partial class FundingSource1Validator : AbstractValidator<IFundingSource1
     /// <summary>Validates the type.</summary>
     public FundingSource1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("FundingSource1.Type is required (1..1)."); 
         RuleFor(x => x.MarketValue).NotNull().WithMessage("FundingSource1.MarketValue is required (1..1)."); 
         When(x => x.MarketValue is not null, () => RuleFor(x => (string)x.MarketValue!.Currency).NotEmpty().WithMessage("FundingSource1.MarketValue.Currency is required.")); 
         AddHandWrittenRules();

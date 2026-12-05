@@ -15,6 +15,7 @@ public class ReversalReason4Choice_Validator : AbstractValidator<IReversalReason
     public ReversalReason4Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReversalReason4Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReversalReason4Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReversalReason4Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReversalReason4Choice.Proprietary.Value is required (1..1)."); 

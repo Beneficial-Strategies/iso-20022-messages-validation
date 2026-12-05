@@ -14,6 +14,7 @@ public partial class ATMCassetteCounters5Validator : AbstractValidator<IATMCasse
     /// <summary>Validates the type.</summary>
     public ATMCassetteCounters5Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ATMCassetteCounters5.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

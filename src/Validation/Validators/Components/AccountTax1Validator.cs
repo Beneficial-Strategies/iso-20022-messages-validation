@@ -16,6 +16,7 @@ public partial class AccountTax1Validator : AbstractValidator<IAccountTax1>
         IValidator<IResidenceLocation1Choice> residenceLocation1ChoiceValidator
     )
     {
+        RuleFor(x => x.CalculationMethod).NotDefaultValue().WithMessage("AccountTax1.CalculationMethod is required (1..1)."); 
         RuleFor(x => x.NonResidenceCountry).SetValidator(residenceLocation1ChoiceValidator!);
         AddHandWrittenRules();
     }

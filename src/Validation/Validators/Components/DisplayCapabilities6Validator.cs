@@ -16,6 +16,7 @@ public partial class DisplayCapabilities6Validator : AbstractValidator<IDisplayC
         IValidator<LanguageCode> languageCodeValidator
     )
     {
+        RuleFor(x => x.Destination).NotDefaultValue().WithMessage("DisplayCapabilities6.Destination is required (1..1)."); 
         RuleForEach(x => x.AvailableLanguage).SetValidator(languageCodeValidator!);
         AddHandWrittenRules();
     }

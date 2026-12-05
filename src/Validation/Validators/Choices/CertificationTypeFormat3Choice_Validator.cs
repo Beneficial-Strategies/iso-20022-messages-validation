@@ -15,6 +15,7 @@ public class CertificationTypeFormat3Choice_Validator : AbstractValidator<ICerti
     public CertificationTypeFormat3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CertificationTypeFormat3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CertificationTypeFormat3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CertificationTypeFormat3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CertificationTypeFormat3Choice.Proprietary.Identification is required (1..1)."); 

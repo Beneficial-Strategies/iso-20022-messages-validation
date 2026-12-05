@@ -21,8 +21,10 @@ public class TransferUnmatchedStatus3Choice_Validator : AbstractValidator<ITrans
         extendedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TransferUnmatchedStatus3Choice.ExtendedReason.Value is required (1..1)."); 
 
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransferUnmatchedStatus3Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TransferUnmatchedStatus3Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransferUnmatchedStatus3Choice.IReason>();
+        reasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TransferUnmatchedStatus3Choice.Reason.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

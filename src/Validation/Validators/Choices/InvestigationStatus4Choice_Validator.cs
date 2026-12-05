@@ -21,6 +21,7 @@ public class InvestigationStatus4Choice_Validator : AbstractValidator<IInvestiga
         assignmentCancellationConfirmationVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InvestigationStatus4Choice.AssignmentCancellationConfirmation.Value is required (1..1)."); 
 
         var confirmationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InvestigationStatus4Choice.IConfirmation>();
+        confirmationVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InvestigationStatus4Choice.Confirmation.Value is required (1..1)."); 
 
         var duplicateOfVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InvestigationStatus4Choice.IDuplicateOf>();
         duplicateOfVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("InvestigationStatus4Choice.DuplicateOf.Identification is required (1..1)."); 

@@ -15,6 +15,7 @@ public partial class RecordTechnicalData2Validator : AbstractValidator<IRecordTe
     public RecordTechnicalData2Validator()
     {
         RuleFor(x => x.ReceiptDateTime).NotDefaultValue().WithMessage("RecordTechnicalData2.ReceiptDateTime is required (1..1)."); 
+        RuleFor(x => x.CancellationReason).NotDefaultValue().WithMessage("RecordTechnicalData2.CancellationReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

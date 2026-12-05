@@ -22,6 +22,7 @@ public partial class Record3Validator : AbstractValidator<IRecord3>
         RuleFor(x => x.SequenceCounter).NotDefaultValue().WithMessage("Record3.SequenceCounter is required (1..1)."); 
         When(x => x.OriginatorCountry is not null, () => RuleFor(x => x.OriginatorCountry!.Value).SetValidator(iSO3NumericCountryCodeValidator!));
         When(x => x.DestinationCountry is not null, () => RuleFor(x => x.DestinationCountry!.Value).SetValidator(iSO3NumericCountryCodeValidator!));
+        RuleFor(x => x.ClearingMethod).NotDefaultValue().WithMessage("Record3.ClearingMethod is required (1..1)."); 
         When(x => x.ClearingCurrency is not null, () => RuleFor(x => x.ClearingCurrency!.Value).SetValidator(iSO3NumericCurrencyCodeValidator!));
         When(x => x.InterchangeFeeCurrency is not null, () => RuleFor(x => x.InterchangeFeeCurrency!.Value).SetValidator(iSO3NumericCurrencyCodeValidator!));
         When(x => x.AgentFeeCurrency is not null, () => RuleFor(x => x.AgentFeeCurrency!.Value).SetValidator(iSO3NumericCurrencyCodeValidator!));

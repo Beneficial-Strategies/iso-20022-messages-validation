@@ -15,6 +15,7 @@ public class ProcessedStatus1FormatChoice_Validator : AbstractValidator<IProcess
     public ProcessedStatus1FormatChoice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessedStatus1FormatChoice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ProcessedStatus1FormatChoice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessedStatus1FormatChoice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ProcessedStatus1FormatChoice.Proprietary.Identification is required (1..1)."); 

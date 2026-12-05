@@ -17,6 +17,7 @@ public partial class ATMTransaction30Validator : AbstractValidator<IATMTransacti
         IValidator<IATMCassette3> aTMCassette3Validator
     )
     {
+        RuleFor(x => x.TypeOfOperation).NotDefaultValue().WithMessage("ATMTransaction30.TypeOfOperation is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(transactionIdentifier3Validator!);
         RuleForEach(x => x.Cassette).SetValidator(aTMCassette3Validator!);
         AddHandWrittenRules();

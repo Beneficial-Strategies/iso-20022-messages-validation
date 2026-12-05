@@ -17,6 +17,7 @@ public class TradeConfirmation3Choice_Validator : AbstractValidator<ITradeConfir
         var confirmedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeConfirmation3Choice.IConfirmed>();
 
         var nonConfirmedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeConfirmation3Choice.INonConfirmed>();
+        nonConfirmedVariantValidator.RuleFor(x => x.Type).NotDefaultValue().WithMessage("TradeConfirmation3Choice.NonConfirmed.Type is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

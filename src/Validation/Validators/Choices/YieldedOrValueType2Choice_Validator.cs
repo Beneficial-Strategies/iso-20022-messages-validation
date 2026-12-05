@@ -15,6 +15,7 @@ public class YieldedOrValueType2Choice_Validator : AbstractValidator<IYieldedOrV
     public YieldedOrValueType2Choice_Validator()
     {
         var valueTypeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.YieldedOrValueType2Choice.IValueType>();
+        valueTypeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("YieldedOrValueType2Choice.ValueType.Value is required (1..1)."); 
 
         var yieldedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.YieldedOrValueType2Choice.IYielded>();
         yieldedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("YieldedOrValueType2Choice.Yielded.Value is required (1..1)."); 

@@ -24,6 +24,7 @@ public partial class InterestAmount3Validator : AbstractValidator<IInterestAmoun
         When(x => x.AccruedInterestAmount is not null, () => RuleFor(x => (string)x.AccruedInterestAmount!.Currency).NotEmpty().WithMessage("InterestAmount3.AccruedInterestAmount.Currency is required.")); 
         RuleFor(x => x.ValueDate).NotNull().WithMessage("InterestAmount3.ValueDate is required (1..1)."); 
         RuleFor(x => x.ValueDate).SetValidator(dateAndDateTime2ChoiceValidator!);
+        RuleFor(x => x.InterestMethod).NotDefaultValue().WithMessage("InterestAmount3.InterestMethod is required (1..1)."); 
         RuleFor(x => x.InterestPeriod).NotNull().WithMessage("InterestAmount3.InterestPeriod is required (1..1)."); 
         RuleFor(x => x.InterestPeriod).SetValidator(datePeriod2Validator!);
         RuleFor(x => x.InterestRate).SetValidator(interestRate1ChoiceValidator!);

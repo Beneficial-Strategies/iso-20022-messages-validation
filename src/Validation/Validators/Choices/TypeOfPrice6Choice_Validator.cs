@@ -15,6 +15,7 @@ public class TypeOfPrice6Choice_Validator : AbstractValidator<ITypeOfPrice6Choic
     public TypeOfPrice6Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TypeOfPrice6Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TypeOfPrice6Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TypeOfPrice6Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TypeOfPrice6Choice.Proprietary.Identification is required (1..1)."); 

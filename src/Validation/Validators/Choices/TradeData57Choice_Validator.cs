@@ -17,6 +17,7 @@ public class TradeData57Choice_Validator : AbstractValidator<ITradeData57Choice>
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeData57Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradeData57Choice.DataSetAction.Value is required (1..1)."); 
 
         var reportVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeData57Choice.IReport>();
         reportVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("TradeData57Choice.Report.Value is required (1..1)."); 

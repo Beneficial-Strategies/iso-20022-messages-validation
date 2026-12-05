@@ -16,6 +16,7 @@ public partial class ModificationScope28Validator : AbstractValidator<IModificat
         IValidator<IInvestmentPlan13> investmentPlan13Validator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("ModificationScope28.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.InvestmentPlan).NotNull().WithMessage("ModificationScope28.InvestmentPlan is required (1..1)."); 
         RuleFor(x => x.InvestmentPlan).SetValidator(investmentPlan13Validator!);
         AddHandWrittenRules();

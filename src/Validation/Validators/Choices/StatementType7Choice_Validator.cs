@@ -17,6 +17,7 @@ public class StatementType7Choice_Validator : AbstractValidator<IStatementType7C
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatementType7Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("StatementType7Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatementType7Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("StatementType7Choice.Proprietary.Value is required (1..1)."); 

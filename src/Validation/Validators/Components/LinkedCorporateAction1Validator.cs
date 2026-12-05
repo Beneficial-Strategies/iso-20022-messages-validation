@@ -17,6 +17,7 @@ public partial class LinkedCorporateAction1Validator : AbstractValidator<ILinked
         IValidator<IProcessingPosition2FormatChoice> processingPosition2FormatChoiceValidator
     )
     {
+        RuleFor(x => x.NotificationType).NotDefaultValue().WithMessage("LinkedCorporateAction1.NotificationType is required (1..1)."); 
         RuleFor(x => x.LinkedAgentCANotificationAdviceIdentification).SetValidator(documentIdentification8Validator!);
         RuleFor(x => x.LinkageType).SetValidator(processingPosition2FormatChoiceValidator!);
         AddHandWrittenRules();

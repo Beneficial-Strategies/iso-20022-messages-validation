@@ -32,6 +32,8 @@ public partial class ReconciliationResponseV05Validator : AbstractValidator<IRec
     {
         RuleFor(x => x.Header).NotNull().WithMessage("ReconciliationResponseV05.Header is required (1..1)."); 
         RuleFor(x => x.Header).SetValidator(header72Validator!);
+        RuleFor(x => x.ReconciliationFunction).NotDefaultValue().WithMessage("ReconciliationResponseV05.ReconciliationFunction is required (1..1)."); 
+        RuleFor(x => x.ReconciliationType).NotDefaultValue().WithMessage("ReconciliationResponseV05.ReconciliationType is required (1..1)."); 
         RuleFor(x => x.Originator).SetValidator(originatorData2Validator!);
         RuleFor(x => x.Sender).SetValidator(senderData1Validator!);
         RuleFor(x => x.Receiver).SetValidator(receiverData1Validator!);

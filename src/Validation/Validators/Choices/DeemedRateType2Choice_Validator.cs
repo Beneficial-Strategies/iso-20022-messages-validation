@@ -15,6 +15,7 @@ public class DeemedRateType2Choice_Validator : AbstractValidator<IDeemedRateType
     public DeemedRateType2Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DeemedRateType2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DeemedRateType2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DeemedRateType2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("DeemedRateType2Choice.Proprietary.Identification is required (1..1)."); 

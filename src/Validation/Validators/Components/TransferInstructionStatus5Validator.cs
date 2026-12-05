@@ -14,6 +14,7 @@ public partial class TransferInstructionStatus5Validator : AbstractValidator<ITr
     /// <summary>Validates the type.</summary>
     public TransferInstructionStatus5Validator()
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("TransferInstructionStatus5.Status is required (1..1)."); 
         AddHandWrittenRules();
     }
 

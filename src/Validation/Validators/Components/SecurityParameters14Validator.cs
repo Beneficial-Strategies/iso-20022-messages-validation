@@ -16,6 +16,7 @@ public partial class SecurityParameters14Validator : AbstractValidator<ISecurity
         IValidator<ICryptographicKey16> cryptographicKey16Validator
     )
     {
+        RuleFor(x => x.ActionType).NotDefaultValue().WithMessage("SecurityParameters14.ActionType is required (1..1)."); 
         RuleFor(x => x.Version).NotDefaultValue().WithMessage("SecurityParameters14.Version is required (1..1)."); 
         RuleForEach(x => x.SecurityElement).SetValidator(cryptographicKey16Validator!);
         AddHandWrittenRules();

@@ -14,6 +14,7 @@ public partial class AssetClassCommodityMultiCommodityExotic1Validator : Abstrac
     /// <summary>Validates the type.</summary>
     public AssetClassCommodityMultiCommodityExotic1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityMultiCommodityExotic1.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

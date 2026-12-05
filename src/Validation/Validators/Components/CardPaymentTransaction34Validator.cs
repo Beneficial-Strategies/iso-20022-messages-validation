@@ -19,6 +19,7 @@ public partial class CardPaymentTransaction34Validator : AbstractValidator<ICard
     )
     {
         RuleFor(x => x.TransactionCapture).NotDefaultValue().WithMessage("CardPaymentTransaction34.TransactionCapture is required (1..1)."); 
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("CardPaymentTransaction34.TransactionType is required (1..1)."); 
         RuleFor(x => x.MerchantCategoryCode).NotDefaultValue().WithMessage("CardPaymentTransaction34.MerchantCategoryCode is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).NotNull().WithMessage("CardPaymentTransaction34.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(transactionIdentifier1Validator!);

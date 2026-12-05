@@ -19,6 +19,7 @@ public partial class ContractValuationData2Validator : AbstractValidator<IContra
         RuleFor(x => x.ContractValue).NotNull().WithMessage("ContractValuationData2.ContractValue is required (1..1)."); 
         RuleFor(x => x.ContractValue).SetValidator(amountAndDirection54Validator!);
         RuleFor(x => x.TimeStamp).NotDefaultValue().WithMessage("ContractValuationData2.TimeStamp is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ContractValuationData2.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

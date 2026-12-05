@@ -16,6 +16,7 @@ public partial class AmountAndRateStatus2Validator : AbstractValidator<IAmountAn
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("AmountAndRateStatus2.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("AmountAndRateStatus2.Amount.Currency is required.")); 
+        RuleFor(x => x.RateStatus).NotDefaultValue().WithMessage("AmountAndRateStatus2.RateStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

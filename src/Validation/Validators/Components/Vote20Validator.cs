@@ -20,6 +20,7 @@ public partial class Vote20Validator : AbstractValidator<IVote20>
     {
         RuleFor(x => x.IssuerLabel).NotDefaultValue().WithMessage("Vote20.IssuerLabel is required (1..1)."); 
         RuleForEach(x => x.Description).SetValidator(itemDescription2Validator!);
+        RuleFor(x => x.ResolutionStatus).NotDefaultValue().WithMessage("Vote20.ResolutionStatus is required (1..1)."); 
         RuleFor(x => x.For).SetValidator(financialInstrumentQuantity18ChoiceValidator!);
         RuleFor(x => x.Against).SetValidator(financialInstrumentQuantity18ChoiceValidator!);
         RuleFor(x => x.Abstain).SetValidator(financialInstrumentQuantity18ChoiceValidator!);

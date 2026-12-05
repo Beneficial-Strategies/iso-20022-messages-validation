@@ -16,6 +16,7 @@ public partial class EncryptedContent4Validator : AbstractValidator<IEncryptedCo
         IValidator<IAlgorithmIdentification24> algorithmIdentification24Validator
     )
     {
+        RuleFor(x => x.ContentType).NotDefaultValue().WithMessage("EncryptedContent4.ContentType is required (1..1)."); 
         RuleFor(x => x.ContentEncryptionAlgorithm).SetValidator(algorithmIdentification24Validator!);
         RuleFor(x => x.EncryptedData).NotDefaultValue().WithMessage("EncryptedContent4.EncryptedData is required (1..1)."); 
         AddHandWrittenRules();

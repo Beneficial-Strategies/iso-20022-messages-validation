@@ -15,6 +15,7 @@ public class TypeOfPrice46Choice_Validator : AbstractValidator<ITypeOfPrice46Cho
     public TypeOfPrice46Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TypeOfPrice46Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TypeOfPrice46Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TypeOfPrice46Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TypeOfPrice46Choice.Proprietary.Identification is required (1..1)."); 

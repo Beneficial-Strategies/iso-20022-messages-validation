@@ -14,10 +14,12 @@ public partial class ValuationDealingProcessingCharacteristics2Validator : Abstr
     /// <summary>Validates the type.</summary>
     public ValuationDealingProcessingCharacteristics2Validator()
     {
+        RuleFor(x => x.ValuationFrequency).NotDefaultValue().WithMessage("ValuationDealingProcessingCharacteristics2.ValuationFrequency is required (1..1)."); 
         RuleFor(x => x.ValuationFrequencyDescription).NotDefaultValue().WithMessage("ValuationDealingProcessingCharacteristics2.ValuationFrequencyDescription is required (1..1)."); 
         RuleFor(x => x.DecimalisationUnits).NotDefaultValue().WithMessage("ValuationDealingProcessingCharacteristics2.DecimalisationUnits is required (1..1)."); 
         RuleFor(x => x.DecimalisationPrice).NotDefaultValue().WithMessage("ValuationDealingProcessingCharacteristics2.DecimalisationPrice is required (1..1)."); 
         RuleFor(x => x.DualFundIndicator).NotDefaultValue().WithMessage("ValuationDealingProcessingCharacteristics2.DualFundIndicator is required (1..1)."); 
+        RuleFor(x => x.PriceMethod).NotDefaultValue().WithMessage("ValuationDealingProcessingCharacteristics2.PriceMethod is required (1..1)."); 
         RuleFor(x => x.PriceCurrency).NotEmpty().WithMessage("ValuationDealingProcessingCharacteristics2.PriceCurrency must have at least 1 item(s) (1..n)."); 
         AddHandWrittenRules();
     }

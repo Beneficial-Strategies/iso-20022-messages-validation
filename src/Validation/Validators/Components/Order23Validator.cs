@@ -43,6 +43,7 @@ public partial class Order23Validator : AbstractValidator<IOrder23>
         RuleFor(x => x.BusinessProcessType).SetValidator(businessProcessType2ChoiceValidator!);
         RuleFor(x => x.FinancialInstrumentIdentification).NotNull().WithMessage("Order23.FinancialInstrumentIdentification is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentIdentification).SetValidator(securityIdentification19Validator!);
+        RuleFor(x => x.Side).NotDefaultValue().WithMessage("Order23.Side is required (1..1)."); 
         RuleFor(x => x.TradeTransactionType).SetValidator(tradeType4ChoiceValidator!);
         RuleForEach(x => x.TradeTransactionCondition).SetValidator(tradeTransactionCondition9ChoiceValidator!);
         RuleFor(x => x.PlaceOfTrade).SetValidator(marketIdentification93Validator!);

@@ -23,6 +23,7 @@ public partial class BillingService2Validator : AbstractValidator<IBillingServic
         RuleFor(x => x.ServiceDetail).NotNull().WithMessage("BillingService2.ServiceDetail is required (1..1)."); 
         RuleFor(x => x.ServiceDetail).SetValidator(billingServiceParameters3Validator!);
         RuleFor(x => x.Price).SetValidator(billingPrice1Validator!);
+        RuleFor(x => x.PaymentMethod).NotDefaultValue().WithMessage("BillingService2.PaymentMethod is required (1..1)."); 
         RuleFor(x => x.OriginalChargePrice).NotNull().WithMessage("BillingService2.OriginalChargePrice is required (1..1)."); 
         RuleFor(x => x.OriginalChargePrice).SetValidator(amountAndDirection34Validator!);
         RuleFor(x => x.OriginalChargeSettlementAmount).SetValidator(amountAndDirection34Validator!);

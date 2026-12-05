@@ -14,6 +14,7 @@ public partial class AgriculturalCommodityLiveStock2Validator : AbstractValidato
     /// <summary>Validates the type.</summary>
     public AgriculturalCommodityLiveStock2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AgriculturalCommodityLiveStock2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

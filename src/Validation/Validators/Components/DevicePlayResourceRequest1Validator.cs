@@ -16,6 +16,7 @@ public partial class DevicePlayResourceRequest1Validator : AbstractValidator<IDe
         IValidator<IResourceContent1> resourceContent1Validator
     )
     {
+        RuleFor(x => x.ResourceAction).NotDefaultValue().WithMessage("DevicePlayResourceRequest1.ResourceAction is required (1..1)."); 
         RuleFor(x => x.Resource).SetValidator(resourceContent1Validator!);
         AddHandWrittenRules();
     }

@@ -45,24 +45,30 @@ public class AssetClassCommodity6Choice_Validator : AbstractValidator<IAssetClas
         freightVariantValidator.RuleFor(x => x.Value).SetValidator(assetClassCommodityFreight4ChoiceValidator!);
 
         var indexVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity6Choice.IIndex>();
+        indexVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodity6Choice.Index.BaseProduct is required (1..1)."); 
 
         var industrialProductVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity6Choice.IIndustrialProduct>();
         industrialProductVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("AssetClassCommodity6Choice.IndustrialProduct.Value is required (1..1)."); 
         industrialProductVariantValidator.RuleFor(x => x.Value).SetValidator(assetClassCommodityIndustrialProduct2ChoiceValidator!);
 
         var inflationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity6Choice.IInflation>();
+        inflationVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodity6Choice.Inflation.BaseProduct is required (1..1)."); 
 
         var metalVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity6Choice.IMetal>();
         metalVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("AssetClassCommodity6Choice.Metal.Value is required (1..1)."); 
         metalVariantValidator.RuleFor(x => x.Value).SetValidator(assetClassCommodityMetal2ChoiceValidator!);
 
         var multiCommodityExoticVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity6Choice.IMultiCommodityExotic>();
+        multiCommodityExoticVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodity6Choice.MultiCommodityExotic.BaseProduct is required (1..1)."); 
 
         var officialEconomicStatisticsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity6Choice.IOfficialEconomicStatistics>();
+        officialEconomicStatisticsVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodity6Choice.OfficialEconomicStatistics.BaseProduct is required (1..1)."); 
 
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity6Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodity6Choice.Other.BaseProduct is required (1..1)."); 
 
         var otherC10VariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity6Choice.IOtherC10>();
+        otherC10VariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodity6Choice.OtherC10.BaseProduct is required (1..1)."); 
 
         var paperVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity6Choice.IPaper>();
         paperVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("AssetClassCommodity6Choice.Paper.Value is required (1..1)."); 

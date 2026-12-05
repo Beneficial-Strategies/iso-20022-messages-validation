@@ -15,6 +15,8 @@ public partial class PendingSettlementStatusReason1Validator : AbstractValidator
     /// <summary>Validates the type.</summary>
     public PendingSettlementStatusReason1Validator()
     {
+        RuleFor(x => x.Structured).NotDefaultValue().WithMessage("PendingSettlementStatusReason1.Structured is required (1..1)."); 
+
         // ── OtherStatusRule ── if Structured equals OTHR: AdditionalInformation is present
         // If Structured is Other, then AdditionalInformation is mandatory.
         // (the rule is read from the prose (translations/OtherStatusRule.816401e7.json))

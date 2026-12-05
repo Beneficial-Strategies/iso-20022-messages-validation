@@ -14,6 +14,7 @@ public partial class MeetingCancellationReason1Validator : AbstractValidator<IMe
     /// <summary>Validates the type.</summary>
     public MeetingCancellationReason1Validator()
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("MeetingCancellationReason1.Code is required (1..1)."); 
         RuleFor(x => x.ExtendedCode).NotDefaultValue().WithMessage("MeetingCancellationReason1.ExtendedCode is required (1..1)."); 
         AddHandWrittenRules();
     }

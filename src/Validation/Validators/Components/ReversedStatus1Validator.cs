@@ -19,6 +19,7 @@ public partial class ReversedStatus1Validator : AbstractValidator<IReversedStatu
         RuleFor(x => x.Reason).NotDefaultValue().WithMessage("ReversedStatus1.Reason is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("ReversedStatus1.DataSourceScheme is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);
+        RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("ReversedStatus1.NoSpecifiedReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

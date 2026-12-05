@@ -16,6 +16,7 @@ public partial class AdditionalService2Validator : AbstractValidator<IAdditional
         IValidator<IAdditionalData1> additionalData1Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("AdditionalService2.Type is required (1..1)."); 
         RuleForEach(x => x.ServiceDetail).SetValidator(additionalData1Validator!);
         AddHandWrittenRules();
     }

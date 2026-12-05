@@ -14,6 +14,7 @@ public partial class DevicePrintResponse1Validator : AbstractValidator<IDevicePr
     /// <summary>Validates the type.</summary>
     public DevicePrintResponse1Validator()
     {
+        RuleFor(x => x.DocumentQualifier).NotDefaultValue().WithMessage("DevicePrintResponse1.DocumentQualifier is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -17,6 +17,7 @@ public class InstrumentOrSubClassIdentification2Choice_Validator : AbstractValid
     )
     {
         var assetClassAndSubClassVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstrumentOrSubClassIdentification2Choice.IAssetClassAndSubClass>();
+        assetClassAndSubClassVariantValidator.RuleFor(x => x.AssetClass).NotDefaultValue().WithMessage("InstrumentOrSubClassIdentification2Choice.AssetClassAndSubClass.AssetClass is required (1..1)."); 
         assetClassAndSubClassVariantValidator.When(x => x.DerivativeSubClass is not null, () => assetClassAndSubClassVariantValidator.RuleFor(x => x.DerivativeSubClass).SetValidator(nonEquitySubClass1Validator!));
 
         var iSINAndSubClassVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstrumentOrSubClassIdentification2Choice.IISINAndSubClass>();

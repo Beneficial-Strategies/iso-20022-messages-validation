@@ -14,6 +14,7 @@ public partial class Quantity3Validator : AbstractValidator<IQuantity3>
     /// <summary>Validates the type.</summary>
     public Quantity3Validator()
     {
+        RuleFor(x => x.UnitOfMeasureCode).NotDefaultValue().WithMessage("Quantity3.UnitOfMeasureCode is required (1..1)."); 
         RuleFor(x => x.OtherUnitOfMeasure).NotDefaultValue().WithMessage("Quantity3.OtherUnitOfMeasure is required (1..1)."); 
         RuleFor(x => x.Value).NotDefaultValue().WithMessage("Quantity3.Value is required (1..1)."); 
         AddHandWrittenRules();

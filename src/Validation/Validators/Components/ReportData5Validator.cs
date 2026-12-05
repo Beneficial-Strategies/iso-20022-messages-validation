@@ -20,6 +20,7 @@ public partial class ReportData5Validator : AbstractValidator<IReportData5>
         RuleFor(x => x.MessageIdentification).NotDefaultValue().WithMessage("ReportData5.MessageIdentification is required (1..1)."); 
         RuleFor(x => x.ValueDate).NotDefaultValue().WithMessage("ReportData5.ValueDate is required (1..1)."); 
         RuleFor(x => x.DateAndTimeStamp).NotDefaultValue().WithMessage("ReportData5.DateAndTimeStamp is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ReportData5.Type is required (1..1)."); 
         RuleForEach(x => x.PayInCallAmount).SetValidator(payInCallItemValidator!);
         RuleFor(x => x.AccountValue).SetValidator(valueValidator!);
         AddHandWrittenRules();

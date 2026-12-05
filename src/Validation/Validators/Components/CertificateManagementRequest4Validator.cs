@@ -21,6 +21,7 @@ public partial class CertificateManagementRequest4Validator : AbstractValidator<
         RuleFor(x => x.POIIdentification).NotNull().WithMessage("CertificateManagementRequest4.POIIdentification is required (1..1)."); 
         RuleFor(x => x.POIIdentification).SetValidator(genericIdentification176Validator!);
         RuleFor(x => x.TMIdentification).SetValidator(genericIdentification176Validator!);
+        RuleFor(x => x.CertificateService).NotDefaultValue().WithMessage("CertificateManagementRequest4.CertificateService is required (1..1)."); 
         RuleFor(x => x.POIChallengeValue).NotDefaultValue().WithMessage("CertificateManagementRequest4.POIChallengeValue is required (1..1)."); 
         RuleFor(x => x.POIDateTime).NotDefaultValue().WithMessage("CertificateManagementRequest4.POIDateTime is required (1..1)."); 
         RuleFor(x => x.CertificationRequest).SetValidator(signedData9Validator!);

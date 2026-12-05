@@ -17,6 +17,7 @@ public class DutchAuctionTypeFormat1Choice_Validator : AbstractValidator<IDutchA
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DutchAuctionTypeFormat1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DutchAuctionTypeFormat1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DutchAuctionTypeFormat1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("DutchAuctionTypeFormat1Choice.Proprietary.Value is required (1..1)."); 

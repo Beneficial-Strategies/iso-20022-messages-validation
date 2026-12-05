@@ -18,6 +18,7 @@ public partial class TransactorData1Validator : AbstractValidator<ITransactorDat
         IValidator<ISubMerchant1> subMerchant1Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("TransactorData1.Type is required (1..1)."); 
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TransactorData1.Identification is required (1..1)."); 
         RuleFor(x => x.Address).SetValidator(address4Validator!);
         RuleForEach(x => x.LocalData).SetValidator(localData20Validator!);

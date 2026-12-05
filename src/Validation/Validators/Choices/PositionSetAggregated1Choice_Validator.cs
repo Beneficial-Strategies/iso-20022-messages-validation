@@ -18,6 +18,7 @@ public class PositionSetAggregated1Choice_Validator : AbstractValidator<IPositio
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PositionSetAggregated1Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PositionSetAggregated1Choice.DataSetAction.Value is required (1..1)."); 
 
         var reportVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PositionSetAggregated1Choice.IReport>();
         reportVariantValidator.RuleFor(x => x.ReferenceDate).NotDefaultValue().WithMessage("PositionSetAggregated1Choice.Report.ReferenceDate is required (1..1)."); 

@@ -16,6 +16,7 @@ public partial class ModificationScope1Validator : AbstractValidator<IModificati
         IValidator<IPostalAddress3> postalAddress3Validator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("ModificationScope1.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.PostalAddress).NotNull().WithMessage("ModificationScope1.PostalAddress is required (1..1)."); 
         RuleFor(x => x.PostalAddress).SetValidator(postalAddress3Validator!);
         AddHandWrittenRules();

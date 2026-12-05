@@ -17,6 +17,7 @@ public partial class CollateralProposalResponseType4Validator : AbstractValidato
     )
     {
         RuleFor(x => x.CollateralProposalIdentification).NotDefaultValue().WithMessage("CollateralProposalResponseType4.CollateralProposalIdentification is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("CollateralProposalResponseType4.Type is required (1..1)."); 
         RuleFor(x => x.Response).NotNull().WithMessage("CollateralProposalResponseType4.Response is required (1..1)."); 
         RuleFor(x => x.Response).SetValidator(collateralResponse3Validator!);
         AddHandWrittenRules();

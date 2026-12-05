@@ -14,6 +14,7 @@ public partial class MiFIDClassification1Validator : AbstractValidator<IMiFIDCla
     /// <summary>Validates the type.</summary>
     public MiFIDClassification1Validator()
     {
+        RuleFor(x => x.Classification).NotDefaultValue().WithMessage("MiFIDClassification1.Classification is required (1..1)."); 
         AddHandWrittenRules();
     }
 

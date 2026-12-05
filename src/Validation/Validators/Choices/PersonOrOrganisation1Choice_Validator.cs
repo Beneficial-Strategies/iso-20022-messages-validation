@@ -17,6 +17,7 @@ public class PersonOrOrganisation1Choice_Validator : AbstractValidator<IPersonOr
     )
     {
         var internalVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PersonOrOrganisation1Choice.IInternal>();
+        internalVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PersonOrOrganisation1Choice.Internal.Value is required (1..1)."); 
 
         var lEIVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PersonOrOrganisation1Choice.ILEI>();
         lEIVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PersonOrOrganisation1Choice.LEI.Value is required (1..1)."); 

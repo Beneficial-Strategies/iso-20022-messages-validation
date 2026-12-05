@@ -14,6 +14,7 @@ public partial class FertilizerCommodityUreaAndAmmoniumNitrate2Validator : Abstr
     /// <summary>Validates the type.</summary>
     public FertilizerCommodityUreaAndAmmoniumNitrate2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("FertilizerCommodityUreaAndAmmoniumNitrate2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

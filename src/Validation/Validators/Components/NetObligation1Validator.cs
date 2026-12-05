@@ -25,6 +25,7 @@ public partial class NetObligation1Validator : AbstractValidator<INetObligation1
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("NetObligation1.Amount.Currency is required.")); 
         RuleFor(x => x.ParticipantNettingIdentification).NotNull().WithMessage("NetObligation1.ParticipantNettingIdentification is required (1..1)."); 
         RuleFor(x => x.ParticipantNettingIdentification).SetValidator(nettingIdentification1ChoiceValidator!);
+        RuleFor(x => x.ObligationDirection).NotDefaultValue().WithMessage("NetObligation1.ObligationDirection is required (1..1)."); 
         RuleFor(x => x.CounterpartyNettingIdentification).NotNull().WithMessage("NetObligation1.CounterpartyNettingIdentification is required (1..1)."); 
         RuleFor(x => x.CounterpartyNettingIdentification).SetValidator(nettingIdentification1ChoiceValidator!);
         RuleFor(x => x.NetServiceCounterpartyIdentification).SetValidator(partyIdentification73ChoiceValidator!);

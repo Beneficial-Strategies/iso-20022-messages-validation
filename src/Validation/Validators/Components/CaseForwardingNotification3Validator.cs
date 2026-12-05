@@ -14,6 +14,7 @@ public partial class CaseForwardingNotification3Validator : AbstractValidator<IC
     /// <summary>Validates the type.</summary>
     public CaseForwardingNotification3Validator()
     {
+        RuleFor(x => x.Justification).NotDefaultValue().WithMessage("CaseForwardingNotification3.Justification is required (1..1)."); 
         AddHandWrittenRules();
     }
 

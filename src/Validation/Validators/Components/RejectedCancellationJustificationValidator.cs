@@ -14,6 +14,7 @@ public partial class RejectedCancellationJustificationValidator : AbstractValida
     /// <summary>Validates the type.</summary>
     public RejectedCancellationJustificationValidator()
     {
+        RuleFor(x => x.ReasonCode).NotDefaultValue().WithMessage("RejectedCancellationJustification.ReasonCode is required (1..1)."); 
         AddHandWrittenRules();
     }
 

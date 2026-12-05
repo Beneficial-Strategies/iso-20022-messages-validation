@@ -29,6 +29,7 @@ public class SettlementFailsDailyTransactionType1Choice_Validator : AbstractVali
         dataVariantValidator.RuleFor(x => x.Other).SetValidator(settlementFailsDailyCSD1ChoiceValidator!);
 
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SettlementFailsDailyTransactionType1Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SettlementFailsDailyTransactionType1Choice.DataSetAction.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

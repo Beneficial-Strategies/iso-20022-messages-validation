@@ -25,6 +25,7 @@ public partial class ReportResponse4Validator : AbstractValidator<IReportRespons
         RuleFor(x => x.Environment).SetValidator(cardPaymentEnvironment77Validator!);
         RuleFor(x => x.Context).NotNull().WithMessage("ReportResponse4.Context is required (1..1)."); 
         RuleFor(x => x.Context).SetValidator(cardPaymentContext28Validator!);
+        RuleFor(x => x.ServiceContent).NotDefaultValue().WithMessage("ReportResponse4.ServiceContent is required (1..1)."); 
         RuleFor(x => x.ReportTransactionResponse).SetValidator(reportTransactionResponse3Validator!);
         RuleFor(x => x.ReportGetTotalsResponse).SetValidator(reportGetTotalsResponse1Validator!);
         RuleFor(x => x.Response).NotNull().WithMessage("ReportResponse4.Response is required (1..1)."); 

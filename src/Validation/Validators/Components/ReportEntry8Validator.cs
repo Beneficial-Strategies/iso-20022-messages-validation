@@ -28,6 +28,8 @@ public partial class ReportEntry8Validator : AbstractValidator<IReportEntry8>
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("ReportEntry8.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("ReportEntry8.Amount.Currency is required.")); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("ReportEntry8.CreditDebitIndicator is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("ReportEntry8.Status is required (1..1)."); 
         RuleFor(x => x.BookingDate).SetValidator(dateAndDateTimeChoiceValidator!);
         RuleFor(x => x.ValueDate).SetValidator(dateAndDateTimeChoiceValidator!);
         RuleForEach(x => x.Availability).SetValidator(cashAvailability1Validator!);

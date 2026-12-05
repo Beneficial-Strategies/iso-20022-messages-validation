@@ -19,6 +19,7 @@ public partial class RequiredSubmission4Validator : AbstractValidator<IRequiredS
     {
         RuleFor(x => x.Submitter).NotEmpty().WithMessage("RequiredSubmission4.Submitter must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.Submitter).SetValidator(bICIdentification1Validator!);
+        RuleFor(x => x.CertificateType).NotDefaultValue().WithMessage("RequiredSubmission4.CertificateType is required (1..1)."); 
         RuleFor(x => x.MatchIssuer).SetValidator(partyIdentification27Validator!);
         RuleFor(x => x.MatchIssueDate).NotDefaultValue().WithMessage("RequiredSubmission4.MatchIssueDate is required (1..1)."); 
         RuleFor(x => x.MatchInspectionDate).NotDefaultValue().WithMessage("RequiredSubmission4.MatchInspectionDate is required (1..1)."); 

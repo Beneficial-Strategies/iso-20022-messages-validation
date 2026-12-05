@@ -23,6 +23,7 @@ public class AccountIdentification6Choice_Validator : AbstractValidator<IAccount
         accountsListVariantValidator.When(x => x.SafekeepingPlace is not null, () => accountsListVariantValidator.RuleFor(x => x.SafekeepingPlace).SetValidator(safekeepingPlaceFormat2ChoiceValidator!));
 
         var forAllAccountsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AccountIdentification6Choice.IForAllAccounts>();
+        forAllAccountsVariantValidator.RuleFor(x => x.IdentificationCode).NotDefaultValue().WithMessage("AccountIdentification6Choice.ForAllAccounts.IdentificationCode is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

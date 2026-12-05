@@ -16,6 +16,7 @@ public partial class IntraPositionQueryDefinition8Validator : AbstractValidator<
         IValidator<IIntraPositionQueryCriteria8> intraPositionQueryCriteria8Validator
     )
     {
+        RuleFor(x => x.QueryType).NotDefaultValue().WithMessage("IntraPositionQueryDefinition8.QueryType is required (1..1)."); 
         RuleFor(x => x.SearchCriteria).NotNull().WithMessage("IntraPositionQueryDefinition8.SearchCriteria is required (1..1)."); 
         RuleFor(x => x.SearchCriteria).SetValidator(intraPositionQueryCriteria8Validator!);
         AddHandWrittenRules();

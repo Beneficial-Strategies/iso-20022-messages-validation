@@ -18,6 +18,7 @@ public partial class OvernightIndexSwapTransaction4Validator : AbstractValidator
         IValidator<ISupplementaryData1> supplementaryData1Validator
     )
     {
+        RuleFor(x => x.ReportedTransactionStatus).NotDefaultValue().WithMessage("OvernightIndexSwapTransaction4.ReportedTransactionStatus is required (1..1)."); 
         RuleFor(x => x.ProprietaryTransactionIdentification).NotDefaultValue().WithMessage("OvernightIndexSwapTransaction4.ProprietaryTransactionIdentification is required (1..1)."); 
         RuleFor(x => x.CounterpartyIdentification).NotNull().WithMessage("OvernightIndexSwapTransaction4.CounterpartyIdentification is required (1..1)."); 
         RuleFor(x => x.CounterpartyIdentification).SetValidator(counterpartyIdentification3ChoiceValidator!);
@@ -26,6 +27,7 @@ public partial class OvernightIndexSwapTransaction4Validator : AbstractValidator
         RuleFor(x => x.StartDate).NotDefaultValue().WithMessage("OvernightIndexSwapTransaction4.StartDate is required (1..1)."); 
         RuleFor(x => x.MaturityDate).NotDefaultValue().WithMessage("OvernightIndexSwapTransaction4.MaturityDate is required (1..1)."); 
         RuleFor(x => x.FixedInterestRate).NotDefaultValue().WithMessage("OvernightIndexSwapTransaction4.FixedInterestRate is required (1..1)."); 
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("OvernightIndexSwapTransaction4.TransactionType is required (1..1)."); 
         RuleFor(x => x.TransactionNominalAmount).NotNull().WithMessage("OvernightIndexSwapTransaction4.TransactionNominalAmount is required (1..1)."); 
         When(x => x.TransactionNominalAmount is not null, () => RuleFor(x => (string)x.TransactionNominalAmount!.Currency).NotEmpty().WithMessage("OvernightIndexSwapTransaction4.TransactionNominalAmount.Currency is required.")); 
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);

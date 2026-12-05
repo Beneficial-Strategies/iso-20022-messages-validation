@@ -19,6 +19,7 @@ public partial class MeetingReference9Validator : AbstractValidator<IMeetingRefe
     )
     {
         RuleFor(x => x.MeetingIdentification).NotDefaultValue().WithMessage("MeetingReference9.MeetingIdentification is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("MeetingReference9.Type is required (1..1)."); 
         RuleFor(x => x.Classification).SetValidator(meetingTypeClassification2ChoiceValidator!);
         RuleFor(x => x.Location).MaximumItems(5).WithMessage("MeetingReference9.Location may have at most 5 items."); 
         RuleForEach(x => x.Location).SetValidator(postalAddress1Validator!);

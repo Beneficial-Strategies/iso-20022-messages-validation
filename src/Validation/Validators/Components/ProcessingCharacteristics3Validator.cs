@@ -30,6 +30,7 @@ public partial class ProcessingCharacteristics3Validator : AbstractValidator<IPr
         RuleFor(x => x.DealingCutOffTime).NotDefaultValue().WithMessage("ProcessingCharacteristics3.DealingCutOffTime is required (1..1)."); 
         RuleFor(x => x.DealingCutOffTimeFrame).NotNull().WithMessage("ProcessingCharacteristics3.DealingCutOffTimeFrame is required (1..1)."); 
         RuleFor(x => x.DealingCutOffTimeFrame).SetValidator(timeFrame3Validator!);
+        RuleFor(x => x.DealingFrequency).NotDefaultValue().WithMessage("ProcessingCharacteristics3.DealingFrequency is required (1..1)."); 
         RuleFor(x => x.DealingFrequencyDescription).NotDefaultValue().WithMessage("ProcessingCharacteristics3.DealingFrequencyDescription is required (1..1)."); 
         RuleFor(x => x.SettlementCycle).NotNull().WithMessage("ProcessingCharacteristics3.SettlementCycle is required (1..1)."); 
         RuleFor(x => x.SettlementCycle).SetValidator(timeFrame4ChoiceValidator!);

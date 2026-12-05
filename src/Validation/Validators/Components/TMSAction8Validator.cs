@@ -24,11 +24,13 @@ public partial class TMSAction8Validator : AbstractValidator<ITMSAction8>
         IValidator<IMessageItemCondition1> messageItemCondition1Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("TMSAction8.Type is required (1..1)."); 
         RuleFor(x => x.RemoteAccess).SetValidator(networkParameters7Validator!);
         RuleForEach(x => x.Key).SetValidator(kEKIdentifier5Validator!);
         RuleFor(x => x.TerminalManagerIdentification).SetValidator(genericIdentification176Validator!);
         RuleFor(x => x.DataSetIdentification).SetValidator(dataSetIdentification8Validator!);
         RuleFor(x => x.ProtectedDelegationProof).SetValidator(contentInformationType23Validator!);
+        RuleFor(x => x.Trigger).NotDefaultValue().WithMessage("TMSAction8.Trigger is required (1..1)."); 
         RuleFor(x => x.ReTry).SetValidator(processRetry2Validator!);
         RuleFor(x => x.TimeCondition).SetValidator(processTiming3Validator!);
         RuleForEach(x => x.ErrorAction).SetValidator(errorAction4Validator!);

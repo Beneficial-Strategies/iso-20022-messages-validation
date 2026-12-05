@@ -21,6 +21,7 @@ public partial class TransactionAllocation2Validator : AbstractValidator<ITransa
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("TransactionAllocation2.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("TransactionAllocation2.Amount.Currency is required.")); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("TransactionAllocation2.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.Account).NotNull().WithMessage("TransactionAllocation2.Account is required (1..1)."); 
         RuleFor(x => x.Account).SetValidator(cashAccount40Validator!);
         RuleFor(x => x.Purpose).NotNull().WithMessage("TransactionAllocation2.Purpose is required (1..1)."); 

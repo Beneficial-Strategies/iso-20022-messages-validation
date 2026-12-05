@@ -15,10 +15,13 @@ public class PaymentStatusCodeSearch2Choice_Validator : AbstractValidator<IPayme
     public PaymentStatusCodeSearch2Choice_Validator()
     {
         var finalStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentStatusCodeSearch2Choice.IFinalStatus>();
+        finalStatusVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentStatusCodeSearch2Choice.FinalStatus.Value is required (1..1)."); 
 
         var pendingAndFinalStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentStatusCodeSearch2Choice.IPendingAndFinalStatus>();
+        pendingAndFinalStatusVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentStatusCodeSearch2Choice.PendingAndFinalStatus.Value is required (1..1)."); 
 
         var pendingStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentStatusCodeSearch2Choice.IPendingStatus>();
+        pendingStatusVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentStatusCodeSearch2Choice.PendingStatus.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

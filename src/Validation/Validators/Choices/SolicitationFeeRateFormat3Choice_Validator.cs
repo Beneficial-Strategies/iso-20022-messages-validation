@@ -19,6 +19,7 @@ public class SolicitationFeeRateFormat3Choice_Validator : AbstractValidator<ISol
         amountToQuantityVariantValidator.RuleFor(x => x.Quantity).NotDefaultValue().WithMessage("SolicitationFeeRateFormat3Choice.AmountToQuantity.Quantity is required (1..1)."); 
 
         var notSpecifiedRateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SolicitationFeeRateFormat3Choice.INotSpecifiedRate>();
+        notSpecifiedRateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SolicitationFeeRateFormat3Choice.NotSpecifiedRate.Value is required (1..1)."); 
 
         var rateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SolicitationFeeRateFormat3Choice.IRate>();
         rateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SolicitationFeeRateFormat3Choice.Rate.Value is required (1..1)."); 

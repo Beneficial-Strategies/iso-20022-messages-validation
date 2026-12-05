@@ -21,8 +21,10 @@ public class PendingSettlementStatus3Choice_Validator : AbstractValidator<IPendi
         extendedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PendingSettlementStatus3Choice.ExtendedReason.Value is required (1..1)."); 
 
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingSettlementStatus3Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PendingSettlementStatus3Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingSettlementStatus3Choice.IReason>();
+        reasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PendingSettlementStatus3Choice.Reason.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

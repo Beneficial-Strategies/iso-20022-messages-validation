@@ -16,6 +16,7 @@ public partial class TransferCancellationRejectedStatus1Validator : AbstractVali
         IValidator<IGenericIdentification1> genericIdentification1Validator
     )
     {
+        RuleFor(x => x.Reason).NotDefaultValue().WithMessage("TransferCancellationRejectedStatus1.Reason is required (1..1)."); 
         RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("TransferCancellationRejectedStatus1.ExtendedReason is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).NotEmpty().WithMessage("TransferCancellationRejectedStatus1.DataSourceScheme must have at least 1 item(s) (1..10)."); 
         RuleFor(x => x.DataSourceScheme).MaximumItems(10).WithMessage("TransferCancellationRejectedStatus1.DataSourceScheme may have at most 10 items."); 

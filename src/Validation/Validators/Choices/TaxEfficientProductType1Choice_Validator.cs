@@ -15,6 +15,7 @@ public class TaxEfficientProductType1Choice_Validator : AbstractValidator<ITaxEf
     public TaxEfficientProductType1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxEfficientProductType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxEfficientProductType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxEfficientProductType1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TaxEfficientProductType1Choice.Proprietary.Identification is required (1..1)."); 

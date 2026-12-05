@@ -40,6 +40,7 @@ public class TradeReport10Choice_Validator : AbstractValidator<ITradeReport10Cho
         correctionVariantValidator.RuleFor(x => x.CounterpartyData).SetValidator(counterpartyData76Validator!);
         correctionVariantValidator.When(x => x.LoanData is not null, () => correctionVariantValidator.RuleFor(x => x.LoanData).SetValidator(transactionLoanData20ChoiceValidator!));
         correctionVariantValidator.When(x => x.CollateralData is not null, () => correctionVariantValidator.RuleFor(x => x.CollateralData).SetValidator(transactionCollateralData14ChoiceValidator!));
+        correctionVariantValidator.RuleFor(x => x.LevelType).NotDefaultValue().WithMessage("TradeReport10Choice.Correction.LevelType is required (1..1)."); 
         correctionVariantValidator.RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
         var earlyTerminationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeReport10Choice.IEarlyTermination>();
@@ -61,6 +62,7 @@ public class TradeReport10Choice_Validator : AbstractValidator<ITradeReport10Cho
         modificationVariantValidator.RuleFor(x => x.CounterpartyData).SetValidator(counterpartyData76Validator!);
         modificationVariantValidator.When(x => x.LoanData is not null, () => modificationVariantValidator.RuleFor(x => x.LoanData).SetValidator(transactionLoanData20ChoiceValidator!));
         modificationVariantValidator.When(x => x.CollateralData is not null, () => modificationVariantValidator.RuleFor(x => x.CollateralData).SetValidator(transactionCollateralData14ChoiceValidator!));
+        modificationVariantValidator.RuleFor(x => x.LevelType).NotDefaultValue().WithMessage("TradeReport10Choice.Modification.LevelType is required (1..1)."); 
         modificationVariantValidator.RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
         var newVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeReport10Choice.INew>();
@@ -69,6 +71,7 @@ public class TradeReport10Choice_Validator : AbstractValidator<ITradeReport10Cho
         newVariantValidator.RuleFor(x => x.LoanData).NotNull().WithMessage("TradeReport10Choice.New.LoanData is required (1..1)."); 
         newVariantValidator.RuleFor(x => x.LoanData).SetValidator(transactionLoanData17ChoiceValidator!);
         newVariantValidator.When(x => x.CollateralData is not null, () => newVariantValidator.RuleFor(x => x.CollateralData).SetValidator(transactionCollateralData14ChoiceValidator!));
+        newVariantValidator.RuleFor(x => x.LevelType).NotDefaultValue().WithMessage("TradeReport10Choice.New.LevelType is required (1..1)."); 
         newVariantValidator.RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
         var positionComponentVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeReport10Choice.IPositionComponent>();
@@ -76,6 +79,7 @@ public class TradeReport10Choice_Validator : AbstractValidator<ITradeReport10Cho
         positionComponentVariantValidator.RuleFor(x => x.CounterpartyData).SetValidator(counterpartyData76Validator!);
         positionComponentVariantValidator.When(x => x.LoanData is not null, () => positionComponentVariantValidator.RuleFor(x => x.LoanData).SetValidator(transactionLoanData21ChoiceValidator!));
         positionComponentVariantValidator.When(x => x.CollateralData is not null, () => positionComponentVariantValidator.RuleFor(x => x.CollateralData).SetValidator(collateralData27Validator!));
+        positionComponentVariantValidator.RuleFor(x => x.LevelType).NotDefaultValue().WithMessage("TradeReport10Choice.PositionComponent.LevelType is required (1..1)."); 
         positionComponentVariantValidator.RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 
         var valuationUpdateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeReport10Choice.IValuationUpdate>();

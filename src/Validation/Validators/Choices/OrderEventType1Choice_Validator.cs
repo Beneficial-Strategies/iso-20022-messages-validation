@@ -17,6 +17,7 @@ public class OrderEventType1Choice_Validator : AbstractValidator<IOrderEventType
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OrderEventType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OrderEventType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OrderEventType1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("OrderEventType1Choice.Proprietary.Value is required (1..1)."); 

@@ -15,6 +15,7 @@ public class ParticipationMethod1Choice_Validator : AbstractValidator<IParticipa
     public ParticipationMethod1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ParticipationMethod1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ParticipationMethod1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ParticipationMethod1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ParticipationMethod1Choice.Proprietary.Identification is required (1..1)."); 

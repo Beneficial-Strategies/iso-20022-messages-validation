@@ -14,6 +14,8 @@ public partial class AgriculturalCommodityForestry1Validator : AbstractValidator
     /// <summary>Validates the type.</summary>
     public AgriculturalCommodityForestry1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AgriculturalCommodityForestry1.BaseProduct is required (1..1)."); 
+        RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AgriculturalCommodityForestry1.SubProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

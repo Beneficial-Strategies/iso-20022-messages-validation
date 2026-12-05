@@ -16,6 +16,7 @@ public partial class PartiallySettledStatus1Validator : AbstractValidator<IParti
         IValidator<IGenericIdentification1> genericIdentification1Validator
     )
     {
+        RuleFor(x => x.Reason).NotDefaultValue().WithMessage("PartiallySettledStatus1.Reason is required (1..1)."); 
         RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("PartiallySettledStatus1.ExtendedReason is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("PartiallySettledStatus1.DataSourceScheme is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);

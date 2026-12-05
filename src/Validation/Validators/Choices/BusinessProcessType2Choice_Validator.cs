@@ -15,6 +15,7 @@ public class BusinessProcessType2Choice_Validator : AbstractValidator<IBusinessP
     public BusinessProcessType2Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BusinessProcessType2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BusinessProcessType2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BusinessProcessType2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("BusinessProcessType2Choice.Proprietary.Identification is required (1..1)."); 

@@ -15,6 +15,7 @@ public class BorrowingReason1Choice_Validator : AbstractValidator<IBorrowingReas
     public BorrowingReason1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BorrowingReason1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BorrowingReason1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BorrowingReason1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("BorrowingReason1Choice.Proprietary.Identification is required (1..1)."); 

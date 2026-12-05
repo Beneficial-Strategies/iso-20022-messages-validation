@@ -15,6 +15,7 @@ public class OtherIdentification1Choice_Validator : AbstractValidator<IOtherIden
     public OtherIdentification1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OtherIdentification1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OtherIdentification1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OtherIdentification1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("OtherIdentification1Choice.Proprietary.Identification is required (1..1)."); 

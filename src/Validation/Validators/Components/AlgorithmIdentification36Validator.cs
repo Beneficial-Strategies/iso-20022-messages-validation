@@ -14,6 +14,7 @@ public partial class AlgorithmIdentification36Validator : AbstractValidator<IAlg
     /// <summary>Validates the type.</summary>
     public AlgorithmIdentification36Validator()
     {
+        RuleFor(x => x.Algorithm).NotDefaultValue().WithMessage("AlgorithmIdentification36.Algorithm is required (1..1)."); 
         AddHandWrittenRules();
     }
 

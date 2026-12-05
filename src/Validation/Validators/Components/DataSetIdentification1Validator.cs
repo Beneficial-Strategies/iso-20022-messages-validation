@@ -15,6 +15,7 @@ public partial class DataSetIdentification1Validator : AbstractValidator<IDataSe
     public DataSetIdentification1Validator()
     {
         RuleFor(x => x.Name).NotDefaultValue().WithMessage("DataSetIdentification1.Name is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("DataSetIdentification1.Type is required (1..1)."); 
         RuleFor(x => x.CreationDateTime).NotDefaultValue().WithMessage("DataSetIdentification1.CreationDateTime is required (1..1)."); 
         AddHandWrittenRules();
     }

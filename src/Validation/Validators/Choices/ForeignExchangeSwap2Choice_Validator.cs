@@ -20,8 +20,10 @@ public class ForeignExchangeSwap2Choice_Validator : AbstractValidator<IForeignEx
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ForeignExchangeSwap2Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ForeignExchangeSwap2Choice.DataSetAction.Value is required (1..1)."); 
 
         var transactionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ForeignExchangeSwap2Choice.ITransaction>();
+        transactionVariantValidator.RuleFor(x => x.ReportedTransactionStatus).NotDefaultValue().WithMessage("ForeignExchangeSwap2Choice.Transaction.ReportedTransactionStatus is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.ProprietaryTransactionIdentification).NotDefaultValue().WithMessage("ForeignExchangeSwap2Choice.Transaction.ProprietaryTransactionIdentification is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.CounterpartyIdentification).NotNull().WithMessage("ForeignExchangeSwap2Choice.Transaction.CounterpartyIdentification is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.CounterpartyIdentification).SetValidator(counterpartyIdentification2ChoiceValidator!);
@@ -29,6 +31,7 @@ public class ForeignExchangeSwap2Choice_Validator : AbstractValidator<IForeignEx
         transactionVariantValidator.RuleFor(x => x.TradeDate).SetValidator(dateAndDateTimeChoiceValidator!);
         transactionVariantValidator.RuleFor(x => x.SpotValueDate).NotDefaultValue().WithMessage("ForeignExchangeSwap2Choice.Transaction.SpotValueDate is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.MaturityDate).NotDefaultValue().WithMessage("ForeignExchangeSwap2Choice.Transaction.MaturityDate is required (1..1)."); 
+        transactionVariantValidator.RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("ForeignExchangeSwap2Choice.Transaction.TransactionType is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.TransactionNominalAmount).NotNull().WithMessage("ForeignExchangeSwap2Choice.Transaction.TransactionNominalAmount is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.ForeignExchange).NotNull().WithMessage("ForeignExchangeSwap2Choice.Transaction.ForeignExchange is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.ForeignExchange).SetValidator(foreignExchange1Validator!);

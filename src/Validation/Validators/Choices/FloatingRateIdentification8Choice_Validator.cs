@@ -15,6 +15,7 @@ public class FloatingRateIdentification8Choice_Validator : AbstractValidator<IFl
     public FloatingRateIdentification8Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FloatingRateIdentification8Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FloatingRateIdentification8Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FloatingRateIdentification8Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FloatingRateIdentification8Choice.Proprietary.Value is required (1..1)."); 

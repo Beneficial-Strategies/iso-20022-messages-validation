@@ -18,6 +18,7 @@ public class FinancialInstrument46Choice_Validator : AbstractValidator<IFinancia
         iSINVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FinancialInstrument46Choice.ISIN.Value is required (1..1)."); 
 
         var indexVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FinancialInstrument46Choice.IIndex>();
+        indexVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FinancialInstrument46Choice.Index.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

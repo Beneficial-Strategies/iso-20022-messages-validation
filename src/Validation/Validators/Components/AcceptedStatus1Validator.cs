@@ -14,6 +14,7 @@ public partial class AcceptedStatus1Validator : AbstractValidator<IAcceptedStatu
     /// <summary>Validates the type.</summary>
     public AcceptedStatus1Validator()
     {
+        RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("AcceptedStatus1.NoSpecifiedReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -16,6 +16,7 @@ public partial class SaleToPOIProtocolParameter2Validator : AbstractValidator<IS
         IValidator<IOrganisation26> organisation26Validator
     )
     {
+        RuleFor(x => x.ActionType).NotDefaultValue().WithMessage("SaleToPOIProtocolParameter2.ActionType is required (1..1)."); 
         RuleFor(x => x.MerchantIdentification).SetValidator(organisation26Validator!);
         RuleFor(x => x.Version).NotDefaultValue().WithMessage("SaleToPOIProtocolParameter2.Version is required (1..1)."); 
         RuleFor(x => x.HostIdentification).NotDefaultValue().WithMessage("SaleToPOIProtocolParameter2.HostIdentification is required (1..1)."); 

@@ -20,6 +20,7 @@ public partial class LiquidityRequiredAndAvailable1Validator : AbstractValidator
     {
         RuleFor(x => x.LiquidResources).NotNull().WithMessage("LiquidityRequiredAndAvailable1.LiquidResources is required (1..1)."); 
         RuleFor(x => x.LiquidResources).SetValidator(liquidResources1Validator!);
+        RuleFor(x => x.LiquidityHorizon).NotDefaultValue().WithMessage("LiquidityRequiredAndAvailable1.LiquidityHorizon is required (1..1)."); 
         RuleFor(x => x.StressLiquidResourceRequirement).NotNull().WithMessage("LiquidityRequiredAndAvailable1.StressLiquidResourceRequirement is required (1..1)."); 
         RuleFor(x => x.StressLiquidResourceRequirement).SetValidator(stressLiquidResourceRequirement1Validator!);
 

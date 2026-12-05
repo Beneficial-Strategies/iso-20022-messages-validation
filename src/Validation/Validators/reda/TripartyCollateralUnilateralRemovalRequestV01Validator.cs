@@ -27,6 +27,7 @@ public partial class TripartyCollateralUnilateralRemovalRequestV01Validator : Ab
         RuleFor(x => x.PartyA).NotNull().WithMessage("TripartyCollateralUnilateralRemovalRequestV01.PartyA is required (1..1)."); 
         RuleFor(x => x.PartyA).SetValidator(partyIdentification232Validator!);
         RuleFor(x => x.ClientPartyA).SetValidator(partyIdentification232Validator!);
+        RuleFor(x => x.CollateralSide).NotDefaultValue().WithMessage("TripartyCollateralUnilateralRemovalRequestV01.CollateralSide is required (1..1)."); 
         RuleFor(x => x.RequestDetails).NotNull().WithMessage("TripartyCollateralUnilateralRemovalRequestV01.RequestDetails is required (1..1)."); 
         RuleFor(x => x.RequestDetails).SetValidator(requestDetails28Validator!);
         RuleFor(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);

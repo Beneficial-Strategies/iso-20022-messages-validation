@@ -15,6 +15,7 @@ public partial class OriginalAndCurrentQuantities2Validator : AbstractValidator<
     /// <summary>Validates the type.</summary>
     public OriginalAndCurrentQuantities2Validator()
     {
+        RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("OriginalAndCurrentQuantities2.ShortLongPosition is required (1..1)."); 
         RuleFor(x => x.FaceAmount).NotDefaultValue().WithMessage("OriginalAndCurrentQuantities2.FaceAmount is required (1..1)."); 
         RuleFor(x => x.AmortisedValue).NotDefaultValue().WithMessage("OriginalAndCurrentQuantities2.AmortisedValue is required (1..1)."); 
 

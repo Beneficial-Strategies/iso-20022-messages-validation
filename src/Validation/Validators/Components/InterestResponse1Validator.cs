@@ -16,6 +16,7 @@ public partial class InterestResponse1Validator : AbstractValidator<IInterestRes
         IValidator<IRejectionReason21FormatChoice> rejectionReason21FormatChoiceValidator
     )
     {
+        RuleFor(x => x.ResponseType).NotDefaultValue().WithMessage("InterestResponse1.ResponseType is required (1..1)."); 
         RuleFor(x => x.RejectionReason).SetValidator(rejectionReason21FormatChoiceValidator!);
         RuleFor(x => x.InterestPaymentRequestIdentification).NotDefaultValue().WithMessage("InterestResponse1.InterestPaymentRequestIdentification is required (1..1)."); 
         AddHandWrittenRules();

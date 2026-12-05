@@ -20,7 +20,9 @@ public partial class FundCashInBreakdown2Validator : AbstractValidator<IFundCash
     {
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("FundCashInBreakdown2.Amount.Currency is required.")); 
         RuleFor(x => x.UnitsNumber).SetValidator(financialInstrumentQuantity1Validator!);
+        RuleFor(x => x.InvestmentFundTransactionInType).NotDefaultValue().WithMessage("FundCashInBreakdown2.InvestmentFundTransactionInType is required (1..1)."); 
         RuleFor(x => x.ExtendedInvestmentFundTransactionInType).NotDefaultValue().WithMessage("FundCashInBreakdown2.ExtendedInvestmentFundTransactionInType is required (1..1)."); 
+        RuleFor(x => x.OriginalOrderQuantityType).NotDefaultValue().WithMessage("FundCashInBreakdown2.OriginalOrderQuantityType is required (1..1)."); 
         RuleFor(x => x.ExtendedOriginalOrderQuantityType).NotDefaultValue().WithMessage("FundCashInBreakdown2.ExtendedOriginalOrderQuantityType is required (1..1)."); 
         RuleForEach(x => x.ChargeDetails).SetValidator(charge16Validator!);
         RuleForEach(x => x.CommissionDetails).SetValidator(commission9Validator!);

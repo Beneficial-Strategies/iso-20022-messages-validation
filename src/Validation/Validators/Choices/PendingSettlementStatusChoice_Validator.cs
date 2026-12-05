@@ -18,8 +18,10 @@ public class PendingSettlementStatusChoice_Validator : AbstractValidator<IPendin
         dataSourceSchemeVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("PendingSettlementStatusChoice.DataSourceScheme.Identification is required (1..1)."); 
 
         var noReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingSettlementStatusChoice.INoReason>();
+        noReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PendingSettlementStatusChoice.NoReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingSettlementStatusChoice.IReason>();
+        reasonVariantValidator.RuleFor(x => x.Structured).NotDefaultValue().WithMessage("PendingSettlementStatusChoice.Reason.Structured is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

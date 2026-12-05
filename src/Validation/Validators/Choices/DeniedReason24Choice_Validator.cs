@@ -15,6 +15,7 @@ public class DeniedReason24Choice_Validator : AbstractValidator<IDeniedReason24C
     public DeniedReason24Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DeniedReason24Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DeniedReason24Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DeniedReason24Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("DeniedReason24Choice.Proprietary.Identification is required (1..1)."); 

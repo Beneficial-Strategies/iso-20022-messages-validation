@@ -14,6 +14,8 @@ public partial class FreightCommodityWet1Validator : AbstractValidator<IFreightC
     /// <summary>Validates the type.</summary>
     public FreightCommodityWet1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("FreightCommodityWet1.BaseProduct is required (1..1)."); 
+        RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("FreightCommodityWet1.SubProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -23,6 +23,7 @@ public class ConfirmationStatus1Choice_Validator : AbstractValidator<IConfirmati
         confirmationRejectedVariantValidator.When(x => x.Reason is not null, () => confirmationRejectedVariantValidator.RuleFor(x => x.Reason).SetValidator(confirmationRejectedReason1ChoiceValidator!));
 
         var statusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ConfirmationStatus1Choice.IStatus>();
+        statusVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ConfirmationStatus1Choice.Status.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

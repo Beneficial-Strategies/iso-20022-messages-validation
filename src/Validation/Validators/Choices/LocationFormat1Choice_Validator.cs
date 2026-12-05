@@ -21,6 +21,7 @@ public class LocationFormat1Choice_Validator : AbstractValidator<ILocationFormat
         addressVariantValidator.RuleFor(x => x.Country).SetValidator(countryCodeValidator!);
 
         var locationCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.LocationFormat1Choice.ILocationCode>();
+        locationCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("LocationFormat1Choice.LocationCode.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

@@ -14,6 +14,7 @@ public partial class InterestComputationMethodFormat7Validator : AbstractValidat
     /// <summary>Validates the type.</summary>
     public InterestComputationMethodFormat7Validator()
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("InterestComputationMethodFormat7.Code is required (1..1)."); 
         AddHandWrittenRules();
     }
 

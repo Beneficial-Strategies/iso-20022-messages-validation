@@ -21,6 +21,7 @@ public partial class Statement59Validator : AbstractValidator<IStatement59>
         IValidator<IUpdateType4Choice> updateType4ChoiceValidator
     )
     {
+        RuleFor(x => x.SenderBusinessRole).NotDefaultValue().WithMessage("Statement59.SenderBusinessRole is required (1..1)."); 
         RuleFor(x => x.StatementNumber).SetValidator(number3ChoiceValidator!);
         RuleFor(x => x.StatementIdentification).NotDefaultValue().WithMessage("Statement59.StatementIdentification is required (1..1)."); 
         RuleFor(x => x.StatementDateTime).NotNull().WithMessage("Statement59.StatementDateTime is required (1..1)."); 

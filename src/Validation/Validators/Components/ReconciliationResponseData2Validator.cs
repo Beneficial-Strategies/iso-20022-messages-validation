@@ -16,6 +16,7 @@ public partial class ReconciliationResponseData2Validator : AbstractValidator<IR
         IValidator<ITransactionTotalsSet2> transactionTotalsSet2Validator
     )
     {
+        RuleFor(x => x.ReconciliationType).NotDefaultValue().WithMessage("ReconciliationResponseData2.ReconciliationType is required (1..1)."); 
         RuleForEach(x => x.TransactionTotals).SetValidator(transactionTotalsSet2Validator!);
         AddHandWrittenRules();
     }

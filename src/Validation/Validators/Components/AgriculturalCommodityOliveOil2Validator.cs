@@ -14,6 +14,9 @@ public partial class AgriculturalCommodityOliveOil2Validator : AbstractValidator
     /// <summary>Validates the type.</summary>
     public AgriculturalCommodityOliveOil2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AgriculturalCommodityOliveOil2.BaseProduct is required (1..1)."); 
+        RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AgriculturalCommodityOliveOil2.SubProduct is required (1..1)."); 
+        RuleFor(x => x.AdditionalSubProduct).NotDefaultValue().WithMessage("AgriculturalCommodityOliveOil2.AdditionalSubProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

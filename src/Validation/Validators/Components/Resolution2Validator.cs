@@ -15,7 +15,9 @@ public partial class Resolution2Validator : AbstractValidator<IResolution2>
     public Resolution2Validator()
     {
         RuleFor(x => x.IssuerLabel).NotDefaultValue().WithMessage("Resolution2.IssuerLabel is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Resolution2.Type is required (1..1)."); 
         RuleFor(x => x.ForInformationOnly).NotDefaultValue().WithMessage("Resolution2.ForInformationOnly is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("Resolution2.Status is required (1..1)."); 
         RuleFor(x => x.SubmittedBySecurityHolder).NotDefaultValue().WithMessage("Resolution2.SubmittedBySecurityHolder is required (1..1)."); 
         RuleFor(x => x.VoteInstructionType).MaximumItems(8).WithMessage("Resolution2.VoteInstructionType may have at most 8 items."); 
         AddHandWrittenRules();

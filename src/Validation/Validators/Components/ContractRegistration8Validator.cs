@@ -22,6 +22,7 @@ public partial class ContractRegistration8Validator : AbstractValidator<IContrac
     )
     {
         RuleFor(x => x.ContractRegistrationOpeningIdentification).NotDefaultValue().WithMessage("ContractRegistration8.ContractRegistrationOpeningIdentification is required (1..1)."); 
+        RuleFor(x => x.Priority).NotDefaultValue().WithMessage("ContractRegistration8.Priority is required (1..1)."); 
         RuleFor(x => x.Contract).NotNull().WithMessage("ContractRegistration8.Contract is required (1..1)."); 
         RuleFor(x => x.Contract).SetValidator(underlyingContract4ChoiceValidator!);
         RuleForEach(x => x.ContractBalance).SetValidator(contractBalance1Validator!);

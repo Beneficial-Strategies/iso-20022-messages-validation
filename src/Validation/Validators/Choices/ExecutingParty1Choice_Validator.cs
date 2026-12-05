@@ -21,6 +21,7 @@ public class ExecutingParty1Choice_Validator : AbstractValidator<IExecutingParty
         algorithmVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ExecutingParty1Choice.Algorithm.Value is required (1..1)."); 
 
         var clientVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ExecutingParty1Choice.IClient>();
+        clientVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ExecutingParty1Choice.Client.Value is required (1..1)."); 
 
         var personVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ExecutingParty1Choice.IPerson>();
         personVariantValidator.RuleFor(x => x.CountryOfBranch).NotDefaultValue().WithMessage("ExecutingParty1Choice.Person.CountryOfBranch is required (1..1)."); 

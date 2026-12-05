@@ -22,6 +22,7 @@ public partial class AcceptorCurrencyConversionResponse1Validator : AbstractVali
         RuleFor(x => x.Environment).SetValidator(cardPaymentEnvironment21Validator!);
         RuleFor(x => x.Transaction).NotNull().WithMessage("AcceptorCurrencyConversionResponse1.Transaction is required (1..1)."); 
         RuleFor(x => x.Transaction).SetValidator(cardPaymentTransaction23Validator!);
+        RuleFor(x => x.TransactionResponse).NotDefaultValue().WithMessage("AcceptorCurrencyConversionResponse1.TransactionResponse is required (1..1)."); 
         RuleFor(x => x.CurrencyConversion).NotNull().WithMessage("AcceptorCurrencyConversionResponse1.CurrencyConversion is required (1..1)."); 
         RuleFor(x => x.CurrencyConversion).SetValidator(currencyConversion1Validator!);
         AddHandWrittenRules();

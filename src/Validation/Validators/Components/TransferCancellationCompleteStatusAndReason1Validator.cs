@@ -16,6 +16,7 @@ public partial class TransferCancellationCompleteStatusAndReason1Validator : Abs
         IValidator<IGenericIdentification1> genericIdentification1Validator
     )
     {
+        RuleFor(x => x.Reason).NotDefaultValue().WithMessage("TransferCancellationCompleteStatusAndReason1.Reason is required (1..1)."); 
         RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("TransferCancellationCompleteStatusAndReason1.ExtendedReason is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("TransferCancellationCompleteStatusAndReason1.DataSourceScheme is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);

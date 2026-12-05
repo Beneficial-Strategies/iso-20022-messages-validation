@@ -18,6 +18,7 @@ public class ReconciliationMatchedStatus9Choice_Validator : AbstractValidator<IR
     )
     {
         var matchedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReconciliationMatchedStatus9Choice.IMatched>();
+        matchedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReconciliationMatchedStatus9Choice.Matched.Value is required (1..1)."); 
 
         var notMatchedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReconciliationMatchedStatus9Choice.INotMatched>();
         notMatchedVariantValidator.RuleFor(x => x.Counterparty1).NotNull().WithMessage("ReconciliationMatchedStatus9Choice.NotMatched.Counterparty1 is required (1..1)."); 

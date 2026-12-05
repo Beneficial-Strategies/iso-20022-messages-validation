@@ -15,6 +15,8 @@ public partial class TaxExemptionReason1Validator : AbstractValidator<ITaxExempt
     /// <summary>Validates the type.</summary>
     public TaxExemptionReason1Validator()
     {
+        RuleFor(x => x.Structured).NotDefaultValue().WithMessage("TaxExemptionReason1.Structured is required (1..1)."); 
+
         // ── OtherCodeRule ── if Structured equals OTHR: AdditionalInformation is present
         // If Structured is OTHR, then AdditionalInformation is mandatory.
         // (the rule is read from the prose (translations/OtherCodeRule.8677fa95.json))

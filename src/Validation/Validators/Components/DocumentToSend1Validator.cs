@@ -19,6 +19,7 @@ public partial class DocumentToSend1Validator : AbstractValidator<IDocumentToSen
         RuleFor(x => x.Type).NotDefaultValue().WithMessage("DocumentToSend1.Type is required (1..1)."); 
         RuleFor(x => x.Recipient).NotNull().WithMessage("DocumentToSend1.Recipient is required (1..1)."); 
         RuleFor(x => x.Recipient).SetValidator(partyIdentification2ChoiceValidator!);
+        RuleFor(x => x.MethodOfTransmission).NotDefaultValue().WithMessage("DocumentToSend1.MethodOfTransmission is required (1..1)."); 
         RuleFor(x => x.ExtendedMethodOfTransmission).NotDefaultValue().WithMessage("DocumentToSend1.ExtendedMethodOfTransmission is required (1..1)."); 
         AddHandWrittenRules();
     }

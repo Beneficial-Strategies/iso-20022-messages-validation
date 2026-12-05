@@ -17,6 +17,7 @@ public class DateFormat29Choice_Validator : AbstractValidator<IDateFormat29Choic
     )
     {
         var dateCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DateFormat29Choice.IDateCode>();
+        dateCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DateFormat29Choice.DateCode.Value is required (1..1)."); 
 
         var dateOrDateTimeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DateFormat29Choice.IDateOrDateTime>();
         dateOrDateTimeVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("DateFormat29Choice.DateOrDateTime.Value is required (1..1)."); 

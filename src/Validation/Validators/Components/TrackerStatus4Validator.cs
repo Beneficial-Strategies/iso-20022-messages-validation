@@ -18,6 +18,7 @@ public partial class TrackerStatus4Validator : AbstractValidator<ITrackerStatus4
         IValidator<IPaymentRejectReturnReason1> paymentRejectReturnReason1Validator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("TrackerStatus4.Status is required (1..1)."); 
         RuleFor(x => x.Date).SetValidator(dateAndDateTime2ChoiceValidator!);
         RuleForEach(x => x.StatusReason).SetValidator(paymentStatusReason1Validator!);
         RuleForEach(x => x.RejectReturnReason).SetValidator(paymentRejectReturnReason1Validator!);

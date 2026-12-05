@@ -20,6 +20,7 @@ public partial class FinancialInstrumentAttributes89Validator : AbstractValidato
     {
         RuleFor(x => x.ContractSize).NotNull().WithMessage("FinancialInstrumentAttributes89.ContractSize is required (1..1)."); 
         RuleFor(x => x.ContractSize).SetValidator(contractSize1Validator!);
+        RuleFor(x => x.DeliveryType).NotDefaultValue().WithMessage("FinancialInstrumentAttributes89.DeliveryType is required (1..1)."); 
         RuleFor(x => x.UnderlyingIdentification).NotNull().WithMessage("FinancialInstrumentAttributes89.UnderlyingIdentification is required (1..1)."); 
         RuleFor(x => x.UnderlyingIdentification).SetValidator(genericIdentification165Validator!);
         RuleFor(x => x.PriceCurrency).NotDefaultValue().WithMessage("FinancialInstrumentAttributes89.PriceCurrency is required (1..1)."); 

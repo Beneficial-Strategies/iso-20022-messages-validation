@@ -808,7 +808,7 @@ def emit_type(g, e, report):
             if mn >= 1:
                 if k in ("iface", "class", "choice"):
                     lines.append(f'RuleFor(x => x.{mem}).NotNull().WithMessage({w} is required (1..1)."); ')
-                elif k in ("struct", "extcode"):
+                elif k in ("struct", "extcode", "enum"):
                     lines.append(f'RuleFor(x => x.{mem}).NotDefaultValue().WithMessage({w} is required (1..1)."); ')
         if k == "class" and t.endswith("Amount") and not coll:
             lines.append(f'When(x => x.{mem} is not null, () => RuleFor(x => (string)x.{mem}!.Currency).NotEmpty().WithMessage({w}.Currency is required.")); ')
@@ -1384,7 +1384,7 @@ def emit_choice(g, e, report):
                     rules.append(f'{var}.RuleFor(x => x.{mem}).NotDefaultValue().WithMessage({w} is required (1..1)."); ')
                     rules.append(f"{var}.RuleFor(x => x.{mem}).SetValidator({v}!);")
             elif not nullable and not coll:
-                if k == "struct":
+                if k in ("struct", "enum"):
                     rules.append(f'{var}.RuleFor(x => x.{mem}).NotDefaultValue().WithMessage({w} is required (1..1)."); ')
                 elif k == "class":
                     rules.append(f'{var}.RuleFor(x => x.{mem}).NotNull().WithMessage({w} is required (1..1)."); ')

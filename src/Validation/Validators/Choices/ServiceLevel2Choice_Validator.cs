@@ -15,6 +15,7 @@ public class ServiceLevel2Choice_Validator : AbstractValidator<IServiceLevel2Cho
     public ServiceLevel2Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ServiceLevel2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ServiceLevel2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ServiceLevel2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ServiceLevel2Choice.Proprietary.Value is required (1..1)."); 

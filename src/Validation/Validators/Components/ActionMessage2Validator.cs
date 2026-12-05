@@ -14,6 +14,7 @@ public partial class ActionMessage2Validator : AbstractValidator<IActionMessage2
     /// <summary>Validates the type.</summary>
     public ActionMessage2Validator()
     {
+        RuleFor(x => x.MessageDestination).NotDefaultValue().WithMessage("ActionMessage2.MessageDestination is required (1..1)."); 
         RuleFor(x => x.MessageContent).NotDefaultValue().WithMessage("ActionMessage2.MessageContent is required (1..1)."); 
         AddHandWrittenRules();
     }

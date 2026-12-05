@@ -20,6 +20,7 @@ public partial class LoyaltyTransaction5Validator : AbstractValidator<ILoyaltyTr
     )
     {
         RuleFor(x => x.SaleTransactionIdentification).SetValidator(transactionIdentifier1Validator!);
+        RuleFor(x => x.LoyaltyTransactionType).NotDefaultValue().WithMessage("LoyaltyTransaction5.LoyaltyTransactionType is required (1..1)."); 
         When(x => x.Currency is not null, () => RuleFor(x => x.Currency!.Value).SetValidator(activeCurrencyCodeValidator!));
         RuleFor(x => x.OriginalPOITransaction).SetValidator(cardPaymentTransaction127Validator!);
         RuleForEach(x => x.SaleItem).SetValidator(product6Validator!);

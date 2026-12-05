@@ -19,6 +19,7 @@ public partial class SubstitutionResponse1Validator : AbstractValidator<ISubstit
         IValidator<ICollateralSubstitutionResponse2> collateralSubstitutionResponse2Validator
     )
     {
+        RuleFor(x => x.ResponseType).NotDefaultValue().WithMessage("SubstitutionResponse1.ResponseType is required (1..1)."); 
         RuleFor(x => x.CollateralSubstitutionAcceptanceDetails).SetValidator(collateralSubstitutionResponse1Validator!);
         RuleFor(x => x.CollateralSubstitutionRejectionDetails).SetValidator(collateralSubstitutionResponse2Validator!);
 

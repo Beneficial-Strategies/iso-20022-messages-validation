@@ -15,6 +15,7 @@ public class CalculationAgent1Choice_Validator : AbstractValidator<ICalculationA
     public CalculationAgent1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CalculationAgent1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CalculationAgent1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CalculationAgent1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CalculationAgent1Choice.Proprietary.Value is required (1..1)."); 

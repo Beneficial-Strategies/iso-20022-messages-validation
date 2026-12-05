@@ -16,6 +16,7 @@ public partial class IntraBalanceQueryDefinition12Validator : AbstractValidator<
         IValidator<IIntraBalanceQueryCriteria12> intraBalanceQueryCriteria12Validator
     )
     {
+        RuleFor(x => x.QueryType).NotDefaultValue().WithMessage("IntraBalanceQueryDefinition12.QueryType is required (1..1)."); 
         RuleFor(x => x.SearchCriteria).NotNull().WithMessage("IntraBalanceQueryDefinition12.SearchCriteria is required (1..1)."); 
         RuleFor(x => x.SearchCriteria).SetValidator(intraBalanceQueryCriteria12Validator!);
         AddHandWrittenRules();

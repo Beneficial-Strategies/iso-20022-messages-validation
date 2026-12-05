@@ -15,6 +15,7 @@ public class MatchingDenied3Choice_Validator : AbstractValidator<IMatchingDenied
     public MatchingDenied3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MatchingDenied3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("MatchingDenied3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MatchingDenied3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("MatchingDenied3Choice.Proprietary.Identification is required (1..1)."); 

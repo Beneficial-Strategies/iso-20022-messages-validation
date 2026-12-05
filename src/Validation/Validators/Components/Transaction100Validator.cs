@@ -19,6 +19,7 @@ public partial class Transaction100Validator : AbstractValidator<ITransaction100
         IValidator<IAdditionalData1> additionalData1Validator
     )
     {
+        RuleFor(x => x.KeyExchangeFunction).NotDefaultValue().WithMessage("Transaction100.KeyExchangeFunction is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).NotNull().WithMessage("Transaction100.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(transactionIdentification12Validator!);
         RuleFor(x => x.KeyExchangeData).SetValidator(keyExchangeData1Validator!);

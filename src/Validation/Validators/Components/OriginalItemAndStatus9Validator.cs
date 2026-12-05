@@ -19,6 +19,7 @@ public partial class OriginalItemAndStatus9Validator : AbstractValidator<IOrigin
         RuleFor(x => x.OriginalItemIdentification).NotDefaultValue().WithMessage("OriginalItemAndStatus9.OriginalItemIdentification is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("OriginalItemAndStatus9.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("OriginalItemAndStatus9.Amount.Currency is required.")); 
+        RuleFor(x => x.ItemStatus).NotDefaultValue().WithMessage("OriginalItemAndStatus9.ItemStatus is required (1..1)."); 
         RuleFor(x => x.OriginalItemReference).SetValidator(originalItemReference8Validator!);
         AddHandWrittenRules();
     }

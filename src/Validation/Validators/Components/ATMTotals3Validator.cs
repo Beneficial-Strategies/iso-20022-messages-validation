@@ -17,6 +17,7 @@ public partial class ATMTotals3Validator : AbstractValidator<IATMTotals3>
     )
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ATMTotals3.Identification is required (1..1)."); 
+        RuleFor(x => x.Period).NotDefaultValue().WithMessage("ATMTotals3.Period is required (1..1)."); 
         When(x => x.Currency is not null, () => RuleFor(x => x.Currency!.Value).SetValidator(activeCurrencyCodeValidator!));
         RuleFor(x => x.Count).NotDefaultValue().WithMessage("ATMTotals3.Count is required (1..1)."); 
         AddHandWrittenRules();

@@ -20,6 +20,7 @@ public partial class StatusReportItems2Validator : AbstractValidator<IStatusRepo
         RuleFor(x => x.ReportedEntity).NotEmpty().WithMessage("StatusReportItems2.ReportedEntity must have at least 1 item(s) (1..2)."); 
         RuleFor(x => x.ReportedEntity).MaximumItems(2).WithMessage("StatusReportItems2.ReportedEntity may have at most 2 items."); 
         RuleForEach(x => x.ReportedEntity).SetValidator(bICIdentification1Validator!);
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("StatusReportItems2.Status is required (1..1)."); 
         AddHandWrittenRules();
     }
 

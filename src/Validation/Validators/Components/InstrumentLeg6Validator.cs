@@ -18,6 +18,8 @@ public partial class InstrumentLeg6Validator : AbstractValidator<IInstrumentLeg6
         IValidator<CurrencyCode> currencyCodeValidator
     )
     {
+        RuleFor(x => x.LegSide).NotDefaultValue().WithMessage("InstrumentLeg6.LegSide is required (1..1)."); 
+        RuleFor(x => x.LegSettlementType).NotDefaultValue().WithMessage("InstrumentLeg6.LegSettlementType is required (1..1)."); 
         RuleFor(x => x.LegSettlementDate).NotDefaultValue().WithMessage("InstrumentLeg6.LegSettlementDate is required (1..1)."); 
         RuleFor(x => x.LegLastPrice).NotNull().WithMessage("InstrumentLeg6.LegLastPrice is required (1..1)."); 
         When(x => x.LegLastPrice is not null, () => RuleFor(x => (string)x.LegLastPrice!.Currency).NotEmpty().WithMessage("InstrumentLeg6.LegLastPrice.Currency is required.")); 

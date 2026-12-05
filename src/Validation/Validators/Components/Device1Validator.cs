@@ -17,6 +17,7 @@ public partial class Device1Validator : AbstractValidator<IDevice1>
         IValidator<LanguageCode> languageCodeValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Device1.Type is required (1..1)."); 
         When(x => x.Language is not null, () => RuleFor(x => x.Language!.Value).SetValidator(languageCodeValidator!));
         RuleFor(x => x.Location).SetValidator(geographicCoordinates1Validator!);
         AddHandWrittenRules();

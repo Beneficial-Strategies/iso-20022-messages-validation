@@ -19,6 +19,7 @@ public partial class DocumentIdentification10Validator : AbstractValidator<IDocu
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("DocumentIdentification10.Identification is required (1..1)."); 
         RuleFor(x => x.Version).NotDefaultValue().WithMessage("DocumentIdentification10.Version is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("DocumentIdentification10.Type is required (1..1)."); 
         RuleFor(x => x.Submitter).NotNull().WithMessage("DocumentIdentification10.Submitter is required (1..1)."); 
         RuleFor(x => x.Submitter).SetValidator(bICIdentification1Validator!);
         RuleFor(x => x.DocumentIndex).NotDefaultValue().WithMessage("DocumentIdentification10.DocumentIndex is required (1..1)."); 

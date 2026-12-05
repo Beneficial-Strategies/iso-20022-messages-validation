@@ -24,6 +24,7 @@ public partial class FinancialInstrument40Validator : AbstractValidator<IFinanci
     {
         RuleFor(x => x.Identification).NotNull().WithMessage("FinancialInstrument40.Identification is required (1..1)."); 
         RuleFor(x => x.Identification).SetValidator(securityIdentification3ChoiceValidator!);
+        RuleFor(x => x.TransferType).NotDefaultValue().WithMessage("FinancialInstrument40.TransferType is required (1..1)."); 
         RuleFor(x => x.Quantity).NotNull().WithMessage("FinancialInstrument40.Quantity is required (1..1)."); 
         RuleFor(x => x.Quantity).SetValidator(quantity14ChoiceValidator!);
         When(x => x.AverageAcquisitionPrice is not null, () => RuleFor(x => (string)x.AverageAcquisitionPrice!.Currency).NotEmpty().WithMessage("FinancialInstrument40.AverageAcquisitionPrice.Currency is required.")); 

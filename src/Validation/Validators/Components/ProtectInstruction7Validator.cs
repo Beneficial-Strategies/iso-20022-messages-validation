@@ -14,6 +14,7 @@ public partial class ProtectInstruction7Validator : AbstractValidator<IProtectIn
     /// <summary>Validates the type.</summary>
     public ProtectInstruction7Validator()
     {
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("ProtectInstruction7.TransactionType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

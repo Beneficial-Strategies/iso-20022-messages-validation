@@ -18,6 +18,7 @@ public class SecuritiesTransactionPrice4Choice_Validator : AbstractValidator<ISe
     )
     {
         var noPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionPrice4Choice.INoPrice>();
+        noPriceVariantValidator.RuleFor(x => x.Pending).NotDefaultValue().WithMessage("SecuritiesTransactionPrice4Choice.NoPrice.Pending is required (1..1)."); 
         noPriceVariantValidator.When(x => x.Currency is not null, () => noPriceVariantValidator.RuleFor(x => x.Currency!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
 
         var priceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionPrice4Choice.IPrice>();

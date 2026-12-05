@@ -38,7 +38,9 @@ public partial class Undertaking3Validator : AbstractValidator<IUndertaking3>
     )
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("Undertaking3.Identification is required (1..1)."); 
+        RuleFor(x => x.Name).NotDefaultValue().WithMessage("Undertaking3.Name is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(undertakingType1ChoiceValidator!);
+        RuleFor(x => x.IssuanceType).NotDefaultValue().WithMessage("Undertaking3.IssuanceType is required (1..1)."); 
         RuleForEach(x => x.Applicant).SetValidator(partyIdentification43Validator!);
         RuleFor(x => x.Issuer).NotNull().WithMessage("Undertaking3.Issuer is required (1..1)."); 
         RuleFor(x => x.Issuer).SetValidator(partyIdentification43Validator!);

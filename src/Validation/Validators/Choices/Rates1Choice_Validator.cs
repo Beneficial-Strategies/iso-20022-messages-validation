@@ -15,8 +15,10 @@ public class Rates1Choice_Validator : AbstractValidator<IRates1Choice>
     public Rates1Choice_Validator()
     {
         var fixedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Rates1Choice.IFixed>();
+        fixedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Rates1Choice.Fixed.Value is required (1..1)."); 
 
         var floatingVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Rates1Choice.IFloating>();
+        floatingVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Rates1Choice.Floating.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

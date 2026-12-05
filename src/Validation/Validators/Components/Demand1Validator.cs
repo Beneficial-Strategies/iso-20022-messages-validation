@@ -23,6 +23,7 @@ public partial class Demand1Validator : AbstractValidator<IDemand1>
     )
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("Demand1.Identification is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Demand1.Type is required (1..1)."); 
         RuleFor(x => x.UndertakingIdentification).NotNull().WithMessage("Demand1.UndertakingIdentification is required (1..1)."); 
         RuleFor(x => x.UndertakingIdentification).SetValidator(undertaking6Validator!);
         RuleFor(x => x.DemandAmount).NotNull().WithMessage("Demand1.DemandAmount is required (1..1)."); 

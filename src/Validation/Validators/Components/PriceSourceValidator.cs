@@ -14,6 +14,7 @@ public partial class PriceSourceValidator : AbstractValidator<IPriceSource>
     /// <summary>Validates the type.</summary>
     public PriceSourceValidator()
     {
+        RuleFor(x => x.Value).NotDefaultValue().WithMessage("PriceSource.Value is required (1..1)."); 
         AddHandWrittenRules();
     }
 

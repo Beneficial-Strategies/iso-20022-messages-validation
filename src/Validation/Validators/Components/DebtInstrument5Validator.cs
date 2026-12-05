@@ -14,6 +14,7 @@ public partial class DebtInstrument5Validator : AbstractValidator<IDebtInstrumen
     /// <summary>Validates the type.</summary>
     public DebtInstrument5Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("DebtInstrument5.Type is required (1..1)."); 
         RuleFor(x => x.IssuanceDate).NotDefaultValue().WithMessage("DebtInstrument5.IssuanceDate is required (1..1)."); 
         AddHandWrittenRules();
     }

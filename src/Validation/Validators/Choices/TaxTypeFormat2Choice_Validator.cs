@@ -15,6 +15,7 @@ public class TaxTypeFormat2Choice_Validator : AbstractValidator<ITaxTypeFormat2C
     public TaxTypeFormat2Choice_Validator()
     {
         var structuredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxTypeFormat2Choice.IStructured>();
+        structuredVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxTypeFormat2Choice.Structured.Value is required (1..1)."); 
 
         var unstructuredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxTypeFormat2Choice.IUnstructured>();
         unstructuredVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxTypeFormat2Choice.Unstructured.Value is required (1..1)."); 

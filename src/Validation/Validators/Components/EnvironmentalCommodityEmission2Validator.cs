@@ -14,6 +14,9 @@ public partial class EnvironmentalCommodityEmission2Validator : AbstractValidato
     /// <summary>Validates the type.</summary>
     public EnvironmentalCommodityEmission2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("EnvironmentalCommodityEmission2.BaseProduct is required (1..1)."); 
+        RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("EnvironmentalCommodityEmission2.SubProduct is required (1..1)."); 
+        RuleFor(x => x.AdditionalSubProduct).NotDefaultValue().WithMessage("EnvironmentalCommodityEmission2.AdditionalSubProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

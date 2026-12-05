@@ -17,6 +17,7 @@ public class ResponseProcessingStatus1Choice_Validator : AbstractValidator<IResp
     )
     {
         var acceptedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ResponseProcessingStatus1Choice.IAccepted>();
+        acceptedVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("ResponseProcessingStatus1Choice.Accepted.NoSpecifiedReason is required (1..1)."); 
 
         var rejectedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ResponseProcessingStatus1Choice.IRejected>();
         rejectedVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("ResponseProcessingStatus1Choice.Rejected.Value is required (1..1)."); 

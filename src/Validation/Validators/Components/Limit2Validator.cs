@@ -16,6 +16,7 @@ public partial class Limit2Validator : AbstractValidator<ILimit2>
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("Limit2.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("Limit2.Amount.Currency is required.")); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("Limit2.CreditDebitIndicator is required (1..1)."); 
         AddHandWrittenRules();
     }
 

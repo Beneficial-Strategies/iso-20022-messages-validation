@@ -24,6 +24,7 @@ public class TradeData56Choice_Validator : AbstractValidator<ITradeData56Choice>
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeData56Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradeData56Choice.DataSetAction.Value is required (1..1)."); 
 
         var stateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeData56Choice.IState>();
         stateVariantValidator.RuleFor(x => x.CounterpartyIdentification).NotNull().WithMessage("TradeData56Choice.State.CounterpartyIdentification is required (1..1)."); 

@@ -26,6 +26,7 @@ public partial class FinancialItem1Validator : AbstractValidator<IFinancialItem1
         RuleFor(x => x.ItemContext).NotNull().WithMessage("FinancialItem1.ItemContext is required (1..1)."); 
         RuleFor(x => x.ItemContext).SetValidator(financialItemParameters1Validator!);
         RuleForEach(x => x.FinancialDocumentReference).SetValidator(qualifiedDocumentInformation1Validator!);
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("FinancialItem1.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.TotalAmount).NotNull().WithMessage("FinancialItem1.TotalAmount is required (1..1)."); 
         RuleFor(x => x.TotalAmount).SetValidator(invoiceTotals1Validator!);
         When(x => x.DueAmount is not null, () => RuleFor(x => (string)x.DueAmount!.Currency).NotEmpty().WithMessage("FinancialItem1.DueAmount.Currency is required.")); 

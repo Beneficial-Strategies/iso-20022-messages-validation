@@ -16,6 +16,7 @@ public partial class SecuritiesModificationQueryDefinition1Validator : AbstractV
         IValidator<ISecuritiesModificationQueryCriteria1> securitiesModificationQueryCriteria1Validator
     )
     {
+        RuleFor(x => x.QueryType).NotDefaultValue().WithMessage("SecuritiesModificationQueryDefinition1.QueryType is required (1..1)."); 
         RuleFor(x => x.SearchCriteria).NotNull().WithMessage("SecuritiesModificationQueryDefinition1.SearchCriteria is required (1..1)."); 
         RuleFor(x => x.SearchCriteria).SetValidator(securitiesModificationQueryCriteria1Validator!);
         AddHandWrittenRules();

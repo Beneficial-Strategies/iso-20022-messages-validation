@@ -30,6 +30,7 @@ public partial class ForeignExchangeTradeConfirmationRequestCancellationRequestV
         RuleFor(x => x.CounterpartyRoleIdentification).NotNull().WithMessage("ForeignExchangeTradeConfirmationRequestCancellationRequestV02.CounterpartyRoleIdentification is required (1..1)."); 
         RuleFor(x => x.CounterpartyRoleIdentification).SetValidator(tradePartyIdentification9Validator!);
         RuleFor(x => x.TradeIdentification).NotDefaultValue().WithMessage("ForeignExchangeTradeConfirmationRequestCancellationRequestV02.TradeIdentification is required (1..1)."); 
+        RuleFor(x => x.UnderlyingProductType).NotDefaultValue().WithMessage("ForeignExchangeTradeConfirmationRequestCancellationRequestV02.UnderlyingProductType is required (1..1)."); 
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
         AddHandWrittenRules();
     }

@@ -18,6 +18,7 @@ public class UnitOfMeasure6Choice_Validator : AbstractValidator<IUnitOfMeasure6C
         otherUnitOfMeasureVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("UnitOfMeasure6Choice.OtherUnitOfMeasure.Value is required (1..1)."); 
 
         var unitOfMeasureCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UnitOfMeasure6Choice.IUnitOfMeasureCode>();
+        unitOfMeasureCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("UnitOfMeasure6Choice.UnitOfMeasureCode.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

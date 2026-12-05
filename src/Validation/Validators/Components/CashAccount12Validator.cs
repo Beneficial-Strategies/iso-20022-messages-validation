@@ -22,6 +22,7 @@ public partial class CashAccount12Validator : AbstractValidator<ICashAccount12>
         RuleFor(x => x.Name).NotDefaultValue().WithMessage("CashAccount12.Name is required (1..1)."); 
         RuleFor(x => x.Currency).NotDefaultValue().WithMessage("CashAccount12.Currency is required (1..1)."); 
         RuleFor(x => x.Currency).SetValidator(activeCurrencyCodeValidator!);
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("CashAccount12.Status is required (1..1)."); 
         AddHandWrittenRules();
     }
 

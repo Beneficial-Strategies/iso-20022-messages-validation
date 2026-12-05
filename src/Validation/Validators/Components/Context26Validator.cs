@@ -17,6 +17,7 @@ public partial class Context26Validator : AbstractValidator<IContext26>
         IValidator<ISO8583POSConditionCode> iSO8583POSConditionCodeValidator
     )
     {
+        RuleFor(x => x.CardDataEntryMode).NotDefaultValue().WithMessage("Context26.CardDataEntryMode is required (1..1)."); 
         RuleFor(x => x.MerchantCategoryCode).NotDefaultValue().WithMessage("Context26.MerchantCategoryCode is required (1..1)."); 
         RuleFor(x => x.MerchantCategoryCode).SetValidator(iSO18245MerchantCategoryCodeValidator!);
         When(x => x.POSConditionCode is not null, () => RuleFor(x => x.POSConditionCode!.Value).SetValidator(iSO8583POSConditionCodeValidator!));

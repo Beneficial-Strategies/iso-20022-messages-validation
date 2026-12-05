@@ -22,7 +22,7 @@ public class IntraBalanceCancellation7ValidatorTests
 
     private static IProcessingStatus69Choice ValidStatus() => IsoDataFactory.Make<Choices.ProcessingStatus69Choice.IAcknowledgedAccepted>(b => b
         .Set(x => x.Value).To(IsoDataFactory.Make<Choices.AcknowledgedAcceptedStatus24Choice.INoSpecifiedReason>(b2 => b2
-        .Set(x2 => x2.Value).To(default))));
+        .Set(x2 => x2.Value).To(BeneficialStrategies.Iso20022.Codesets.NoReasonCode.NoReason))));
 
     private static IIntraBalanceCancellation8 MinimalItem() => IsoDataFactory.Make<IIntraBalanceCancellation8>(b => b
         .Set(x => x.RequestReference).To("REQ-001"));

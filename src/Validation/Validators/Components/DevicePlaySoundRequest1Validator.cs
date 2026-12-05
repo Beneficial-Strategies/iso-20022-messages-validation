@@ -16,6 +16,7 @@ public partial class DevicePlaySoundRequest1Validator : AbstractValidator<IDevic
         IValidator<ISoundContent1> soundContent1Validator
     )
     {
+        RuleFor(x => x.SoundAction).NotDefaultValue().WithMessage("DevicePlaySoundRequest1.SoundAction is required (1..1)."); 
         RuleFor(x => x.SoundContent).SetValidator(soundContent1Validator!);
         AddHandWrittenRules();
     }

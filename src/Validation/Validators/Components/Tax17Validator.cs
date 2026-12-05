@@ -18,6 +18,7 @@ public partial class Tax17Validator : AbstractValidator<ITax17>
         IValidator<CountryCode> countryCodeValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Tax17.Type is required (1..1)."); 
         RuleFor(x => x.ExtendedType).NotDefaultValue().WithMessage("Tax17.ExtendedType is required (1..1)."); 
         RuleFor(x => x.Amount).MaximumItems(7).WithMessage("Tax17.Amount may have at most 7 items."); 
         RuleFor(x => x.Country).NotDefaultValue().WithMessage("Tax17.Country is required (1..1)."); 

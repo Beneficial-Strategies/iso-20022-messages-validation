@@ -15,8 +15,10 @@ public class Cleared4Choice_Validator : AbstractValidator<ICleared4Choice>
     public Cleared4Choice_Validator()
     {
         var clearedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Cleared4Choice.ICleared>();
+        clearedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Cleared4Choice.Cleared.Value is required (1..1)."); 
 
         var nonClearedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Cleared4Choice.INonCleared>();
+        nonClearedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Cleared4Choice.NonCleared.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

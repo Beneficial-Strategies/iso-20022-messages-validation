@@ -14,6 +14,7 @@ public partial class AssetClassCommodityInflation1Validator : AbstractValidator<
     /// <summary>Validates the type.</summary>
     public AssetClassCommodityInflation1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityInflation1.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

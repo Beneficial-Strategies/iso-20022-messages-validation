@@ -15,6 +15,7 @@ public class TransactionActivity3Choice_Validator : AbstractValidator<ITransacti
     public TransactionActivity3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransactionActivity3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TransactionActivity3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransactionActivity3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TransactionActivity3Choice.Proprietary.Identification is required (1..1)."); 

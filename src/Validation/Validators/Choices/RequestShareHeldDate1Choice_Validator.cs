@@ -18,6 +18,7 @@ public class RequestShareHeldDate1Choice_Validator : AbstractValidator<IRequestS
         dateCalculationDescriptionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RequestShareHeldDate1Choice.DateCalculationDescription.Value is required (1..1)."); 
 
         var dateCalculationMethodVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RequestShareHeldDate1Choice.IDateCalculationMethod>();
+        dateCalculationMethodVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RequestShareHeldDate1Choice.DateCalculationMethod.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

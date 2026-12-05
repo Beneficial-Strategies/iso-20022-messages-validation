@@ -17,6 +17,7 @@ public partial class CorporateActionNotification4Validator : AbstractValidator<I
         IValidator<ICorporateActionProcessingStatus4Choice> corporateActionProcessingStatus4ChoiceValidator
     )
     {
+        RuleFor(x => x.NotificationType).NotDefaultValue().WithMessage("CorporateActionNotification4.NotificationType is required (1..1)."); 
         RuleFor(x => x.ProcessingStatus).NotNull().WithMessage("CorporateActionNotification4.ProcessingStatus is required (1..1)."); 
         RuleFor(x => x.ProcessingStatus).SetValidator(corporateActionProcessingStatus4ChoiceValidator!);
 

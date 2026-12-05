@@ -15,6 +15,7 @@ public class SettlingCapacity8Choice_Validator : AbstractValidator<ISettlingCapa
     public SettlingCapacity8Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SettlingCapacity8Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SettlingCapacity8Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SettlingCapacity8Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SettlingCapacity8Choice.Proprietary.Identification is required (1..1)."); 

@@ -17,6 +17,7 @@ public partial class CorporateActionUnallocatedSecuritiesTransactionDetailsSD8Va
         IValidator<IDateFormat48Choice> dateFormat48ChoiceValidator
     )
     {
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("CorporateActionUnallocatedSecuritiesTransactionDetailsSD8.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.TransactionQuantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
         RuleFor(x => x.EarliestPaymentDate).SetValidator(dateFormat48ChoiceValidator!);
         AddHandWrittenRules();

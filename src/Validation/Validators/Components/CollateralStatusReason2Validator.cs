@@ -18,6 +18,7 @@ public partial class CollateralStatusReason2Validator : AbstractValidator<IColla
         IValidator<IGenericIdentification1> genericIdentification1Validator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("CollateralStatusReason2.Status is required (1..1)."); 
         RuleForEach(x => x.Reason).SetValidator(statusReasonInformation13Validator!);
         RuleFor(x => x.EligibilitySetProfile).SetValidator(genericIdentification1Validator!);
 

@@ -17,6 +17,7 @@ public partial class CashMovement7Validator : AbstractValidator<ICashMovement7>
         IValidator<IProprietaryStatusAndReason6> proprietaryStatusAndReason6Validator
     )
     {
+        RuleFor(x => x.CashMovement).NotDefaultValue().WithMessage("CashMovement7.CashMovement is required (1..1)."); 
         RuleFor(x => x.CashAmount).NotNull().WithMessage("CashMovement7.CashAmount is required (1..1)."); 
         When(x => x.CashAmount is not null, () => RuleFor(x => (string)x.CashAmount!.Currency).NotEmpty().WithMessage("CashMovement7.CashAmount.Currency is required.")); 
         RuleFor(x => x.CashAccount).SetValidator(cashAccountIdentification5ChoiceValidator!);

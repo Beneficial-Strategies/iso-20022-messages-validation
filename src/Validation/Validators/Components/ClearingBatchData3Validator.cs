@@ -16,6 +16,7 @@ public partial class ClearingBatchData3Validator : AbstractValidator<IClearingBa
         IValidator<ISO3NumericCurrencyCode> iSO3NumericCurrencyCodeValidator
     )
     {
+        RuleFor(x => x.Method).NotDefaultValue().WithMessage("ClearingBatchData3.Method is required (1..1)."); 
         When(x => x.TotalsCurrency is not null, () => RuleFor(x => x.TotalsCurrency!.Value).SetValidator(iSO3NumericCurrencyCodeValidator!));
         When(x => x.InterchangeFeeCurrency is not null, () => RuleFor(x => x.InterchangeFeeCurrency!.Value).SetValidator(iSO3NumericCurrencyCodeValidator!));
         When(x => x.AgentFeeCurrency is not null, () => RuleFor(x => x.AgentFeeCurrency!.Value).SetValidator(iSO3NumericCurrencyCodeValidator!));

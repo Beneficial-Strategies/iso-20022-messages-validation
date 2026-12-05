@@ -15,6 +15,7 @@ public class BalanceType5Choice_Validator : AbstractValidator<IBalanceType5Choic
     public BalanceType5Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceType5Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BalanceType5Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceType5Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BalanceType5Choice.Proprietary.Value is required (1..1)."); 

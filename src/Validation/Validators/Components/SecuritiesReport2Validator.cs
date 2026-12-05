@@ -15,6 +15,7 @@ public partial class SecuritiesReport2Validator : AbstractValidator<ISecuritiesR
     /// <summary>Validates the type.</summary>
     public SecuritiesReport2Validator()
     {
+        RuleFor(x => x.QueryType).NotDefaultValue().WithMessage("SecuritiesReport2.QueryType is required (1..1)."); 
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("SecuritiesReport2.ActivityIndicator is required (1..1)."); 
 
         // ReportIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the type has neither the long number nor UpdateType the text names, and the rest (same on all pages, unique across reports) compares separate messages

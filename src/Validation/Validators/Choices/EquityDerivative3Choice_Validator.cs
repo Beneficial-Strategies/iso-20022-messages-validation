@@ -15,12 +15,16 @@ public class EquityDerivative3Choice_Validator : AbstractValidator<IEquityDeriva
     public EquityDerivative3Choice_Validator()
     {
         var basketVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.EquityDerivative3Choice.IBasket>();
+        basketVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("EquityDerivative3Choice.Basket.Value is required (1..1)."); 
 
         var indexVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.EquityDerivative3Choice.IIndex>();
+        indexVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("EquityDerivative3Choice.Index.Value is required (1..1)."); 
 
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.EquityDerivative3Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("EquityDerivative3Choice.Other.Value is required (1..1)."); 
 
         var singleNameVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.EquityDerivative3Choice.ISingleName>();
+        singleNameVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("EquityDerivative3Choice.SingleName.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

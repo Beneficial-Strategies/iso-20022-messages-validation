@@ -15,6 +15,7 @@ public class InvestigationResult1Choice_Validator : AbstractValidator<IInvestiga
     public InvestigationResult1Choice_Validator()
     {
         var investigationStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InvestigationResult1Choice.IInvestigationStatus>();
+        investigationStatusVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InvestigationResult1Choice.InvestigationStatus.Value is required (1..1)."); 
 
         var resultVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InvestigationResult1Choice.IResult>();
 

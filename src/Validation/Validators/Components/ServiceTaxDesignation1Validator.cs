@@ -17,6 +17,7 @@ public partial class ServiceTaxDesignation1Validator : AbstractValidator<IServic
         IValidator<ITaxReason1> taxReason1Validator
     )
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("ServiceTaxDesignation1.Code is required (1..1)."); 
         RuleForEach(x => x.TaxReason).SetValidator(taxReason1Validator!);
 
         // ── RegionPresenceRule ── if Region is present: Code equals ZeroRate or Code equals Taxable

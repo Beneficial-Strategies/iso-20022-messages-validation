@@ -17,6 +17,7 @@ public class KeyChoiceValue2_Validator : AbstractValidator<IKeyChoiceValue2>
     )
     {
         var encryptedKeyValueVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.KeyChoiceValue2.IEncryptedKeyValue>();
+        encryptedKeyValueVariantValidator.RuleFor(x => x.ContentType).NotDefaultValue().WithMessage("KeyChoiceValue2.EncryptedKeyValue.ContentType is required (1..1)."); 
         encryptedKeyValueVariantValidator.RuleFor(x => x.EnvelopedData).NotNull().WithMessage("KeyChoiceValue2.EncryptedKeyValue.EnvelopedData is required (1..1)."); 
         encryptedKeyValueVariantValidator.RuleFor(x => x.EnvelopedData).SetValidator(envelopedData4Validator!);
 

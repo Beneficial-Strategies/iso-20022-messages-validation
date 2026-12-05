@@ -14,6 +14,7 @@ public partial class ReconciliationRequestData1Validator : AbstractValidator<IRe
     /// <summary>Validates the type.</summary>
     public ReconciliationRequestData1Validator()
     {
+        RuleFor(x => x.ReconciliationType).NotDefaultValue().WithMessage("ReconciliationRequestData1.ReconciliationType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -39,6 +39,7 @@ public partial class CreditTransferTransaction10Validator : AbstractValidator<IC
         RuleFor(x => x.PaymentTypeInformation).SetValidator(paymentTypeInformation19Validator!);
         RuleFor(x => x.Amount).NotNull().WithMessage("CreditTransferTransaction10.Amount is required (1..1)."); 
         RuleFor(x => x.Amount).SetValidator(amountType3ChoiceValidator!);
+        RuleFor(x => x.ChargeBearer).NotDefaultValue().WithMessage("CreditTransferTransaction10.ChargeBearer is required (1..1)."); 
         RuleFor(x => x.ChequeInstruction).SetValidator(cheque7Validator!);
         RuleFor(x => x.UltimateDebtor).SetValidator(partyIdentification43Validator!);
         RuleFor(x => x.IntermediaryAgent1).SetValidator(branchAndFinancialInstitutionIdentification5Validator!);

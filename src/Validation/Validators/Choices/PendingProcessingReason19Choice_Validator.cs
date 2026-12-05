@@ -17,6 +17,7 @@ public class PendingProcessingReason19Choice_Validator : AbstractValidator<IPend
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingProcessingReason19Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PendingProcessingReason19Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingProcessingReason19Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("PendingProcessingReason19Choice.Proprietary.Value is required (1..1)."); 

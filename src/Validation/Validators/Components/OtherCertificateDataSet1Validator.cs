@@ -20,6 +20,7 @@ public partial class OtherCertificateDataSet1Validator : AbstractValidator<IOthe
         RuleFor(x => x.DataSetIdentification).NotNull().WithMessage("OtherCertificateDataSet1.DataSetIdentification is required (1..1)."); 
         RuleFor(x => x.DataSetIdentification).SetValidator(documentIdentification1Validator!);
         RuleFor(x => x.CertificateIdentification).NotDefaultValue().WithMessage("OtherCertificateDataSet1.CertificateIdentification is required (1..1)."); 
+        RuleFor(x => x.CertificateType).NotDefaultValue().WithMessage("OtherCertificateDataSet1.CertificateType is required (1..1)."); 
         RuleFor(x => x.IssueDate).NotDefaultValue().WithMessage("OtherCertificateDataSet1.IssueDate is required (1..1)."); 
         RuleFor(x => x.Issuer).NotNull().WithMessage("OtherCertificateDataSet1.Issuer is required (1..1)."); 
         RuleFor(x => x.Issuer).SetValidator(partyIdentification26Validator!);

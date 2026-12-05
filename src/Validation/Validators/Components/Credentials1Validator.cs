@@ -14,6 +14,7 @@ public partial class Credentials1Validator : AbstractValidator<ICredentials1>
     /// <summary>Validates the type.</summary>
     public Credentials1Validator()
     {
+        RuleFor(x => x.IdentificationCode).NotDefaultValue().WithMessage("Credentials1.IdentificationCode is required (1..1)."); 
         RuleFor(x => x.IdentificationValue).NotDefaultValue().WithMessage("Credentials1.IdentificationValue is required (1..1)."); 
         AddHandWrittenRules();
     }

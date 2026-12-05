@@ -41,6 +41,7 @@ public class AssetHolding1Choice_Validator : AbstractValidator<IAssetHolding1Cho
         var securityVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetHolding1Choice.ISecurity>();
         securityVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("AssetHolding1Choice.Security.Identification is required (1..1)."); 
         securityVariantValidator.RuleFor(x => x.MarketValue).NotNull().WithMessage("AssetHolding1Choice.Security.MarketValue is required (1..1)."); 
+        securityVariantValidator.RuleFor(x => x.FinancialInstrumentType).NotDefaultValue().WithMessage("AssetHolding1Choice.Security.FinancialInstrumentType is required (1..1)."); 
 
         var tripartyVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetHolding1Choice.ITriparty>();
         tripartyVariantValidator.RuleFor(x => x.Currency).NotDefaultValue().WithMessage("AssetHolding1Choice.Triparty.Currency is required (1..1)."); 

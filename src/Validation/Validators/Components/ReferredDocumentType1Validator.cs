@@ -14,6 +14,7 @@ public partial class ReferredDocumentType1Validator : AbstractValidator<IReferre
     /// <summary>Validates the type.</summary>
     public ReferredDocumentType1Validator()
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("ReferredDocumentType1.Code is required (1..1)."); 
         RuleFor(x => x.Proprietary).NotDefaultValue().WithMessage("ReferredDocumentType1.Proprietary is required (1..1)."); 
         AddHandWrittenRules();
     }

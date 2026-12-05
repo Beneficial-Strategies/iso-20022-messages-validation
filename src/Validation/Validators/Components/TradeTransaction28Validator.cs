@@ -36,6 +36,7 @@ public partial class TradeTransaction28Validator : AbstractValidator<ITradeTrans
         RuleFor(x => x.Quantity).NotNull().WithMessage("TradeTransaction28.Quantity is required (1..1)."); 
         RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity30ChoiceValidator!);
         RuleFor(x => x.UpFrontPayment).SetValidator(amountAndDirection56Validator!);
+        RuleFor(x => x.DeliveryType).NotDefaultValue().WithMessage("TradeTransaction28.DeliveryType is required (1..1)."); 
         RuleFor(x => x.ExecutionDateTime).NotDefaultValue().WithMessage("TradeTransaction28.ExecutionDateTime is required (1..1)."); 
         RuleFor(x => x.EffectiveDate).NotDefaultValue().WithMessage("TradeTransaction28.EffectiveDate is required (1..1)."); 
         RuleFor(x => x.MasterAgreement).SetValidator(masterAgreement5Validator!);

@@ -18,6 +18,7 @@ public partial class Collateral3Validator : AbstractValidator<ICollateral3>
         When(x => x.PostHaircutValue is not null, () => RuleFor(x => (string)x.PostHaircutValue!.Currency).NotEmpty().WithMessage("Collateral3.PostHaircutValue.Currency is required.")); 
         RuleFor(x => x.MarketValue).NotNull().WithMessage("Collateral3.MarketValue is required (1..1)."); 
         When(x => x.MarketValue is not null, () => RuleFor(x => (string)x.MarketValue!.Currency).NotEmpty().WithMessage("Collateral3.MarketValue.Currency is required.")); 
+        RuleFor(x => x.CollateralType).NotDefaultValue().WithMessage("Collateral3.CollateralType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -17,6 +17,8 @@ public partial class ATMCommand4Validator : AbstractValidator<IATMCommand4>
         IValidator<IATMCommandParameters2Choice> aTMCommandParameters2ChoiceValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ATMCommand4.Type is required (1..1)."); 
+        RuleFor(x => x.Urgency).NotDefaultValue().WithMessage("ATMCommand4.Urgency is required (1..1)."); 
         RuleFor(x => x.CommandIdentification).SetValidator(aTMCommandIdentification1Validator!);
         RuleFor(x => x.CommandParameters).SetValidator(aTMCommandParameters2ChoiceValidator!);
         AddHandWrittenRules();

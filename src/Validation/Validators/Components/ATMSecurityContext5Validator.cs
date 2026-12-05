@@ -17,6 +17,7 @@ public partial class ATMSecurityContext5Validator : AbstractValidator<IATMSecuri
         IValidator<ICryptographicKey11> cryptographicKey11Validator
     )
     {
+        RuleFor(x => x.CurrentSecurityScheme).NotDefaultValue().WithMessage("ATMSecurityContext5.CurrentSecurityScheme is required (1..1)."); 
         RuleFor(x => x.SecurityDevice).NotNull().WithMessage("ATMSecurityContext5.SecurityDevice is required (1..1)."); 
         RuleFor(x => x.SecurityDevice).SetValidator(aTMSecurityDevice2Validator!);
         RuleForEach(x => x.Key).SetValidator(cryptographicKey11Validator!);

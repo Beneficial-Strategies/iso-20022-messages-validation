@@ -22,6 +22,7 @@ public class TradeStateReport2Choice_Validator : AbstractValidator<ITradeStateRe
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeStateReport2Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradeStateReport2Choice.DataSetAction.Value is required (1..1)."); 
 
         var stateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeStateReport2Choice.IState>();
         stateVariantValidator.RuleFor(x => x.CounterpartyData).NotNull().WithMessage("TradeStateReport2Choice.State.CounterpartyData is required (1..1)."); 

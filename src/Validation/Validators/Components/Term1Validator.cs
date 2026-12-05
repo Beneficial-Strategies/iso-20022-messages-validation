@@ -16,6 +16,7 @@ public partial class Term1Validator : AbstractValidator<ITerm1>
         IValidator<IRateOrAbsoluteValue1Choice> rateOrAbsoluteValue1ChoiceValidator
     )
     {
+        RuleFor(x => x.Operator).NotDefaultValue().WithMessage("Term1.Operator is required (1..1)."); 
         RuleFor(x => x.Value).NotNull().WithMessage("Term1.Value is required (1..1)."); 
         RuleFor(x => x.Value).SetValidator(rateOrAbsoluteValue1ChoiceValidator!);
         AddHandWrittenRules();

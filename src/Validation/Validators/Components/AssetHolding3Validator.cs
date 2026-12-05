@@ -20,6 +20,7 @@ public partial class AssetHolding3Validator : AbstractValidator<IAssetHolding3>
         When(x => x.PostHaircutValue is not null, () => RuleFor(x => (string)x.PostHaircutValue!.Currency).NotEmpty().WithMessage("AssetHolding3.PostHaircutValue.Currency is required.")); 
         RuleFor(x => x.AssetType).NotNull().WithMessage("AssetHolding3.AssetType is required (1..1)."); 
         RuleFor(x => x.AssetType).SetValidator(assetHolding3ChoiceValidator!);
+        RuleFor(x => x.CollateralRequirement).NotDefaultValue().WithMessage("AssetHolding3.CollateralRequirement is required (1..1)."); 
         AddHandWrittenRules();
     }
 

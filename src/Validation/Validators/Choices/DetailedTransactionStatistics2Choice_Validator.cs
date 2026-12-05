@@ -17,6 +17,7 @@ public class DetailedTransactionStatistics2Choice_Validator : AbstractValidator<
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DetailedTransactionStatistics2Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DetailedTransactionStatistics2Choice.DataSetAction.Value is required (1..1)."); 
 
         var detailedStatisticsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DetailedTransactionStatistics2Choice.IDetailedStatistics>();
         detailedStatisticsVariantValidator.RuleFor(x => x.TotalNumberOfTransactions).NotDefaultValue().WithMessage("DetailedTransactionStatistics2Choice.DetailedStatistics.TotalNumberOfTransactions is required (1..1)."); 

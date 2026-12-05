@@ -16,6 +16,7 @@ public partial class ContractForDifference2Validator : AbstractValidator<IContra
         IValidator<ActiveOrHistoricCurrencyCode> activeOrHistoricCurrencyCodeValidator
     )
     {
+        RuleFor(x => x.UnderlyingType).NotDefaultValue().WithMessage("ContractForDifference2.UnderlyingType is required (1..1)."); 
         When(x => x.NotionalCurrency1 is not null, () => RuleFor(x => x.NotionalCurrency1!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
         When(x => x.NotionalCurrency2 is not null, () => RuleFor(x => x.NotionalCurrency2!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
         AddHandWrittenRules();

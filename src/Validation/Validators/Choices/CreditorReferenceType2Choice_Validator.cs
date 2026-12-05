@@ -15,6 +15,7 @@ public class CreditorReferenceType2Choice_Validator : AbstractValidator<ICredito
     public CreditorReferenceType2Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CreditorReferenceType2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CreditorReferenceType2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CreditorReferenceType2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CreditorReferenceType2Choice.Proprietary.Value is required (1..1)."); 

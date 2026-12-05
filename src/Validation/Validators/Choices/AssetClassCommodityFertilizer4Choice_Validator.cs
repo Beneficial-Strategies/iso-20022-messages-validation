@@ -15,18 +15,25 @@ public class AssetClassCommodityFertilizer4Choice_Validator : AbstractValidator<
     public AssetClassCommodityFertilizer4Choice_Validator()
     {
         var ammoniaVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFertilizer4Choice.IAmmonia>();
+        ammoniaVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFertilizer4Choice.Ammonia.BaseProduct is required (1..1)."); 
 
         var diammoniumPhosphateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFertilizer4Choice.IDiammoniumPhosphate>();
+        diammoniumPhosphateVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFertilizer4Choice.DiammoniumPhosphate.BaseProduct is required (1..1)."); 
 
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFertilizer4Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFertilizer4Choice.Other.BaseProduct is required (1..1)."); 
 
         var potashVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFertilizer4Choice.IPotash>();
+        potashVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFertilizer4Choice.Potash.BaseProduct is required (1..1)."); 
 
         var sulphurVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFertilizer4Choice.ISulphur>();
+        sulphurVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFertilizer4Choice.Sulphur.BaseProduct is required (1..1)."); 
 
         var ureaVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFertilizer4Choice.IUrea>();
+        ureaVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFertilizer4Choice.Urea.BaseProduct is required (1..1)."); 
 
         var ureaAndAmmoniumNitrateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityFertilizer4Choice.IUreaAndAmmoniumNitrate>();
+        ureaAndAmmoniumNitrateVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityFertilizer4Choice.UreaAndAmmoniumNitrate.BaseProduct is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

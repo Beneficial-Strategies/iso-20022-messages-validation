@@ -14,6 +14,7 @@ public partial class AlgorithmAndDigest1Validator : AbstractValidator<IAlgorithm
     /// <summary>Validates the type.</summary>
     public AlgorithmAndDigest1Validator()
     {
+        RuleFor(x => x.DigestAlgorithm).NotDefaultValue().WithMessage("AlgorithmAndDigest1.DigestAlgorithm is required (1..1)."); 
         RuleFor(x => x.Digest).NotDefaultValue().WithMessage("AlgorithmAndDigest1.Digest is required (1..1)."); 
         AddHandWrittenRules();
     }

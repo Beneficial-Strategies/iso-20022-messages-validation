@@ -18,6 +18,7 @@ public partial class PointOfServiceContext1Validator : AbstractValidator<IPointO
     )
     {
         RuleForEach(x => x.ECommerceData).SetValidator(eCommerceData1Validator!);
+        RuleFor(x => x.CardDataEntryMode).NotDefaultValue().WithMessage("PointOfServiceContext1.CardDataEntryMode is required (1..1)."); 
         RuleForEach(x => x.SpecialConditions).SetValidator(specialConditions1Validator!);
         AddHandWrittenRules();
     }

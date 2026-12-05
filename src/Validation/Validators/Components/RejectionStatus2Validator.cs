@@ -14,6 +14,7 @@ public partial class RejectionStatus2Validator : AbstractValidator<IRejectionSta
     /// <summary>Validates the type.</summary>
     public RejectionStatus2Validator()
     {
+        RuleFor(x => x.RejectedReason).NotDefaultValue().WithMessage("RejectionStatus2.RejectedReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

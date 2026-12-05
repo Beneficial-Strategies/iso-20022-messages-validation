@@ -14,6 +14,8 @@ public partial class TransactionTypeAndAdditionalParameters13Validator : Abstrac
     /// <summary>Validates the type.</summary>
     public TransactionTypeAndAdditionalParameters13Validator()
     {
+        RuleFor(x => x.SecuritiesFinancingTransactionType).NotDefaultValue().WithMessage("TransactionTypeAndAdditionalParameters13.SecuritiesFinancingTransactionType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("TransactionTypeAndAdditionalParameters13.Payment is required (1..1)."); 
         AddHandWrittenRules();
     }
 

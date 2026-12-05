@@ -20,8 +20,10 @@ public class OvernightIndexSwap3Choice_Validator : AbstractValidator<IOvernightI
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OvernightIndexSwap3Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OvernightIndexSwap3Choice.DataSetAction.Value is required (1..1)."); 
 
         var transactionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OvernightIndexSwap3Choice.ITransaction>();
+        transactionVariantValidator.RuleFor(x => x.ReportedTransactionStatus).NotDefaultValue().WithMessage("OvernightIndexSwap3Choice.Transaction.ReportedTransactionStatus is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.ProprietaryTransactionIdentification).NotDefaultValue().WithMessage("OvernightIndexSwap3Choice.Transaction.ProprietaryTransactionIdentification is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.CounterpartyIdentification).NotNull().WithMessage("OvernightIndexSwap3Choice.Transaction.CounterpartyIdentification is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.CounterpartyIdentification).SetValidator(counterpartyIdentification2ChoiceValidator!);
@@ -31,6 +33,7 @@ public class OvernightIndexSwap3Choice_Validator : AbstractValidator<IOvernightI
         transactionVariantValidator.RuleFor(x => x.MaturityDate).NotDefaultValue().WithMessage("OvernightIndexSwap3Choice.Transaction.MaturityDate is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.FixedInterestRate).NotNull().WithMessage("OvernightIndexSwap3Choice.Transaction.FixedInterestRate is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.FixedInterestRate).SetValidator(rate2Validator!);
+        transactionVariantValidator.RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("OvernightIndexSwap3Choice.Transaction.TransactionType is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.TransactionNominalAmount).NotNull().WithMessage("OvernightIndexSwap3Choice.Transaction.TransactionNominalAmount is required (1..1)."); 
         transactionVariantValidator.RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
 

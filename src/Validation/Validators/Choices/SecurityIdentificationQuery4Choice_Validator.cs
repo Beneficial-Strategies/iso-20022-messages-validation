@@ -29,8 +29,10 @@ public class SecurityIdentificationQuery4Choice_Validator : AbstractValidator<IS
         indexVariantValidator.RuleFor(x => x.Value).SetValidator(securityIdentification20ChoiceValidator!);
 
         var notAvailableVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecurityIdentificationQuery4Choice.INotAvailable>();
+        notAvailableVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecurityIdentificationQuery4Choice.NotAvailable.Value is required (1..1)."); 
 
         var notReportedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecurityIdentificationQuery4Choice.INotReported>();
+        notReportedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecurityIdentificationQuery4Choice.NotReported.Value is required (1..1)."); 
 
         var uniqueProductIdentifierVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecurityIdentificationQuery4Choice.IUniqueProductIdentifier>();
         uniqueProductIdentifierVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecurityIdentificationQuery4Choice.UniqueProductIdentifier.Value is required (1..1)."); 

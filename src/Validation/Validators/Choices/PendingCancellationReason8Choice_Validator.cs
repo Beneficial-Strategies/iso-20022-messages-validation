@@ -15,6 +15,7 @@ public class PendingCancellationReason8Choice_Validator : AbstractValidator<IPen
     public PendingCancellationReason8Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingCancellationReason8Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PendingCancellationReason8Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingCancellationReason8Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("PendingCancellationReason8Choice.Proprietary.Identification is required (1..1)."); 

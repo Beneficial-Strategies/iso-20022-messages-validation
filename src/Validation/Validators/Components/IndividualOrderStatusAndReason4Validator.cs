@@ -20,6 +20,7 @@ public partial class IndividualOrderStatusAndReason4Validator : AbstractValidato
     )
     {
         RuleFor(x => x.OrderReference).NotDefaultValue().WithMessage("IndividualOrderStatusAndReason4.OrderReference is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("IndividualOrderStatusAndReason4.Status is required (1..1)."); 
         RuleFor(x => x.Rejected).NotNull().WithMessage("IndividualOrderStatusAndReason4.Rejected is required (1..1)."); 
         RuleFor(x => x.Rejected).SetValidator(rejectedStatus7Validator!);
         RuleFor(x => x.StatusInitiator).SetValidator(partyIdentification2ChoiceValidator!);

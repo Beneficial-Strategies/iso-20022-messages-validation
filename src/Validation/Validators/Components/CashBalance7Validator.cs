@@ -25,6 +25,7 @@ public partial class CashBalance7Validator : AbstractValidator<ICashBalance7>
         RuleFor(x => x.CreditLine).SetValidator(creditLine2Validator!);
         RuleFor(x => x.Amount).NotNull().WithMessage("CashBalance7.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("CashBalance7.Amount.Currency is required.")); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("CashBalance7.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.Date).NotNull().WithMessage("CashBalance7.Date is required (1..1)."); 
         RuleFor(x => x.Date).SetValidator(dateAndDateTimeChoiceValidator!);
         RuleForEach(x => x.Availability).SetValidator(cashAvailability1Validator!);

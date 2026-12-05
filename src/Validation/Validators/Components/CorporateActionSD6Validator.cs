@@ -14,6 +14,7 @@ public partial class CorporateActionSD6Validator : AbstractValidator<ICorporateA
     /// <summary>Validates the type.</summary>
     public CorporateActionSD6Validator()
     {
+        RuleFor(x => x.LotteryRecordStatus).NotDefaultValue().WithMessage("CorporateActionSD6.LotteryRecordStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

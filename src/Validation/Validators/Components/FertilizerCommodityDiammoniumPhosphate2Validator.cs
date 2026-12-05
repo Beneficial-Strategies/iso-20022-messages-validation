@@ -14,6 +14,7 @@ public partial class FertilizerCommodityDiammoniumPhosphate2Validator : Abstract
     /// <summary>Validates the type.</summary>
     public FertilizerCommodityDiammoniumPhosphate2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("FertilizerCommodityDiammoniumPhosphate2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

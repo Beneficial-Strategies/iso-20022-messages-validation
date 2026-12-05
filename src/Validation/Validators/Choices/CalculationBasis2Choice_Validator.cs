@@ -15,6 +15,7 @@ public class CalculationBasis2Choice_Validator : AbstractValidator<ICalculationB
     public CalculationBasis2Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CalculationBasis2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CalculationBasis2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CalculationBasis2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CalculationBasis2Choice.Proprietary.Value is required (1..1)."); 

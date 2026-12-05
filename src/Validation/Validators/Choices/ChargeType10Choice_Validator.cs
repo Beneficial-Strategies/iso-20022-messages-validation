@@ -17,6 +17,7 @@ public class ChargeType10Choice_Validator : AbstractValidator<IChargeType10Choic
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ChargeType10Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ChargeType10Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ChargeType10Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("ChargeType10Choice.Proprietary.Value is required (1..1)."); 

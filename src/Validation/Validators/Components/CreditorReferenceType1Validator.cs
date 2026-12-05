@@ -14,6 +14,7 @@ public partial class CreditorReferenceType1Validator : AbstractValidator<ICredit
     /// <summary>Validates the type.</summary>
     public CreditorReferenceType1Validator()
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("CreditorReferenceType1.Code is required (1..1)."); 
         RuleFor(x => x.Proprietary).NotDefaultValue().WithMessage("CreditorReferenceType1.Proprietary is required (1..1)."); 
         AddHandWrittenRules();
     }

@@ -15,22 +15,43 @@ public class AssetClassCommodityEnergy2Choice_Validator : AbstractValidator<IAss
     public AssetClassCommodityEnergy2Choice_Validator()
     {
         var coalVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityEnergy2Choice.ICoal>();
+        coalVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.Coal.BaseProduct is required (1..1)."); 
+        coalVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.Coal.SubProduct is required (1..1)."); 
 
         var distillatesVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityEnergy2Choice.IDistillates>();
+        distillatesVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.Distillates.BaseProduct is required (1..1)."); 
+        distillatesVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.Distillates.SubProduct is required (1..1)."); 
 
         var electricityVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityEnergy2Choice.IElectricity>();
+        electricityVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.Electricity.BaseProduct is required (1..1)."); 
+        electricityVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.Electricity.SubProduct is required (1..1)."); 
+        electricityVariantValidator.RuleFor(x => x.AdditionalSubProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.Electricity.AdditionalSubProduct is required (1..1)."); 
 
         var interEnergyVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityEnergy2Choice.IInterEnergy>();
+        interEnergyVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.InterEnergy.BaseProduct is required (1..1)."); 
+        interEnergyVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.InterEnergy.SubProduct is required (1..1)."); 
 
         var lightEndVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityEnergy2Choice.ILightEnd>();
+        lightEndVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.LightEnd.BaseProduct is required (1..1)."); 
+        lightEndVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.LightEnd.SubProduct is required (1..1)."); 
 
         var naturalGasVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityEnergy2Choice.INaturalGas>();
+        naturalGasVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.NaturalGas.BaseProduct is required (1..1)."); 
+        naturalGasVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.NaturalGas.SubProduct is required (1..1)."); 
+        naturalGasVariantValidator.RuleFor(x => x.AdditionalSubProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.NaturalGas.AdditionalSubProduct is required (1..1)."); 
 
         var oilVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityEnergy2Choice.IOil>();
+        oilVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.Oil.BaseProduct is required (1..1)."); 
+        oilVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.Oil.SubProduct is required (1..1)."); 
+        oilVariantValidator.RuleFor(x => x.AdditionalSubProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.Oil.AdditionalSubProduct is required (1..1)."); 
 
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityEnergy2Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.Other.BaseProduct is required (1..1)."); 
+        otherVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.Other.SubProduct is required (1..1)."); 
 
         var renewableEnergyVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityEnergy2Choice.IRenewableEnergy>();
+        renewableEnergyVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.RenewableEnergy.BaseProduct is required (1..1)."); 
+        renewableEnergyVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityEnergy2Choice.RenewableEnergy.SubProduct is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

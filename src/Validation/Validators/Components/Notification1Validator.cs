@@ -14,6 +14,7 @@ public partial class Notification1Validator : AbstractValidator<INotification1>
     /// <summary>Validates the type.</summary>
     public Notification1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Notification1.Type is required (1..1)."); 
         RuleFor(x => x.AdditionalInformation).NotDefaultValue().WithMessage("Notification1.AdditionalInformation is required (1..1)."); 
         AddHandWrittenRules();
     }

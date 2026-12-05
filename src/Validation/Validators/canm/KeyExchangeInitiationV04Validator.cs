@@ -30,6 +30,7 @@ public partial class KeyExchangeInitiationV04Validator : AbstractValidator<IKeyE
     {
         RuleFor(x => x.Header).NotNull().WithMessage("KeyExchangeInitiationV04.Header is required (1..1)."); 
         RuleFor(x => x.Header).SetValidator(header71Validator!);
+        RuleFor(x => x.KeyExchangeFunction).NotDefaultValue().WithMessage("KeyExchangeInitiationV04.KeyExchangeFunction is required (1..1)."); 
         RuleForEach(x => x.MessageReason).SetValidator(iSO8583MessageReasonCodeValidator!);
         RuleFor(x => x.Programme).SetValidator(programmeMode5Validator!);
         RuleFor(x => x.SystemTraceAuditNumber).NotDefaultValue().WithMessage("KeyExchangeInitiationV04.SystemTraceAuditNumber is required (1..1)."); 

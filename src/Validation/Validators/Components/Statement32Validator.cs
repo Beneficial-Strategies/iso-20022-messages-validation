@@ -18,6 +18,7 @@ public partial class Statement32Validator : AbstractValidator<IStatement32>
     {
         RuleFor(x => x.StatementIdentification).NotDefaultValue().WithMessage("Statement32.StatementIdentification is required (1..1)."); 
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("Statement32.ActivityIndicator is required (1..1)."); 
+        RuleFor(x => x.Frequency).NotDefaultValue().WithMessage("Statement32.Frequency is required (1..1)."); 
         RuleFor(x => x.StatementDateTime).NotNull().WithMessage("Statement32.StatementDateTime is required (1..1)."); 
         RuleFor(x => x.StatementDateTime).SetValidator(dateAndDateTimeChoiceValidator!);
         AddHandWrittenRules();

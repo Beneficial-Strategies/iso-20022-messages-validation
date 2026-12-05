@@ -16,6 +16,7 @@ public partial class SoundContent1Validator : AbstractValidator<ISoundContent1>
         IValidator<LanguageCode> languageCodeValidator
     )
     {
+        RuleFor(x => x.SoundFormat).NotDefaultValue().WithMessage("SoundContent1.SoundFormat is required (1..1)."); 
         When(x => x.Language is not null, () => RuleFor(x => x.Language!.Value).SetValidator(languageCodeValidator!));
         AddHandWrittenRules();
     }

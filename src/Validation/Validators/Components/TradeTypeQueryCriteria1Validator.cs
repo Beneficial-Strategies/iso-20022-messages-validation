@@ -14,6 +14,7 @@ public partial class TradeTypeQueryCriteria1Validator : AbstractValidator<ITrade
     /// <summary>Validates the type.</summary>
     public TradeTypeQueryCriteria1Validator()
     {
+        RuleFor(x => x.Operator).NotDefaultValue().WithMessage("TradeTypeQueryCriteria1.Operator is required (1..1)."); 
         AddHandWrittenRules();
     }
 

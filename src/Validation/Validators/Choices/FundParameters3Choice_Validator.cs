@@ -19,6 +19,7 @@ public class FundParameters3Choice_Validator : AbstractValidator<IFundParameters
     )
     {
         var noCriteriaVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FundParameters3Choice.INoCriteria>();
+        noCriteriaVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FundParameters3Choice.NoCriteria.Value is required (1..1)."); 
 
         var parametersVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FundParameters3Choice.IParameters>();
         parametersVariantValidator.RuleForEach(x => x.FinancialInstrumentDetails).SetValidator(financialInstrument17Validator!);

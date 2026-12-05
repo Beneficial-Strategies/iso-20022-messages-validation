@@ -15,6 +15,7 @@ public class TradeDateCode1Choice_Validator : AbstractValidator<ITradeDateCode1C
     public TradeDateCode1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeDateCode1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradeDateCode1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeDateCode1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TradeDateCode1Choice.Proprietary.Identification is required (1..1)."); 

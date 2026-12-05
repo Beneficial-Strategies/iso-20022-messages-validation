@@ -30,6 +30,7 @@ public partial class DeviceRequest8Validator : AbstractValidator<IDeviceRequest8
     {
         RuleFor(x => x.Environment).SetValidator(cardPaymentEnvironment81Validator!);
         RuleFor(x => x.Context).SetValidator(paymentContext30Validator!);
+        RuleFor(x => x.ServiceContent).NotDefaultValue().WithMessage("DeviceRequest8.ServiceContent is required (1..1)."); 
         RuleFor(x => x.DisplayRequest).SetValidator(deviceDisplayRequest6Validator!);
         RuleFor(x => x.InputRequest).SetValidator(deviceInputRequest6Validator!);
         RuleFor(x => x.PrintRequest).SetValidator(devicePrintRequest6Validator!);

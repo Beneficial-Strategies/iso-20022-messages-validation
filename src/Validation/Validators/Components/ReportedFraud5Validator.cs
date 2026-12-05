@@ -14,6 +14,9 @@ public partial class ReportedFraud5Validator : AbstractValidator<IReportedFraud5
     /// <summary>Validates the type.</summary>
     public ReportedFraud5Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ReportedFraud5.Type is required (1..1)."); 
+        RuleFor(x => x.Action).NotDefaultValue().WithMessage("ReportedFraud5.Action is required (1..1)."); 
+        RuleFor(x => x.ReportingEntity).NotDefaultValue().WithMessage("ReportedFraud5.ReportingEntity is required (1..1)."); 
         AddHandWrittenRules();
     }
 

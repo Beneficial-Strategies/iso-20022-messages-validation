@@ -21,6 +21,7 @@ public class ValidityPeriod1Choice_Validator : AbstractValidator<IValidityPeriod
         proprietaryVariantValidator.RuleFor(x => x.Value).SetValidator(genericIdentification30Validator!);
 
         var validityPeriodCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ValidityPeriod1Choice.IValidityPeriodCode>();
+        validityPeriodCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ValidityPeriod1Choice.ValidityPeriodCode.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

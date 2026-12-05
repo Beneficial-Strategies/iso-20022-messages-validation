@@ -17,6 +17,7 @@ public partial class CollateralCancellationStatus2Validator : AbstractValidator<
         IValidator<IRejectionStatus3> rejectionStatus3Validator
     )
     {
+        RuleFor(x => x.CollateralStatusCode).NotDefaultValue().WithMessage("CollateralCancellationStatus2.CollateralStatusCode is required (1..1)."); 
         RuleFor(x => x.RejectionDetails).SetValidator(rejectionStatus3Validator!);
 
         // ── StatusRejectionReasonRule ── if CollateralStatusCode equals Rejected: RejectionDetails is present

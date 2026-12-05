@@ -21,6 +21,7 @@ public partial class CertificateManagementRequest2Validator : AbstractValidator<
         RuleFor(x => x.POIIdentification).NotNull().WithMessage("CertificateManagementRequest2.POIIdentification is required (1..1)."); 
         RuleFor(x => x.POIIdentification).SetValidator(genericIdentification176Validator!);
         RuleFor(x => x.TMIdentification).SetValidator(genericIdentification176Validator!);
+        RuleFor(x => x.CertificateService).NotDefaultValue().WithMessage("CertificateManagementRequest2.CertificateService is required (1..1)."); 
         RuleFor(x => x.CertificationRequest).SetValidator(certificationRequest1Validator!);
         RuleFor(x => x.WhiteListIdentification).SetValidator(pointOfInteraction6Validator!);
         AddHandWrittenRules();

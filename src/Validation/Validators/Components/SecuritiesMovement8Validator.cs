@@ -23,6 +23,7 @@ public partial class SecuritiesMovement8Validator : AbstractValidator<ISecuritie
         IValidator<IAmountAndDirection44> amountAndDirection44Validator
     )
     {
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("SecuritiesMovement8.SecuritiesMovementType is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentIdentification).NotNull().WithMessage("SecuritiesMovement8.FinancialInstrumentIdentification is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentIdentification).SetValidator(securityIdentification19Validator!);
         RuleFor(x => x.SecuritiesQuantity).NotNull().WithMessage("SecuritiesMovement8.SecuritiesQuantity is required (1..1)."); 

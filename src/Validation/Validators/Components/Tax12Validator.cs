@@ -14,6 +14,7 @@ public partial class Tax12Validator : AbstractValidator<ITax12>
     /// <summary>Validates the type.</summary>
     public Tax12Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Tax12.Type is required (1..1)."); 
         RuleFor(x => x.OtherTaxType).NotDefaultValue().WithMessage("Tax12.OtherTaxType is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("Tax12.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("Tax12.Amount.Currency is required.")); 

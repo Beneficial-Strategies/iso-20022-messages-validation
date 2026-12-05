@@ -16,6 +16,7 @@ public partial class FundingSource3Validator : AbstractValidator<IFundingSource3
         IValidator<IAmountAndDirection53> amountAndDirection53Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("FundingSource3.Type is required (1..1)."); 
         RuleFor(x => x.MarketValue).NotNull().WithMessage("FundingSource3.MarketValue is required (1..1)."); 
         RuleFor(x => x.MarketValue).SetValidator(amountAndDirection53Validator!);
         AddHandWrittenRules();

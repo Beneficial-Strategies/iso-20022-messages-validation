@@ -14,6 +14,7 @@ public partial class FundOrderType2Validator : AbstractValidator<IFundOrderType2
     /// <summary>Validates the type.</summary>
     public FundOrderType2Validator()
     {
+        RuleFor(x => x.OrderType).NotDefaultValue().WithMessage("FundOrderType2.OrderType is required (1..1)."); 
         RuleFor(x => x.ExtendedOrderType).NotDefaultValue().WithMessage("FundOrderType2.ExtendedOrderType is required (1..1)."); 
         AddHandWrittenRules();
     }

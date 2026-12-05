@@ -14,6 +14,7 @@ public partial class CardWritingCapabilities1Validator : AbstractValidator<ICard
     /// <summary>Validates the type.</summary>
     public CardWritingCapabilities1Validator()
     {
+        RuleFor(x => x.Capability).NotDefaultValue().WithMessage("CardWritingCapabilities1.Capability is required (1..1)."); 
         AddHandWrittenRules();
     }
 

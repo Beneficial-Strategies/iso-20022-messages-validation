@@ -17,6 +17,7 @@ public class DetailedMissingMarginInformationStatistics4Choice_Validator : Abstr
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DetailedMissingMarginInformationStatistics4Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DetailedMissingMarginInformationStatistics4Choice.DataSetAction.Value is required (1..1)."); 
 
         var reportVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DetailedMissingMarginInformationStatistics4Choice.IReport>();
         reportVariantValidator.RuleFor(x => x.NumberOfOutstandingDerivatives).NotDefaultValue().WithMessage("DetailedMissingMarginInformationStatistics4Choice.Report.NumberOfOutstandingDerivatives is required (1..1)."); 

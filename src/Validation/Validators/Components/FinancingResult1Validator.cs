@@ -17,6 +17,7 @@ public partial class FinancingResult1Validator : AbstractValidator<IFinancingRes
         IValidator<IFinancingRateOrAmountChoice> financingRateOrAmountChoiceValidator
     )
     {
+        RuleFor(x => x.FinancingRequestStatus).NotDefaultValue().WithMessage("FinancingResult1.FinancingRequestStatus is required (1..1)."); 
         RuleFor(x => x.StatusReason).SetValidator(statusReason4ChoiceValidator!);
         RuleFor(x => x.FinancedAmount).SetValidator(financingRateOrAmountChoiceValidator!);
         AddHandWrittenRules();

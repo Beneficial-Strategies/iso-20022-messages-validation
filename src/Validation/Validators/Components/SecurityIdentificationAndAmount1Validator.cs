@@ -17,6 +17,7 @@ public partial class SecurityIdentificationAndAmount1Validator : AbstractValidat
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SecurityIdentificationAndAmount1.Identification is required (1..1)."); 
         RuleFor(x => x.MarketValue).NotNull().WithMessage("SecurityIdentificationAndAmount1.MarketValue is required (1..1)."); 
         When(x => x.MarketValue is not null, () => RuleFor(x => (string)x.MarketValue!.Currency).NotEmpty().WithMessage("SecurityIdentificationAndAmount1.MarketValue.Currency is required.")); 
+        RuleFor(x => x.FinancialInstrumentType).NotDefaultValue().WithMessage("SecurityIdentificationAndAmount1.FinancialInstrumentType is required (1..1)."); 
         AddHandWrittenRules();
     }
 
